@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
@@ -133,6 +134,78 @@ func TestV417HotSuggestUsesRealInputs(t *testing.T) {
 			t.Fatal("off injected real hotspots")
 		}
 	}
+}
+
+func TestV417HotSuggestToleratesEmptyHotItemIDWithoutKnownHot(t *testing.T) {
+	oldMode := env.srv.cfg.CrawlMode
+	env.srv.cfg.CrawlMode = "off"
+	t.Cleanup(func() { env.srv.cfg.CrawlMode = oldMode })
+
+	account, path := v4Account(t, "手贴热点容错")
+	opts, _ := positioningOptions(t, path)
+	env.mustJSON(t, "POST", path+"/strategy", opts[0], nil)
+	env.llm.PushRepliesFor("topic_hot_suggest", hotSuggestReply("", "图文笔记", 6))
+	ctx := context.Background()
+	var before int
+	if err := env.srv.db.QueryRow(ctx, `SELECT count(*) FROM ai_call WHERE account_id=$1 AND task_type='topic_hot_suggest'`, account.ID).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	var out struct {
+		Suggestions []topicSuggestion `json:"suggestions"`
+	}
+	env.mustJSON(t, "POST", path+"/topics/hot-suggest", map[string]string{"context": "少数派公开资讯摘要：手机形态重新多样化。"}, &out)
+	if len(out.Suggestions) < 5 {
+		t.Fatalf("want >=5 suggestions, got %d", len(out.Suggestions))
+	}
+	for _, s := range out.Suggestions {
+		if s.HotItemID != nil || s.SourceURL != "" {
+			t.Fatalf("pasted-only suggestion must not carry a hot reference: %+v", s)
+		}
+	}
+	var after int
+	if err := env.srv.db.QueryRow(ctx, `SELECT count(*) FROM ai_call WHERE account_id=$1 AND task_type='topic_hot_suggest'`, account.ID).Scan(&after); err != nil {
+		t.Fatal(err)
+	}
+	if after != before+1 {
+		t.Fatalf("empty hot_item_id caused retry: ai_call %d -> %d", before, after)
+	}
+}
+
+func TestV417HotSuggestRejectsForgedHotItemID(t *testing.T) {
+	enableTestCrawl(t)
+	ctx := context.Background()
+	_, _ = env.srv.db.Exec(ctx, `UPDATE crawl_source SET enabled=true,last_attempt_at=NULL,paused_until=NULL WHERE key='baidu'`)
+	env.mustJSON(t, "PUT", "/api/v1/hot-sources", map[string]any{"sources": []string{"baidu"}}, nil)
+	src, err := scanCrawlSource(env.srv.db.QueryRow(ctx, `SELECT `+crawlSourceCols+` FROM crawl_source WHERE key='baidu'`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = env.srv.collectSource(ctx, src); err != nil {
+		t.Fatal(err)
+	}
+	_, path := v4Account(t, "伪造热点拒绝")
+	opts, _ := positioningOptions(t, path)
+	env.mustJSON(t, "POST", path+"/strategy", opts[0], nil)
+	env.mustJSON(t, "POST", path+"/hot/refresh", nil, nil)
+	const forged = "00000000-0000-0000-0000-000000000001"
+	env.llm.PushRepliesFor("topic_hot_suggest", hotSuggestReply(forged, "图文笔记", 6), hotSuggestReply(forged, "图文笔记", 6))
+	status, body := env.do("POST", path+"/topics/hot-suggest", map[string]string{"context": "公开资讯摘要"})
+	if status != http.StatusBadGateway || !strings.Contains(string(body), "引用了不存在或高风险的热点 id") {
+		t.Fatalf("forged hot_item_id was not rejected: status=%d body=%s", status, body)
+	}
+}
+
+func hotSuggestReply(hotItemID, format string, count int) string {
+	items := make([]map[string]any, count)
+	for i := range items {
+		items[i] = map[string]any{
+			"title": fmt.Sprintf("公开资讯选题 %d", i+1), "angle": "结合公开资讯提炼角度",
+			"reason": "待用户核实时效", "timeliness": "本周讨论", "audience": "目标读者", "hook": "具体切口",
+			"needed_materials": []string{}, "format": format, "hot_item_id": hotItemID, "source_url": "",
+		}
+	}
+	body, _ := json.Marshal(map[string]any{"topics": items})
+	return string(body)
 }
 
 func loginCrawlAdmin(t *testing.T) {

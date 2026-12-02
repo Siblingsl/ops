@@ -28,6 +28,8 @@ var streamingRequests = map[string]bool{
 	"POST /api/v1/accounts/{accountId}/style-summary":                 true,
 	"POST /api/v1/accounts/{accountId}/profile/bootstrap":             true,
 	"POST /api/v1/accounts/{accountId}/strategy/options":              true,
+	"POST /api/v1/accounts/{accountId}/topics/suggest":                true,
+	"POST /api/v1/accounts/{accountId}/topics/hot-suggest":            true,
 	"POST /api/v1/works/{id}/organize-notes":                          true,
 	"POST /api/v1/works/{id}/copilot":                                 true,
 	"POST /api/v1/works/{id}/wechat/push":                             true,

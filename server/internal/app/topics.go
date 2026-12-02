@@ -539,6 +539,16 @@ func topicSuggestOutput(format string, hot bool) string {
 	return fmt.Sprintf(`只输出 JSON：{"topics":[{"title":"选题标题","angle":"一句话切入角度","reason":"推荐理由","audience":"目标读者","hook":"开头抓人的点","needed_materials":["需要的素材"],"format":"%s"}]}`, format)
 }
 
+func normalizeTopicFormat(got, want string) string {
+	if got == "" || got == formatNames[want] {
+		return want
+	}
+	if (want == "image_post" || want == "image_note") && (got == "图文" || got == "小红书图文") {
+		return want
+	}
+	return got
+}
+
 type topicSuggestion struct {
 	HotItemID       *uuid.UUID `json:"hot_item_id,omitempty"`
 	SourceURL       string     `json:"source_url,omitempty"`
@@ -552,15 +562,75 @@ type topicSuggestion struct {
 	Format          string     `json:"format"`
 }
 
+// hotTopicSuggestion is the wire shape for hot suggestions; HotItemID stays raw so
+// pasted-only suggestions can carry "", null, or a non-UUID marker without causing
+// an avoidable parse retry. The validated response still uses topicSuggestion.
+type hotTopicSuggestion struct {
+	HotItemID       json.RawMessage `json:"hot_item_id"`
+	SourceURL       string          `json:"source_url,omitempty"`
+	Title           string          `json:"title"`
+	Angle           string          `json:"angle"`
+	Reason          string          `json:"reason"`
+	Timeliness      string          `json:"timeliness,omitempty"`
+	Audience        string          `json:"audience"`
+	Hook            string          `json:"hook"`
+	NeededMaterials []string        `json:"needed_materials"`
+	Format          string          `json:"format"`
+}
+
 func normalizeSuggestions(list []topicSuggestion, format string) {
 	for i := range list {
-		if list[i].Format == "" {
-			list[i].Format = format
-		}
+		list[i].Format = normalizeTopicFormat(list[i].Format, format)
 		if list[i].NeededMaterials == nil {
 			list[i].NeededMaterials = []string{}
 		}
 	}
+}
+
+func resolveHotItemID(raw json.RawMessage, known map[uuid.UUID]HotItem) (*uuid.UUID, error) {
+	text := strings.TrimSpace(string(raw))
+	if text == "" || text == "null" {
+		return nil, nil
+	}
+	var idText string
+	if err := json.Unmarshal(raw, &idText); err != nil {
+		return nil, fmt.Errorf("热点 id 必须是字符串、null 或空字符串")
+	}
+	idText = strings.TrimSpace(idText)
+	if idText == "" {
+		return nil, nil
+	}
+	id, err := uuid.Parse(idText)
+	if err != nil {
+		if len(known) == 0 {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("热点 id 格式不正确：%s", truncateRunes(idText, 80))
+	}
+	if _, ok := known[id]; !ok {
+		return nil, fmt.Errorf("引用了不存在或高风险的热点 id")
+	}
+	return &id, nil
+}
+
+func normalizeHotTopicSuggestion(item hotTopicSuggestion, known map[uuid.UUID]HotItem, format string) (topicSuggestion, error) {
+	item.Format = normalizeTopicFormat(item.Format, format)
+	if item.Format != format {
+		return topicSuggestion{}, fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, item.Format)
+	}
+	id, err := resolveHotItemID(item.HotItemID, known)
+	if err != nil {
+		return topicSuggestion{}, err
+	}
+	sourceURL := ""
+	if id != nil {
+		sourceURL = known[*id].URL
+	}
+	return topicSuggestion{
+		HotItemID: id, SourceURL: sourceURL, Title: item.Title, Angle: item.Angle,
+		Reason: item.Reason, Timeliness: item.Timeliness, Audience: item.Audience,
+		Hook: item.Hook, NeededMaterials: item.NeededMaterials, Format: item.Format,
+	}, nil
 }
 
 func (s *Server) recentTitles(ctx context.Context, accountID uuid.UUID) []string {
@@ -621,11 +691,12 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 			return fmt.Errorf("选题少于 5 条")
 		}
 		for i := range out.Topics {
-			if out.Topics[i].Format == "" {
-				out.Topics[i].Format = format
-			} else if out.Topics[i].Format != format {
-				return fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, out.Topics[i].Format)
+			got := out.Topics[i].Format
+			normalized := normalizeTopicFormat(got, format)
+			if normalized != format {
+				return fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, got)
 			}
+			out.Topics[i].Format = normalized
 		}
 		return nil
 	})
@@ -700,7 +771,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 %s
 
 ## 任务说明
-结合账号定位，提出不少于 6 个「有时效感」的选题建议。合规约束：
+结合账号定位，提出 5～6 个「有时效感」的选题建议，每项字段简明扼要。合规约束：
 1. 只能使用输入中的真实热点或用户粘贴摘要，不得编造热点。引用真实热点必须给出输入 hot_item_id 和 source_url。
 2. 若用户粘贴了资讯摘要，优先据此提炼角度；未粘贴时用公开常识与季节性话题，并在理由中说明「待用户核实时效」。
 3. 不要编造具体报道链接、媒体名下的假新闻或无法核实的数据。
@@ -710,36 +781,28 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 %s`,
 		strings.TrimSpace(in.Direction), formatNames[format], ctxText, "- "+strings.Join(s.recentTitles(r.Context(), a.ID), "\n- "), topicSuggestOutput(format, true))
 	var out struct {
-		Topics []topicSuggestion `json:"topics"`
+		Topics []hotTopicSuggestion `json:"topics"`
 	}
+	var suggestions []topicSuggestion
 	res, err := s.runAIJSON(r.Context(), aiTask{Type: "topic_hot_suggest", Account: &promptAccount, User: user, SkipStyle: true, Refs: map[string]any{"hot_items": known}}, &out, func() error {
 		if len(out.Topics) < 5 {
 			return fmt.Errorf("热点选题少于 5 条")
 		}
-		for i := range out.Topics {
-			item := &out.Topics[i]
-			if item.HotItemID != nil {
-				h, ok := known[*item.HotItemID]
-				if !ok {
-					return fmt.Errorf("引用了不存在或高风险的热点 id")
-				}
-				item.SourceURL = h.URL
-			} else {
-				item.SourceURL = ""
+		suggestions = make([]topicSuggestion, 0, len(out.Topics))
+		for _, item := range out.Topics {
+			suggestion, err := normalizeHotTopicSuggestion(item, known, format)
+			if err != nil {
+				return err
 			}
-			if item.Format == "" {
-				item.Format = format
-			} else if item.Format != format {
-				return fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, item.Format)
-			}
+			suggestions = append(suggestions, suggestion)
 		}
 		return nil
 	})
 	if err != nil {
 		return err
 	}
-	normalizeSuggestions(out.Topics, format)
-	return ok(w, map[string]any{"suggestions": out.Topics, "refs": res.Refs, "ai_call_id": res.CallID})
+	normalizeSuggestions(suggestions, format)
+	return ok(w, map[string]any{"suggestions": suggestions, "refs": res.Refs, "ai_call_id": res.CallID})
 }
 
 func (s *Server) updateTopic(w http.ResponseWriter, r *http.Request) error {

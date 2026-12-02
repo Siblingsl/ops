@@ -15,7 +15,7 @@ import { TopicDiagnosisPanel } from './topic-diagnosis'
 import { TopicScoreBars, TopicScorePanel } from './topic-score'
 import { VoiceButton } from '@/components/voice'
 import { aiError } from '@/lib/ai-error'
-import { del, errorMessage, get, patch, post } from '@/lib/api'
+import { del, errorMessage, get, patch, post, postLong } from '@/lib/api'
 import { isEnterWithoutComposition } from '@/lib/keyboard'
 import { type AIRefs, relTime, runeLen } from '@/lib/format'
 import { useCanWrite, useCurrentAccount, useInvalidate } from '@/lib/session'
@@ -131,7 +131,7 @@ function SuggestDrawer({ open, onClose, accountId, platform, accountFormat }: { 
   const run = async () => {
     setBusy(true)
     try {
-      const r = await post<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id: string }>(`/accounts/${accountId}/topics/suggest`, { direction, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
+      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id: string }>(`/accounts/${accountId}/topics/suggest`, { direction, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
       setList(r.suggestions)
       setRefs(r.refs)
       setCallId(r.ai_call_id)
@@ -173,7 +173,7 @@ function HotSuggestDrawer({ open, onClose, accountId, platform, accountFormat }:
   const run = async () => {
     setBusy(true)
     try {
-      const r = await post<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id?: string }>(`/accounts/${accountId}/topics/hot-suggest`, { direction, context, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
+      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id?: string }>(`/accounts/${accountId}/topics/hot-suggest`, { direction, context, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
       setList(r.suggestions)
       setRefs(r.refs)
       setCallId(r.ai_call_id ?? null)

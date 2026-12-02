@@ -165,14 +165,15 @@ export function uploadFormData(path: string, body: FormData, progress: (loaded: 
   })
 }
 
-export async function api<T = unknown>(method: string, path: string, body?: unknown, init?: RequestInit): Promise<T> {
-  const res = await rawRequest(method, path, body, init)
+export async function api<T = unknown>(method: string, path: string, body?: unknown, init?: RequestInit, streaming = false): Promise<T> {
+  const res = await rawRequest(method, path, body, init, streaming)
   const text = await res.text()
   return (text ? JSON.parse(text) : null) as T
 }
 
 export const get = <T>(p: string, init?: RequestInit) => api<T>('GET', p, undefined, init)
 export const post = <T>(p: string, b?: unknown, signal?: AbortSignal) => api<T>('POST', p, b ?? {}, signal ? { signal } : undefined)
+export const postLong = <T>(p: string, b?: unknown, signal?: AbortSignal) => api<T>('POST', p, b ?? {}, signal ? { signal } : undefined, true)
 export const put = <T>(p: string, b?: unknown) => api<T>('PUT', p, b ?? {})
 export const patch = <T>(p: string, b?: unknown) => api<T>('PATCH', p, b ?? {})
 export const del = <T>(p: string, b?: unknown) => api<T>('DELETE', p, b)

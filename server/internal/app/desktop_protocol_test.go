@@ -244,6 +244,8 @@ func TestDesktopRequestBudgetsMatchExistingBrowserLimits(t *testing.T) {
 
 	t.Run("streaming jobs retain their independent model budget", func(t *testing.T) {
 		for _, route := range []struct{ pattern, path string }{
+			{"/api/v1/accounts/{accountId}/topics/suggest", "/api/v1/accounts/" + uuid.NewString() + "/topics/suggest"},
+			{"/api/v1/accounts/{accountId}/topics/hot-suggest", "/api/v1/accounts/" + uuid.NewString() + "/topics/hot-suggest"},
 			{"/api/v1/sections/{id}/draft", "/api/v1/sections/" + uuid.NewString() + "/draft"},
 			{"/api/v1/agent/conversations/{id}/messages", "/api/v1/agent/conversations/" + uuid.NewString() + "/messages"},
 			{"/api/v1/agent/conversations/{id}/continue", "/api/v1/agent/conversations/" + uuid.NewString() + "/continue"},
@@ -254,6 +256,9 @@ func TestDesktopRequestBudgetsMatchExistingBrowserLimits(t *testing.T) {
 			_, modelDeadline, ok := run(t, router, route.path, "application/json")
 			if !ok || !modelDeadline.IsZero() {
 				t.Fatalf("streaming request %s inherited a short model budget: %v", route.pattern, modelDeadline)
+			}
+			if !streamingRequests["POST "+route.pattern] {
+				t.Fatalf("streaming request %s is missing from streamingRequests", route.pattern)
 			}
 		}
 	})
