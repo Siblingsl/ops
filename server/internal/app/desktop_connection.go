@@ -217,7 +217,8 @@ func (s *Server) desktopChannel(w http.ResponseWriter, r *http.Request) {
 		routeRevision: ticket.RouteRevision, authorizationRev: ticket.AuthorizationRev,
 		conn: conn, control: make(chan desktopFrame, 64), data: make(chan desktopFrame, desktopInflightChunks),
 		done: make(chan struct{}), ready: make(chan struct{}), pending: map[uuid.UUID]*desktopPending{},
-		configs: map[uuid.UUID]int64{}, lastHeartbeat: s.now(),
+		cancelledRequests: map[uuid.UUID]struct{}{},
+		configs:           map[uuid.UUID]int64{}, lastHeartbeat: s.now(),
 	}
 	key := desktopGenerationKey(c.userID, c.workspaceID, c.deviceID)
 	s.desktop.mu.Lock()
@@ -250,6 +251,7 @@ func (s *Server) desktopRunConnection(c *desktopConnection) {
 	} else {
 		err := s.desktopReadLoop(c)
 		if err != nil && websocket.CloseStatus(err) == -1 {
+			slog.Warn("desktop channel read loop ended", "connection_id", c.id, "err", err.Error())
 			_ = c.conn.Close(websocket.StatusInternalError, "channel ended")
 		}
 	}
@@ -366,7 +368,13 @@ func (s *Server) desktopHandleMessage(c *desktopConnection, raw []byte) error {
 		return nil
 	case "credit":
 		p := s.desktopPendingOf(c, in.RequestID)
-		if p == nil || in.Direction != "request" || in.Count < desktopChunkBytes || in.Count > desktopInflightChunks*desktopChunkBytes || in.Count%desktopChunkBytes != 0 {
+		if p == nil {
+			if in.Direction == "request" && s.desktopIsCancelledRequest(c, in.RequestID) {
+				return nil
+			}
+			return fmt.Errorf("invalid request flow credit")
+		}
+		if in.Direction != "request" || in.Count < desktopChunkBytes || in.Count > desktopInflightChunks*desktopChunkBytes || in.Count%desktopChunkBytes != 0 {
 			return fmt.Errorf("invalid request flow credit")
 		}
 		for i := 0; i < in.Count/desktopChunkBytes; i++ {
@@ -379,7 +387,13 @@ func (s *Server) desktopHandleMessage(c *desktopConnection, raw []byte) error {
 		return nil
 	case "upstream.headers":
 		p := s.desktopPendingOf(c, in.RequestID)
-		if p == nil || in.Status < 100 || in.Status > 599 || !desktopContentTypeAllowed(in.ContentType) {
+		if p == nil {
+			if s.desktopIsCancelledRequest(c, in.RequestID) {
+				return nil
+			}
+			return fmt.Errorf("invalid desktop model response header")
+		}
+		if in.Status < 100 || in.Status > 599 || !desktopContentTypeAllowed(in.ContentType) {
 			return fmt.Errorf("invalid desktop model response header")
 		}
 		p.responseMu.Lock()
@@ -401,7 +415,15 @@ func (s *Server) desktopHandleMessage(c *desktopConnection, raw []byte) error {
 	case "request.error":
 		p := s.desktopPendingOf(c, in.RequestID)
 		if p == nil {
+			if s.desktopIsCancelledRequest(c, in.RequestID) {
+				return nil
+			}
 			return fmt.Errorf("unknown desktop request")
+		}
+		select {
+		case <-p.requestDone:
+			return nil
+		default:
 		}
 		p.responseMu.Lock()
 		if p.responseStarted {
@@ -430,7 +452,15 @@ func (s *Server) desktopHandleMessage(c *desktopConnection, raw []byte) error {
 	case "upstream.end":
 		p := s.desktopPendingOf(c, in.RequestID)
 		if p == nil {
+			if s.desktopIsCancelledRequest(c, in.RequestID) {
+				return nil
+			}
 			return fmt.Errorf("unknown desktop response")
+		}
+		select {
+		case <-p.requestDone:
+			return nil
+		default:
 		}
 		select {
 		case <-p.responseDone:
@@ -448,7 +478,15 @@ func (s *Server) desktopHandleMessage(c *desktopConnection, raw []byte) error {
 	case "upstream.error":
 		p := s.desktopPendingOf(c, in.RequestID)
 		if p == nil {
+			if s.desktopIsCancelledRequest(c, in.RequestID) {
+				return nil
+			}
 			return fmt.Errorf("unknown desktop response")
+		}
+		select {
+		case <-p.requestDone:
+			return nil
+		default:
 		}
 		p.responseMu.Lock()
 		started := p.responseStarted
@@ -481,11 +519,19 @@ func (s *Server) desktopHandleResponseChunk(c *desktopConnection, frame []byte) 
 	}
 	p := s.desktopPendingOf(c, id)
 	if p == nil {
+		if s.desktopIsCancelledRequest(c, id) {
+			return nil
+		}
 		return fmt.Errorf("unknown desktop response request")
 	}
 	seq := binary.BigEndian.Uint32(frame[16:20])
 	p.responseMu.Lock()
 	defer p.responseMu.Unlock()
+	select {
+	case <-p.requestDone:
+		return nil
+	default:
+	}
 	select {
 	case <-p.responseDone:
 		return fmt.Errorf("desktop response has already ended")
@@ -494,28 +540,27 @@ func (s *Server) desktopHandleResponseChunk(c *desktopConnection, frame []byte) 
 	if !p.responseStarted || seq != p.responseSeq || int64(len(frame)-20) > p.responseCredit {
 		return fmt.Errorf("desktop response chunk is out of order or exceeds credit")
 	}
-	q := p.responseQueue
-	if q == nil {
+	if p.responseQueue == nil {
 		return fmt.Errorf("desktop response body was not initialized")
 	}
-	select {
-	case q <- append([]byte(nil), frame[20:]...):
-		p.responseSeq++
-		p.responseCredit -= int64(len(frame) - 20)
-		return nil
-	case <-p.responseDone:
-		return fmt.Errorf("desktop response already ended")
-	case <-p.requestDone:
-		return nil
-	default:
-		return fmt.Errorf("desktop response exceeded granted flow window")
-	}
+	chunk := append([]byte(nil), frame[20:]...)
+	p.enqueueResponseChunkLocked(chunk)
+	p.responseSeq++
+	p.responseCredit -= int64(len(chunk))
+	return nil
 }
 
 func (s *Server) desktopPendingOf(c *desktopConnection, id uuid.UUID) *desktopPending {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	return c.pending[id]
+}
+
+func (s *Server) desktopIsCancelledRequest(c *desktopConnection, id uuid.UUID) bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	_, ok := c.cancelledRequests[id]
+	return ok
 }
 
 func (s *Server) desktopSendJSON(c *desktopConnection, v any) error {

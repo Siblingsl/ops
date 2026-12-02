@@ -300,16 +300,38 @@ func (s *Server) desktopUploadAndWait(ctx context.Context, c *desktopConnection,
 
 func (s *Server) desktopCancelRequest(c *desktopConnection, p *desktopPending, reason string) {
 	_ = s.desktopSendJSON(c, desktopWireMessage{Type: "request.cancel", RequestID: p.id, ErrorCode: reason})
+	c.mu.Lock()
+	if c.pending[p.id] == p {
+		delete(c.pending, p.id)
+	}
+	c.rememberCancelledRequestLocked(p.id)
+	c.mu.Unlock()
 	p.close(fmt.Errorf("desktop AI request cancelled"))
-	s.desktopRemovePending(c, p)
 }
 
 func (s *Server) desktopPumpResponse(c *desktopConnection, p *desktopPending, writer *io.PipeWriter) {
 	defer s.desktopRemovePending(c, p)
 	var total int64
+	var pendingCredit int
+	grantResponseCredit := func() {
+		for pendingCredit >= desktopChunkBytes {
+			p.responseMu.Lock()
+			p.responseCredit += int64(desktopChunkBytes)
+			p.responseMu.Unlock()
+			if err := s.desktopSendJSON(c, desktopWireMessage{Type: "response.credit", RequestID: p.id,
+				Direction: "response", Count: desktopChunkBytes}); err != nil {
+				p.responseMu.Lock()
+				p.responseCredit -= int64(desktopChunkBytes)
+				p.responseMu.Unlock()
+				break
+			}
+			pendingCredit -= desktopChunkBytes
+		}
+	}
 	for {
 		select {
 		case body := <-p.responseQueue:
+			p.refillResponseQueue()
 			total += int64(len(body))
 			if total > p.responseLimit {
 				_ = writer.CloseWithError(fmt.Errorf("desktop AI response exceeds size limit"))
@@ -320,15 +342,14 @@ func (s *Server) desktopPumpResponse(c *desktopConnection, p *desktopPending, wr
 				s.desktopCancelRequest(c, p, "response_consumer_closed")
 				return
 			}
-			p.responseMu.Lock()
-			p.responseCredit += int64(len(body))
-			p.responseMu.Unlock()
-			_ = s.desktopSendJSON(c, desktopWireMessage{Type: "response.credit", RequestID: p.id,
-				Direction: "response", Count: len(body)})
+			pendingCredit += len(body)
+			grantResponseCredit()
 		case <-p.responseDone:
 			for {
+				p.refillResponseQueue()
 				select {
 				case body := <-p.responseQueue:
+					p.refillResponseQueue()
 					total += int64(len(body))
 					if total > p.responseLimit {
 						_ = writer.CloseWithError(fmt.Errorf("desktop AI response exceeds size limit"))
@@ -337,6 +358,8 @@ func (s *Server) desktopPumpResponse(c *desktopConnection, p *desktopPending, wr
 					if _, err := writer.Write(body); err != nil {
 						return
 					}
+					pendingCredit += len(body)
+					grantResponseCredit()
 				default:
 					p.responseMu.Lock()
 					responseErr := p.responseErr
@@ -363,6 +386,11 @@ func (s *Server) desktopPumpResponse(c *desktopConnection, p *desktopPending, wr
 func (s *Server) desktopRemovePending(c *desktopConnection, p *desktopPending) {
 	c.mu.Lock()
 	if c.pending[p.id] == p {
+		select {
+		case <-p.responseDone:
+		default:
+			c.rememberCancelledRequestLocked(p.id)
+		}
 		delete(c.pending, p.id)
 	}
 	c.mu.Unlock()

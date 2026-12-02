@@ -32,6 +32,8 @@ const (
 	desktopPlatformProtocolV2      = 2
 )
 
+const desktopMaxCancelledRequests = 64
+
 type desktopRuntime struct {
 	mu            sync.Mutex
 	challenges    map[uuid.UUID]desktopChallenge
@@ -169,6 +171,9 @@ type desktopConnection struct {
 	lastHeartbeat    time.Time
 	inControlBudget  desktopControlBudget
 	outControlBudget desktopControlBudget
+
+	cancelledRequests map[uuid.UUID]struct{}
+	cancelledOrder    []uuid.UUID
 }
 
 type desktopControlBudget struct {
@@ -198,6 +203,8 @@ type desktopPending struct {
 	requestDone     chan struct{}
 	closeOnce       sync.Once
 	responseOnce    sync.Once
+
+	responseOverflow [][]byte
 }
 
 type desktopResponseStart struct {
@@ -290,4 +297,58 @@ func (p *desktopPending) endResponseWithError(err error) {
 		close(p.responseDone)
 		p.responseMu.Unlock()
 	})
+}
+
+func (c *desktopConnection) rememberCancelledRequestLocked(id uuid.UUID) {
+	if c.cancelledRequests == nil {
+		c.cancelledRequests = map[uuid.UUID]struct{}{}
+	}
+	if _, exists := c.cancelledRequests[id]; exists {
+		return
+	}
+	if len(c.cancelledOrder) >= desktopMaxCancelledRequests {
+		oldest := c.cancelledOrder[0]
+		c.cancelledOrder = c.cancelledOrder[1:]
+		delete(c.cancelledRequests, oldest)
+	}
+	c.cancelledRequests[id] = struct{}{}
+	c.cancelledOrder = append(c.cancelledOrder, id)
+}
+
+// enqueueResponseChunkLocked 在调用方持有 p.responseMu 时将响应块按 FIFO 入队。
+// 4 个 channel 槽位之外的数据进入受同一 256 KiB 字节授信约束的 overflow，
+// 避免公网突发的小 SSE 帧因槽位数而误判为超窗。
+func (p *desktopPending) enqueueResponseChunkLocked(chunk []byte) {
+	if len(p.responseOverflow) == 0 {
+		select {
+		case p.responseQueue <- chunk:
+			return
+		default:
+		}
+	}
+	if n := len(p.responseOverflow); n > 0 {
+		last := p.responseOverflow[n-1]
+		if len(last)+len(chunk) <= desktopChunkBytes {
+			p.responseOverflow[n-1] = append(last, chunk...)
+			return
+		}
+	}
+	p.responseOverflow = append(p.responseOverflow, chunk)
+}
+
+// refillResponseQueue 将 overflow 按 FIFO 顺序补入 4 槽 channel，channel 满时立即返回，
+// 调用方不能持有 p.responseMu。
+func (p *desktopPending) refillResponseQueue() {
+	p.responseMu.Lock()
+	defer p.responseMu.Unlock()
+	for len(p.responseOverflow) > 0 {
+		chunk := p.responseOverflow[0]
+		select {
+		case p.responseQueue <- chunk:
+			p.responseOverflow[0] = nil
+			p.responseOverflow = p.responseOverflow[1:]
+		default:
+			return
+		}
+	}
 }

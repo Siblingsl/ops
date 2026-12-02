@@ -579,3 +579,208 @@ func TestDesktopWriteLoopKeepsControlPriority(t *testing.T) {
 		t.Fatalf("数据帧应随后发送，实际 kind=%v data=%s", kind, data)
 	}
 }
+
+func TestDesktopResponseChunkBurstWithinByteCreditPreservesOrder(t *testing.T) {
+	s := &Server{now: time.Now}
+	requestID := uuid.New()
+	p := &desktopPending{
+		id: requestID, responseStarted: true, responseSeq: 0,
+		responseQueue:  make(chan []byte, desktopInflightChunks),
+		responseDone:   make(chan struct{}),
+		requestDone:    make(chan struct{}),
+		responseCredit: int64(desktopInflightChunks * desktopChunkBytes),
+		responseLimit:  1 << 20,
+	}
+	c := &desktopConnection{
+		control: make(chan desktopFrame, 4), done: make(chan struct{}),
+		pending: map[uuid.UUID]*desktopPending{requestID: p},
+	}
+
+	var want bytes.Buffer
+	for i := 0; i < 16; i++ {
+		body := bytes.Repeat([]byte{byte('a' + i)}, 120)
+		want.Write(body)
+		if err := s.desktopHandleResponseChunk(c, desktopResponseChunk(requestID, uint32(i), body)); err != nil {
+			t.Fatalf("第 %d 个 120B 小分块在 256KiB 授信内应被接收，实际失败：%v", i, err)
+		}
+	}
+	if err := s.desktopHandleMessage(c, []byte(`{"type":"upstream.end","request_id":"`+requestID.String()+`"}`)); err != nil {
+		t.Fatalf("尾帧 upstream.end 应被接受：%v", err)
+	}
+
+	reader, writer := io.Pipe()
+	p.response = writer
+	pumpDone := make(chan struct{})
+	go func() {
+		s.desktopPumpResponse(c, p, writer)
+		close(pumpDone)
+	}()
+	got, err := io.ReadAll(reader)
+	if err != nil {
+		t.Fatalf("读取保序响应失败：%v", err)
+	}
+	if !bytes.Equal(got, want.Bytes()) {
+		t.Fatalf("小分块突发后响应顺序或字节内容被破坏：got=%d want=%d", len(got), want.Len())
+	}
+	select {
+	case <-pumpDone:
+	case <-time.After(time.Second):
+		t.Fatal("响应泵未在 upstream.end 后结束")
+	}
+
+	t.Run("exceeding remaining byte credit is rejected", func(t *testing.T) {
+		p2 := &desktopPending{
+			id: uuid.New(), responseStarted: true,
+			responseQueue:  make(chan []byte, desktopInflightChunks),
+			responseDone:   make(chan struct{}),
+			requestDone:    make(chan struct{}),
+			responseCredit: 4,
+			responseLimit:  1 << 20,
+		}
+		c2 := &desktopConnection{
+			control: make(chan desktopFrame, 4), done: make(chan struct{}),
+			pending: map[uuid.UUID]*desktopPending{p2.id: p2},
+		}
+		if err := s.desktopHandleResponseChunk(c2, desktopResponseChunk(p2.id, 0, []byte("12345"))); err == nil {
+			t.Fatal("超过剩余 responseCredit 的分块必须被拒绝")
+		}
+	})
+}
+
+func TestDesktopCancelledRequestAbsorbsLateClientFrames(t *testing.T) {
+	s, c, p := newDesktopCancellationTestState()
+	p.responseStarted = true
+	reader, writer := io.Pipe()
+	p.response = writer
+	p.responseQueue <- []byte("upstream response")
+	if err := reader.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s.desktopPumpResponse(c, p, writer)
+	assertDesktopCancelFrame(t, c, "response_consumer_closed")
+
+	if err := s.desktopHandleResponseChunk(c, desktopResponseChunk(p.id, 0, []byte("late chunk"))); err != nil {
+		t.Fatalf("取消后的在途响应分块不得杀断连接：%v", err)
+	}
+	for _, raw := range []string{
+		`{"type":"upstream.end","request_id":"` + p.id.String() + `"}`,
+		`{"type":"upstream.error","request_id":"` + p.id.String() + `","error_code":"upstream_stream_failed"}`,
+		`{"type":"credit","request_id":"` + p.id.String() + `","direction":"request","count":65536}`,
+		`{"type":"upstream.headers","request_id":"` + p.id.String() + `","status":200,"content_type":"text/event-stream"}`,
+		`{"type":"request.error","request_id":"` + p.id.String() + `","error_code":"offline"}`,
+	} {
+		if err := s.desktopHandleMessage(c, []byte(raw)); err != nil {
+			t.Fatalf("取消后的在途控制帧 %s 不得杀断连接：%v", raw, err)
+		}
+	}
+
+	unknown := uuid.New()
+	if err := s.desktopHandleResponseChunk(c, desktopResponseChunk(unknown, 0, []byte("forged"))); err == nil {
+		t.Fatal("从未开启过的未知响应 request_id 必须继续报错")
+	}
+	for _, raw := range []string{
+		`{"type":"upstream.end","request_id":"` + unknown.String() + `"}`,
+		`{"type":"credit","request_id":"` + unknown.String() + `","direction":"request","count":65536}`,
+		`{"type":"upstream.headers","request_id":"` + unknown.String() + `","status":200,"content_type":"text/event-stream"}`,
+		`{"type":"request.error","request_id":"` + unknown.String() + `","error_code":"offline"}`,
+	} {
+		if err := s.desktopHandleMessage(c, []byte(raw)); err == nil {
+			t.Fatalf("未知控制帧 %s 必须继续报错", raw)
+		}
+	}
+
+	c.mu.Lock()
+	for i := 0; i < desktopMaxCancelledRequests+6; i++ {
+		c.rememberCancelledRequestLocked(uuid.New())
+	}
+	if len(c.cancelledRequests) != desktopMaxCancelledRequests {
+		c.mu.Unlock()
+		t.Fatalf("cancelledRequests 容量=%d，期望=%d", len(c.cancelledRequests), desktopMaxCancelledRequests)
+	}
+	if _, ok := c.cancelledRequests[p.id]; ok {
+		c.mu.Unlock()
+		t.Fatal("cancelledRequests 超过 64 条后未按 FIFO 淘汰最早的请求")
+	}
+	c.mu.Unlock()
+}
+
+func TestDesktopResponseCreditCoalescesSmallChunks(t *testing.T) {
+	s := &Server{now: time.Now}
+	requestID := uuid.New()
+	p := &desktopPending{
+		id: requestID, responseStarted: true,
+		responseQueue:  make(chan []byte, desktopInflightChunks),
+		responseDone:   make(chan struct{}),
+		requestDone:    make(chan struct{}),
+		responseCredit: int64(desktopInflightChunks * desktopChunkBytes),
+		responseLimit:  1 << 20,
+	}
+	c := &desktopConnection{
+		control: make(chan desktopFrame, 64), done: make(chan struct{}),
+		pending: map[uuid.UUID]*desktopPending{requestID: p},
+	}
+	reader, writer := io.Pipe()
+	p.response = writer
+	readDone := make(chan []byte, 1)
+	go func() {
+		body, _ := io.ReadAll(reader)
+		readDone <- body
+	}()
+	pumpDone := make(chan struct{})
+	go func() {
+		s.desktopPumpResponse(c, p, writer)
+		close(pumpDone)
+	}()
+
+	chunk := bytes.Repeat([]byte{'x'}, 512)
+	for i := 0; i < 200; i++ {
+		p.responseQueue <- chunk
+	}
+	p.endResponse()
+	select {
+	case <-pumpDone:
+	case <-time.After(2 * time.Second):
+		t.Fatal("响应泵未结束")
+	}
+	body := <-readDone
+	if len(body) != 200*len(chunk) {
+		t.Fatalf("响应泵输出字节数=%d，期望=%d", len(body), 200*len(chunk))
+	}
+	if got := len(c.control); got != 1 {
+		t.Fatalf("100KiB 小分块应只合并为 1 条 response.credit，实际=%d", got)
+	}
+	frame := <-c.control
+	var credit desktopWireMessage
+	if err := json.Unmarshal(frame.data, &credit); err != nil {
+		t.Fatal(err)
+	}
+	if credit.Type != "response.credit" || credit.Count != desktopChunkBytes {
+		t.Fatalf("合并后的 response.credit 不匹配：%#v", credit)
+	}
+
+	t.Run("control queue full rolls back response credit", func(t *testing.T) {
+		p2 := &desktopPending{
+			id: uuid.New(), responseStarted: true,
+			responseQueue: make(chan []byte, desktopInflightChunks),
+			responseDone:  make(chan struct{}), requestDone: make(chan struct{}),
+			responseLimit: 1 << 20,
+		}
+		c2 := &desktopConnection{
+			control: make(chan desktopFrame, 1), done: make(chan struct{}),
+			pending: map[uuid.UUID]*desktopPending{p2.id: p2},
+		}
+		c2.control <- desktopFrame{kind: websocket.MessageText, data: []byte(`{"type":"channel.heartbeat_ack"}`)}
+		reader2, writer2 := io.Pipe()
+		p2.response = writer2
+		p2.responseQueue <- bytes.Repeat([]byte{'z'}, desktopChunkBytes)
+		p2.endResponse()
+		go func() { _, _ = io.Copy(io.Discard, reader2) }()
+		s.desktopPumpResponse(c2, p2, writer2)
+		p2.responseMu.Lock()
+		credit := p2.responseCredit
+		p2.responseMu.Unlock()
+		if credit != 0 {
+			t.Fatalf("控制队列满时 responseCredit 未回滚，实际=%d", credit)
+		}
+	})
+}
