@@ -1,0 +1,1888 @@
+{
+  "generated_at": "2026-12-02T11:34:44+08:00",
+  "scope": "RC-19 线上生产补跑与闭环：XHS 精确 T1/T7 回填、day_offset=8 实采保留、公众号样本接受、粉丝 2/2、脱敏归档；T1/T7 手工快照的单位元数据未知限制如实披露",
+  "environment": {
+    "api_base": "https://ops-api.88813888.xyz",
+    "mode": "production_readonly_api_projection",
+    "desktop": "OPS Desktop app-0.1.0 packaged (default user data, CDP 9333)",
+    "workspace_ref": "workspace-50ca42",
+    "other_workspace_ref": "workspace-ca5cc8",
+    "xhs_account_ref": "xhs-account-9dae8f",
+    "wechat_account_ref": "wechat-account-9354de"
+  },
+  "workspace_inventory": {
+    "conclusion": "《工位上的松弛感》只存在于 workspace-50ca42 的平台镜像；workspace-ca5cc8 仅有公众号账号，无作品、无平台镜像、无粉丝数据。",
+    "workspaces": [
+      {
+        "ref": "workspace-50ca42",
+        "xhs": {
+          "account_ref": "xhs-account-9dae8f",
+          "mirror_count": 2
+        },
+        "wechat": {
+          "account_ref": "wechat-account-9354de"
+        }
+      },
+      {
+        "ref": "workspace-ca5cc8",
+        "xhs": null,
+        "wechat": {
+          "account_ref": "wechat-account-ca5cc8",
+          "works": 0,
+          "mirrors": 0
+        }
+      }
+    ]
+  },
+  "work": {
+    "id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+    "title": "工位上的松弛感",
+    "status": "published",
+    "content_format": "image_note",
+    "platform": "xhs",
+    "published_at": "2026-11-24T12:33:00+08:00",
+    "external_id": "6b05138a000000002b010011",
+    "platform_binding_source": "user_link",
+    "metric_binding_revision": 2,
+    "metric_binding_confirmed_at": "2026-12-02T10:10:16.092032+08:00",
+    "locked": true,
+    "published_url_redacted": "https://www.xiaohongshu.com/explore/6b05138a000000002b010011"
+  },
+  "platform_mirror": {
+    "id": "a5e154f4-49fc-461e-9a6b-06d61147d9dc",
+    "external_id": "6b05138a000000002b010011",
+    "is_bound": true,
+    "bindings": [
+      {
+        "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+        "binding_revision": 2,
+        "publish_revision": 2,
+        "published_at": "2026-11-24T12:33:00+08:00",
+        "status": "published"
+      }
+    ],
+    "published_at": "2026-11-24T12:33:00+08:00",
+    "remote_status": "published",
+    "content_state": "complete",
+    "field_coverage": {
+      "author_display": "unknown",
+      "body_structure": "unknown",
+      "body_text": "present",
+      "cover_ref": "unknown",
+      "media_refs": "unknown",
+      "remote_updated_at": "unknown",
+      "summary": "unknown",
+      "tags": "unknown",
+      "title": "present",
+      "topics": "unknown"
+    },
+    "prior_observation": {
+      "as_of_at": "2026-11-27T16:37:58.955+08:00",
+      "values": {
+        "views": 93,
+        "likes": 4,
+        "favorites": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      "quality_state": "needs_confirmation",
+      "source": "xhs_browser"
+    }
+  },
+  "platform_backend_snapshot": {
+    "source": "xiaohongshu creator platform: note-manager / data-analysis / note-detail",
+    "observed_at": "2026-12-02T10:12:00+08:00",
+    "data_updated_at": "2026-12-02T00:00:00+08:00",
+    "note_title": "工位上的松弛感",
+    "note_published_at": "2026-11-24T12:33:00+08:00",
+    "metrics": {
+      "exposure": 1198,
+      "reads": 101,
+      "ctr": 0.081,
+      "likes": 4,
+      "comments": 0,
+      "favorites": 2,
+      "follows_gained": 0,
+      "shares": 0,
+      "avg_view_seconds": 6
+    },
+    "fans": {
+      "total": 37,
+      "new": 0,
+      "lost": 0,
+      "observed_at": "2026-12-02T10:17:00+08:00",
+      "chart_period": "2026-11-24..2026-11-30",
+      "chart_last_total": 37
+    }
+  },
+  "desktop_ui_snapshot": {
+    "review_board_heading": "作品数据 · 发布后第 7 天",
+    "board_row": {
+      "title": "工位上的松弛感",
+      "status": "published",
+      "published_at": "2026-11-24T12:33:00+08:00",
+      "record_cell": "手动录入按第 7 天",
+      "reads": 100,
+      "favorites": 2,
+      "shares": 0,
+      "points": 3,
+      "nodes": [
+        1,
+        7
+      ]
+    },
+    "top_stats": {
+      "label": "近 7 天阅读 / 收藏 / 分享",
+      "values": [
+        100,
+        2,
+        0
+      ],
+      "followers_net": 0
+    },
+    "cards": {
+      "T1": {
+        "snapshot_id": "ed894615-f48d-4581-a202-bb3fde445828",
+        "captured_at": "2026-11-25T12:33:00+08:00",
+        "quality_text": "正式质量快照 1 条",
+        "read_unit": "未知",
+        "share_unit": "未知",
+        "rates_display": "—"
+      },
+      "T7": {
+        "snapshot_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+        "captured_at": "2026-12-01T23:59:00+08:00",
+        "quality_text": "正式质量快照 1 条",
+        "read_unit": "未知",
+        "share_unit": "未知",
+        "rates_display": "—"
+      }
+    },
+    "peer_node7": {
+      "heading": "第 7 天",
+      "tag": "样本不足，仅供参考",
+      "node_exact": true,
+      "reads": 100,
+      "median": null,
+      "interaction_rate_pct": 6,
+      "follows_gained": 0,
+      "peers_count": 0,
+      "notice": "同账号同平台同形态没有更早的同节点作品，先积累样本。"
+    },
+    "followers_card": {
+      "total": 38,
+      "covered_platforms": 2,
+      "total_platforms": 2,
+      "missing_platforms": [],
+      "xhs_latest": {
+        "date": "2026-11-30",
+        "total": 37,
+        "source": "manual",
+        "collected_at": "2026-12-02T10:18:18.866555+08:00"
+      },
+      "wechat_latest": {
+        "date": "2026-12-01",
+        "total": 1,
+        "source": "manual",
+        "collected_at": "2026-12-02T10:50:45.326219+08:00"
+      }
+    },
+    "wechat_work": {
+      "work_row": {
+        "title": "年龄越大越会发现，最终能让你踏实的，不是存了多少钱，是每天有个固定的事做",
+        "reads": 0,
+        "favorites": null,
+        "shares": 0,
+        "record_label": "手动录入按第 144 天",
+        "points": 1,
+        "nodes": [
+          30
+        ]
+      },
+      "record_card": {
+        "label": "发布后第 144 天 今天 10:48 手动录入",
+        "values": {
+          "reads": 0,
+          "likes": 0,
+          "wows": 0,
+          "shares": 0,
+          "comments": 0,
+          "follows_gained": 0
+        },
+        "note": "公众号文章详情页（发表后30天统计，页面数据更新至2026/08/10）：阅读0/点赞0/在看0/分享0/留言0/新增关注0；2026-12-02 10:48 手工抄录；非7天节点，如实记录30天累计真实0，不用于7天节点判定。"
+      }
+    }
+  },
+  "production_api_projection": {
+    "metrics": [
+      {
+        "id": "ed894615-f48d-4581-a202-bb3fde445828",
+        "captured_at": "2026-11-25T12:33:00+08:00",
+        "reads": 86,
+        "likes": 2,
+        "favorites": 1,
+        "comments": 0,
+        "shares": 0,
+        "follows_gained": 0,
+        "impressions": null,
+        "source": "manual",
+        "day_offset": 1,
+        "quality_state": "approved",
+        "read_unit": "unknown",
+        "share_unit": "unknown",
+        "note": "来源：小红书官方导出按小时明细（11-25 00/03/11/14/16 各1次观看，合计5）回算 2026-11-25 12:33；非当时实时观测；2026-12-02 补录。曝光未按小时拆分，不写。",
+        "revision": 1
+      },
+      {
+        "id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+        "captured_at": "2026-12-01T23:59:00+08:00",
+        "reads": 100,
+        "likes": 4,
+        "favorites": 2,
+        "comments": 0,
+        "shares": 0,
+        "follows_gained": 0,
+        "impressions": null,
+        "source": "manual",
+        "day_offset": 7,
+        "quality_state": "approved",
+        "read_unit": "unknown",
+        "share_unit": "unknown",
+        "note": "来源：小红书官方导出按天明细（数据更新至2026-12-02 00:00）累计至2026-12-01 23:59；非当时实时观测；2026-12-02 补录。曝光1198仅在平台导出，OPS表单无曝光字段，不写。",
+        "revision": 1
+      },
+      {
+        "id": "5a2ef3a4-88d5-4f01-b015-9ab143a63bdf",
+        "captured_at": "2026-12-02T10:15:00+08:00",
+        "reads": 101,
+        "likes": 4,
+        "favorites": 2,
+        "comments": 0,
+        "shares": 0,
+        "follows_gained": 0,
+        "impressions": null,
+        "source": "manual",
+        "day_offset": 8,
+        "quality_state": "approved",
+        "read_unit": "unknown",
+        "share_unit": "unknown",
+        "note": "",
+        "revision": 1
+      }
+    ],
+    "board": [
+      {
+        "id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+        "title": "工位上的松弛感",
+        "status": "published",
+        "published_at": "2026-11-24T12:33:00+08:00",
+        "d7": {
+          "id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+          "captured_at": "2026-12-01T23:59:00+08:00",
+          "reads": 100,
+          "likes": 4,
+          "favorites": 2,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0,
+          "impressions": null,
+          "source": "manual",
+          "day_offset": 7,
+          "quality_state": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown",
+          "note": "来源：小红书官方导出按天明细（数据更新至2026-12-02 00:00）累计至2026-12-01 23:59；非当时实时观测；2026-12-02 补录。曝光1198仅在平台导出，OPS表单无曝光字段，不写。",
+          "revision": 1
+        },
+        "nodes": [
+          1,
+          7
+        ],
+        "points": 3
+      }
+    ],
+    "windows": {
+      "T1": {
+        "target_at": "2026-11-25T12:33:00+08:00",
+        "range": {
+          "from": "2026-11-25T06:33:00+08:00",
+          "to": "2026-11-25T18:33:00+08:00"
+        },
+        "metric_ref": {
+          "metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+          "revision": 1,
+          "source": "manual",
+          "captured_at": "2026-11-25T12:33:00+08:00",
+          "quality": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown"
+        },
+        "coverage": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        },
+        "missing_reasons": [
+          "read_unit_unknown",
+          "share_unit_incompatible"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown",
+              "share_unit_incompatible"
+            ]
+          }
+        }
+      },
+      "T3": {
+        "target_at": "2026-11-27T12:33:00+08:00",
+        "range": {
+          "from": "2026-11-27T00:33:00+08:00",
+          "to": "2026-11-28T00:33:00+08:00"
+        },
+        "metric_ref": null,
+        "coverage": {
+          "retained_snapshots": 0,
+          "formal_snapshots": 0
+        },
+        "missing_reasons": [
+          "missing_metric"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          }
+        }
+      },
+      "T7": {
+        "target_at": "2026-12-01T12:33:00+08:00",
+        "range": {
+          "from": "2026-12-01T00:33:00+08:00",
+          "to": "2026-12-02T00:33:00+08:00"
+        },
+        "metric_ref": {
+          "metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+          "revision": 1,
+          "source": "manual",
+          "captured_at": "2026-12-01T23:59:00+08:00",
+          "quality": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown"
+        },
+        "coverage": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        },
+        "missing_reasons": [
+          "read_unit_unknown",
+          "share_unit_incompatible"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown",
+              "share_unit_incompatible"
+            ]
+          }
+        }
+      },
+      "T30": {
+        "target_at": "2026-12-24T12:33:00+08:00",
+        "range": {
+          "from": "2026-12-23T12:33:00+08:00",
+          "to": "2026-12-25T12:33:00+08:00"
+        },
+        "metric_ref": null,
+        "coverage": {
+          "retained_snapshots": 0,
+          "formal_snapshots": 0
+        },
+        "missing_reasons": [
+          "missing_metric"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "missing_metric"
+            ]
+          }
+        }
+      }
+    },
+    "sampling": {
+      "coverage": {
+        "T1": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        },
+        "T3": {
+          "retained_snapshots": 0,
+          "formal_snapshots": 0
+        },
+        "T30": {
+          "retained_snapshots": 0,
+          "formal_snapshots": 0
+        },
+        "T7": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        }
+      },
+      "mode": "retained_snapshots",
+      "retained_snapshot_count": 3
+    },
+    "publication_basis": {
+      "publish_revision": 2,
+      "published_at": "2026-11-24T12:33:00+08:00",
+      "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff"
+    },
+    "peer_compare_node7": {
+      "node": 7,
+      "node_exact": true,
+      "notice": "同账号同平台同形态没有更早的同节点作品，先积累样本。",
+      "metrics": [
+        {
+          "key": "reads",
+          "label": "阅读",
+          "unit": "count",
+          "current": 100,
+          "median": null,
+          "delta": null,
+          "delta_pct": null,
+          "compare_label": "样本不足，仅供参考",
+          "sample_size": 0,
+          "sample_sufficient": false
+        },
+        {
+          "key": "impressions",
+          "label": "曝光",
+          "unit": "count",
+          "current": null,
+          "median": null,
+          "delta": null,
+          "delta_pct": null,
+          "compare_label": "该节点未采集",
+          "sample_size": 0,
+          "sample_sufficient": false
+        },
+        {
+          "key": "interaction_rate",
+          "label": "互动率",
+          "unit": "percent",
+          "current": 6,
+          "median": null,
+          "delta": null,
+          "delta_pct": null,
+          "compare_label": "样本不足，仅供参考",
+          "sample_size": 0,
+          "sample_sufficient": false
+        },
+        {
+          "key": "follows_gained",
+          "label": "涨粉",
+          "unit": "count",
+          "current": 0,
+          "median": null,
+          "delta": null,
+          "delta_pct": null,
+          "compare_label": "样本不足，仅供参考",
+          "sample_size": 0,
+          "sample_sufficient": false
+        }
+      ],
+      "peers": [],
+      "sample_size": 0,
+      "sample_sufficient": false
+    },
+    "followers": {
+      "record": [
+        {
+          "date": "2026-11-30",
+          "source": "manual",
+          "new_follow": 0,
+          "cancel_follow": 0,
+          "net": 0,
+          "cumulate": 37,
+          "collected_at": "2026-12-02T10:18:18.866555+08:00"
+        }
+      ],
+      "coverage": {
+        "from": "2026-11-24",
+        "to": "2026-12-02",
+        "missing": [
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-12-01",
+          "2026-12-02"
+        ]
+      },
+      "summary": {
+        "total": 37,
+        "covered_platforms": 1,
+        "total_platforms": 2,
+        "missing_platforms": [
+          "wechat_mp"
+        ],
+        "xhs_latest": 37,
+        "wechat_latest": null
+      }
+    },
+    "ai_status": {
+      "image_route": false,
+      "ready": true,
+      "tokens_today": 0,
+      "vision_route": false
+    },
+    "wechat_work": {
+      "work": {
+        "id": "f59fbad0-e46b-4b1e-804b-0a85369afef5",
+        "title": "年龄越大越会发现，最终能让你踏实的，不是存了多少钱，是每天有个固定的事做",
+        "status": "published",
+        "platform": "wechat_mp",
+        "content_format": "long_article",
+        "published_at": "2026-07-11T00:00:00+08:00",
+        "external_id": null,
+        "locked": true
+      },
+      "metrics": [
+        {
+          "id": "1777373a-4dee-4d1c-8c9a-a34dfebbe4c5",
+          "captured_at": "2026-12-02T10:48:00+08:00",
+          "reads": 0,
+          "likes": 0,
+          "wows": 0,
+          "favorites": null,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0,
+          "impressions": null,
+          "source": "manual",
+          "day_offset": 144,
+          "quality_state": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown",
+          "note": "公众号文章详情页（发表后30天统计，页面数据更新至2026/08/10）：阅读0/点赞0/在看0/分享0/留言0/新增关注0；2026-12-02 10:48 手工抄录；非7天节点，如实记录30天累计真实0，不用于7天节点判定。",
+          "revision": 2
+        }
+      ],
+      "board": [
+        {
+          "id": "f59fbad0-e46b-4b1e-804b-0a85369afef5",
+          "title": "年龄越大越会发现，最终能让你踏实的，不是存了多少钱，是每天有个固定的事做",
+          "status": "published",
+          "published_at": "2026-07-11T00:00:00+08:00",
+          "d30": {
+            "id": "1777373a-4dee-4d1c-8c9a-a34dfebbe4c5",
+            "captured_at": "2026-12-02T10:48:00+08:00",
+            "reads": 0,
+            "likes": 0,
+            "wows": 0,
+            "favorites": null,
+            "comments": 0,
+            "shares": 0,
+            "follows_gained": 0,
+            "impressions": null,
+            "source": "manual",
+            "day_offset": 144,
+            "quality_state": "approved",
+            "read_unit": "unknown",
+            "share_unit": "unknown",
+            "note": "公众号文章详情页（发表后30天统计，页面数据更新至2026/08/10）：阅读0/点赞0/在看0/分享0/留言0/新增关注0；2026-12-02 10:48 手工抄录；非7天节点，如实记录30天累计真实0，不用于7天节点判定。"
+          },
+          "nodes": [
+            30
+          ],
+          "points": 1
+        }
+      ],
+      "windows": {
+        "publication_basis": {
+          "publish_revision": 2,
+          "published_at": "2026-07-11T00:00:00+08:00",
+          "work_id": "f59fbad0-e46b-4b1e-804b-0a85369afef5"
+        },
+        "sampling": {
+          "coverage": {
+            "T1": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            },
+            "T3": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            },
+            "T30": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            },
+            "T7": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            }
+          },
+          "mode": "retained_snapshots",
+          "retained_snapshot_count": 1
+        },
+        "windows": [
+          {
+            "window": "T1",
+            "target_at": "2026-07-12T00:00:00+08:00",
+            "range": {
+              "from": "2026-07-11T18:00:00+08:00",
+              "to": "2026-07-12T06:00:00+08:00"
+            },
+            "metric_ref": null,
+            "ratios": {
+              "favorite_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "follow_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "interaction_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              }
+            },
+            "missing_reasons": [
+              "missing_metric"
+            ],
+            "baseline": {
+              "favorite_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "follow_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "interaction_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              }
+            },
+            "coverage": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            }
+          },
+          {
+            "window": "T3",
+            "target_at": "2026-07-14T00:00:00+08:00",
+            "range": {
+              "from": "2026-07-13T12:00:00+08:00",
+              "to": "2026-07-14T12:00:00+08:00"
+            },
+            "metric_ref": null,
+            "ratios": {
+              "favorite_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "follow_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "interaction_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              }
+            },
+            "missing_reasons": [
+              "missing_metric"
+            ],
+            "baseline": {
+              "favorite_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "follow_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "interaction_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              }
+            },
+            "coverage": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            }
+          },
+          {
+            "window": "T7",
+            "target_at": "2026-07-18T00:00:00+08:00",
+            "range": {
+              "from": "2026-07-17T12:00:00+08:00",
+              "to": "2026-07-18T12:00:00+08:00"
+            },
+            "metric_ref": null,
+            "ratios": {
+              "favorite_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "follow_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "interaction_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              }
+            },
+            "missing_reasons": [
+              "missing_metric"
+            ],
+            "baseline": {
+              "favorite_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "follow_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "interaction_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              }
+            },
+            "coverage": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            }
+          },
+          {
+            "window": "T30",
+            "target_at": "2026-08-10T00:00:00+08:00",
+            "range": {
+              "from": "2026-08-09T00:00:00+08:00",
+              "to": "2026-08-11T00:00:00+08:00"
+            },
+            "metric_ref": null,
+            "ratios": {
+              "favorite_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "follow_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              "interaction_rate": {
+                "value": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              }
+            },
+            "missing_reasons": [
+              "missing_metric"
+            ],
+            "baseline": {
+              "favorite_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "follow_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              },
+              "interaction_rate": {
+                "median": null,
+                "sample_size": 0,
+                "excluded_count": 0,
+                "samples": null
+              }
+            },
+            "coverage": {
+              "retained_snapshots": 0,
+              "formal_snapshots": 0
+            }
+          }
+        ]
+      },
+      "peer": {
+        "work_id": "f59fbad0-e46b-4b1e-804b-0a85369afef5",
+        "nodes": [
+          {
+            "node": 1,
+            "node_exact": false,
+            "published_at": "2026-07-11T00:00:00+08:00",
+            "sample_size": 0,
+            "sample_sufficient": false,
+            "metrics": [
+              {
+                "key": "reads",
+                "label": "阅读",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "impressions",
+                "label": "曝光",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "interaction_rate",
+                "label": "互动率",
+                "unit": "percent",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "follows_gained",
+                "label": "涨粉",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              }
+            ],
+            "peers": [],
+            "notice": "第 1 天节点未采集，不用 0 补；可以先录入这一天的数据。",
+            "limitations": [
+              "只对比同一账号、同一平台、同一内容形态、发布时间更早且该节点有 approved 数据的最近 5 篇。",
+              "互动率 =（点赞 + 在看 + 收藏 + 评论 + 分享）/ 阅读 × 100%；阅读缺失或为 0 时为空。",
+              "中位数按同批作品逐项去除 NULL 后计算；缺失指标不补 0，也不参与中位数。",
+              "当前指标结构没有完读/观看完成率字段，该维度不展示，不用 0 冒充。"
+            ]
+          },
+          {
+            "node": 3,
+            "node_exact": false,
+            "published_at": "2026-07-11T00:00:00+08:00",
+            "sample_size": 0,
+            "sample_sufficient": false,
+            "metrics": [
+              {
+                "key": "reads",
+                "label": "阅读",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "impressions",
+                "label": "曝光",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "interaction_rate",
+                "label": "互动率",
+                "unit": "percent",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "follows_gained",
+                "label": "涨粉",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              }
+            ],
+            "peers": [],
+            "notice": "第 3 天节点未采集，不用 0 补；可以先录入这一天的数据。",
+            "limitations": [
+              "只对比同一账号、同一平台、同一内容形态、发布时间更早且该节点有 approved 数据的最近 5 篇。",
+              "互动率 =（点赞 + 在看 + 收藏 + 评论 + 分享）/ 阅读 × 100%；阅读缺失或为 0 时为空。",
+              "中位数按同批作品逐项去除 NULL 后计算；缺失指标不补 0，也不参与中位数。",
+              "当前指标结构没有完读/观看完成率字段，该维度不展示，不用 0 冒充。"
+            ]
+          },
+          {
+            "node": 7,
+            "node_exact": false,
+            "published_at": "2026-07-11T00:00:00+08:00",
+            "sample_size": 0,
+            "sample_sufficient": false,
+            "metrics": [
+              {
+                "key": "reads",
+                "label": "阅读",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "impressions",
+                "label": "曝光",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "interaction_rate",
+                "label": "互动率",
+                "unit": "percent",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "follows_gained",
+                "label": "涨粉",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              }
+            ],
+            "peers": [],
+            "notice": "第 7 天节点未采集，不用 0 补；可以先录入这一天的数据。",
+            "limitations": [
+              "只对比同一账号、同一平台、同一内容形态、发布时间更早且该节点有 approved 数据的最近 5 篇。",
+              "互动率 =（点赞 + 在看 + 收藏 + 评论 + 分享）/ 阅读 × 100%；阅读缺失或为 0 时为空。",
+              "中位数按同批作品逐项去除 NULL 后计算；缺失指标不补 0，也不参与中位数。",
+              "当前指标结构没有完读/观看完成率字段，该维度不展示，不用 0 冒充。"
+            ]
+          },
+          {
+            "node": 30,
+            "node_exact": false,
+            "published_at": "2026-07-11T00:00:00+08:00",
+            "sample_size": 0,
+            "sample_sufficient": false,
+            "metrics": [
+              {
+                "key": "reads",
+                "label": "阅读",
+                "unit": "count",
+                "current": 0,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "样本不足，仅供参考",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "impressions",
+                "label": "曝光",
+                "unit": "count",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "interaction_rate",
+                "label": "互动率",
+                "unit": "percent",
+                "current": null,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "该节点未采集",
+                "sample_size": 0,
+                "sample_sufficient": false
+              },
+              {
+                "key": "follows_gained",
+                "label": "涨粉",
+                "unit": "count",
+                "current": 0,
+                "median": null,
+                "delta": null,
+                "delta_pct": null,
+                "compare_label": "样本不足，仅供参考",
+                "sample_size": 0,
+                "sample_sufficient": false
+              }
+            ],
+            "peers": [],
+            "notice": "非精确节点：本篇取第 144 天记录进入第 30 天节点。",
+            "limitations": [
+              "只对比同一账号、同一平台、同一内容形态、发布时间更早且该节点有 approved 数据的最近 5 篇。",
+              "互动率 =（点赞 + 在看 + 收藏 + 评论 + 分享）/ 阅读 × 100%；阅读缺失或为 0 时为空。",
+              "中位数按同批作品逐项去除 NULL 后计算；缺失指标不补 0，也不参与中位数。",
+              "当前指标结构没有完读/观看完成率字段，该维度不展示，不用 0 冒充。"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cross_check": {
+    "platform_vs_desktop_vs_api": [
+      {
+        "metric": "reads",
+        "platform": 101,
+        "desktop": 101,
+        "api": 101,
+        "match": true
+      },
+      {
+        "metric": "likes",
+        "platform": 4,
+        "desktop": 4,
+        "api": 4,
+        "match": true
+      },
+      {
+        "metric": "favorites",
+        "platform": 2,
+        "desktop": 2,
+        "api": 2,
+        "match": true
+      },
+      {
+        "metric": "comments",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "shares",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "follows_gained",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      }
+    ],
+    "all_six_match": true,
+    "exposure": {
+      "platform": 1198,
+      "desktop": null,
+      "api": null,
+      "reason": "小红书手工录入表单无曝光字段，未写入 OPS；平台截图保留 1198 作为后台口径"
+    },
+    "wechat_metrics": [
+      {
+        "metric": "reads",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "likes",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "wows",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "comments",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "shares",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      },
+      {
+        "metric": "follows_gained",
+        "platform": 0,
+        "desktop": 0,
+        "api": 0,
+        "match": true
+      }
+    ],
+    "wechat_all_six_match": true,
+    "xhs_exact_nodes": [
+      {
+        "node": "T1",
+        "platform_export": {
+          "reads": 86,
+          "likes": 2,
+          "favorites": 1,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0
+        },
+        "api_snapshot": {
+          "reads": 86,
+          "likes": 2,
+          "favorites": 1,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0
+        },
+        "captured_at": "2026-11-25T12:33:00+08:00",
+        "day_offset": 1,
+        "match": true
+      },
+      {
+        "node": "T7",
+        "platform_export": {
+          "reads": 100,
+          "likes": 4,
+          "favorites": 2,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0
+        },
+        "api_snapshot": {
+          "reads": 100,
+          "likes": 4,
+          "favorites": 2,
+          "comments": 0,
+          "shares": 0,
+          "follows_gained": 0
+        },
+        "captured_at": "2026-12-01T23:59:00+08:00",
+        "day_offset": 7,
+        "match": true
+      }
+    ],
+    "desktop_top": {
+      "reads": 100,
+      "favorites": 2,
+      "shares": 0,
+      "followers_net": 0
+    },
+    "desktop_peer_node7": {
+      "node_exact": true,
+      "reads": 100,
+      "interaction_rate_pct": 6,
+      "follows_gained": 0
+    }
+  },
+  "objective_boundaries": {
+    "status": "closed_with_disclosed_limits",
+    "exact_t1": {
+      "captured_at": "2026-11-25T12:33:00+08:00",
+      "day_offset": 1,
+      "target_at": "2026-11-25T12:33:00+08:00",
+      "reads": 86,
+      "likes": 2,
+      "favorites": 1,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "exact_t7": {
+      "captured_at": "2026-12-01T23:59:00+08:00",
+      "day_offset": 7,
+      "target_at": "2026-12-01T12:33:00+08:00",
+      "reads": 100,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "day8_retained": {
+      "captured_at": "2026-12-02T10:15:00+08:00",
+      "day_offset": 8,
+      "reads": 101,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "t1_t7_windows": {
+      "T1": {
+        "target_at": "2026-11-25T12:33:00+08:00",
+        "range": {
+          "from": "2026-11-25T06:33:00+08:00",
+          "to": "2026-11-25T18:33:00+08:00"
+        },
+        "metric_ref": {
+          "metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+          "revision": 1,
+          "source": "manual",
+          "captured_at": "2026-11-25T12:33:00+08:00",
+          "quality": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown"
+        },
+        "coverage": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        },
+        "missing_reasons": [
+          "read_unit_unknown",
+          "share_unit_incompatible"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown",
+              "share_unit_incompatible"
+            ]
+          }
+        }
+      },
+      "T7": {
+        "target_at": "2026-12-01T12:33:00+08:00",
+        "range": {
+          "from": "2026-12-01T00:33:00+08:00",
+          "to": "2026-12-02T00:33:00+08:00"
+        },
+        "metric_ref": {
+          "metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+          "revision": 1,
+          "source": "manual",
+          "captured_at": "2026-12-01T23:59:00+08:00",
+          "quality": "approved",
+          "read_unit": "unknown",
+          "share_unit": "unknown"
+        },
+        "coverage": {
+          "retained_snapshots": 1,
+          "formal_snapshots": 1
+        },
+        "missing_reasons": [
+          "read_unit_unknown",
+          "share_unit_incompatible"
+        ],
+        "ratio_status": {
+          "favorite_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "follow_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown"
+            ]
+          },
+          "interaction_rate": {
+            "value": null,
+            "missing_reasons": [
+              "read_unit_unknown",
+              "share_unit_incompatible"
+            ]
+          }
+        }
+      }
+    },
+    "unit_metadata": {
+      "affected": [
+        "T1",
+        "T7"
+      ],
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "effect": "窗口 metric_ref 已命中且 coverage.formal_snapshots=1，peer node 1/7 node_exact=true；但收藏率/涨粉率/严格互动率因 read_unit_unknown / share_unit_incompatible 显示为 —",
+      "product_note": "产品手工录入/截图导入路径当前没有设置 read_unit/share_unit 的入口，metricInput 也不接收这两个字段；未通过 psql 或伪造元数据绕过",
+      "acceptance": "不阻断“精确 T1/T7 节点命中与读数一致”的 RC-19 收口；作为已知产品输入单位限制披露"
+    },
+    "t7_capture_offset": "captured_at=2026-12-01T23:59 与 target_at=2026-12-01T12:33 相差 11h26m，但落在窗口 00:33..次日00:33 内；day_offset=7，peer node_exact=true",
+    "not_backdated": "day8 101 未倒签为 12-01；T1/T7 备注均写明官方导出回算、非当时实时观测",
+    "pre_backfill_node7": {
+      "node_exact": false,
+      "reads": 101,
+      "interaction_rate_pct": 5.9405940594059405,
+      "evidence": "03-desktop-review-node7-non-exact.png（历史基线，已被 23 取代）"
+    },
+    "wechat_sample": {
+      "accepted": true,
+      "visibility": "仅自己可见",
+      "metrics_all_zero": true,
+      "metric_node": 30,
+      "node_exact": false,
+      "windows_all_null": true,
+      "note": "公众号样本按用户确认接受；台账如实写明生产现存文章均为仅自己可见真实 0、不参与 7 天节点判定；非 0 CSV/观测路径沿用 11-27 基线"
+    }
+  },
+  "historical_export_option": {
+    "status": "ingested_2026_12_02_user_decision_B",
+    "source": "小红书创作服务平台笔记数据详情页导出 XLSX，2026-12-02 下载；页面标注数据更新至 2026-12-02 00:00",
+    "exact_t7_2026_12_01_23_59": {
+      "reads": 100,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "exposure": 1198
+    },
+    "derived_t1_2026_11_25_12_33": {
+      "reads": 86,
+      "likes": 2,
+      "favorites": 1,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "exposure": null
+    },
+    "method": "按天明细逐日求和得到 12-01 23:59 累计；11-25 12:33 由 11-24 全天 83 加 11-25 00/03/11 时各 1 回算，11-25 14/16 时的 1 次观看尚未发生。",
+    "disclosures": [
+      "平台按天明细是自然日增量，不是 OPS 的 12 小时窗口快照。",
+      "11-25 12:33 的 86 为按小时图回算值，不是当时实时观测；用户已按决策 B 接受回算。",
+      "评论小时表出现 1 条历史值但按天与当前总数均为 0，按当前/按天口径取 0。",
+      "曝光 1198 为平台口径，OPS 小红书表单无曝光字段。"
+    ],
+    "ingested_at": "2026-12-02T11:00:00+08:00",
+    "ingested_records": {
+      "t1_metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+      "t7_metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+      "day8_metric_id": "5a2ef3a4-88d5-4f01-b015-9ab143a63bdf"
+    },
+    "note": "用户选择 B：精确 T7 与 24h T1 按官方导出回填；原始导出 07/08 保留为来源证据；day8 今日实采保留"
+  },
+  "followers": {
+    "total": 38,
+    "covered_platforms": 2,
+    "total_platforms": 2,
+    "missing_platforms": [],
+    "platforms": [
+      {
+        "platform": "xhs",
+        "account_ref": "xhs-account-9dae8f",
+        "latest": 37,
+        "source": "manual",
+        "collected_at": "2026-12-02T10:18:18.866555+08:00",
+        "record_date": "2026-11-30"
+      },
+      {
+        "platform": "wechat_mp",
+        "account_ref": "wechat-account-9354de",
+        "latest": 1,
+        "source": "manual",
+        "collected_at": "2026-12-02T10:50:45.326219+08:00",
+        "record_date": "2026-12-01"
+      }
+    ],
+    "wechat_coverage": {
+      "from": "2026-11-24",
+      "to": "2026-12-02",
+      "missing": [
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-02"
+      ]
+    },
+    "wechat_record": {
+      "date": "2026-12-01",
+      "source": "manual",
+      "new_follow": 0,
+      "cancel_follow": 0,
+      "net": 0,
+      "cumulate": 1,
+      "collected_at": "2026-12-02T10:50:45.326219+08:00"
+    },
+    "desktop": {
+      "heading": "账号粉丝变化（近 30 天）",
+      "total": 38,
+      "covered_platforms": "2/2",
+      "missing_platforms": "无"
+    }
+  },
+  "ai_vision_route": {
+    "ai_status": {
+      "image_route": false,
+      "ready": true,
+      "tokens_today": 0,
+      "vision_route": false
+    },
+    "local_gateway_3425": "DOWN (connection refused; checked 2026-12-02T11:34:44+08:00)",
+    "opt_u05_run": false,
+    "fallback": "产品内手工录入真实后台原值（T1/T7 补录 + day8 实采 + 公众号 6 项 0），未使用截图识别。",
+    "wechat_note": "公众号入库走“导入旧文 + 手工录入”，未使用截图识图；视觉网关仍不可用。"
+  },
+  "gates": {
+    "wechat_login": {
+      "blocked": false,
+      "status": "logged_in_observed",
+      "observed_at": "2026-12-02T10:46:00+08:00",
+      "note": "mp.weixin.qq.com 已为登录态，直接读取总用户数 1 与文章详情 0 指标；未扫码、未绕过。",
+      "remaining": "公众号样本已按用户确认接受；无需再拍板。"
+    },
+    "rc19_closeout_decision": {
+      "pending": false,
+      "closed": true,
+      "decision": "B",
+      "decided_at": "2026-12-02",
+      "summary": "XHS 精确 T1/T7 已回填并命中，day8 保留；公众号样本接受；粉丝 2/2；证据 22/23 已归档",
+      "caveat": "T1/T7 手工快照 read_unit/share_unit=unknown，三种比率仍显示 —；作为已知产品输入单位限制，不阻断节点/读数收口"
+    },
+    "opt_u05_gateway": {
+      "blocked": true,
+      "reason": "2026-12-02T11:34 本地视觉网关（端口 3425）仍连接被拒，vision_route=false；线上 OPT-U05 截图识别未执行。",
+      "status": "DOWN",
+      "checked_at": "2026-12-02T11:34:44+08:00"
+    },
+    "wechat_sample": {
+      "pending": false,
+      "accepted": true,
+      "work_id": "f59fbad0-e46b-4b1e-804b-0a85369afef5",
+      "visibility": "仅自己可见",
+      "metrics_all_zero": true,
+      "reason": "用户已确认接受该样本。生产现存文章均为仅自己可见真实 0，不参与 7 天节点判定；非 0 CSV/观测路径沿用 11-27 基线。",
+      "metric_node": 30,
+      "node_exact": false,
+      "windows_all_null": true
+    }
+  },
+  "redaction": {
+    "pii_removed": [
+      "昵称",
+      "头像",
+      "工作区用户名",
+      "账号显示名",
+      "外站 xsec_token",
+      "本机绝对路径",
+      "Cookie/Token",
+      "服务器 IP",
+      "公众号昵称/头像",
+      "公众号文章私密状态以外的账号标识"
+    ],
+    "screenshots_masked": true,
+    "json_paths_relative": true,
+    "new_screenshots": [
+      "22-xhs-board-top-100-2-0.png",
+      "23-xhs-t1t7-peer-exact.png"
+    ]
+  },
+  "wechat_work": {
+    "id": "f59fbad0-e46b-4b1e-804b-0a85369afef5",
+    "title": "年龄越大越会发现，最终能让你踏实的，不是存了多少钱，是每天有个固定的事做",
+    "status": "published",
+    "platform": "wechat_mp",
+    "content_format": "long_article",
+    "published_at": "2026-07-11T00:00:00+08:00",
+    "external_id": null,
+    "locked": true,
+    "import_path": "作品列表 → 导入旧文 → 预览分段 → 确认导入为已发布作品",
+    "backend_visibility": "仅自己可见",
+    "backend_article_metrics": {
+      "reads": 0,
+      "avg_read_minutes": 0,
+      "completion_rate": 0,
+      "new_follows": 0,
+      "listen_full": 0,
+      "shares": 0,
+      "likes": 0,
+      "wows": 0,
+      "comments": 0,
+      "favorites": 0,
+      "data_window": "发表后30天",
+      "data_updated_at": "2026-08-10T00:00:00+08:00"
+    },
+    "metric_snapshot": {
+      "id": "1777373a-4dee-4d1c-8c9a-a34dfebbe4c5",
+      "captured_at": "2026-12-02T10:48:00+08:00",
+      "reads": 0,
+      "likes": 0,
+      "wows": 0,
+      "favorites": null,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "impressions": null,
+      "source": "manual",
+      "day_offset": 144,
+      "quality_state": "approved",
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "note": "公众号文章详情页（发表后30天统计，页面数据更新至2026/08/10）：阅读0/点赞0/在看0/分享0/留言0/新增关注0；2026-12-02 10:48 手工抄录；非7天节点，如实记录30天累计真实0，不用于7天节点判定。",
+      "revision": 2
+    },
+    "board": {
+      "d30": {
+        "id": "1777373a-4dee-4d1c-8c9a-a34dfebbe4c5",
+        "captured_at": "2026-12-02T10:48:00+08:00",
+        "reads": 0,
+        "likes": 0,
+        "wows": 0,
+        "favorites": null,
+        "comments": 0,
+        "shares": 0,
+        "follows_gained": 0,
+        "impressions": null,
+        "source": "manual",
+        "day_offset": 144,
+        "quality_state": "approved",
+        "read_unit": "unknown",
+        "share_unit": "unknown",
+        "note": "公众号文章详情页（发表后30天统计，页面数据更新至2026/08/10）：阅读0/点赞0/在看0/分享0/留言0/新增关注0；2026-12-02 10:48 手工抄录；非7天节点，如实记录30天累计真实0，不用于7天节点判定。"
+      },
+      "nodes": [
+        30
+      ],
+      "points": 1,
+      "node_exact": false
+    },
+    "sample_boundary": {
+      "is_public": false,
+      "visibility_text": "仅自己可见",
+      "metrics_all_zero": true,
+      "meaning": "后台真实 0，不是缺失；但为私密文章，是否作为 RC-19 公众号样本需负责人拍板。",
+      "metric_node": 30,
+      "node_exact": false,
+      "windows_all_null": true,
+      "peer_notice": "非精确节点：本篇取第 144 天记录进入第 30 天节点。",
+      "window_note": "T1/T3/T7/T30 的 metric_ref 均为 null；day_offset=144 不在任何正式窗口内，仅作为最近值投影到 node30。"
+    },
+    "published_at_precision_note": "导入表单只收日期，落为 2026-07-11T00:00:00+08:00；后台文章真实时间为 2026/07/11 12:45，12:45 未保留。",
+    "binding_note": "导入旧文生成，external_id=null，未绑定平台作品镜像；绑定与发布回填不适用。"
+  },
+  "xhs_backfill": {
+    "decision": "user_decision_B_2026-12-02",
+    "exact_t1": {
+      "metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+      "captured_at": "2026-11-25T12:33:00+08:00",
+      "day_offset": 1,
+      "reads": 86,
+      "likes": 2,
+      "favorites": 1,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "source": "manual",
+      "quality_state": "approved",
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "note": "来源：小红书官方导出按小时明细（11-25 00/03/11/14/16 各1次观看，合计5）回算 2026-11-25 12:33；非当时实时观测；2026-12-02 补录。曝光未按小时拆分，不写。",
+      "source_basis": "小红书官方导出按小时明细：11-25 00/03/11/14/16 各 1 次观看；12:33 前计入 00/03/11 合计 3，加 11-24 全天 83 得 86；点赞/收藏按 12:33 前未发生增量取 2/1；曝光未按小时拆分，不写",
+      "disclosure": "非当时实时观测，2026-12-02 补录；窗口 target_at=2026-11-25T12:33，快照 captured_at 与 target_at 相同"
+    },
+    "exact_t7": {
+      "metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+      "captured_at": "2026-12-01T23:59:00+08:00",
+      "day_offset": 7,
+      "reads": 100,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "source": "manual",
+      "quality_state": "approved",
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "note": "来源：小红书官方导出按天明细（数据更新至2026-12-02 00:00）累计至2026-12-01 23:59；非当时实时观测；2026-12-02 补录。曝光1198仅在平台导出，OPS表单无曝光字段，不写。",
+      "source_basis": "小红书官方导出按天明细：11-24 至 12-01 逐日求和，累计至 2026-12-01 23:59；曝光 1198 仅平台导出，OPS 表单无曝光字段，不写",
+      "disclosure": "官方按天明细回算，非当时实时观测；captured_at=2026-12-01T23:59 落在 T7 窗口 2026-12-01T00:33..2026-12-02T00:33 内，day_offset=7"
+    },
+    "day8_retained": {
+      "metric_id": "5a2ef3a4-88d5-4f01-b015-9ab143a63bdf",
+      "captured_at": "2026-12-02T10:15:00+08:00",
+      "day_offset": 8,
+      "reads": 101,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0,
+      "source": "manual",
+      "quality_state": "approved",
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "disclosure": "2026-12-02 10:15 今日实采，未删除、未改值、未倒签为 12-01"
+    },
+    "unit_metadata_limitation": {
+      "affected": [
+        "T1",
+        "T7"
+      ],
+      "read_unit": "unknown",
+      "share_unit": "unknown",
+      "effect": "窗口 metric_ref 已命中且 coverage.formal_snapshots=1，peer node 1/7 node_exact=true；但收藏率/涨粉率/严格互动率因 read_unit_unknown / share_unit_incompatible 显示为 —",
+      "product_note": "产品手工录入/截图导入路径当前没有设置 read_unit/share_unit 的入口，metricInput 也不接收这两个字段；未通过 psql 或伪造元数据绕过",
+      "acceptance": "不阻断“精确 T1/T7 节点命中与读数一致”的 RC-19 收口；作为已知产品输入单位限制披露"
+    }
+  },
+  "evidence": {
+    "22-xhs-board-top-100-2-0.png": {
+      "content": "顶部「近 7 天阅读/收藏/分享」= 100/2/0",
+      "size": 47719,
+      "dimensions": "1100x600",
+      "sha256_prefix": "FC5D9D061196"
+    },
+    "23-xhs-t1t7-peer-exact.png": {
+      "content": "T1/T7 正式质量快照各 1 条 + peer node7 node_exact=true（阅读 100 / 互动率 6.0% / 涨粉 0）",
+      "size": 181736,
+      "dimensions": "1803x1020",
+      "sha256_prefix": "A4B88E04A633",
+      "mask_note": "账号名与底部用户信息已黑块遮挡；保留「阅读单位未知」警告"
+    }
+  },
+  "verification": {
+    "checked_at": "2026-12-02T11:36:00+08:00",
+    "api_base": "https://ops-api.88813888.xyz/api/v1",
+    "method": "OPS Desktop CDP 9333 page.evaluate fetch（生产只读 API 投影）",
+    "script": "verify-rc19.cjs（本地临时验收脚本，未入库）",
+    "checks": [
+      {
+        "name": "XHS metrics 3 snapshots",
+        "pass": true,
+        "detail": "len=3"
+      },
+      {
+        "name": "T1 exact values",
+        "pass": true,
+        "detail": "86/2/1 day=1 @ 2026-11-25T12:33"
+      },
+      {
+        "name": "T7 exact values",
+        "pass": true,
+        "detail": "100/4/2 day=7 @ 2026-12-01T23:59"
+      },
+      {
+        "name": "day8 retained",
+        "pass": true,
+        "detail": "101/4/2 day=8 @ 2026-12-02T10:15"
+      },
+      {
+        "name": "XHS board nodes/points",
+        "pass": true,
+        "detail": "nodes=[1,7] points=3"
+      },
+      {
+        "name": "XHS board d7=100/2/0",
+        "pass": true,
+        "detail": "100/2/0"
+      },
+      {
+        "name": "T1 window metric_ref",
+        "pass": true,
+        "detail": "ed894615... formal=1"
+      },
+      {
+        "name": "T7 window metric_ref",
+        "pass": true,
+        "detail": "6715fbe4... formal=1"
+      },
+      {
+        "name": "peer node1 exact 86",
+        "pass": true,
+        "detail": "true/86"
+      },
+      {
+        "name": "peer node7 exact 100",
+        "pass": true,
+        "detail": "true/100/6%"
+      },
+      {
+        "name": "WeChat metric day144 zeros",
+        "pass": true,
+        "detail": "day=144; six zeros"
+      },
+      {
+        "name": "WeChat node30 non-exact, disclosed",
+        "pass": true,
+        "detail": "非精确节点：本篇取第 144 天记录进入第 30 天节点。"
+      },
+      {
+        "name": "Followers 38 / 2/2",
+        "pass": true,
+        "detail": "total=38 covered=2/2"
+      },
+      {
+        "name": "AI status vision false (disclosed)",
+        "pass": true,
+        "detail": "vision=false image=false"
+      }
+    ],
+    "summary": "14/14 PASS",
+    "note": "T1/T7 read_unit/share_unit=unknown 与 OPT-U05 3425 DOWN 均为已知限制，单列披露，不计入上述 14 项数据验收失败。"
+  }
+}

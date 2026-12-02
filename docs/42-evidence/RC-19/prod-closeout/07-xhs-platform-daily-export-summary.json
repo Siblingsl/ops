@@ -1,0 +1,193 @@
+{
+  "source": "xiaohongshu creator platform note data detail export (xlsx), downloaded 2026-12-02",
+  "data_updated_at": "2026-12-02T00:00:00+08:00",
+  "note": "平台按天明细为自然日增量；累计值由 11-24 至目标日逐日求和。本文件保留平台导出原始摘要；T1/T7 已按用户决策 B 回填 OPS（见 prod-closeout.json 与 README）。",
+  "daily_increments": {
+    "2026-11-24": {
+      "views": 83.0,
+      "exposure": 1104.0,
+      "likes": 2.0,
+      "favorites": 1.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-25": {
+      "views": 5.0,
+      "exposure": 48.0,
+      "likes": 1.0,
+      "favorites": 1.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-26": {
+      "views": 3.0,
+      "exposure": 8.0,
+      "likes": 1.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-27": {
+      "views": 5.0,
+      "exposure": 16.0,
+      "likes": 0.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-28": {
+      "views": 1.0,
+      "exposure": 7.0,
+      "likes": 0.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-29": {
+      "views": 0.0,
+      "exposure": 6.0,
+      "likes": 0.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-11-30": {
+      "views": 3.0,
+      "exposure": 7.0,
+      "likes": 0.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    },
+    "2026-12-01": {
+      "views": 0.0,
+      "exposure": 2.0,
+      "likes": 0.0,
+      "favorites": 0.0,
+      "comments": 0.0,
+      "shares": 0.0,
+      "follows_gained": 0.0
+    }
+  },
+  "cumulative_end_of_day": {
+    "2026-11-24": {
+      "reads": 83,
+      "exposure": 1104,
+      "likes": 2,
+      "favorites": 1,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-25": {
+      "reads": 88,
+      "exposure": 1152,
+      "likes": 3,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-26": {
+      "reads": 91,
+      "exposure": 1160,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-27": {
+      "reads": 96,
+      "exposure": 1176,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-28": {
+      "reads": 97,
+      "exposure": 1183,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-29": {
+      "reads": 97,
+      "exposure": 1189,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-11-30": {
+      "reads": 100,
+      "exposure": 1196,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    },
+    "2026-12-01": {
+      "reads": 100,
+      "exposure": 1198,
+      "likes": 4,
+      "favorites": 2,
+      "comments": 0,
+      "shares": 0,
+      "follows_gained": 0
+    }
+  },
+  "hourly_views_11_25_from_platform_chart": {
+    "00": 1,
+    "03": 1,
+    "11": 1,
+    "14": 1,
+    "16": 1
+  },
+  "derived_t1_2026_11_25_12_33": {
+    "reads": 86,
+    "likes": 2,
+    "favorites": 1,
+    "comments": 0,
+    "shares": 0,
+    "follows_gained": 0,
+    "exposure": null,
+    "method": "11-24 全天观看 83 + 11-25 00/03/11 时各 1（12:33 前）；点赞 11-24 2，11-25 16 时的 1 赞尚未发生；收藏 11-24 1，11-25 16 时的 1 藏尚未发生；曝光未按小时拆分，不写入"
+  },
+  "exact_t7_2026_12_01_23_59": {
+    "reads": 100,
+    "likes": 4,
+    "favorites": 2,
+    "comments": 0,
+    "shares": 0,
+    "follows_gained": 0,
+    "exposure": 1198,
+    "method": "11-24 至 12-01 平台按天明细逐日求和，目标时点 12-01 23:59（day_offset=7，位于 T7 窗口 12-01 00:33 至 12-02 00:33 内）"
+  },
+  "disclosures": [
+    "平台按天明细为自然日增量，不是 OPS 的 12 小时窗口快照。",
+    "11-25 12:33 的观看 86 由 11-24 全天 83 + 11-25 00/03/11 时各 1 回算；平台小时图未提供 12:33 分钟级值。",
+    "评论小时表明细出现 11-24 13 时 1 条、11-25 16 时 1 条，但按天与当前总数均为 0，按当前/按天口径取 0，未用小时表覆盖。",
+    "曝光 1198 为平台口径；OPS 小红书手工录入表单无曝光字段，故本次未把曝光写入 OPS 指标。",
+    "11-25 小时观看点 00/03/11/14/16 各 1，合计 5，与平台按天 11-25 观看 5 一致；12:33 只计入 00/03/11 三点。"
+  ],
+  "ingestion_status": "ingested_2026_12_02_user_decision_B",
+  "ingested_records": {
+    "exact_t1_metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+    "exact_t7_metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+    "day8_metric_id": "5a2ef3a4-88d5-4f01-b015-9ab143a63bdf"
+  }
+}
