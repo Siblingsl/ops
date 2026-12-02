@@ -282,7 +282,7 @@ func (s *Server) desktopUploadAndWait(ctx context.Context, c *desktopConnection,
 		s.desktopCancelRequest(c, p, "request_length_mismatch")
 		return desktopResponseStart{}, fmt.Errorf("desktop AI request body length mismatch")
 	}
-	if err := s.desktopSendJSON(c, desktopWireMessage{Type: "request.end", RequestID: p.id, Sequence: seq}); err != nil {
+	if err := s.desktopSendOrderedJSON(ctx, c, desktopWireMessage{Type: "request.end", RequestID: p.id, Sequence: seq}); err != nil {
 		return desktopResponseStart{}, err
 	}
 	select {

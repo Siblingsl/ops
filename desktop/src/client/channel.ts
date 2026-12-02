@@ -441,6 +441,7 @@ export abstract class ChannelMixin {
           this.channelState = 'error';
           this.channelMessage = safeError(cause);
           socket.close(1002, 'protocol error');
+          this.stopWorkerRequests();
           fail(cause);
         }
       });
@@ -652,7 +653,15 @@ export abstract class ChannelMixin {
     if (!raw || typeof raw !== 'object') return;
     const message = raw as ChannelWorkerMessage;
     if (message.type === 'worker-ready') return;
-    const pending = this.pending.get(normalizeUuid(message.requestId));
+    const requestId = normalizeUuid(message.requestId);
+    if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
+      if (requestId && this.pending.has(requestId)) {
+        this.worker?.postMessage({ type: 'request-cancel', requestId });
+        this.pending.delete(requestId);
+      }
+      return;
+    }
+    const pending = requestId ? this.pending.get(requestId) : undefined;
     if (!pending) return;
 
     switch (message.type) {
@@ -919,7 +928,17 @@ export abstract class ChannelMixin {
       stdio: 'ignore'
     });
     this.worker = worker;
-    worker.on('message', (message) => this.handleWorkerMessage(message));
+    worker.on('message', (message) => {
+      try {
+        this.handleWorkerMessage(message);
+      } catch (error) {
+        if (this.socket && this.socket.readyState === WebSocket.OPEN) {
+          this.closeProtocol(safeError(error));
+        } else {
+          this.stopWorkerRequests();
+        }
+      }
+    });
     worker.on('exit', () => {
       if (this.worker !== worker) return;
       this.worker = null;

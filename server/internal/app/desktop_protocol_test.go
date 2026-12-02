@@ -1,7 +1,9 @@
 package app
 
 import (
+	"bytes"
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"io"
@@ -11,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/coder/websocket"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 
@@ -445,5 +448,134 @@ func TestDesktopControlFramesAreRateLimited(t *testing.T) {
 	}
 	if !c.allowControlFrame(false, now.Add(time.Second)) {
 		t.Fatal("额度应按每秒速率恢复")
+	}
+}
+
+func newDesktopWriteLoopHarness(t *testing.T) (*Server, *desktopConnection, *websocket.Conn, func()) {
+	t.Helper()
+	hold := make(chan struct{})
+	serverConnCh := make(chan *websocket.Conn, 1)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		conn, err := websocket.Accept(w, r, nil)
+		if err != nil {
+			return
+		}
+		serverConnCh <- conn
+		<-hold
+	}))
+	dialCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	client, _, err := websocket.Dial(dialCtx, "ws"+strings.TrimPrefix(srv.URL, "http"), nil)
+	if err != nil {
+		srv.Close()
+		t.Fatalf("dial desktop test channel: %v", err)
+	}
+	client.SetReadLimit(2 * desktopChunkBytes)
+	serverConn := <-serverConnCh
+	c := &desktopConnection{
+		conn: serverConn, control: make(chan desktopFrame, 64),
+		data: make(chan desktopFrame, desktopInflightChunks),
+		done: make(chan struct{}), pending: map[uuid.UUID]*desktopPending{},
+	}
+	cleanup := func() {
+		close(c.done)
+		close(hold)
+		client.CloseNow()
+		serverConn.CloseNow()
+		srv.Close()
+	}
+	return &Server{now: time.Now}, c, client, cleanup
+}
+
+func readDesktopTestFrame(t *testing.T, ctx context.Context, conn *websocket.Conn) (websocket.MessageType, []byte) {
+	t.Helper()
+	kind, data, err := conn.Read(ctx)
+	if err != nil {
+		t.Fatalf("read desktop test frame: %v", err)
+	}
+	return kind, data
+}
+
+func TestDesktopWriteLoopPreservesRequestEndOrder(t *testing.T) {
+	s, c, client, cleanup := newDesktopWriteLoopHarness(t)
+	t.Cleanup(cleanup)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	go func() { _ = s.desktopWriteLoop(c) }()
+
+	body := bytes.Repeat([]byte{0xAB}, 2*desktopChunkBytes+3)
+	p := &desktopPending{
+		id: uuid.New(), started: make(chan desktopResponseStart, 1),
+		credits: make(chan struct{}, desktopInflightChunks), requestDone: make(chan struct{}),
+		responseQueue: make(chan []byte, desktopInflightChunks), responseDone: make(chan struct{}),
+		responseLimit: 1 << 20,
+	}
+	for i := 0; i < desktopInflightChunks; i++ {
+		p.credits <- struct{}{}
+	}
+	c.pending[p.id] = p
+	errCh := make(chan error, 1)
+	go func() {
+		_, err := s.desktopUploadAndWait(ctx, c, p, httptest.NewRequest(http.MethodPost, "/desktop", bytes.NewReader(body)))
+		errCh <- err
+	}()
+
+	wantChunks := (len(body) + desktopChunkBytes - 1) / desktopChunkBytes
+	for i := 0; i < wantChunks; i++ {
+		kind, data := readDesktopTestFrame(t, ctx, client)
+		if kind != websocket.MessageBinary {
+			t.Fatalf("第 %d 帧应为二进制分块，实际为 %v", i, kind)
+		}
+		if len(data) < 20 {
+			t.Fatalf("第 %d 帧缺少分块头", i)
+		}
+		if seq := binary.BigEndian.Uint32(data[16:20]); seq != uint32(i) {
+			t.Fatalf("第 %d 帧序号为 %d", i, seq)
+		}
+		start, end := i*desktopChunkBytes, (i+1)*desktopChunkBytes
+		if end > len(body) {
+			end = len(body)
+		}
+		if !bytes.Equal(data[20:], body[start:end]) {
+			t.Fatalf("第 %d 帧内容与请求体不一致", i)
+		}
+	}
+	kind, data := readDesktopTestFrame(t, ctx, client)
+	if kind != websocket.MessageText {
+		t.Fatalf("request.end 应为文本帧，实际为 %v", kind)
+	}
+	var end desktopWireMessage
+	if err := json.Unmarshal(data, &end); err != nil {
+		t.Fatalf("解析 request.end: %v", err)
+	}
+	if end.Type != "request.end" || end.RequestID != p.id || end.Sequence != uint32(wantChunks) {
+		t.Fatalf("request.end 不匹配: %#v", end)
+	}
+	cancel()
+	select {
+	case <-errCh:
+	case <-time.After(2 * time.Second):
+		t.Fatal("desktopUploadAndWait 未在取消后返回")
+	}
+}
+
+func TestDesktopWriteLoopKeepsControlPriority(t *testing.T) {
+	s, c, client, cleanup := newDesktopWriteLoopHarness(t)
+	t.Cleanup(cleanup)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	c.data <- desktopFrame{kind: websocket.MessageBinary, data: []byte("payload")}
+	c.control <- desktopFrame{
+		kind: websocket.MessageText, data: []byte(`{"type":"channel.heartbeat_ack"}`),
+	}
+	go func() { _ = s.desktopWriteLoop(c) }()
+
+	kind, data := readDesktopTestFrame(t, ctx, client)
+	if kind != websocket.MessageText || string(data) != `{"type":"channel.heartbeat_ack"}` {
+		t.Fatalf("控制帧应优先发送，实际 kind=%v data=%s", kind, data)
+	}
+	kind, data = readDesktopTestFrame(t, ctx, client)
+	if kind != websocket.MessageBinary || string(data) != "payload" {
+		t.Fatalf("数据帧应随后发送，实际 kind=%v data=%s", kind, data)
 	}
 }

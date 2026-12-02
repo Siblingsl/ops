@@ -539,6 +539,29 @@ func (s *Server) desktopSendJSON(c *desktopConnection, v any) error {
 	}
 }
 
+// desktopSendOrderedJSON 把控制帧写入与请求体分块共用的 c.data FIFO，确保
+// request.end 不会抢跑在尚未发出的二进制分块之前。
+func (s *Server) desktopSendOrderedJSON(ctx context.Context, c *desktopConnection, v any) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	if len(b) > desktopMaxControlBytes {
+		return fmt.Errorf("desktop channel control frame exceeds size limit")
+	}
+	if !c.allowControlFrame(true, s.now()) {
+		return fmt.Errorf("desktop channel control rate exceeded")
+	}
+	select {
+	case c.data <- desktopFrame{kind: websocket.MessageText, data: b}:
+		return nil
+	case <-c.done:
+		return fmt.Errorf("desktop channel is closed")
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
 func (c *desktopConnection) allowControlFrame(outbound bool, now time.Time) bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
