@@ -1,0 +1,128 @@
+{
+  "enabled": true,
+  "presets": [
+    {
+      "key": "preset:rss:36kr",
+      "kind": "rss",
+      "name": "36氪",
+      "url": "https://36kr.com/feed",
+      "category": "商业与科技",
+      "description": "创业与科技商业资讯，适合观察行业新动向。"
+    },
+    {
+      "key": "preset:rss:sspai",
+      "kind": "rss",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "category": "效率与数字生活",
+      "description": "数字工具、效率方法与生活方式选题来源。"
+    },
+    {
+      "key": "preset:rss:ifanr",
+      "kind": "rss",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "category": "数码与消费趋势",
+      "description": "消费电子、数码产品与前沿体验报道。"
+    },
+    {
+      "key": "preset:rss:ruanyifeng",
+      "kind": "rss",
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "category": "技术与科技周刊",
+      "description": "技术随笔与每周科技动态聚合，适合技术类账号。"
+    },
+    {
+      "key": "preset:rss:huxiu",
+      "kind": "rss",
+      "name": "虎嗅网",
+      "url": "https://www.huxiu.com/rss/0.xml",
+      "category": "商业观察",
+      "description": "商业与公司观察，适合商业分析与观点类内容。"
+    }
+  ],
+  "selected": [
+    "search:workspace-50ca42",
+    "rss:db31f071-a6c7-4576-88be-c19ccabffbfe",
+    "rss:4485e021-b657-4491-9d1e-7c4290dc4c14",
+    "rss:1653c701-ee62-4275-a4b9-5672dc86c0d9"
+  ],
+  "sources": [
+    {
+      "key": "rss:1653c701-ee62-4275-a4b9-5672dc86c0d9",
+      "kind": "rss",
+      "name": "爱范儿",
+      "enabled": true,
+      "interval_min": 60,
+      "max_items": 50,
+      "config": {
+        "url": "https://www.ifanr.com/feed"
+      },
+      "workspace_id": "workspace-50ca42",
+      "fail_count": 3,
+      "paused_until": "2026-12-03T08:37:52.828139+08:00",
+      "last_ok_at": "2026-11-30T07:34:52.723729+08:00",
+      "last_attempt_at": "2026-12-02T08:37:52.450225+08:00",
+      "robots_allow": true,
+      "error": "来源触发访问限制，已暂停"
+    },
+    {
+      "key": "rss:4485e021-b657-4491-9d1e-7c4290dc4c14",
+      "kind": "rss",
+      "name": "少数派",
+      "enabled": true,
+      "interval_min": 60,
+      "max_items": 50,
+      "config": {
+        "url": "https://sspai.com/feed"
+      },
+      "workspace_id": "workspace-50ca42",
+      "fail_count": 0,
+      "paused_until": null,
+      "last_ok_at": "2026-12-02T12:19:52.663399+08:00",
+      "last_attempt_at": "2026-12-02T12:19:52.450126+08:00",
+      "robots_allow": true,
+      "error": ""
+    },
+    {
+      "key": "rss:db31f071-a6c7-4576-88be-c19ccabffbfe",
+      "kind": "rss",
+      "name": "36氪",
+      "enabled": true,
+      "interval_min": 60,
+      "max_items": 50,
+      "config": {
+        "url": "https://36kr.com/feed"
+      },
+      "workspace_id": "workspace-50ca42",
+      "fail_count": 22,
+      "paused_until": "2026-12-02T14:50:52.658281+08:00",
+      "last_ok_at": null,
+      "last_attempt_at": "2026-12-02T08:50:52.451603+08:00",
+      "robots_allow": true,
+      "error": "无效 RSS / Atom"
+    },
+    {
+      "key": "search:workspace-50ca42",
+      "kind": "search",
+      "name": "联网搜索（Tavily）",
+      "enabled": true,
+      "interval_min": 60,
+      "max_items": 50,
+      "config": {
+        "base_url": "https://api.tavily.com/search",
+        "engine": "tavily",
+        "has_api_key": "true",
+        "query": "内容运营"
+      },
+      "workspace_id": "workspace-50ca42",
+      "fail_count": 0,
+      "paused_until": null,
+      "last_ok_at": "2026-12-02T12:20:52.450365+08:00",
+      "last_attempt_at": "2026-12-02T12:20:52.450365+08:00",
+      "robots_allow": true,
+      "error": ""
+    }
+  ]
+}

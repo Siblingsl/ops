@@ -1,0 +1,133 @@
+{
+  "from": "2026-11-04",
+  "group_by": "day",
+  "limit": {
+    "enabled": false,
+    "daily_tokens": 2000000
+  },
+  "rows": [
+    {
+      "key": "2026-11-06",
+      "calls": 20,
+      "prompt_tokens": 53156,
+      "completion_tokens": 8242,
+      "failed": 4,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-11-07",
+      "calls": 9,
+      "prompt_tokens": 42701,
+      "completion_tokens": 2276,
+      "failed": 1,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-11-12",
+      "calls": 8,
+      "prompt_tokens": 24323,
+      "completion_tokens": 2541,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-11-27",
+      "calls": 17,
+      "prompt_tokens": 23877,
+      "completion_tokens": 6773,
+      "failed": 2,
+      "cost": null,
+      "accepted": 1,
+      "with_feedback": 1,
+      "adoption_rate": 1
+    },
+    {
+      "key": "2026-11-28",
+      "calls": 24,
+      "prompt_tokens": 13883,
+      "completion_tokens": 4641,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-11-29",
+      "calls": 24,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-11-30",
+      "calls": 24,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-12-01",
+      "calls": 23,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    },
+    {
+      "key": "2026-12-02",
+      "calls": 93,
+      "prompt_tokens": 20494,
+      "completion_tokens": 33031,
+      "failed": 54,
+      "cost": null,
+      "accepted": 3,
+      "with_feedback": 3,
+      "adoption_rate": 1
+    },
+    {
+      "key": "2026-12-03",
+      "calls": 9,
+      "prompt_tokens": 692,
+      "completion_tokens": 2120,
+      "failed": 0,
+      "cost": null,
+      "accepted": 0,
+      "with_feedback": 0,
+      "adoption_rate": null
+    }
+  ],
+  "to": "2026-12-03",
+  "today_tokens": 2812,
+  "total": {
+    "key": "合计",
+    "calls": 251,
+    "prompt_tokens": 179126,
+    "completion_tokens": 59624,
+    "failed": 61,
+    "cost": null,
+    "accepted": 4,
+    "with_feedback": 4,
+    "adoption_rate": 1
+  }
+}

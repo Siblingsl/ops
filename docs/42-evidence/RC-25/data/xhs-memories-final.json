@@ -1,0 +1,21 @@
+[
+  {
+    "id": "60ec5037-0a0b-477d-8245-eff692351a35",
+    "account_id": "8619df4a-2f4c-4486-a58d-fe8f0fd7f1af",
+    "kind": "wording",
+    "scope": "all",
+    "text": "当前作品只有标题可用，summary、viewpoint、topics 全部为空，写作时先把观点句和话题标签补上，否则后续复盘仍然只能停在标题层。",
+    "status": "active",
+    "source": "review",
+    "evidence": {
+      "index": 0,
+      "review_report_id": "ada59989-84f1-4e82-8228-b895338169f1"
+    },
+    "use_count": 5,
+    "last_used_at": "2026-12-03T08:31:58.629479+08:00",
+    "confirmed_at": "2026-12-02T21:17:22.289163+08:00",
+    "created_at": "2026-12-02T21:17:22.289163+08:00",
+    "confidence": 0.8,
+    "injection_disabled": false
+  }
+]

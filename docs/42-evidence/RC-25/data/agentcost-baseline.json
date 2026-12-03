@@ -1,0 +1,50 @@
+{
+  "completion_tokens": 13059,
+  "cost_micros": null,
+  "currencies": [
+    {
+      "currency": "CNY",
+      "runs": 13,
+      "prompt_tokens": 120180,
+      "completion_tokens": 13059,
+      "cost_micros": null,
+      "unpriced_runs": 13
+    }
+  ],
+  "currency": "CNY",
+  "from": "2026-11-03",
+  "group_by": "day",
+  "prompt_tokens": 120180,
+  "rows": [
+    {
+      "key": "2026-11-06",
+      "currency": "CNY",
+      "runs": 5,
+      "prompt_tokens": 53156,
+      "completion_tokens": 8242,
+      "cost_micros": null,
+      "unpriced_runs": 5
+    },
+    {
+      "key": "2026-11-07",
+      "currency": "CNY",
+      "runs": 7,
+      "prompt_tokens": 42701,
+      "completion_tokens": 2276,
+      "cost_micros": null,
+      "unpriced_runs": 7
+    },
+    {
+      "key": "2026-11-12",
+      "currency": "CNY",
+      "runs": 1,
+      "prompt_tokens": 24323,
+      "completion_tokens": 2541,
+      "cost_micros": null,
+      "unpriced_runs": 1
+    }
+  ],
+  "runs": 13,
+  "to": "2026-12-02",
+  "unpriced_runs": 13
+}

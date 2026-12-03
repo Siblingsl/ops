@@ -1,0 +1,652 @@
+[
+  {
+    "id": "ada59989-84f1-4e82-8228-b895338169f1",
+    "work_ids": [
+      "3be88948-a7c1-45f6-9895-a384491a19ff"
+    ],
+    "content": {
+      "content_format": "image_note",
+      "conclusions": [
+        "本次复盘只覆盖 1 篇已发布图文笔记《工位上的松弛感》，缺少同口径基准和多篇对比样本，无法对标题或选题做效果优劣判断。",
+        "两个可用正式快照（T1、T7）的原始计数为 reads 86→100、likes 2→4、favorites 1→2、comments 0、shares 0、follows_gained 0，但因 read_unit 与 share_unit 为 unknown，favorite_rate、follow_rate、interaction_rate 全部为 null，本次没有任何可用的比率指标。",
+        "T3 与 T30 窗口没有正式指标，T30 窗口在数据组装时尚未到期，长尾表现处于未知状态，不能按 0 处理。",
+        "可执行的下一步是先补齐指标单位与缺失窗口，再通过小步实验逐步验证标题、话题标签、发布时间对收藏与互动的方向性影响，而不是先下内容结论。"
+      ],
+      "topic_suggestions": [
+        {
+          "title": "工位松弛感的 5 个低成本改造点",
+          "angle": "把抽象的\"松弛感\"拆成可落地的小改动，用清单式结构方便读者逐条对照自己的工位",
+          "reason": "现有作品标题《工位上的松弛感》本身是一个可延展的主题方向，但当前 summary、viewpoint、topics 均为空，缺少可复用信息，适合用清单化角度补充信息密度"
+        },
+        {
+          "title": "办公桌上让我愿意多坐一小时的几件东西",
+          "angle": "从个人使用体验切入，讲物品选择理由而不是罗列商品",
+          "reason": "现有正文与观点字段为空，只能确认标题主题，这类贴近日常体验的角度便于在缺少全文素材的前提下重新组织内容"
+        },
+        {
+          "title": "松弛感不是摆件多，而是把工位做减法",
+          "angle": "反向观点型：先立一个常见误解，再给出自己的取舍逻辑",
+          "reason": "当前作品未记录任何观点字段，观点型选题能补上笔记缺失的表达层，也便于后续用标题变量做对照实验"
+        },
+        {
+          "title": "工位改造前后对比：我留下了什么、扔掉了什么",
+          "angle": "对比结构，强调取舍过程与判断标准",
+          "reason": "对比式结构在图文形式里便于用多图承载，与当前 image_note 的内容格式一致，且不依赖已有数据即可成立"
+        }
+      ],
+      "writing_insights": [
+        "当前作品只有标题可用，summary、viewpoint、topics 全部为空，写作时先把观点句和话题标签补上，否则后续复盘仍然只能停在标题层。",
+        "指标单位未确认为已知，任何\"阅读转化\"类表述都应先搁置，写作目标先定在可观察的互动行为上，例如收藏与评论。",
+        "在只有 1 篇样本的阶段，单篇表现不宜写成经验规律，写作笔记里保留\"待验证\"标记，等积累到可对比的篇数再回收。",
+        "同一主题下用不同标题各发一篇，比在一篇里反复改标题更容易留下可比较的记录。"
+      ],
+      "cx_basis": {
+        "model": "此客户端 · magpie / opencode-zen-free/deepseek-v4.1-flash-free",
+        "works": [
+          {
+            "title": "工位上的松弛感",
+            "status": "published",
+            "topics": null,
+            "summary": "",
+            "windows": [
+              {
+                "range": {
+                  "to": "2026-11-25T18:33:00+08:00",
+                  "from": "2026-11-25T06:33:00+08:00"
+                },
+                "ratios": {
+                  "follow_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown"
+                    ]
+                  },
+                  "favorite_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown"
+                    ]
+                  },
+                  "interaction_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown",
+                      "share_unit_incompatible"
+                    ]
+                  }
+                },
+                "window": "T1",
+                "baseline": {
+                  "follow_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "favorite_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "interaction_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  }
+                },
+                "coverage": {
+                  "formal_snapshots": 1,
+                  "retained_snapshots": 1
+                },
+                "target_at": "2026-11-25T12:33:00+08:00",
+                "metric_ref": {
+                  "source": "manual",
+                  "quality": "approved",
+                  "revision": 1,
+                  "metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+                  "read_unit": "unknown",
+                  "share_unit": "unknown",
+                  "captured_at": "2026-11-25T12:33:00+08:00"
+                },
+                "missing_reasons": [
+                  "read_unit_unknown",
+                  "share_unit_incompatible"
+                ]
+              },
+              {
+                "range": {
+                  "to": "2026-11-28T00:33:00+08:00",
+                  "from": "2026-11-27T00:33:00+08:00"
+                },
+                "ratios": {
+                  "follow_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  },
+                  "favorite_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  },
+                  "interaction_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  }
+                },
+                "window": "T3",
+                "baseline": {
+                  "follow_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "favorite_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "interaction_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  }
+                },
+                "coverage": {
+                  "formal_snapshots": 0,
+                  "retained_snapshots": 0
+                },
+                "target_at": "2026-11-27T12:33:00+08:00",
+                "metric_ref": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              },
+              {
+                "range": {
+                  "to": "2026-12-02T00:33:00+08:00",
+                  "from": "2026-12-01T00:33:00+08:00"
+                },
+                "ratios": {
+                  "follow_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown"
+                    ]
+                  },
+                  "favorite_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown"
+                    ]
+                  },
+                  "interaction_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "read_unit_unknown",
+                      "share_unit_incompatible"
+                    ]
+                  }
+                },
+                "window": "T7",
+                "baseline": {
+                  "follow_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "favorite_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "interaction_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  }
+                },
+                "coverage": {
+                  "formal_snapshots": 1,
+                  "retained_snapshots": 1
+                },
+                "target_at": "2026-12-01T12:33:00+08:00",
+                "metric_ref": {
+                  "source": "manual",
+                  "quality": "approved",
+                  "revision": 1,
+                  "metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+                  "read_unit": "unknown",
+                  "share_unit": "unknown",
+                  "captured_at": "2026-12-01T23:59:00+08:00"
+                },
+                "missing_reasons": [
+                  "read_unit_unknown",
+                  "share_unit_incompatible"
+                ]
+              },
+              {
+                "range": {
+                  "to": "2026-12-25T12:33:00+08:00",
+                  "from": "2026-12-23T12:33:00+08:00"
+                },
+                "ratios": {
+                  "follow_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  },
+                  "favorite_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  },
+                  "interaction_rate": {
+                    "value": null,
+                    "missing_reasons": [
+                      "missing_metric"
+                    ]
+                  }
+                },
+                "window": "T30",
+                "baseline": {
+                  "follow_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "favorite_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  },
+                  "interaction_rate": {
+                    "median": null,
+                    "samples": null,
+                    "sample_size": 0,
+                    "excluded_count": 0
+                  }
+                },
+                "coverage": {
+                  "formal_snapshots": 0,
+                  "retained_snapshots": 0
+                },
+                "target_at": "2026-12-24T12:33:00+08:00",
+                "metric_ref": null,
+                "missing_reasons": [
+                  "missing_metric"
+                ]
+              }
+            ],
+            "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+            "viewpoint": "",
+            "source_ref": "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2",
+            "published_at": "2026-11-24T12:33:00+08:00",
+            "work_revision": 2,
+            "content_format": "image_note",
+            "cover_asset_id": null,
+            "publish_revision": 2,
+            "cover_image_loaded": false
+          }
+        ],
+        "missing": [
+          {
+            "code": "missing_metric",
+            "message": "所选作品没有可用于效果比较的正式窗口指标"
+          },
+          {
+            "code": "missing_metric",
+            "message": "2 个窗口缺少可用的正式指标"
+          },
+          {
+            "code": "unit_unknown",
+            "message": "部分阅读指标单位未知，未作为正式分母"
+          },
+          {
+            "code": "low_sample",
+            "message": "部分窗口或口径的同账号基准少于 5 篇有效作品，不展示基准中位数"
+          },
+          {
+            "code": "low_sample",
+            "message": "本次选择 1 篇作品；不足以形成稳定的同口径基准"
+          },
+          {
+            "code": "partial_content",
+            "message": "本次内容依据仅含标题、主题标签和已保存摘要字段，不含全文或封面图像"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "account_follower_snapshot",
+            "fields": {
+              "date": "2026-11-30",
+              "unit": "users",
+              "source": "manual",
+              "cumulate": 37
+            },
+            "source_ref": "followers:8619df4a-2f4c-4486-a58d-fe8f0fd7f1af:2026-11-30:manual"
+          },
+          {
+            "kind": "approved_metric_snapshot",
+            "fields": {
+              "wows": null,
+              "likes": 4,
+              "reads": 100,
+              "shares": 0,
+              "source": "manual",
+              "quality": "approved",
+              "comments": 0,
+              "favorites": 2,
+              "read_unit": "unknown",
+              "share_unit": "unknown",
+              "follows_gained": 0
+            },
+            "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+            "revision": 1,
+            "metric_id": "6715fbe4-a6fe-4bc9-8371-ec08a7e4d779",
+            "source_ref": "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1",
+            "captured_at": "2026-12-01T23:59:00+08:00"
+          },
+          {
+            "kind": "approved_metric_snapshot",
+            "fields": {
+              "wows": null,
+              "likes": 2,
+              "reads": 86,
+              "shares": 0,
+              "source": "manual",
+              "quality": "approved",
+              "comments": 0,
+              "favorites": 1,
+              "read_unit": "unknown",
+              "share_unit": "unknown",
+              "follows_gained": 0
+            },
+            "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+            "revision": 1,
+            "metric_id": "ed894615-f48d-4581-a202-bb3fde445828",
+            "source_ref": "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+            "captured_at": "2026-11-25T12:33:00+08:00"
+          },
+          {
+            "kind": "work_content_metadata",
+            "fields": {
+              "title": "工位上的松弛感",
+              "status": "published",
+              "topics": [],
+              "summary": "",
+              "viewpoint": "",
+              "published_at": "2026-11-24T12:33:00+08:00",
+              "content_format": "image_note",
+              "cover_asset_id": null,
+              "publish_revision": 2
+            },
+            "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+            "revision": 2,
+            "source_ref": "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+          }
+        ],
+        "platform": "xhs",
+        "sampling": "retained_snapshots",
+        "work_ids": [
+          "3be88948-a7c1-45f6-9895-a384491a19ff"
+        ],
+        "followers": {
+          "date": "2026-11-30",
+          "unit": "users",
+          "source": "manual",
+          "cumulate": 37,
+          "source_ref": "followers:8619df4a-2f4c-4486-a58d-fe8f0fd7f1af:2026-11-30:manual"
+        },
+        "selection": {
+          "work_scope": "explicit_or_recent_published",
+          "window_rule": "nearest_target_then_earlier_then_metric_source_order_then_id",
+          "content_scope": "title_summary_viewpoint_topics_metadata_only",
+          "metric_source": "metric_source_supported",
+          "baseline_limit": 10,
+          "metric_quality": "approved",
+          "ratio_precision": "unrounded",
+          "baseline_minimum_per_ratio": 5
+        },
+        "task_type": "review_analysis",
+        "ai_call_id": "b86098ad-6d7d-4fc6-8e0c-c2b197ff39eb",
+        "source_refs": [
+          "followers:8619df4a-2f4c-4486-a58d-fe8f0fd7f1af:2026-11-30:manual",
+          "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1",
+          "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+          "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+        ],
+        "assembled_at": "2026-12-02T13:16:52.381625706Z",
+        "context_hash": "ad91f1543b34c2a788d8fb6b1912e1a85365cbd5783389aa79eeb20c6b5cb2fb",
+        "content_format": "image_note",
+        "prompt_version": "cx-review-v2-1",
+        "schema_version": 1,
+        "analysis_version": 2,
+        "prompt_template_version": 1
+      },
+      "analysis_v2": {
+        "schema_version": 1,
+        "observations": [
+          {
+            "finding": "本次纳入的作品共 1 篇：图文笔记《工位上的松弛感》，状态 published，发布时间 2026-11-24T12:33:00+08:00，work_revision 与 publish_revision 均为 2。",
+            "source_refs": [
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ]
+          },
+          {
+            "finding": "该作品的内容元数据中 summary 为空字符串、viewpoint 为空字符串、topics 为空数组、cover_asset_id 为 null，且 cover_image_loaded 为 false，本次未加载封面图像。",
+            "source_refs": [
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ]
+          },
+          {
+            "finding": "T1 窗口的正式指标快照（captured_at 2026-11-25T12:33:00+08:00，quality 为 approved）记录 reads 86、likes 2、favorites 1、comments 0、shares 0、follows_gained 0，wows 为 null，read_unit 与 share_unit 均为 unknown。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1"
+            ]
+          },
+          {
+            "finding": "T7 窗口的正式指标快照（captured_at 2026-12-01T23:59:00+08:00，quality 为 approved）记录 reads 100、likes 4、favorites 2、comments 0、shares 0、follows_gained 0，wows 为 null，read_unit 与 share_unit 均为 unknown。",
+            "source_refs": [
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1"
+            ]
+          },
+          {
+            "finding": "T1 与 T7 两个窗口的 favorite_rate、follow_rate、interaction_rate 取值均为 null，缺失原因为 read_unit_unknown 与 share_unit_incompatible，因此本次没有可用的比率型指标。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1"
+            ]
+          },
+          {
+            "finding": "T3 窗口（目标时点 2026-11-27T12:33:00+08:00）与 T30 窗口（目标时点 2026-12-24T12:33:00+08:00）的 metric_ref 为 null，保留快照数为 0，比率缺失原因为 missing_metric。",
+            "source_refs": [
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ]
+          },
+          {
+            "finding": "四个窗口的同账号基准 sample_size 均为 0，favorite_rate、follow_rate、interaction_rate 的基准中位数均为 null。",
+            "source_refs": [
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ]
+          },
+          {
+            "finding": "账号粉丝快照日期为 2026-11-30，来源 manual，累计值 37，单位为 users。",
+            "source_refs": [
+              "followers:8619df4a-2f4c-4486-a58d-fe8f0fd7f1af:2026-11-30:manual"
+            ]
+          },
+          {
+            "finding": "两个快照中 reads、likes、favorites 的原始计数按采集时间先后呈现为 86→100、2→4、1→2，comments 与 shares 在两次采集中均为 0，follows_gained 在两次采集中均为 0。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1"
+            ]
+          }
+        ],
+        "hypotheses": [
+          {
+            "explanation": "两个快照之间 reads 与 likes、favorites 原始计数的差异，可能与发布后持续获得曝光有关，而非某一处内容改动带来的即时效果；由于 work_revision 与 publish_revision 同为 2，本次输入无法区分计数变化与内容修改的时间先后。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1",
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ],
+            "counterevidence": [
+              "T3 窗口没有任何正式指标，无法确认计数是连续增长还是中途停滞",
+              "read_unit 为 unknown，若两次采集的阅读口径不同，计数差异可能来自统计口径而非实际曝光",
+              "works 仅有 1 篇，无法排除这篇内容本身处于账号常规波动区间"
+            ],
+            "confounders": [
+              "两次采集时点不同，T1 在 12:33、T7 在 23:59，处于一天中不同的流量时段",
+              "平台分发量在发布后数天内通常存在波动，本次没有任何分发侧数据",
+              "粉丝快照仅在 2026-11-30 采集一次，无法对齐到具体窗口"
+            ]
+          },
+          {
+            "explanation": "收藏与点赞在两次采集中的原始计数都处于小整数区间（favorites 1→2、likes 2→4），可能与单次曝光差异或个别用户行为有关，不宜解读为该标题在收藏维度上的稳定倾向。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1"
+            ],
+            "counterevidence": [
+              "favorite_rate 为 null，缺失原因为 read_unit_unknown，无法判断收藏占阅读的比例是否偏离常态",
+              "同账号基准 sample_size 为 0，没有可对照的常态区间"
+            ],
+            "confounders": [
+              "comments 与 shares 在两个快照中均为 0，互动结构单一，收藏可能只是替代性动作",
+              "该作品 topics 为空数组，分发渠道与同类带标签内容不同，不具可比性"
+            ]
+          },
+          {
+            "explanation": "follows_gained 在两次采集中均为 0，可能与账号当前粉丝体量较小、单篇内容的关注转化路径尚不明确有关，也可能只是样本过小带来的自然结果。",
+            "source_refs": [
+              "metric:ed894615-f48d-4581-a202-bb3fde445828:revision:1",
+              "metric:6715fbe4-a6fe-4bc9-8371-ec08a7e4d779:revision:1",
+              "followers:8619df4a-2f4c-4486-a58d-fe8f0fd7f1af:2026-11-30:manual"
+            ],
+            "counterevidence": [
+              "follow_rate 为 null 且基准 sample_size 为 0，无法判断 0 次关注增长是否属于该账号的常见情形",
+              "粉丝快照只有 2026-11-30 一个时点，无法与 T1、T7 窗口对齐"
+            ],
+            "confounders": [
+              "账号粉丝基数较小，关注行为的绝对次数容易在低位数上波动",
+              "内容观点字段为空，无法判断是否存在明确的引导关注表达",
+              "T30 窗口指标缺失，长尾关注转化情况未知"
+            ]
+          },
+          {
+            "explanation": "topics 为空数组可能与这篇笔记的分发路径有关，但本次没有任何带标签作品作为对照，无法进一步推进这一判断。",
+            "source_refs": [
+              "work:3be88948-a7c1-45f6-9895-a384491a19ff:revision:2"
+            ],
+            "counterevidence": [
+              "四窗口基准 sample_size 均为 0，不存在同账号的标签使用对照",
+              "平台分发规则不由标签单一决定，本次无平台侧数据"
+            ],
+            "confounders": [
+              "发布时间为 2026-11-24 中午，与其他作品的时间分布不可比（本次仅 1 篇）",
+              "没有正文与封面图像，无法判断标题与话题标签是否一致"
+            ]
+          }
+        ],
+        "experiments": [
+          {
+            "hypothesis": "在同一主题下更换标题表述，收藏相关的比率可能朝不同方向变化。",
+            "variable": "title",
+            "metric_key": "favorite_rate",
+            "window": "T7",
+            "selection_proposal": "建议草案：先补齐 read_unit 与 share_unit 的口径，使 favorite_rate 可计算；随后用同一主题、同一发布时间段发布 2 篇仅标题不同的笔记，人工逐项创建实验并记录各自 T7 快照。此为草案，需用户自行确认后创建。"
+          },
+          {
+            "hypothesis": "补充话题标签与不补充话题标签，互动相关的比率可能存在差异。",
+            "variable": "topic",
+            "metric_key": "interaction_rate",
+            "window": "T7",
+            "selection_proposal": "建议草案：由于当前 interaction_rate 因 share_unit_incompatible 无法计算，先统一分享口径；再以同主题的 2 篇笔记分别使用空标签与带标签两种设置，人工创建实验并各自留取 T7 正式快照。"
+          },
+          {
+            "hypothesis": "更换发布时间段后，关注转化的比率可能出现变化。",
+            "variable": "posting_time",
+            "metric_key": "follow_rate",
+            "window": "T7",
+            "selection_proposal": "建议草案：现有唯一作品发布于 12:33，可作为一类时段的参照；下一批同主题笔记改用其他时段发布，人工逐项创建实验，先确认 follow_rate 的分母口径可用再比较。此为草案，不自动进入执行。"
+          },
+          {
+            "hypothesis": "采用不同图文结构（清单式与对比式）时，收藏相关比率可能不同。",
+            "variable": "format",
+            "metric_key": "favorite_rate",
+            "window": "T30",
+            "selection_proposal": "建议草案：当前 T30 窗口尚未到期且缺指标，先补齐 T30 正式快照采集流程；再以清单式与对比式各 1 篇同主题笔记作为对照，由用户人工创建实验并逐一记录。"
+          }
+        ],
+        "limitations": [
+          {
+            "code": "missing_metric",
+            "message": "所选作品没有可用于效果比较的正式窗口指标"
+          },
+          {
+            "code": "missing_metric",
+            "message": "2 个窗口缺少可用的正式指标"
+          },
+          {
+            "code": "unit_unknown",
+            "message": "部分阅读指标单位未知，未作为正式分母"
+          },
+          {
+            "code": "low_sample",
+            "message": "部分窗口或口径的同账号基准少于 5 篇有效作品，不展示基准中位数"
+          },
+          {
+            "code": "low_sample",
+            "message": "本次选择 1 篇作品；不足以形成稳定的同口径基准"
+          },
+          {
+            "code": "partial_content",
+            "message": "本次内容依据仅含标题、主题标签和已保存摘要字段，不含全文或封面图像"
+          },
+          {
+            "code": "low_sample",
+            "message": "本次仅选择 1 篇作品，四个窗口的同账号基准 sample_size 均为 0，不足以形成同口径基准，任何组间比较都只能作为方向性参考。"
+          },
+          {
+            "code": "missing_metric",
+            "message": "T3 与 T30 两个窗口的 metric_ref 为 null，正式快照数为 0，缺失原因为 missing_metric；其中 T30 目标时点在数据组装时尚未到期，长尾表现属于未知。"
+          },
+          {
+            "code": "unit_unknown",
+            "message": "两个可用快照的 read_unit 与 share_unit 均为 unknown，导致 favorite_rate、follow_rate、interaction_rate 全部为 null，本次未使用 reads 作为分母做任何比率推导。"
+          },
+          {
+            "code": "partial_content",
+            "message": "内容依据仅含标题、主题标签与已保存摘要字段，summary、viewpoint 为空、topics 为空数组、封面未加载，因此不对封面视觉与正文表达做任何评价。"
+          }
+        ]
+      }
+    },
+    "content_revision": "e77426d67363a45875e0c4514544e3127e99babd53d286f4e6c8d812fa2228e9",
+    "adopted": [],
+    "remembered": [
+      0
+    ],
+    "ignored": [],
+    "origin": "manual",
+    "created_at": "2026-12-02T21:16:52.386741+08:00"
+  }
+]

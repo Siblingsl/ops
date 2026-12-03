@@ -1,0 +1,42 @@
+TEXT_FILES=25 HITS=0
+TEXT data/agentcost-baseline.json: HITS=0
+TEXT data/agentcost-final.json: HITS=0
+TEXT data/ai-status-after-route.json: HITS=0
+TEXT data/ai-status-baseline.json: HITS=0
+TEXT data/ai-status-final.json: HITS=0
+TEXT data/channel-close-excerpt-round3.txt: HITS=0
+TEXT data/hot-sources.json: HITS=0
+TEXT data/hot-suggest-round4-failure.json: HITS=0
+TEXT data/hot-suggest-round5-success.json: HITS=0
+TEXT data/public-preview-check.json: HITS=0
+TEXT data/review-failures-round3.json: HITS=0
+TEXT data/scan-result.txt: HITS=0
+TEXT data/system-settings-flags.json: HITS=0
+TEXT data/team-permission-matrix.json: HITS=0
+TEXT data/usage-baseline.json: HITS=0
+TEXT data/usage-final.json: HITS=0
+TEXT data/xhs-injection-preview-final.json: HITS=0
+TEXT data/xhs-memories-final.json: HITS=0
+TEXT data/xhs-memory-use-timeline-final.json: HITS=0
+TEXT data/xhs-reviews-final.json: HITS=0
+TEXT data/xhs-second-work-refs-final.txt: HITS=0
+TEXT data/xhs-second-work-title-final.json: HITS=0
+TEXT data/xhs-topics-final.json: HITS=0
+TEXT prod-verification.json: HITS=0
+TEXT README.md: HITS=0
+PNG_FILES=14
+PNG 01-desktop-ai-route-applied.png: bytes=129143 meta_chunks=
+PNG 02-hot-source-degraded.png: bytes=280857 meta_chunks=
+PNG 03-xhs-review-opt-u05-entry.png: bytes=99738 meta_chunks=
+PNG 04-xhs-review-after-upload-silent.png: bytes=99738 meta_chunks=
+PNG 05-public-preview-mobile-390x844.png: bytes=100567 meta_chunks=
+PNG 06-wechat-check-pass.png: bytes=122895 meta_chunks=
+PNG 07-wechat-preview-390x844.png: bytes=303202 meta_chunks=
+PNG 08-wechat-draft-pushed.png: bytes=114671 meta_chunks=
+PNG 09-opt-u05-screenshot-import.png: bytes=20902 meta_chunks=
+PNG 10-xhs-manual-draft-saved.png: bytes=169750 meta_chunks=
+PNG 11-hot-source-manual-paste-offline.png: bytes=110109 meta_chunks=
+PNG 13-xhs-review-success-remembered.png: bytes=154776 meta_chunks=
+PNG 14-hot-suggest-timeout-round4.png: bytes=152233 meta_chunks=
+PNG 15-hot-suggest-success-round5.png: bytes=262457 meta_chunks=
+PNG_META_FAIL=0

@@ -1,0 +1,24 @@
+RC-25 第 2 篇作品（小红书，workspace 0a2656e8-1263-446e-847b-6541485e3932）标题候选生成后的「本次参考」展开记录
+采集时间：2026-12-02 21:20（Asia/Shanghai）
+调用：POST /api/v1/works/{work_id}/titles，ai_call_id=cdb27556-14dc-4a79-b3f3-9b4cb492b9ec
+模型：此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash
+耗时：5810ms；tokens：1116；状态：ok
+
+本次参考：定位档案、AI 记忆 1 条、创作依据 4 项（有缺项）
+任务：title · 模型：此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash · 提示词版本：1 · 状态：ok
+系统规则 297 字
+定位档案 28 字 / 预算 800
+AI 记忆 76 字 / 预算 1200
+当前作品只有标题可用，summary、viewpoint、topics 全部为空…（作者确认的写作记忆）
+创作依据 部分缺失
+组装于 2026年12月2日 21:20
+作者确认的写作记忆 · confirmed_memory · 60ec5037-0a0b-477d-8245-eff692351a35 · 2026年12月2日 21:17 · 未核实内容
+创作定位 · profile · 8619df4a-2f4c-4486-a58d-fe8f0fd7f1af · 2026年11月2日 17:25 · 未核实内容
+本人作品段落 · work_section · 054d1477-ace3-4b85-b5d0-e4acaf081126 · 第 1 版 · 2026年12月2日 16:12 · 未核实内容
+本人作品段落 · work_section · 66b7b7f5-ef0c-48fa-a77a-5ab229eec41a · 第 1 版 · 2026年12月2日 16:12 · 未核实内容
+缺项与范围限制
+recent_titles：近期本地作品标题已参与生成；cx_basis v1 未定义作品标题来源类型，输入摘要已纳入 input_hash
+material：本次没有选入可用素材；具体事实需由作者补充或核实
+输入版本 b4194b1e511e784a…
+
+边界：标题候选生成成功后未采用任何候选，作品保持草稿态；未点击小红书发布。

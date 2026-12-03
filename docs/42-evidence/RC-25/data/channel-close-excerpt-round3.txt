@@ -1,0 +1,7 @@
+RC-25 桌面通道关闭片段（来自本机临时诊断日志，仅脱敏时间与关闭码）
+2026-12-02T08:12:49.903Z close 1011 channel ended
+2026-12-02T08:35:00.619Z close 1011 channel ended
+2026-12-02T08:42:38.585Z close 1011 channel ended
+2026-12-02T09:13:16.269Z close 1011 channel ended  # 对应任务 8ac278f8（opencode v2，4.9s）
+2026-12-02T09:15:44.761Z close 1011 channel ended  # 对应任务 29f409e3（opencode v1，29.8s）
+说明：T 为 UTC；客户端在收到关闭后约 3 秒重新 channel.ready，服务端任务侧记录 desktop_ai_offline。

@@ -1,0 +1,68 @@
+{
+  "account_alias": "xhs-d7f1af",
+  "ui_entry": "选题池 → 热点选题抽屉（hot=1），热点采集未开启降级态",
+  "pasted_context_second": "少数派 2026-11-23《怪手机们要回来了吗？》：华为 Pura X 带火阔屏，折叠屏变宽；实体全键盘、小方块 AI 设备和小手机重新出现，手机形态从长条直板走向多样化，但占比仍小、能否成势待观察。",
+  "attempts": [
+    {
+      "attempt": 1,
+      "context_chars": 167,
+      "request_id": "NJUc4-001529",
+      "error": "模型服务响应超时（此客户端 · magpie-fast），请换一个更快的模型或缩短素材/上下文后重试 · 你的内容没有被改动",
+      "ui_result": "失败，旧列表保留"
+    },
+    {
+      "attempt": 2,
+      "context_chars": 101,
+      "request_id": "NJUc4-001638",
+      "error": "模型服务响应超时（此客户端 · magpie-fast），请换一个更快的模型或缩短素材/上下文后重试 · 你的内容没有被改动",
+      "ui_result": "失败，旧列表保留"
+    }
+  ],
+  "quality_calls": [
+    {
+      "ai_call_id": "ef550f1c-31ad-4cc5-9538-061c4718cad4",
+      "at": "2026-12-02T21:25:41.72921+08:00",
+      "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+      "latency_ms": 8067,
+      "tokens": 0,
+      "work_id": null
+    },
+    {
+      "ai_call_id": "8b6a347b-3f5e-4021-9c12-1d5386070bd3",
+      "at": "2026-12-02T21:25:33.648988+08:00",
+      "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+      "latency_ms": 16902,
+      "tokens": 2873,
+      "work_id": null
+    },
+    {
+      "ai_call_id": "884550fe-50c2-449b-a040-764eb5ec262e",
+      "at": "2026-12-02T21:23:42.287056+08:00",
+      "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+      "latency_ms": 6253,
+      "tokens": 0,
+      "work_id": null
+    },
+    {
+      "ai_call_id": "d288e16b-a6b4-4f97-b717-594c3349b107",
+      "at": "2026-12-02T21:23:36.018974+08:00",
+      "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+      "latency_ms": 18730,
+      "tokens": 3174,
+      "work_id": null
+    },
+    {
+      "ai_call_id": "d845919c-fd64-44af-8fa2-9ef862baceb1",
+      "at": "2026-12-02T21:22:37.792607+08:00",
+      "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+      "latency_ms": 20581,
+      "tokens": 3175,
+      "work_id": null
+    }
+  ],
+  "contextual_suggestions": 0,
+  "topics_pool_after": 0,
+  "topics_pool_evidence": "GET /api/v1/accounts/{id}/topics 返回 []",
+  "incidental_no_context_note": "首次误点因 textarea 未填入，生成过 5+ 条无上下文建议；该列表随后一直残留，未计入标准 3，也不代表带粘贴上下文的真实续跑成功",
+  "h01": "未自动入库，选题池保持 0"
+}

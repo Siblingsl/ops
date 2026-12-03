@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "url_shape": "https://ops-api.88813888.xyz/preview/{token}",
+  "cookie_sent": false,
+  "user_agent": "iPhone iOS 17 Safari",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_bytes": 4115,
+  "title_contains_work_title": true,
+  "img_count": 0,
+  "headers": {
+    "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store"
+  },
+  "note": "token 未归档，仅保留校验结果；该作品正文无内嵌图片"
+}

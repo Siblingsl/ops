@@ -1,0 +1,20 @@
+{
+  "work_id": "0a2656e8-1263-446e-847b-6541485e3932",
+  "work_title": "工位收纳：三个不花钱的小动作",
+  "ai_call_id": "cdb27556-14dc-4a79-b3f3-9b4cb492b9ec",
+  "task_type": "title",
+  "model": "此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash",
+  "latency_ms": 5810,
+  "tokens": 1116,
+  "memory": {
+    "use_count_after": 1,
+    "slot_label": "AI 记忆",
+    "chars": 76,
+    "injected": true,
+    "id": "60ec5037-0a0b-477d-8245-eff692351a35",
+    "last_used_at": "2026-12-02T21:20:23.97686+08:00"
+  },
+  "refs_panel": "本次参考：定位档案、AI 记忆 1 条、创作依据 4 项（有缺项）；任务：title · 模型：此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash · 提示词版本：1 · 状态：ok；AI 记忆 76 字 / 预算 1200；作者确认的写作记忆 · confirmed_memory · 60ec5037-0a0b-477d-8245-eff692351a35",
+  "published": false,
+  "boundary": "标题候选生成成功但未采用任何候选，作品保持草稿态，未点发布"
+}

@@ -1,0 +1,62 @@
+{
+  "editor": {
+    "GET /works/{id}": {
+      "status": 200,
+      "error": null
+    },
+    "PATCH /works/{id} (invalid body)": {
+      "status": 422,
+      "error": "validation_failed"
+    },
+    "PUT /settings (noop)": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "POST /workspaces/current/invites": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "POST /works/{id}/preview-link": {
+      "status": 200,
+      "error": null
+    },
+    "GET /works/{id}/wechat/push-preview": {
+      "status": 200,
+      "error": null
+    },
+    "GET /workspaces/current/members": {
+      "status": 200,
+      "error": null
+    }
+  },
+  "viewer": {
+    "GET /works/{id}": {
+      "status": 200,
+      "error": null
+    },
+    "PATCH /works/{id} (invalid body)": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "PUT /settings (noop)": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "POST /workspaces/current/invites": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "POST /works/{id}/preview-link": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "GET /works/{id}/wechat/push-preview": {
+      "status": 403,
+      "error": "forbidden"
+    },
+    "GET /workspaces/current/members": {
+      "status": 200,
+      "error": null
+    }
+  }
+}

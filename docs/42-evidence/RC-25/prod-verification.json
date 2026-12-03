@@ -1,0 +1,199 @@
+{
+  "batch": "RC-25",
+  "title": "个人 + 小团队桌面端全链路总验收与 QA-03 关闭",
+  "date": "2026-12-03",
+  "round": "round5",
+  "environment": {
+    "production_api": "https://ops-api.88813888.xyz",
+    "healthz": "ok",
+    "repo_head": "9f6c0c2cc52116825d577ebc1055478f05b399d7",
+    "desktop_app": "packaged 0.1.0 (local install, Electron)",
+    "desktop_build_check": "安装资源 index-pBmGKaL3.js 命中 o?9e4:s instanceof FormData?12e4:3e4 超时分支（90,000/12,000/30,000ms），Topics-DtYkwiw-.js 的 /topics/hot-suggest 与 /topics/suggest 经 ps 调用，ps 由 aK 导入并映射到 Wi(postLong)；确认非旧 30s 包",
+    "desktop_ai_mode": "desktop (this-client AI)",
+    "desktop_ai_provider": "local magpie :3425",
+    "review_route_model": "opencode-zen-free/deepseek-v4.1-flash-free",
+    "topic_route_model": "workbuddy-ai/deepseek-v4.1-flash",
+    "route_revision": 13,
+    "workspace": "workspace-50ca42",
+    "account_alias": "xhs-d7f1af",
+    "auto_adopt": false,
+    "personal_memories": false,
+    "desktop_ai_enabled": true,
+    "maintenance_mode": false,
+    "platform_kill_switch": false,
+    "hot_collection_account_state": {
+      "enabled": false,
+      "disabled_reason": "no_strategy",
+      "items": [],
+      "preparing": false
+    },
+    "global_crawl_state": {
+      "mode": "allow",
+      "level": "conservative",
+      "hot_sources_enabled": true,
+      "note": "全局 crawl 不是 off；本轮“热点采集关闭降级”仅在账号级/UI 降级层成立，未修改该全局开关"
+    },
+    "ai_status": {
+      "ready": true,
+      "vision_route": true,
+      "image_route": false,
+      "tokens_today": 2812
+    }
+  },
+  "baseline": {
+    "round5_usage_today_before": {
+      "calls": 8,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "tokens": 0,
+      "failed": 0,
+      "cost": null
+    },
+    "final_usage_today": {
+      "calls": 9,
+      "prompt_tokens": 692,
+      "completion_tokens": 2120,
+      "tokens": 2812,
+      "failed": 0,
+      "cost": null
+    },
+    "usage_net_increment": {
+      "calls": 1,
+      "prompt_tokens": 692,
+      "completion_tokens": 2120,
+      "tokens": 2812,
+      "failed": 0
+    },
+    "agent_cost": {
+      "runs": 14,
+      "prompt_tokens": 123528,
+      "completion_tokens": 13184,
+      "cost_micros": null,
+      "unpriced_runs": 14
+    }
+  },
+  "standards": [
+    {
+      "id": 1,
+      "name": "双平台真实全链路贯穿 + 线上 OPT-U05 补验",
+      "verdict": "PASS",
+      "items": [
+        {
+          "item": "公众号全链（热点/选题→成稿→配图→封面→检查→带图公网预览→真实草稿箱→回读→清理）",
+          "verdict": "PASS",
+          "detail": "工作 5693890b-cdbc-47df-893e-da6fece233ad；2 张真实图片，2.35:1 与 1:1 裁剪；检查 status=ready/revision=19；预览 390×844 无 Cookie 200、scrollWidth=390、图片 naturalWidth=2560；草稿 total_count 2→3→2，未群发。"
+        },
+        {
+          "item": "小红书全链（成稿→检查→发布包→人工保存）",
+          "verdict": "PASS（按已拍板口径；自动草稿填充本身未 PASS）",
+          "detail": "自动草稿填充两次 failed: draft_save_failed（readback_ok=true），按平台前端变更降级项处理；以 OPT-U03 人工接管真实保存成功、未点发布作为小红书侧过关证据（10-xhs-manual-draft-saved.png）。"
+        },
+        {
+          "item": "线上 OPT-U05 截图识别（101/4/2/0/0/0 + 单行确认导入）",
+          "verdict": "PASS",
+          "detail": "账号尾号 d7f1af；线上 WSS + :3425 视觉模型识别 101/4/2/0/0/0，0 dropped；单行导入成功；T1=86/T7=100 快照未被破坏。"
+        },
+        {
+          "item": "7 天复盘→逐条记住→记忆注入第二篇",
+          "verdict": "PASS",
+          "detail": "真实复盘生成 review_report ada59989-84f1-4e82-8228-b895338169f1，work_ids 实际 1 篇，ai_call_id=b86098ad-6d7d-4fc6-8e0c-c2b197ff39eb，模型 opencode-zen-free/deepseek-v4.1-flash-free，无 1011/desktop_ai_offline；逐条点击第一条「记住」生成 account_memory 60ec5037-0a0b-477d-8245-eff692351a35（active/wording/all，use_count 0→1）；injection-preview 1 条/73 字/0 dropped；第二篇作品 0a2656e8-1263-446e-847b-6541485e3932 真实标题生成 ai_call_id=cdb27556-14dc-4a79-b3f3-9b4cb492b9ec，5.8s/1116 tokens，「本次参考」显示 AI 记忆 1 条/76 字/预算 1200 与 confirmed_memory ID；第 5 轮热点成功后最终 use_count=5、last_used_at=2026-12-03T08:31:58.629479+08:00；作品保持草稿态，未发布。"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "个人 + 小团队协作与公网手机预览 /preview/{token}",
+      "verdict": "PASS",
+      "items": [
+        {
+          "item": "editor/viewer 权限矩阵",
+          "verdict": "PASS",
+          "detail": "沿用 data/team-permission-matrix.json：editor/viewer 7 项接口全部符合预期，临时成员与邀请已清理。"
+        },
+        {
+          "item": "带图公众号稿公网预览 390×844",
+          "verdict": "PASS",
+          "detail": "https://ops-api.88813888.xyz/preview/{token} 无 Cookie、iPhone UA、390×844：HTTP 200，CSP/nosniff/no-referrer/no-store 生效，scrollWidth=390/clientWidth=390，图片 complete=true、naturalWidth=2560、naturalHeight=1536；证据 07-wechat-preview-390x844.png。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "红线守卫与热点降级手动粘贴参考真实补跑",
+      "verdict": "PASS",
+      "items": [
+        {
+          "item": "红线守卫",
+          "verdict": "PASS",
+          "detail": "未点小红书发布、未公众号群发、未开启 AUTO_ADOPT、未批量确认/执行；热点建议未自动入库，选题池保持 []；未开启热点采集、未改后端配置。"
+        },
+        {
+          "item": "热点降级→手动粘贴参考→生成热点选题（第 5 轮）",
+          "verdict": "PASS",
+          "detail": "账号级热点 enabled=false/no_strategy 降级态下手贴 101 字少数派 2026-11-23 真实摘要，单次点击「生成热点选题」成功；未触发 25s/30s 超时，无错误横幅。ai_call_id=f31f8f58-7f2d-4364-a4ab-34efcb7ca25d，at=2026-12-03T08:31:58.62765+08:00，模型 此客户端 · magpie-fast / workbuddy-ai/deepseek-v4.1-flash，backend latency_ms=17,799，tokens=2,812（prompt 692 / completion 2,120），work_id=null。点击到界面回读 elapsed_ms=51,155，与后端延迟分开记录。返回 6 条与摘要直接相关的建议，format 均为 image_note；页面显示「本次参考：定位档案、AI 记忆 1 条」。H-01 回读 GET /topics=[]，未自动入库。hot_item_id/source_url 按界面缺省 + 服务端 omitempty 记为 null/空，原始 HTTP body 未单独抓包。证据 15-hot-suggest-success-round5.png、data/hot-suggest-round5-success.json。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "真实模型 Token 消耗、费用账单与安全合规扫描",
+      "verdict": "PASS",
+      "items": [
+        {
+          "item": "usage 净增",
+          "verdict": "PASS",
+          "detail": "2026-12-03 基线 calls=8 / prompt=0 / completion=0 / tokens=0；生成后 calls=9 / prompt=692 / completion=2120 / tokens=2812；净增 +1/+692/+2120/+2812，failed=0，cost=null。累计 calls=251 / prompt=179126 / completion=59624 / cost=null。"
+        },
+        {
+          "item": "agent-cost",
+          "verdict": "PASS",
+          "detail": "14 runs、123528 prompt、13184 completion 前后不变；cost_micros=null，14 条均为 unpriced；本轮热点调用只产生 ai_call，未新增 agent run。"
+        },
+        {
+          "item": "收费模型计费核对",
+          "verdict": "NOT_APPLICABLE",
+          "detail": "全部真实调用为免费/本机桌面模型，cost/cost_micros 均为 null，无收费模型成功调用，未伪造金额。"
+        },
+        {
+          "item": "敏感信息与 PNG 元数据扫描",
+          "verdict": "PASS",
+          "detail": "全目录 TEXT_FILES=25 HITS=0；0 API Key、0 AppSecret、0 Cookie/Token 值、0 密码值、0 邮箱/手机号、0 公网 IPv4、0 本机绝对路径、0 原始昵称；现有 PNG（01–11、13–15，共 14 张）全部无 tEXt/iTXt/zTXt 元数据。证据 data/scan-result.txt。"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "证据归档与 13/13 台账收口",
+      "verdict": "PASS",
+      "items": [
+        {
+          "item": "证据归档",
+          "verdict": "PASS",
+          "detail": "新增 15-hot-suggest-success-round5.png、data/hot-suggest-round5-success.json；刷新 data/usage-final.json、data/agentcost-final.json、data/ai-status-final.json、data/scan-result.txt、README.md 与 prod-verification.json；第 4 轮 14-hot-suggest-timeout-round4.png 与 hot-suggest-round4-failure.json 原样保留。"
+        },
+        {
+          "item": "13/13 台账收口",
+          "verdict": "PASS",
+          "detail": "docs/42-真实闭环验收总台账.md 更新为 13/13 已闭环、RC-25 已闭环（2026-12-03）并补 §4 闭环卡片与 §6 变更记录；docs/35 CF-P2-QA-03 关闭；docs/08 追加 RC-25 与 CF-P2-QA-03 关闭句；docs/43 同步 OPT-E05 / Phase 4 与 RC-25 联动状态；docs/archive/local/37 §8.3 T3-3 追加批次关闭句。"
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "verdict": "CLOSED",
+    "passed_standards": 5,
+    "complete_standards": [1, 2, 3, 4, 5],
+    "reason": "标准 3 第 5 轮在同一真实少数派摘要与账号级热点关闭降级态下真实返回 6 条带上下文建议，H-01 守住；标准 4 最终账单与全目录脱敏/PNG 元数据扫描通过；标准 1/2 沿用第 4 轮已通过结论；标准 5 完成 13/13 台账收口。",
+    "known_boundaries": [
+      "小红书自动草稿填充两次 draft_save_failed 作为平台变更降级项，由 OPT-U03 人工接管真实保存成功替代通过，自动填充本身未 PASS，未点发布。",
+      "复盘报告 work_ids 实际为 1 篇；UI toast「本次参考：作品数据 10 篇」只是选择范围提示，不得按 10 篇记账。",
+      "T1/T7 read_unit/share_unit=unknown，favorite_rate/follow_rate/interaction_rate 全为 null；T3/T30 无正式指标，同账号基准样本 0。",
+      "全部调用为免费/本机桌面模型，cost=null / cost_micros=null；未伪造金额。",
+      "第 4 轮两次热点超时 NJUc4-001529、NJUc4-001638 与首次误点无上下文残留列表保留可追溯，不计入第 5 轮成功。",
+      "账号级热点 enabled=false/no_strategy，全局 /admin/crawl 仍为 mode=allow/level=conservative；不能写成全局采集关闭。",
+      "2026-12-03 基线回读的 2026-12-02 日行为 93 calls（第 4 轮 21:32 快照为 91），多出的 2 次发生在第 4 轮快照后，未归因、未计入 12-03 净增；本轮净增严格按 12-03 日行 8→9 计算，usage-final.json 保留生产原样回读。",
+      "hot_item_id/source_url 为界面缺省 + 服务端 omitempty 的契约推定（nil/空），原始 HTTP body 未单独抓包。"
+    ],
+    "decisions_needed": []
+  }
+}

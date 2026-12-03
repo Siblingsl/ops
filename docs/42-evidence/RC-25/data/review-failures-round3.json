@@ -1,0 +1,65 @@
+{
+  "note": "RC-25 7 天复盘真实调用结果；不含账号昵称与凭证。任务均来自 production API，非 mock。",
+  "work_id": "3be88948-a7c1-45f6-9895-a384491a19ff",
+  "account_suffix": "d7f1af",
+  "attempts": [
+    {
+      "job_id": "b322894a-8228-47b5-b981-1d16d1e43884",
+      "analysis_version": 2,
+      "route": "desktop/deepseek-v4.1-flash",
+      "status": "failed",
+      "error": "desktop_ai_offline",
+      "elapsed_seconds": 40.6
+    },
+    {
+      "job_id": "806df0d0-7906-4129-a98e-175a4fb0f141",
+      "analysis_version": 1,
+      "route": "desktop/deepseek-v4.1-flash",
+      "status": "failed",
+      "error": "desktop_ai_offline",
+      "elapsed_seconds": 18.6
+    },
+    {
+      "job_id": "162f6272-354d-499e-84c8-1f0ef6a8d81a",
+      "analysis_version": null,
+      "route": "desktop/autoclaw-zai_glm-5.3-flash",
+      "status": "failed",
+      "error": "本机模型等待首个有效内容超时",
+      "elapsed_seconds": 113
+    },
+    {
+      "job_id": "8ac278f8-c4d7-466a-a9ee-3d1f2d81d541",
+      "analysis_version": 2,
+      "route": "desktop/opencode-zen-free_deepseek-v4.1-flash-free",
+      "status": "failed",
+      "error": "desktop_ai_offline",
+      "elapsed_seconds": 4.9
+    },
+    {
+      "job_id": "29f409e3-8461-4f3b-abc5-67512982fd56",
+      "analysis_version": 1,
+      "route": "desktop/opencode-zen-free_deepseek-v4.1-flash-free",
+      "status": "failed",
+      "error": "desktop_ai_offline",
+      "elapsed_seconds": 29.8
+    }
+  ],
+  "server_route_fallbacks": [
+    {
+      "job_id": "bdb07268-3bf4-4e8a-a384-0e152e327470",
+      "status": "failed",
+      "http_status": 404,
+      "error": "S5-free is deprecated"
+    }
+  ],
+  "post_state": {
+    "review_reports": 0,
+    "account_memories": 0,
+    "ai_status": {
+      "ready": true,
+      "vision_route": true,
+      "image_route": false,
+      "tokens_today": 22489
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "account_alias": "xhs-d7f1af",
+  "memory_id": "60ec5037-0a0b-477d-8245-eff692351a35",
+  "baseline_after_review": 0,
+  "after_remember": 0,
+  "after_title_generation": 1,
+  "after_round4_hot_suggest_attempts": 4,
+  "after_round5_hot_suggest_success": 5,
+  "current": 5,
+  "last_used_at": "2026-12-03T08:31:58.629479+08:00",
+  "note": "0→1 由第二篇作品标题候选生成触发；第 4 轮热点超时重试期间记忆槽仍被调用并累加至 4；第 5 轮带 101 字粘贴上下文的热点选题真实成功后再加 1 至 5。失败调用不用于标准 3 通过判定。"
+}
