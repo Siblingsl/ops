@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { KeyRound, Loader2 } from 'lucide-react'
 import { Button, Notice } from '@/components/ui'
+import { BackToSettings } from '@/components/back-to-settings'
 import { api } from '@/lib/api'
 import type { DesktopMcpOAuthInput, DesktopMcpOAuthStatus } from '@/lib/desktop-presentation'
 import { getDesktopMcpOAuthStatus, hasDesktopBridgeMethod, isUnsupportedBridgeResult, revokeDesktopMcpOAuth, startDesktopMcpOAuth, validateDesktopMcpConnection } from '@/lib/platform-bridge'
@@ -301,7 +302,10 @@ export default function Plugins() {
         <h1 className="text-lg font-semibold text-ink-800">插件与工具</h1>
         <p className="mt-1 text-[13px] text-mist-600">MCP 连接注册与调用。安装与启用分离；启用前需验证连接。</p>
       </div>
-      <Button size="sm" variant="primary" onClick={() => setShowAdd(!showAdd)}>{showAdd ? '取消' : '添加连接'}</Button>
+      <div className="flex items-center gap-2">
+        <BackToSettings />
+        <Button size="sm" variant="primary" onClick={() => setShowAdd(!showAdd)}>{showAdd ? '取消' : '添加连接'}</Button>
+      </div>
     </header>
 
     {error && <Notice tone="gamboge">{error}</Notice>}

@@ -47,9 +47,15 @@ test('OPT-S03：仅 plugins 一个真实条目被标记软冻结（D-225 解冻 
   assert.equal(allFrozen, frozen.length, 'frozenHidden 标记数必须正好 1 项，不得误伤其他设置项')
 })
 
-test('OPT-S03：未引入 feishu / parser-diagnostics 条目，memory / skills / mail / crawl / desktop-ai 不冻结', () => {
-  for (const path of ['/settings/feishu', '/settings/parser-diagnostics']) {
-    assert.equal(entryChunk(literal, path), null, `${path} 本不在 settingsEntries，不得新增`)
+test('OPT-S03：feishu / job-runs / parser-diagnostics 不进入设置菜单，但保留深链宿主', () => {
+  for (const path of ['/settings/feishu', '/settings/job-runs', '/settings/parser-diagnostics']) {
+    assert.equal(entryChunk(literal, path), null, `${path} 不得进入 settingsEntries 导航事实源`)
+  }
+  const deepStart = registry.indexOf('export const deepLinkSettingsEntries')
+  assert.ok(deepStart >= 0, '缺少 deepLinkSettingsEntries')
+  const deep = registry.slice(deepStart, registry.indexOf('\n]', deepStart))
+  for (const path of ['/settings/feishu', '/settings/job-runs', '/settings/parser-diagnostics']) {
+    assert.ok(deep.includes(`path: '${path}'`), `${path} 未登记为保留深链`)
   }
   // D-225 / RC-11：恢复小团队邀请邮件入口，/settings/mail 解冻并归入「团队与工作区」。
   // D-226 / RC-12：恢复超管热点采集与日志入口，/settings/crawl 解冻并归入「高级与诊断」。
@@ -59,6 +65,17 @@ test('OPT-S03：未引入 feishu / parser-diagnostics 条目，memory / skills /
     assert.ok(chunk, `settingsEntries 缺少条目 ${path}`)
     assert.doesNotMatch(chunk, /frozenHidden/, `${path} 不得被软冻结（D-151 / OPT-W02 / D-225 / D-226 / D-227 已放开）`)
   }
+})
+
+test('OPT-S03：plugins / export 是主窗口工具，设置窗不得再内嵌', () => {
+  for (const path of ['/settings/plugins', '/settings/export']) {
+    const chunk = entryChunk(literal, path)
+    assert.ok(chunk, `settingsEntries 缺少条目 ${path}`)
+    assert.match(chunk, /tool: true/, `${path} 必须标记 tool: true`)
+  }
+  const deepStart = registry.indexOf('export const deepLinkSettingsEntries')
+  const deep = registry.slice(deepStart, registry.indexOf('\n]', deepStart))
+  assert.doesNotMatch(deep, /tool: true/, '保留深链必须由设置窗承载')
 })
 
 test('OPT-S03：三处导航取数统一过滤 frozenHidden，深链查找保持原样', () => {
@@ -71,12 +88,14 @@ test('OPT-S03：三处导航取数统一过滤 frozenHidden，深链查找保持
   assert.match(registry, /if \(path === '\/settings'\) return settingsEntries\[0\]/)
 })
 
-test('OPT-S03：desktopSettingsPanel 不参与冻结过滤，冻结项深链仍能打开设置窗', () => {
+test('OPT-S03：desktopSettingsPanel 仍按 tool/desktopHidden 决定宿主，保留深链仍能打开设置窗', () => {
   const start = desktopSettings.indexOf('export function desktopSettingsPanel')
   assert.ok(start >= 0, '缺少 desktopSettingsPanel')
   const body = desktopSettings.slice(start, desktopSettings.indexOf('\n}', start) + 2)
   assert.match(body, /return entry\?\.tool \|\| entry\?\.desktopHidden \? undefined : entry/)
-  assert.doesNotMatch(body, /frozenHidden/, 'desktopSettingsPanel 加入 frozenHidden 会让 /settings/plugins 深链失效')
+  assert.doesNotMatch(body, /frozenHidden/, 'desktopSettingsPanel 加入 frozenHidden 会让保留深链失效')
+  // 深链查找必须能命中非 settingsEntries 的保留项，否则 DesktopSettingsContent 分支不可达。
+  assert.match(registry, /deepLinkSettingsEntries\.filter\(\(entry\) => path\.startsWith\(entry\.path\)\)/)
 })
 
 test('OPT-S03：命令面板冻结项对管理员同样不下发', () => {

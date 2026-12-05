@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Button, Card, CardHeader, PageHeader, Select, platformLabel } from '@/components/ui'
+import { BackToSettings } from '@/components/back-to-settings'
 import { errorMessage, rawRequest } from '@/lib/api'
 import { useAccounts } from '@/lib/session'
 import { useSettingsDraft } from '@/lib/desktop-settings'
@@ -31,7 +32,7 @@ export default function ExportPage() {
   }
   return (
     <div className="animate-fade-in">
-      <PageHeader title="数据导出" desc="导出作品、素材或复盘结果。若会话需要，会先要求确认登录密码。" />
+      <PageHeader title="数据导出" desc="导出作品、素材或复盘结果。若会话需要，会先要求确认登录密码。" action={<BackToSettings />} />
       <Card className="p-5">
         <CardHeader title="选择范围" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">

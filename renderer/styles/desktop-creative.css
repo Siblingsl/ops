@@ -10,6 +10,7 @@
   --ops-border: #e7e1f0;
   --ops-accent: #7052ba;
   --ops-accent-soft: #ece5fc;
+  --ops-accent-ink: var(--ops-accent);
   --ops-success: #37715f;
   --ops-success-soft: #e5f2eb;
   --ops-confirm: #80521b;
@@ -74,6 +75,7 @@
   --ops-border: #484056;
   --ops-accent: #c6b4f0;
   --ops-accent-soft: #45365e;
+  --ops-accent-ink: var(--ops-accent);
   --ops-success: #a0d2ba;
   --ops-success-soft: #2b443b;
   --ops-confirm: #efc488;

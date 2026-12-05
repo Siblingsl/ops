@@ -13,9 +13,11 @@ const CapabilitiesSettings = lazy(() => import('@/pages/settings/Capabilities'))
 const Skills = lazy(() => import('@/pages/settings/Skills'))
 const Words = lazy(() => import('@/pages/settings/Words'))
 const Security = lazy(() => import('@/pages/settings/Security'))
-const Export = lazy(() => import('@/pages/settings/Export'))
 const Daily = lazy(() => import('@/pages/settings/Daily'))
 const HotSources = lazy(() => import('@/pages/settings/Crawl').then((module) => ({ default: module.HotSources })))
+const Feishu = lazy(() => import('@/pages/settings/Feishu'))
+const JobRuns = lazy(() => import('@/pages/settings/JobRuns'))
+const ParserDiagnostics = lazy(() => import('@/pages/settings/ParserDiagnostics'))
 
 export default function DesktopSettingsContent({ location }: { location: Location }) {
   return <Suspense fallback={<PageLoading />}><Routes location={location}>
@@ -31,9 +33,11 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
       <Route path="words" element={<Words />} />
       <Route path="security" element={<Security section="password" />} />
       <Route path="mail" element={<Security section="smtp" />} />
-      <Route path="export" element={<Export />} />
       <Route path="hot-sources" element={<HotSources />} />
       <Route path="daily" element={<Daily />} />
+      <Route path="feishu" element={<Feishu />} />
+      <Route path="job-runs" element={<JobRuns />} />
+      <Route path="parser-diagnostics" element={<ParserDiagnostics />} />
       <Route path="budget" element={<BudgetSettings />} />
       <Route path="desktop-ai" element={<DesktopPolicy />} />
       <Route path="local/connection" element={<LocalSettingsFallback panel="connection" />} />

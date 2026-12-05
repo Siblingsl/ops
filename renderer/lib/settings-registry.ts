@@ -33,7 +33,8 @@ export const settingsEntries: SettingsEntry[] = [
   // DEV-AI27-13（W13）：个人跨对话记忆管理（本人私有）。
   { path: '/settings/memory', label: '个性化 · 记忆', group: '工作区设置', scope: '个人', icon: Sparkles, keywords: '记忆 个性化 候选 确认 偏好' },
   // DEV-AI27-14（W14b）：插件/MCP 连接管理（本人私有）。
-  { path: '/settings/plugins', label: '插件与工具', group: '工作区设置', scope: '个人', icon: Plug, keywords: '插件 MCP 连接 工具 stdio 启用', frozenHidden: true },
+  // 保留冻结深链，但宿主必须是主窗口工具页（F01）；tool 让桌面设置宿主让出主窗。
+  { path: '/settings/plugins', label: '插件与工具', group: '工作区设置', scope: '个人', icon: Plug, keywords: '插件 MCP 连接 工具 stdio 启用', frozenHidden: true, tool: true },
   { path: '/settings/security', label: '登录与安全', group: '工作区设置', scope: '个人', icon: KeyRound, keywords: '密码 登录' },
   { path: '/settings/accounts', label: '平台账号与凭证', group: '工作区设置', scope: '当前账号', icon: Users, keywords: '公众号 微信公众号 小红书 今日头条 登录 凭证 回填 账号类型' },
   { path: '/settings/members', label: '成员与邀请', group: '工作区设置', scope: '工作区', icon: Users, keywords: '协作 邀请码 工作区名称' },
@@ -53,7 +54,7 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/daily', label: '每日推荐设置', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '后台 时间 主推 备选' },
   // D-225：解冻邀请邮件入口（保留 webHidden），归入「团队与工作区」，供 RC-11 小团队邀请邮件使用。
   { path: '/settings/mail', label: '邀请邮件', group: '工作区设置', scope: '工作区', icon: Users, keywords: 'SMTP 邮箱', webHidden: true },
-  { path: '/settings/export', label: '数据导出', group: '数据与工具', scope: '工作区', icon: Gauge, keywords: 'CSV Markdown 下载' },
+  { path: '/settings/export', label: '数据导出', group: '数据与工具', scope: '工作区', icon: Gauge, keywords: 'CSV Markdown 下载', tool: true },
   { path: '/settings/prompts', label: '提示词模板', desktopLabel: '提示词模板与测试集', group: '数据与工具', scope: '工作区', icon: ScrollText, keywords: '独立工具', tool: true },
   { path: '/settings/logs', label: '操作日志', group: '数据与工具', scope: '工作区', icon: ScrollText, keywords: '独立工具', tool: true },
   { path: '/settings/trash', label: '回收站', group: '数据与工具', scope: '工作区', icon: Trash2, keywords: '独立工具', tool: true },
@@ -64,6 +65,16 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/local/ai', label: '本机 AI 配置', group: '本机与系统', scope: '此电脑', icon: Cpu, keywords: '模型 密钥 代理 自检 任务映射', localPanel: 'ai', webHidden: true },
   { path: '/settings/local/account-device', label: '账号与设备', group: '本机与系统', scope: '此电脑', icon: Users, keywords: '登录 重新认证 设备 平台 browser', localPanel: 'account-device', webHidden: true },
   { path: '/settings/local/diagnostics', label: '诊断与关于', group: '本机与系统', scope: '此电脑', icon: Activity, keywords: '脱敏 诊断 版本 服务信息 数据占用', localPanel: 'diagnostics', webHidden: true },
+]
+
+/**
+ * 保留深链：只在设置窗深链查找中命中，不进入用户菜单、桌面设置导航或命令面板。
+ * 这些页面仍由 App.tsx 的主窗口路由保留；桌面宿主命中后以设置窗内嵌页呈现。
+ */
+export const deepLinkSettingsEntries: SettingsEntry[] = [
+  { path: '/settings/feishu', label: '飞书通知', desktopLabel: '飞书机器人', group: '数据与工具', scope: '工作区', icon: Bot, keywords: '飞书 webhook 机器人 通知' },
+  { path: '/settings/job-runs', label: '系统任务', group: '数据与工具', scope: '工作区', icon: Activity, keywords: '定时任务 台账 补跑' },
+  { path: '/settings/parser-diagnostics', label: '采集诊断', group: '数据与工具', scope: '工作区', icon: Activity, keywords: '采集 失败 配方 诊断' },
 ]
 
 /** 用户菜单"工作区设置"分组：高频四项；其余进"高级设置"折叠。 */
@@ -133,7 +144,9 @@ export function settingsEntryFor(pathname: string): SettingsEntry | undefined {
   const path = pathname.replace(/\/$/, '') || '/'
   if (path === '/settings') return settingsEntries[0]
   // 路径前缀匹配按长度降序，保证 /settings/local/ai 不会先命中 /settings/local。
+  // 菜单项优先；未命中再查保留深链，避免深链条目污染三处导航取数。
   return settingsEntries.filter((entry) => path.startsWith(entry.path)).sort((a, b) => b.path.length - a.path.length)[0]
+    ?? deepLinkSettingsEntries.filter((entry) => path.startsWith(entry.path)).sort((a, b) => b.path.length - a.path.length)[0]
 }
 
 /** 命令面板用的 (路径, 名称) 列表；管理员项由调用方按角色追加。 */
