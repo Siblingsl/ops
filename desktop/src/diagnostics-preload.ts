@@ -5,7 +5,7 @@ const api = {
   getState: () => ipcRenderer.invoke('ops-bridge-diag:get-state'),
   confirmPairing: () => ipcRenderer.invoke('ops-bridge-diag:confirm-pairing'),
   revoke: () => ipcRenderer.invoke('ops-bridge-diag:revoke'),
-  dispatch: (action: string, payload: unknown) => ipcRenderer.invoke('ops-bridge-diag:dispatch', action, payload),
+  dispatch: (action: string, payload: unknown, requestId?: string) => ipcRenderer.invoke('ops-bridge-diag:dispatch', action, payload, requestId),
   onUpdate: (cb: (snapshot: unknown) => void) => {
     const listener = (_event: unknown, snapshot: unknown) => cb(snapshot);
     ipcRenderer.on('ops-bridge-diag:update', listener);

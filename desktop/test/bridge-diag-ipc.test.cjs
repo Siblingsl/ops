@@ -138,6 +138,33 @@ test('DT-02: confirm-pairing 与 dispatch 未运行时的拒绝语义保持既�
   assert.equal(dispatch.value.reason, 'bridge not running');
 });
 
+test('DT-02: dispatch 将 request_id 第三参原样透传给桥', async (t) => {
+  const calls = [];
+  const fakeBridge = {
+    dispatch(action, payload, requestId) {
+      calls.push([action, payload, requestId]);
+      return { accepted: true, request_id: requestId, state: 'dispatched' };
+    },
+  };
+  const { ipcMain, handlers } = mkElectronMock();
+  bridge.registerDiagnosticsIpcForTest(ipcMain, productionGuard(77), () => fakeBridge);
+  const result = await invoke(handlers, 'ops-bridge-diag:dispatch', true, 'click', { selector: '#publish' }, 'req-diag-001');
+  assert.equal(result.ok, true);
+  assert.equal(result.value.request_id, 'req-diag-001');
+  assert.deepEqual(calls, [['click', { selector: '#publish' }, 'req-diag-001']]);
+});
+
+test('DT-02: 生产 handler、preload 与诊断页都保留 request_id 第三参', () => {
+  const fs = require('node:fs');
+  const bridgeSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'browser-bridge.ts'), 'utf8');
+  const preloadSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'diagnostics-preload.ts'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'browser-bridge', 'diagnostics.html'), 'utf8');
+  assert.ok(bridgeSource.includes("ipcMain.handle('ops-bridge-diag:dispatch', (event, action: string, payload: unknown, requestId?: string) =>"));
+  assert.ok(bridgeSource.includes('dispatch(String(action), payload, requestId)'));
+  assert.ok(preloadSource.includes("dispatch: (action: string, payload: unknown, requestId?: string) => ipcRenderer.invoke('ops-bridge-diag:dispatch', action, payload, requestId)"));
+  assert.ok(html.includes("$('request_id').value.trim() || undefined"));
+});
+
 // ---------------------------------------------------------------------------
 // ③ 诊断窗资产：diagnostics.html 必须进入构建产物（修复前从未复制）
 // ---------------------------------------------------------------------------

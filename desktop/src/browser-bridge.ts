@@ -1065,9 +1065,9 @@ export function registerDiagnosticsIpc(callerGuard: DiagnosticsCallerGuard | und
     bridge.revoke('diagnostics window');
     return { ok: true as const, generation: bridge.generation.n };
   });
-  ipcMain.handle('ops-bridge-diag:dispatch', (event, action: string, payload: unknown) => {
+  ipcMain.handle('ops-bridge-diag:dispatch', (event, action: string, payload: unknown, requestId?: string) => {
     guard(event);
-    return getBridge()?.dispatch(String(action), payload) ?? { accepted: false, reason: 'bridge not running' };
+    return getBridge()?.dispatch(String(action), payload, requestId) ?? { accepted: false, reason: 'bridge not running' };
   });
 }
 
@@ -1097,9 +1097,9 @@ export function registerDiagnosticsIpcForTest(
     bridge.revoke('diagnostics window');
     return { ok: true as const, generation: bridge.generation.n };
   });
-  ipcMainLike.handle('ops-bridge-diag:dispatch', (event: unknown, action: string, payload: unknown) => {
+  ipcMainLike.handle('ops-bridge-diag:dispatch', (event: unknown, action: string, payload: unknown, requestId?: string) => {
     guard(event);
-    return getBridge()?.dispatch(String(action), payload) ?? { accepted: false, reason: 'bridge not running' };
+    return getBridge()?.dispatch(String(action), payload, requestId) ?? { accepted: false, reason: 'bridge not running' };
   });
 }
 

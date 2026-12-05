@@ -111,7 +111,7 @@
     $('send').onclick = async () => {
       let payload = {};
       try { payload = JSON.parse($('payload').value || '{}'); } catch (e) { $('result').textContent = `payload JSON 错误：${e.message}`; return; }
-      const requestId = $('request_id').value.trim() || null;
+      const requestId = $('request_id').value.trim() || undefined;
       const res = await window.opsBridgeDiag.dispatch($('action').value, payload, requestId);
       $('result').textContent = `dispatch -> ${JSON.stringify(res, null, 2)}`;
     };
