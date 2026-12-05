@@ -54,6 +54,7 @@ docs/*
 !docs/42-evidence/
 !docs/42-evidence/**
 !docs/43-桌面端主攻与全局优化实施方案.md
+!docs/44-多平台视频生态与Reddit情报引擎实施方案.md
 !docs/90-决策与变更记录.md
 !docs/AI_HANDOFF.md
 # 历史归档只放行索引 README；archive/local 等本地草稿继续忽略
