@@ -123,6 +123,7 @@ import {
 import {
   applyDesktopUiIntent,
   configureBusinessIntents,
+  desktopWindowChrome,
   parseDesktopRoute,
   parseSaveModelInput
 } from './main/business-intents';
@@ -526,7 +527,7 @@ function installWebContentsZoomShortcuts(contents: WebContents): void {
 }
 
 function createBusinessWindow(businessSession: Session): void {
-  const dark = desktopTheme === 'dark';
+  const windowChrome = desktopWindowChrome(desktopTheme === 'dark');
   businessWindow = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -534,9 +535,9 @@ function createBusinessWindow(businessSession: Session): void {
     minHeight: 640,
     show: false,
     title: 'OPS Desktop',
-    backgroundColor: dark ? '#201d2b' : '#f7f7f7',
+    backgroundColor: windowChrome.backgroundColor,
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: dark ? '#201d2b' : '#f7f7f7', symbolColor: dark ? '#f1edf8' : '#6a6078', height: 38 },
+    titleBarOverlay: windowChrome.titleBarOverlay,
     autoHideMenuBar: true,
     webPreferences: {
       session: businessSession,
@@ -1117,7 +1118,7 @@ function showFailureWindow(): void {
 }
 
 function createLocalWindow(title: string, url: string): BrowserWindow {
-  const dark = desktopTheme === 'dark';
+  const windowChrome = desktopWindowChrome(desktopTheme === 'dark');
   const window = new BrowserWindow({
     width: 1080,
     height: 850,
@@ -1125,9 +1126,9 @@ function createLocalWindow(title: string, url: string): BrowserWindow {
     minHeight: 640,
     title,
     autoHideMenuBar: true,
-    backgroundColor: dark ? '#201d2b' : '#f7f7f7',
+    backgroundColor: windowChrome.backgroundColor,
     titleBarStyle: 'hidden',
-    titleBarOverlay: { color: dark ? '#201d2b' : '#f7f7f7', symbolColor: dark ? '#f1edf8' : '#6a6078', height: 38 },
+    titleBarOverlay: windowChrome.titleBarOverlay,
     webPreferences: {
       session: session.fromPartition('ops-settings'),
       preload: path.join(__dirname, 'preload.js'),

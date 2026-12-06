@@ -14,6 +14,21 @@ import {
 } from '../ui-intents';
 import { runPlatformCommand } from './platform-collect';
 
+// Studio v7（D-228）：窗口底色与 Windows 标题栏覆盖层由同一处取色，main.ts 建窗与主题切换共用，避免三处漂移。
+export function desktopWindowChrome(dark: boolean): {
+  backgroundColor: string;
+  titleBarOverlay: { color: string; symbolColor: string; height: number };
+} {
+  return {
+    backgroundColor: dark ? '#121620' : '#F8FAFD',
+    titleBarOverlay: {
+      color: dark ? '#0D1017' : '#EDF1F8',
+      symbolColor: dark ? '#EFF3FA' : '#525E73',
+      height: 38
+    }
+  };
+}
+
 export interface BusinessIntentDeps {
   getBusinessWindow(): BrowserWindow | null;
   isBusinessUrl(url: string): boolean;
@@ -349,13 +364,9 @@ export function applyDesktopUiIntent(window: BrowserWindow, intent: DesktopUiInt
     d.setDesktopTheme(intent.theme);
     nativeTheme.themeSource = intent.theme;
     void fs.writeFile(path.join(app.getPath('userData'), 'desktop-ui-theme'), intent.theme, 'utf8').catch(() => undefined);
-    const dark = intent.theme === 'dark';
+    const windowChrome = desktopWindowChrome(intent.theme === 'dark');
     for (const target of BrowserWindow.getAllWindows()) {
-      target.setTitleBarOverlay({
-        color: dark ? '#201d2b' : '#f7f7f7',
-        symbolColor: dark ? '#f1edf8' : '#6a6078',
-        height: 38
-      });
+      target.setTitleBarOverlay(windowChrome.titleBarOverlay);
       d.applyDesktopThemeToWindow(target, intent.theme);
     }
     return;

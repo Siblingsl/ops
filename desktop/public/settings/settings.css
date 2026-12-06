@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --canvas: #f5f3fa;
-  --surface: #fff;
-  --subtle: #f0edf7;
-  --text: #302b43;
-  --muted: #6a6078;
-  --border: #e7e1f0;
-  --accent: #7052ba;
-  --accent-soft: #ece5fc;
-  --success-soft: #e5f2eb;
-  --confirm-soft: #fff0d9;
-  --danger: #a43e56;
-  --danger-soft: #fae8ee;
-  --shadow: 0 16px 40px -20px rgb(48 33 76 / .24), 0 3px 10px rgb(48 33 76 / .08);
+  --canvas: #F8FAFD;
+  --surface: #FFFFFF;
+  --subtle: #F0F3F9;
+  --text: #141A26;
+  --muted: #525E73;
+  --border: #E2E7F0;
+  --accent: #265CE8;
+  --accent-soft: #EBF1FD;
+  --success-soft: #E9F6F0;
+  --confirm-soft: #FDF3E6;
+  --danger: #D94B62;
+  --danger-soft: #FCECEF;
+  --shadow: 0 0 0 1px rgb(15 23 42 / .06), 0 16px 40px -20px rgb(15 23 42 / .18), 0 3px 10px rgb(15 23 42 / .06);
   font-family: "Microsoft YaHei UI", "Segoe UI Variable", "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--canvas);
@@ -21,26 +21,26 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #201d2b;
-  --surface: #2b2739;
-  --subtle: #353044;
-  --text: #f1edf8;
-  --muted: #b4abc8;
-  --border: #484056;
-  --accent: #b29add;
-  --accent-soft: #45365e;
-  --success-soft: #2b443b;
-  --confirm-soft: #483a2a;
-  --danger: #f1aabd;
-  --danger-soft: #4b303e;
-  --shadow: 0 18px 44px -20px rgb(0 0 0 / .58), 0 4px 12px rgb(0 0 0 / .28);
+  --canvas: #121620;
+  --surface: #191F2D;
+  --subtle: #0E121B;
+  --text: #EFF3FA;
+  --muted: #9AA6BD;
+  --border: #273144;
+  --accent: #6DA2FF;
+  --accent-soft: #1E2D4A;
+  --success-soft: #173228;
+  --confirm-soft: #332515;
+  --danger: #E46B7E;
+  --danger-soft: #351A22;
+  --shadow: 0 0 0 1px rgb(255 255 255 / .10), 0 18px 44px -20px rgb(0 0 0 / .65), 0 4px 12px rgb(0 0 0 / .30);
 }
 
 * { box-sizing: border-box; }
 
 .login-flow { width: min(680px, calc(100vw - 48px)); max-height: calc(100dvh - 80px); padding: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); overflow: hidden; }
 .login-flow[open] { display: flex; flex-direction: column; }
-.login-flow::backdrop { background: rgb(26 20 40 / .46); backdrop-filter: blur(3px); }
+.login-flow::backdrop { background: rgb(15 23 42 / .34); backdrop-filter: blur(3px); }
 .login-flow-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 8px; flex: 0 0 auto; }
 .login-flow-header > div { min-width: 0; }
 .login-flow-header h2 { margin: 5px 0 7px; font-size: 21px; }
@@ -105,7 +105,7 @@ body.offline-page .panel { display: flex; flex-direction: column; gap: 16px; max
 .eyebrow { color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .16em; }
 h1 { margin: 6px 0 4px; font-family: "Microsoft YaHei UI", "Segoe UI Variable", sans-serif; font-size: 26px; letter-spacing: -.5px; }
 .lead { max-width: 860px; margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.settings-nav { position: sticky; z-index: 5; top: 58px; display: flex; align-self: start; flex-direction: column; gap: 4px; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--canvas) 92%, transparent); box-shadow: 0 5px 15px rgb(48 33 76 / .05); backdrop-filter: blur(12px); }
+.settings-nav { position: sticky; z-index: 5; top: 58px; display: flex; align-self: start; flex-direction: column; gap: 4px; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--canvas) 92%, transparent); box-shadow: 0 5px 15px rgb(15 23 42 / .05); backdrop-filter: blur(12px); }
 .settings-nav button { min-height: 36px; padding: 7px 10px; border-radius: 9px; background: transparent; color: var(--muted); font-size: 11px; text-align: left; white-space: nowrap; }
 .settings-nav button:hover, .settings-nav button:focus-visible { background: var(--accent-soft); color: var(--text); outline-color: var(--accent); }
 .settings-nav button.active, .settings-nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
@@ -115,8 +115,8 @@ h1 { margin: 6px 0 4px; font-family: "Microsoft YaHei UI", "Segoe UI Variable", 
 .settings-tab-panel > h2 { margin: 0; font-size: 18px; font-weight: 700; }
 .settings-tab-panel > h2:focus { outline: none; }
 .settings-description { margin: -7px 0 2px; color: var(--muted); font-size: 11px; line-height: 1.7; }
-.card, .notice { grid-column: auto; min-width: 0; margin: 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); box-shadow: 0 1px 2px rgb(48 33 76 / .025); transition: border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease; }
-.card:hover { border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); box-shadow: 0 8px 24px -16px rgb(71 48 111 / .24); }
+.card, .notice { grid-column: auto; min-width: 0; margin: 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); box-shadow: 0 1px 2px rgb(15 23 42 / .03); transition: border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease; }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 25%, var(--border)); box-shadow: 0 8px 24px -16px rgb(15 23 42 / .14); }
 .card h2, .card h3, .notice h2, .notice h3 { margin: 0 0 13px; font-size: 14px; font-weight: 700; }
 dl { margin: 0; }
 dl div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); }
