@@ -4,15 +4,432 @@
   <meta charset="UTF-8" />
   <title>OPS Browser Bridge</title>
   <style>
-    body { font-family: system-ui, sans-serif; width: 260px; margin: 0; padding: 12px; font-size: 13px; color: #1f2937; }
-    h1 { font-size: 14px; margin: 0 0 8px; }
-    .row { display: flex; justify-content: space-between; margin: 4px 0; }
-    .label { color: #6b7280; }
-    .code { font-size: 22px; letter-spacing: 6px; font-weight: 600; color: #6d28d9; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; }
-    .hint { color: #6b7280; font-size: 12px; line-height: 1.5; }
-    .ok { color: #16a34a; } .bad { color: #dc2626; }
-    ul { margin: 4px 0 0; padding-left: 16px; max-height: 120px; overflow: auto; }
-    li { margin: 2px 0; font-size: 12px; }
+    /* DV2-03 · N03 Chrome 扩展配对与授权弹窗
+       Token 与 N03 设计稿 / 01 §3.2 同值；只改视觉，十个 ID 与 popup.js 全部不动。 */
+    :root {
+      color-scheme: light;
+      --ops-canvas: #F8FAFD;
+      --ops-surface: #FFFFFF;
+      --ops-subtle: #F0F3F9;
+      --ops-text: #141A26;
+      --ops-muted: #525E73;
+      --ops-soft: #7A8699;
+      --ops-border: #E2E7F0;
+      --ops-accent: #265CE8;
+      --ops-accent-soft: #EBF1FD;
+      --ops-accent-ink: #1C49BF;
+      --ops-primary: #182238;
+      --ops-primary-hover: #24324E;
+      --ops-success: #1E9162;
+      --ops-danger: #D94B62;
+      --ops-confirm: #C5791E;
+      --font-sans: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ops-canvas: #121620;
+        --ops-surface: #191F2D;
+        --ops-subtle: #0E121B;
+        --ops-text: #EFF3FA;
+        --ops-muted: #9AA6BD;
+        --ops-soft: #74829C;
+        --ops-border: #273144;
+        --ops-accent: #6DA2FF;
+        --ops-accent-soft: #1E2D4A;
+        --ops-accent-ink: #A3C4FF;
+        --ops-primary: #3568D4;
+        --ops-primary-hover: #4A7BE2;
+        --ops-success: #44B484;
+        --ops-danger: #E46B7E;
+        --ops-confirm: #E29B47;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      width: 260px;
+      background: var(--ops-canvas);
+    }
+
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 12px;
+      overflow-x: hidden;
+      background: var(--ops-canvas);
+      color: var(--ops-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* 头部：27px 品牌块 + 14px 标题 + 6px live dot */
+    body > h1 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      color: var(--ops-text);
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    body > h1::before {
+      content: "";
+      box-sizing: border-box;
+      flex: none;
+      width: 27px;
+      height: 27px;
+      border: 1px solid color-mix(in srgb, var(--ops-accent) 26%, var(--ops-border));
+      border-radius: 8px;
+      background:
+        linear-gradient(var(--ops-accent), var(--ops-accent)) 7px 7px / 3px 12px no-repeat,
+        linear-gradient(var(--ops-accent), var(--ops-accent)) calc(100% - 10px) 7px / 3px 12px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--ops-accent) 42%, transparent), color-mix(in srgb, var(--ops-accent) 42%, transparent)) 7px 12px / calc(100% - 14px) 2px no-repeat,
+        linear-gradient(145deg, color-mix(in srgb, var(--ops-accent-soft) 82%, var(--ops-surface)), var(--ops-surface));
+    }
+
+    body > h1::after {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--ops-soft);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ops-soft) 14%, transparent);
+    }
+
+    body:has(#paired.ok) > h1::after {
+      background: var(--ops-success);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ops-success) 16%, transparent);
+    }
+
+    body:has(#paired.bad) > h1::after {
+      background: var(--ops-danger);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ops-danger) 16%, transparent);
+    }
+
+    /* 桥状态卡：把宿主 / 配对两行拼成一张 12px 圆角卡 */
+    body > .row:nth-child(2),
+    body > .row:nth-child(3) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      margin: 0;
+      padding: 0 10px;
+      background: var(--ops-surface);
+    }
+
+    body > .row:nth-child(2) {
+      min-height: 32px;
+      padding-top: 7px;
+      border: 1px solid var(--ops-border);
+      border-bottom-color: color-mix(in srgb, var(--ops-border) 68%, transparent);
+      border-radius: 12px 12px 0 0;
+    }
+
+    body > .row:nth-child(3) {
+      min-height: 33px;
+      padding-bottom: 8px;
+      border: 1px solid var(--ops-border);
+      border-top: 0;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .label {
+      flex: none;
+      color: var(--ops-soft);
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    #host,
+    #paired {
+      position: relative;
+      min-width: 0;
+      padding-left: 11px;
+      color: var(--ops-muted);
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 550;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    #host::before,
+    #paired::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      margin-top: -2.5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    #host { color: var(--ops-success); }
+    body:has(#paired.bad) #host { color: var(--ops-muted); }
+    #paired { color: var(--ops-confirm); }
+    #paired.ok { color: var(--ops-success); }
+    #paired.bad { color: var(--ops-danger); }
+
+    /* 短码卡 */
+    #pairing-box {
+      margin-top: 8px;
+      padding: 9px 10px 10px;
+      border: 1px solid color-mix(in srgb, var(--ops-accent) 30%, var(--ops-border));
+      border-radius: 12px;
+      background:
+        radial-gradient(180px 80px at 50% 0%, color-mix(in srgb, var(--ops-surface) 62%, transparent), transparent 72%),
+        var(--ops-accent-soft);
+    }
+
+    #pairing-box .hint {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      color: var(--ops-accent-ink);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 550;
+    }
+
+    #code {
+      margin: 6px 0 0;
+      color: var(--ops-accent);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 6px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      text-indent: 6px;
+      white-space: nowrap;
+    }
+
+    /* 提示：2px 语义竖线 */
+    body > #hint {
+      margin: 9px 0 10px;
+      padding-left: 9px;
+      border-left: 2px solid var(--ops-border);
+      color: var(--ops-muted);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    body:has(#paired.ok) > #hint {
+      border-left-color: color-mix(in srgb, var(--ops-success) 65%, transparent);
+    }
+
+    body:has(#pairing-box:not([hidden])) > #hint {
+      border-left-color: color-mix(in srgb, var(--ops-confirm) 65%, transparent);
+    }
+
+    /* 实例行：顶部虚线 */
+    body > .row:nth-child(6) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 0 !important;
+      padding-top: 7px;
+      border-top: 1px dashed color-mix(in srgb, var(--ops-border) 76%, transparent);
+    }
+
+    #instance {
+      color: var(--ops-muted);
+      font-family: var(--font-mono);
+      font-size: 12px !important;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 最近命令标题 + 右侧说明 */
+    body > .label:nth-child(7) {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px !important;
+      color: var(--ops-soft);
+      font-size: 12px;
+    }
+
+    body > .label:nth-child(7)::after {
+      content: "倒序 · 最近 8 条";
+      flex: none;
+      color: var(--ops-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    #cmds {
+      min-height: 42px;
+      max-height: 120px;
+      margin: 4px 0 0;
+      padding: 3px 8px;
+      overflow-y: auto;
+      list-style: none;
+      border: 1px solid var(--ops-border);
+      border-radius: 10px;
+      background: var(--ops-surface);
+      scrollbar-width: thin;
+      scrollbar-color: var(--ops-border) transparent;
+    }
+
+    #cmds:empty {
+      border-style: dashed;
+      background: color-mix(in srgb, var(--ops-subtle) 44%, var(--ops-surface));
+    }
+
+    #cmds::-webkit-scrollbar { width: 5px; }
+    #cmds::-webkit-scrollbar-thumb {
+      border-radius: 3px;
+      background: var(--ops-border);
+    }
+
+    #cmds li {
+      display: block;
+      min-height: 20px;
+      padding: 0 1px;
+      border-bottom: 1px dashed color-mix(in srgb, var(--ops-border) 62%, transparent);
+      color: var(--ops-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #cmds li:last-child { border-bottom: 0; }
+
+    #cmds li.ok::first-letter {
+      color: var(--ops-success);
+      font-weight: 700;
+    }
+
+    #cmds li.bad {
+      color: var(--ops-danger);
+    }
+
+    #cmds li.bad::first-letter {
+      color: var(--ops-danger);
+      font-weight: 700;
+    }
+
+    @media (min-height: 620px) {
+      #cmds { max-height: 168px; }
+    }
+
+    /* 可信输入 / debugger 可选权限 */
+    #debugger-box {
+      margin-top: 10px !important;
+      font-size: 0;
+      padding-top: 9px !important;
+      border-top-color: var(--ops-border) !important;
+    }
+
+    #debugger-box::before {
+      content: "可信输入";
+      display: block;
+      margin: 0 0 5px;
+      color: var(--ops-soft);
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    #debugger-box .hint {
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+      color: var(--ops-muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    #enable-debugger {
+      appearance: none;
+      vertical-align: middle;
+      min-height: 32px;
+      margin-top: 0 !important;
+      padding: 0 12px;
+      border: 1px solid var(--ops-primary);
+      border-radius: 9px;
+      background: var(--ops-primary);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+    }
+
+    #enable-debugger:hover {
+      border-color: var(--ops-primary-hover);
+      background: var(--ops-primary-hover);
+    }
+
+    #enable-debugger:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ops-accent) 20%, transparent);
+    }
+
+    #enable-debugger[disabled] {
+      border-color: var(--ops-border);
+      background: var(--ops-subtle);
+      color: var(--ops-muted);
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    #debugger-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      margin-left: 8px !important;
+      color: var(--ops-muted);
+      font-size: 12px;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    #debugger-state::before {
+      content: "";
+      flex: none;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    #enable-debugger:disabled + #debugger-state {
+      color: var(--ops-success);
+    }
   </style>
 </head>
 <body>
