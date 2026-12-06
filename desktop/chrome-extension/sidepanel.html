@@ -4,20 +4,371 @@
   <meta charset="UTF-8" />
   <title>OPS 侧边对话</title>
   <style>
-    body { font-family: system-ui, "Microsoft YaHei", sans-serif; margin: 0; padding: 10px; font-size: 13px; color: #1f2937; }
-    h1 { font-size: 14px; margin: 0 0 8px; color: #4c1d95; }
-    .row { margin: 6px 0; }
-    .label { color: #6b7280; font-size: 12px; }
-    textarea { width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 6px; padding: 6px; font-size: 13px; min-height: 64px; }
-    button { border: 1px solid #d1d5db; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
-    button.primary { background: #6d28d9; border-color: #6d28d9; color: #fff; }
-    button.danger { color: #dc2626; }
-    .msg { border-radius: 8px; padding: 8px; margin: 6px 0; font-size: 12px; line-height: 1.5; }
-    .msg.user { background: #ede9fe; }
-    .msg.assistant { background: #f5f3ff; }
-    .hint { color: #6b7280; font-size: 11px; line-height: 1.5; }
-    #state { font-size: 12px; }
-    .ok { color: #16a34a; } .bad { color: #dc2626; }
+    /* DV2-02 · N02 Chrome 扩展侧边对话
+       Token 与 N02 设计稿 / 01 §3.2 同值；只改视觉，七个 ID 与 sidepanel.js 事件链不动。 */
+    :root {
+      color-scheme: light;
+      --ops-canvas: #F8FAFD;
+      --ops-surface: #FFFFFF;
+      --ops-subtle: #F0F3F9;
+      --ops-text: #141A26;
+      --ops-muted: #525E73;
+      --ops-soft: #7A8699;
+      --ops-border: #E2E7F0;
+      --ops-accent: #265CE8;
+      --ops-accent-soft: #EBF1FD;
+      --ops-accent-ink: #1C49BF;
+      --ops-primary: #182238;
+      --ops-primary-hover: #24324E;
+      --ops-success: #1E9162;
+      --ops-success-soft: #E9F6F0;
+      --ops-danger: #D94B62;
+      --ops-danger-soft: #FCECEF;
+      --ops-confirm: #C5791E;
+      --ops-confirm-soft: #FDF3E6;
+      --font-sans: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      --ring-accent: 0 0 0 2px rgba(38, 92, 232, 0.20);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ops-canvas: #121620;
+        --ops-surface: #191F2D;
+        --ops-subtle: #0E121B;
+        --ops-text: #EFF3FA;
+        --ops-muted: #9AA6BD;
+        --ops-soft: #74829C;
+        --ops-border: #273144;
+        --ops-accent: #6DA2FF;
+        --ops-accent-soft: #1E2D4A;
+        --ops-accent-ink: #A3C4FF;
+        --ops-primary: #3568D4;
+        --ops-primary-hover: #4A7BE2;
+        --ops-success: #44B484;
+        --ops-success-soft: #12291F;
+        --ops-danger: #E46B7E;
+        --ops-danger-soft: #2C1620;
+        --ops-confirm: #E29B47;
+        --ops-confirm-soft: #332515;
+        --ring-accent: 0 0 0 2px rgba(109, 162, 255, 0.28);
+      }
+    }
+
+    html { height: 100%; }
+
+    body {
+      box-sizing: border-box;
+      height: 100vh;
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--ops-canvas);
+      color: var(--ops-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      container: n02-panel / inline-size;
+    }
+
+    /* 4.1 标题行：26px 品牌方块 + 14px H1（生产无 brand span，用 ::before 复刻） */
+    body > h1 {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 2px 1px 9px;
+      color: var(--ops-text);
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    body > h1::before {
+      content: "✦";
+      box-sizing: border-box;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--ops-accent) 22%, var(--ops-border));
+      border-radius: 8px;
+      background: var(--ops-accent-soft);
+      color: var(--ops-accent-ink);
+      font-size: 12px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 4.2 状态卡：两个 .row 上下拼成同一张卡（生产没有 panel-status 包裹层） */
+    body > .row:nth-child(2),
+    body > .row:nth-child(3) {
+      flex: none;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      background: var(--ops-surface);
+    }
+
+    body > .row:nth-child(2) {
+      padding: 9px 10px 3px;
+      border: 1px solid var(--ops-border);
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+    }
+
+    body > .row:nth-child(3) {
+      padding: 4px 10px 10px;
+      border: 1px solid var(--ops-border);
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+    }
+
+    body .label {
+      color: var(--ops-soft);
+      font-size: 12px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    #state {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      color: var(--ops-muted);
+      font-size: 13px;
+      font-weight: 550;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    #state::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 14%, transparent);
+    }
+
+    #state.ok { color: var(--ops-success); }
+    #state.bad { color: var(--ops-danger); }
+    #state:not(.ok):not(.bad) { color: var(--ops-soft); }
+    #state:not(.ok):not(.bad)::before { animation: n02-pulse 1.6s ease-in-out infinite; }
+
+    @keyframes n02-pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    #tab {
+      display: block;
+      min-width: 0;
+      color: var(--ops-muted);
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* 4.3 消息区 */
+    #messages {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 1px 6px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--ops-soft) 40%, transparent) transparent;
+    }
+
+    #messages::-webkit-scrollbar { width: 8px; }
+    #messages::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ops-soft) 36%, transparent);
+    }
+
+    .msg {
+      box-sizing: border-box;
+      max-width: 88%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      border: 1px solid color-mix(in srgb, var(--ops-accent) 16%, transparent);
+      border-bottom-right-radius: 4px;
+      background: var(--ops-accent-soft);
+      color: var(--ops-text);
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      border: 1px solid var(--ops-border);
+      border-bottom-left-radius: 4px;
+      background: var(--ops-canvas);
+      color: var(--ops-muted);
+    }
+
+    /* 4.4 输入与动作 */
+    body > .row:nth-child(5) {
+      flex: none;
+      margin: 0;
+      padding-top: 9px;
+      border-top: 1px solid var(--ops-border);
+    }
+
+    #input {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 78.42px;
+      max-height: 168px;
+      margin: 0;
+      padding: 8px 9px;
+      resize: vertical;
+      border: 1px solid var(--ops-border);
+      border-radius: 10px;
+      background: var(--ops-surface);
+      color: var(--ops-text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.55;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    #input::placeholder { color: var(--ops-soft); opacity: 1; }
+    #input:hover { border-color: color-mix(in srgb, var(--ops-soft) 50%, var(--ops-border)); }
+    #input:focus {
+      outline: none;
+      border-color: color-mix(in srgb, var(--ops-accent) 62%, var(--ops-border));
+      box-shadow: var(--ring-accent);
+    }
+    #input:disabled { background: var(--ops-subtle); color: var(--ops-soft); }
+
+    body > .row:nth-child(6) {
+      flex: none;
+      margin: 8px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    button {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--ops-border);
+      border-radius: 9px;
+      background: var(--ops-surface);
+      color: var(--ops-text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 80ms ease;
+    }
+
+    button:hover { border-color: color-mix(in srgb, var(--ops-soft) 55%, var(--ops-border)); background: var(--ops-subtle); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: none; box-shadow: var(--ring-accent); }
+
+    button.primary {
+      border-color: var(--ops-primary);
+      background: var(--ops-primary);
+      color: #FFFFFF;
+    }
+
+    button.primary:hover { border-color: var(--ops-primary-hover); background: var(--ops-primary-hover); }
+
+    button.danger { margin-left: auto; color: var(--ops-danger); }
+    button.danger:hover {
+      border-color: color-mix(in srgb, var(--ops-danger) 48%, var(--ops-border));
+      background: var(--ops-danger-soft);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button:disabled:hover { border-color: var(--ops-border); background: var(--ops-surface); }
+    button.primary:disabled:hover { border-color: var(--ops-primary); background: var(--ops-primary); }
+
+    /* 4.5 底部边界提示 */
+    body > .hint {
+      flex: none;
+      display: flex;
+      gap: 7px;
+      margin: 9px 0 0;
+      padding: 7px 8px;
+      border: 1px solid var(--ops-border);
+      border-radius: 9px;
+      background: var(--ops-subtle);
+      color: var(--ops-muted);
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    body > .hint::before {
+      content: "ⓘ";
+      flex: none;
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+      color: var(--ops-soft);
+      font-family: "Segoe UI Symbol", var(--font-sans);
+      font-size: 14px;
+      line-height: 14px;
+      text-align: center;
+    }
+
+    /* 4.6 320 窄版：容器查询，按钮保持单行 */
+    @container n02-panel (max-width: 356px) {
+      body > .row:nth-child(2) { padding: 8px 9px 3px; }
+      body > .row:nth-child(3) { padding: 4px 9px 9px; }
+      body > .row:nth-child(2),
+      body > .row:nth-child(3) { grid-template-columns: 52px minmax(0, 1fr); gap: 7px; }
+      button { padding: 5px 8px; }
+      body > .hint { padding: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+    }
   </style>
 </head>
 <body>
