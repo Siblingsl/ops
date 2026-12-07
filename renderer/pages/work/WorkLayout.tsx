@@ -76,6 +76,142 @@ function changedMiddle(before: string, after: string) {
   return { source: left.slice(start, leftEnd).join('\n'), local: right.slice(start, rightEnd).join('\n') }
 }
 
+const W00_CSS = `
+html.w00-page, body.w00-page-body { overflow: hidden; }
+html.w00-page main { overflow-y: hidden; }
+html[data-presentation='ops-creative-desktop'] .w00-work-layout.desktop-work-layout {
+  height: calc(100% - 30px);
+  max-height: calc(100% - 30px);
+  margin: 14px 32px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ops-surface);
+  box-shadow: none;
+}
+html[data-presentation='ops-creative-desktop'] .w00-workbar.desktop-workbar {
+  padding: 0;
+  background: var(--ops-surface);
+}
+html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-workbar > .w00-page-head {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 14px 20px 0 !important;
+}
+.w00-head-main { min-width: 0; }
+.w00-eyebrow {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 6px;
+  color: var(--ops-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.w00-eyebrow .w00-back { margin-left: -6px; border-radius: 7px; padding: 4px; color: var(--ops-soft-text); }
+.w00-eyebrow .w00-back:hover { background: var(--ops-subtle); color: var(--ops-text); }
+.w00-eyebrow-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ops-accent); }
+.w00-eyebrow-sep { color: var(--ops-border); }
+.w00-title-row { display: flex; min-width: 0; align-items: flex-start; gap: 16px; }
+html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title { min-width: 0; max-width: none !important; flex: 1 1 auto !important; }
+html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title > :first-child {
+  max-width: 100%;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input { height: 38px; font-size: 28px; font-weight: 700; }
+.w00-subtitle { display: block; margin-top: 3px; overflow: hidden; color: var(--ops-soft-text); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-subtitle { display: block !important; }
+.w00-meta { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; padding-top: 3px; }
+.w00-meta .w00-source { display: inline-flex; }
+.w00-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 9px; border-top: 1px solid var(--ops-border); }
+.w00-toolbar-left { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.w00-toolbar-left .work-template > span:first-child { display: none; }
+.w00-toolbar-left .work-template select { height: 32px; width: 142px; border-radius: 8px; padding: 0 10px; font-size: 12px; font-weight: 600; }
+.w00-toolbar-hint { color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
+.w00-toolbar-actions { display: flex; min-width: 0; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; margin-left: auto; }
+.w00-toolbar-actions > button,
+.w00-toolbar-actions > div > button,
+.w00-toolbar-actions > div > a {
+  height: 31px;
+  min-height: 31px;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  padding: 0 9px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.w00-toolbar-actions > button:hover,
+.w00-toolbar-actions > div > button:hover,
+.w00-toolbar-actions > div > a:hover { background: var(--ops-subtle); color: var(--ops-text); border-color: var(--ops-border); }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-plan { display: block; order: 0; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-history { order: 1; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-forms { order: 2; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-derive { display: inline-flex; order: 3; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-more { order: 4; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-focus { order: 5; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-next { order: 6; margin-left: 8px; }
+.w00-toolbar-actions .desktop-work-check {
+  height: 33px;
+  min-height: 33px;
+  border-color: var(--ops-primary);
+  border-radius: 9px;
+  padding-inline: 13px;
+  background: var(--ops-primary);
+  color: var(--ops-primary-fg);
+}
+html[data-presentation='ops-creative-desktop'] .w00-flow { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 20px; border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 36%, var(--ops-surface)); }
+html[data-presentation='ops-creative-desktop'] .w00-flow-label { flex: 0 0 auto; color: var(--ops-soft-text); font-size: 11.5px; font-weight: 600; letter-spacing: .01em; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav { display: flex; width: fit-content; min-width: 0; flex-wrap: wrap; align-items: center; gap: 2px; border-radius: 0; padding: 0; background: transparent; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 30px; gap: 6px; border-radius: 999px; padding: 0 10px; background: transparent; color: var(--ops-muted); font-size: 12.5px; font-weight: 550; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a:hover { background: var(--ops-surface); color: var(--ops-text); }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] { background: var(--ops-primary); color: var(--ops-primary-fg); box-shadow: none; font-weight: 650; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10px; font-weight: 800; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] > span:first-child { background: rgb(255 255 255 / .22); color: #fff; }
+.w00-flow-note { margin-left: auto; color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
+.w00-publish { flex: 0 0 auto; max-height: 30vh; overflow-y: auto; padding: 0 20px 6px; scrollbar-width: thin; }
+.w00-publish [data-testid='publish-manifest-panel'] { border-top: 0; padding: 8px 0 0; }
+html[data-presentation='ops-creative-desktop'] .w00-body { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; overflow-y: auto; background: var(--ops-canvas); scrollbar-width: none; }
+html[data-presentation='ops-creative-desktop'] .w00-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+html[data-presentation='ops-creative-desktop'] .w00-outlet { flex: 0 0 clamp(460px, 62vh, 620px); height: clamp(460px, 62vh, 620px); min-height: 460px; padding: 12px 20px 18px; background: var(--ops-canvas); }
+html[data-presentation='ops-creative-desktop'] .w00-body-focus .w00-outlet { flex: 1 1 auto; height: auto; min-height: 0; }
+@media (max-width: 1180px) {
+  .w00-toolbar-hint { display: none; }
+  .w00-meta .w00-presence { display: none; }
+  .w00-meta .w00-source { display: none; }
+  .w00-eyebrow-format { display: none; }
+  .w00-eyebrow-sep { display: none; }
+  .w00-flow-note { display: none; }
+}
+@media (max-width: 1020px) {
+  html[data-presentation='ops-creative-desktop'] .w00-work-layout.desktop-work-layout { height: calc(100% - 26px); max-height: calc(100% - 26px); margin: 10px 16px 16px; }
+  html[data-presentation='ops-creative-desktop'] .w00-workbar > .w00-page-head { padding: 12px 16px 0; }
+  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title > :first-child { font-size: 24px; }
+  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input { height: 32px; font-size: 24px; }
+  .w00-title-row { gap: 10px; flex-wrap: wrap; }
+  .w00-meta { gap: 5px; padding-top: 2px; }
+  .w00-toolbar { padding-top: 7px; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow { min-height: 40px; gap: 8px; padding-inline: 16px; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow nav { flex-wrap: nowrap; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 28px; padding-inline: 8px; font-size: 11px; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { width: 15px; height: 15px; font-size: 9px; }
+  .w00-publish { max-height: 28vh; padding-inline: 16px; }
+  .w00-outlet { padding: 10px 12px 14px; }
+}
+@media (max-width: 760px) {
+  .w00-flow { overflow-x: auto; }
+  .w00-flow nav { flex-wrap: nowrap; }
+}
+`
+
 export function WorkHeaderAction({ children }: { children: ReactNode }) {
   const [target, setTarget] = useState<HTMLElement | null>(null)
   useEffect(() => { setTarget(document.getElementById('work-header-action-target')) }, [])
@@ -353,6 +489,15 @@ export default function WorkLayout() {
   const location = useLocation()
   const nav = useNavigate()
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
+  useEffect(() => {
+    if (!desktopPresentation) return
+    document.documentElement.classList.add('w00-page')
+    document.body.classList.add('w00-page-body')
+    return () => {
+      document.documentElement.classList.remove('w00-page')
+      document.body.classList.remove('w00-page-body')
+    }
+  }, [desktopPresentation])
   const [copying, setCopying] = useState(false)
   const [exporting, setExporting] = useState(false)
   // NW-B6：页头重命名（空标题也可直接命名）。
@@ -583,82 +728,125 @@ export default function WorkLayout() {
       } else toast.error(errorMessage(e))
     }
   }
-  return (
-    <div className={cn('flex min-h-full flex-col', desktopPresentation && 'desktop-work-layout')} data-testid={desktopPresentation ? 'desktop-work-layout' : undefined}>
-      <header className={cn('work-header sticky top-0 z-20 border-b border-mist-200/80 bg-white/90 backdrop-blur', desktopPresentation && 'desktop-workbar')}>
-        <div className="flex h-14 items-center gap-3 px-5">
-          <Link to={`/a/${work.account_id}/works`} className="rounded-md p-1.5 text-mist-400 hover:bg-mist-100 hover:text-mist-700" title="返回作品列表">
-            <ArrowLeft className="size-4" />
-          </Link>
-          <PlatformMark platform={work.platform} size="sm" />
-          <div className="desktop-work-title min-w-0">
-            {/* NW-B6：页头标题可直接改名；空标题给"点击命名"。 */}
-            {renaming ? (
-              <input autoFocus value={titleDraft} maxLength={64} aria-label="作品标题"
-                onChange={(e) => setTitleDraft(e.target.value)}
-                onBlur={() => void saveTitle()}
-                onKeyDown={(e) => {
-                  if (isEnterWithoutComposition(e.nativeEvent)) { e.preventDefault(); void saveTitle() }
-                  if (e.key === 'Escape') { setRenaming(false); setTitleDraft(work.title) }
-                }}
-                className="w-full rounded border border-ink-300 px-1.5 py-0.5 text-[14.5px] font-semibold text-mist-900 outline-none" />
-            ) : (
-              <button type="button" disabled={!canWrite || work.locked} onClick={() => { setTitleDraft(work.title); setRenaming(true) }}
-                title={work.title ? `${work.title}${canWrite && !work.locked ? '（点击修改标题）' : ''}` : undefined}
-                className={cn('block max-w-full truncate text-left text-[14.5px] font-semibold text-mist-900', canWrite && !work.locked && 'cursor-pointer rounded px-1 hover:bg-mist-100')}>
-                {work.title || <span className="text-mist-400">未命名作品 · 点击命名</span>}
-              </button>
-            )}
-            <div className="truncate text-[11.5px] text-mist-500" title={`${work.account_name} · ${platformLabel[work.platform]} · ${platformFormatLabel(work.platform, work.content_format)}`}>{work.account_name} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</div>
+  const subtitle = `${work.account_name} · ${platformLabel[work.platform]} · ${platformFormatLabel(work.platform, work.content_format)}`
+  const revisionSubtitle = `第 ${work.revision} 版 · ${work.sections.length} 个段落 · 上次保存 ${fmtTime(work.updated_at)}`
+  const titleControl = renaming ? (
+    <input autoFocus value={titleDraft} maxLength={64} aria-label="作品标题"
+      onChange={(e) => setTitleDraft(e.target.value)}
+      onBlur={() => void saveTitle()}
+      onKeyDown={(e) => {
+        if (isEnterWithoutComposition(e.nativeEvent)) { e.preventDefault(); void saveTitle() }
+        if (e.key === 'Escape') { setRenaming(false); setTitleDraft(work.title) }
+      }}
+      className="w00-title-input w-full rounded border border-ink-300 px-1.5 py-0.5 text-[14.5px] font-semibold text-mist-900 outline-none" />
+  ) : (
+    <button type="button" disabled={!canWrite || work.locked} onClick={() => { setTitleDraft(work.title); setRenaming(true) }}
+      title={work.title ? `${work.title}${canWrite && !work.locked ? '（点击修改标题）' : ''}` : undefined}
+      className={cn('w00-title-button block max-w-full truncate text-left text-[14.5px] font-semibold text-mist-900', canWrite && !work.locked && 'cursor-pointer rounded px-1 hover:bg-mist-100')}>
+      {work.title || <span className="text-mist-400">未命名作品 · 点击命名</span>}
+    </button>
+  )
+  const metaNodes = (
+    <>
+      <span className="shrink-0"><StatusBadge status={work.status} /></span>
+      {todos.length > 0 && todosDone < todos.length && (
+        <Link to={`/works/${work.id}/${wx ? 'push' : 'pack'}`} title="在平台后台还要完成的事项"
+          className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-[11.5px] text-gamboge-700 hover:bg-gamboge-100 sm:inline">
+          后台待办 {todosDone}/{todos.length}
+        </Link>
+      )}
+      {work.source && (
+        <Link to={`/works/${work.source.id}`} className="w00-source hidden min-w-0 max-w-[220px] shrink items-center gap-1 truncate text-xs text-ink-600 hover:underline 2xl:inline-flex">
+          <GitBranch className="size-3" />{work.source.deleted ? '源作品已删除' : `源：${work.source.title || '未命名'}`}
+        </Link>
+      )}
+      <button type="button" onClick={toggleStar} title={starred ? '取消收藏' : '收藏'} className={cn('shrink-0 cursor-pointer rounded p-1', starred ? 'text-gamboge-500' : 'text-mist-300 hover:text-gamboge-500')}>
+        <Star className="size-4" fill={starred ? 'currentColor' : 'none'} />
+      </button>
+      {presence.length > 0 && (
+        <div className="w00-presence hidden shrink-0 items-center gap-1 md:flex" title={presence.map((p) => `${p.username} 正在查看`).join('\n')}>
+          <div className="flex -space-x-1.5">
+            {presence.slice(0, 3).map((p) => (
+              <span key={p.user_id} className="flex size-6 items-center justify-center rounded-full border-2 border-white bg-gamboge-400 text-[10px] font-bold text-mist-900">{p.username[0]?.toUpperCase()}</span>
+            ))}
           </div>
-          <span className="shrink-0"><StatusBadge status={work.status} /></span>
-          {todos.length > 0 && todosDone < todos.length && (
-            <Link to={`/works/${work.id}/${wx ? 'push' : 'pack'}`} title="在平台后台还要完成的事项"
-              className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-[11.5px] text-gamboge-700 hover:bg-gamboge-100 sm:inline">
-              后台待办 {todosDone}/{todos.length}
-            </Link>
-          )}
-          {work.source && (
-            <Link to={`/works/${work.source.id}`} className="hidden min-w-0 max-w-[220px] shrink items-center gap-1 truncate text-xs text-ink-600 hover:underline 2xl:inline-flex">
-              <GitBranch className="size-3" />{work.source.deleted ? '源作品已删除' : `源：${work.source.title || '未命名'}`}
-            </Link>
-          )}
-          <button type="button" onClick={toggleStar} title={starred ? '取消收藏' : '收藏'} className={cn('shrink-0 cursor-pointer rounded p-1', starred ? 'text-gamboge-500' : 'text-mist-300 hover:text-gamboge-500')}>
-            <Star className="size-4" fill={starred ? 'currentColor' : 'none'} />
-          </button>
-          {presence.length > 0 && (
-            <div className="hidden shrink-0 items-center gap-1 md:flex" title={presence.map((p) => `${p.username} 正在查看`).join('\n')}>
-              <div className="flex -space-x-1.5">
-                {presence.slice(0, 3).map((p) => (
-                  <span key={p.user_id} className="flex size-6 items-center justify-center rounded-full border-2 border-white bg-gamboge-400 text-[10px] font-bold text-mist-900">{p.username[0]?.toUpperCase()}</span>
-                ))}
-              </div>
-              <span className="text-[11.5px] text-mist-500">{presence.length === 1 ? `${presence[0].username} 也在这里` : `${presence.length} 人也在这里`}</span>
-            </div>
-          )}
-          <div className={cn('work-header-actions ml-auto flex shrink-0 items-center gap-1', !focus && 'lg:ml-0')}>
-            <div id="work-header-action-target" data-testid="work-next-action" className="desktop-work-next mr-1 flex shrink-0 items-center" />
-            <TemplateSwitch work={work} onSaved={setWork} />
-            <PlanPopover work={work} onSaved={setWork} />
-            <Button className="desktop-work-history" size="sm" variant="ghost" aria-label="打开版本历史" icon={<History className="size-4" />} onClick={() => setVersions(true)}><span className="hidden xl:inline">版本</span></Button>
-            {canWrite && <Button className="desktop-work-forms" size="sm" variant="ghost" aria-label="一稿多形态" data-testid="work-forms" icon={<Layers className="size-4" />} onClick={() => setForms(true)}><span className="hidden xl:inline">多形态</span></Button>}
-            {canWrite && <Button className="desktop-work-derive" size="sm" variant="ghost" icon={<GitBranch className="size-4" />} onClick={() => setDerive(true)}><span className="hidden xl:inline">派生</span></Button>}
-            {canWrite && <MoreMenu className="desktop-work-more" items={[
-              ...(location.pathname === `/works/${work.id}` ? [{ label: '口述 / 要点扩写', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:organize-notes')) }] : []),
-              ...(location.pathname === `/works/${work.id}` ? [
-                { label: '生成标题候选', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:generate-titles')) },
-              ] : []),
-              { label: '一稿多形态', icon: <Layers />, onClick: () => setForms(true) },
-              { label: '复制为新草稿', icon: <Copy />, loading: copying, onClick: () => void duplicate() },
-              ...(location.pathname === `/works/${work.id}` ? [{ label: '导出 Markdown', icon: <Download />, loading: exporting, onClick: () => void exportMarkdown() }] : []),
-            ]} />}
-            <Button className="desktop-work-focus" size="sm" variant="ghost" title="专注模式（F11）" icon={focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />} onClick={() => setFocus(!focus)} />
-          </div>
+          <span className="text-[11.5px] text-mist-500">{presence.length === 1 ? `${presence[0].username} 也在这里` : `${presence.length} 人也在这里`}</span>
         </div>
-        {!focus && <div className="desktop-workbar-flow">
+      )}
+    </>
+  )
+  const templateSwitch = <TemplateSwitch work={work} onSaved={setWork} />
+  const actionNodes = (
+    <>
+      <div id="work-header-action-target" data-testid="work-next-action" className="desktop-work-next mr-1 flex shrink-0 items-center" />
+      <PlanPopover work={work} onSaved={setWork} />
+      <Button className="desktop-work-history" size="sm" variant="ghost" aria-label="打开版本历史" icon={<History className="size-4" />} onClick={() => setVersions(true)}><span className="hidden xl:inline">版本</span></Button>
+      {canWrite && <Button className="desktop-work-forms" size="sm" variant="ghost" aria-label="一稿多形态" data-testid="work-forms" icon={<Layers className="size-4" />} onClick={() => setForms(true)}><span className="hidden xl:inline">多形态</span></Button>}
+      {canWrite && <Button className="desktop-work-derive" size="sm" variant="ghost" icon={<GitBranch className="size-4" />} onClick={() => setDerive(true)}><span className="hidden xl:inline">派生</span></Button>}
+      {canWrite && <MoreMenu className="desktop-work-more" items={[
+        ...(location.pathname === `/works/${work.id}` ? [{ label: '口述 / 要点扩写', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:organize-notes')) }] : []),
+        ...(location.pathname === `/works/${work.id}` ? [
+          { label: '生成标题候选', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:generate-titles')) },
+        ] : []),
+        { label: '一稿多形态', icon: <Layers />, onClick: () => setForms(true) },
+        { label: '复制为新草稿', icon: <Copy />, loading: copying, onClick: () => void duplicate() },
+        ...(location.pathname === `/works/${work.id}` ? [{ label: '导出 Markdown', icon: <Download />, loading: exporting, onClick: () => void exportMarkdown() }] : []),
+      ]} />}
+      <Button className="desktop-work-focus" size="sm" variant="ghost" title="专注模式（F11）" icon={focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />} onClick={() => setFocus(!focus)} />
+    </>
+  )
+  return (
+    <div className={cn('flex min-h-full flex-col', desktopPresentation && 'desktop-work-layout w00-work-layout')} data-testid={desktopPresentation ? 'desktop-work-layout' : undefined}>
+      {desktopPresentation && <style>{W00_CSS}</style>}
+      <header className={cn('work-header sticky top-0 z-20 border-b border-mist-200/80 bg-white/90 backdrop-blur', desktopPresentation && 'desktop-workbar w00-workbar')}>
+        {desktopPresentation ? (
+          <div className="w00-page-head">
+            <div className="w00-head-main">
+              <div className="w00-eyebrow">
+                <Link to={`/a/${work.account_id}/works`} className="w00-back" title="返回作品列表"><ArrowLeft className="size-4" /></Link>
+                <PlatformMark platform={work.platform} size="sm" />
+                <span className="w00-eyebrow-dot" />
+                <span className="truncate">{work.account_name}</span>
+                <span className="w00-eyebrow-sep">/</span>
+                <span className="w00-eyebrow-format truncate">{platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</span>
+              </div>
+              <div className="w00-title-row">
+                <div className="desktop-work-title w00-title">
+                  {titleControl}
+                  <div className="w00-subtitle" title={revisionSubtitle}>{revisionSubtitle}</div>
+                </div>
+                <div className="w00-meta">{metaNodes}</div>
+              </div>
+            </div>
+            <div className="w00-toolbar">
+              <div className="w00-toolbar-left">
+                {templateSwitch}
+                <span className="w00-toolbar-hint">模板影响标题、摘要与配图默认</span>
+              </div>
+              <div className={cn('work-header-actions w00-toolbar-actions', !focus && 'lg:ml-0')}>{actionNodes}</div>
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-14 items-center gap-3 px-5">
+            <Link to={`/a/${work.account_id}/works`} className="rounded-md p-1.5 text-mist-400 hover:bg-mist-100 hover:text-mist-700" title="返回作品列表">
+              <ArrowLeft className="size-4" />
+            </Link>
+            <PlatformMark platform={work.platform} size="sm" />
+            <div className="desktop-work-title min-w-0">
+              {titleControl}
+              <div className="truncate text-[11.5px] text-mist-500" title={subtitle}>{subtitle}</div>
+            </div>
+            {metaNodes}
+            <div className={cn('work-header-actions ml-auto flex shrink-0 items-center gap-1', !focus && 'lg:ml-0')}>
+              {templateSwitch}
+              {actionNodes}
+            </div>
+          </div>
+        )}
+        {!focus && <div className="desktop-workbar-flow w00-flow">
           {/* ED-05：这是「发布进度」，只随状态机推进；内容进度看左栏「创作步骤」。
               第一项（创作）的完成条件与左栏同一判定（contentReady），两套进度不会互相矛盾。 */}
-          <div className="desktop-workbar-flow-label">发布进度：内容写完后按状态推进</div>
+          <div className="desktop-workbar-flow-label w00-flow-label">发布进度</div>
           <nav aria-label="发布进度">
             {steps.map((s, i) => (
               <NavLink key={s.to} to={s.to} end={s.end}
@@ -674,6 +862,7 @@ export default function WorkLayout() {
               </NavLink>
             ))}
           </nav>
+          <span className="w00-flow-note">与左栏共用「创作」完成判定 · 点步骤可跳转</span>
         </div>}
         {!focus && <FamilyStrip work={work} />}
         {!canWrite && (
@@ -721,13 +910,15 @@ export default function WorkLayout() {
       {/* REF41 P3：发布分区（含回读面板）放在 sticky header 之外。桌面形态的
           desktop-work-layout 是固定高度 + overflow: clip，面板留在 header 内会被
           底部 26px 状态栏裁掉“改为手动/重新填写”按钮（P4 加入能力块后撑高）。 */}
-      {!focus && (desktopPresentation
-        ? <div className="max-h-[38vh] overflow-y-auto px-5 py-2"><PublishManifestPanel work={work} /></div>
-        : <PublishManifestPanel work={work} />)}
-      <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
-        {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}
-        <h1 className="sr-only">{work.title || '未命名作品'} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</h1>
-        <Outlet context={ctx} />
+      <div className={cn('contents', desktopPresentation && 'w00-body', desktopPresentation && focus && 'w00-body-focus')}>
+        {!focus && (desktopPresentation
+          ? <div className="w00-publish max-h-[38vh] overflow-y-auto px-5 py-2"><PublishManifestPanel work={work} /></div>
+          : <PublishManifestPanel work={work} />)}
+        <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
+          {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}
+          <h1 className="sr-only">{work.title || '未命名作品'} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</h1>
+          <Outlet context={ctx} />
+        </div>
       </div>
       <Versions work={work} open={versions} onClose={() => setVersions(false)} onRestored={setWork} />
       {forms && <FormOrchestrationDialog open onClose={() => setForms(false)} work={work} onDerive={() => setDerive(true)} />}
