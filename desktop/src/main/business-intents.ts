@@ -29,6 +29,19 @@ export function desktopWindowChrome(dark: boolean): {
   };
 }
 
+// 浏览器桥诊断窗等未声明 titleBarOverlay 的窗口没有 overlay，Electron 会抛固定错误；
+// 这类窗口只同步内容主题，不能让一次全窗口主题切换把主进程打断。其它异常照常抛出。
+function applyTitleBarOverlay(
+  target: BrowserWindow,
+  overlay: { color: string; symbolColor: string; height: number }
+): void {
+  try {
+    target.setTitleBarOverlay(overlay);
+  } catch (error) {
+    if (!(error instanceof Error) || !/Titlebar overlay is not enabled/i.test(error.message)) throw error;
+  }
+}
+
 export interface BusinessIntentDeps {
   getBusinessWindow(): BrowserWindow | null;
   isBusinessUrl(url: string): boolean;
@@ -366,7 +379,7 @@ export function applyDesktopUiIntent(window: BrowserWindow, intent: DesktopUiInt
     void fs.writeFile(path.join(app.getPath('userData'), 'desktop-ui-theme'), intent.theme, 'utf8').catch(() => undefined);
     const windowChrome = desktopWindowChrome(intent.theme === 'dark');
     for (const target of BrowserWindow.getAllWindows()) {
-      target.setTitleBarOverlay(windowChrome.titleBarOverlay);
+      applyTitleBarOverlay(target, windowChrome.titleBarOverlay);
       d.applyDesktopThemeToWindow(target, intent.theme);
     }
     return;
