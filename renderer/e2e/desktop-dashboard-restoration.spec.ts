@@ -13,39 +13,76 @@ test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page 
   await page.goto(`/a/${account.id}`)
   await expect(page.locator('html')).toHaveAttribute('data-presentation', 'ops-creative-desktop')
   await expect(page.getByTestId('desktop-dashboard')).toBeVisible()
+  // 设计基准是“公众号常态”，首启引导不在基准内；收起后再量布局，
+  // 否则零作品账号会多出 3 步卡，把后续网格整体下移。
+  const onboardingDismiss = page.getByRole('button', { name: '收起首启引导' })
+  if (await onboardingDismiss.count()) await onboardingDismiss.click()
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await expect(prototype.locator('.creative-welcome')).toBeVisible()
-  // 入场动画在父容器 #view 上，等待 .page 的后代不会等待这段位移。
-  await prototype.locator('#view').evaluate(async (element) => {
-    await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  })
-  await alignPrototypeToDesktopShell(prototype)
-
+  // 数值来自 docs/design/desktop-v2/pages/P02-工作台-Dashboard.html：隐藏证明画布的
+  // spec-bar 后，在 38px 标题栏 + 64px 左轨的真实壳层里逐锚点实测。设计稿被 .gitignore
+  // 排除，CI 不会带上 HTML，因此把设计基准固化为常量，避免测试依赖未跟踪文件。
+  type LayoutBox = { x: number; y?: number; width: number; height?: number }
   const selectors = ['.creative-welcome', '.creative-main-grid', '.creation-feature', '.today-panel', '.creative-right']
-  const measure = async (target: typeof page) => Object.fromEntries(await Promise.all(selectors.map(async (selector) => [
-    selector,
-    await target.locator(selector).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    }),
-  ])))
-  const productLayout = await measure(page)
-  const prototypeLayout = await measure(prototype)
-  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/dashboard-layout-after.png') })
+  const layoutCases: Array<{ width: number; height: number; boxes: Record<string, LayoutBox> }> = [
+    {
+      width: 1440,
+      height: 900,
+      boxes: {
+        '.creative-welcome': { x: 86, y: 56, width: 1332, height: 56.5 },
+        '.creative-main-grid': { x: 86, y: 128.5, width: 1332 },
+        '.creation-feature': { x: 86, y: 128.5, width: 877.3, height: 167.3 },
+        '.today-panel': { x: 979.3, y: 128.5, width: 438.7 },
+        '.creative-right': { x: 979.3, y: 128.5, width: 438.7 },
+      },
+    },
+    {
+      width: 1280,
+      height: 800,
+      boxes: {
+        '.creative-welcome': { x: 86, y: 56, width: 1172, height: 56.5 },
+        '.creative-main-grid': { x: 86, y: 128.5, width: 1172 },
+        '.creation-feature': { x: 86, y: 128.5, width: 770.7, height: 167.3 },
+        '.today-panel': { x: 872.7, y: 128.5, width: 385.3 },
+        '.creative-right': { x: 872.7, y: 128.5, width: 385.3 },
+      },
+    },
+    {
+      width: 960,
+      height: 720,
+      boxes: {
+        '.creative-welcome': { x: 86, y: 56, width: 852, height: 56.5 },
+        '.creative-main-grid': { x: 86, y: 128.5, width: 852 },
+        '.creation-feature': { x: 86, y: 128.5, width: 852 },
+        // 960 起右栏移到主栏下方，y 受左侧真实作品数据高度影响，设计稿的
+        // populated 状态无法与零作品账号逐像素比较；这里只校验单栏宽度与起点。
+        '.today-panel': { x: 86, width: 852 },
+        '.creative-right': { x: 86, width: 852 },
+      },
+    },
+  ]
 
-  for (const selector of selectors) {
-    const actual = productLayout[selector as keyof typeof productLayout] as { x: number; y: number; width: number; height: number }
-    const expected = prototypeLayout[selector as keyof typeof prototypeLayout] as { x: number; y: number; width: number; height: number }
-    expect(Math.abs(actual.x - expected.x), `${selector} horizontal position`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.y - expected.y), `${selector} vertical position`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(2)
-    if (selector === '.creative-welcome' || selector === '.creation-feature') {
-      expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(2)
+  for (const viewportCase of layoutCases) {
+    await page.setViewportSize({ width: viewportCase.width, height: viewportCase.height })
+    await page.waitForTimeout(150)
+    for (const selector of selectors) {
+      const actual = await page.locator(selector).evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+      })
+      const expected = viewportCase.boxes[selector]
+      expect(Math.abs(actual.x - expected.x), `${viewportCase.width} ${selector} horizontal position`).toBeLessThanOrEqual(2)
+      expect(Math.abs(actual.width - expected.width), `${viewportCase.width} ${selector} width`).toBeLessThanOrEqual(2)
+      if (expected.y !== undefined) {
+        expect(Math.abs(actual.y - expected.y), `${viewportCase.width} ${selector} vertical position`).toBeLessThanOrEqual(2)
+      }
+      if (expected.height !== undefined) {
+        expect(Math.abs(actual.height - expected.height), `${viewportCase.width} ${selector} height`).toBeLessThanOrEqual(2)
+      }
     }
+    await page.screenshot({ path: resolve(process.cwd(), `../output/playwright/desktop-creative/qa-2026-10-17/screenshots/dashboard-layout-${viewportCase.width}.png`) })
   }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.waitForTimeout(150)
 
   await expect(page.getByRole('button', { name: '新建作品', exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: /记下一条灵感/ }).click()
@@ -57,8 +94,6 @@ test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page 
   await page.getByTestId('desktop-first-value-disclosure').locator('summary').click()
   await expect(page.getByRole('heading', { name: '从第一篇作品开始' })).toBeVisible()
   await page.getByTestId('desktop-first-value-disclosure').locator('summary').click()
-
-  await prototype.close()
 })
 
 test('Electron 选题池对齐原型并逐项点击筛选入口', async ({ page }) => {

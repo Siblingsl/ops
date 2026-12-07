@@ -899,7 +899,7 @@ html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main
   max-width: 1700px !important;
   padding: 14px 32px 30px;
 }
-html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-dashboard) { padding-top: 0; }
+html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-dashboard) { padding: 0 22px 30px; }
 
 html[data-presentation='ops-creative-desktop'] .desktop-topics-page > div:first-child { align-items: center; margin-bottom: 25px; }
 html[data-presentation='ops-creative-desktop'] .desktop-topics-page > div:first-child h1 { font-size: 28px; font-weight: 650; letter-spacing: -.03em; line-height: 1.5; }

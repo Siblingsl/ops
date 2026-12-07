@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { ArrowRight, Bot, CheckCircle2, ChevronDown, Cpu, Info, Lightbulb, LockKeyhole, ShieldCheck, Sparkles, UserPlus, Users, X } from 'lucide-react'
+import { AlertCircle, ArrowRight, Bot, CheckCircle2, ChevronDown, Cpu, Info, Lightbulb, LockKeyhole, ShieldCheck, Sparkles, UserPlus, Users, X } from 'lucide-react'
 import { Badge, Button, Card, cn, Notice, platformLabel } from '@/components/ui'
 import { confirm } from '@/components/dialog'
 import { del, errorMessage, post } from '@/lib/api'
@@ -233,6 +233,15 @@ html[data-theme='dark'] .p02c-page {
   color: var(--ops-accent);
 }
 .p02c-banner-ico svg { width: 13px; height: 13px; }
+.p02c-banner.is-danger {
+  border-color: color-mix(in srgb, var(--ops-danger) 28%, var(--ops-border));
+  background: var(--ops-danger-soft);
+}
+.p02c-banner.is-danger .p02c-banner-ico {
+  background: color-mix(in srgb, var(--ops-danger) 12%, transparent);
+  color: var(--ops-danger);
+}
+.p02c-banner.is-danger .p02c-banner-title { color: var(--ops-danger); }
 .p02c-banner-copy { min-width: 0; }
 .p02c-banner-title { display: block; color: var(--ops-text); font-size: 12.5px; font-weight: 650; }
 .p02c-banner-desc { display: block; margin-top: 2px; color: var(--ops-muted); }
@@ -521,9 +530,11 @@ export function useEnterDemoWorkspace() {
   const inv = useInvalidate()
   const { data: me } = useMe()
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const enter = async () => {
     if (busy) return
     setBusy(true)
+    setError(null)
     try {
       const res = await post<DemoCreateResult>('/demo')
       await inv(['accounts'])
@@ -531,12 +542,13 @@ export function useEnterDemoWorkspace() {
       toast.success('示例工作区已创建，可以开始试写了')
       nav(`/a/${res.account_id}`)
     } catch (e) {
+      setError(errorMessage(e))
       toast.error(errorMessage(e))
     } finally {
       setBusy(false)
     }
   }
-  return { enter, busy }
+  return { enter, busy, error }
 }
 
 /** 一键清空示例账号与示例稿件；只影响 is_demo 数据，清完优先落到真实账号。 */
@@ -651,7 +663,7 @@ export function ColdStartWelcome() {
   const desktop = isElectronDesktop(navigator.userAgent)
   const owner = me?.role === 'owner'
   const roleLabel = coldStartRoleLabel(me?.role)
-  const { enter, busy } = useEnterDemoWorkspace()
+  const { enter, busy, error } = useEnterDemoWorkspace()
   const kicker = owner
     ? busy ? '示例体验 · 正在创建示例工作区' : '示例体验 · 无需绑定平台账号'
     : '工作区协作 · 等待所有者开启'
@@ -685,6 +697,16 @@ export function ColdStartWelcome() {
                 <span className="p02c-banner-copy">
                   <strong className="p02c-banner-title">正在创建示例工作区</strong>
                   <span className="p02c-banner-desc">正在创建 2 个示例账号与配套内容：定位档案、风格样本、选题、素材和草稿。请稍候。</span>
+                </span>
+              </div>
+            )}
+
+            {!busy && error && (
+              <div className="p02c-banner is-danger" data-testid="cold-start-error-banner" role="alert">
+                <span className="p02c-banner-ico" aria-hidden="true"><AlertCircle /></span>
+                <span className="p02c-banner-copy">
+                  <strong className="p02c-banner-title">示例工作区创建失败</strong>
+                  <span className="p02c-banner-desc">{error.replace(/[。.!！?？]$/, '')}。示例工作区未创建，不会产生任何示例数据。请检查连接后重试。</span>
                 </span>
               </div>
             )}

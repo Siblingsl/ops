@@ -7,9 +7,12 @@ window.opsDesktopSettings.getInfo().then((info) => {
   origin.textContent = info.apiOrigin;
   version.textContent = info.appVersion;
   aiStatus.textContent = info.aiStatus;
+  const panel = document.querySelector('.panel');
   if (info.failureReason === 'icp-block') {
+    panel.dataset.branch = 'icp-block';
     document.getElementById('lead').textContent = '服务器返回了阿里云 ICP 备案拦截页，业务页面未加载。请完成该域名备案并确认 HTTP 服务可访问，或改用可正常访问的 HTTP 业务地址后重试。';
   } else if (info.failureReason === 'render-failed') {
+    panel.dataset.branch = 'render-failed';
     document.getElementById('lead').textContent = '服务器已返回页面，但页面内容未能显示。请检查网络或页面初始化状态，然后重试连接。';
   }
 }).catch(() => {

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-CymatJjtYncpPmEGCZnP6PFREiEuKoVKw9haU4mfoIM='; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-6ZLTj0e2o2Oa+/j62KFzXfMn1v3t86AQcy/1GVi4oqI='; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>无法连接线上服务</title>
     <link rel="stylesheet" href="/settings.css" />
@@ -237,6 +237,16 @@ body.offline-page .panel > .lead {
   color: var(--ops-soft-text);
   font-size: 13px;
   line-height: 1.7;
+}
+
+body.offline-page .panel[data-branch="icp-block"] > .lead,
+body.offline-page .panel[data-branch="render-failed"] > .lead {
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--ops-confirm) 28%, var(--ops-border));
+  border-left: 3px solid var(--ops-confirm);
+  border-radius: 10px;
+  background: var(--ops-confirm-soft);
+  color: var(--ops-text);
 }
 
 body.offline-page .panel > .card,

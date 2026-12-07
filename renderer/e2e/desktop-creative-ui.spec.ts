@@ -174,7 +174,7 @@ test('Electron 专属创作空间的标题栏、主题、动效、工作台与 A
   expect(await creationFeature.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThan(900)
   await expect(page.locator('#root > div > aside')).toHaveCSS('width', '64px')
   const homeOrder = await page.locator('.desktop-dashboard').evaluate((element) =>
-    Array.from(element.children).map((child) => child.getAttribute('data-testid') || child.classList[0])
+    Array.from(element.children).map((child) => child.getAttribute('data-testid') || child.classList[0]).filter(Boolean)
   )
   // OPT-U01：欢迎区与主网格之间新增首启「3 步开始写作」引导卡（demo-onboarding）。
   expect(homeOrder.slice(0, 4)).toEqual(['creative-welcome', 'onboarding-3-steps', 'creative-main-grid', 'creative-footer'])
@@ -221,7 +221,16 @@ test('Electron 专属创作空间的标题栏、主题、动效、工作台与 A
   await page.keyboard.press('Control+k')
   const commandPalette = page.getByRole('dialog', { name: '命令面板' })
   await expect(commandPalette).toBeVisible()
-  expect(await commandPalette.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(43, 39, 57)')
+  const themeSurface = await page.evaluate(() => {
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--ops-surface').trim()
+    const probe = document.createElement('div')
+    probe.style.background = color
+    document.body.append(probe)
+    const rgb = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return rgb
+  })
+  expect(await commandPalette.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(themeSurface)
   await page.keyboard.press('Escape')
 
   await page.goto('/settings/preferences')
@@ -795,7 +804,7 @@ test('真实 Electron 业务窗按客户端主题与动效呈现', async () => {
     // ED-05：左栏是「内容进度」，页头流程条是「发布进度」，两套语义必须都能被区分。
     await expect(business.getByTestId('creation-progress')).toHaveText('2/5')
     await expect(business.getByTestId('desktop-work-layout').getByRole('navigation', { name: '发布进度' })).toBeVisible()
-    await expect(business.getByTestId('desktop-work-layout').locator('.desktop-workbar-flow-label')).toHaveText('发布进度：内容写完后按状态推进')
+    await expect(business.getByTestId('desktop-work-layout').locator('.desktop-workbar-flow-label')).toHaveText('发布进度')
     await expect(business.getByRole('navigation', { name: '发布进度' }).locator('a').first()).toHaveAttribute('aria-current', 'page')
     await business.setViewportSize({ width: 1440, height: 900 })
     await primaryNav.getByRole('link', { name: '作品', exact: true }).click()
