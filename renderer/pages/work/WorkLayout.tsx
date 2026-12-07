@@ -98,7 +98,7 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-workbar > .
   height: auto !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 14px 20px 0 !important;
+  padding: 21px 20px 0 !important;
 }
 .w00-head-main { min-width: 0; }
 .w00-eyebrow {
@@ -129,7 +129,7 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input
 html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-subtitle { display: block !important; }
 .w00-meta { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 7px; padding-top: 3px; }
 .w00-meta .w00-source { display: inline-flex; }
-.w00-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 9px; border-top: 1px solid var(--ops-border); }
+.w00-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 8px 0 9px; border-top: 1px solid var(--ops-border); }
 .w00-toolbar-left { display: flex; min-width: 0; align-items: center; gap: 8px; }
 .w00-toolbar-left .work-template > span:first-child { display: none; }
 .w00-toolbar-left .work-template select { height: 32px; width: 142px; border-radius: 8px; padding: 0 10px; font-size: 12px; font-weight: 600; }
@@ -177,6 +177,8 @@ html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='pag
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10px; font-weight: 800; }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] > span:first-child { background: rgb(255 255 255 / .22); color: #fff; }
 .w00-flow-note { margin-left: auto; color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
+html[data-presentation='ops-creative-desktop'] .w00-family { border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 26%, var(--ops-surface)); padding: 0 20px; }
+html[data-presentation='ops-creative-desktop'] .w00-family > button { height: 36px; }
 .w00-publish { flex: 0 0 auto; max-height: 30vh; overflow-y: auto; padding: 0 20px 6px; scrollbar-width: thin; }
 .w00-publish [data-testid='publish-manifest-panel'] { border-top: 0; padding: 8px 0 0; }
 html[data-presentation='ops-creative-desktop'] .w00-body { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; overflow-y: auto; background: var(--ops-canvas); scrollbar-width: none; }
@@ -187,18 +189,16 @@ html[data-presentation='ops-creative-desktop'] .w00-body-focus .w00-outlet { fle
   .w00-toolbar-hint { display: none; }
   .w00-meta .w00-presence { display: none; }
   .w00-meta .w00-source { display: none; }
-  .w00-eyebrow-format { display: none; }
-  .w00-eyebrow-sep { display: none; }
   .w00-flow-note { display: none; }
 }
 @media (max-width: 1020px) {
   html[data-presentation='ops-creative-desktop'] .w00-work-layout.desktop-work-layout { height: calc(100% - 26px); max-height: calc(100% - 26px); margin: 10px 16px 16px; }
-  html[data-presentation='ops-creative-desktop'] .w00-workbar > .w00-page-head { padding: 12px 16px 0; }
-  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title > :first-child { font-size: 24px; }
-  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input { height: 32px; font-size: 24px; }
+  html[data-presentation='ops-creative-desktop'] .w00-workbar > .w00-page-head { padding: 18px 16px 0 !important; }
+  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title > :first-child { font-size: 28px; }
+  html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input { height: 36px; font-size: 28px; }
   .w00-title-row { gap: 10px; flex-wrap: wrap; }
   .w00-meta { gap: 5px; padding-top: 2px; }
-  .w00-toolbar { padding-top: 7px; }
+  .w00-toolbar { margin-top: 6px; padding-top: 7px; }
   html[data-presentation='ops-creative-desktop'] .w00-flow { min-height: 40px; gap: 8px; padding-inline: 16px; }
   html[data-presentation='ops-creative-desktop'] .w00-flow nav { flex-wrap: nowrap; }
   html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 28px; padding-inline: 8px; font-size: 11px; }
@@ -316,9 +316,12 @@ interface FamilyMember { id: string; source_id: string | null; title: string; st
 const FAMILY_KEY = 'ops.family.collapsed'
 
 /** FamilyStrip shows the root work and every derived version (any depth) side by side at the top of the work (EX-F-04). */
-function FamilyStrip({ work }: { work: Work }) {
+function FamilyStrip({ work, desktop = false }: { work: Work; desktop?: boolean }) {
   const related = !!work.source || work.derived.length > 0
-  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(FAMILY_KEY) === '1')
+  const [collapsed, setCollapsed] = useState(() => {
+    const saved = localStorage.getItem(FAMILY_KEY)
+    return saved ? saved === '1' : desktop
+  })
   const fam = useQuery({
     queryKey: ['work', work.id, 'family', work.revision],
     queryFn: () => get<FamilyMember[]>(`/works/${work.id}/family`),
@@ -332,7 +335,7 @@ function FamilyStrip({ work }: { work: Work }) {
     setCollapsed(!collapsed)
   }
   return (
-    <div className="border-t border-mist-100 bg-mist-50/60 px-5 py-2">
+    <div className={cn('border-t border-mist-100 bg-mist-50/60 px-5 py-2', desktop && 'w00-family')}>
       <button type="button" aria-expanded={!collapsed} aria-controls="work-family-content" onClick={toggle} className="flex cursor-pointer items-center gap-1.5 text-[12px] text-mist-500 hover:text-mist-800">
         <Layers className="size-3.5" />版本族 · {list.length} 个版本
         {list.some((m) => m.needs_sync) && <Badge tone="gamboge">有版本需要同步</Badge>}
@@ -864,7 +867,7 @@ export default function WorkLayout() {
           </nav>
           <span className="w00-flow-note">与左栏共用「创作」完成判定 · 点步骤可跳转</span>
         </div>}
-        {!focus && <FamilyStrip work={work} />}
+        {!focus && <FamilyStrip work={work} desktop={desktopPresentation} />}
         {!canWrite && (
           <div className="border-t border-mist-100 bg-mist-50 px-5 py-2 text-[13px] text-mist-600">观察者只读：可浏览作品，不能编辑、检查确认、派生或推送。</div>
         )}
@@ -912,7 +915,7 @@ export default function WorkLayout() {
           底部 26px 状态栏裁掉“改为手动/重新填写”按钮（P4 加入能力块后撑高）。 */}
       <div className={cn('contents', desktopPresentation && 'w00-body', desktopPresentation && focus && 'w00-body-focus')}>
         {!focus && (desktopPresentation
-          ? <div className="w00-publish max-h-[38vh] overflow-y-auto px-5 py-2"><PublishManifestPanel work={work} /></div>
+          ? <div className="w00-publish"><PublishManifestPanel work={work} /></div>
           : <PublishManifestPanel work={work} />)}
         <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
           {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}
