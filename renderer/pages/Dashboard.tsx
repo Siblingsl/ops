@@ -230,6 +230,381 @@ function HealthAndRhythm({ accountId }: { accountId: string }) {
   )
 }
 
+const P02_CSS = `
+  html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main:has(.p02-dashboard) { scrollbar-width: none; -ms-overflow-style: none; }
+  html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main:has(.p02-dashboard)::-webkit-scrollbar { width: 0; height: 0; }
+  html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-dashboard.p02-dashboard) {
+    padding: 18px 22px 40px;
+  }
+  html[data-presentation='ops-creative-desktop'] .desktop-dashboard.creative-page.p02-dashboard {
+    padding: 0;
+  }
+  .desktop-dashboard.p02-dashboard {
+    --p02-ballast-bg: linear-gradient(155deg, #1A243B 0%, #111828 100%);
+    --p02-ballast-fg: #F5F7FC;
+    --p02-ballast-muted: rgba(245, 247, 252, 0.72);
+    color: var(--ops-text);
+    font-size: 13px;
+  }
+  :root[data-theme='dark'] .desktop-dashboard.p02-dashboard {
+    --p02-ballast-bg: linear-gradient(155deg, #23355A 0%, #192642 100%);
+    --p02-ballast-fg: #F2F5FC;
+    --p02-ballast-muted: rgba(242, 245, 252, 0.72);
+  }
+  :root[data-palette='atelier'] .desktop-dashboard.p02-dashboard {
+    --p02-ballast-bg: linear-gradient(155deg, #2D2621 0%, #1D1815 100%);
+  }
+  .p02-dashboard .creative-welcome {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 10px 16px; margin-bottom: 16px;
+  }
+  .p02-dashboard .welcome-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .p02-dashboard .creative-welcome h1 {
+    margin: 0; color: var(--ops-text); font-size: 22px; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.45;
+  }
+  .p02-dashboard .welcome-sub { margin: 4px 0 0; color: var(--ops-muted); font-size: 13px; }
+  .p02-dashboard .welcome-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .p02-dashboard .date-pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 33px;
+    padding: 0 11px; border-radius: 10px; background: var(--ops-surface);
+    border: 1px solid var(--ops-border); color: var(--ops-muted);
+    font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .p02-dashboard .button.p02-primary {
+    min-height: 33px; border-radius: 9px; padding: 0 13px;
+    border-color: var(--ops-primary); background: var(--ops-primary);
+    color: var(--ops-primary-fg, #fff); font-size: 12.5px; box-shadow: none;
+  }
+  .p02-dashboard .button.p02-primary:hover { background: var(--ops-primary-hover); border-color: var(--ops-primary-hover); }
+  .p02-dashboard .p02-badge {
+    display: inline-flex; align-items: center; gap: 4px; height: 21px;
+    padding: 0 7px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .p02-dashboard .p02-badge-confirm { background: var(--ops-confirm-soft); color: var(--ops-confirm); }
+  .p02-dashboard .p02-badge-platform[data-platform='wechat_mp'] { background: var(--ops-success-soft); color: var(--ops-success); }
+  .p02-dashboard .p02-badge-platform[data-platform='xhs'] { background: var(--ops-danger-soft); color: var(--ops-danger); }
+  .p02-dashboard .p02-badge-platform[data-platform='toutiao'] { background: var(--ops-subtle); color: var(--ops-muted); }
+  .p02-dashboard .creative-main-grid {
+    display: grid; grid-template-columns: minmax(0, 8fr) minmax(240px, 4fr);
+    gap: 16px; align-items: start;
+  }
+  .p02-dashboard .creative-left,
+  .p02-dashboard .creative-right {
+    display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  }
+  .p02-dashboard .creative-right { position: static; }
+  .p02-dashboard .creation-feature {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px; min-height: 0; overflow: visible;
+    border: 1px solid color-mix(in srgb, var(--ops-accent) 14%, transparent);
+    border-radius: 18px; padding: 18px 20px; background: var(--ops-hero);
+    color: var(--ops-hero-text); box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .feature-copy { flex: 1 1 300px; min-width: 0; position: relative; z-index: 1; }
+  .p02-dashboard .feature-kicker {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin: 0 0 8px; color: var(--ops-accent); font-size: 12px; font-weight: 600;
+  }
+  .p02-dashboard .feature-readonly { color: var(--ops-muted); font-size: 11.5px; font-weight: 500; }
+  .p02-dashboard.is-readonly #desktop-daily-recommendations button,
+  .p02-dashboard.is-readonly .desktop-dashboard-panels button { display: none; }
+  .p02-dashboard .creation-feature h2 {
+    display: block; max-width: none; overflow: visible; margin: 0 0 6px;
+    color: var(--ops-hero-text); font-size: 18.5px; font-weight: 700;
+    letter-spacing: -0.01em; line-height: 1.45; -webkit-line-clamp: unset;
+  }
+  .p02-dashboard .creation-feature p {
+    max-width: none; margin: 0 0 14px; color: var(--ops-hero-muted);
+    font-size: 13px; line-height: 1.55;
+  }
+  .p02-dashboard .feature-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 0; }
+  .p02-dashboard .feature-footer .button { min-height: 33px; border-radius: 9px; padding: 0 13px; font-size: 12.5px; }
+  .p02-dashboard .feature-footer small { color: var(--ops-hero-muted); font-size: 12px; }
+  .p02-dashboard .feature-meter {
+    width: 176px; flex-shrink: 0; background: var(--ops-surface);
+    border: 1px solid var(--ops-border); border-radius: 13px; padding: 12px 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .feature-meter-label { margin-bottom: 4px; color: var(--ops-muted); font-size: 11px; font-weight: 600; }
+  .p02-dashboard .feature-meter-val { margin-bottom: 8px; color: var(--ops-text); font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .p02-dashboard .meter-bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--ops-subtle); }
+  .p02-dashboard .meter-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--ops-accent); }
+  .p02-dashboard .feature-meter-hint { margin-top: 6px; color: var(--ops-muted); font-size: 11px; line-height: 1.45; }
+  .p02-dashboard .journey-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+  .p02-dashboard .journey-card {
+    position: relative; display: flex; flex-direction: column; align-items: stretch;
+    gap: 6px; min-height: 0; padding: 13px 14px; border: 1px solid transparent;
+    border-radius: 14px; background: var(--ops-surface); color: var(--ops-text);
+    box-shadow: var(--shadow-card); text-align: left; text-decoration: none;
+    font-family: inherit; transition: border-color 0.14s ease, transform 0.12s ease;
+  }
+  .p02-dashboard .journey-card:hover { border-color: var(--ops-border); transform: translateY(-1px); box-shadow: var(--shadow-card); }
+  .p02-dashboard .journey-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .p02-dashboard .journey-ico { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 9px; }
+  .p02-dashboard .journey-ico svg { width: 15px; height: 15px; }
+  .p02-dashboard .journey-ico-accent { background: var(--ops-accent-soft); color: var(--ops-accent); }
+  .p02-dashboard .journey-ico-confirm { background: var(--ops-confirm-soft); color: var(--ops-confirm); }
+  .p02-dashboard .journey-ico-success { background: var(--ops-success-soft); color: var(--ops-success); }
+  .p02-dashboard .journey-arrow { color: var(--ops-muted); font-size: 12px; }
+  .p02-dashboard .journey-val { color: var(--ops-text); font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .p02-dashboard .journey-val small { margin-left: 2px; color: var(--ops-muted); font-size: 11.5px; font-weight: 500; }
+  .p02-dashboard .journey-title { color: var(--ops-muted); font-size: 12.5px; font-weight: 600; }
+  .p02-dashboard .creative-section { margin-top: 0; }
+  .p02-dashboard .section-box { display: flex; flex-direction: column; gap: 8px; }
+  .p02-dashboard .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .p02-dashboard .section-head h3 { margin: 0; color: var(--ops-text); font-size: 14px; font-weight: 700; }
+  .p02-dashboard .section-desc { margin: 0; color: var(--ops-muted); font-size: 12px; line-height: 1.5; }
+  .p02-dashboard .text-link {
+    display: inline-flex; align-items: center; gap: 4px; border: 0; padding: 0;
+    background: transparent; color: var(--ops-accent); font: inherit; font-size: 12.5px;
+    font-weight: 500; text-decoration: none; cursor: pointer;
+  }
+  .p02-dashboard .text-link:hover { text-decoration: underline; }
+  .p02-dashboard .text-link svg { width: 14px; height: 14px; }
+  .p02-dashboard .pending-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .p02-dashboard .pending-card {
+    display: flex; min-width: 0; align-items: center; gap: 10px;
+    padding: 11px 12px; border: 1px solid var(--ops-border); border-radius: 12px;
+    background: var(--ops-surface); color: var(--ops-text); box-shadow: var(--shadow-card);
+    text-align: left; text-decoration: none; font-family: inherit;
+  }
+  .p02-dashboard .pending-card:hover { border-color: var(--ops-accent); background: var(--ops-surface); }
+  .p02-dashboard .pending-ico {
+    display: flex; width: 30px; height: 30px; flex-shrink: 0; align-items: center; justify-content: center;
+    border-radius: 999px; background: var(--ops-confirm-soft); color: var(--ops-confirm);
+  }
+  .p02-dashboard .pending-ico svg { width: 15px; height: 15px; }
+  .p02-dashboard .pending-meta { min-width: 0; flex: 1; }
+  .p02-dashboard .pending-meta strong { display: block; overflow: hidden; color: var(--ops-text); font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .p02-dashboard .pending-meta span { display: block; margin-top: 2px; overflow: hidden; color: var(--ops-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+  .p02-dashboard .pending-arrow { width: 14px; height: 14px; flex-shrink: 0; color: var(--ops-muted); }
+  .p02-dashboard .p02-more-hint { margin: 2px 0 0; color: var(--ops-muted); font-size: 12px; }
+  .p02-dashboard .p02-more-hint a { color: var(--ops-accent); text-decoration: none; }
+  .p02-dashboard .recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .p02-dashboard .recent-tile {
+    display: flex; min-width: 0; flex-direction: column; gap: 8px;
+    padding: 12px; border: 1px solid transparent; border-radius: 14px;
+    background: var(--ops-surface); color: var(--ops-text); box-shadow: var(--shadow-card);
+    text-align: left; text-decoration: none; font-family: inherit;
+  }
+  .p02-dashboard .recent-tile:hover { border-color: var(--ops-border); transform: none; box-shadow: var(--shadow-card); }
+  .p02-dashboard .tile-thumb {
+    display: flex; height: 44px; flex-direction: column; justify-content: center; gap: 5px;
+    border-radius: 8px; background: var(--ops-subtle); padding: 8px 10px;
+  }
+  .p02-dashboard .tile-thumb i { display: block; height: 4px; border-radius: 2px; background: var(--ops-border); }
+  .p02-dashboard .tile-thumb i:first-child { width: 65%; background: var(--ops-accent-soft); }
+  .p02-dashboard .tile-thumb i:last-child { width: 42%; }
+  .p02-dashboard .recent-tag {
+    display: inline-flex; width: fit-content; align-items: center; height: 19px;
+    border-radius: 5px; padding: 0 5px; background: var(--ops-accent-soft);
+    color: var(--ops-accent-ink); font-size: 10.5px; font-weight: 600;
+  }
+  .p02-dashboard .recent-tile h4 { margin: 0; overflow: hidden; color: var(--ops-text); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+  .p02-dashboard .tile-foot { display: flex; justify-content: space-between; gap: 8px; color: var(--ops-muted); font-size: 11px; }
+  .p02-dashboard .tile-foot span:last-child { color: var(--ops-muted); }
+  .p02-dashboard .desktop-recent-empty {
+    border: 1px solid var(--ops-border); border-radius: 14px; padding: 14px 16px;
+    background: var(--ops-surface); box-shadow: var(--shadow-card);
+    color: var(--ops-muted); font-size: 12.5px; text-align: left;
+  }
+  .p02-dashboard .desktop-recent-empty a { margin-left: 6px; color: var(--ops-accent); text-decoration: none; }
+  .p02-dashboard .inspiration-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+  .p02-dashboard .insp-card {
+    display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px;
+    border: 0; border-radius: 14px; background: var(--ops-surface); box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .insp-ico {
+    display: flex; width: 32px; height: 32px; flex-shrink: 0; align-items: center; justify-content: center;
+    border-radius: 10px; background: var(--ops-accent-soft); color: var(--ops-accent);
+  }
+  .p02-dashboard .insp-ico svg { width: 16px; height: 16px; }
+  .p02-dashboard .insp-ico-confirm { background: var(--ops-confirm-soft); color: var(--ops-confirm); }
+  .p02-dashboard .insp-copy { min-width: 0; flex: 1; }
+  .p02-dashboard .insp-copy strong { display: block; margin-bottom: 3px; color: var(--ops-text); font-size: 13px; }
+  .p02-dashboard .insp-copy p { margin: 0 0 8px; color: var(--ops-muted); font-size: 12px; line-height: 1.45; }
+  .p02-dashboard .insp-links { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .p02-dashboard .today-panel {
+    padding: 15px 16px; border: 1px solid var(--ops-border); border-radius: 16px;
+    background: var(--ops-surface); box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .today-panel .section-head { margin: 0; }
+  .p02-dashboard .today-panel .section-head h3 { font-size: 14px; }
+  .p02-dashboard .today-count { color: var(--ops-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .p02-dashboard .today-item {
+    display: flex; width: 100%; align-items: flex-start; gap: 9px;
+    margin-top: 10px; padding: 10px 11px; border: 1px solid transparent;
+    border-radius: 11px; background: var(--ops-subtle); color: var(--ops-text);
+    text-align: left; text-decoration: none; font-family: inherit; cursor: pointer;
+  }
+  .p02-dashboard .today-item:hover { border-color: var(--ops-accent); }
+  .p02-dashboard .today-dot { width: 8px; height: 8px; flex-shrink: 0; margin-top: 5px; border-radius: 999px; background: var(--ops-accent); }
+  .p02-dashboard .today-item strong { display: block; color: var(--ops-text); font-size: 12.5px; font-weight: 600; }
+  .p02-dashboard .today-item small { display: block; margin-top: 2px; color: var(--ops-muted); font-size: 11.5px; }
+  .p02-dashboard .today-more { margin-top: 8px; }
+  .p02-dashboard .week-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ops-border); }
+  .p02-dashboard .week-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: var(--ops-muted); font-size: 12px; }
+  .p02-dashboard .week-meta strong { color: var(--ops-text); }
+  .p02-dashboard .week-meta span { font-variant-numeric: tabular-nums; }
+  .p02-dashboard .week-dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; text-align: center; }
+  .p02-dashboard .week-dots .w-day { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ops-muted); font-size: 11px; text-align: center; }
+  .p02-dashboard .week-dots .w-day i {
+    display: flex; width: 24px; height: 24px; align-items: center; justify-content: center;
+    border: 1px solid var(--ops-border); border-radius: 999px; background: var(--ops-canvas);
+    color: var(--ops-muted); font-size: 11px; font-style: normal; font-weight: 700;
+  }
+  .p02-dashboard .week-dots .w-day.done i { border-color: var(--ops-success); background: var(--ops-success); color: #fff; }
+  .p02-dashboard .week-dots .w-day.planned i { border-color: var(--ops-accent); background: var(--ops-accent-soft); color: var(--ops-accent); }
+  .p02-dashboard .assistant-invite {
+    margin-top: 0; padding: 16px 17px; border-radius: 16px;
+    background: var(--p02-ballast-bg); color: var(--p02-ballast-fg);
+    box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .assistant-invite .ballast-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .p02-dashboard .assistant-invite .assistant-icon {
+    display: flex; width: 32px; height: 32px; align-items: center; justify-content: center;
+    margin: 0; border-radius: 10px; background: rgba(255,255,255,0.14); color: var(--p02-ballast-fg);
+  }
+  .p02-dashboard .assistant-invite .assistant-icon svg { width: 16px; height: 16px; }
+  .p02-dashboard .ballast-tag {
+    padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.12);
+    color: var(--p02-ballast-fg); font-size: 11px; font-weight: 600;
+  }
+  .p02-dashboard .assistant-invite h3 { margin: 0 0 6px; color: var(--p02-ballast-fg); font-size: 15px; font-weight: 700; }
+  .p02-dashboard .assistant-invite p { margin: 0 0 13px; color: var(--p02-ballast-muted); font-size: 12px; line-height: 1.55; }
+  .p02-dashboard .assistant-invite .ballast-cta {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border: 0; border-radius: 9px; background: #fff; color: #141A26;
+    font-size: 12.5px; font-weight: 600; text-decoration: none;
+  }
+  .p02-dashboard .assistant-invite .ballast-cta:hover { opacity: 0.92; }
+  .p02-dashboard .creative-usage {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 14px; border: 1px solid var(--ops-border); border-radius: 14px;
+    background: var(--ops-surface); box-shadow: var(--shadow-card); color: var(--ops-muted); font-size: 12.5px;
+  }
+  .p02-dashboard .creative-usage strong { margin-left: 4px; color: var(--ops-text); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .p02-dashboard .creative-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 14px; margin-top: 14px; padding: 12px 0 0;
+    border-top: 1px solid var(--ops-border); color: var(--ops-muted); font-size: 12px;
+  }
+  .p02-dashboard .creative-footer .footer-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .p02-dashboard .desktop-home-extras {
+    margin-top: 14px; overflow: hidden; border: 1px solid transparent;
+    border-radius: 16px; background: var(--ops-surface); box-shadow: var(--shadow-card);
+  }
+  .p02-dashboard .desktop-home-extras > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px 16px; border: 0; color: var(--ops-text); font-size: 13px; font-weight: 600;
+    cursor: pointer; list-style: none;
+  }
+  .p02-dashboard .desktop-home-extras > summary:hover { background: var(--ops-subtle); }
+  .p02-dashboard .desktop-home-extras > summary svg { width: 14px; height: 14px; color: var(--ops-muted); }
+  .p02-dashboard .p02-extras-state { color: var(--ops-muted); font-size: 12px; font-weight: 400; }
+  .p02-dashboard .desktop-home-extra-content {
+    display: flex; flex-direction: column; gap: 16px; padding: 0 16px 16px;
+    border-top: 1px solid var(--ops-border);
+  }
+  .p02-dashboard .desktop-home-extra-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
+  .p02-dashboard .desktop-home-extra-content > .rounded-xl,
+  .p02-dashboard .desktop-home-extra-content .desktop-dashboard-panels > .rounded-xl,
+  .p02-dashboard .p02-two-col > .rounded-xl,
+  .p02-dashboard .p02-two-col > div > .rounded-xl {
+    margin-bottom: 0; border: 1px solid var(--ops-border); border-radius: 12px;
+    background: var(--ops-surface); box-shadow: none; overflow: hidden;
+  }
+  .p02-dashboard [data-testid="demo-mode-banner"] { margin-bottom: 14px; }
+  .p02-dashboard [data-testid="onboarding-3-steps"] { margin-bottom: 16px; border-radius: 16px; box-shadow: var(--shadow-card); }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:first-child { padding: 11px 16px; border-bottom: 1px solid var(--ops-border); }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:first-child > svg:first-child { display: none; }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:first-child::before {
+    content: "引导"; display: inline-flex; align-items: center; height: 21px; padding: 0 7px;
+    border-radius: 6px; background: var(--ops-accent-soft); color: var(--ops-accent-ink);
+    font-size: 11px; font-weight: 600;
+  }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:first-child h2 { font-size: 13.5px; font-weight: 700; }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:first-child > span { font-size: 12px; color: var(--ops-muted); }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:nth-child(2) { padding: 12px 14px; gap: 10px; }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:nth-child(2) > div { padding: 11px 12px; border: 1px solid var(--ops-border); border-radius: 11px; background: var(--ops-subtle); }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:nth-child(2) > div > span:first-child {
+    width: 22px; height: 22px; background: var(--ops-accent-soft); color: var(--ops-accent-ink); font-size: 11.5px;
+  }
+  .p02-dashboard [data-testid="onboarding-3-steps"] .text-\[13px\] { font-size: 12.5px; font-weight: 600; }
+  .p02-dashboard [data-testid="onboarding-3-steps"] > div:nth-child(2) svg { display: none; }
+  .p02-dashboard .feature-footer { flex-direction: row; align-items: center; justify-content: flex-start; }
+  .p02-dashboard #desktop-main-line > div:first-child { padding: 10px 14px; background: var(--ops-subtle); border-bottom: 1px solid var(--ops-border); }
+  .p02-dashboard #desktop-main-line > div:first-child h3 { font-size: 13px; font-weight: 700; }
+  .p02-dashboard #desktop-main-line > div:first-child span { font-size: 11.5px; }
+  .p02-dashboard #desktop-main-line a,
+  .p02-dashboard #desktop-main-line li { font-size: 12.5px; }
+  .p02-dashboard .p02-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .p02-dashboard .p02-two-col:not(:has(> :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
+  .p02-dashboard .desktop-dashboard-panels { display: block; }
+  .p02-dashboard .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .p02-dashboard .stats-grid .rounded-xl {
+    min-height: 0; padding: 12px 14px; border: 1px solid var(--ops-border);
+    border-radius: 12px; background: var(--ops-surface); box-shadow: none;
+  }
+  .p02-dashboard .stats-grid > * > div { min-height: 0; background: transparent; }
+  .p02-dashboard .stats-grid > .rounded-xl { background: var(--ops-surface); }
+  .p02-dashboard .stats-grid .rounded-xl .font-display { font-size: 22px; margin-top: 6px; margin-bottom: 3px; }
+  .p02-dashboard .stats-grid .rounded-xl .text-\[12\.5px\] { color: var(--ops-muted); }
+  .p02-dashboard .desktop-all-todos > h2 { margin: 0 0 12px; color: var(--ops-text); font-size: 14px; font-weight: 700; }
+  .p02-dashboard .p02-todos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .p02-dashboard .p02-todos-grid > .rounded-xl { border: 1px solid var(--ops-border); border-radius: 12px; background: var(--ops-surface); box-shadow: none; }
+  .p02-dashboard .p02-todos-grid > .rounded-xl > div:first-child { padding: 9px 12px; background: var(--ops-subtle); border-bottom: 1px solid var(--ops-border); }
+  .p02-dashboard .p02-todos-grid > .rounded-xl > div:first-child h3 { font-size: 12.5px; font-weight: 700; }
+  .p02-dashboard .p02-todos-grid > .rounded-xl li > a { padding: 9px 12px; font-size: 12px; }
+  .p02-dashboard .p02-todos-grid .todo-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p02-dashboard .p02-todos-grid .rounded.bg-mist-100 { height: 17px; line-height: 15px; padding: 1px 4px; border-radius: 4px; background: var(--ops-subtle); color: var(--ops-text); }
+  .p02-dashboard #desktop-account-health > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; margin-bottom: 0; }
+  .p02-dashboard #desktop-account-health > div > .rounded-xl:first-child { grid-column: auto; }
+  .p02-dashboard #desktop-account-health > div > .rounded-xl { padding: 12px 14px; border: 1px solid var(--ops-border); border-radius: 12px; background: var(--ops-surface); box-shadow: none; }
+  .p02-dashboard #desktop-account-health h3 { font-size: 13px; }
+  .p02-dashboard #desktop-account-health .font-display { font-size: 18px; }
+  .p02-dashboard .p02-pending-setup { margin-bottom: 0; border-radius: 12px; box-shadow: none; }
+  .p02-dashboard .p02-pending-head { padding: 10px 14px; background: var(--ops-confirm-soft); border-bottom: 1px solid var(--ops-border); }
+  .p02-dashboard .p02-pending-head > div:first-child { font-size: 13px; font-weight: 700; }
+  .p02-dashboard .p02-pending-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .p02-dashboard .p02-pending-grid > a { padding: 11px 13px; border-right: 1px solid var(--ops-border); }
+  .p02-dashboard .p02-pending-grid > a:last-child { border-right: 0; }
+  .p02-dashboard .p02-pending-grid > a > div > div:first-child { font-size: 12.5px; font-weight: 600; }
+  .p02-dashboard .p02-pending-grid > a > div > div:last-child { font-size: 11px; color: var(--ops-muted); }
+  .p02-dashboard .desktop-first-value-disclosure { margin-top: 0; border: 1px solid var(--ops-border); border-radius: 12px; background: var(--ops-surface); box-shadow: none; }
+  .p02-dashboard .desktop-first-value-disclosure > summary { min-height: 0; padding: 10px 14px; font-size: 12.5px; }
+  .p02-dashboard .desktop-first-value-disclosure > summary .desktop-first-value-icon { width: 24px; height: 24px; border-radius: 7px; background: var(--ops-accent-soft); color: var(--ops-accent); }
+  .p02-dashboard .desktop-first-value-disclosure > summary .desktop-first-value-icon svg { width: 14px; height: 14px; }
+  .p02-dashboard .desktop-first-value-disclosure > summary strong { font-size: 12.5px; }
+  .p02-dashboard .desktop-first-value-disclosure > summary small { font-size: 11px; }
+  @media (max-width: 960px) {
+    .p02-dashboard .creative-main-grid { grid-template-columns: 1fr; }
+    .p02-dashboard .feature-meter { width: 100%; }
+    .p02-dashboard .feature-footer { flex-direction: column; align-items: flex-start; gap: 9px; }
+    .p02-dashboard .pending-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+`
+
+function platformBadgeLabel(account: Account) {
+  const names: Record<Account['platform'], string> = { wechat_mp: '公众号', xhs: '小红书', toutiao: '头条号' }
+  return `${names[account.platform] ?? account.platform} · ${platformFormatLabel(account.platform, account.content_format)}`
+}
+
+function featureProgress(status?: WorkStatus) {
+  switch (status) {
+    case 'drafting': return 2
+    case 'checking':
+    case 'reviewing': return 4
+    case 'ready':
+    case 'pushed':
+    case 'packed': return 5
+    case 'published': return 6
+    default: return 0
+  }
+}
+
 function DesktopDashboard({
   account, data, canWrite, guideVisible, create, setup, setupItems, pendingSetup, hideSetup,
 }: {
@@ -246,6 +621,7 @@ function DesktopDashboard({
   const agent = useAgentBootstrap()
   const recent = useRecentWorks(3)
   const extrasRef = useRef<HTMLDetailsElement>(null)
+  const [extrasOpen, setExtrasOpen] = useState(false)
   const { items: mainLine } = useMainLine(account.id, hideSetup)
   const rhythm = useQuery({ queryKey: ['rhythm', account.id], queryFn: () => get<Rhythm>(`/accounts/${account.id}/rhythm`), staleTime: 60_000 })
   const activeWork = data.todos.find((todo) => todo.kind === 'write' || todo.kind === 'check') ?? data.todos[0]
@@ -264,143 +640,168 @@ function DesktopDashboard({
   // DB-04：把接口返回的真实日期映射成周一到周日；缺失时退化为文字说明。
   const weekLabels = ['一', '二', '三', '四', '五', '六', '日']
   const weekDays = (rhythm.data?.days ?? []).map((day, index) => ({ ...day, label: weekLabels[index] ?? '·' }))
+  const steps = featureProgress(activeWork?.status)
+  const progressHint = activeWork
+    ? activeWork.kind === 'check' ? 'L2 引导：点击直达待核实句子' : '点击继续推进这篇作品'
+    : '新建第一篇后，这里会显示推进度'
   const openExtra = (target: string) => {
     if (!extrasRef.current) return
     extrasRef.current.open = true
+    setExtrasOpen(true)
     requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 
   return (
-    <div className="desktop-dashboard creative-page animate-fade-in" data-testid="desktop-dashboard">
+    <div className={cn('desktop-dashboard creative-page p02-dashboard animate-fade-in', !canWrite && 'is-readonly')} data-testid="desktop-dashboard">
+      <style>{P02_CSS}</style>
       <DemoModeBanner account={account} />
-      <div className="creative-welcome">
+      <header className="creative-welcome welcome-bar">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="welcome-title-row">
             <h1>今天，给灵感一点空间。</h1>
-            {account.is_demo && <span data-testid="demo-account-badge" className="shrink-0"><Badge tone="gamboge">示例</Badge></span>}
+            {account.is_demo && <span data-testid="demo-account-badge" className="p02-badge p02-badge-confirm">示例</span>}
+            <span className="p02-badge p02-badge-platform" data-platform={account.platform}>{platformBadgeLabel(account)}</span>
           </div>
-          <p>{account.name} · 从一个小想法，到一篇有温度的内容。</p>
+          <p className="welcome-sub">{account.name} · 从一个小想法，到一篇有温度的内容。</p>
         </div>
-        <div className="actions"><span className="date-pill"><CalendarDays aria-hidden="true" /> {dateLabel}</span>{canWrite && <button type="button" className="button primary" onClick={create}><PenLine aria-hidden="true" />新建作品</button>}</div>
-      </div>
-      <OnboardingStepsCard account={account} modelReady={data.setup.ai} totalWorks={totalWorks} sampleWorkId={activeWork?.work_id} onCreateWork={create} />
-
-      <div className="creative-main-grid">
+        <div className="actions welcome-actions">
+          <span className="date-pill">{dateLabel}</span>
+          {canWrite && <button type="button" className="button primary p02-primary" onClick={create}><span aria-hidden="true">+</span>新建作品</button>}
+        </div>
+      </header>
+      {canWrite && <OnboardingStepsCard account={account} modelReady={data.setup.ai} totalWorks={totalWorks} sampleWorkId={activeWork?.work_id} onCreateWork={create} />}
+      <div className="creative-main-grid bento-main-grid">
         <div className="creative-left">
           <article className="creation-feature">
             <div className="feature-copy">
-              <div className="feature-kicker"><FilePen aria-hidden="true" /> 你的创作进行时 <span className="tag blue">{activeWork ? statusMeta[activeWork.status].label : '开始创作'}</span></div>
+              <div className="feature-kicker"><span>你的创作进行时</span>{canWrite ? <span className="p02-badge p02-badge-confirm">{activeWork ? statusMeta[activeWork.status].label : '开始创作'}</span> : <span className="feature-readonly">只读浏览</span>}</div>
               <h2 title={activeWork?.title}>{activeWork?.title || '从一个小想法，开始新的创作'}</h2>
-              <p>{activeWork?.hint || '写下你最想表达的观点，再逐步整理大纲、打磨每一段内容。'}</p>
+              <p>{canWrite ? (activeWork?.hint || '写下你最想表达的观点，再逐步整理大纲、打磨每一段内容。') : activeWork ? '当前为只读视图；可浏览这篇作品与复盘看板，创建与确认需编辑者或所有者权限。' : '当前无活跃写作待办；观察者可浏览作品与复盘看板，创建与确认需编辑者或所有者权限。'}</p>
               <div className="feature-footer">
-                {activeWork ? (() => {
-                  const action = todoAction(activeWork, account.id, account.platform)
-                  return <Link className="button primary" to={action.to}>{action.label} <ArrowRight aria-hidden="true" /></Link>
-                })()
-                  : canWrite ? <button type="button" className="button primary" onClick={create}>新建第一篇作品 <ArrowRight aria-hidden="true" /></button>
-                    : <Link className="button human" to={`/a/${account.id}/works`}>浏览作品 <ArrowRight aria-hidden="true" /></Link>}
-                <small>{activeWork ? `${todoAction(activeWork, account.id, account.platform).stage} · ${activeWork.hint} · ${relTime(activeWork.at)}` : `${inProgress} 篇进行中的作品`}</small>
+                {!canWrite ? <Link className="button human" to={`/a/${account.id}/works`}>浏览作品 <ArrowRight aria-hidden="true" /></Link>
+                  : activeWork ? (() => {
+                    const action = todoAction(activeWork, account.id, account.platform)
+                    return <Link className="button primary p02-primary" to={action.to}>{action.label} <ArrowRight aria-hidden="true" /></Link>
+                  })()
+                    : <button type="button" className="button primary p02-primary" onClick={create}>新建第一篇作品 <ArrowRight aria-hidden="true" /></button>}
+                <small>{!canWrite ? `${inProgress} 篇进行中的作品` : activeWork ? `${todoAction(activeWork, account.id, account.platform).stage} · ${activeWork.hint} · ${relTime(activeWork.at)}` : `${inProgress} 篇进行中的作品`}</small>
               </div>
             </div>
-            <div className="creative-illustration"><svg viewBox="0 0 270 240" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="135" cy="124" r="93" fill="#DED1F4" />
-              <circle cx="135" cy="124" r="73" stroke="#CDBCE8" strokeWidth="1" strokeDasharray="3 7" />
-              <g className="paper-object back"><g transform="rotate(-16 105 125)"><rect x="48" y="47" width="108" height="151" rx="12" fill="#BEABD8" /><rect x="42" y="42" width="108" height="151" rx="12" fill="#FFF9F0" /><rect x="58" y="60" width="40" height="7" rx="3.5" fill="#EDBC9A" /><rect x="58" y="83" width="73" height="4" rx="2" fill="#E2D8CB" /><rect x="58" y="95" width="60" height="4" rx="2" fill="#E2D8CB" /><rect x="58" y="107" width="67" height="4" rx="2" fill="#E2D8CB" /><rect x="58" y="142" width="73" height="26" rx="6" fill="#F6E8D9" /></g></g>
-              <g className="paper-object front"><g transform="rotate(11 166 142)"><rect x="113" y="75" width="111" height="141" rx="13" fill="#B7A0D8" /><rect x="107" y="69" width="111" height="141" rx="13" fill="#FFFFFF" /><rect x="123" y="84" width="79" height="61" rx="8" fill="#E1EEE7" /><path d="M160 97c15-14 30 2 10 16 22 1 22 22 1 20 2 21-19 21-20 1-17 13-31-3-12-17-22-2-20-22 1-20-2-20 20-22 20 0Z" fill="#A9C6B3" /><circle cx="157" cy="116" r="9" fill="#F7FAEE" /><rect x="123" y="160" width="63" height="5" rx="2.5" fill="#9580B4" /><rect x="123" y="173" width="78" height="4" rx="2" fill="#E3DDED" /><rect x="123" y="184" width="50" height="4" rx="2" fill="#E3DDED" /></g></g>
-              <g className="spark-object"><path d="m204 21 5.8 17.2L227 44l-17.2 5.8L204 67l-5.8-17.2L181 44l17.2-5.8L204 21Z" fill="#8E70BD" /><circle cx="234" cy="91" r="5" fill="#F5E7CC" /><path d="m35 164 4.2 10.8L50 179l-10.8 4.2L35 194l-4.2-10.8L20 179l10.8-4.2L35 164Z" fill="#AC90D0" /></g>
-              <path d="m56 209 30 6 M57 214l17 3" stroke="#B5A1CF" strokeWidth="2" strokeLinecap="round" />
-            </svg></div>
+            <div className="feature-meter">
+              <div className="feature-meter-label">当前文稿推进度</div>
+              <div className="feature-meter-val">{steps} / 6 步</div>
+              <div className="meter-bar"><i style={{ width: `${Math.round((steps / 6) * 100)}%` }} /></div>
+              <div className="feature-meter-hint">{progressHint}</div>
+            </div>
           </article>
 
           <div className="journey-row" aria-label="创作阶段入口">
-            <Link className="journey-card lilac" to={`/a/${account.id}/topics`}><span className="journey-icon"><Lightbulb aria-hidden="true" /></span><span className="journey-value">{data.pending_topics}<small>个</small></span><strong>让想法长成选题</strong><span className="arrow"><ArrowRight aria-hidden="true" /></span></Link>
-            <Link className="journey-card peach" to={`/a/${account.id}/works`}><span className="journey-icon"><FilePen aria-hidden="true" /></span><span className="journey-value">{inProgress}<small>篇</small></span><strong>正在慢慢写好的内容</strong><span className="arrow"><ArrowRight aria-hidden="true" /></span></Link>
-            <Link className="journey-card mint" to={checking ? todoLink(checking, account.id, account.platform) : `/a/${account.id}/works?status=checking`}><span className="journey-icon"><Shield aria-hidden="true" /></span><span className="journey-value">{data.counts.checking ?? 0}<small>篇</small></span><strong>发布前，再看一遍</strong><span className="arrow"><ArrowRight aria-hidden="true" /></span></Link>
+            <Link className="journey-card" to={`/a/${account.id}/topics`}>
+              <div className="journey-top"><span className="journey-ico journey-ico-accent"><Lightbulb aria-hidden="true" /></span><span className="journey-arrow">→</span></div>
+              <div className="journey-val">{data.pending_topics}<small>个</small></div>
+              <div className="journey-title">让想法长成选题</div>
+            </Link>
+            <Link className="journey-card" to={`/a/${account.id}/works`}>
+              <div className="journey-top"><span className="journey-ico journey-ico-confirm"><FilePen aria-hidden="true" /></span><span className="journey-arrow">→</span></div>
+              <div className="journey-val">{inProgress}<small>篇</small></div>
+              <div className="journey-title">正在慢慢写好的内容</div>
+            </Link>
+            <Link className="journey-card" to={checking ? todoLink(checking, account.id, account.platform) : `/a/${account.id}/works?status=checking`}>
+              <div className="journey-top"><span className="journey-ico journey-ico-success"><Shield aria-hidden="true" /></span><span className="journey-arrow">→</span></div>
+              <div className="journey-val">{data.counts.checking ?? 0}<small>篇</small></div>
+              <div className="journey-title">发布前，再看一遍</div>
+            </Link>
           </div>
 
           {pendingPublish.length > 0 && (
-            <section className="creative-section" aria-labelledby="pending-publish-title" data-testid="pending-publish">
-              <div className="section-heading">
-                <h2 id="pending-publish-title">待回填 · {pendingPublish.length} 篇</h2>
-                <Link className="text-button" to={`/a/${account.id}/works`}>全部作品 <ArrowRight aria-hidden="true" /></Link>
+            <section className="creative-section section-box" aria-labelledby="pending-publish-title" data-testid="pending-publish">
+              <div className="section-head">
+                <h3 id="pending-publish-title">待回填 · {pendingPublish.length} 篇</h3>
+                <Link className="text-link" to={`/a/${account.id}/works`}>全部作品 →</Link>
               </div>
-              <p className="mb-3 text-[12.5px] text-mist-500">已经生成发布包或写入草稿箱。在平台发布后回来标记「已发布」，这篇才会进入复盘；不标记就永远缺数据。</p>
-              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              <p className="section-desc">已经生成发布包或写入草稿箱。在平台发布后回来标记「已发布」，这篇才会进入复盘；不标记就永远缺数据。</p>
+              <div className="pending-grid">
                 {pendingPublish.slice(0, 3).map((todo) => (
-                  <Link key={todo.work_id} to={todoLink(todo, account.id, account.platform)}
-                    className="flex items-center gap-3 rounded-xl border border-mist-200 bg-white px-4 py-3 transition hover:border-ink-300 hover:bg-mist-50">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gamboge-50 text-gamboge-600"><UploadCloud className="size-4" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] font-medium text-mist-800">{todo.title || '未命名作品'}</span>
-                      <span className="mt-0.5 block text-[11.5px] text-mist-500">{todo.status === 'packed' ? '已生成发布包' : '已写入草稿箱'} · {relTime(todo.at)}</span>
+                  <Link key={todo.work_id} to={todoLink(todo, account.id, account.platform)} className="pending-card rounded-xl">
+                    <span className="pending-ico"><UploadCloud aria-hidden="true" /></span>
+                    <span className="pending-meta">
+                      <strong>{todo.title || '未命名作品'}</strong>
+                      <span>{todo.status === 'packed' ? '已生成发布包' : '已写入草稿箱'} · {relTime(todo.at)}</span>
                     </span>
-                    <ArrowRight className="size-4 shrink-0 text-mist-300" aria-hidden="true" />
+                    <ArrowRight className="pending-arrow" aria-hidden="true" />
                   </Link>
                 ))}
               </div>
-              {pendingPublish.length > 3 && <p className="mt-2 text-[12px] text-mist-500">还有 {pendingPublish.length - 3} 篇，<Link className="font-medium text-ink-700 underline" to={`/a/${account.id}/works?status=out`}>查看全部待回填</Link></p>}
+              {pendingPublish.length > 3 && <p className="p02-more-hint">还有 {pendingPublish.length - 3} 篇，<Link to={`/a/${account.id}/works?status=out`}>查看全部待回填</Link></p>}
             </section>
           )}
 
-          <section className="creative-section" aria-labelledby="desktop-recent-title">
-            <div className="section-heading"><h2 id="desktop-recent-title">最近打开</h2><Link className="text-button" to={`/a/${account.id}/works`}>全部作品 <ArrowRight aria-hidden="true" /></Link></div>
-            {recent.length ? <div className="recent-tiles">{recent.map((item, index) => <Link key={item.link} to={item.link} className="recent-tile"><div className="tile-art" aria-hidden="true">{index === 0 ? <span className="mini-document"><i /><i /><i /><i /></span> : index === 1 ? <span className="mini-flower" /> : <span className="mini-lines"><i /><i /><i /></span>}</div><span className="tag blue">最近打开</span><h3 title={item.title}>{item.title || '未命名作品'}</h3><div className="tile-bottom"><span>{relTime(new Date(item.at).toISOString())}</span><span><FilePen aria-hidden="true" /> 打开作品</span></div></Link>)}</div> : <div className="desktop-recent-empty">最近打开的作品会显示在这里。 <Link to={`/a/${account.id}/works`}>查看作品列表</Link></div>}
+          <section className="creative-section section-box" aria-labelledby="desktop-recent-title">
+            <div className="section-head"><h3 id="desktop-recent-title">最近打开</h3><Link className="text-link" to={`/a/${account.id}/works`}>全部作品 →</Link></div>
+            {recent.length ? <div className="recent-grid">{recent.map((item) => <Link key={item.link} to={item.link} className="recent-tile"><div className="tile-thumb" aria-hidden="true"><i /><i /></div><span className="recent-tag">最近打开</span><h4 title={item.title}>{item.title || '未命名作品'}</h4><div className="tile-foot"><span>{relTime(new Date(item.at).toISOString())}</span><span>打开 →</span></div></Link>)}</div> : <div className="desktop-recent-empty">最近打开的作品会显示在这里。 <Link to={`/a/${account.id}/works`}>查看作品列表</Link></div>}
           </section>
 
           <div className="inspiration-strip">
-            <article className="inspiration-note"><span className="note-icon"><BookOpenCheck aria-hidden="true" /></span><div className="note-copy"><strong>灵感先放这里</strong><p>散步时的想法、看到的一句话，先收好，之后再逐条整理。</p><button className="text-button" type="button" onClick={() => openQuickCollect('inbox')}>记下一条灵感 ＋</button><Link className="text-button" to={`/a/${account.id}/topics?tab=inbox`}>查看收件箱</Link></div></article>
-            <article className="inspiration-note"><span className="note-icon"><Sparkles aria-hidden="true" /></span><div className="note-copy"><strong>今天的内容参考</strong><p>从一个真实生活场景开始，读者更容易读到你自己的声音。</p><button className="text-button" type="button" onClick={() => openExtra('desktop-daily-recommendations')}>查看每日推荐 <ArrowRight aria-hidden="true" /></button></div></article>
+            <article className="insp-card"><span className="insp-ico"><BookOpenCheck aria-hidden="true" /></span><div className="insp-copy"><strong>灵感先放这里</strong><p>散步时的想法、看到的一句话，先收好，之后再逐条整理。</p>{canWrite && <div className="insp-links"><button className="text-link" type="button" onClick={() => openQuickCollect('inbox')}>记下一条灵感 ＋</button><Link className="text-link" to={`/a/${account.id}/topics?tab=inbox`}>查看收件箱</Link></div>}</div></article>
+            <article className="insp-card"><span className="insp-ico insp-ico-confirm"><Sparkles aria-hidden="true" /></span><div className="insp-copy"><strong>今天的内容参考</strong><p>从一个真实生活场景开始，读者更容易读到你自己的声音。</p>{canWrite && <div className="insp-links"><button className="text-link" type="button" onClick={() => openExtra('desktop-daily-recommendations')}>查看每日推荐 →</button></div>}</div></article>
           </div>
         </div>
         <aside className="creative-right" aria-label="今日安排与创作入口">
           <section className="today-panel" aria-labelledby="today-panel-title">
-            <div className="section-heading"><h2 id="today-panel-title">今天的主线</h2><span className="day-date">{mainLine.length} 件小事</span></div>
+            <div className="section-head"><h3 id="today-panel-title">今天的主线</h3><span className="today-count">{mainLine.length} 件小事</span></div>
             {/* DB-05：工作台只保留一套带序号的待办。右栏只做摘要（第 1 项 + 剩余数量），
                 完整列表统一由 MainLine 呈现，避免两套「今天做什么」排序和截断都不同。 */}
-            {mainLine.length ? <Link className="creative-todo" to={mainLine[0].link}>
-              <span className="todo-indicator" /><span><strong>1. {mainLine[0].text}</strong><small>{mainLine[0].action}{mainLine.length > 1 ? ` · 还有 ${mainLine.length - 1} 项` : ''}</small></span>
-            </Link> : <div className="creative-todo"><span className="todo-indicator" /><span><strong>今天，从一个小想法开始</strong><small>去选题池挑一个想继续的方向</small></span></div>}
-            {mainLine.length > 1 && <button type="button" className="text-button" onClick={() => openExtra('desktop-main-line')}>查看全部 {mainLine.length} 项 <ArrowRight aria-hidden="true" /></button>}
-            <div className="week-progress"><div className="meta"><strong>本周节奏</strong><span>{publishedThisWeek} / {weeklyTarget} 篇已完成</span></div>
+            {mainLine.length ? <Link className="today-item" to={mainLine[0].link}>
+              <span className="today-dot" /><span><strong>1. {mainLine[0].text}</strong><small>{mainLine[0].action}{mainLine.length > 1 ? ` · 还有 ${mainLine.length - 1} 项` : ''}</small></span>
+            </Link> : <div className="today-item"><span className="today-dot" /><span><strong>今天，从一个小想法开始</strong><small>去选题池挑一个想继续的方向</small></span></div>}
+            {mainLine.length > 1 && <div className="today-more"><button type="button" className="text-link" onClick={() => openExtra('desktop-main-line')}>查看全部 {mainLine.length} 项 →</button></div>}
+            <div className="week-block"><div className="week-meta"><strong>本周节奏</strong><span>{publishedThisWeek} / {weeklyTarget} 篇已完成</span></div>
               {/* DB-04：按真实 published_at / planned_date 点亮对应星期；没有日期数据时退化成「本周 N 篇」，不假装进度。 */}
               {weekDays.length ? <div className="week-dots" data-testid="week-dots">{weekDays.map((day) => <span key={day.date} title={`${day.date}：发布 ${day.published} 篇，计划 ${day.planned} 篇`}
-                className={day.published > 0 ? 'done' : day.planned > 0 ? 'planned' : ''}><i>{day.published > 0 ? '✓' : ''}</i>{day.label}</span>)}</div>
+                className={cn('w-day', day.published > 0 && 'done', day.published === 0 && day.planned > 0 && 'planned')}><i>{day.published > 0 ? '✓' : ''}</i>{day.label}</span>)}</div>
                 : <p className="text-xs text-mist-500">本周 {publishedThisWeek} 篇已发布{plannedThisWeek > 0 ? `，${plannedThisWeek} 篇待发布` : ''}。</p>}</div>
           </section>
-          <section className="assistant-invite"><span className="assistant-icon"><Bot aria-hidden="true" /></span><span className="spark-decoration" aria-hidden="true">✦</span><h3>一个想法，也可以聊聊</h3><p>让 AI 帮你梳理方向、查找素材。<br />每一次写入，仍然由你决定。</p><Link className="text-button" to={canOpenAgent ? '/agent' : '/settings/agent'}>{canOpenAgent ? '打开 AI 对话' : '配置 AI 对话'} <ArrowRight aria-hidden="true" /></Link></section>
-          <div className="creative-usage"><span>今日 AI 用量 <strong>{fmtNum(data.tokens_today)}</strong></span><Link className="text-button" to="/settings/usage">查看用量 <ArrowRight aria-hidden="true" /></Link></div>
+          <section className="assistant-invite ballast-card" aria-labelledby="assistant-invite-title">
+            <div className="ballast-top"><span className="assistant-icon"><Bot aria-hidden="true" /></span><span className="ballast-tag">L3 逐卡确认</span></div>
+            <h3 id="assistant-invite-title">一个想法，也可以聊聊</h3>
+            <p>让 AI 帮你梳理方向、查找素材。<br />每一次写入，仍然由你决定。</p>
+            <Link className="ballast-cta" to={canOpenAgent ? '/agent' : '/settings/agent'}>{canOpenAgent ? '打开 AI 对话' : '配置 AI 对话'} <ArrowRight aria-hidden="true" /></Link>
+          </section>
+          <div className="creative-usage usage-card"><span>今日 AI 用量 <strong>{fmtNum(data.tokens_today)}</strong></span><Link className="text-link" to="/settings/usage">查看用量 →</Link></div>
         </aside>
       </div>
-        <div className="creative-footer"><span>共 {totalWorks} 篇作品 · 本周已发布 {publishedThisWeek} 篇</span><div className="actions"><button type="button" className="text-button" onClick={() => openExtra('desktop-account-health')}><HeartPulse aria-hidden="true" />账号健康度</button><Link className="text-button" to={`/a/${account.id}/calendar`}><CalendarDays aria-hidden="true" />内容日历</Link><Link className="text-button" to={`/a/${account.id}/profile`}><BookOpenCheck aria-hidden="true" />风格与记忆</Link></div></div>
+      <div className="creative-footer"><span>共 {totalWorks} 篇作品 · 本周已发布 {publishedThisWeek} 篇</span><div className="actions footer-actions"><button type="button" className="text-link" onClick={() => openExtra('desktop-account-health')}>账号健康度</button><Link className="text-link" to={`/a/${account.id}/calendar`}>内容日历</Link><Link className="text-link" to={`/a/${account.id}/profile`}>风格与记忆</Link></div></div>
 
-      <details ref={extrasRef} className="desktop-home-extras" data-testid="desktop-home-extras">
-        <summary>更多工作台信息 <ChevronDown aria-hidden="true" /></summary>
-        <div className="desktop-home-extra-content">
-          <div className="desktop-home-extra-actions"><Link to={`/a/${account.id}/topics?suggest=1`}><Button icon={<Sparkles className="size-4" />}>AI 选题建议</Button></Link><Button variant="primary" icon={<PenLine className="size-4" />} onClick={create}>新建作品</Button></div>
+      <details ref={extrasRef} className="desktop-home-extras home-extras" data-testid="desktop-home-extras" onToggle={(event) => setExtrasOpen(event.currentTarget.open)}>
+        <summary><span>更多工作台信息（主线 / 今日推荐 / 简报 / 热点 / 4列待办 / 健康度 / 进阶 / 5步引导）</span><span className="p02-extras-state">{extrasOpen ? '收起 ⌃' : '点击展开 ⌄'}</span></summary>
+        <div className="desktop-home-extra-content extras-body">
+          {canWrite && <div className="desktop-home-extra-actions extras-actions"><Link to={`/a/${account.id}/topics?suggest=1`}><Button size="sm" icon={<Sparkles className="size-3.5" />}>AI 选题建议</Button></Link><Button size="sm" variant="primary" icon={<PenLine className="size-3.5" />} onClick={create}>新建作品</Button></div>}
           <MainLine accountId={account.id} hideSetup={hideSetup} panelID="desktop-main-line" />
-          <div id="desktop-daily-recommendations"><DailyPanel key={`daily-${account.id}`} accountId={account.id} compact /></div>
-          <BriefCard accountId={account.id} />
+          <div className="p02-two-col">
+            <div id="desktop-daily-recommendations"><DailyPanel key={`daily-${account.id}`} accountId={account.id} compact /></div>
+            <BriefCard accountId={account.id} />
+          </div>
           <div className="desktop-dashboard-panels"><HotPanel key={`hot-${account.id}`} account={account} compact /></div>
-          <div className="desktop-stats-grid">
+          <div className="desktop-stats-grid stats-grid">
             <Stat label="进行中的作品" value={inProgress} sub={`共 ${totalWorks} 篇作品`} icon={<FilePen />} to={`/a/${account.id}/works`} />
             <Stat label="待定选题" value={data.pending_topics} sub="去选题池挑一个" icon={<Lightbulb />} to={`/a/${account.id}/topics`} />
             {account.platform === 'wechat_mp' ? <Stat label="今日写入草稿" value={<>{data.today_push}<span className="text-lg text-mist-400"> / {data.daily_limit}</span></>} sub="超出上限需要二次确认" icon={<Send />} /> : <Stat label="已发布" value={data.counts.published ?? 0} sub="回填后计入" icon={<ClipboardCheck />} />}
             <Stat label="今日 AI 用量" value={fmtNum(data.tokens_today)} sub={data.ai_limit.enabled ? `上限 ${fmtNum(data.ai_limit.daily_tokens)} token` : '未设置每日上限'} icon={<Cpu />} to="/settings/usage" />
           </div>
-          <section className="desktop-all-todos" aria-labelledby="desktop-all-todos-title"><h2 id="desktop-all-todos-title">全部作品待办</h2><div className="mb-8 grid gap-4 lg:grid-cols-2 2xl:grid-cols-4">{groups.map((group) => {
+          <section className="desktop-all-todos" aria-labelledby="desktop-all-todos-title"><h2 id="desktop-all-todos-title">全部作品待办</h2><div className="p02-todos-grid">{groups.map((group) => {
             const items = data.todos.filter((todo) => group.kinds.includes(todo.kind))
             const mixedFormat = new Set(items.map((todo) => todo.content_format).filter(Boolean)).size > 1
-            return <Card key={group.title} className="flex flex-col"><div className="flex items-center gap-2 border-b border-mist-100 px-5 py-3.5"><span className="text-mist-400">{group.icon}</span><h3 className="text-[14.5px] font-semibold text-mist-900">{group.title}</h3><span className="text-xs tabular-nums text-mist-400">{items.length}</span></div>{items.length === 0 ? <p className="px-5 py-8 text-center text-[13px] text-mist-400">{group.empty}</p> : <ul className="divide-y divide-mist-100">{items.slice(0, 6).map((todo) => <li key={todo.work_id + todo.kind}><Link to={todoLink(todo, account.id, account.platform)} className="group flex items-center gap-3 px-5 py-3 transition hover:bg-mist-50"><div className="min-w-0 flex-1"><div className="truncate text-[13.5px] font-medium text-mist-800 group-hover:text-ink-700">{todo.title || '未命名作品'}</div><div className="mt-0.5 flex items-center gap-2 text-xs text-mist-500"><StatusBadge status={todo.status} />{(mixedFormat || account.platform === 'toutiao') && todo.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(account.platform, todo.content_format)}</span>} {todo.hint} · {relTime(todo.at)}</div></div><ArrowRight className="size-4 text-mist-300 transition group-hover:translate-x-0.5 group-hover:text-ink-500" /></Link></li>)}</ul>}
+            return <Card key={group.title} className="flex flex-col"><div className="flex items-center gap-2"><span className="text-mist-400">{group.icon}</span><h3>{group.title}</h3><span className="ml-auto text-xs tabular-nums text-mist-400">{items.length}</span></div>{items.length === 0 ? <p className="px-3 py-6 text-center text-[12px] text-mist-400">{group.empty}</p> : <ul className="divide-y divide-mist-100">{items.slice(0, 6).map((todo) => <li key={todo.work_id + todo.kind}><Link to={todoLink(todo, account.id, account.platform)} className="group flex items-center gap-2 transition hover:bg-mist-50"><div className="min-w-0 flex-1"><div className="todo-title font-medium text-mist-800 group-hover:text-ink-700">{todo.title || '未命名作品'}</div><div className="mt-0.5 flex items-center gap-1.5 overflow-hidden text-[11px] text-mist-500"><StatusBadge status={todo.status} />{(mixedFormat || account.platform === 'toutiao') && todo.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(account.platform, todo.content_format)}</span>}<span className="min-w-0 truncate">{todo.hint} · {relTime(todo.at)}</span></div></div><ArrowRight className="size-4 shrink-0 text-mist-300" /></Link></li>)}</ul>}
               {/* DB-03：每列只显示 6 条，剩下的必须给"查看全部（N）"而不是静默截断。 */}
               {items.length > 6 && (
-                <Link to={`/a/${account.id}/works?status=${groupStatus(group.kinds)}`} className="mt-auto block border-t border-mist-100 px-5 py-3 text-center text-[12.5px] font-medium text-ink-700 transition hover:bg-mist-50">
+                <Link to={`/a/${account.id}/works?status=${groupStatus(group.kinds)}`} className="mt-auto block border-t border-mist-100 px-3 py-2.5 text-center text-[12px] font-medium text-ink-700 transition hover:bg-mist-50">
                   查看全部（{items.length}）
                 </Link>
               )}
             </Card>
           })}</div></section>
           <div id="desktop-account-health"><HealthAndRhythm accountId={account.id} /></div>
-          {pendingSetup.length > 0 && <Card className="mb-6 overflow-hidden"><div className="flex items-center justify-between border-b border-mist-100 bg-gamboge-50/50 px-5 py-3"><div className="text-[13.5px] font-semibold text-mist-800">进阶提升 · 还有 {pendingSetup.length} 项可补充</div><div className="text-xs text-mist-500">{setupItems.length - pendingSetup.length} / {setupItems.length} 已完成 · 不阻塞首条推荐</div></div><div className="grid divide-mist-100 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">{setupItems.map((item) => <Link key={item.label} to={item.to} className={cn('group flex items-start gap-3 px-5 py-4 transition hover:bg-mist-50', item.done && 'opacity-55')}>{item.done ? <CheckCircle2 className="mt-0.5 size-4 text-success" /> : <Circle className="mt-0.5 size-4 text-gamboge-400" />}<div><div className="text-[13.5px] font-medium text-mist-800 group-hover:text-ink-700">{item.label}</div><div className="text-xs text-mist-500">{item.desc}</div></div></Link>)}</div></Card>}
+          {pendingSetup.length > 0 && <Card className="p02-pending-setup overflow-hidden"><div className="p02-pending-head flex items-center justify-between"><div className="text-[13.5px] font-semibold text-mist-800">进阶提升 · 还有 {pendingSetup.length} 项可补充</div><div className="text-xs text-mist-500">{setupItems.length - pendingSetup.length} / {setupItems.length} 已完成 · 不阻塞首条推荐</div></div><div className="p02-pending-grid">{setupItems.map((item) => <Link key={item.label} to={item.to} className={cn('group flex items-start gap-2.5 transition hover:bg-mist-50', item.done && 'opacity-55')}>{item.done ? <CheckCircle2 className="mt-0.5 size-4 text-success" /> : <Circle className="mt-0.5 size-4 text-gamboge-400" />}<div><div className="text-[13.5px] font-medium text-mist-800 group-hover:text-ink-700">{item.label}</div><div className="text-xs text-mist-500">{item.desc}</div></div></Link>)}</div></Card>}
           {canWrite && guideVisible && <details className="desktop-first-value-disclosure" data-testid="desktop-first-value-disclosure"><summary><span className="desktop-first-value-icon"><Lightbulb aria-hidden="true" /></span><span className="desktop-first-value-copy"><strong>首次创作路径</strong><small>查看从第一篇作品到第一条推荐的 5 步准备</small></span><ChevronDown aria-hidden="true" /></summary><FirstValueGuide key={account.id} accountId={account.id} modelReady={setup.ai} profileReady={setup.profile} hasWork={totalWorks > 0} /></details>}
         </div>
       </details>
