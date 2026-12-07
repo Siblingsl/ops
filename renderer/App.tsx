@@ -11,6 +11,180 @@ import { setRecentOwner } from './lib/recent'
 import { rememberedAccount, rememberAccount, useAccounts, useCurrentAccountSelection, useMe } from './lib/session'
 import DesktopSettingsHost from './layout/DesktopSettingsHost'
 
+const gateCss = `
+html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-account-status-gate) {
+  padding: 28px 48px 30px;
+}
+.desktop-account-status-gate {
+  --ops-warn: var(--ops-confirm);
+  --ops-warn-soft: var(--ops-confirm-soft);
+  --gate-shadow: 0 0 0 1px rgb(15 23 42 / 0.045), 0 2px 6px -1px rgb(15 23 42 / 0.035), 0 8px 20px rgb(15 23 42 / 0.04);
+  width: 100%;
+}
+html[data-theme='dark'] .desktop-account-status-gate {
+  --gate-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+html[data-palette='atelier'] .desktop-account-status-gate {
+  --gate-shadow: 0 0 0 1px rgb(48 40 30 / 0.05), 0 2px 6px -1px rgb(48 40 30 / 0.035), 0 8px 20px rgb(48 40 30 / 0.04);
+}
+.desktop-account-status-gate .gate-card {
+  --gate-tone: var(--ops-muted);
+  --gate-tone-soft: var(--ops-subtle);
+  width: 100%;
+  max-width: 576px;
+  margin: 32px auto 0;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: 16px;
+  background: var(--ops-surface);
+  box-shadow: var(--gate-shadow);
+  color: var(--ops-text);
+}
+.desktop-account-status-gate .gate-card > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
+.desktop-account-status-gate .gate-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--gate-tone);
+}
+.desktop-account-status-gate .gate-card[data-gate-state='unavailable'] {
+  --gate-tone: var(--ops-muted);
+  --gate-tone-soft: var(--ops-subtle);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ops-subtle) 56%, var(--ops-surface)), var(--ops-surface) 44%);
+}
+.desktop-account-status-gate .gate-card[data-gate-state='disabled'] {
+  --gate-tone: var(--ops-warn);
+  --gate-tone-soft: var(--ops-warn-soft);
+  border-color: color-mix(in srgb, var(--ops-warn) 26%, var(--ops-border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ops-warn-soft) 74%, var(--ops-surface)), var(--ops-surface) 52%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ops-warn) 7%, transparent), var(--gate-shadow);
+}
+.desktop-account-status-gate .gate-card__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--ops-text);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.desktop-account-status-gate .gate-card__title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 999px;
+  background: var(--gate-tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gate-tone-soft) 76%, transparent);
+}
+.desktop-account-status-gate .gate-card__body {
+  margin: 0;
+  color: var(--ops-muted);
+  font-size: 13px;
+  line-height: 1.625;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.desktop-account-status-gate .gate-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.desktop-account-status-gate .gate-card .gate-cta {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--ops-primary);
+  color: #fff;
+  box-shadow: none;
+  gap: 6px;
+  transition: transform 0.12s ease, background-color 0.14s ease, opacity 0.14s ease;
+}
+.desktop-account-status-gate .gate-card .gate-cta:hover:not(:disabled) { background: var(--ops-primary-hover); }
+.desktop-account-status-gate .gate-card .gate-cta:active:not(:disabled) { transform: scale(0.985); }
+.desktop-account-status-gate .gate-card .gate-cta:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ops-accent) 58%, transparent);
+  outline-offset: 2px;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  padding-top: 2px;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div:first-child {
+  display: grid;
+  gap: 8px;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div:first-child > * + * { margin-top: 0; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid > div {
+  display: grid;
+  gap: 12px;
+  min-height: 84px;
+  padding: 16px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-surface);
+  box-shadow: none;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid > div > * + * { margin-top: 0; }
+.desktop-account-status-gate .gate-loading-host [aria-busy='true'] .animate-pulse {
+  background: color-mix(in srgb, var(--ops-muted) 13%, var(--ops-subtle));
+  border-radius: 6px;
+  animation: gateSkeletonPulse 1.7s ease-in-out infinite;
+}
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div:first-child > div:nth-child(1) { width: 176px; height: 28px; max-width: 100%; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div:first-child > div:nth-child(2) { width: 288px; height: 16px; max-width: 100%; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div:nth-child(2) { width: 320px; height: 36px; max-width: 100%; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid > div > div:nth-child(1) { width: 75%; height: 16px; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid > div > div:nth-child(2) { width: 100%; height: 12px; }
+.desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid > div > div:nth-child(3) { width: 66%; height: 12px; }
+@keyframes gateSkeletonPulse {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+@media (max-width: 1100px) {
+  html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-account-status-gate) { padding: 28px 40px 30px; }
+}
+@media (max-width: 1279px) {
+  .desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main .desktop-page-frame:has(> .desktop-account-status-gate) { padding: 24px 18px 30px; }
+  .desktop-account-status-gate .gate-card { margin-top: 28px; padding: 22px; }
+}
+@media (max-width: 720px) {
+  .desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid { grid-template-columns: minmax(0, 1fr); }
+  .desktop-account-status-gate .gate-card { padding: 20px; }
+  .desktop-account-status-gate .gate-card__title { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-account-status-gate .gate-loading-host [aria-busy='true'] .animate-pulse { animation: none; }
+}
+`
+
+function GateStyles() {
+  return <style>{gateCss}</style>
+}
+
 const Shell = lazy(() => import('./layout/Shell'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Topics = lazy(() => import('./pages/Topics'))
@@ -89,26 +263,37 @@ function Home() {
 function DesktopAccountStatusGate() {
   const selection = useCurrentAccountSelection()
   if (!isElectronDesktop(navigator.userAgent)) return <Outlet />
-  if (selection.isLoading) return <PageLoading />
+  if (selection.isLoading) return (
+    <section className="desktop-account-status-gate gate-loading-host" data-gate-component="DesktopAccountStatusGate">
+      <GateStyles />
+      <PageLoading />
+    </section>
+  )
   if (!selection.account) return (
-    <Card className="mx-auto mt-8 max-w-xl space-y-3 p-6" role="status">
-      <h1 className="text-lg font-semibold text-mist-900">当前账号不可用</h1>
-      <p className="text-[13px] leading-relaxed text-mist-600">此账号不属于当前工作区或已无法访问，未显示其他账号内容。请从头像菜单选择有效账号。</p>
-      <div>
-        <Button variant="primary" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
-      </div>
-    </Card>
+    <section className="desktop-account-status-gate" data-gate-component="DesktopAccountStatusGate">
+      <GateStyles />
+      <Card className="gate-card mx-auto mt-8 max-w-xl space-y-3 p-6" role="status" data-gate-state="unavailable" data-testid="gate-status-card">
+        <h1 className="gate-card__title text-lg font-semibold text-mist-900">当前账号不可用</h1>
+        <p className="gate-card__body text-[13px] leading-relaxed text-mist-600" id="gate-card-body">此账号不属于当前工作区或已无法访问，未显示其他账号内容。请从头像菜单选择有效账号。</p>
+        <div className="gate-card__actions">
+          <Button variant="primary" className="gate-cta" aria-describedby="gate-card-body" data-testid="gate-cta" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
+        </div>
+      </Card>
+    </section>
   )
   if (selection.account.status !== 'disabled') return <Outlet />
   const account = selection.account
   return (
-    <Card className="mx-auto mt-8 max-w-xl space-y-3 p-6" role="status">
-      <h1 className="text-lg font-semibold text-mist-900">当前账号已停用</h1>
-      <p className="text-[13px] leading-relaxed text-mist-600">“{account.name}”已停用，不能创作、读取作品或回填数据。请从头像菜单选择其他账号，或在已停用列表中重新启用。</p>
-      <div>
-        <Button variant="primary" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
-      </div>
-    </Card>
+    <section className="desktop-account-status-gate" data-gate-component="DesktopAccountStatusGate">
+      <GateStyles />
+      <Card className="gate-card mx-auto mt-8 max-w-xl space-y-3 p-6" role="status" data-gate-state="disabled" data-testid="gate-status-card">
+        <h1 className="gate-card__title text-lg font-semibold text-mist-900">当前账号已停用</h1>
+        <p className="gate-card__body text-[13px] leading-relaxed text-mist-600" id="gate-card-body">“{account.name}”已停用，不能创作、读取作品或回填数据。请从头像菜单选择其他账号，或在已停用列表中重新启用。</p>
+        <div className="gate-card__actions">
+          <Button variant="primary" className="gate-cta" aria-describedby="gate-card-body" data-testid="gate-cta" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
+        </div>
+      </Card>
+    </section>
   )
 }
 
