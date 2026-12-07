@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"strconv"
 	"testing"
+	"time"
 )
 
 // DEV-CX13-F / T-CX23：检查页"新标准可用"提示——
@@ -41,10 +42,12 @@ func TestCXStandardChangedFlag(t *testing.T) {
 		t.Fatal("same standard must not flag change")
 	}
 
-	// 新增 v2（今天生效）→ 当前生效变化 → 提示出现。
+	// 新增 v2（未来生效）→ 尚未到生效日，不应提示。
+	// 日期必须动态计算：写死未来日期会随真实时间推移变成过去，导致用例自爆。
+	futureDate := time.Now().AddDate(0, 1, 0).Format("2006-01-02")
 	var v2 standardItem
 	status, body = env.do("POST", base, map[string]any{
-		"base_version": v1.Version, "positioning": "新口径", "effective_from": "2026-12-01",
+		"base_version": v1.Version, "positioning": "新口径", "effective_from": futureDate,
 	})
 	if status != 201 || json.Unmarshal(body, &v2) != nil {
 		t.Fatalf("seed v2: status=%d body=%s", status, body)
@@ -55,9 +58,10 @@ func TestCXStandardChangedFlag(t *testing.T) {
 	}
 
 	// v3（今天生效）：当前生效变化 → 提示出现。
+	today := time.Now().Format("2006-01-02")
 	var v3 standardItem
 	status, body = env.do("POST", base, map[string]any{
-		"base_version": v2.Version, "positioning": "新口径即时", "effective_from": "2026-10-31",
+		"base_version": v2.Version, "positioning": "新口径即时", "effective_from": today,
 	})
 	if status != 201 || json.Unmarshal(body, &v3) != nil {
 		t.Fatalf("seed v3: status=%d body=%s", status, body)
