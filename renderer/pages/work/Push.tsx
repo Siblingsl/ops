@@ -115,6 +115,8 @@ export default function Push() {
               <Button variant="primary" onClick={() => nav(`/works/${work.id}/preview`)}>返回作品预览</Button>
             </div>
           </Card>
+          {/* viewer 仍需查看已有转化链接；只读由 canManage=false 门控。 */}
+          <div className="mt-5"><ConversionLinkCard work={work} canManage={false} /></div>
         </div>
       </>
     )

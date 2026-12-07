@@ -41,8 +41,11 @@ test('微头条完整发布包在桌面与窄窗口排版正确', async ({ page 
   const generate = page.getByRole('button', { name: '生成当前修订发布包', exact: true })
   await expect(generate).toBeVisible()
   await generate.click()
-  await expect(page.getByRole('heading', { name: '发布包', exact: true })).toBeVisible()
-  await expect(page.getByText('今日头条 · 微头条', { exact: true })).toBeVisible()
+  const packHeading = page.getByRole('heading', { name: '发布包', exact: true })
+  await expect(packHeading).toBeVisible()
+  // 页头与发布包抬头都含同一平台名，必须限定在「发布包」标题所在容器，
+  // 否则 W00 作品眉题会让全局 exact 文本命中两个元素。
+  await expect(packHeading.locator('..').getByText('今日头条 · 微头条', { exact: true })).toBeVisible()
   await expect(page.getByText('“内部名称不进入微头条正文”仅为系统内部名称，不会写入微头条发布正文。', { exact: true })).toBeVisible()
   await expect(page.getByRole('textbox', { name: '发布正文文本' })).toHaveValue(/先选一件今天能完成的小事/)
   await expect(page.getByRole('textbox', { name: '头条话题' })).toHaveValue('#日常记录\n#习惯养成')
