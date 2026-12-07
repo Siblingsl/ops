@@ -47,6 +47,9 @@ test('W17 worker: ping 响应', { timeout: 30_000 }, async (t) => {
 test('W17 worker: 枚举真实窗口（Windows 本机）', { timeout: 40_000 }, async (t) => {
   // node:test 的 t.skip() 只标记结果、不中断执行，必须自己 return。
   if (process.platform !== 'win32') { t.skip('需要 Windows'); return; }
+  // GitHub Actions 的 windows-latest 是服务会话，没有交互桌面；UIA 会稳定回
+  // computer_internal。真实窗口枚举只在有桌面的本机/自托管 Runner 执行。
+  if (process.env.CI) { t.skip('CI Windows Runner 无交互桌面'); return; }
   const worker = withWorker(t);
   const result = await worker.call('list_windows');
   assert.equal(result.ok, true, result.error || '');

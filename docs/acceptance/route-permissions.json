@@ -1,11 +1,11 @@
 {
   "schema": "ops.route-permissions/1",
   "generated_by": "scripts/check-route-permissions.mjs（自动生成；静态扫描有假阳/阴，人工复核列由评审承担，不当作已证明隔离正确）",
-  "route_count": 536,
+  "route_count": 652,
   "suspect_counts": {
-    "no_guard_detected": 339,
-    "no_workspace_filter_detected": 266,
-    "no_audit_detected": 407,
+    "no_guard_detected": 387,
+    "no_workspace_filter_detected": 314,
+    "no_audit_detected": 501,
     "handler_body_not_found": 0
   },
   "routes": [
@@ -219,6 +219,21 @@
     },
     {
       "method": "GET",
+      "path": "/accounts/{accountId}/comment-clusters",
+      "handler": "s.listCommentClusters",
+      "file": "server.go",
+      "guard_file": "comment_cluster.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/accounts/{accountId}/comments",
       "handler": "s.listCommentInbox",
       "file": "server.go",
@@ -230,6 +245,21 @@
       "audit_detected": false,
       "suspects": [
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/conversions",
+      "handler": "s.listConversions",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -330,6 +360,22 @@
     },
     {
       "method": "GET",
+      "path": "/accounts/{accountId}/deactivation-preview",
+      "handler": "s.accountDeactivationPreviewHandler",
+      "file": "routes_register.go",
+      "guard_file": "account_merge.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/accounts/{accountId}/digests",
       "handler": "s.listDigests",
       "file": "server.go",
@@ -404,6 +450,69 @@
       "audit_detected": false,
       "suspects": [
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/followers/backfill",
+      "handler": "s.backfillFollowers",
+      "file": "server.go",
+      "guard_file": "account_metrics.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/followers/coverage",
+      "handler": "s.followerCoverage",
+      "file": "server.go",
+      "guard_file": "account_metrics.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/followers/import",
+      "handler": "s.importFollowers",
+      "file": "server.go",
+      "guard_file": "account_metrics.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/followers/summary",
+      "handler": "s.followerSummary",
+      "file": "server.go",
+      "guard_file": "account_metrics.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -486,6 +595,51 @@
     },
     {
       "method": "POST",
+      "path": "/accounts/{accountId}/memories/{memoryId}/disable",
+      "handler": "s.memoryDisableHandler",
+      "file": "server.go",
+      "guard_file": "memory_guard.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/memories/{memoryId}/enable",
+      "handler": "s.memoryEnableHandler",
+      "file": "server.go",
+      "guard_file": "memory_guard.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/memories/{memoryId}/verify",
+      "handler": "s.memoryVerifyHandler",
+      "file": "server.go",
+      "guard_file": "memory_guard.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/accounts/{accountId}/memories/distill",
       "handler": "s.startDistill",
       "file": "server.go",
@@ -497,6 +651,50 @@
       "audit_detected": false,
       "suspects": [
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/memories/injection-preview",
+      "handler": "s.memoryInjectionPreviewHandler",
+      "file": "server.go",
+      "guard_file": "memory_guard.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/merge",
+      "handler": "s.accountMerge",
+      "file": "routes_register.go",
+      "guard_file": "account_merge.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/merge-logs",
+      "handler": "s.mergeLogList",
+      "file": "routes_register.go",
+      "guard_file": "account_merge.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -883,6 +1081,53 @@
       "handler": "s.profileBootstrap",
       "file": "server.go",
       "guard_file": "smart.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/publish-health",
+      "handler": "s.listPublishHealth",
+      "file": "routes_register.go",
+      "guard_file": "publish_health.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/publish-health/check",
+      "handler": "s.requestPublishHealthCheck",
+      "file": "routes_register.go",
+      "guard_file": "publish_health.go",
+      "guards": [
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/reader-terms",
+      "handler": "s.listReaderTerms",
+      "file": "server.go",
+      "guard_file": "comment_cluster.go",
       "guards": [
         "accountFromPath"
       ],
@@ -1409,6 +1654,50 @@
       ]
     },
     {
+      "method": "GET",
+      "path": "/accounts/{accountId}/wechat/drafts",
+      "handler": "s.listWechatDrafts",
+      "file": "server.go",
+      "guard_file": "wechat_drafts.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/accounts/{accountId}/wechat/drafts/{mediaId}",
+      "handler": "s.deleteWechatDraft",
+      "file": "server.go",
+      "guard_file": "wechat_drafts.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/accounts/{accountId}/wechat/drafts/count",
+      "handler": "s.countWechatDrafts",
+      "file": "server.go",
+      "guard_file": "wechat_drafts.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
       "method": "POST",
       "path": "/accounts/{accountId}/wechat/link-check",
       "handler": "s.wechatLinkCheck",
@@ -1756,6 +2045,101 @@
       "audit_detected": true,
       "suspects": [
         "no_guard_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent-capability-gaps",
+      "handler": "s.listAgentCapabilityGaps",
+      "file": "agent.go",
+      "guard_file": "agent_capability_gap.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/agent-capability-gaps/{id}",
+      "handler": "s.patchAgentCapabilityGap",
+      "file": "agent.go",
+      "guard_file": "agent_capability_gap.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent-roles",
+      "handler": "s.listAgentRoles",
+      "file": "routes_register.go",
+      "guard_file": "agent_role.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent-roles",
+      "handler": "s.createAgentRole",
+      "file": "routes_register.go",
+      "guard_file": "agent_role.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/agent-roles/{roleID}",
+      "handler": "s.deleteAgentRole",
+      "file": "routes_register.go",
+      "guard_file": "agent_role.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/agent-roles/{roleID}",
+      "handler": "s.patchAgentRole",
+      "file": "routes_register.go",
+      "guard_file": "agent_role.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/agent-runs/{id}/cost",
+      "handler": "s.getAgentRunCost",
+      "file": "agent.go",
+      "guard_file": "agent_cost_http.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
       ]
     },
     {
@@ -2136,6 +2520,22 @@
     },
     {
       "method": "GET",
+      "path": "/agent/capabilities",
+      "handler": "s.getAgentCapabilities",
+      "file": "agent.go",
+      "guard_file": "agent_capabilities.go",
+      "guards": [
+        "requireAgentFeature"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/agent/computer-grants",
       "handler": "s.listComputerGrants",
       "file": "agent.go",
@@ -2405,11 +2805,42 @@
       "handler": "s.createAgentConversation",
       "file": "agent.go",
       "guard_file": "agent.go",
-      "guards": [],
+      "guards": [
+        "requireAgentFeature"
+      ],
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
-        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/conversations/{conversationId}/delegation-groups",
+      "handler": "s.listConversationDelegationGroups",
+      "file": "agent.go",
+      "guard_file": "agent_delegation_resume.go",
+      "guards": [
+        "requireAgentFeature"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/conversations/{conversationId}/delegation-groups",
+      "handler": "s.createDelegationGroup",
+      "file": "agent.go",
+      "guard_file": "agent_delegation.go",
+      "guards": [
+        "requireAgentFeature"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -2472,6 +2903,22 @@
       ]
     },
     {
+      "method": "GET",
+      "path": "/agent/conversations/{id}/browser-grants",
+      "handler": "s.getAgentBrowserGrant",
+      "file": "agent.go",
+      "guard_file": "agent_browser.go",
+      "guards": [
+        "requireAgentFeature",
+        "browserRoleGuard"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
       "method": "POST",
       "path": "/agent/conversations/{id}/browser-grants",
       "handler": "s.createAgentBrowserGrant",
@@ -2484,6 +2931,36 @@
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/conversations/{id}/browser-handback",
+      "handler": "s.handBackConversationBrowserGrant",
+      "file": "agent.go",
+      "guard_file": "agent_browser.go",
+      "guards": [
+        "requireAgentFeature",
+        "browserRoleGuard"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/conversations/{id}/browser-handoff",
+      "handler": "s.handOffConversationBrowserGrant",
+      "file": "agent.go",
+      "guard_file": "agent_browser.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
         "no_audit_detected"
       ]
     },
@@ -2551,36 +3028,6 @@
     },
     {
       "method": "GET",
-      "path": "/agent/conversations/{id}/delegation-groups",
-      "handler": "s.listConversationDelegationGroups",
-      "file": "agent.go",
-      "guard_file": "agent_delegation_resume.go",
-      "guards": [
-        "requireAgentFeature"
-      ],
-      "workspace_filter_detected": true,
-      "audit_detected": false,
-      "suspects": [
-        "no_audit_detected"
-      ]
-    },
-    {
-      "method": "POST",
-      "path": "/agent/conversations/{id}/delegation-groups",
-      "handler": "s.createDelegationGroup",
-      "file": "agent.go",
-      "guard_file": "agent_delegation.go",
-      "guards": [
-        "requireAgentFeature"
-      ],
-      "workspace_filter_detected": true,
-      "audit_detected": false,
-      "suspects": [
-        "no_audit_detected"
-      ]
-    },
-    {
-      "method": "GET",
       "path": "/agent/conversations/{id}/events",
       "handler": "s.getAgentConversationEvents",
       "file": "agent.go",
@@ -2628,6 +3075,21 @@
       "method": "POST",
       "path": "/agent/conversations/{id}/goal",
       "handler": "s.postAgentGoal",
+      "file": "agent.go",
+      "guard_file": "agent_goals.go",
+      "guards": [
+        "requireAgentFeature"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/conversations/{id}/goal-runs",
+      "handler": "s.getAgentGoalRuns",
       "file": "agent.go",
       "guard_file": "agent_goals.go",
       "guards": [
@@ -2953,6 +3415,20 @@
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/observability",
+      "handler": "s.getAgentObservability",
+      "file": "agent.go",
+      "guard_file": "agent_observability.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
         "no_audit_detected"
       ]
     },
@@ -3330,6 +3806,21 @@
     },
     {
       "method": "GET",
+      "path": "/agent/today-ops",
+      "handler": "s.agentTodayOps",
+      "file": "agent.go",
+      "guard_file": "agent_today_ops.go",
+      "guards": [
+        "requireAgentFeature"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/agent/voice-sessions/{id}",
       "handler": "s.getVoiceSession",
       "file": "agent.go",
@@ -3496,6 +3987,51 @@
       "audit_detected": false,
       "suspects": [
         "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/alert-events",
+      "handler": "s.listAlertEvents",
+      "file": "routes_register.go",
+      "guard_file": "alert_rules.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/alert-rules",
+      "handler": "s.listAlertRules",
+      "file": "routes_register.go",
+      "guard_file": "alert_rules.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/alert-rules/{key}",
+      "handler": "s.upsertAlertRule",
+      "file": "routes_register.go",
+      "guard_file": "alert_rules.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -3773,6 +4309,119 @@
       "suspects": []
     },
     {
+      "method": "POST",
+      "path": "/benchmark/decompose-batch",
+      "handler": "s.batchBenchmarkDecompose",
+      "file": "server.go",
+      "guard_file": "benchmark_decompose.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/benchmark/notes/{id}/decompose",
+      "handler": "s.decomposeBenchmarkNote",
+      "file": "server.go",
+      "guard_file": "benchmark_decompose.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/benchmark/notes/{id}/decompose/confirm",
+      "handler": "s.confirmBenchmarkDecompose",
+      "file": "server.go",
+      "guard_file": "benchmark_decompose.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
+      "path": "/benchmark/notes/{id}/decompose/discard",
+      "handler": "s.discardBenchmarkDecompose",
+      "file": "server.go",
+      "guard_file": "benchmark_decompose.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/benchmark/targets/{id}/coverage",
+      "handler": "s.benchmarkCoverageHandler",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/benchmark/targets/{id}/monitor",
+      "handler": "s.benchmarkMonitorToggleHandler",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/benchmark/targets/{id}/observations",
+      "handler": "s.benchmarkObservationsHandler",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/benchmark/targets/{id}/trend",
+      "handler": "s.benchmarkTrendHandler",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
       "method": "GET",
       "path": "/benchmarks/{benchmarkId}",
       "handler": "s.getBenchmark",
@@ -3827,6 +4476,59 @@
       "workspace_filter_detected": true,
       "audit_detected": true,
       "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/browser-task-policies",
+      "handler": "s.listBrowserPolicies",
+      "file": "routes_register.go",
+      "guard_file": "browser_task_policy.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/browser-task-policies",
+      "handler": "s.createBrowserPolicy",
+      "file": "routes_register.go",
+      "guard_file": "browser_task_policy.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/browser-task-policies/{policyID}",
+      "handler": "s.patchBrowserPolicy",
+      "file": "routes_register.go",
+      "guard_file": "browser_task_policy.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/browser-task-policies/{policyID}/renew",
+      "handler": "s.renewBrowserPolicy",
+      "file": "routes_register.go",
+      "guard_file": "browser_task_policy.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected"
+      ]
     },
     {
       "method": "GET",
@@ -3927,6 +4629,21 @@
       "suspects": [
         "no_guard_detected",
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/builds/{id}/office-render",
+      "handler": "s.renderCXBuildOffice",
+      "file": "routes_register.go",
+      "guard_file": "cx_office_render.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -4048,6 +4765,49 @@
       "handler": "s.postClientError",
       "file": "server.go",
       "guard_file": "quality.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comment-clusters/{clusterId}/convert",
+      "handler": "s.convertCommentCluster",
+      "file": "server.go",
+      "guard_file": "comment_cluster.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
+      "path": "/comment-clusters/{clusterId}/ignore",
+      "handler": "s.ignoreCommentCluster",
+      "file": "server.go",
+      "guard_file": "comment_cluster.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/comment-clusters/{clusterId}/reopen",
+      "handler": "s.reopenCommentCluster",
+      "file": "server.go",
+      "guard_file": "comment_cluster.go",
       "guards": [],
       "workspace_filter_detected": false,
       "audit_detected": false,
@@ -4196,6 +4956,79 @@
     },
     {
       "method": "GET",
+      "path": "/conversion-ingest-tokens",
+      "handler": "s.listConversionTokens",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/conversion-ingest-tokens",
+      "handler": "s.createConversionToken",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/conversion-ingest-tokens/{id}",
+      "handler": "s.revokeConversionToken",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/conversion-links/{id}/manual-event",
+      "handler": "s.createManualConversionEvent",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/cover-presets",
+      "handler": "s.coverPresetsHandler",
+      "file": "routes_register.go",
+      "guard_file": "cx_cover_build.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/creation-templates",
       "handler": "s.listCreationTemplates",
       "file": "server.go",
@@ -4286,6 +5119,51 @@
       "audit_detected": true,
       "suspects": [
         "no_guard_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/benchmark/tasks/{taskID}/heartbeat",
+      "handler": "s.benchmarkObserveHeartbeat",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/benchmark/tasks/{taskID}/results",
+      "handler": "s.benchmarkObserveResults",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/benchmark/tasks/claim",
+      "handler": "s.benchmarkObserveClaim",
+      "file": "routes_register.go",
+      "guard_file": "benchmark_monitor.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
       ]
     },
     {
@@ -4461,6 +5339,33 @@
     },
     {
       "method": "POST",
+      "path": "/desktop/parser-events",
+      "handler": "s.parserEventsIngest",
+      "file": "routes_register.go",
+      "guard_file": "parser_learning.go",
+      "guards": [
+        "pluginGuard",
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/browser-policy/check",
+      "handler": "s.browserPolicyCheckHTTP",
+      "file": "routes_register.go",
+      "guard_file": "browser_task_policy.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
       "path": "/desktop/platform/comments",
       "handler": "s.desktopIngestPlatformComment",
       "file": "routes_register.go",
@@ -4562,6 +5467,102 @@
     },
     {
       "method": "POST",
+      "path": "/desktop/platform/publish/health/checks/{checkID}/heartbeat",
+      "handler": "s.publishHealthHeartbeat",
+      "file": "routes_register.go",
+      "guard_file": "publish_health.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/publish/health/checks/{checkID}/results",
+      "handler": "s.publishHealthResult",
+      "file": "routes_register.go",
+      "guard_file": "publish_health.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/publish/health/claim",
+      "handler": "s.publishHealthClaim",
+      "file": "routes_register.go",
+      "guard_file": "publish_health.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/publish/tasks/{id}/heartbeat",
+      "handler": "s.publishTaskHeartbeat",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/publish/tasks/{id}/results",
+      "handler": "s.publishTaskResult",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/platform/publish/tasks/claim",
+      "handler": "s.publishTaskClaim",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/desktop/platform/runs/{id}/heartbeat",
       "handler": "s.desktopHeartbeatPlatformRun",
       "file": "routes_register.go",
@@ -4649,6 +5650,21 @@
       "audit_detected": true,
       "suspects": [
         "no_guard_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/desktop/release",
+      "handler": "s.desktopRelease",
+      "file": "server.go",
+      "guard_file": "desktop_auth.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
       ]
     },
     {
@@ -4921,6 +5937,34 @@
     },
     {
       "method": "GET",
+      "path": "/job-runs",
+      "handler": "s.listJobRuns",
+      "file": "server.go",
+      "guard_file": "job_run.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/job-runs/run-now",
+      "handler": "s.runJobNow",
+      "file": "server.go",
+      "guard_file": "job_run.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/materials",
       "handler": "s.listMaterials",
       "file": "server.go",
@@ -5060,6 +6104,65 @@
       "suspects": [
         "no_guard_detected",
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/mcp/call",
+      "handler": "s.mcpCall",
+      "file": "routes_register.go",
+      "guard_file": "mcp_server.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/mcp/tokens",
+      "handler": "s.listMCPTokens",
+      "file": "routes_register.go",
+      "guard_file": "mcp_server.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/mcp/tokens",
+      "handler": "s.createMCPtoken",
+      "file": "routes_register.go",
+      "guard_file": "mcp_server.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/mcp/tokens/{tokenID}",
+      "handler": "s.revokeMCPtoken",
+      "file": "routes_register.go",
+      "guard_file": "mcp_server.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -5492,6 +6595,47 @@
     },
     {
       "method": "GET",
+      "path": "/parser-events/diagnostics",
+      "handler": "s.parserDiagnostics",
+      "file": "server.go",
+      "guard_file": "parser_learning.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/parser-recipes/{id}/activate",
+      "handler": "s.activateParserRecipe",
+      "file": "server.go",
+      "guard_file": "parser_learning.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
+      "path": "/parser-recipes/{id}/verify",
+      "handler": "s.verifyParserRecipe",
+      "file": "server.go",
+      "guard_file": "parser_learning.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
       "path": "/platform-collection/diagnostics",
       "handler": "s.platformDiagnosticsHandler",
       "file": "routes_register.go",
@@ -5663,10 +6807,11 @@
       "file": "server.go",
       "guard_file": "preview_link.go",
       "guards": [],
-      "workspace_filter_detected": true,
+      "workspace_filter_detected": false,
       "audit_detected": false,
       "suspects": [
         "no_guard_detected",
+        "no_workspace_filter_detected",
         "no_audit_detected"
       ]
     },
@@ -5686,10 +6831,220 @@
     },
     {
       "method": "POST",
+      "path": "/public/conversion/{code}",
+      "handler": "s.publicConversion",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/public/feishu/{bot_id}",
+      "handler": "s.postFeishuInbound",
+      "file": "server.go",
+      "guard_file": "feishu_bot.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish-batches",
+      "handler": "s.listPublishBatches",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-batches",
+      "handler": "s.createPublishBatch",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish-batches/{id}",
+      "handler": "s.getPublishBatch",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/publish-link/parse",
       "handler": "s.parsePublishLinkHandler",
       "file": "server.go",
       "guard_file": "planning.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish-tasks",
+      "handler": "s.listPublishTaskBoard",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-tasks/{id}/adopt",
+      "handler": "s.publishTaskAdopt",
+      "file": "routes_register.go",
+      "guard_file": "publish_manual.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish-tasks/{id}/events",
+      "handler": "s.getPublishTaskEventsHandler",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-tasks/{id}/manual",
+      "handler": "s.publishTaskSetManual",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-tasks/{id}/mark",
+      "handler": "s.publishTaskMark",
+      "file": "routes_register.go",
+      "guard_file": "publish_manual.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-tasks/{id}/submit-now",
+      "handler": "s.publishTaskSubmitNow",
+      "file": "routes_register.go",
+      "guard_file": "publish_manual.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": true,
+      "suspects": [
+        "no_workspace_filter_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/publish-tasks/{id}/transition",
+      "handler": "s.publishTaskTransitionHandler",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish/capabilities",
+      "handler": "s.publishCapabilities",
+      "file": "routes_register.go",
+      "guard_file": "publish_capability.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/publish/labels",
+      "handler": "s.publishLabels",
+      "file": "routes_register.go",
+      "guard_file": "publish_capability.go",
       "guards": [],
       "workspace_filter_detected": false,
       "audit_detected": false,
@@ -6323,7 +7678,7 @@
     },
     {
       "method": "POST",
-      "path": "/tools/subagent/conversations/{id}/delegation-groups",
+      "path": "/tools/subagent/conversations/{conversationId}/delegation-groups",
       "handler": "s.createDelegationGroup",
       "file": "agent.go",
       "guard_file": "agent_delegation.go",
@@ -6408,6 +7763,35 @@
       ]
     },
     {
+      "method": "GET",
+      "path": "/topics/{id}/score",
+      "handler": "s.getTopicScore",
+      "file": "server.go",
+      "guard_file": "cx_topic_score_http.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/topics/{id}/score",
+      "handler": "s.scoreTopicSix",
+      "file": "server.go",
+      "guard_file": "cx_topic_score_http.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected"
+      ]
+    },
+    {
       "method": "POST",
       "path": "/topics/{id}/verify",
       "handler": "s.verifyTopicStock",
@@ -6427,6 +7811,21 @@
       "handler": "s.startWorkFromTopic",
       "file": "server.go",
       "guard_file": "topics.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/topics/score-batch",
+      "handler": "s.scoreTopicsSixBatch",
+      "file": "server.go",
+      "guard_file": "cx_topic_score_http.go",
       "guards": [],
       "workspace_filter_detected": false,
       "audit_detected": false,
@@ -6493,6 +7892,20 @@
       ]
     },
     {
+      "method": "GET",
+      "path": "/usage/agent-cost",
+      "handler": "s.agentCostUsage",
+      "file": "server.go",
+      "guard_file": "agent_cost_http.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
       "method": "POST",
       "path": "/ux-events",
       "handler": "s.postUXEvents",
@@ -6505,6 +7918,72 @@
         "no_guard_detected",
         "no_audit_detected"
       ]
+    },
+    {
+      "method": "GET",
+      "path": "/workflows",
+      "handler": "s.listWorkflowTemplates",
+      "file": "routes_register.go",
+      "guard_file": "agent_workflow.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/workflows",
+      "handler": "s.createWorkflowTemplate",
+      "file": "routes_register.go",
+      "guard_file": "agent_workflow.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/workflows/{templateID}",
+      "handler": "s.deleteWorkflowTemplate",
+      "file": "routes_register.go",
+      "guard_file": "agent_workflow.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "PATCH",
+      "path": "/workflows/{templateID}",
+      "handler": "s.patchWorkflowTemplate",
+      "file": "routes_register.go",
+      "guard_file": "agent_workflow.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{templateID}/start",
+      "handler": "s.workflowStartHandler",
+      "file": "routes_register.go",
+      "guard_file": "agent_workflow.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": []
     },
     {
       "method": "DELETE",
@@ -6626,12 +8105,14 @@
       "handler": "s.createCXBuild",
       "file": "routes_register.go",
       "guard_file": "cx_builds.go",
-      "guards": [
-        "requireEditor"
-      ],
-      "workspace_filter_detected": true,
-      "audit_detected": true,
-      "suspects": []
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
     },
     {
       "method": "POST",
@@ -6787,6 +8268,50 @@
       "suspects": [
         "no_guard_detected",
         "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/conversion-links",
+      "handler": "s.listConversionLinks",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/works/{id}/conversion-links",
+      "handler": "s.createConversionLink",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/works/{id}/conversion-links/{linkId}",
+      "handler": "s.updateConversionLink",
+      "file": "server.go",
+      "guard_file": "conversion.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
         "no_audit_detected"
       ]
     },
@@ -7081,6 +8606,82 @@
       ]
     },
     {
+      "method": "POST",
+      "path": "/works/{id}/panel-review",
+      "handler": "s.createPanelReview",
+      "file": "routes_register.go",
+      "guard_file": "cx_panel_review.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/panel-reviews",
+      "handler": "s.listPanelReviews",
+      "file": "routes_register.go",
+      "guard_file": "cx_panel_review.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/panel-reviews/{reviewID}",
+      "handler": "s.getPanelReview",
+      "file": "routes_register.go",
+      "guard_file": "cx_panel_review.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/works/{id}/panel-reviews/{reviewID}/adopt",
+      "handler": "s.adoptPanelSuggestion",
+      "file": "routes_register.go",
+      "guard_file": "cx_panel_review.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/peer-compare",
+      "handler": "s.peerCompare",
+      "file": "server.go",
+      "guard_file": "review_peer.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
       "method": "DELETE",
       "path": "/works/{id}/platform-binding",
       "handler": "s.deletePlatformBinding",
@@ -7200,6 +8801,80 @@
     },
     {
       "method": "GET",
+      "path": "/works/{id}/publish-manifests",
+      "handler": "s.listPublishManifestsHandler",
+      "file": "routes_register.go",
+      "guard_file": "publish_manifest.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/publish-manifests/{platform}",
+      "handler": "s.getPublishManifest",
+      "file": "routes_register.go",
+      "guard_file": "publish_manifest.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/works/{id}/publish-manifests/{platform}",
+      "handler": "s.patchPublishManifest",
+      "file": "routes_register.go",
+      "guard_file": "publish_manifest.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/works/{id}/publish-manifests/{platform}",
+      "handler": "s.createOrRebuildPublishManifest",
+      "file": "routes_register.go",
+      "guard_file": "publish_manifest.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/works/{id}/publish-manifests/{platform}/validate",
+      "handler": "s.validatePublishManifestHandler",
+      "file": "routes_register.go",
+      "guard_file": "publish_manifest.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/works/{id}/publish-state",
       "handler": "s.getPublishState",
       "file": "routes_register.go",
@@ -7219,6 +8894,36 @@
       "handler": "s.transitionPublishState",
       "file": "routes_register.go",
       "guard_file": "publish_state.go",
+      "guards": [
+        "requireEditor"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/works/{id}/publish-tasks",
+      "handler": "s.listPublishTasksHandler",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/works/{id}/publish-tasks",
+      "handler": "s.createPublishTasks",
+      "file": "routes_register.go",
+      "guard_file": "publish_task.go",
       "guards": [
         "requireEditor"
       ],
@@ -7598,11 +9303,12 @@
       "handler": "s.pushPreview",
       "file": "routes_register.go",
       "guard_file": "publish.go",
-      "guards": [],
+      "guards": [
+        "requireEditor"
+      ],
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
-        "no_guard_detected",
         "no_audit_detected"
       ]
     },

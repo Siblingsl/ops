@@ -73,6 +73,10 @@ function dispatchOk(bridge, action, payload, requestId) {
 }
 
 test('W02 M1/M2/M3 真实 Chrome 纵切：配对→操作闭环→掉线恢复→停止', { timeout: 240_000, concurrency: 1 }, async (t) => {
+  if (!fs.existsSync(CFT)) {
+    t.skip(`缺少 Chrome for Testing：${CFT}（设置 OPS_CHROME_PATH 后重跑）`);
+    return;
+  }
   killStaleHosts();
   // ---- 夹具与桥 ----
   const server = http.createServer((req, res) => {
