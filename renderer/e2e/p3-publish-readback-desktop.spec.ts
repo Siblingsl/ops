@@ -176,6 +176,7 @@ test('REF41 P3 双端（桌面）回读核对：字段差异、改手动、重�
     expect(failed.state).toBe('failed')
 
     await page.goto(`${baseURL}/works/${work.id}`)
+    await page.getByRole('button', { name: '展开', exact: true }).click()
     const panel = page.getByTestId('publish-readback-panel-xhs')
     await expect(panel).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('publish-readback-status-xhs')).toContainText('不一致')
@@ -196,6 +197,7 @@ test('REF41 P3 双端（桌面）回读核对：字段差异、改手动、重�
     await expect.poll(async () => (await api(page, baseURL!, 'GET', `/works/${work.id}/publish-tasks`))[0].mode).toBe('manual')
 
     await page.reload()
+    await page.getByRole('button', { name: '展开', exact: true }).click()
     await page.getByTestId('publish-readback-panel-xhs').getByRole('button', { name: '重新填写' }).click()
     await expect(page.getByTestId('publish-task-meta-xhs')).toContainText('待排队')
     const queued = await api(page, baseURL!, 'GET', `/works/${work.id}/publish-tasks`)
@@ -217,6 +219,7 @@ test('REF41 P3 双端（桌面）回读核对：字段差异、改手动、重�
     expect(awaiting.state).toBe('awaiting_user')
 
     await page.reload()
+    await page.getByRole('button', { name: '展开', exact: true }).click()
     await expect(page.getByTestId('publish-readback-status-xhs')).toContainText('一致')
     await expect(page.getByTestId('publish-task-meta-xhs')).toContainText('待你点发布')
     await expect(page.getByTestId('publish-readback-panel-xhs').getByRole('button', { name: '重新填写' })).toHaveCount(0)

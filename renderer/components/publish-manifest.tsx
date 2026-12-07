@@ -203,6 +203,23 @@ function HealthBlock({ accountID, platform, label }: { accountID: string; platfo
   )
 }
 
+function HealthSummary({ accountID, platform }: { accountID: string; platform: string }) {
+  const [check, setCheck] = useState<PublishHealthCheck | undefined>()
+  useEffect(() => {
+    get<{ checks: PublishHealthCheck[] }>(`/accounts/${accountID}/publish-health`)
+      .then((list) => setCheck(list.checks?.find((item) => item.platform === platform)))
+      .catch(() => undefined)
+  }, [accountID, platform])
+  const state = check ? (check.state === 'succeeded' ? (check.result?.logged_in ? '在线' : '未登录') : check.state === 'failed' || check.state === 'expired' ? '体检失败' : '体检中') : '未体检'
+  const tone = state === '在线' ? 'text-emerald-700' : state === '未登录' ? 'text-gamboge-700' : 'text-mist-500'
+  return (
+    <span data-testid={`publish-health-summary-${platform}`} className="inline-flex items-center gap-1">
+      体检 <span className={tone}>{state}</span>
+      {check?.finished_at && <span className="text-mist-400">{eventTime(check.finished_at)}</span>}
+    </span>
+  )
+}
+
 function CapabilityBlock({ platform, capabilities }: { platform: string; capabilities: CapabilityPlatform[] }) {
   const current = capabilities.find((item) => item.platform === platform)
   if (!current) return null
@@ -239,7 +256,7 @@ function CapabilityBlock({ platform, capabilities }: { platform: string; capabil
 }
 
 /** 桌面形态发布分区：与 Web 独立实现，按桌面窄栏排版；只准备字段，不触发发布。 */
-export function PublishManifestPanel({ work }: { work: Work }) {
+export function PublishManifestPanel({ work, compact = false }: { work: Work; compact?: boolean }) {
   const [items, setItems] = useState<Manifest[]>([])
   const [tasks, setTasks] = useState<TaskProjection[]>([])
   const [capabilities, setCapabilities] = useState<CapabilityPlatform[]>([])
@@ -299,11 +316,28 @@ export function PublishManifestPanel({ work }: { work: Work }) {
 
   return (
     <section data-testid="publish-manifest-panel" className="border-t border-mist-100 bg-white px-5 py-3">
-      <div className="flex items-center gap-2">
-        <div className="text-[13px] font-semibold text-mist-800">发布</div>
-        <div className="text-[12px] text-mist-500">生成只准备字段，不会发布</div>
-        {readError && <div className="ml-auto text-[12px] text-rose-600">{readError}</div>}
-      </div>
+      {compact ? (
+        <div className="flex items-center gap-2">
+          <div className="text-[13px] font-semibold text-mist-800">发布分区</div>
+          <div className="text-[12px] text-mist-500">平台状态与字段准备</div>
+          <div className="ml-auto flex items-center gap-2 text-[11px] text-mist-400">
+            <span className="hidden lg:inline">生成只准备字段，不会发布</span>
+            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-[11px] text-mist-600 hover:bg-mist-50" onClick={() => void refresh()} disabled={!!pending}>
+              刷新状态
+            </button>
+            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-[11px] text-mist-600 hover:bg-mist-50" onClick={() => setExpanded(expanded === 'all' ? '' : 'all')}>
+              {expanded === 'all' ? '收起' : '展开'}
+            </button>
+          </div>
+          {readError && <div className="text-[12px] text-rose-600">{readError}</div>}
+        </div>
+      ) : (
+        <div className="flex items-center gap-2">
+          <div className="text-[13px] font-semibold text-mist-800">发布</div>
+          <div className="text-[12px] text-mist-500">生成只准备字段，不会发布</div>
+          {readError && <div className="ml-auto text-[12px] text-rose-600">{readError}</div>}
+        </div>
+      )}
       <div className="mt-2 divide-y divide-mist-100 rounded-xl border border-mist-200 bg-mist-50/40">
         {platforms.map((platform) => {
           const manifest = items.find((item) => item.platform === platform.id)
@@ -311,31 +345,84 @@ export function PublishManifestPanel({ work }: { work: Work }) {
           const badge = manifestBadge(platform.id, manifest, task, work, labels)
           const failed = manifest?.validation.checks.filter((check) => !check.ok && check.severity === 'block') || []
           const warn = manifest?.validation.checks.filter((check) => check.severity === 'warn') || []
-          const open = expanded === platform.id
+          const open = expanded === platform.id || (compact && expanded === 'all')
           const readback = task?.evidence?.readback
+          const channels = capabilities.find((item) => item.platform === platform.id)?.channels ?? []
+          const channelText = channels.map((item) => channelLabels[item.channel] || item.channel).join(' / ') || '读取中…'
+          const compactCode = platform.id === 'wechat_mp' ? 'WX' : platform.id === 'xhs' ? 'RED' : 'TT'
           return (
-            <div key={platform.id} data-testid={`publish-platform-${platform.id}`} className="px-3 py-2">
-              <div className="flex items-center gap-2">
-                <span className="w-9 shrink-0 text-[11px] font-semibold tracking-wide text-mist-400">{platform.code}</span>
-                <span className="text-[12.5px] font-medium text-mist-800">{platform.name}</span>
-                <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-[11px] ${badge.className}`}>{badge.text}</span>
-                {manifest && (
-                  <span className="text-[11px] text-mist-400">r{manifest.revision}</span>
-                )}
-                {task && (
-                  <span data-testid={`publish-task-meta-${platform.id}`} className="text-[11px] text-mist-500">
-                    {taskMetaCopy(platform.id, work, task, labels)} · {task.attempt}/{task.max_attempts}
-                    {task.last_event_kind ? ` · 最近事件 ${eventCopy[task.last_event_kind] || task.last_event_kind}${task.last_event_at ? ` ${eventTime(task.last_event_at)}` : ''}` : ''}
-                  </span>
-                )}
-                {manifest && (failed.length > 0 || warn.length > 0) && (
-                  <button type="button" onClick={() => setExpanded(open ? '' : platform.id)}
-                    className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-mist-500 hover:text-mist-800">
-                    {failed.length > 0 ? `${failed.length} 个阻断` : `${warn.length} 个提示`}
-                    <ChevronDown className={`size-3 transition ${open ? 'rotate-180' : ''}`} />
-                  </button>
-                )}
-              </div>
+            <div key={platform.id} data-testid={`publish-platform-${platform.id}`} className={compact ? 'px-3 py-2.5' : 'px-3 py-2'}>
+              {compact ? (
+                <div className="flex items-center gap-2">
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded text-[9px] font-semibold ${platform.id === 'wechat_mp' ? 'bg-emerald-50 text-emerald-700' : platform.id === 'xhs' ? 'bg-rose-50 text-rose-700' : 'bg-mist-100 text-mist-600'}`}>{compactCode}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[12.5px] font-medium text-mist-800">{platform.name}</span>
+                      <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-[11px] ${badge.className}`}>{badge.text}</span>
+                      {work.platform === platform.id && <span className="text-[10.5px] text-ink-600">当前作品</span>}
+                      {task && (
+                        <span data-testid={`publish-task-meta-${platform.id}`} className="sr-only">
+                          {taskMetaCopy(platform.id, work, task, labels)} · {task.attempt}/{task.max_attempts}
+                          {task.last_event_kind ? ` · 最近事件 ${eventCopy[task.last_event_kind] || task.last_event_kind}${task.last_event_at ? ` ${eventTime(task.last_event_at)}` : ''}` : ''}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-mist-500">
+                      <span>{work.platform === platform.id ? `标题 ${work.title.length} 字 / 摘要 ${work.summary.length} 字` : '未关联当前作品'}</span>
+                      <span className="text-mist-300">·</span>
+                      <span>平台能力 · {channelText}</span>
+                      <span className="text-mist-300">·</span>
+                      <HealthSummary accountID={work.account_id} platform={platform.id} />
+                      {manifest && failed.length === 0 && <><span className="text-mist-300">·</span><span className="text-emerald-700">检查通过</span></>}
+                      {manifest && failed.length > 0 && (
+                        <><span className="text-mist-300">·</span>
+                          <button type="button" onClick={() => setExpanded(open ? '' : platform.id)} className="text-rose-700 hover:underline">
+                            {failed.length} 个阻断
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 text-[11px]">
+                    {!manifest || manifest.validation_state === 'stale' ? (
+                      <button type="button" disabled={pending === `${platform.id}:build`} onClick={() => void generate(platform.id)} className="text-ink-600 hover:underline disabled:opacity-50">
+                        {pending === `${platform.id}:build` ? '生成中…' : manifest ? '重新生成' : '生成字段'}
+                      </button>
+                    ) : (
+                      <button type="button" disabled={pending === `${platform.id}:validate`} onClick={() => void generate(platform.id, true)} className="text-ink-600 hover:underline disabled:opacity-50">
+                        {pending === `${platform.id}:validate` ? '校验中…' : '重新校验'}
+                      </button>
+                    )}
+                    <span className="text-mist-200">/</span>
+                    <button type="button" aria-expanded={open} onClick={() => setExpanded(open ? '' : platform.id)} className="text-ink-600 hover:underline">
+                      {open ? '收起检查项' : '查看检查项'}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <span className="w-9 shrink-0 text-[11px] font-semibold tracking-wide text-mist-400">{platform.code}</span>
+                  <span className="text-[12.5px] font-medium text-mist-800">{platform.name}</span>
+                  <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-[11px] ${badge.className}`}>{badge.text}</span>
+                  {manifest && (
+                    <span className="text-[11px] text-mist-400">r{manifest.revision}</span>
+                  )}
+                  {task && (
+                    <span data-testid={`publish-task-meta-${platform.id}`} className="min-w-0 truncate text-[11px] text-mist-500">
+                      {taskMetaCopy(platform.id, work, task, labels)} · {task.attempt}/{task.max_attempts}
+                      {task.last_event_kind ? ` · 最近事件 ${eventCopy[task.last_event_kind] || task.last_event_kind}${task.last_event_at ? ` ${eventTime(task.last_event_at)}` : ''}` : ''}
+                    </span>
+                  )}
+                  {manifest && (failed.length > 0 || warn.length > 0) && (
+                    <button type="button" onClick={() => setExpanded(open ? '' : platform.id)}
+                      className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-mist-500 hover:text-mist-800">
+                      {failed.length > 0 ? `${failed.length} 个阻断` : `${warn.length} 个提示`}
+                      <ChevronDown className={`size-3 transition ${open ? 'rotate-180' : ''}`} />
+                    </button>
+                  )}
+                </div>
+              )}
+              {(!compact || open) && <>
               <CapabilityBlock platform={platform.id} capabilities={capabilities} />
               <HealthBlock accountID={work.account_id} platform={platform.id} label={platform.name} />
               {task && readback && (
@@ -403,20 +490,23 @@ export function PublishManifestPanel({ work }: { work: Work }) {
                   <CircleCheck className="size-3" />block 项已通过
                 </div>
               )}
-              <div className="mt-1.5 flex items-center gap-2 pl-11">
-                {!manifest || manifest.validation_state === 'stale' ? (
-                  <Button size="sm" variant="secondary" loading={pending === `${platform.id}:build`} onClick={() => void generate(platform.id)}>
-                    {manifest ? '重新生成' : '生成'}
-                  </Button>
-                ) : (
-                  <Button size="sm" variant="ghost" loading={pending === `${platform.id}:validate`} onClick={() => void generate(platform.id, true)}>
-                    <RefreshCw className="mr-1 size-3.5" />重新校验
-                  </Button>
-                )}
-                {manifest && (manifest.validation_state === 'invalid' || manifest.validation_state === 'stale') && (
-                  <Link className="text-[11.5px] text-ink-600 underline" to={`/works/${work.id}`}>去修改</Link>
-                )}
-              </div>
+              {!compact && (
+                <div className="mt-1.5 flex items-center gap-2 pl-11">
+                  {!manifest || manifest.validation_state === 'stale' ? (
+                    <Button size="sm" variant="secondary" loading={pending === `${platform.id}:build`} onClick={() => void generate(platform.id)}>
+                      {manifest ? '重新生成' : '生成'}
+                    </Button>
+                  ) : (
+                    <Button size="sm" variant="ghost" loading={pending === `${platform.id}:validate`} onClick={() => void generate(platform.id, true)}>
+                      <RefreshCw className="mr-1 size-3.5" />重新校验
+                    </Button>
+                  )}
+                  {manifest && (manifest.validation_state === 'invalid' || manifest.validation_state === 'stale') && (
+                    <Link className="text-[11.5px] text-ink-600 underline" to={`/works/${work.id}`}>去修改</Link>
+                  )}
+                </div>
+              )}
+              </>}
             </div>
           )
         })}

@@ -179,7 +179,7 @@ html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='pag
 .w00-flow-note { margin-left: auto; color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
 html[data-presentation='ops-creative-desktop'] .w00-family { border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 26%, var(--ops-surface)); padding: 0 20px; }
 html[data-presentation='ops-creative-desktop'] .w00-family > button { height: 36px; }
-.w00-publish { flex: 0 0 auto; max-height: 30vh; overflow-y: auto; padding: 0 20px 6px; scrollbar-width: thin; }
+.w00-publish { flex: 0 0 auto; padding: 0 20px 6px; }
 .w00-publish [data-testid='publish-manifest-panel'] { border-top: 0; padding: 8px 0 0; }
 html[data-presentation='ops-creative-desktop'] .w00-body { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; overflow-y: auto; background: var(--ops-canvas); scrollbar-width: none; }
 html[data-presentation='ops-creative-desktop'] .w00-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
@@ -203,7 +203,8 @@ html[data-presentation='ops-creative-desktop'] .w00-body-focus .w00-outlet { fle
   html[data-presentation='ops-creative-desktop'] .w00-flow nav { flex-wrap: nowrap; }
   html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 28px; padding-inline: 8px; font-size: 11px; }
   html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { width: 15px; height: 15px; font-size: 9px; }
-  .w00-publish { max-height: 28vh; padding-inline: 16px; }
+  .w00-publish { padding-inline: 16px; }
+  .w00-publish [data-testid^='publish-platform-'] { padding-right: 54px; }
   .w00-outlet { padding: 10px 12px 14px; }
 }
 @media (max-width: 760px) {
@@ -915,7 +916,7 @@ export default function WorkLayout() {
           底部 26px 状态栏裁掉“改为手动/重新填写”按钮（P4 加入能力块后撑高）。 */}
       <div className={cn('contents', desktopPresentation && 'w00-body', desktopPresentation && focus && 'w00-body-focus')}>
         {!focus && (desktopPresentation
-          ? <div className="w00-publish"><PublishManifestPanel work={work} /></div>
+          ? <div className="w00-publish"><PublishManifestPanel work={work} compact /></div>
           : <PublishManifestPanel work={work} />)}
         <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
           {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}

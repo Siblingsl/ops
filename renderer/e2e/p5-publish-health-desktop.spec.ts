@@ -151,6 +151,7 @@ test('REF41 P5 双端（桌面）通道体检：状态可见、重新体检可�
     // A6：体检块可见，无体检时“未体检”，重新体检入口存在。
     const { work } = await prepareWork(page, baseURL!, account.id, 'P5 桌面体检作品')
     await page.goto(`${baseURL}/works/${work.id}`)
+    await page.getByRole('button', { name: '展开', exact: true }).click()
     await expect(page.getByTestId('publish-health-xhs')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('publish-health-state-xhs')).toContainText('未体检')
     await page.screenshot({ path: '../output/playwright/p5-desktop-publish-health.png', timeout: 30_000 })
