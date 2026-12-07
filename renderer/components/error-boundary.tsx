@@ -22,17 +22,18 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode; 
 
   render() {
     if (!this.state.error) return this.props.children
+    const host = location.pathname.startsWith('/settings') ? 'settings' : 'main'
     return (
-      <div className="mx-auto mt-16 max-w-md rounded-2xl border border-orange-200 bg-orange-50/60 p-6 text-center">
-        <AlertTriangle className="mx-auto mb-3 size-8 text-orange-500" />
-        <p className="font-display text-[17px] font-semibold text-mist-900">这块出了问题，你的内容已保存</p>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-mist-600">
+      <div className="g02-boundary-card" data-boundary-host={host}>
+        <AlertTriangle className="g02-boundary-icon" aria-hidden="true" />
+        <p className="g02-boundary-title">这块出了问题，你的内容已保存</p>
+        <p className="g02-boundary-body">
           正文会自动保存，未同步的修改也暂存在本机。可以重新加载这个区域，或回到工作台。
         </p>
-        <p className="mt-2 break-all font-mono text-[11px] text-mist-400">{this.state.error.message}</p>
-        <div className="mt-4 flex justify-center gap-2">
-          <Button variant="ghost" onClick={() => location.assign('/')}>回到工作台</Button>
-          <Button variant="primary" onClick={() => this.setState({ error: null })}>重新加载此区域</Button>
+        <p className="g02-boundary-error">{this.state.error.message}</p>
+        <div className="g02-boundary-actions">
+          <Button variant="ghost" className="g02-boundary-action" data-testid={`boundary-home-${host}`} onClick={() => location.assign('/')}>回到工作台</Button>
+          <Button variant="primary" className="g02-boundary-action" data-testid={`boundary-reload-${host}`} onClick={() => this.setState({ error: null })}>重新加载此区域</Button>
         </div>
       </div>
     )

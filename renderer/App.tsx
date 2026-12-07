@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { lazy, Suspense, useEffect } from 'react'
+import { ShieldCheck } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { PageSkeleton } from './components/error-boundary'
 import { ColdStartWelcome } from './components/demo-onboarding'
@@ -181,8 +182,296 @@ html[data-palette='atelier'] .desktop-account-status-gate {
 }
 `
 
+const g02Css = `
+.g02-auth-stage {
+  --g02-auth-shadow: 0 0 0 1px color-mix(in srgb, var(--ops-text) 3%, transparent), 0 26px 74px -34px color-mix(in srgb, var(--ops-primary) 28%, transparent), var(--shadow-card);
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ops-canvas);
+  color: var(--ops-text);
+}
+.g02-auth-loading {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--ops-canvas);
+}
+.g02-auth-canvas {
+  position: relative;
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  padding: 40px;
+  isolation: isolate;
+  background: var(--ops-canvas);
+}
+.g02-auth-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ops-border) 78%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ops-border) 78%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  opacity: .33;
+  mask-image: radial-gradient(ellipse 72% 66% at 50% 48%, rgba(0, 0, 0, .88), transparent 84%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 48%, rgba(0, 0, 0, .88), transparent 84%);
+}
+.g02-auth-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(500px 320px at 50% 45%, color-mix(in srgb, var(--ops-surface) 86%, transparent), transparent 76%),
+    radial-gradient(640px 360px at 50% 115%, color-mix(in srgb, var(--ops-accent-soft) 36%, transparent), transparent 72%);
+}
+.g02-auth-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(780px, 72vw);
+  height: min(420px, 45vw);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ops-surface) 68%, transparent), transparent 100%);
+  filter: blur(2px);
+}
+.g02-auth-orbit {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ops-border) 84%, transparent);
+  opacity: .66;
+}
+.g02-auth-orbit::before,
+.g02-auth-orbit::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid color-mix(in srgb, var(--ops-border) 62%, transparent);
+  border-radius: inherit;
+}
+.g02-auth-orbit--one { width: 720px; height: 720px; right: -270px; top: -370px; }
+.g02-auth-orbit--one::before { inset: 84px; }
+.g02-auth-orbit--one::after { inset: 176px; }
+.g02-auth-orbit--two { width: 520px; height: 520px; left: -270px; bottom: -320px; opacity: .48; }
+.g02-auth-orbit--two::before { inset: 68px; }
+.g02-auth-orbit--two::after { inset: 146px; }
+.g02-auth-card {
+  position: relative;
+  z-index: 2;
+  width: min(448px, 100%);
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ops-surface) 96%, var(--ops-accent-soft)), var(--ops-surface) 44%);
+  color: var(--ops-text);
+  box-shadow: var(--g02-auth-shadow);
+}
+.g02-auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ops-accent) 0, color-mix(in srgb, var(--ops-accent) 34%, transparent) 58%, transparent 100%);
+}
+.g02-auth-glyph {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 17px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ops-accent) 18%, var(--ops-border));
+  border-radius: 14px;
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent-ink);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ops-surface) 75%, transparent);
+}
+.g02-auth-glyph svg { width: 24px; height: 24px; }
+.g02-auth-title {
+  margin: 0;
+  color: var(--ops-text);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.018em;
+  line-height: 1.38;
+}
+.g02-auth-message {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ops-border) 84%, transparent);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ops-subtle) 76%, var(--ops-surface));
+  color: var(--ops-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.g02-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 20px;
+}
+.g02-auth-card .g02-auth-retry {
+  width: auto;
+  min-width: 106px;
+  height: 37px;
+  min-height: 37px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.g02-auth-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.g02-auth-busy::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--ops-accent);
+}
+.g02-boundary-card {
+  --ops-warn: var(--ops-confirm);
+  --ops-warn-soft: var(--ops-confirm-soft);
+  width: min(448px, calc(100% - 48px));
+  max-width: 448px;
+  margin: 64px auto 0;
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--ops-warn) 33%, var(--ops-border));
+  border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ops-warn-soft) 66%, var(--ops-surface)), color-mix(in srgb, var(--ops-warn-soft) 42%, var(--ops-surface)));
+  color: var(--ops-text);
+  text-align: center;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ops-warn) 7%, transparent), 0 16px 38px -26px color-mix(in srgb, var(--ops-warn) 38%, transparent), var(--shadow-card);
+}
+.desktop-workspace-main:has(.g02-boundary-card) { position: relative; }
+.desktop-workspace-main:has(.g02-boundary-card)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ops-border) 66%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ops-border) 66%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: .22;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .9), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .9), transparent 70%);
+}
+.desktop-workspace-main:has(.g02-boundary-card)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: -90px;
+  left: 50%;
+  width: 720px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ops-confirm-soft) 55%, transparent), transparent 100%);
+  opacity: .7;
+  transform: translateX(-50%);
+}
+.desktop-workspace-main:has(.g02-boundary-card) .g02-boundary-card { position: relative; z-index: 1; }
+.g02-boundary-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 12px;
+  color: var(--ops-warn);
+}
+.g02-boundary-title {
+  margin: 0;
+  color: var(--ops-text);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.012em;
+  line-height: 1.45;
+}
+.g02-boundary-body {
+  margin: 6px 0 0;
+  color: var(--ops-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.g02-boundary-error {
+  display: block;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, var(--ops-warn) 14%, var(--ops-border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ops-surface) 52%, transparent);
+  color: color-mix(in srgb, var(--ops-muted) 78%, transparent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+.g02-boundary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.g02-boundary-card .g02-boundary-action {
+  height: 34px;
+  min-height: 34px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.g02-boundary-card .g02-boundary-action:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ops-accent) 60%, transparent);
+  outline-offset: 2px;
+}
+.desktop-settings-body > .g02-boundary-card { margin-top: 57px; }
+@media (max-width: 1000px) {
+  .g02-auth-canvas { padding: 28px; }
+  .g02-auth-card { padding: 24px; }
+  .g02-boundary-card { width: min(448px, calc(100% - 28px)); padding: 22px; }
+  .desktop-settings-overlay:has(.desktop-settings-window .g02-boundary-card) { padding: 12px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g02-auth-card,
+  .g02-boundary-card { animation: none; }
+}
+`
+
 function GateStyles() {
   return <style>{gateCss}</style>
+}
+
+function G02Styles() {
+  return <style>{g02Css}</style>
 }
 
 const Shell = lazy(() => import('./layout/Shell'))
@@ -302,16 +591,38 @@ const S = ({ children }: { children: React.ReactNode }) => <Suspense fallback={<
 function Authed() {
   const status = useQuery({ queryKey: ['auth-status'], queryFn: () => get<{ needs_setup: boolean }>('/auth/status') })
   const me = useMe()
+  const [authRetrying, setAuthRetrying] = useState(false)
+  const [authErrorText, setAuthErrorText] = useState('')
   // A-26-1/A-26-2：登录用户与工作区都确认后才读写本机「最近打开」。
   useEffect(() => {
     setRecentOwner(me.data ? me.data.user_id ?? me.data.username : undefined, me.data?.workspace.id)
   }, [me.data?.user_id, me.data?.username, me.data?.workspace.id])
-  if (status.isLoading || (me.isLoading && !status.data?.needs_setup)) {
-    return <div className="flex h-full items-center justify-center paper"><Spinner /></div>
+  useEffect(() => {
+    if (me.error && !me.data) setAuthErrorText(errorMessage(me.error))
+  }, [me.error, me.data])
+  if (status.isLoading || (me.isLoading && !status.data?.needs_setup && !me.error && !authRetrying)) {
+    return <div className="g02-auth-loading"><Spinner /></div>
   }
   if (status.data?.needs_setup) return <Navigate to="/setup" replace />
   if (me.error instanceof ApiError && me.error.status === 401) return <Navigate to={'/login?next=' + encodeURIComponent(location.pathname + location.search)} replace />
-  if (me.isError && !me.data) return <div className="flex h-full items-center justify-center paper"><Card className="space-y-3 p-6" role="alert"><p>无法确认登录状态</p><p>{errorMessage(me.error)}</p><Button onClick={() => void me.refetch()}>重试</Button></Card></div>
+  if ((me.isError || authRetrying) && !me.data) return (
+    <div className="g02-auth-stage">
+      <div className="g02-auth-canvas">
+        <div className="g02-auth-orbit g02-auth-orbit--one" aria-hidden="true" />
+        <div className="g02-auth-orbit g02-auth-orbit--two" aria-hidden="true" />
+        <div className="g02-auth-glow" aria-hidden="true" />
+        <Card className="g02-auth-card" role="alert" aria-busy={authRetrying || me.isFetching || undefined} aria-labelledby="auth-title" aria-describedby="auth-message" data-testid="auth-error-card">
+          <div className="g02-auth-glyph" aria-hidden="true"><ShieldCheck /></div>
+          <p className="g02-auth-title" id="auth-title">无法确认登录状态</p>
+          <p className="g02-auth-message" id="auth-message" data-testid="auth-error-message">{me.error ? errorMessage(me.error) : authErrorText}</p>
+          <div className="g02-auth-actions">
+            <Button variant="primary" className="g02-auth-retry" loading={authRetrying || me.isFetching} onClick={async () => { setAuthRetrying(true); try { await me.refetch() } finally { setAuthRetrying(false) } }}>重试</Button>
+            {(authRetrying || me.isFetching) && <span className="g02-auth-busy" role="status">正在重新确认登录状态…</span>}
+          </div>
+        </Card>
+      </div>
+    </div>
+  )
   if (!me.data) return <Navigate to={'/login?next=' + encodeURIComponent(location.pathname + location.search)} replace />
   return (
     <Routes>
@@ -377,15 +688,18 @@ function Authed() {
 
 export default function App() {
   return (
-    <DesktopSettingsHost backdrop={<div className="min-h-full" />}>
-      <Route path="login" element={<S><Login /></S>} />
-      <Route path="register" element={<S><Register /></S>} />
-      <Route path="setup" element={<S><Setup /></S>} />
-      <Route path="preview/:token" element={<S><PublicPreview /></S>} />
-      <Route path="settings/local" element={<Navigate to="/settings/local/connection" replace />} />
-      <Route path="settings/local/:panel" element={<LocalSettingsLanding />} />
-      <Route path="*" element={<Authed />} />
-    </DesktopSettingsHost>
+    <>
+      <G02Styles />
+      <DesktopSettingsHost backdrop={<div className="min-h-full" />}>
+        <Route path="login" element={<S><Login /></S>} />
+        <Route path="register" element={<S><Register /></S>} />
+        <Route path="setup" element={<S><Setup /></S>} />
+        <Route path="preview/:token" element={<S><PublicPreview /></S>} />
+        <Route path="settings/local" element={<Navigate to="/settings/local/connection" replace />} />
+        <Route path="settings/local/:panel" element={<LocalSettingsLanding />} />
+        <Route path="*" element={<Authed />} />
+      </DesktopSettingsHost>
+    </>
   )
 }
 
