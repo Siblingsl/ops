@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, CalendarDays, Check, ChevronDown, ChevronUp, Copy, Download, GitBranch, History, Layers, Lock, Maximize2, Minimize2, RotateCcw, Save, Star, Wand2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, ChevronUp, Copy, Download, GitBranch, History, Layers, Lock, Maximize2, Minimize2, RotateCcw, Save, Star, Wand2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useOutletContext, useParams } from 'react-router-dom'
@@ -159,6 +159,7 @@ html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-wor
 html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-more { order: 4; }
 html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-focus { order: 5; }
 html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-next { order: 6; margin-left: 8px; }
+html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-work-check { order: 7; margin-left: 8px; }
 .w00-toolbar-actions .desktop-work-check {
   height: 33px;
   min-height: 33px;
@@ -185,6 +186,53 @@ html[data-presentation='ops-creative-desktop'] .w00-body { display: flex; flex: 
 html[data-presentation='ops-creative-desktop'] .w00-body::-webkit-scrollbar { width: 0; height: 0; display: none; }
 html[data-presentation='ops-creative-desktop'] .w00-outlet { flex: 0 0 clamp(460px, 62vh, 620px); height: clamp(460px, 62vh, 620px); min-height: 460px; padding: 12px 20px 18px; background: var(--ops-canvas); }
 html[data-presentation='ops-creative-desktop'] .w00-body-focus .w00-outlet { flex: 1 1 auto; height: auto; min-height: 0; }
+.w00-overview { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 18px; align-items: start; padding: 0 20px; }
+html[data-presentation='ops-creative-desktop'] .w00-outlet.w00-outlet-overview { flex: 0 0 auto; height: auto; min-height: 0; padding-top: 18px; padding-bottom: 24px; }
+.w00-overview-rail { min-height: 0; padding: 20px 0 4px; }
+.w00-overview-rail-title { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px 8px; color: var(--ops-text); font-size: 12px; font-weight: 650; }
+.w00-overview-rail-title span { color: var(--ops-soft-text); font-size: 10.5px; font-weight: 400; }
+.w00-overview-step { display: flex; width: 100%; align-items: center; gap: 7px; border-radius: 6px; padding: 6px 8px; color: var(--ops-muted); font-size: 11.5px; text-align: left; }
+.w00-overview-step:hover { background: var(--ops-subtle); color: var(--ops-text); }
+.w00-overview-step.active { background: var(--ops-accent-soft); color: var(--ops-accent); font-weight: 600; }
+.w00-overview-step.done { color: var(--ops-muted); }
+.w00-overview-step-dot { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 999px; background: transparent; color: var(--ops-soft-text); font-size: 9px; font-weight: 700; }
+.w00-overview-step.done .w00-overview-step-dot { background: transparent; color: var(--ops-accent); }
+.w00-overview-step.active .w00-overview-step-dot { background: var(--ops-accent-soft); color: var(--ops-accent); }
+.w00-overview-step-extra { margin-left: auto; color: var(--ops-soft-text); font-size: 10px; }
+.w00-overview-step.active .w00-overview-step-extra { color: var(--ops-accent); }
+.w00-overview-group { margin: 18px 0 6px 8px; color: var(--ops-soft-text); font-size: 10.5px; }
+.w00-overview-toc { display: flex; width: 100%; min-width: 0; align-items: flex-start; gap: 6px; border-radius: 5px; padding: 4px 8px; color: var(--ops-muted); font-size: 10.5px; text-align: left; }
+.w00-overview-toc:hover { background: var(--ops-subtle); color: var(--ops-text); }
+.w00-overview-toc-num { flex: 0 0 auto; color: var(--ops-soft-text); font-family: ui-monospace, monospace; font-size: 9.5px; line-height: 1.55; }
+.w00-overview-toc-text { min-width: 0; line-height: 1.55; }
+.w00-overview-props { display: grid; gap: 5px; margin-top: 20px; border-top: 1px solid var(--ops-border); padding: 10px 8px 0; }
+.w00-overview-props button { display: flex; align-items: center; gap: 6px; color: var(--ops-muted); font-size: 11px; text-align: left; }
+.w00-overview-props button:hover { color: var(--ops-accent-ink); }
+.w00-overview-doc { min-width: 0; border-radius: 8px; background: var(--ops-surface); padding: 26px 32px 30px; }
+.w00-overview-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--ops-soft-text); font-size: 11px; }
+.w00-overview-format { border-radius: 4px; padding: 2px 6px; background: var(--ops-accent-soft); color: var(--ops-accent-ink); font-size: 10.5px; font-weight: 600; }
+.w00-overview-title { margin: 0 0 9px; color: var(--ops-text); font-family: var(--font-serif, Georgia, serif); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; }
+.w00-overview-summary { margin: 0 0 16px; color: var(--ops-muted); font-size: 12.5px; line-height: 1.8; }
+.w00-overview-viewpoint { margin: 14px 0 18px; border-radius: 4px; border-left: 2px solid var(--ops-primary); background: color-mix(in srgb, var(--ops-accent-soft) 70%, var(--ops-surface)); padding: 10px 12px; color: var(--ops-text); font-size: 12px; line-height: 1.8; }
+.w00-overview-viewpoint b { color: var(--ops-accent-ink); font-size: 11px; }
+.w00-overview-viewpoint p { margin: 4px 0 0; }
+.w00-overview-section { margin-top: 20px; }
+.w00-overview-section h3 { margin: 0 0 7px; color: var(--ops-text); font-size: 14px; font-weight: 650; }
+.w00-overview-section p { margin: 0; color: var(--ops-text); font-size: 12.5px; line-height: 1.95; white-space: pre-wrap; }
+.w00-overview-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 7px; color: var(--ops-soft-text); font-size: 10.5px; }
+.w00-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; border-top: 1px solid var(--ops-border); padding-top: 14px; }
+.w00-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.w00-overview-card { min-width: 0; border: 1px solid var(--ops-border); border-radius: 8px; background: var(--ops-surface); padding: 10px; }
+.w00-overview-card-img { width: 100%; aspect-ratio: 3 / 4; border-radius: 5px; object-fit: cover; }
+.w00-overview-card-placeholder { display: flex; aspect-ratio: 3 / 4; align-items: center; justify-content: center; border-radius: 5px; background: var(--ops-subtle); color: var(--ops-soft-text); font-size: 11px; }
+.w00-overview-card-title { margin-top: 8px; color: var(--ops-text); font-size: 12px; font-weight: 650; }
+.w00-overview-card-body { margin: 4px 0 0; color: var(--ops-muted); font-size: 11px; line-height: 1.7; }
+.w00-overview-empty { border: 1px dashed var(--ops-border); border-radius: 8px; padding: 28px; color: var(--ops-soft-text); font-size: 12px; text-align: center; }
+@media (max-width: 1020px) {
+  .w00-overview { grid-template-columns: 176px minmax(0, 1fr); gap: 18px; padding: 0 20px; }
+  .w00-overview-doc { padding: 22px 26px 24px; }
+  .w00-overview-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 1180px) {
   .w00-toolbar-hint { display: none; }
   .w00-meta .w00-presence { display: none; }
@@ -714,8 +762,9 @@ export default function WorkLayout() {
   const imageMsg = comic || work.content_format === 'card_post'
   // ED-05：流程条第一项的完成条件与编辑器左栏「创作步骤」同一判定，两套进度不矛盾。
   const creationReady = contentReady(creationSteps(work, work.platform === 'toutiao' && work.content_format === 'micro_post'))
+  const overviewPath = location.pathname.endsWith('/overview')
   const steps = [
-    { to: '', label: comic ? '漫画' : imageMsg ? '卡片' : '创作', end: true, done: creationReady },
+    { to: overviewPath ? `/works/${work.id}/overview` : '', label: comic ? '漫画' : imageMsg ? '卡片' : '创作', end: true, done: creationReady },
     ...(work.source && !imageMsg ? [{ to: 'compare', label: '对照改写', end: false, done: false }] : []),
     ...(!imageMsg && wx ? [{ to: 'preview', label: '排版预览', end: false, done: false }] : []),
     { to: 'check', label: '发布前检查', end: false, done: reached('ready') },
@@ -756,7 +805,7 @@ export default function WorkLayout() {
       {todos.length > 0 && todosDone < todos.length && (
         <Link to={`/works/${work.id}/${wx ? 'push' : 'pack'}`} title="在平台后台还要完成的事项"
           className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-[11.5px] text-gamboge-700 hover:bg-gamboge-100 sm:inline">
-          后台待办 {todosDone}/{todos.length}
+          待办 {todosDone}/{todos.length}
         </Link>
       )}
       {work.source && (
@@ -797,6 +846,7 @@ export default function WorkLayout() {
         ...(location.pathname === `/works/${work.id}` ? [{ label: '导出 Markdown', icon: <Download />, loading: exporting, onClick: () => void exportMarkdown() }] : []),
       ]} />}
       <Button className="desktop-work-focus" size="sm" variant="ghost" title="专注模式（F11）" icon={focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />} onClick={() => setFocus(!focus)} />
+      {location.pathname.endsWith('/overview') && <Button className="desktop-work-check" size="sm" onClick={() => nav(`/works/${work.id}/check`)}>去检查<ArrowRight className="ml-1 size-3.5" /></Button>}
     </>
   )
   return (
@@ -918,7 +968,7 @@ export default function WorkLayout() {
         {!focus && (desktopPresentation
           ? <div className="w00-publish"><PublishManifestPanel work={work} compact /></div>
           : <PublishManifestPanel work={work} />)}
-        <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
+        <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && location.pathname.endsWith('/overview') && 'w00-outlet-overview', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
           {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}
           <h1 className="sr-only">{work.title || '未命名作品'} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</h1>
           <Outlet context={ctx} />

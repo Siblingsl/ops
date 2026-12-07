@@ -107,6 +107,7 @@ const desktopOnly = [
   'toutiao-ui.spec.ts',
   // OPT-W05：新建作品流桌面防回归（原 Web nw-p0..p5 的核心断言浓缩）。
   'nw-create-work-desktop.spec.ts',
+  'w00-work-overview-desktop.spec.ts',
 ]
 
 const sharedScenarios = [

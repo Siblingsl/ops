@@ -34,13 +34,15 @@ function EmptyCreateActions({ create, onTopics }: { create: () => void; onTopics
 }
 
 // WL-01：行点击按状态跳到"当前该做的下一步"，可发布不再落回编辑器。
+// DV2-10：桌面默认进入 W00 流程概览（内容进度 + 文章预览），编辑器由“继续写作”进入。
 export function workLink(w: { id: string; status: WorkStatus }, platform?: Account['platform']) {
+  const desktop = typeof document !== 'undefined' && document.documentElement.dataset.presentation === 'ops-creative-desktop'
   switch (w.status) {
     case 'checking': return `/works/${w.id}/check`
     case 'pushed': return `/works/${w.id}/push`
     case 'packed': return `/works/${w.id}/pack`
     case 'ready': return `/works/${w.id}/${platform === 'wechat_mp' ? 'push' : 'pack'}`
-    default: return `/works/${w.id}`
+    default: return desktop ? `/works/${w.id}/overview` : `/works/${w.id}`
   }
 }
 

@@ -512,6 +512,7 @@ const Feishu = lazy(() => import('./pages/settings/Feishu'))
 const JobRuns = lazy(() => import('./pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('./pages/settings/ParserDiagnostics'))
 const WorkLayout = lazy(() => import('./pages/work/WorkLayout'))
+const WorkOverview = lazy(() => import('./pages/work/WorkOverview'))
 const Editor = lazy(() => import('./pages/work/Editor'))
 const Compare = lazy(() => import('./pages/work/Compare'))
 const Preview = lazy(() => import('./pages/work/Preview'))
@@ -646,6 +647,7 @@ function Authed() {
         <Route path="agent/c/:conversationId" element={<S><Agent /></S>} />
         <Route path="works/:workId" element={<S><WorkLayout /></S>}>
           <Route index element={<S><Editor /></S>} />
+          <Route path="overview" element={<S><WorkOverview /></S>} />
           <Route path="compare" element={<S><Compare /></S>} />
           <Route path="preview" element={<S><Preview /></S>} />
           <Route path="check" element={<S><Check /></S>} />
