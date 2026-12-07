@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { PageSkeleton } from './components/error-boundary'
-import { ColdStartWelcome } from './components/demo-onboarding'
+import { ColdStartLoading, ColdStartWelcome } from './components/demo-onboarding'
 import { Button, Card, PageLoading, Spinner } from './components/ui'
 import { ApiError, errorMessage, get } from './lib/api'
 import { DESKTOP_ACCOUNT_SWITCHER_REQUEST } from './lib/desktop-settings'
@@ -538,7 +538,7 @@ function Home() {
   useEffect(() => {
     if (fallbackId) rememberAccount(fallbackId, userId, workspaceId)
   }, [fallbackId, userId, workspaceId])
-  if (isLoading || me.isLoading || (desktop && selection.isLoading)) return <PageLoading />
+  if (isLoading || me.isLoading || (desktop && selection.isLoading)) return <ColdStartLoading />
   // 零活跃账号不再强制跳设置：先给“示例体验”这条路，绑定真实账号只是并行的第二步。
   if (active.length === 0) return <ColdStartWelcome />
   if (desktop) {
