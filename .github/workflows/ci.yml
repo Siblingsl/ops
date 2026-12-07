@@ -88,7 +88,11 @@ jobs:
       run:
         working-directory: desktop
     steps:
+      # G-02 结构守卫要从基线 commit 3e8be0c1 复算 routes/migrations，
+      # shallow checkout 会让历史文件缺失，必须取完整历史。
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 10.14.0
