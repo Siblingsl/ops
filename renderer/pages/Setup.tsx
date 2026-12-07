@@ -1,12 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Button, Field, Input } from '@/components/ui'
 import { errorMessage, get, post, setCsrf } from '@/lib/api'
 import { runeLen } from '@/lib/format'
 import type { Me } from '@/lib/types'
-import { AuthFrame } from './Login'
+import { AuthField, AuthFrame, AuthInput, AuthLoading, AuthSubmit } from './Login'
 
 function PasswordStep({ onDone }: { onDone: () => void }) {
   const [username, setUsername] = useState('')
@@ -23,26 +22,71 @@ function PasswordStep({ onDone }: { onDone: () => void }) {
       setCsrf(me.csrf_token)
       onDone()
     } catch (e) {
-      toast.error(errorMessage(e))
+      toast.error(errorMessage(e), {
+        className: 'auth-toast',
+        icon: <span className="auth-toast-dot" aria-hidden="true" />,
+      })
     } finally {
       setBusy(false)
     }
   }
   return (
-    <div className="space-y-4">
-      <Field label="用户名"><Input autoFocus value={username} onChange={(e) => setUsername(e.target.value)} /></Field>
-      <Field label="登录密码" error={short ? '密码至少需要 12 位' : undefined} hint="至少 12 位。忘记密码需联系部署管理员在服务器上执行重置命令。">
-        <Input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" invalid={short} />
-      </Field>
-      <Field label="再输入一次" error={mismatch ? '两次输入不一致' : undefined}>
-        <Input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" invalid={mismatch} />
-      </Field>
-      <Button variant="primary" size="lg" className="w-full" loading={busy} disabled={!username.trim() || runeLen(pw) < 12 || pw !== pw2} onClick={submit}>
-        创建账号并进入
-      </Button>
-      <p className="text-center text-[12.5px] leading-relaxed text-mist-400">
-        平台账号、公众号凭证、定位档案、风格样本和模型，登录后在设置与账号档案中配置。
+    <div className="auth-form setup" data-route="setup" data-testid="auth-form" role="form" aria-labelledby="auth-title">
+      <p className="auth-kicker">首次使用</p>
+      <h1 className="auth-title" id="auth-title">设置登录账号</h1>
+      <p className="auth-subtitle">
+        只需创建用户名和密码。其余配置在登录后完成，<br />
+        可随时跳过或后补。
       </p>
+      <div className="auth-fields">
+        <AuthField id="setup-username" label="用户名">
+          <AuthInput id="setup-username" autoFocus value={username} onChange={(e) => setUsername(e.target.value)} />
+        </AuthField>
+        <AuthField
+          id="setup-password"
+          label="登录密码"
+          hint={short ? undefined : '至少 12 位。忘记密码需联系部署管理员在服务器上执行重置命令。'}
+          error={short ? '密码至少需要 12 位' : undefined}
+        >
+          <AuthInput
+            id="setup-password"
+            type="password"
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+            autoComplete="new-password"
+            invalid={short}
+            aria-invalid={short || undefined}
+            aria-describedby={short ? 'setup-password-error' : 'setup-password-hint'}
+          />
+        </AuthField>
+        <AuthField
+          id="setup-password2"
+          label="再输入一次"
+          error={mismatch ? '两次输入不一致' : undefined}
+        >
+          <AuthInput
+            id="setup-password2"
+            type="password"
+            value={pw2}
+            onChange={(e) => setPw2(e.target.value)}
+            autoComplete="new-password"
+            invalid={mismatch}
+            aria-invalid={mismatch || undefined}
+            aria-describedby={mismatch ? 'setup-password2-error' : undefined}
+          />
+        </AuthField>
+        <AuthSubmit
+          label="创建账号并进入"
+          busy={busy}
+          disabled={!username.trim() || runeLen(pw) < 12 || pw !== pw2}
+          type="button"
+          onClick={submit}
+        />
+        <p className="auth-setup-note">
+          平台账号、公众号凭证、定位档案、风格样本和模型，<br />
+          登录后在设置与账号档案中配置。
+        </p>
+      </div>
     </div>
   )
 }
@@ -50,6 +94,8 @@ function PasswordStep({ onDone }: { onDone: () => void }) {
 export default function Setup() {
   const nav = useNavigate()
   const qc = useQueryClient()
+  // 首次初始化成功后不能再让“已登录用户访问 /setup”的兜底跳转抢先回首页。
+  const setupDone = useRef(false)
   const status = useQuery({ queryKey: ['auth-status'], queryFn: () => get<{ needs_setup: boolean }>('/auth/status') })
   const me = useQuery({
     queryKey: ['me'],
@@ -59,6 +105,7 @@ export default function Setup() {
   })
 
   useEffect(() => {
+    if (setupDone.current) return
     if (status.data?.needs_setup === false) {
       if (me.isError) nav('/login', { replace: true })
       else if (me.data) nav('/', { replace: true })
@@ -66,22 +113,19 @@ export default function Setup() {
   }, [status.data, me.data, me.isError, nav])
 
   if (status.isLoading || (status.data?.needs_setup === false && me.isLoading)) {
-    return <div className="flex h-full items-center justify-center paper" />
+    return <AuthFrame bare><AuthLoading /></AuthFrame>
   }
 
   return (
     <AuthFrame>
-      <div className="w-full max-w-[400px] animate-fade-in">
-        <div className="mb-1 text-xs font-medium text-ink-600">首次使用</div>
-        <h1 className="mb-2 font-display text-[26px] font-bold text-mist-900">设置登录账号</h1>
-        <p className="mb-6 text-sm leading-relaxed text-mist-500">
-          只需创建用户名和密码。其余配置在登录后完成，可随时跳过或后补。
-        </p>
-        <PasswordStep onDone={async () => {
-          await qc.invalidateQueries()
-          nav('/settings/accounts?new=1', { replace: true })
-        }} />
-      </div>
+      <PasswordStep onDone={async () => {
+        setupDone.current = true
+        // setup 成功后 status 仍是旧缓存；先同步翻成 false，避免 Authed 把
+        // /settings/accounts 当成未初始化页面再改道 /setup。
+        qc.setQueryData<{ needs_setup: boolean }>(['auth-status'], (old) => (old ? { ...old, needs_setup: false } : { needs_setup: false }))
+        await qc.invalidateQueries()
+        nav('/settings/accounts?new=1', { replace: true })
+      }} />
     </AuthFrame>
   )
 }
