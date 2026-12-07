@@ -223,6 +223,16 @@ jobs:
                 echo "缺少 deploy/docker-compose.prod.yml；无法恢复。" >&2
                 exit 1
               fi
+              # 最近的失败部署可能留下仍在运行的 golang 构建容器/进程，
+              # 它们会占满内存并卡住 Docker daemon，导致恢复命令一直不返回。
+              echo "=== 终止残留构建 ==="
+              docker ps -aq --filter status=running | while read -r cid; do
+                image="$(docker inspect -f '{{.Config.Image}}' "$cid" 2>/dev/null || true)"
+                case "$image" in
+                  golang:*|*golang*bookworm*) docker kill "$cid" >/dev/null 2>&1 || true ;;
+                esac
+              done
+              pkill -9 -f 'go build -trimpath' >/dev/null 2>&1 || true
               echo "=== 现有镜像 ==="
               docker images --format '{{.Repository}}:{{.Tag}} {{.ID}} {{.CreatedSince}}' | grep -E '^ops-app' || true
               echo "=== 启动现有镜像（--no-build） ==="
