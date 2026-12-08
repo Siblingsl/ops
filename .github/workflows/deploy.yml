@@ -33,8 +33,9 @@ jobs:
         (inputs.action == 'diagnose' || inputs.action == 'recover' || github.ref == 'refs/heads/main')) ||
       (github.event_name == 'push' && vars.OPS_PRODUCTION_DEPLOY_ENABLED == 'true')
     steps:
-      # 生产镜像主要由 server 构建；桌面/Web e2e 仍在 CI 跑，但不挡上线（方案 1）。
-      - name: Wait for CI server job on this commit
+      # 生产镜像主要由 server 构建；但视觉基线在 e2e 分片里，属于上线门禁：
+      # 任一 CI job（server/desktop/desktop-e2e/e2e 1-3）红了都不部署。
+      - name: Wait for full CI on this commit
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'deploy')
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,24 +50,21 @@ jobs:
               sleep 15
               continue
             fi
-            state="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/jobs?per_page=100" \
-              --jq '[.jobs[] | select(.name == "server")] | first | if . == null then "missing" else [.status, (.conclusion // "")] | @tsv end')"
+            state="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}" \
+              --jq '[.status, (.conclusion // "")] | @tsv')"
             case "$state" in
               $'completed\tsuccess')
-                echo "CI server job passed for ${CI_SHA} (run ${run_id})."
+                echo "CI passed for ${CI_SHA} (run ${run_id})."
                 exit 0
                 ;;
               $'completed\t'*)
-                echo "::error::CI server job for ${CI_SHA} completed with: ${state#*$'\t'}; deployment stopped."
+                echo "::error::CI for ${CI_SHA} completed with: ${state#*$'\t'}; deployment stopped."
                 exit 1
-                ;;
-              missing)
-                # CI 已起但 server job 尚未入列时继续等
                 ;;
             esac
             sleep 15
           done
-          echo "::error::Timed out waiting for CI server job for ${CI_SHA}; deployment stopped."
+          echo "::error::Timed out waiting for CI for ${CI_SHA}; deployment stopped."
           exit 1
 
       - name: Prepare SSH key
