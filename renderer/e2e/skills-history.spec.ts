@@ -22,6 +22,7 @@ async function enableDesktopPresentation(page: Page) {
  * desktop-creative.css 隐藏）。这里按用户真实路径点菜单，不直接派发内部事件。
  */
 async function generateTitleCandidates(page: Page) {
+  await page.locator('#step-title').waitFor({ state: 'visible' })
   await page.locator('.desktop-work-more').getByRole('button', { name: '更多', exact: true }).click()
   await page.getByRole('menuitem', { name: '生成标题候选', exact: true }).click()
 }

@@ -2494,6 +2494,15 @@ html[data-presentation='ops-creative-desktop'] .desktop-editor-blank .desktop-re
 html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-viewpoint .mb-3 > span { display: none; }
 html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-viewpoint .mb-3 { margin-bottom: 4px; }
 html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-viewpoint .desktop-viewpoint-context { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-title { padding-top: 0 !important; margin-block-start: 0 !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-blank.space-y-5 > * + * { margin-top: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-blank [data-testid='editor-writing-mode'] { padding: 10px 12px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-blank [data-testid='editor-writing-mode'] .mt-2 { margin-top: 6px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-title > .space-y-4 > .desktop-title-main input:not([type='checkbox']) {
+  height: 36px;
+  min-height: 36px;
+  font-size: 24px;
+}
 html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:has(.desktop-card-editor-paper) .desktop-editor-content {
   width: 100%;
   max-width: 760px;

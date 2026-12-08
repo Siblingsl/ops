@@ -27,7 +27,7 @@ test('空稿：纸面内双模式、0/5 步骤、H-02 闸门与下段入口', as
   await page.goto(`/works/${work.id}`)
   await expect(page.getByTestId('desktop-editor-layout')).toBeVisible()
   await expect(page.getByTestId('desktop-editor-steps').locator('.desktop-steps-count')).toHaveText('0/5')
-  await expect(page.getByRole('button', { name: '未命名作品 · 点击命名', exact: true })).toBeVisible()
+  await expect(page.getByPlaceholder('未命名作品 · 标题可以最后再定')).toBeVisible()
   await expect(page.locator('.desktop-editor-paper .desktop-empty-start')).toBeVisible()
   await expect(page.locator('.desktop-empty-start [data-testid="editor-writing-mode"]')).toBeVisible()
   await expect(page.getByText('观点卡为空时不能生成大纲或起草')).toBeVisible()
