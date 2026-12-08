@@ -1,0 +1,52 @@
+# DV2 十页视觉回归基线
+
+DV2 复检通过的十个页面从 2026-12-08 起有永久截图基线。基线不是设计稿的运行时依赖：设计 HTML 在 `docs/design/desktop-v2/pages/`，被 `.gitignore` 排除，CI 拿不到；因此把已验收的**生产态**固化成快照。
+
+## 覆盖范围
+
+| 页面 | 用例 | 视口 | 快照 |
+| --- | --- | --- | --- |
+| N01 离线断网 | `N01 离线断网页` | 1440×900 | `n01-offline-1440.png` |
+| N02 扩展侧边对话 | `N02 扩展侧边对话` | 400×900 | `n02-sidepanel-400x900.png` |
+| N03 扩展配对弹窗 | `N03 扩展配对弹窗` | 284×600 | `n03-popup-284.png` |
+| N04 浏览器桥诊断 | `N04 浏览器桥诊断` | 860×700 | `n04-diagnostics-860.png` |
+| A01 登录默认态 | `A01 登录默认态` | 1440×900 | `a01-login-1440.png` |
+| G01 账号已停用 | `G01 账号已停用门禁` | 1440×900 | `g01-disabled-1440.png` |
+| G02 全局异常 | `G02 全局异常态` | 1440×900 | `g02-auth-error-1440.png` |
+| P02 工作台 | `P02 工作台` | 1440×900 | `p02-dashboard-1440.png` |
+| P02C 零活跃账号 | `P02C 零活跃账号欢迎页` | 1440×900 | `p02c-cold-start-1440.png` |
+| W00 作品流程 | `W00 作品流程骨架` | 1440×900 | `w00-overview-1440.png` |
+
+桌面 CI 的 `desktop-e2e` 三个 shard 会分别执行本 spec 中用到的用例；Linux 快照是门禁，Windows 快照供本机复跑。Playwright 按平台自动选择 `-linux` / `-win32` 后缀。
+
+## 本机复跑
+
+```powershell
+cd renderer
+pnpm exec playwright test visual-baseline.spec.ts --project=desktop-renderer --reporter=line
+```
+
+需要 Postgres 5440（`docker compose -f deploy/docker-compose.dev.yml up -d`），并清空 `HTTP_PROXY` / `HTTPS_PROXY`、设置 `NO_PROXY=127.0.0.1,localhost,::1`。
+
+## 更新基线
+
+只有设计稿或已批准的产品变更导致视觉确实需要变化时才更新：
+
+1. 先改代码并在真实桌面形态下人工核对设计稿。
+2. Windows 用 `--update-snapshots` 生成 `-win32`；Linux 通过 `.github/workflows/visual-baseline.yml` 手动触发，下载 `visual-baseline-linux` artifact。
+3. 两套快照一起提交；只提交一套会让另一平台 CI/本机失败。
+4. 不要用 `--update-snapshots` 掩盖非预期漂移；先看 diff 再决定。
+
+## 状态构造
+
+- N01：本地静态服务加载 `desktop/public/settings/offline.html`，注入固定 `opsDesktopSettings.getInfo()`。
+- N02/N03：`addInitScript` 注入固定 `chrome.storage.local`、`chrome.tabs.query`。
+- N04：注入固定 `window.opsBridgeDiag` 状态。
+- A01：未登录直接 `/login`。
+- G01：固定会话建账号 → `POST /accounts/{id}/disable` → 进入账号页。
+- G02：固定会话后拦截 `/api/v1/auth/me` 返回 503，进入 `g02-auth-stage`。
+- P02/P02C/W00：固定用户名 + 固定账号名/作品标题，重复跑用登录或复用已有数据，避免工作区名带时间戳。
+
+## 时间文案归一化
+
+用例在截图前把“12 月 8 日，星期二”“5 分钟前”“今天 17:18”“第 N 版”替换成固定 token，只锁版式与色值，不锁时钟。新增页面若含相对时间，需要加入 `normalizeVolatile`，否则第二天必红。

@@ -4,6 +4,11 @@ name: Visual Baseline Snapshots
 # 基线一旦提交，日常 CI 的 desktop-e2e 会用同一份快照做门禁；不要在这个工作流里跑其它用例。
 on:
   workflow_dispatch:
+    inputs:
+      update:
+        description: '生成并上传新的 Linux 快照；关闭时只做基线校验'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,8 +54,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Generate Linux snapshots
+        if: ${{ inputs.update }}
         run: pnpm exec playwright test visual-baseline.spec.ts --project=desktop-renderer --update-snapshots --reporter=line
+      - name: Verify Linux snapshots
+        if: ${{ !inputs.update }}
+        run: pnpm exec playwright test visual-baseline.spec.ts --project=desktop-renderer --reporter=line
       - name: Upload snapshots
+        if: ${{ inputs.update }}
         uses: actions/upload-artifact@v4
         with:
           name: visual-baseline-linux
