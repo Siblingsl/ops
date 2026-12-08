@@ -249,7 +249,7 @@ export default function Shell() {
             </button>
           </div>
         )}
-        {me?.role === 'viewer' && !me?.admin_override && (
+        {me?.role === 'viewer' && !me?.admin_override && !loc.pathname.startsWith('/works/') && (
           <div className="border-b border-gamboge-200 bg-gamboge-50 px-5 py-2 text-center text-[12.5px] text-gamboge-800">
             当前为观察者：可浏览内容，不能创建、编辑或推送。
           </div>

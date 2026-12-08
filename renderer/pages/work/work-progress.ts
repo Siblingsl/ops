@@ -32,7 +32,7 @@ export function creationSteps(work: Work, internalNameOnly: boolean): StepState[
     {
       id: 'step-sections', label: '分段起稿',
       done: work.sections.length > 0 && drafted === work.sections.length,
-      extra: work.sections.length ? `${drafted}/${work.sections.length}` : '',
+      extra: work.sections.length ? `${drafted}/${work.sections.length}` : '0/0',
     },
     { id: 'step-title', label: work.platform === 'wechat_mp' ? '标题与摘要' : internalNameOnly ? '内部名称与话题（可选）' : toutiao ? '发布标题与话题' : '标题与话题', done: titleDone },
     { id: 'step-images', label: work.platform === 'wechat_mp' ? '配图与封面' : toutiao ? '配图（可选）' : '笔记图片', done: imagesDone },

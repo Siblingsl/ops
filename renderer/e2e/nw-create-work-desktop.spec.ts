@@ -50,7 +50,7 @@ test('NW-A1 桌面新建作品：取消不建、空标题可创建、选题带�
   const blankWork = await blank.then((response) => response.json())
   await page.waitForURL(new RegExp(`/works/${blankWork.id}$`))
   expect(blankWork.title).toBe('')
-  await expect(page.getByPlaceholder('未命名作品 · 标题可以最后再定')).toHaveValue('')
+  await expect(page.getByRole('button', { name: '未命名作品 · 点击命名', exact: true })).toBeVisible()
   // 从选题开始：选题标题带入，作品记录 topic_id 与归属。
   await page.goto(`/a/${account.id}/works`)
   const second = await openCreatePanel(page)
@@ -136,10 +136,10 @@ test('NW-B1/B2/C2 桌面空作品：标题占位、正文空态直达大纲、�
   await enableDesktopPresentation(page)
   const work = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '' })
   await page.goto(`/works/${work.id}`)
-  await expect(page.getByPlaceholder('未命名作品 · 标题可以最后再定')).toBeVisible()
-  await expect(page.getByText('确认大纲后，这里会按大纲生成段落块，然后你可以逐段起草和修改。')).toBeVisible()
+  await expect(page.getByRole('button', { name: '未命名作品 · 点击命名', exact: true })).toBeVisible()
+  await expect(page.getByText('确认大纲后才能逐段起稿；确认动作由你完成，系统不会自动替你确认。')).toBeVisible()
   // H-03：桌面正文空态直接打开大纲对话框，不要求用户去别的页签找入口。
-  await page.getByRole('button', { name: '去写大纲', exact: true }).click()
+  await page.locator('.desktop-empty-h03').getByRole('button', { name: '去写大纲', exact: true }).click()
   const outline = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '生成与确认大纲', exact: true }) })
   await expect(outline).toBeVisible()
   await outline.getByRole('button', { name: '添加一项', exact: true }).click()
@@ -177,7 +177,8 @@ test('NW-C5 桌面观点防吞字：外部改写后弹对比，保留我的版�
   // 等冲突面板收起，保证编辑器已用新 revision 更新本地基线，标题回车才不会撞 409。
   await expect(conflict).toBeHidden()
   await expect.poll(async () => (await api(page, 'GET', `/works/${work.id}`)).viewpoint).toBe('我这一版的观点。')
-  const title = page.locator('#step-title input').first()
+  await page.getByRole('button', { name: '观点冲突验收', exact: true }).click()
+  const title = page.getByRole('textbox', { name: '作品标题', exact: true })
   await title.fill('回车即保存的标题')
   const titled = page.waitForResponse((response) => response.url().endsWith(`/api/v1/works/${work.id}`) && response.request().method() === 'PATCH' && !!response.request().postDataJSON()?.title)
   await title.press('Enter')

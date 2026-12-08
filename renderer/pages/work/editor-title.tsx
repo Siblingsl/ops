@@ -386,7 +386,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
           {desktopPresentation && <div className="desktop-title-meta">
             <span>标题 {runeLen(title)}{titleMax > 0 ? `/${titleMax}` : ''}</span>
             {wx && <span>摘要 {runeLen(summary)}/120</span>}
-            <Badge tone="green">自动保存</Badge>
+            {!readOnly && <Badge tone="green">自动保存</Badge>}
           </div>}
           {desktopPresentation && !readOnly && !internalName && <div className="desktop-title-actions">
             <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={toggleTitleWorkbench}>标题工作台</Button>

@@ -586,6 +586,7 @@ export default function WorkLayout() {
     }, [qc, workId, workKey])
   const refresh = useCallback(() => q.refetch(), [q.refetch])
   const [versions, setVersions] = useState(false)
+  const [readonlyHelp, setReadonlyHelp] = useState(false)
   const [derive, setDerive] = useState(false)
   const [forms, setForms] = useState(false)
   const [platformSourceDiffOpen, setPlatformSourceDiffOpen] = useState(false)
@@ -685,9 +686,22 @@ export default function WorkLayout() {
   if (q.isError || !q.data) {
     // NW-A3：只有 404 才是"不存在或已删除"；网络/5xx 给重试，不误导用户重建。
     const notFound = q.error instanceof ApiError && q.error.status === 404
+    if (notFound) {
+      return <div className="work-notfound">
+        <h1>作品不存在或已被删除</h1>
+        <p>这个作品可能已被删除，或链接不属于当前工作区。请返回作品库；反复刷新不会恢复数据，也不会重试不存在的资源。</p>
+        <div className="work-notfound-actions">
+          <Link to="/" className="work-notfound-primary">返回作品列表</Link>
+          <button type="button" onClick={() => {
+            void navigator.clipboard.writeText(window.location.href).then(() => toast.success('当前链接已复制')).catch(() => toast.error('复制失败，请手动复制浏览器地址'))
+          }}>复制当前链接</button>
+        </div>
+        <code>HTTP 404 · work_not_found</code>
+      </div>
+    }
     return <div className="p-10"><Notice tone="red">
       {q.error ? errorMessage(q.error) : '作品加载失败，请检查网络后重试'}
-      {!notFound && <Button size="sm" className="ml-3" onClick={() => void q.refetch()}>重试</Button>}
+      <Button size="sm" className="ml-3" onClick={() => void q.refetch()}>重试</Button>
     </Notice></div>
   }
   const work = q.data
@@ -923,7 +937,11 @@ export default function WorkLayout() {
         </div>}
         {!focus && <FamilyStrip work={work} desktop={desktopPresentation} />}
         {!canWrite && (
-          <div className="border-t border-mist-100 bg-mist-50 px-5 py-2 text-[13px] text-mist-600">观察者只读：可浏览作品，不能编辑、检查确认、派生或推送。</div>
+          <div className="desktop-readonly-banner" data-testid="desktop-readonly-banner">
+            <Lock className="size-4" />
+            <span><b>你正在以观察者身份查看：</b>可以阅读、评论和导出，但不能修改作品。</span>
+            <button type="button" onClick={() => setReadonlyHelp(true)}>查看权限说明</button>
+          </div>
         )}
         {work.locked && (
           <div className="flex items-center gap-3 border-t border-emerald-100 bg-emerald-50 px-5 py-2 text-[13px] text-emerald-800">
@@ -978,6 +996,9 @@ export default function WorkLayout() {
         </div>
       </div>
       <Versions work={work} open={versions} onClose={() => setVersions(false)} onRestored={setWork} />
+      {readonlyHelp && <Dialog open onClose={() => setReadonlyHelp(false)} title="观察者权限">
+        <p className="text-[13px] leading-7 text-mist-600">观察者可以阅读作品、发表评论和导出内容，但不能编辑段落、生成内容、检查确认、派生、复制或推送。需要编辑权限时，请联系工作区所有者调整成员角色。</p>
+      </Dialog>}
       {forms && <FormOrchestrationDialog open onClose={() => setForms(false)} work={work} onDerive={() => setDerive(true)} />}
       {derive && <DeriveDialog open onClose={() => setDerive(false)} workId={work.id} platform={work.platform} format={work.content_format} />}
       {platformSourceDiffOpen && platformSource.data && platformSourceDiff && <Dialog open onClose={() => setPlatformSourceDiffOpen(false)}

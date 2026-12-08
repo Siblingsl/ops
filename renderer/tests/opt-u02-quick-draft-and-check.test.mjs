@@ -20,7 +20,9 @@ async function readSource(relative) {
 test('快写模式：空稿首屏双模式切换复用既有 organize-notes 合法链路', async () => {
   const editor = await readSource('pages/work/Editor.tsx');
   // 只在「未确认大纲 + 还没有段落」的空稿首屏出现，且专注模式/只读态不打扰。
-  assert.match(editor, /!focus && !readOnly && !work\.outline_confirmed_at && work\.sections\.length === 0 && <QuickDraftModeCard/);
+  assert.match(editor, /const isBlankStart = !work\.outline_confirmed_at && work\.sections\.length === 0/);
+  assert.match(editor, /!focus && !readOnly && isBlankStart && !desktopPresentation && <QuickDraftModeCard/);
+  assert.match(editor, /!focus && !readOnly && isBlankStart && desktopPresentation &&/);
   assert.match(editor, /data-testid="editor-writing-mode"/);
   assert.match(editor, /data-testid=\{m === 'quick' \? 'writing-mode-quick' : 'writing-mode-structured'\}/);
   // 平台/体裁默认选中：小红书与短图文默认快写，其余默认结构化深写。

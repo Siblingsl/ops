@@ -24,6 +24,7 @@ export type EditorEvent =
   | { type: 'focus-draft'; sectionId: string }
   /** Every mounted section pushes its pending save into wait. */
   | { type: 'flush'; wait: Promise<unknown>[] }
+  | { type: 'outline' }
 
 export type SidebarTab = 'materials' | 'copilot' | 'polish' | 'readthrough' | 'pending' | 'comments' | 'activity'
 

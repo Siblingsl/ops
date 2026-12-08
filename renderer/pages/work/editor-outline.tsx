@@ -212,11 +212,11 @@ export function OutlineCard({ work, setWork, readOnly, onConfirmed, hidden = fal
         </div>
       )}
       {!editing ? (
-        <ol className="space-y-1.5">
+        <ol className="desktop-outline-summary">
           {items.map((it, i) => (
-            <li key={i} className="flex gap-3 text-[13.5px]">
-              <span className={cn('w-5 shrink-0 text-right font-mono', flagged.has(i + 1) ? 'text-gamboge-600' : 'text-mist-400')}>{i + 1}</span>
-              <span><span className="font-medium text-mist-800">{it.heading}</span>{it.key_point && <span className="text-mist-500"> — {it.key_point}</span>}</span>
+            <li key={i} className="flex gap-1.5 text-[13px]">
+              <span className={cn('shrink-0 font-mono text-[11px]', flagged.has(i + 1) ? 'text-gamboge-600' : 'text-mist-400')}>{i + 1}.</span>
+              <span className="truncate font-medium text-mist-700">{it.heading}</span>
             </li>
           ))}
         </ol>

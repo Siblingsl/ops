@@ -161,7 +161,7 @@ export default function ComicEditor() {
   })
 
   return (
-    <div className="mx-auto flex w-full max-w-[1280px] gap-8 px-6 py-8">
+    <div className="desktop-editor-layout desktop-editor-no-tools">
       <WorkConflictDialog server={titleConflict} mine={{ ...work, title }} onClose={() => setTitleConflict(null)} onResolve={keepMine => {
         if (!titleConflict) return
         if (keepMine) void saveTitle(titleConflict.revision)
@@ -183,31 +183,58 @@ export default function ComicEditor() {
           return <Button size="sm" variant="primary" onClick={() => nav(next.to)}>{next.label}<ArrowRight className="size-4" /></Button>
         })()}
       </WorkHeaderAction>}
-      <aside className="sticky top-24 hidden h-fit w-52 shrink-0 lg:block">
-        <div className="mb-3 text-[11px] font-semibold tracking-wider text-mist-400">漫画步骤</div>
-        <ol className="space-y-0.5">
+      <aside className="desktop-editor-steps desktop-comic-steps" data-testid="desktop-comic-steps">
+        <div className="desktop-steps-heading"><span>漫画步骤</span><span className="desktop-steps-count">{steps.filter((s) => s.done).length}/{steps.length}</span></div>
+        <ol className="mt-1 space-y-0.5">
           {steps.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] text-mist-600 hover:bg-mist-100 hover:text-mist-900">
+                data-done={s.done ? '1' : undefined} data-active={s.id === (steps.find((x) => !x.done)?.id ?? steps[steps.length - 1].id) ? '1' : undefined}
+                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] transition',
+                  s.id === (steps.find((x) => !x.done)?.id ?? steps[steps.length - 1].id) ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900')}>
                 {s.done ? <CheckCircle2 className="size-4 text-ink-500" /> : <Circle className="size-4 text-mist-300" />}
                 <span>{s.label}</span>
               </a>
             </li>
           ))}
         </ol>
+        {work.panels.length > 0 && <>
+          <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">分镜目录</div>
+          <ol className="mt-1 space-y-0.5">
+            {work.panels.map((panel) => (
+              <li key={panel.id}>
+                <button type="button" onClick={() => document.getElementById(panel.position === 1 ? 'step-images' : `panel-${panel.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-[11px] leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
+                  <span className="shrink-0 font-mono text-[10px] text-mist-400">{String(panel.position).padStart(2, '0')}</span>
+                  <span className="line-clamp-2 min-w-0">{panel.scene || `格 ${panel.position}`}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>}
+        <div className="desktop-reading-meta text-[11.5px] text-mist-500">
+          <div className="flex items-baseline justify-between gap-2"><span>格数</span><span>{panelCount} 格</span></div>
+          <div className="flex items-baseline justify-between gap-2"><span>引用角色</span><span>{selectedChars.length} 个</span></div>
+          <div className="flex items-baseline justify-between gap-2"><span>已生成图片</span><span>{withImages}/{work.panels.length}</span></div>
+        </div>
         {!readOnly && (
-          <Button variant="primary" className="mt-6 w-full" onClick={toCheck} disabled={withImages === 0}>
-            提交检查
-          </Button>
+          <button type="button" className="desktop-next-empty desktop-comic-submit" onClick={toCheck} disabled={withImages === 0}>
+            提交检查<ArrowRight className="size-3.5" />
+          </button>
         )}
         {work.platform === 'wechat_mp' && (
           <p className="mt-3 text-[11px] leading-relaxed text-mist-400">检查通过后可写入公众号图片消息草稿（newspic）。</p>
         )}
       </aside>
 
-      <div className="min-w-0 flex-1 space-y-5">
-        <Card className="flex flex-wrap items-end gap-4 p-5">
+      <div className="desktop-editor-content">
+        <article className="desktop-editor-paper desktop-comic-paper space-y-5">
+        <div className="desktop-editor-document-meta">
+          <span className="desktop-paper-format">{work.platform === 'xhs' ? '小红书' : '公众号'}·漫画</span>
+          <span>{panelCount} 格<span className="desktop-paper-sep">·</span>{work.panels.length} 格分镜</span>
+          {confirmed && <Badge tone="green" className="desktop-paper-ai">H-03 已确认</Badge>}
+        </div>
+        <Card id="comic-head" className="desktop-comic-head flex flex-wrap items-end gap-4 p-5">
           <Field label="作品标题" className="min-w-[240px] flex-1">
             <Input value={title} disabled={readOnly} onChange={(e) => setTitle(e.target.value)} onBlur={() => saveTitle()} placeholder="漫画标题" />
           </Field>
@@ -317,10 +344,10 @@ export default function ComicEditor() {
           {!confirmed ? (
             <HumanGate code="H-03">确认分镜后，才能生成逐格文案和绘图提示词。</HumanGate>
           ) : (
-            work.panels.map((panel) => {
+            work.panels.map((panel, index) => {
               const asset = work.assets.find((a) => a.id === panel.asset_id)
               return (
-                <Card key={panel.id} id="step-images" className="p-4">
+                <Card key={panel.id} id={index === 0 ? 'step-images' : `panel-${panel.id}`} className="scroll-mt-24 p-4">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-mist-800">格 {panel.position}</span>
                     <span className="text-xs text-mist-400">{panel.scene || '（无场景）'}</span>
@@ -434,6 +461,7 @@ export default function ComicEditor() {
         )}
         {work.locked && <Notice tone="gray">作品已发布，当前为只读模式。</Notice>}
         <p className="pb-6 text-center text-xs text-mist-400">上次保存 {fmtTime(work.updated_at)}</p>
+        </article>
       </div>
     </div>
   )

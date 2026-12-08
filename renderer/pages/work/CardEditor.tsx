@@ -18,7 +18,7 @@ export default function CardEditor() {
   const nav = useNavigate()
   const [orderConflict, setOrderConflict] = useState<{ server: Work; ids: string[] } | null>(null)
   const canWrite = useCanWrite()
-  const readOnly = work.locked
+  const readOnly = work.locked || !canWrite
   const cards = work.cards ?? []
   const bySection = new Map(cards.map((c) => [c.section_id, c]))
   const ordered = work.sections.map((s) => ({ sec: s, card: bySection.get(s.id) }))
@@ -54,7 +54,7 @@ export default function CardEditor() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* ED-03：卡片编辑器也要在页头给下一步（原来完全没有提交入口）。 */}
       {!readOnly && <WorkHeaderAction>
         {(() => {
@@ -74,7 +74,7 @@ export default function CardEditor() {
       <Card id="step-cards" className="scroll-mt-24 p-5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-[17px] font-bold text-mist-900">卡片清单</h2>
-          {work.outline_confirmed_at ? <Badge tone="green">已确认</Badge> : <Badge tone="gamboge">H-03 确认大纲后生成卡片</Badge>}
+          {work.outline_confirmed_at ? <Badge tone="green">已确认 · H-03</Badge> : <Badge tone="gamboge">H-03 确认大纲后生成卡片</Badge>}
           <div className="ml-auto">
             <a href="#step-outline" className="text-[13px] text-ink-600 hover:underline">修改大纲</a>
           </div>
@@ -153,39 +153,39 @@ function CardRow({ sectionId, index, card, heading, body, revision, readOnly, ca
     onGenerate(prompt)
   }
   return (
-    <Card className="p-5" data-card-section={sectionId}>
+    <Card id={`card-${sectionId}`} className="desktop-card-row scroll-mt-24 p-5" data-card-section={sectionId}>
       <SectionConflictDialog server={conflict} heading={h} content={b} onClose={() => setConflict(null)} onResolve={resolveConflict} />
-      <div className="mb-3 flex items-center gap-2">
-        <Badge tone="ink">卡 {index}</Badge>
-        <Button size="sm" variant="ghost" aria-label={`上移卡片 ${index}`} disabled={!editable || index === 1} onClick={() => onMove(-1)} icon={<ArrowUp className="size-3.5" />} />
-        <Button size="sm" variant="ghost" aria-label={`下移卡片 ${index}`} disabled={!editable || index === total} onClick={() => onMove(1)} icon={<ArrowDown className="size-3.5" />} />
-        <Input className="h-8 flex-1 font-medium" value={h} placeholder="卡片标题（8 字以内）" disabled={!editable}
-          onChange={(e) => setH(e.target.value)} onBlur={() => void save()} />
-        {canWrite && !readOnly && (
-          <Button size="sm" variant={image ? 'ghost' : 'secondary'} loading={busy} disabled={blocked} onClick={generate}
-            icon={image ? <RefreshCw className="size-3.5" /> : <ImagePlus className="size-3.5" />}>
-            {image ? '重新生成配图' : '生成配图'}
-          </Button>
-        )}
+      <div className="desktop-card-row-grid">
+        <div className={cn('desktop-card-thumb', !image && 'desktop-card-thumb-empty')}>
+          {image
+            ? <img src={image} alt={`卡片 ${index} 配图`} />
+            : <span><ImagePlus className="size-4" />卡片配图</span>}
+        </div>
+        <div className="min-w-0">
+          <div className="mb-3 flex items-center gap-2">
+            <Badge tone="ink">卡 {index}</Badge>
+            <Button size="sm" variant="ghost" aria-label={`上移卡片 ${index}`} disabled={!editable || index === 1} onClick={() => onMove(-1)} icon={<ArrowUp className="size-3.5" />} />
+            <Button size="sm" variant="ghost" aria-label={`下移卡片 ${index}`} disabled={!editable || index === total} onClick={() => onMove(1)} icon={<ArrowDown className="size-3.5" />} />
+            <Input className="h-8 flex-1 font-medium" value={h} placeholder="卡片标题（8 字以内）" disabled={!editable}
+              onChange={(e) => setH(e.target.value)} onBlur={() => void save()} />
+            {canWrite && !readOnly && (
+              <Button size="sm" variant={image ? 'ghost' : 'secondary'} loading={busy} disabled={blocked} onClick={generate}
+                icon={image ? <RefreshCw className="size-3.5" /> : <ImagePlus className="size-3.5" />}>
+                {image ? '重新生成配图' : '生成配图'}
+              </Button>
+            )}
+          </div>
+          <textarea rows={3} value={b} placeholder="卡片正文：两三行以内，可直接照做或收藏" disabled={!editable}
+            className={cn('w-full resize-y rounded-lg border border-mist-200 bg-white px-3 py-2 text-[13.5px] leading-relaxed focus:border-ink-300 focus:outline-none',
+              !editable && 'bg-mist-50 text-mist-500')}
+            onChange={(e) => setB(e.target.value)} onBlur={() => void save()} />
+          {canWrite && !readOnly && <label className="mt-3 block text-xs text-mist-500">
+            配图提示词（可选）
+            <Input className="mt-1" value={prompt} disabled={blocked} onChange={e => setPrompt(e.target.value)} placeholder="留空则按卡片文案生成；例如：绿色书桌与笔记本，保持留白" />
+          </label>}
+          {image && <div className="mt-2 flex items-center gap-1 text-[11.5px] text-mist-400"><Sparkles className="size-3" />AI 生成配图</div>}
+        </div>
       </div>
-      <textarea rows={3} value={b} placeholder="卡片正文：两三行以内，可直接照做或收藏" disabled={!editable}
-        className={cn('w-full resize-y rounded-lg border border-mist-200 bg-white px-3 py-2 text-[13.5px] leading-relaxed focus:border-ink-300 focus:outline-none',
-          !editable && 'bg-mist-50 text-mist-500')}
-        onChange={(e) => setB(e.target.value)} onBlur={() => void save()} />
-      {canWrite && !readOnly && <label className="mt-3 block text-xs text-mist-500">
-        配图提示词（可选）
-        <Input className="mt-1" value={prompt} disabled={blocked} onChange={e => setPrompt(e.target.value)} placeholder="留空则按卡片文案生成；例如：绿色书桌与笔记本，保持留白" />
-      </label>}
-      {image ? (
-        <div className="mt-3 overflow-hidden rounded-lg border border-mist-100 bg-mist-50">
-          <img src={image} alt={`卡片 ${index} 配图`} className="max-h-80 w-full object-contain" />
-          <div className="flex items-center gap-1 px-3 py-1.5 text-[11.5px] text-mist-400"><Sparkles className="size-3" />AI 生成配图</div>
-        </div>
-      ) : (
-        <div className="mt-3 rounded-lg border border-dashed border-mist-200 px-3 py-6 text-center text-[12.5px] text-mist-400">
-          这张卡片还没有配图
-        </div>
-      )}
     </Card>
   )
 }

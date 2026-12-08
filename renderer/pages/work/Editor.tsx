@@ -415,7 +415,7 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
 
 // ---------- 口述 / 要点扩写 ----------
 
-function DesktopOutlineSummary({ work, onOpen }: { work: Work; onOpen: () => void }) {
+function DesktopOutlineSummary({ work, onOpen, readOnly }: { work: Work; onOpen: () => void; readOnly: boolean }) {
   const confirmed = Boolean(work.outline_confirmed_at)
   return (
     <div id="step-outline" className="desktop-outline-summary scroll-mt-24" data-testid="outline-summary">
@@ -427,7 +427,7 @@ function DesktopOutlineSummary({ work, onOpen }: { work: Work; onOpen: () => voi
         ))}
         {work.outline.length === 0 && <span>还没有大纲，先写观点再搭结构</span>}
       </div>
-      <Button size="sm" variant="secondary" onClick={onOpen}>{confirmed ? '修改大纲' : '写大纲并确认'}</Button>
+      {!readOnly && <Button size="sm" variant="secondary" onClick={onOpen}>{confirmed ? '修改大纲' : '写大纲并确认'}</Button>}
     </div>
   )
 }
@@ -596,6 +596,7 @@ function QuickDraftModeCard({ work, setWork }: { work: Work; setWork: (w: Work) 
   return <Card className="p-4" data-testid="editor-writing-mode">
     <div className="flex flex-wrap items-center gap-2">
       <span className="text-[13px] font-medium text-mist-700">这篇怎么开始</span>
+      <Badge tone="ink">双模式</Badge>
       <div role="group" aria-label="写作模式" className="flex flex-wrap items-center gap-1.5">
         {modeButton('quick')}
         {modeButton('structured')}
@@ -626,22 +627,109 @@ function QuickDraftModeCard({ work, setWork }: { work: Work; setWork: (w: Work) 
         </div>
       </div>
     ) : (
-      <p className="mt-2 text-[12.5px] leading-relaxed text-mist-500">先写核心观点 → 生成/手写大纲 → 确认大纲 → 逐段精修。下面的观点与大纲入口保持原样。</p>
+      <div className="mt-2">
+        <p className="text-[12.5px] leading-relaxed text-mist-500">先写核心观点 → 生成/手写大纲 → 确认大纲 → 逐段精修。下面的观点与大纲入口保持原样。</p>
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="secondary" onClick={() => {
+            document.getElementById('step-viewpoint')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            document.querySelector<HTMLTextAreaElement>('[data-testid="viewpoint-input"]')?.focus()
+          }}>先写核心观点</Button>
+          <Button size="sm" variant="ghost" onClick={() => emitEditor({ type: 'outline' })}>去写大纲</Button>
+          <span className="ml-auto text-[11px] text-mist-400">结构化模式不生成批量初稿</span>
+        </div>
+      </div>
     )}
   </Card>
 }
 
 // ---------- 页面 ----------
 
+/** W01 图文卡片形态：左侧卡片步骤 + 中间纸面，和长文编辑器共用同一套桌面外壳。 */
+function CardPostEditor({ work, setWork, coordinator }: { work: Work; setWork: (w: Work) => void; coordinator: WorkSaveCoordinator }) {
+  const nav = useNavigate()
+  const canWrite = useCanWrite()
+  const readOnly = work.locked || !canWrite
+  const cards = work.cards ?? []
+  const images = cards.filter((card) => !!card.image_url).length
+  const totalChars = work.sections.reduce((sum, section) => sum + runeLen(section.content_md), 0)
+  const steps = [
+    { id: 'step-viewpoint', label: '核心观点', done: !!work.viewpoint.trim() },
+    { id: 'step-outline', label: '大纲确认', done: !!work.outline_confirmed_at },
+    { id: 'step-cards', label: '卡片清单', done: work.sections.length > 0 },
+    { id: 'cards-images', label: '逐卡配图', done: work.sections.length > 0 && images === work.sections.length },
+    { id: 'submit-check', label: '提交检查', done: work.status !== 'drafting' },
+  ]
+  const doneCount = steps.filter((step) => step.done).length
+  const activeId = work.sections.length > 0 && images < work.sections.length ? 'cards-images' : (!steps[4].done ? 'submit-check' : 'cards-images')
+  const go = (id: string) => {
+    if (id === 'submit-check') {
+      nav(`/works/${work.id}/check`)
+      return
+    }
+    if (id === 'cards-images') {
+      document.getElementById('step-cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      return
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  return (
+    <div className="desktop-editor-layout desktop-editor-no-tools">
+      <aside className="desktop-editor-steps desktop-card-steps" data-testid="desktop-card-steps">
+        <div className="desktop-steps-heading"><span>卡片步骤</span><span className="desktop-steps-count">{doneCount}/{steps.length}</span></div>
+        <ol className="mt-1 space-y-0.5">
+          {steps.map((step) => (
+            <li key={step.id}>
+              <a href={`#${step.id}`} data-done={step.done ? '1' : undefined} data-active={step.id === activeId ? '1' : undefined}
+                onClick={(e) => { e.preventDefault(); go(step.id) }}
+                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] transition',
+                  step.id === activeId ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900')}>
+                {step.done ? <CheckCircle2 className="size-4 text-ink-500" /> : <Circle className={cn('size-4', step.id === activeId ? 'text-ink-400' : 'text-mist-400')} />}
+                <span className="flex-1">{step.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">卡片目录</div>
+        <ol className="mt-1 space-y-0.5">
+          {work.sections.map((section, index) => (
+            <li key={section.id}>
+              <button type="button" onClick={() => document.getElementById(`card-${section.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-[11px] leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
+                <span className="shrink-0 font-mono text-[10px] text-mist-400">{String(index + 1).padStart(2, '0')}</span>
+                <span className="line-clamp-2 min-w-0">{section.heading || `卡 ${index + 1}`}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="desktop-reading-meta text-[11.5px] text-mist-500">
+          <div className="flex items-baseline justify-between gap-2"><span>卡片规格</span><span>{cards.length}/{work.sections.length}</span></div>
+          <div className="flex items-baseline justify-between gap-2"><span>已有配图</span><span>{images}</span></div>
+          <div className="flex items-baseline justify-between gap-2"><span>小红书标题</span><span>{runeLen(work.title)}/20 字</span></div>
+        </div>
+        {!readOnly && <button type="button" className="desktop-next-empty desktop-card-submit" onClick={() => nav(`/works/${work.id}/check`)}>提交检查<ArrowRight className="size-3.5" /></button>}
+      </aside>
+      <div className="desktop-editor-content">
+        <article className="desktop-editor-paper desktop-card-editor-paper space-y-5">
+          <div className="desktop-editor-document-meta">
+            <span className="desktop-paper-format">{platformLabel[work.platform]}·{platformFormatLabel(work.platform, work.content_format)}</span>
+            <span>{work.sections.length} 张卡片<span className="desktop-paper-sep">·</span>{totalChars} 字</span>
+            {work.outline_confirmed_at && <Badge tone="green" className="desktop-paper-ai">H-03 已确认</Badge>}
+          </div>
+          <TitleCard work={work} setWork={setWork} readOnly={readOnly} desktopPresentation coordinator={coordinator} />
+          <ViewpointCard work={work} setWork={setWork} readOnly={readOnly} />
+          <OutlineCard work={work} setWork={setWork} readOnly={readOnly} />
+          <CardEditor />
+        </article>
+      </div>
+    </div>
+  )
+}
+
 export default function Editor() {
   const { work, setWork } = useWork()
   const saveCoordinator = useSaveCoordinator()
   if (work.content_format === 'comic') return <ComicEditor />
-  if (work.content_format === 'card_post') return <WorkSaveProvider value={saveCoordinator}><div className="mx-auto max-w-3xl space-y-4">
-    <ViewpointCard work={work} setWork={setWork} readOnly={work.locked} />
-    <OutlineCard work={work} setWork={setWork} readOnly={work.locked} />
-    <CardEditor />
-  </div></WorkSaveProvider>
+  if (work.content_format === 'card_post') return <WorkSaveProvider value={saveCoordinator}><CardPostEditor work={work} setWork={setWork} coordinator={saveCoordinator} /></WorkSaveProvider>
   return <ArticleEditor key={work.id} coordinator={saveCoordinator} />
 }
 
@@ -800,6 +888,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
     if (e.type === 'sidebar') selectSideTab(e.tab)
     if (e.type === 'comment') setSideTab('comments')
     if (e.type === 'sidebar' || e.type === 'comment') toggleSidebar(true)
+    if (e.type === 'outline') setOutlineOpen(true)
   })
   const onActive = useCallback((id: string, sel: string) => {
     setActiveId(id)
@@ -1033,6 +1122,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
   const active = activeIdx >= 0 ? work.sections[activeIdx] : null
   const showSidebar = sidebar && !focus
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
+  const isBlankStart = !work.outline_confirmed_at && work.sections.length === 0
 
   return (
     <WorkSaveProvider value={coordinator}>
@@ -1071,7 +1161,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             ))}
           </ol>
           {work.sections.length > 0 && <>
-            <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">文稿目录</div>
+            <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">文档目录</div>
             <ol className="mt-1 space-y-0.5">
               {work.sections.map((section, index) => (
                 <li key={section.id}>
@@ -1083,6 +1173,10 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
                 </li>
               ))}
             </ol>
+          </>}
+          {work.sections.length === 0 && <>
+            <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">文档目录</div>
+            <p className="desktop-toc-empty px-2 py-1 text-[10.5px] leading-relaxed text-mist-400">大纲确认后逐段起草</p>
           </>}
           <div className="desktop-editor-properties-nav">
             <button type="button" onClick={() => window.dispatchEvent(new Event('ops:viewpoint-properties'))}>作品属性与关系</button>
@@ -1112,6 +1206,9 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           </div>
           {!readOnly && emptySections.length > 0 && work.outline_confirmed_at && (
             <Button size="sm" variant="secondary" className="desktop-next-empty mt-2.5 w-full" onClick={() => jumpNextEmpty()}>下一段空稿</Button>
+          )}
+          {!readOnly && work.sections.length === 0 && (
+            <Button size="sm" variant="secondary" className="desktop-next-empty mt-2.5 w-full" onClick={() => void addSection()}>下一段空稿<ArrowRight className="size-3.5" /></Button>
           )}
           {allDrafted && (
             <div className="mt-2.5 rounded-lg border border-ink-100 bg-ink-50/60 p-2.5 text-[12px] text-ink-800">
@@ -1144,23 +1241,46 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {!focus && !desktopPresentation && <OrganizeNotesCard work={work} setWork={setWorkStable} readOnly={readOnly} />}
         {!focus && desktopPresentation && <OrganizeNotesCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation />}
         {/* OPT-U02：空稿首屏显式化双模式；观点卡、大纲入口与 H-03 闸门一律保留在下方。 */}
-        {!focus && !readOnly && !work.outline_confirmed_at && work.sections.length === 0 && <QuickDraftModeCard work={work} setWork={setWorkStable} />}
-        <article className={desktopPresentation ? 'desktop-editor-paper space-y-5' : 'contents'}>
+        {!focus && !readOnly && isBlankStart && !desktopPresentation && <QuickDraftModeCard work={work} setWork={setWorkStable} />}
+        <article className={desktopPresentation ? cn('desktop-editor-paper space-y-5', isBlankStart && 'desktop-editor-blank') : 'contents'}>
         {resumedSection !== null && desktopPresentation && <div className="desktop-resume-notice" data-testid="resume-notice">
           <span>已回到上次编辑的第 {resumedSection} 段 · 上次页签：{{ materials: '素材', copilot: '副驾驶', pending: '待核实', readthrough: '通读', polish: '体检', comments: '批注', activity: '动态' }[sideTab] ?? '素材'}</span>
           <button type="button" aria-label="关闭位置提示" onClick={() => setResumedSection(null)}>×</button>
         </div>}
-        {!focus && desktopPresentation && <div className="desktop-editor-document-meta">
+        {!focus && !readOnly && isBlankStart && desktopPresentation && (
+          <div className="desktop-empty-start">
+            <div className="desktop-empty-start-head">
+              <span className="desktop-paper-format">空稿</span>
+              <strong>还没有段落</strong>
+              <span>可先写观点，也可从大纲开始</span>
+            </div>
+            <QuickDraftModeCard work={work} setWork={setWorkStable} />
+          </div>
+        )}
+        {!focus && desktopPresentation && !isBlankStart && <div className="desktop-editor-document-meta">
           <span className="desktop-paper-format">{platformLabel[work.platform]}·{platformFormatLabel(work.platform, work.content_format)}</span>
           <span>第 {work.revision} 版<span className="desktop-paper-sep">·</span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟阅读</span>
-          <Badge tone="green" className="desktop-paper-ai">AI 初稿 · 可编辑</Badge>
+          {!readOnly && <Badge tone="green" className="desktop-paper-ai">AI 初稿 · 可编辑</Badge>}
         </div>}
-        {desktopPresentation && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
+        {desktopPresentation && !isBlankStart && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
+        {desktopPresentation && isBlankStart && (
+          <HumanGate code="H-02" action={!readOnly ? <Button size="sm" variant="secondary" onClick={() => {
+            document.getElementById('step-viewpoint')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            document.querySelector<HTMLTextAreaElement>('[data-testid="viewpoint-input"]')?.focus()
+          }}>写核心观点</Button> : undefined}>
+            观点卡为空时不能生成大纲或起草；可以先把一句话写进下面。
+          </HumanGate>
+        )}
         <ViewpointCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation={desktopPresentation} loadMaterials={materialsOpened && showSidebar && sideTab === 'materials'} hidden={focus} />
-        {desktopPresentation && <DesktopOutlineSummary work={work} onOpen={() => setOutlineOpen(true)} />}
+        {desktopPresentation && <DesktopOutlineSummary work={work} onOpen={() => setOutlineOpen(true)} readOnly={readOnly} />}
+        {desktopPresentation && isBlankStart && (
+          <HumanGate code="H-03" className="desktop-empty-h03" action={!readOnly ? <Button size="sm" variant="human" onClick={() => setOutlineOpen(true)}>去写大纲</Button> : undefined}>
+            确认大纲后才能逐段起稿；确认动作由你完成，系统不会自动替你确认。
+          </HumanGate>
+        )}
         {!desktopPresentation && <OutlineCard work={work} setWork={setWorkStable} readOnly={readOnly} onConfirmed={onOutlineConfirmed} hidden={focus} />}
         <section id="step-sections" className="scroll-mt-24 space-y-4">
-          <div className="desktop-section-heading-row flex flex-wrap items-center gap-2 pt-2">
+          <div className={cn('desktop-section-heading-row flex flex-wrap items-center gap-2 pt-2', desktopPresentation && isBlankStart && 'hidden')}>
             <h2 className="font-display text-[17px] font-bold text-mist-900">正文</h2>
             <span className="text-xs text-mist-400">{drafted}/{work.sections.length} 段已起草 · 没有批量起草</span>
             {!readOnly && emptySections.length > 0 && work.outline_confirmed_at && (
@@ -1170,10 +1290,10 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
               <Button size="sm" variant="ghost" className="ml-auto" icon={<BookOpenCheck className="size-3.5" />} onClick={() => emitEditor({ type: 'sidebar', tab: 'readthrough' })}>全文已起草，去通读</Button>
             )}
           </div>
-          {work.platform === 'wechat_mp' && <RenderSyntaxCheck work={work} setWork={setWorkStable} coordinator={coordinator} />}
-          {!work.outline_confirmed_at ? (
+          {canWrite && work.platform === 'wechat_mp' && <RenderSyntaxCheck work={work} setWork={setWorkStable} coordinator={coordinator} />}
+          {!work.outline_confirmed_at && !(desktopPresentation && isBlankStart) ? (
             <HumanGate code="H-03" action={!readOnly ? <Button size="sm" variant="human" onClick={() => desktopPresentation ? setOutlineOpen(true) : scrollTo('step-outline')}>{work.outline.length ? '去确认大纲' : '去写大纲'}</Button> : undefined}>
-              确认大纲后，这里会按大纲生成段落块，然后你可以逐段起草和修改。
+              {isBlankStart && desktopPresentation ? '确认大纲后才能逐段起稿；确认动作由你完成，系统不会自动替你确认。' : '确认大纲后，这里会按大纲生成段落块，然后你可以逐段起草和修改。'}
             </HumanGate>
           ) : (
             <>
@@ -1213,7 +1333,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           <SelectedSidebar work={work} setWork={setWorkStable} active={active} selectionRef={selection} tab={sideTab} onTab={selectSideTab} onClose={() => toggleSidebar(false)} />
         </aside>
       )}
-      {desktopPresentation && <footer className="desktop-editor-bottom" data-testid="desktop-editor-bottom">
+      {desktopPresentation && canWrite && <footer className="desktop-editor-bottom" data-testid="desktop-editor-bottom">
         <span>{totalChars} 字 · {work.sections.length} 个段落</span>
         <span className="desktop-editor-bottom-meta">
           <SaveStatus store={saveStatus} compact />

@@ -428,7 +428,7 @@ test('Electron 编辑器按 W01 设计断点呈现步骤、文稿与工具栏', 
   await expect(page.getByTestId('desktop-editor-content')).toBeVisible()
   await expect(page.getByTestId('desktop-editor-tools')).toBeHidden()
   await expect(page.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /204px/)
-  await expect(page.getByTestId('desktop-editor-steps')).toContainText('文稿目录')
+  await expect(page.getByTestId('desktop-editor-steps')).toContainText('文档目录')
 
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.getByTestId('desktop-editor-tools')).toBeVisible()
