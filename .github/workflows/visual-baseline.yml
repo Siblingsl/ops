@@ -1,0 +1,67 @@
+name: Visual Baseline Snapshots
+
+# 只用于生成/更新 DV2 十页视觉回归基线的 Linux 快照。
+# 基线一旦提交，日常 CI 的 desktop-e2e 会用同一份快照做门禁；不要在这个工作流里跑其它用例。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ops
+          POSTGRES_PASSWORD: ops_ci
+          POSTGRES_DB: ops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ops -d ops"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: renderer
+    env:
+      OPS_E2E_ADMIN_URL: postgres://ops:ops_ci@127.0.0.1:5432/ops?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.14.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: renderer/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Generate Linux snapshots
+        run: pnpm exec playwright test visual-baseline.spec.ts --project=desktop-renderer --update-snapshots --reporter=line
+      - name: Upload snapshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline-linux
+          path: renderer/e2e/visual-baseline.spec.ts-snapshots/*-linux.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline-failure
+          path: |
+            .playwright-results
+          retention-days: 7
