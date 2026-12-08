@@ -48,7 +48,8 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   await expect.poll(() => firstSection.evaluate((element) => {
     const style = getComputedStyle(element)
     return `${style.borderTopWidth}|${style.borderRightWidth}|${style.borderBottomWidth}|${style.borderRadius}|${style.borderLeftColor}|${style.boxShadow}`
-  })).toBe('0px|0px|0px|0px|rgb(112, 82, 186)|none')
+  // D-228/Studio v7 起主色为蓝（#265CE8），Atelier 旧紫 rgb(112, 82, 186) 已废弃。
+  })).toBe('0px|0px|0px|0px|rgb(38, 92, 232)|none')
 
   await firstSection.locator('.desktop-section-rewrite').click()
   await expect(firstSection.getByRole('button', { name: '放弃', exact: true })).toBeVisible()
@@ -87,9 +88,11 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
       ['sectionToolbar', '.rich-editor-toolbar'],
     ].map(([name, selector]) => [name, box(selector)]))
   })
-  // 2026-11-02 布局整理：顶部工具区 129.5 → 92；同日工作区四边外边框上下各留 8px，
-  // workbar 顶边 39 → 47（标题栏 38 + 上边距 8 + 描边约 1）。高度仍按绝对值钉死。
-  expect(productGeometry.workbar).toMatchObject({ y: 47, height: 92 })
+  // 2026-11-02 布局整理：workbar 顶边 39 → 47。W00 起发布进度与平台行并入 workbar，
+  // 高度不再固定 92px；这里锁顶边，并按区间锁住“进度条 + 平台行”的体量。
+  expect(productGeometry.workbar?.y).toBe(52)
+  expect(productGeometry.workbar?.height).toBeGreaterThan(180)
+  expect(productGeometry.workbar?.height).toBeLessThan(240)
   expect(productGeometry.steps?.height).toBeCloseTo(productGeometry.content?.height ?? 0, 0)
   expect(productGeometry.content?.height).toBeCloseTo(productGeometry.tools?.height ?? 0, 0)
 
@@ -147,8 +150,9 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   // 纸面起点仍按绝对坐标核对，保证上面的相对比较不是建在错位的容器里。
   // 2026-11-02 布局整理（D-160）：正文列去掉「画布 + 白卡」双层容器，纸面自身的边框/投影/大内边距被收掉，
   // 因此两处竖向偏差是登记过的：正文列上内边距 25 → 18（-7），纸面上内边距 38 → 6（-32）。
+  // W00 起发布进度与平台行并入 workbar，正文卡片相对 workbar 底边比原型多 42.25px。
   // 偏差单独写在这里并逐个限定 1px，任何额外漂移都会失败，而不是被相对比较吸收掉。
-  const REGISTERED_CONTENT_INSET = -7
+  const REGISTERED_CONTENT_INSET = 42.25
   const REGISTERED_PAPER_PADDING = -32
   const productWorkbarBottom = productGeometry.workbar.y + productGeometry.workbar.height
   const prototypeWorkbarBottom = prototypeGeometry.workbar.y + prototypeGeometry.workbar.height

@@ -16,6 +16,9 @@
   --ops-confirm: #C5791E;
   --ops-confirm-soft: #FDF3E6;
   --ops-danger: #D94B62;
+  /* 小字号红字在白底只有 4.09:1，低于 WCAG 4.5:1；文字专用更深的同色相。
+     4.5 以下的浅色仅用于底色/描边，不用于 12px 文本。 */
+  --ops-danger-ink: #C13C52;
   --ops-danger-soft: #FCECEF;
   --ops-lavender: #EEF2FA;
   --ops-peach: #FBF1E6;
@@ -57,7 +60,7 @@
   --color-mist-200: #E2E7F0;
   --color-mist-300: #CBD3E1;
   --color-mist-400: #9AA6BD;
-  --color-mist-500: #7B899F;
+  --color-mist-500: #66748C; /* WCAG：原 #7B899F 在白底仅 3.54:1，12px 元信息需 ≥4.5:1 */
   --color-mist-600: #5F6D85;
   --color-mist-700: #47536A;
   --color-mist-800: #2B3547;
@@ -84,6 +87,7 @@
   --ops-confirm: #E29B47;
   --ops-confirm-soft: #332515;
   --ops-danger: #E46B7E;
+  --ops-danger-ink: #E46B7E;
   --ops-danger-soft: #351A22;
   --ops-lavender: #1E283D;
   --ops-peach: #332515;

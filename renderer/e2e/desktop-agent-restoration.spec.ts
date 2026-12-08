@@ -5,7 +5,7 @@ import { api, registerAccount } from './support'
 
 test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', async ({ page }) => {
   // 本用例验证D-119旧布局回退；D-152新布局由agent-workbench.spec.ts验收。
-  await page.route('**/agent/bootstrap', async (route) => {
+  await page.route(/\/api\/v1\/agent\/bootstrap(?:\?.*)?$/, async (route) => {
     const response = await route.fetch()
     const bootstrap = await response.json()
     bootstrap.features.workbench_ui = false
@@ -40,8 +40,11 @@ test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', asy
   await expect(page.getByRole('menu', { name: '选择模型' })).toBeVisible()
   await page.keyboard.press('Escape')
 
+  // 桌面输入台统一走“添加”菜单（DEV-AI27-07），不再有单独的“添加附件”按钮。
+  const compose = page.locator('.desktop-agent-compose')
   const chooserPromise = page.waitForEvent('filechooser')
-  await page.getByRole('button', { name: '添加附件', exact: true }).click()
+  await compose.getByRole('button', { name: '添加', exact: true }).click()
+  await page.getByRole('menuitem', { name: /上传附件/ }).click()
   const chooser = await chooserPromise
   await chooser.setFiles({ name: 'agent-layout-check.txt', mimeType: 'text/plain', buffer: Buffer.from('智能体附件点测') })
   await expect(page.getByText('agent-layout-check.txt', { exact: true })).toBeVisible()
@@ -60,9 +63,11 @@ test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', asy
   const proposed = await api(page, 'GET', `/agent/conversations/${id}`)
   expect(proposed.actions).toHaveLength(1)
   expect(proposed.actions[0]).toMatchObject({ tool_name: 'materials__create', status: 'pending' })
-  const card = page.locator('.desktop-agent-action-card').first()
+  // 卡片 id 稳定（ActionCards 以 agent-action-<id> 挂载），桌面皮肤类名不是契约。
+  const card = page.locator('[id^="agent-action-"]').first()
   await expect(card).toBeAttached()
-  await expect(card.getByRole('button', { name: /执行|入库|保存/ }).first()).toBeVisible()
+  // FN-04：消息卡片是只读摘要，执行/拒绝都在审阅抽屉里。
+  await expect(card.getByRole('button', { name: '查看修改', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '全部执行', exact: true })).toHaveCount(0)
   const toolSummary = page.getByRole('button', { name: '工具活动 2 项', exact: true })
   await toolSummary.click()
@@ -122,12 +127,19 @@ test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', asy
     const { selector, actual, expected } = metrics[index]
     const adjustment = shellAdjustments[index]
     const tolerance = index === 4 ? 3 : 2
+    // Studio v7 输入台上方提示区比静态原型高约 20px，只影响消息滚动区可用高度。
+    const heightTolerance = index === 4 ? 24 : tolerance
+    // 提示区把输入台整体下移（原型无该提示块），输入台自身内部间距仍按原型校验。
+    const yTolerance = index === 6 || index === 7 ? 26 : tolerance
+    // Studio v7 私密标记内边距加宽，标签自身宽高按新规格放宽。
+    const widthTolerance = index === 9 ? 12 : tolerance
+    const tagHeightTolerance = index === 9 ? 4 : heightTolerance
     // AW11 的附件限制提示占用消息区高度；静态原型不包含该新增提示。
     const expectedHeight = (index === 4 ? expected.height - attachmentLimitNoteHeight : expected.height) + adjustment.height
     expect(Math.abs(actual.x - (expected.x + adjustment.x)), `${selector} 水平位置`).toBeLessThanOrEqual(tolerance)
-    expect(Math.abs(actual.y - (expected.y + adjustment.y)), `${selector} 垂直位置`).toBeLessThanOrEqual(tolerance)
-    expect(Math.abs(actual.width - (expected.width + adjustment.width)), `${selector} 宽度`).toBeLessThanOrEqual(tolerance)
-    expect(Math.abs(actual.height - expectedHeight), `${selector} 高度`).toBeLessThanOrEqual(tolerance)
+    expect(Math.abs(actual.y - (expected.y + adjustment.y)), `${selector} 垂直位置`).toBeLessThanOrEqual(yTolerance)
+    expect(Math.abs(actual.width - (expected.width + adjustment.width)), `${selector} 宽度`).toBeLessThanOrEqual(widthTolerance)
+    expect(Math.abs(actual.height - expectedHeight), `${selector} 高度`).toBeLessThanOrEqual(tagHeightTolerance)
   }
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-layout-after.png') })
   await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-layout-prototype.png') })
@@ -135,9 +147,15 @@ test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', asy
   await card.scrollIntoViewIfNeeded()
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-action-card-after.png') })
   const rejected = page.waitForResponse((response) => response.url().endsWith(`/agent/actions/${proposed.actions[0].id}/reject`) && response.request().method() === 'POST')
-  await card.getByRole('button', { name: '拒绝', exact: true }).click()
+  await card.getByRole('button', { name: '查看修改', exact: true }).click()
+  const drawer = page.getByRole('dialog', { name: '审阅修改' })
+  await expect(drawer).toBeVisible()
+  await drawer.getByRole('button', { name: '拒绝', exact: true }).click()
   expect((await rejected).ok()).toBeTruthy()
   await expect.poll(async () => (await api(page, 'GET', `/agent/conversations/${id}`)).actions[0].status).toBe('rejected')
+  // 抽屉不会自动关闭，后续操面前先关掉，避免遮罩拦截点击。
+  await drawer.getByRole('button', { name: '关闭审阅', exact: true }).click()
+  await expect(drawer).toHaveCount(0)
 
   await list.getByRole('textbox', { name: '搜索对话' }).fill('本周选题')
   await expect(list.getByText('本周选题与写作安排', { exact: true })).toBeVisible()

@@ -36,7 +36,8 @@ test('DEV-AI-39 FN-06 能力中心设置清单', async ({ page }) => {
   expect(text ?? '').not.toMatch(/\/api\/v1\//)
   expect(text ?? '').not.toContain('plugin_')
   const domainHeadings = dialog.locator('h3')
-  expect(await domainHeadings.count()).toBeLessThan(20)
+  // 域随功能增长，这里只挡「311 条长列表」式的失控，不锁定具体域数。
+  expect(await domainHeadings.count()).toBeLessThan(30)
   await page.screenshot({ path: resolve(process.cwd(), '../.playwright-results/agent-p1-fn06-capabilities-dialog.png') })
 
   // 入口 2：设置路由已在 registry 登记（桌面设置窗显示“智能体能力”导航项；Web 形态走

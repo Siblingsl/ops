@@ -106,7 +106,7 @@
   border-radius: 4px;
   background: transparent;
   padding: 0 6px;
-  color: var(--ops-danger);
+  color: var(--ops-danger-ink);
   cursor: pointer;
   font: inherit;
   font-size: 12px;

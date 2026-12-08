@@ -12,16 +12,20 @@ test('DEV-CX13-F 桌面回复标准版本与归档语义', async ({ page }) => {
   await expect(panel.getByText('还没有标准版本')).toBeVisible()
 
   // v1 即时生效；v2 未来生效不提前应用。
+  // 生效日期必须动态计算：写死「2026-12-01」会在真实时间走过该日期后变成已生效。
+  const future = new Date()
+  future.setMonth(future.getMonth() + 1)
+  const futureDate = `${future.getFullYear()}-${String(future.getMonth() + 1).padStart(2, '0')}-01`
   await panel.getByLabel('定位说明').fill('只写真实经历，少用反问')
   await panel.getByLabel('文本建议').fill('开头先给结论\n每段配一个可复现的小例子')
   await panel.getByLabel('生效日期').fill('2026-01-01')
   await panel.getByRole('button', { name: '保存为新版本' }).click()
   await expect(panel.getByTestId('standards-effective')).toContainText('当前生效 v1')
   await panel.getByLabel('定位说明').fill('下月启用的新口径')
-  await panel.getByLabel('生效日期').fill('2026-12-01')
+  await panel.getByLabel('生效日期').fill(futureDate)
   await panel.getByRole('button', { name: '保存为新版本' }).click()
   await expect(panel.getByTestId('standard-version-item')).toHaveCount(2)
-  // 今天在 2026-12-01 之前：当前生效仍是 v1（未来版不提前应用）。
+  // 未来日期未到：当前生效仍是 v1（未来版不提前应用）。
   await expect(panel.getByTestId('standards-effective')).toContainText('当前生效 v1')
 
   // 归档 v1：列表消失，但历史/生效解析仍可读（服务端断言）。

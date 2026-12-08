@@ -138,7 +138,6 @@ test('D-126 全部配置分类、搜索、工具分流与窄窗主题', async ({
     ['服务器模型', '每日 token 上限'], ['智能体设置', '允许成员自选模型'],
     ['AI 用量与成本', '保存每日上限'], ['敏感词库', '添加自定义词'],
     ['热点来源', '添加 RSS'], ['每日推荐设置', '保存默认设置'],
-    ['数据导出', '选择范围'],
     ['客户端连接', '本机设置正在加载…'], ['本机 AI 配置', '本机设置正在加载…'],
     ['账号与设备', '本机设置正在加载…'], ['诊断与关于', '本机设置正在加载…'],
   ]) {
@@ -179,7 +178,7 @@ test('D-126 全部配置分类、搜索、工具分流与窄窗主题', async ({
   await settings.screenshot({ path: '../output/playwright/d126-settings-light.png', animations: 'disabled' })
   for (const [width, height] of [[1440, 900], [960, 640], [740, 640]]) {
     await page.setViewportSize({ width, height })
-    for (const name of ['偏好设置', '登录与安全', '平台账号与凭证', '成员与邀请', '服务器模型', '智能体设置', 'AI 用量与成本', '敏感词库', '热点来源', '每日推荐设置', '数据导出', '客户端连接', '本机 AI 配置', '账号与设备', '诊断与关于']) {
+    for (const name of ['偏好设置', '登录与安全', '平台账号与凭证', '成员与邀请', '服务器模型', '智能体设置', 'AI 用量与成本', '敏感词库', '热点来源', '每日推荐设置', '客户端连接', '本机 AI 配置', '账号与设备', '诊断与关于']) {
       await selectDesktopSetting(page, name)
       await expect(settings.getByRole('heading', { name, exact: true })).toBeVisible()
       const bounds = await settings.boundingBox()
@@ -400,21 +399,23 @@ test('D-126 各类配置实际保存、顶部账号子窗保存保护与原下�
   await settings.getByLabel('订阅地址').fill('https://example.invalid/feed.xml')
   await settings.getByRole('button', { name: '保存来源', exact: true }).click()
   await expect.poll(async () => (await api(page, 'GET', '/hot-sources')).sources.some((source: { name: string }) => source.name === '隔离验收 RSS')).toBe(true)
-  await selectDesktopSetting(page, '数据导出')
+  // D-224 / settings-registry：数据导出是 tool 类入口，渲染在主窗口工具页而非设置窗。
+  await settings.getByRole('button', { name: '关闭设置' }).click()
+  await expect(settings).toHaveCount(0)
+  await page.goto('/settings/export')
+  await expect(page.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
   let challenge = true
   await page.route('**/api/v1/exports', async (route) => {
     if (challenge) { challenge = false; await route.fulfill({ status: 403, json: { error: { code: 'reauth_required', message: '请确认登录密码' } } }) }
     else await route.continue()
   })
   const download = page.waitForEvent('download')
-  await settings.getByRole('button', { name: '导出', exact: true }).click()
+  await page.getByRole('button', { name: '导出', exact: true }).click()
   const reauth = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '确认是你本人', exact: true }) })
   await expect(reauth).toBeVisible()
   await reauth.getByPlaceholder('登录密码').fill('local-e2e-password-123')
   await reauth.getByRole('button', { name: '确认', exact: true }).click()
   expect((await download).suggestedFilename()).toBe('works.csv')
-  await settings.getByRole('button', { name: '关闭设置' }).click()
-  await expect(settings).toHaveCount(0)
   await openDesktopAccountSwitcher(page)
   await page.getByTestId('desktop-context-menu').getByTitle('添加账号').click()
   const add = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '添加平台账号', exact: true }) })

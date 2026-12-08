@@ -216,7 +216,7 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
           <IconButton label={`移除技能请求 ${skill.name}`} className="size-6" onClick={() => v.setSkillRequests((old) => old.filter((item) => item.skill_id !== skill.skill_id || item.work_id !== skill.work_id))}><X className="size-3" /></IconButton>
         </div>)}
       </div>}
-      {v.bootstrapData.features.document_parse && <p className="mx-auto mb-1 max-w-3xl text-xs text-mist-500">PDF / DOCX / CSV ≤20MB；文档≤100页，CSV≤10000行×100列。DOCX分页不可验证时请转PDF。</p>}
+      {v.bootstrapData.features.document_parse && <p className="mx-auto mb-1 max-w-3xl text-xs text-mist-600">PDF / DOCX / CSV ≤20MB；文档≤100页，CSV≤10000行×100列。DOCX分页不可验证时请转PDF。</p>}
 
       <input ref={fileRef} type="file" multiple accept={'image/jpeg,image/png,image/webp,image/gif,.txt,.md' + (v.bootstrapData.features.document_parse ? ',.pdf,.docx,.csv' : '')} className="hidden" onChange={(event) => { if (event.target.files) void addFiles(event.target.files); event.target.value = '' }} />
       {v.desktopPresentation ? <>

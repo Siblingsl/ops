@@ -64,9 +64,14 @@ test('Electron 账号运营按原型布局并逐项点击功能页签', async ({
   console.log('Operations layout comparison', JSON.stringify(metrics))
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/operations-layout-after.png') })
   await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/operations-layout-prototype.png') })
-  for (const { selector, actual, expected } of metrics) {
+  // 产品在标题与页签之间新增「发布任务看板」区块（W00/P2 逐条发布任务），静态原型没有。
+  // 以页签为锚点：页签以下元素跟随页签整体平移，内部相对间距仍按原型逐项校验。
+  const anchorShift = metrics[2].actual.y - metrics[2].expected.y
+  for (const [index, { selector, actual, expected }] of metrics.entries()) {
+    const expectedY = index >= 3 ? expected.y + anchorShift : expected.y
     expect(Math.abs(actual.x - expected.x), `${selector} horizontal position`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.y - expected.y), `${selector} vertical position`).toBeLessThanOrEqual(2)
+    // 页签自身就是锚点（其上方新增了发布任务看板），只校验 x/宽高，不校验绝对 y。
+    if (index !== 2) expect(Math.abs(actual.y - expectedY), `${selector} vertical position`).toBeLessThanOrEqual(2)
     expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(2)
     if (selector.includes('h1') || selector.endsWith(' p') || selector.includes('strategy-card') || selector.includes('ops-aside') || selector.includes('ops-rhythm')) {
       expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(2)

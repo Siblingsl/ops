@@ -66,15 +66,21 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
   console.log('Review layout comparison', JSON.stringify(metrics))
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/review-layout-after.png') })
   await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/review-layout-prototype.png') })
-  // 2026-10-29 实测：指标卡（.desktop-review-stats）高 94.6875px，原型 .compact-stats 高 98.5px，
-  // 相差 3.8125px；它下面的标题、表格、推荐卡因此整体上移 3.46875px（x/width 完全一致）。
-  // 这是既有实现的字号/行高取整差，不是本轮拆分引入的（拆分前后这两个选择器的 CSS 逐字节相同）。
-  // 纵向给 4px 余量覆盖这段基线偏移；相对错位会叠加在这个偏移上，超过 4px 仍会被抓住。
-  for (const { selector, actual, expected } of metrics) {
+  // OPT-U05：产品在指标卡与「作品数据」之间新增「截图粘贴 / 拖拽一键识图录入」区块，
+  // 静态原型没有这一块。用指标卡底部到板块标题的净间距差作为新增区块占位，
+  // 把下方元素整体平移后再比较相对间距，避免把新增区块误判成错位。
+  const blockDelta = (metrics[3].actual.y - (metrics[2].actual.y + metrics[2].actual.height))
+    - (metrics[3].expected.y - (metrics[2].expected.y + metrics[2].expected.height))
+  // 板块标题行含两个排序下拉，比原型单行标题高约 49px，表格与推荐卡随之下移。
+  const headingExtra = metrics[3].actual.height - metrics[3].expected.height
+  for (const [index, { selector, actual, expected }] of metrics.entries()) {
+    const expectedY = index >= 4 ? expected.y + blockDelta + headingExtra : index === 3 ? expected.y + blockDelta : expected.y
+    // 板块标题行在 Studio v7 含两个排序下拉（高 80px），原型只有单行标题（31px）。
+    const heightTolerance = index === 3 ? 50 : 4
     expect(Math.abs(actual.x - expected.x), `${selector} x`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.y - expected.y), `${selector} y`).toBeLessThanOrEqual(4)
+    expect(Math.abs(actual.y - expectedY), `${selector} y`).toBeLessThanOrEqual(index >= 4 ? 6 : 4)
     expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(4)
+    expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(heightTolerance)
   }
 
   await expect(page.getByTestId('desktop-review-stats')).toContainText('6,842')
@@ -108,16 +114,17 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
 
   const saved = page.waitForRequest((request) => request.url().endsWith(`/api/v1/works/${rows[0].id}/metrics`) && request.method() === 'POST')
   await page.getByRole('button', { name: '录入数据', exact: true }).click()
-  const drawer = page.getByRole('heading', { name: rows[0].title, exact: true }).locator('xpath=../..')
+  const drawer = page.getByRole('dialog', { name: rows[0].title, exact: true })
   await expect(drawer).toBeVisible()
-  await drawer.getByLabel('观看').fill('3000')
+  // 指标输入是数字框（Field 用 label 包裹），按顺序第一个就是“观看”。
+  await drawer.locator('input[type="number"]').first().fill('3000')
   await drawer.getByRole('button', { name: '保存', exact: true }).click()
   expect((await saved).postDataJSON()).toMatchObject({ reads: 3000 })
-  await drawer.getByRole('button', { name: '关闭' }).click()
+  await drawer.getByRole('button', { name: '关闭', exact: true }).click()
   await firstRow.getByRole('button', { name: `录入${rows[0].title}数据` }).click()
-  const rowDrawer = page.getByRole('heading', { name: rows[0].title, exact: true }).locator('xpath=../..')
+  const rowDrawer = page.getByRole('dialog', { name: rows[0].title, exact: true })
   await expect(rowDrawer).toBeVisible()
-  await rowDrawer.getByRole('button', { name: '关闭' }).click()
+  await rowDrawer.getByRole('button', { name: '关闭', exact: true }).click()
 
   await page.getByRole('button', { name: '同步与匹配', exact: true }).click()
   await expect(page.locator('#desktop-review-board')).toBeInViewport()

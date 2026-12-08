@@ -32,22 +32,29 @@ test('CF-GATE-03 P6：空 env 时工作台特性按 D-187+D-190+REF41 A6/A7 默�
   // go run 在 Windows 下是双进程树（go.exe + 编译产物），kill 不净；预编译成单二进制再 spawn。
   test.setTimeout(300_000)
   execFileSync('go', ['build', '-o', binary, './cmd/ops-e2e'], { cwd: resolve('../server'), stdio: 'pipe' })
+  // 必须继承 CI 的 OPS_E2E_ADMIN_URL（CI 的 Postgres 暴露在 5432），否则空 env 会退回
+  // 本地开发默认 5440 连不上库，进程在迁移阶段退出、/healthz 永远不通过。
+  // 同时显式剔除 OPS_AGENT_WORKBENCH_FEATURES，保证验证的是默认档位。
+  const inheritedEnv = { ...process.env }
+  delete inheritedEnv.OPS_AGENT_WORKBENCH_FEATURES
+  const stderr: string[] = []
   const proc = spawn(binary, [], {
     env: {
+      ...inheritedEnv,
       ...(process.env.NO_PROXY ? { NO_PROXY: process.env.NO_PROXY } : {}),
       ...(process.env.no_proxy ? { no_proxy: process.env.no_proxy } : {}),
       OPS_E2E_LISTEN: '127.0.0.1:8185',
       OPS_E2E_MOCK_LISTEN: '127.0.0.1:8195',
-      // 故意不设 OPS_AGENT_WORKBENCH_FEATURES：本用例验证的就是默认档位。
     },
-    stdio: 'ignore',
+    stdio: ['ignore', 'ignore', 'pipe'],
   })
+  proc.stderr?.on('data', (chunk) => stderr.push(String(chunk).slice(-4000)))
   try {
     expect(proc.pid, '空 env ops-e2e 进程应已启动').toBeTruthy()
     const context = await browser.newContext()
     try {
       let healthy = false
-      for (let i = 0; i < 150 && !healthy; i++) {
+      for (let i = 0; i < 240 && !healthy; i++) {
         if (proc.exitCode !== null) break
         await new Promise((done) => setTimeout(done, 1000))
         try {
@@ -55,7 +62,7 @@ test('CF-GATE-03 P6：空 env 时工作台特性按 D-187+D-190+REF41 A6/A7 默�
           healthy = res.ok()
         } catch { /* 迁移/启动中，继续等 */ }
       }
-      expect(healthy, '空 env ops-e2e 实例应在预算内通过 /healthz').toBeTruthy()
+      expect(healthy, `空 env ops-e2e 实例应在预算内通过 /healthz（exit=${String(proc.exitCode)} stderr=${stderr.join('')}`).toBeTruthy()
 
       const registered = await context.request.post(`${defaultAPI}/api/v1/auth/register`, {
         data: { username: `gate03d-${Date.now()}`, password: 'local-e2e-password-123' },
