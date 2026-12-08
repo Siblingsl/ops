@@ -171,7 +171,11 @@ test('NW-C5 桌面观点防吞字：外部改写后弹对比，保留我的版�
   await expect(conflict).toBeVisible()
   await expect(conflict).toContainText('另一处保存的观点。')
   await expect(conflict).toContainText('我这一版的观点。')
+  const resolvedSave = page.waitForResponse((response) => response.url().endsWith(`/api/v1/works/${work.id}`) && response.request().method() === 'PATCH' && !!response.request().postDataJSON()?.viewpoint)
   await conflict.getByRole('button', { name: '保留我现在的版本', exact: true }).click()
+  expect((await resolvedSave).status()).toBe(200)
+  // 等冲突面板收起，保证编辑器已用新 revision 更新本地基线，标题回车才不会撞 409。
+  await expect(conflict).toBeHidden()
   await expect.poll(async () => (await api(page, 'GET', `/works/${work.id}`)).viewpoint).toBe('我这一版的观点。')
   const title = page.locator('#step-title input').first()
   await title.fill('回车即保存的标题')

@@ -73,6 +73,9 @@ export default function Agent() {
   // BR-08：最近一次授权租约与接管状态；没有租约时接管按钮禁用，不伪造控制权。
   const [browserGrant, setBrowserGrant] = useState<BrowserGrantView | null>(null); const [browserPaused, setBrowserPaused] = useState(false)
   const [composerTrigger, setComposerTrigger] = useState<ComposerTrigger | null>(null); const [compactDialogOpen, setCompactDialogOpen] = useState(false)
+  // Esc/点外部关闭候选后焦点回到输入台会触发 onSelect 重算触发器，等于立刻又打开；
+  // 只抑制“文本没变的那一次”重算，用户紧接着输入新触发词（如 /）时必须照常打开。
+  const suppressedComposerValueRef = useRef<string | null>(null)
   const [reviewActionID, setReviewActionID] = useState<string | null>(null); const composingRef = useRef(false)
   const [submitting, setSubmitting] = useState(false); const [inputSubmitting, setInputSubmitting] = useState(false)
   const [selectedMode, setSelectedMode] = useState<AgentMode>('execute'); const [selectedModel, setSelectedModel] = useState('')
@@ -746,6 +749,11 @@ ${draft.text}` : draft.text))
   // IX-01/02/03：输入触发器只负责打开候选；选中后删掉触发词，正文不出现 @/$。
   const updateComposerTrigger = (value: string, caret: number) => {
     if (!workbenchUI) return
+    if (suppressedComposerValueRef.current !== null) {
+      const unchanged = suppressedComposerValueRef.current === value
+      suppressedComposerValueRef.current = null
+      if (unchanged) return
+    }
     setComposerTrigger(detectComposerTrigger(value, caret, composingRef.current))
   }
   const focusComposer = (caret?: number) => window.setTimeout(() => {
@@ -970,7 +978,7 @@ ${draft.text}` : draft.text))
     attachments, desktopPresentation, workbenchUI, bootstrapData, conversation, conversationId, visibleRunID, actionExecuting, messages, detail,
     text, setText, inputRef, onInputKeyDown, inputDisabled, canWrite, busy, runInputsEnabled, composerBusy,
     canSendContent, inputSubmitting, accountMismatch, composerTrigger, composingRef, textDraftVersionRef,
-    updateComposerTrigger, setComposerTrigger, focusComposer, selectedAccount, contextRefs, setContextRefs,
+    updateComposerTrigger, setComposerTrigger, suppressComposerTrigger: (value: string) => { suppressedComposerValueRef.current = value }, focusComposer, selectedAccount, contextRefs, setContextRefs,
     pageRefs, setPageRefs, subagentsArmed, setSubagentsArmed, setWorkbenchPanelTab, setWorkbenchPanelOpen,
     skillRequests, setSkillRequests, addContextSelection, addSkillSelection, runComposerCommand,
     setContextPickerOpen, setOperationDirectoryOpen, setTodayOpsOpen, setSkillPickerOpen,

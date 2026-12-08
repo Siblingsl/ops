@@ -58,6 +58,7 @@ export type AgentComposerView = {
   textDraftVersionRef: React.MutableRefObject<number>
   updateComposerTrigger: (value: string, cursor: number) => void
   setComposerTrigger: (value: ComposerTrigger | null) => void
+  suppressComposerTrigger: (value: string) => void
   focusComposer: () => void
   selectedAccount: string
   contextRefs: AgentContextSelection[]
@@ -227,7 +228,7 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
           {v.conversationId && v.bootstrapData.features.voice_realtime === true && <RealtimeVoiceBar conversationId={v.conversationId} enabled onInsert={(voiceText) => { v.setText((old) => old ? `${old}${voiceText}` : voiceText); window.setTimeout(() => v.inputRef.current?.focus(), 0) }} />}
           {v.workbenchUI && v.composerTrigger && !v.inputDisabled && <ComposerCandidates trigger={v.composerTrigger} accountID={v.selectedAccount} contextRefs={v.contextRefs} skillRequests={v.skillRequests}
             onAddContext={v.addContextSelection} onAddSkill={v.addSkillSelection} onCommand={v.runComposerCommand}
-            onClose={() => { v.setComposerTrigger(null); v.focusComposer() }} />}
+            onClose={() => { v.suppressComposerTrigger(v.text); v.setComposerTrigger(null); v.focusComposer() }} />}
           <Textarea ref={v.inputRef} rows={v.workbenchUI ? 3 : 1} aria-label={v.workbenchUI ? '发送消息' : undefined} value={v.text} disabled={v.inputDisabled} onChange={(event) => { v.textDraftVersionRef.current++; v.setText(event.target.value); event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, v.workbenchUI ? 176 : 192)}px`; v.updateComposerTrigger(event.target.value, event.target.selectionStart ?? 0) }}
             onSelect={(event) => v.updateComposerTrigger(event.currentTarget.value, event.currentTarget.selectionStart ?? 0)}
             onCompositionStart={() => { v.composingRef.current = true }}
