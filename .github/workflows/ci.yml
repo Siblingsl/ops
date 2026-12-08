@@ -115,6 +115,14 @@ jobs:
       # 渲染器单测（含 E2E 边界守卫）此前只在本地执行，CI 未覆盖。
       - name: Desktop renderer unit tests
         run: pnpm --dir ../renderer run test:unit
+      # pnpm/action-setup 在仓库根留下的 pnpm.CMD 与 Electron Forge 的
+      # check-system → cross-spawn 解析冲突（会把 pnpm.CMD 的 %~dp0 当成仓库根，
+      # 进而找 pnpm\bin\pnpm.cjs 而不是 pnpm 自身）。Forge 源码提供了
+      # ~/.skip-forge-system-check 官方开关；这里只跳过“git/包管理器版本”探测，
+      # 随后的 build/test/make 仍真实执行。
+      - name: Skip Forge package-manager probe
+        shell: pwsh
+        run: New-Item -ItemType File -Path (Join-Path $HOME '.skip-forge-system-check') -Force | Out-Null
       - name: Build Windows desktop installer
         run: pnpm make
       - name: Verify packaged desktop UI and API origin
