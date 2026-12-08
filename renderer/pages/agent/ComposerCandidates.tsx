@@ -79,14 +79,13 @@ export function ComposerCandidates({
   const choose = (index: number, pin = false) => {
     const item = items[index]
     if (!item) return
-    if (trigger.kind === 'slash') { onCommand(item as AgentCommand); onClose(); return }
+    // 选中后由对应动作自己 clearTriggerToken 关闭并聚焦输入台；不要在这里再走 onClose，
+    // 否则会用选中前的旧文本登记“关闭抑制”，用户再次输入同样内容时浮层会被误吞（IX-02 /new 复现）。
+    if (trigger.kind === 'slash') { onCommand(item as AgentCommand); return }
     if (trigger.kind === 'skill') {
       const skill = item as SkillOption
-      if (!onAddSkill({ skill_id: skill.id, name: skill.name, hint: skill.hint, scope: skill.scope })) {
-        setHint('已选 3 个技能，先移除一个再添加。')
-        return
-      }
-      onClose()
+      if (!onAddSkill({ skill_id: skill.id, name: skill.name, hint: skill.hint, scope: skill.scope })) setHint('已选 3 个技能，先移除一个再添加。')
+      return
       return
     }
     const candidate = item as Candidate
@@ -94,7 +93,7 @@ export function ComposerCandidates({
       setHint(contextRefs.length >= 12 ? '本轮引用最多 12 项，先移除一个。' : '这项资料已经在输入台中。')
       return
     }
-    onClose()
+    return
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
