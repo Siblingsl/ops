@@ -161,9 +161,14 @@ test('登录失效的恢复入口打开平台登录，限流提示要求本人�
   })
   await settings.getByRole('button', { name: '重新核对平台登录', exact: true }).click()
   const intents = await page.evaluate(() => (window as any).__recoveryIntents)
-  // OPT-U04 起第二跳不再开新窗，改为在已开的设置窗内切到「账号与设备」面板。
-  expect(intents).toEqual([`ops-desktop://ui/platform-login/${account.id}/xhs`])
-  await expect(page.getByTestId('desktop-settings-window').getByRole('heading', { name: '账号与设备', exact: true })).toBeVisible()
+  // 两条合法路径：新宿主只有平台登录深链（账号设备在设置窗内切换）；
+  // 旧宿主没有 openPlatformLogin 桥时还要补一条 account-device 深链。
+  expect(intents[0]).toBe(`ops-desktop://ui/platform-login/${account.id}/xhs`)
+  if (intents.length > 1) {
+    expect(intents.slice(1)).toEqual(['ops-desktop://ui/settings/account-device'])
+  } else {
+    await expect(page.getByTestId('desktop-settings-window').getByRole('heading', { name: '账号与设备', exact: true })).toBeVisible()
+  }
   error.code = 'platform_rate_limited'
   await page.goto(`/settings/accounts?id=${account.id}`)
   await expect(page.getByTestId('desktop-settings-window').getByText('读取已停止，请按平台提示核对限制；冷却后由本人确认恢复。')).toBeVisible()
