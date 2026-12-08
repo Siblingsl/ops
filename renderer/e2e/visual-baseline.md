@@ -33,7 +33,7 @@ pnpm exec playwright test visual-baseline.spec.ts --project=desktop-renderer --r
 只有设计稿或已批准的产品变更导致视觉确实需要变化时才更新：
 
 1. 先改代码并在真实桌面形态下人工核对设计稿。
-2. Windows 用 `--update-snapshots` 生成 `-win32`；Linux 通过 `.github/workflows/visual-baseline.yml` 手动触发，下载 `visual-baseline-linux` artifact。
+2. Windows 用 `--update-snapshots` 生成 `-win32`；Linux 通过 `.github/workflows/visual-baseline.yml` 手动触发并勾选 `update=true`，下载 `visual-baseline-linux` artifact；默认 `update=false` 只做校验。
 3. 两套快照一起提交；只提交一套会让另一平台 CI/本机失败。
 4. 不要用 `--update-snapshots` 掩盖非预期漂移；先看 diff 再决定。
 
