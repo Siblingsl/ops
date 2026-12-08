@@ -1966,3 +1966,392 @@ html[data-presentation='ops-creative-desktop'] #root > div > aside a:focus-visib
   html[data-presentation='ops-creative-desktop'] #root > div > aside .desktop-sidebar-bottom { padding-top: 6px; }
 }
 .desktop-rail-tooltip { position: fixed; z-index: 100; transform: translateY(-50%); border-radius: 8px; padding: 6px 10px; background: var(--ops-tooltip-bg); color: var(--ops-tooltip-fg); font-size: 12px; font-weight: 500; line-height: 1.35; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgb(15 23 42 / .2); }
+/* ---------------- W01 Studio v7：编辑器三栏与纸面（v1.4 设计稿） ----------------
+   设计口径：232px 创作栏 / 1fr 纸面 / 332px 作品工具，画布背景、纸面白卡、段落独立卡。
+   旧版扁平化规则保留给 W00 概览；本段仅覆盖编辑器壳层。 */
+html[data-presentation='ops-creative-desktop'] .desktop-editor-layout {
+  grid-template-columns: 232px minmax(0, 1fr) 332px;
+  gap: 18px;
+  padding: 16px 18px 14px;
+  background: var(--ops-canvas);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-layout.desktop-editor-no-tools { grid-template-columns: 232px minmax(0, 1fr); }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-layout.desktop-editor-focus {
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
+  padding-top: 24px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-steps {
+  padding: 2px 0 20px;
+  border-right: 0;
+  background: transparent;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-steps a { min-height: 23px; padding: 1px 6px; border-radius: 6px; font-size: 11.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-steps a > svg { width: 13px; height: 13px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-steps button { padding-block: 1px; font-size: 10.5px; line-height: 1.5; }
+html[data-presentation='ops-creative-desktop'] .desktop-steps-heading { margin: 0 4px 4px; font-size: 11.5px; font-weight: 650; }
+html[data-presentation='ops-creative-desktop'] .desktop-steps-count { font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-steps-group { margin-top: 9px; border-top: 1px solid var(--ops-border); padding-top: 7px; }
+html[data-presentation='ops-creative-desktop'] .desktop-reading-meta {
+  margin-top: 9px;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-reading-meta > div:not(:first-child) { margin-top: 2px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-reading-meta .desktop-remain-list { margin-top: 2px !important; font-size: 10px; line-height: 1.4; }
+html[data-presentation='ops-creative-desktop'] .desktop-reading-meta .desktop-steps-group { border: 0; padding: 0; margin: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-remain-list { border-top: 0; padding-top: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-properties-nav { gap: 1px; margin-top: 8px; padding-top: 7px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-properties-nav button { min-height: 22px; padding-block: 1px; color: var(--ops-muted); font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-properties-nav button:hover { color: var(--ops-text); }
+html[data-presentation='ops-creative-desktop'] .desktop-next-empty { margin-top: 7px; height: 28px; border-radius: 8px; font-size: 11px; }
+@media (max-width: 1280px) {
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:not(.desktop-editor-focus) {
+    grid-template-columns: 214px minmax(0, 1fr) 300px;
+    gap: 14px;
+    padding: 14px;
+  }
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout.desktop-editor-no-tools:not(.desktop-editor-focus) { grid-template-columns: 214px minmax(0, 1fr); }
+}
+@media (max-width: 1120px) {
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:not(.desktop-editor-focus) {
+    grid-template-columns: 204px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:not(.desktop-editor-focus) .desktop-editor-tools { display: none !important; }
+}
+@media (max-width: 940px) {
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:not(.desktop-editor-focus) {
+    display: block;
+    padding: 10px;
+  }
+  html[data-presentation='ops-creative-desktop'] .desktop-editor-layout:not(.desktop-editor-focus) .desktop-editor-steps { display: none !important; }
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-editor-content {
+  padding: 0;
+  background: transparent;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-content > :is(section, article, :not(.desktop-editor-paper)) { max-width: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-content > .desktop-editor-paper {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  align-self: start;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  padding: 16px 22px 22px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-document-meta { margin: 0 0 10px; color: var(--ops-muted); font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-document-meta > span:last-child { margin-left: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title { margin: 0; padding: 0 0 12px; border-bottom: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title > .space-y-4 > .desktop-title-main input:not([type='checkbox']) {
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  color: var(--ops-text);
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.38;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title .desktop-title-main > div:first-child { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title .desktop-title-main > p { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title .desktop-title-generate { display: none; }
+
+/* 核心观点：H-02 蓝底卡，而不是普通正文行 */
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-viewpoint {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 0;
+  border-left: 3px solid var(--ops-primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--ops-accent-soft);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-viewpoint > div:first-child { display: flex; margin: 0 0 4px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-viewpoint > div:first-child h2 { font-family: inherit; font-size: 11px; font-weight: 650; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-viewpoint > div:first-child .badge { height: 18px; font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-viewpoint-line { min-height: 0; margin: 0; align-items: flex-start; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-viewpoint-intro > span { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-viewpoint-intro textarea {
+  min-height: 24px;
+  color: var(--ops-text);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* 段落卡：头 / 正文 / 工具条三层；旧版把这些层压平，设计稿要求恢复 */
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .group\/sec {
+  margin-top: 9px;
+  overflow: hidden;
+  border: 1px solid var(--ops-border) !important;
+  border-radius: 10px !important;
+  background: var(--ops-surface) !important;
+  box-shadow: 0 1px 2px rgb(15 23 42 / .025) !important;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .group\/sec.desktop-active {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 1px solid color-mix(in srgb, var(--ops-accent) 46%, var(--ops-border)) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ops-accent) 16%, transparent), var(--shadow-card) !important;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-accent { display: none !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-heading {
+  display: flex !important;
+  gap: 7px;
+  padding: 5px 10px !important;
+  border-bottom: 1px solid var(--ops-border);
+  background: color-mix(in srgb, var(--ops-subtle) 30%, var(--ops-surface));
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-heading > span:first-child { font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-heading input { height: 20px; font-size: 14px; line-height: 20px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-header-tools { display: flex !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-keypoint { padding: 6px 12px 0 !important; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-body { padding: 8px 12px 7px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-body .ProseMirror,
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-body [contenteditable='true'] { font-size: 13px; line-height: 1.9; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-body .ProseMirror p { margin-block-end: 8px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-footer {
+  display: block !important;
+  padding: 4px 10px !important;
+  border-top: 1px solid var(--ops-border) !important;
+  background: color-mix(in srgb, var(--ops-subtle) 40%, var(--ops-surface));
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-instruction { display: block !important; margin-bottom: 5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-instruction > div:first-child { gap: 5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-instruction input { height: 27px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-instruction select { width: 116px; height: 27px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions { gap: 3px !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions > button,
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions > .desktop-section-more > button { height: 24px !important; min-height: 24px !important; padding-inline: 5px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions .desktop-section-expand,
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions .desktop-section-shorten,
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions .desktop-section-redraft,
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions .desktop-section-voice { display: inline-flex !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions > .ml-auto { order: 0; margin-left: auto; padding-right: 2px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions > .ml-auto .desktop-section-shortcuts { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-reference { margin: 10px 0 0; padding: 8px 10px; font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-images { margin-top: 14px; padding-top: 0; border-top: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-images > h2 { display: none; }
+
+/* 右栏作品工具：从贴边的白面板恢复成独立卡片 */
+html[data-presentation='ops-creative-desktop'] .desktop-editor-tools {
+  overflow: hidden;
+  border: 1px solid var(--ops-border);
+  border-radius: 11px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-tabs { padding: 6px 7px 5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-primary .desktop-sidebar-tab { height: 24px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-secondary .desktop-sidebar-tab { height: 22px; font-size: 10px; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-editor-bottom { padding: 0 18px; }
+
+/* W01 细节：纸面 meta、标题 meta/动作、观点参考、H-03 摘要、正文标题行、排版条、段落工具条 */
+html[data-presentation='ops-creative-desktop'] .desktop-editor-content > .desktop-editor-paper { border: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-paper-format {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent-ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-paper-sep { margin: 0 5px; color: var(--ops-border); }
+html[data-presentation='ops-creative-desktop'] .desktop-paper-ai { margin-left: auto; height: 18px; font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  color: var(--ops-muted);
+  font-size: 10.5px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-title-meta .badge { height: 18px; font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-title-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+html[data-presentation='ops-creative-desktop'] .desktop-title-actions button { height: 27px; font-size: 11px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title .desktop-title-extras { margin-top: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-title .desktop-title-extras > summary { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-rule-preview { margin-top: 8px; padding: 7px 9px; font-size: 10.5px; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-vp-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--ops-muted);
+  font-size: 9.5px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-vp-foot button { color: var(--ops-muted); font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-viewpoint-context { margin-top: 6px; }
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--ops-border);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls > div:first-child { margin: 0; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls > div:first-child > span { font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls > div:first-child button { height: 22px; padding-inline: 4px; font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls > p {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--ops-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls > div:last-child > span {
+  gap: 4px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-ref-controls .badge { display: none; }
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip {
+  margin-top: 7px;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--ops-subtle);
+}
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip > div:first-child { margin-bottom: 5px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip > div:first-child span { font-size: 9.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip > div:last-child > div { border-radius: 5px; padding: 5px 7px; }
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip > div:last-child > div > div:first-child { font-size: 9.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip > div:last-child > div > div:nth-child(2),
+html[data-presentation='ops-creative-desktop'] .desktop-series-strip p { font-size: 10px; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-outline-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 9px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  font-size: 11px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-outline-summary b { color: var(--ops-text); font-size: 11.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-outline-summary .badge { height: 18px; font-size: 9.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-outline-items { display: flex; flex: 1; flex-wrap: wrap; gap: 4px; min-width: 0; }
+html[data-presentation='ops-creative-desktop'] .desktop-outline-items span {
+  max-width: 160px;
+  overflow: hidden;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-outline-summary button { height: 24px; font-size: 10.5px; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-section-heading-row { display: flex; align-items: center; gap: 7px; margin-top: 18px; padding-top: 2px; }
+html[data-presentation='ops-creative-desktop'] .desktop-section-heading-row h2 { margin: 0; font-size: 16px; font-weight: 700; }
+html[data-presentation='ops-creative-desktop'] .desktop-section-heading-row span { color: var(--ops-muted); font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-section-heading-row button { margin-left: auto; height: 25px; font-size: 10.5px; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-render-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-size: 10.5px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-render-check > div:first-child { gap: 8px; }
+html[data-presentation='ops-creative-desktop'] .desktop-render-check > div:first-child button { height: 24px; font-size: 10.5px; }
+html[data-presentation='ops-creative-desktop'] .desktop-render-check > div:first-child span { font-size: 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-render-check .mt-3 { width: 100%; margin-top: 0; }
+
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-footer {
+  display: flex !important;
+  flex-direction: column;
+  gap: 5px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-footer > * { margin-top: 0 !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-actions { order: 1; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .desktop-section-instruction { order: 2; padding-top: 5px; border-top: 1px dashed var(--ops-border); }
+
+html[data-presentation='ops-creative-desktop'] .desktop-paper-build { margin-top: 14px; }
+html[data-presentation='ops-creative-desktop'] .desktop-paper-foot {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ops-border);
+  color: var(--ops-muted);
+  font-size: 10px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-resume-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 7px;
+  padding: 4px 7px;
+  border: 1px solid var(--ops-border);
+  border-radius: 5px;
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-size: 9.5px;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-resume-notice button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ops-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-primary { gap: 1px; padding: 0; background: transparent; }
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-primary .desktop-sidebar-tab { justify-content: flex-start; height: 26px; padding-inline: 6px; }
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-primary .desktop-sidebar-tab[aria-selected='true'] {
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent-ink);
+  font-weight: 650;
+  box-shadow: none;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-secondary .desktop-sidebar-tab { justify-content: flex-start; height: 24px; padding-inline: 6px; }
+html[data-presentation='ops-creative-desktop'] .desktop-sidebar-secondary .desktop-sidebar-tab[aria-selected='true'] { background: var(--ops-accent-soft); color: var(--ops-accent-ink); font-weight: 650; }
+html[data-presentation='ops-creative-desktop'] .w00-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--ops-success-soft);
+  color: var(--ops-success);
+  font-size: 10px;
+  font-weight: 600;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper .rich-editor-toolbar { display: none !important; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-images {
+  margin-top: 14px;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--ops-border) !important;
+  border-radius: 10px !important;
+  background: var(--ops-surface) !important;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.025) !important;
+}
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-images h2 { display: flex !important; margin: 0 0 9px; font-family: inherit; font-size: 13.5px; font-weight: 650; }
+html[data-presentation='ops-creative-desktop'] .desktop-editor-paper #step-images > div:first-child { margin-bottom: 8px; align-items: center; }

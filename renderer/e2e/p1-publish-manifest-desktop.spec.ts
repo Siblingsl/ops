@@ -134,7 +134,7 @@ test('REF41 P1 桌面发布分区：生成 → block → 改稿 → 重新生成
     await api(native, baseURL!, 'PATCH', `/works/${work.id}`, { title: longTitle, cover_asset_id: asset.id, tags: ['测试'] })
     console.log('P1 desktop: work prepared')
 
-    await native.goto(`${baseURL}/works/${work.id}`)
+    await native.goto(`${baseURL}/works/${work.id}/overview`)
     console.log('P1 desktop: work page loaded')
     const panel = native.getByTestId('publish-manifest-panel')
     await expect(panel).toBeVisible({ timeout: 30_000 })
@@ -153,7 +153,7 @@ test('REF41 P1 桌面发布分区：生成 → block → 改稿 → 重新生成
     await native.goto(`${baseURL}/`)
     await api(native, baseURL!, 'PATCH', `/works/${work.id}`, { title: 'P1 桌面短标题' })
     console.log('P1 desktop: title patched')
-    await native.goto(`${baseURL}/works/${work.id}`)
+    await native.goto(`${baseURL}/works/${work.id}/overview`)
     console.log('P1 desktop: reloaded')
     await expect(row.getByTestId('publish-status-xhs')).toHaveText('已过期', { timeout: 30_000 })
     console.log('P1 desktop: stale status')

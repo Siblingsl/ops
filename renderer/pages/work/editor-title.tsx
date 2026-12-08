@@ -63,6 +63,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
   const [historyOpen, setHistoryOpen] = useState(false)
   const [diagnosisUndo, setDiagnosisUndo] = useState<string | null>(null)
   const [localRules, setLocalRules] = useState<TitleRuleResult | null>(null)
+  const [rulePreviewOpen, setRulePreviewOpen] = useState(false)
   const [titleRefs, setTitleRefs] = useState<AIRefs | null>(null)
   const [titleCall, setTitleCall] = useState<string | null>(null)
   const [strong, setStrong] = useState<string[]>([])
@@ -233,6 +234,10 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
     setDiagnosisUndo(title)
     setTitle(candidate)
   }
+  const toggleTitleWorkbench = () => {
+    if (!propertiesOpen && titles.length === 0 && favs.length === 0) { void genTitles(); return }
+    setPropertiesOpen(!propertiesOpen)
+  }
   useEffect(() => {
     const generate = () => { void genTitles() }
     const toggleProperties = () => setPropertiesOpen((open) => !open)
@@ -373,14 +378,25 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
                   if (value !== work.title && !(wx && runeLen(value) > 32)) { titleEdited(value); void save({ title: value }) }
                 }, 0)
               }} className="font-display text-[15px] font-semibold" />
-            {!readOnly && <Button className="desktop-title-generate" icon={<Sparkles className="size-4" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={genTitles}>候选</Button>}
-            {!readOnly && !internalName && <Button variant="secondary" icon={diagnosisBusy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+            {!desktopPresentation && !readOnly && <Button className="desktop-title-generate" icon={<Sparkles className="size-4" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={genTitles}>候选</Button>}
+            {!desktopPresentation && !readOnly && !internalName && <Button variant="secondary" icon={diagnosisBusy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
               disabled={!title.trim() || busy !== null && !diagnosisBusy} onFocus={() => { titleDiagnosisFocus.current = true }}
               onClick={() => void runTitleDiagnosis()}>{diagnosisBusy ? '取消诊断' : '诊断标题'}</Button>}
           </div>
+          {desktopPresentation && <div className="desktop-title-meta">
+            <span>标题 {runeLen(title)}{titleMax > 0 ? `/${titleMax}` : ''}</span>
+            {wx && <span>摘要 {runeLen(summary)}/120</span>}
+            <Badge tone="green">自动保存</Badge>
+          </div>}
+          {desktopPresentation && !readOnly && !internalName && <div className="desktop-title-actions">
+            <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={toggleTitleWorkbench}>标题工作台</Button>
+            <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>诊断历史</Button>
+            <Button size="sm" variant="ghost" disabled={!localRules} onClick={() => setRulePreviewOpen((open) => !open)}>规则预览</Button>
+            {wx && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void genSummary()}>生成摘要</Button>}
+          </div>}
         </Field>
         {readOnly && !internalName && <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>查看历史诊断</Button>}
-        {localRules && !internalName && <div className="rounded-lg border border-mist-200 bg-mist-50/60 px-3 py-2 text-[11.5px] text-mist-500" data-testid="title-rule-preview">
+        {localRules && !internalName && (!desktopPresentation || rulePreviewOpen) && <div className="desktop-rule-preview rounded-lg border border-mist-200 bg-mist-50/60 px-3 py-2 text-[11.5px] text-mist-500" data-testid="title-rule-preview">
           本地规则预览 {localRules.ruleScore}/{localRules.ruleMax}{localRules.coverage === 'partial' ? ' · 部分依据' : ''} · 只按规则计算，不调用 AI
         </div>}
         {titleDiagnosis && <div className="rounded-xl border border-mist-200 bg-white p-3" data-testid="title-diagnosis-report">

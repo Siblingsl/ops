@@ -416,7 +416,7 @@ test('Electron 复盘页显示真实数据汇总，图片库支持按描述搜�
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width + 1)
 })
 
-test('Electron 编辑器按原型断点呈现步骤、文稿与工具栏', async ({ page }) => {
+test('Electron 编辑器按 W01 设计断点呈现步骤、文稿与工具栏', async ({ page }) => {
   const account = await registerAccount(page)
   await enableElectronPresentation(page)
   const workId = await createOutline(page)
@@ -427,12 +427,12 @@ test('Electron 编辑器按原型断点呈现步骤、文稿与工具栏', async
   await expect(page.getByTestId('desktop-editor-steps')).toBeVisible()
   await expect(page.getByTestId('desktop-editor-content')).toBeVisible()
   await expect(page.getByTestId('desktop-editor-tools')).toBeHidden()
-  await expect(page.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /136px/)
+  await expect(page.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /204px/)
   await expect(page.getByTestId('desktop-editor-steps')).toContainText('文稿目录')
 
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.getByTestId('desktop-editor-tools')).toBeVisible()
-  await expect(page.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /^166px .* 274px$/)
+  await expect(page.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /^232px .* 332px$/)
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/19-electron-editor-light.png') })
 })
 
@@ -771,7 +771,7 @@ test('真实 Electron 业务窗按客户端主题与动效呈现', async () => {
     await business.setViewportSize({ width: 1440, height: 900 })
     await expect(business.getByTestId('desktop-editor-steps')).toBeVisible()
     await expect(business.getByTestId('desktop-editor-tools')).toBeVisible()
-    await expect(business.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /^166px .* 274px$/)
+    await expect(business.getByTestId('desktop-editor-layout')).toHaveCSS('grid-template-columns', /^232px .* 332px$/)
     await business.locator('main').evaluate((element) => element.scrollTo(0, 0))
     await business.waitForTimeout(220)
     await business.screenshot({ path: join(screenshotDir, '16-electron-editor-light.png'), animations: 'disabled' })

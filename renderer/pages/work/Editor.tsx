@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm, Dialog, Drawer } from '@/components/dialog'
 import { InboxPanel } from '@/components/inbox-panel'
-import { Badge, Button, Card, cn, Field, HumanGate, Input, Notice, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, Field, HumanGate, Input, Notice, platformFormatLabel, platformLabel, Textarea } from '@/components/ui'
 import { aiError } from '@/lib/ai-error'
 import { ApiError, del, errorMessage, get, patch, post, put, rawRequest, stream } from '@/lib/api'
 import { runeLen } from '@/lib/format'
@@ -132,10 +132,10 @@ function RenderSyntaxCheck({ work, setWork, coordinator }: { work: Work; setWork
       })}
     </div>
   )
-  return <div className="w-full rounded-xl border border-mist-200 bg-mist-50/60 p-3">
+  return <div className="desktop-render-check w-full rounded-xl border border-mist-200 bg-mist-50/60 p-3">
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="sm" variant="secondary" loading={busy} disabled={busy} onClick={() => void run()}>检查排版语法</Button>
-      <span className="text-xs text-mist-500">检查已保存的公众号正文；不会修改作品。</span>
+      <Button size="sm" variant="secondary" loading={busy} disabled={busy} onClick={() => void run()}>运行排版检查</Button>
+      <span className="text-xs text-mist-500">检查已保存的公众号正文，不会修改作品。</span>
     </div>
     {error && <Notice tone="red" className="mt-3">{error}</Notice>}
     {report && <div className="mt-3 space-y-3">
@@ -168,7 +168,7 @@ function SeriesStrip({ sc }: { sc: SeriesContext }) {
     </div>
   )
   return (
-    <div className="mt-3 rounded-xl border border-mist-200 p-3">
+    <div className="desktop-series-strip mt-3 rounded-xl border border-mist-200 p-3">
       <div className="mb-2 flex items-center gap-2 text-[12.5px] text-mist-600">
         <Layers className="size-3.5 text-ink-500" />系列「{sc.name}」{sc.position > 0 && <span className="text-mist-400">第 {sc.position} / {sc.total} 篇</span>}
         <span className="ml-auto text-[11.5px] text-mist-400">起草时会参考上下篇观点，避免重复</span>
@@ -335,20 +335,27 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
         <Badge tone="gamboge">H-02 必须由你来写</Badge>
       </div>
       {desktopPresentation ? (
-        <div className="desktop-viewpoint-line">
-          <div className="desktop-viewpoint-intro">
-            <span>核心观点：</span>
-            <Textarea rows={1} value={text} disabled={readOnly} onChange={(e) => { setText(e.target.value); textRef.current = e.target.value; dirty.current = true }} onBlur={saveWithToast}
-              placeholder={work.topic_angle
-                ? `选题角度：${work.topic_angle}\n——这只是提示，请用你自己的话写下观点。`
-                : '用一两句话写下你自己的观点。AI 会围绕它组织大纲，不会替你决定立场。'}
-              className="font-display text-[16px] leading-relaxed" />
+        <>
+          <div className="desktop-viewpoint-line">
+            <div className="desktop-viewpoint-intro">
+              <span>核心观点：</span>
+              <Textarea rows={1} value={text} disabled={readOnly} onChange={(e) => { setText(e.target.value); textRef.current = e.target.value; dirty.current = true }} onBlur={saveWithToast}
+                placeholder={work.topic_angle
+                  ? `选题角度：${work.topic_angle}\n——这只是提示，请用你自己的话写下观点。`
+                  : '用一两句话写下你自己的观点。AI 会围绕它组织大纲，不会替你决定立场。'}
+                className="font-display text-[16px] leading-relaxed" />
+            </div>
           </div>
-          <details className="desktop-viewpoint-extra" open={propertiesOpen} onToggle={(e) => setPropertiesOpen(e.currentTarget.open)}>
-            <summary>作品属性与关系</summary>
-            <div>{seriesCtx.data && <SeriesStrip sc={seriesCtx.data} />}{referenceControls}</div>
-          </details>
-        </div>
+          <div className="desktop-vp-foot"><span>800ms 自动保存 · 观点冲突由你选择保留哪版</span>{!readOnly && <button type="button" onClick={saveWithToast}>立即保存</button>}</div>
+          <div className="desktop-viewpoint-context">
+            {seriesCtx.data && <SeriesStrip sc={seriesCtx.data} />}
+            <div className="desktop-ref-controls">{referenceControls}</div>
+          </div>
+          <Dialog open={propertiesOpen} onClose={() => setPropertiesOpen(false)} title="作品属性与关系" desc="系列上下文与参考素材会作为 AI 的事实来源；不会自动写入正文。" width="max-w-2xl">
+                               <div className="space-y-4">{seriesCtx.data && <SeriesStrip sc={seriesCtx.data} />}{referenceControls}</div>
+
+          </Dialog>
+        </>
       ) : (
         <>
           <div>
@@ -407,6 +414,23 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
 }
 
 // ---------- 口述 / 要点扩写 ----------
+
+function DesktopOutlineSummary({ work, onOpen }: { work: Work; onOpen: () => void }) {
+  const confirmed = Boolean(work.outline_confirmed_at)
+  return (
+    <div id="step-outline" className="desktop-outline-summary scroll-mt-24" data-testid="outline-summary">
+      <b className="inline-flex items-center gap-1.5"><Layers className="size-3.5" />大纲</b>
+      <Badge tone={confirmed ? 'green' : 'gamboge'}>{confirmed ? '已确认 H-03' : '待确认 H-03'}</Badge>
+      <div className="desktop-outline-items">
+        {work.outline.slice(0, 5).map((item, index) => (
+          <span key={`${index}-${item.heading}`}>{index + 1}. {item.heading || `第 ${index + 1} 段`}</span>
+        ))}
+        {work.outline.length === 0 && <span>还没有大纲，先写观点再搭结构</span>}
+      </div>
+      <Button size="sm" variant="secondary" onClick={onOpen}>{confirmed ? '修改大纲' : '写大纲并确认'}</Button>
+    </div>
+  )
+}
 
 function OrganizeNotesCard({ work, setWork, readOnly, desktopPresentation = false }: { work: Work; setWork: (w: Work) => void; readOnly: boolean; desktopPresentation?: boolean }) {
   const [open, setOpen] = useState(false)
@@ -1064,25 +1088,30 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             <button type="button" onClick={() => window.dispatchEvent(new Event('ops:viewpoint-properties'))}>作品属性与关系</button>
             <button type="button" onClick={() => window.dispatchEvent(new Event('ops:title-properties'))}>标题、摘要与配图</button>
           </div>
-          <div className="desktop-steps-group text-[11.5px] text-mist-500">
-            {/* 字数已经在编辑器底部条常驻显示，这里不再重复；左栏只说「读完要多久」和「离目标还差多少」。 */}
+          <div className="desktop-steps-group desktop-reading-meta text-[11.5px] text-mist-500">
+            {/* 字数已经在编辑器底部条常驻显示，这里只说「读完要多久」和「离目标还差多少」。 */}
             <div className="flex items-baseline justify-between gap-2">
-              <span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟读完</span>
-              {target > 0 && <span>{totalChars} / 目标 {target} 字</span>}
+              <span>阅读时长</span>
+              <span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟</span>
             </div>
+            {target > 0 && <div className="mt-1 flex items-baseline justify-between gap-2">
+              <span>目标字数</span>
+              <span>{totalChars} / {target}</span>
+            </div>}
             {target > 0 && (
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-mist-100">
                 <div className={cn('h-full rounded-full transition-all', totalChars >= target ? 'bg-ink-500' : 'bg-gamboge-400')} style={{ width: `${Math.min(100, (totalChars / target) * 100)}%` }} />
               </div>
             )}
+            {target > 0 && <div className="mt-1 text-[10.5px]">剩余约 {Math.max(0, target - totalChars)} 字</div>}
+            {remainHints.length > 0 && (
+              <ul className="desktop-remain-list mt-1.5 space-y-1 text-[10.5px] leading-relaxed text-mist-500">
+                {remainHints.map((h) => <li key={h}>· {h}</li>)}
+              </ul>
+            )}
           </div>
-          {remainHints.length > 0 && (
-            <ul className="desktop-steps-group space-y-1 text-[11.5px] leading-relaxed text-mist-500">
-              {remainHints.map((h) => <li key={h}>· {h}</li>)}
-            </ul>
-          )}
           {!readOnly && emptySections.length > 0 && work.outline_confirmed_at && (
-            <Button size="sm" variant="secondary" className="mt-2.5 w-full" onClick={() => jumpNextEmpty()}>下一段空稿</Button>
+            <Button size="sm" variant="secondary" className="desktop-next-empty mt-2.5 w-full" onClick={() => jumpNextEmpty()}>下一段空稿</Button>
           )}
           {allDrafted && (
             <div className="mt-2.5 rounded-lg border border-ink-100 bg-ink-50/60 p-2.5 text-[12px] text-ink-800">
@@ -1098,7 +1127,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
 
       <div className={cn('min-w-0 flex-1 space-y-5', desktopPresentation && 'desktop-editor-content')}
         data-testid={desktopPresentation ? 'desktop-editor-content' : undefined}>
-        {resumedSection !== null && <Notice tone="ink" className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 shadow-pop"><div className="flex items-center gap-3">
+        {resumedSection !== null && !desktopPresentation && <Notice tone="ink" className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 shadow-pop"><div className="flex items-center gap-3">
           <span>已回到上次编辑的第 {resumedSection} 段</span>
           <Button size="sm" variant="ghost" className="ml-auto" aria-label="关闭位置提示" onClick={() => setResumedSection(null)} icon={<X className="size-3.5" />} />
         </div></Notice>}
@@ -1117,17 +1146,23 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {/* OPT-U02：空稿首屏显式化双模式；观点卡、大纲入口与 H-03 闸门一律保留在下方。 */}
         {!focus && !readOnly && !work.outline_confirmed_at && work.sections.length === 0 && <QuickDraftModeCard work={work} setWork={setWorkStable} />}
         <article className={desktopPresentation ? 'desktop-editor-paper space-y-5' : 'contents'}>
+        {resumedSection !== null && desktopPresentation && <div className="desktop-resume-notice" data-testid="resume-notice">
+          <span>已回到上次编辑的第 {resumedSection} 段 · 上次页签：{{ materials: '素材', copilot: '副驾驶', pending: '待核实', readthrough: '通读', polish: '体检', comments: '批注', activity: '动态' }[sideTab] ?? '素材'}</span>
+          <button type="button" aria-label="关闭位置提示" onClick={() => setResumedSection(null)}>×</button>
+        </div>}
         {!focus && desktopPresentation && <div className="desktop-editor-document-meta">
-          <span>{work.account_name}</span><span>/</span><span>{work.tags[0] ?? '创作正文'}</span>
-          <Badge tone="ink">{work.sections.some((section) => section.content_md.trim()) ? 'AI 草稿 · 可编辑' : '创作中 · 可编辑'}</Badge>
+          <span className="desktop-paper-format">{platformLabel[work.platform]}·{platformFormatLabel(work.platform, work.content_format)}</span>
+          <span>第 {work.revision} 版<span className="desktop-paper-sep">·</span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟阅读</span>
+          <Badge tone="green" className="desktop-paper-ai">AI 初稿 · 可编辑</Badge>
         </div>}
         {desktopPresentation && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
         <ViewpointCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation={desktopPresentation} loadMaterials={materialsOpened && showSidebar && sideTab === 'materials'} hidden={focus} />
+        {desktopPresentation && <DesktopOutlineSummary work={work} onOpen={() => setOutlineOpen(true)} />}
         {!desktopPresentation && <OutlineCard work={work} setWork={setWorkStable} readOnly={readOnly} onConfirmed={onOutlineConfirmed} hidden={focus} />}
         <section id="step-sections" className="scroll-mt-24 space-y-4">
-          <div className="flex flex-wrap items-center gap-2 pt-2">
+          <div className="desktop-section-heading-row flex flex-wrap items-center gap-2 pt-2">
             <h2 className="font-display text-[17px] font-bold text-mist-900">正文</h2>
-            <span className="text-xs text-mist-400">每一段单独起草，没有「全部起草」</span>
+            <span className="text-xs text-mist-400">{drafted}/{work.sections.length} 段已起草 · 没有批量起草</span>
             {!readOnly && emptySections.length > 0 && work.outline_confirmed_at && (
               <Button size="sm" variant="ghost" className="ml-auto" onClick={() => jumpNextEmpty()}>跳到下一段空稿（{emptySections.length}）</Button>
             )}
@@ -1165,8 +1200,10 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {!desktopPresentation && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} hidden={focus} coordinator={coordinator} />}
         <ImagesCard work={work} setWork={setWorkStable} readOnly={readOnly} upload={upload} hidden={focus} />
         {work.platform === 'xhs' && <VisualPlanPanel work={work} canWrite={!readOnly} />}
+        {work.platform === 'wechat_mp' && desktopPresentation && <div className="desktop-paper-build"><BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} /></div>}
+        {desktopPresentation && <div className="desktop-paper-foot">作品末页 · 每个段落独立保存 · 上次保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</div>}
         </article>
-        {work.platform === 'wechat_mp' && <BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} />}
+        {work.platform === 'wechat_mp' && !desktopPresentation && <BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} />}
         {work.locked && <Notice tone="gray">作品已发布，当前为只读模式。</Notice>}
       </div>
 

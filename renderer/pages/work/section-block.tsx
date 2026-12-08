@@ -23,7 +23,7 @@ import { AIConflictPanel, type AIConflict, SaveToMaterial, SectionConflictDialog
 import { useSectionSave } from './use-section-save'
 import { useSectionUndo } from './use-section-undo'
 
-const originMeta = { ai: { label: 'AI 生成', tone: 'ink' as const }, human: { label: '手写', tone: 'gray' as const }, mixed: { label: 'AI + 人工修改', tone: 'blue' as const } }
+const originMeta = { ai: { label: 'AI 初稿', tone: 'ink' as const }, human: { label: '人工', tone: 'gray' as const }, mixed: { label: '人工 + AI 整理', tone: 'blue' as const } }
 
 const toneChips = ['更口语', '更严谨', '少用比喻', '加过渡句'] as const
 
@@ -567,7 +567,7 @@ export const SectionBlock = memo(function SectionBlock({
   return (
     <div id={`sec-${section.id}`} onFocus={reportActive} onMouseUp={reportActive} onKeyUp={reportActive}
       className={cn('group/sec relative scroll-mt-24 rounded-xl border border-mist-200/80 bg-white shadow-card transition focus-within:border-ink-200 focus-within:shadow-pop', dim && 'focus-dim', readOnly && 'read-only', desktopPresentation && active && 'desktop-active')}>
-      <div className={cn('absolute bottom-3 left-0 top-3 w-[3px] rounded-r', origin === 'ai' ? 'bg-ink-300' : origin === 'mixed' ? 'bg-sky-300' : 'bg-mist-200')} />
+      <div className={cn('desktop-section-accent absolute bottom-3 left-0 top-3 w-[3px] rounded-r', origin === 'ai' ? 'bg-ink-300' : origin === 'mixed' ? 'bg-sky-300' : 'bg-mist-200')} />
       <div className="desktop-section-heading flex items-center gap-2 border-b border-mist-100 px-4 py-2.5 sm:px-5">
         <span className="font-mono text-xs text-mist-400">{String(index + 1).padStart(2, '0')}</span>
         {xhs ? (
@@ -597,8 +597,8 @@ export const SectionBlock = memo(function SectionBlock({
           )}
         </div>
       </div>
-      {section.key_point && !xhs && <div className="px-4 pt-2.5 text-[12.5px] text-mist-400 sm:px-5">要点：{section.key_point}</div>}
-      <div className="px-4 py-3 sm:px-5">
+      {section.key_point && !xhs && <div className="desktop-section-keypoint px-4 pt-2.5 text-[12.5px] text-mist-400 sm:px-5">要点：{section.key_point}</div>}
+      <div className="desktop-section-body px-4 py-3 sm:px-5">
         {selfCheck && selfCheck.sectionId === section.id && !readOnly && (
           <Notice tone="ink" className="mb-3">
             <span>
@@ -712,7 +712,7 @@ export const SectionBlock = memo(function SectionBlock({
       </div>
       {!readOnly && (
         <div className="desktop-section-footer space-y-2 border-t border-mist-100 px-3 py-2">
-          {!busy && (
+          {!busy && (!desktopPresentation || active) && (
             <div className="desktop-section-instruction space-y-1.5">
               <div className="flex gap-1.5">
                 <input
@@ -794,8 +794,10 @@ export const SectionBlock = memo(function SectionBlock({
             <div className="ml-auto flex items-center gap-2 pr-2 text-xs text-mist-400">
               {pending.length > 0 && <button type="button" className="pending-mark cursor-pointer font-medium" onClick={() => setPendingOpen(pending[0])}>{pending.length} 处待核实</button>}
               {wordHits.length > 0 && <button type="button" className="cursor-pointer font-medium text-danger hover:underline" onClick={() => setShowHits((v) => !v)}>{wordHits.length} 处提示</button>}
-              <span className="hidden sm:inline">{prefs.ghost_text ? `${prefs.ghost_key} 续写 · ` : ''}Ctrl/⌘+Enter 起草</span>
-              <span>{runeLen(content.current)} 字</span>
+              {desktopPresentation ? <span>{runeLen(content.current)} 字 · 已保存</span> : <>
+                <span className="hidden sm:inline">{prefs.ghost_text ? `${prefs.ghost_key} 续写 · ` : ''}Ctrl/⌘+Enter 起草</span>
+                <span>{runeLen(content.current)} 字</span>
+              </>}
             </div>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { test, expect, type Page } from '@playwright/test'
-import { alignPrototypeToDesktopShell, api, createOutline, registerAccount } from './support'
+import { api, createOutline, registerAccount } from './support'
 
 async function enableElectronPresentation(page: Page) {
   await page.addInitScript(() => {
@@ -11,7 +10,7 @@ async function enableElectronPresentation(page: Page) {
   })
 }
 
-test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
+test('W01 编辑器逐项复核并对齐设计稿', async ({ page }) => {
   test.setTimeout(120_000)
   const account = await registerAccount(page, '长图文', 'wechat_mp')
   await enableElectronPresentation(page)
@@ -47,9 +46,9 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   await expect(firstSection).toHaveClass(/desktop-active/)
   await expect.poll(() => firstSection.evaluate((element) => {
     const style = getComputedStyle(element)
-    return `${style.borderTopWidth}|${style.borderRightWidth}|${style.borderBottomWidth}|${style.borderRadius}|${style.borderLeftColor}|${style.boxShadow}`
-  // D-228/Studio v7 起主色为蓝（#265CE8），Atelier 旧紫 rgb(112, 82, 186) 已废弃。
-  })).toBe('0px|0px|0px|0px|rgb(38, 92, 232)|none')
+    return `${style.borderTopWidth}|${style.borderRadius}|${style.borderTopStyle}`
+  // W01 v1.4：段落卡恢复 1px 边框与 10px 圆角，不再沿用 2026-10-16 的扁平样式。
+  })).toBe('1px|10px|solid')
 
   await firstSection.locator('.desktop-section-rewrite').click()
   await expect(firstSection.getByRole('button', { name: '放弃', exact: true })).toBeVisible()
@@ -96,108 +95,72 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   expect(productGeometry.steps?.height).toBeCloseTo(productGeometry.content?.height ?? 0, 0)
   expect(productGeometry.content?.height).toBeCloseTo(productGeometry.tools?.height ?? 0, 0)
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  const prototypeFile = pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href
-  await prototype.goto(prototypeFile)
-  await prototype.locator('[data-nav="editor"]').first().click()
-  await expect(prototype.locator('.editor-grid')).toBeVisible()
-  await prototype.waitForTimeout(300)
-  await alignPrototypeToDesktopShell(prototype)
-  await prototype.screenshot({ path: resolve(screenshotDir, 'editor-layout-prototype.png'), fullPage: false })
-  const prototypeGeometry = await prototype.evaluate(() => {
+  // W01 v1.4 设计锁：232px 创作栏 / 1fr 纸面 / 332px 作品工具，纸面白卡 12px 圆角，
+  // 段落独立卡（头/正文/工具条），标题 meta+动作行，大纲摘要。旧版扁平纸面的原型对照已退役。
+  const w01 = await page.evaluate(() => {
     const box = (selector: string) => {
       const element = document.querySelector(selector)
       if (!element) return null
       const { x, y, width, height } = element.getBoundingClientRect()
       return { x, y, width, height }
     }
-    return Object.fromEntries([
-      ['workbar', '.workbar'], ['layout', '.editor-grid'], ['steps', '.outline'],
-      ['content', '.editor-scroll'], ['paper', '.paper'], ['tools', '.context-tools'],
-      ['title', '.paper h1'], ['viewpoint', '.paper .intro'], ['sectionHeading', '#section-0 h2'],
-      ['section', '#section-0'], ['sectionToolbar', '#section-0 .editor-format'],
-      ['paragraph', '#section-0 .editable p:first-child'], ['sectionLastParagraph', '#section-0 .editable p:last-child'],
-      ['sectionActions', '#section-0 .section-tools'], ['sectionReference', '#section-0 .reference-line'],
-    ].map(([name, selector]) => [name, box(selector)]))
+    const style = (selector: string) => {
+      const element = document.querySelector(selector)
+      return element ? getComputedStyle(element) : null
+    }
+    const section = document.querySelector('.desktop-editor-paper .group\\/sec')
+    const sectionStyle = section ? getComputedStyle(section) : null
+    const header = section?.querySelector('.desktop-section-heading')
+    const footer = section?.querySelector('.desktop-section-footer')
+    const body = section?.querySelector('.desktop-section-body .ProseMirror')
+    return {
+      steps: box('.desktop-editor-steps'), tools: box('.desktop-editor-tools'), content: box('.desktop-editor-content'),
+      paper: box('.desktop-editor-paper'), layoutGap: style('.desktop-editor-layout')?.columnGap,
+      paperPadding: style('.desktop-editor-paper')?.padding,
+      paperRadius: style('.desktop-editor-paper')?.borderRadius,
+      paperBorder: style('.desktop-editor-paper')?.borderTopWidth,
+      paperShadow: style('.desktop-editor-paper')?.boxShadow,
+      titleFontSize: style('#step-title input')?.fontSize,
+      titleFontFamily: style('#step-title input')?.fontFamily,
+      titleMeta: box('#step-title .desktop-title-meta'),
+      titleActions: box('#step-title .desktop-title-actions'),
+      outline: box('.desktop-outline-summary'),
+      outlineDisplay: style('.desktop-outline-summary')?.display,
+      publishCount: document.querySelectorAll('[data-testid="publish-manifest-panel"]').length,
+      sectionBorder: sectionStyle?.borderTopWidth, sectionRadius: sectionStyle?.borderRadius,
+      headerDisplay: header ? getComputedStyle(header).display : null,
+      footerDisplay: footer ? getComputedStyle(footer).display : null,
+      bodyFontSize: body ? getComputedStyle(body).fontSize : null,
+      bodyLineHeight: body ? getComputedStyle(body).lineHeight : null,
+      toolbarDisplay: style('.desktop-editor-paper .rich-editor-toolbar')?.display,
+    }
   })
-  console.log('Editor geometry product/prototype:', JSON.stringify({ productGeometry, prototypeGeometry }))
-  await prototype.close()
-
-  // 原型夹具（docs/design/desktop-creative/prototype）停在 2026-10-16 的扁平纸面：
-  // 文档信息 → h1 → 核心观点 → 各段落，中间没有分组标题。
-  // 产品此后按登记项加了两块内容：
-  //   1) 标题卡内的「本地规则预览」（docs/90:2343，桌面与 Web 各自实现）；
-  //   2) 正文区的分组标题（#step-sections 的「正文」+ 语法检查）。
-  // 两块都会把下方元素整体下推，所以直接比绝对 y 会把已登记新增判成回归，
-  // 并且第一处失败就会中断后续所有对照。改成按结构锚点比相对偏移：
-  //   title 仍比绝对 y（它上方两侧同构）；
-  //   viewpoint 以标题底边为锚，并扣掉「本地规则预览」的实测外高；
-  //   段落内元素以各自 section 顶边为锚（两侧结构完全同构）。
-  const productTitleBottom = productGeometry.title.y + productGeometry.title.height
-  const prototypeTitleBottom = prototypeGeometry.title.y + prototypeGeometry.title.height
-  // 外高 = 该块自身高度 + 它与标题字段之间的间距。间距由 space-y-4 落在兄弟节点上，
-  // 不在块自身的 margin 里（实测 marginTop/marginBlockStart 都是 0），
-  // 所以直接从「标题字段底边」量到「该块底边」，得到它在标题卡里实际占掉的竖向空间。
-  const registeredBlockOuter = productGeometry.rulePreview
-    ? productGeometry.rulePreview.y - (productGeometry.titleField.y + productGeometry.titleField.height) + productGeometry.rulePreview.height
-    : 0
-  // 但必须锁住它的体量：它是一行提示，一旦长成多行或塞进别的内容，
-  // 下面的扣除就会失真，得在这里先失败，而不是让对照悄悄变宽松。
-  expect(registeredBlockOuter, '本地规则预览块外高').toBeGreaterThan(0)
-  expect(registeredBlockOuter, '本地规则预览块外高').toBeLessThanOrEqual(60)
-
-  // 纸面起点仍按绝对坐标核对，保证上面的相对比较不是建在错位的容器里。
-  // 2026-11-02 布局整理（D-160）：正文列去掉「画布 + 白卡」双层容器，纸面自身的边框/投影/大内边距被收掉，
-  // 因此两处竖向偏差是登记过的：正文列上内边距 25 → 18（-7），纸面上内边距 38 → 6（-32）。
-  // W00 起发布进度与平台行并入 workbar，正文卡片相对 workbar 底边比原型多 42.25px。
-  // 偏差单独写在这里并逐个限定 1px，任何额外漂移都会失败，而不是被相对比较吸收掉。
-  const REGISTERED_CONTENT_INSET = 42.25
-  const REGISTERED_PAPER_PADDING = -32
-  const productWorkbarBottom = productGeometry.workbar.y + productGeometry.workbar.height
-  const prototypeWorkbarBottom = prototypeGeometry.workbar.y + prototypeGeometry.workbar.height
-  for (const [actualKey, expectedKey] of [['paper', 'paper'], ['title', 'title']] as const) {
-    expect(Math.abs(productGeometry[actualKey].x - prototypeGeometry[expectedKey].x), `${actualKey} left alignment`).toBeLessThanOrEqual(1)
-  }
-  expect(
-    Math.abs((productGeometry.paper.y - productWorkbarBottom) - (prototypeGeometry.paper.y - prototypeWorkbarBottom) - REGISTERED_CONTENT_INSET),
-    'paper top inset（已扣除登记的内边距收紧）',
-  ).toBeLessThanOrEqual(1)
-  expect(
-    Math.abs((productGeometry.title.y - productGeometry.paper.y) - (prototypeGeometry.title.y - prototypeGeometry.paper.y) - REGISTERED_PAPER_PADDING),
-    'title top offset（已扣除登记的纸面内边距收紧）',
-  ).toBeLessThanOrEqual(1)
-  expect(
-    Math.abs((productGeometry.viewpoint.y - productTitleBottom) - (prototypeGeometry.viewpoint.y - prototypeTitleBottom) - registeredBlockOuter),
-    'viewpoint top alignment（已扣除本地规则预览块）',
-  ).toBeLessThanOrEqual(1)
-  expect(Math.abs(productGeometry.viewpoint.x - prototypeGeometry.viewpoint.x), 'viewpoint left alignment').toBeLessThanOrEqual(1)
-
-  for (const [actualKey, expectedKey] of [
-    ['sectionHeader', 'sectionHeading'], ['sectionToolbar', 'sectionToolbar'], ['paragraph', 'paragraph'],
-    ['sectionActions', 'sectionActions'], ['sectionReference', 'sectionReference'],
-  ] as const) {
-    const actual = productGeometry[actualKey]
-    const expected = prototypeGeometry[expectedKey]
-    // 两侧 section 顶边与首个元素顶边重合（实测均为 0），故直接用 section 作锚。
-    const actualOffset = actual.y - productGeometry.sectionGroup.y
-    const expectedOffset = expected.y - prototypeGeometry.section.y
-    expect(Math.abs(actualOffset - expectedOffset), `${actualKey} top alignment`).toBeLessThanOrEqual(1)
-    expect(Math.abs(actual.x - expected.x), `${actualKey} left alignment`).toBeLessThanOrEqual(1)
-  }
-  for (const [actualKey, expectedKey] of [
-    ['sectionActions', 'sectionActions'], ['sectionReference', 'sectionReference'],
-  ] as const) {
-    const actual = productGeometry[actualKey]
-    const expected = prototypeGeometry[expectedKey]
-    expect(Math.abs(actual.height - expected.height), `${actualKey} height alignment`).toBeLessThanOrEqual(1)
-  }
+  expect(w01.steps?.width, '创作栏宽度').toBeCloseTo(232, 0)
+  expect(w01.tools?.width, '作品工具栏宽度').toBeCloseTo(332, 0)
+  expect(w01.layoutGap, '三栏 gap').toBe('18px')
+  expect(w01.content?.width, '纸面列与内容列同宽').toBeGreaterThan(0)
+  expect(w01.paper?.width, '纸面宽度').toBeCloseTo(w01.content?.width ?? 0, 0)
+  expect(w01.paperPadding, '纸面内边距 16/22/22').toBe('16px 22px 22px')
+  expect(w01.paperRadius, '纸面 12px 圆角').toBe('12px')
+  expect(w01.paperBorder, '纸面无外框').toBe('0px')
+  expect(w01.paperShadow, '纸面使用设计卡片阴影').not.toBe('none')
+  expect(w01.titleFontSize, '标题 27px').toBe('27px')
+  expect(w01.titleFontFamily, '标题使用衬线标题字体').toContain('serif')
+  expect(w01.titleMeta?.height ?? 0, '标题 meta 行').toBeGreaterThan(10)
+  expect(w01.titleActions?.height ?? 0, '标题动作行').toBeGreaterThan(20)
+  expect(w01.outlineDisplay, 'H-03 大纲摘要').toBe('flex')
+  expect(w01.outline?.height ?? 0, 'H-03 大纲摘要高度').toBeGreaterThan(24)
+  expect(w01.publishCount, 'W01 编辑器不常驻发布分区').toBe(0)
+  expect(w01.sectionBorder, '段落卡 1px 边框').toBe('1px')
+  expect(w01.sectionRadius, '段落卡 10px 圆角').toBe('10px')
+  expect(w01.headerDisplay, '段落头可见').toBe('flex')
+  expect(w01.footerDisplay, '段落工具条可见').toBe('flex')
+  expect(w01.bodyFontSize, '段落正文 13px').toBe('13px')
+  expect(parseFloat(w01.bodyLineHeight ?? '0'), '段落正文 1.9 行高').toBeGreaterThan(24)
+  expect(w01.toolbarDisplay, '桌面段落不常驻格式工具条').toBe('none')
   await expect(page.locator('.desktop-editor-paper .group\\/sec').first()).toHaveClass(/desktop-active/)
 
-  const italic = page.locator('.rich-editor-toolbar').first().getByRole('button', { name: '斜体' })
-  await expect(italic).toBeVisible()
-  await italic.click()
-  await expect(italic).toHaveClass(/bg-ink-50/)
+  await expect(page.locator('.rich-editor-toolbar').first()).toBeHidden()
   await firstSection.locator('.desktop-section-more').click()
   await page.getByRole('menuitem', { name: '段落历史' }).click()
   await expect(page.getByRole('heading', { name: /段落历史 ·/ })).toBeVisible()
@@ -213,8 +176,8 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   await expect(page.locator('.desktop-editor-paper .group\\/sec').nth(1)).toHaveClass(/desktop-active/)
   const viewpointProperties = page.getByTestId('desktop-editor-steps').getByRole('button', { name: '作品属性与关系' })
   await viewpointProperties.click()
-  await expect(page.getByRole('button', { name: '选择素材' })).toBeVisible()
-  await viewpointProperties.click()
+  await expect(page.getByRole('dialog').getByRole('button', { name: '选择素材' })).toBeVisible()
+  await page.keyboard.press('Escape')
 
   const title = page.locator('#step-title input').first()
   await title.fill('把重要的时间留给自己')
@@ -228,7 +191,7 @@ test('Electron 编辑器逐项复核并与原型对照', async ({ page }) => {
   for (const label of ['副驾驶', '待核实', '通读', '体检', '批注', '动态', '素材']) {
     const tab = tools.getByRole('tab', { name: new RegExp(label) }).first()
     await tab.click()
-    await expect(tab).toHaveClass(/bg-ink-50/)
+    await expect(tab).toHaveAttribute('aria-selected', 'true')
   }
 
   await page.locator('.desktop-work-more').click()

@@ -763,6 +763,8 @@ export default function WorkLayout() {
   // ED-05：流程条第一项的完成条件与编辑器左栏「创作步骤」同一判定，两套进度不矛盾。
   const creationReady = contentReady(creationSteps(work, work.platform === 'toutiao' && work.content_format === 'micro_post'))
   const overviewPath = location.pathname.endsWith('/overview')
+  // W01 v1.4：编辑器页只保留「发布进度」条，发布分区面板属于 W00 概览/检查页；编辑器不再常驻占 218px。
+  const editorPath = /^\/works\/[^/]+$/.test(location.pathname)
   const steps = [
     { to: overviewPath ? `/works/${work.id}/overview` : '', label: comic ? '漫画' : imageMsg ? '卡片' : '创作', end: true, done: creationReady },
     ...(work.source && !imageMsg ? [{ to: 'compare', label: '对照改写', end: false, done: false }] : []),
@@ -802,6 +804,7 @@ export default function WorkLayout() {
   const metaNodes = (
     <>
       <span className="shrink-0"><StatusBadge status={work.status} /></span>
+      {editorPath && desktopPresentation && <span className="w00-saved-pill shrink-0">已保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span>}
       {todos.length > 0 && todosDone < todos.length && (
         <Link to={`/works/${work.id}/${wx ? 'push' : 'pack'}`} title="在平台后台还要完成的事项"
           className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-[11.5px] text-gamboge-700 hover:bg-gamboge-100 sm:inline">
@@ -965,7 +968,7 @@ export default function WorkLayout() {
           desktop-work-layout 是固定高度 + overflow: clip，面板留在 header 内会被
           底部 26px 状态栏裁掉“改为手动/重新填写”按钮（P4 加入能力块后撑高）。 */}
       <div className={cn('contents', desktopPresentation && 'w00-body', desktopPresentation && focus && 'w00-body-focus')}>
-        {!focus && (desktopPresentation
+        {!focus && !editorPath && (desktopPresentation
           ? <div className="w00-publish"><PublishManifestPanel work={work} compact /></div>
           : <PublishManifestPanel work={work} />)}
         <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && location.pathname.endsWith('/overview') && 'w00-outlet-overview', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
