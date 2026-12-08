@@ -5,12 +5,13 @@ FROM golang:1.26-bookworm AS server
 ARG GOPROXY=https://goproxy.cn,direct
 ENV GOPROXY=${GOPROXY}
 # 限制编译并行与内存，避免 1–2G 机器在 swap 里卡死整小时
-ENV GOMAXPROCS=1 GOMEMLIMIT=768MiB
+# -p 1 把编译并行压到单包，配合 GOGC 降低峰值；实测峰值约 600–700MB。
+ENV GOMAXPROCS=1 GOMEMLIMIT=768MiB GOGC=50
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
 COPY server/ ./
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/ops ./cmd/ops
+RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -trimpath -ldflags="-s -w" -o /out/ops ./cmd/ops
 
 FROM debian:bookworm-slim
 # apt mirror source can be overridden via build-arg (same pattern as NPM_REGISTRY/GOPROXY):
