@@ -226,6 +226,21 @@ test('N02 扩展侧边对话', async ({ page }) => {
   await expectShot(page, 'n02-sidepanel-400x900.png')
 })
 
+test('N02 扩展侧边对话·未配对', async ({ page }) => {
+  await mockChrome(page, {
+    paired: false,
+    host_state: 'disconnected_host_not_running',
+    pairing_code: '',
+    pairing_expires_at: 0,
+    extension_instance_id: 'extension-abcdef123456',
+    last_commands: [],
+  })
+  await page.setViewportSize({ width: 400, height: 900 })
+  await page.goto(`http://127.0.0.1:${STATIC_PORT}/extension/sidepanel.html`)
+  await expect(page.getByText('未配对——请先在 OPS 桌面端完成配对')).toBeVisible()
+  await expectShot(page, 'n02-sidepanel-unpaired-400x900.png')
+})
+
 test('N03 扩展配对弹窗', async ({ page }) => {
   await mockChrome(page, {
     paired: true,
@@ -242,6 +257,21 @@ test('N03 扩展配对弹窗', async ({ page }) => {
   await page.goto(`http://127.0.0.1:${STATIC_PORT}/extension/popup.html`)
   await expect(page.locator('h1')).toHaveText('OPS Browser Bridge')
   await expectShot(page, 'n03-popup-284.png')
+})
+
+test('N03 扩展配对弹窗·未配对短码', async ({ page }) => {
+  await mockChrome(page, {
+    paired: false,
+    host_state: 'disconnected_host_not_running',
+    pairing_code: '654321',
+    pairing_expires_at: Date.now() + 600000,
+    extension_instance_id: 'extension-abcdef123456',
+    last_commands: [],
+  })
+  await page.setViewportSize({ width: 284, height: 600 })
+  await page.goto(`http://127.0.0.1:${STATIC_PORT}/extension/popup.html`)
+  await expect(page.locator('#code')).toHaveText('654321')
+  await expectShot(page, 'n03-popup-unpaired-284.png')
 })
 
 test('N04 浏览器桥诊断', async ({ page }) => {
@@ -268,6 +298,27 @@ test('A01 登录默认态', async ({ page }) => {
   await expectShot(page, 'a01-login-1440.png')
 })
 
+test('A01 注册默认态', async ({ page }) => {
+  await electron(page)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/register')
+  await expect(page.getByRole('heading', { name: '注册', exact: true })).toBeVisible()
+  await expectShot(page, 'a01-register-1440.png')
+})
+
+test('A01 首次初始化 960', async ({ page }) => {
+  await electron(page)
+  await page.route('**/api/v1/auth/status', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ needs_setup: true }),
+  }))
+  await page.setViewportSize({ width: 960, height: 860 })
+  await page.goto('/setup')
+  await expect(page.getByRole('heading', { name: '设置登录账号' })).toBeVisible()
+  await expectShot(page, 'a01-setup-960.png')
+})
+
 test('G01 账号已停用门禁', async ({ page }) => {
   await ensureSession(page, 'visual-baseline-g01')
   const account = await ensureAccount(page, '视觉基线 G01 账号')
@@ -278,6 +329,18 @@ test('G01 账号已停用门禁', async ({ page }) => {
   await page.goto(`/a/${account.id}`)
   await expect(page.locator('[data-testid="gate-status-card"][data-gate-state="disabled"]')).toBeVisible()
   await expectShot(page, 'g01-disabled-1440.png')
+})
+
+test('G01 账号不可用门禁', async ({ page }) => {
+  await ensureSession(page, 'visual-baseline-g01-unavailable')
+  const account = await ensureAccount(page, '视觉基线 G01 不可用账号')
+  await api(page, 'DELETE', `/accounts/${account.id}?confirm=true`)
+  await electron(page)
+  await preferDesktopAccount(page, account.id)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}`)
+  await expect(page.locator('[data-testid="gate-status-card"][data-gate-state="unavailable"]')).toBeVisible()
+  await expectShot(page, 'g01-unavailable-1440.png')
 })
 
 test('G02 全局异常态', async ({ page }) => {
@@ -297,6 +360,21 @@ test('G02 全局异常态', async ({ page }) => {
   await expectShot(page, 'g02-auth-error-1440.png')
 })
 
+test('G02 页面异常边界', async ({ page }) => {
+  await ensureSession(page, 'visual-baseline-g02-boundary')
+  const account = await ensureAccount(page, '视觉基线 G02 边界账号')
+  await electron(page)
+  // 真实触发 ErrorBoundary：拦掉作品列表的懒加载模块，让 Outlet 抛 ChunkLoadError。
+  await page.route('**/*', (route) => {
+    const url = route.request().url()
+    return url.includes('/pages/Works') ? route.abort() : route.continue()
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}/works`)
+  await expect(page.locator('.g02-boundary-card[data-boundary-host="main"]')).toBeVisible()
+  await expectShot(page, 'g02-boundary-main-1440.png')
+})
+
 test('P02 工作台', async ({ page }) => {
   await ensureSession(page, 'visual-baseline-p02')
   const account = await ensureAccount(page, '视觉基线 P02 账号')
@@ -309,6 +387,10 @@ test('P02 工作台', async ({ page }) => {
   const dismiss = page.getByRole('button', { name: '收起首启引导' })
   if (await dismiss.count()) await dismiss.click()
   await expectShot(page, 'p02-dashboard-1440.png')
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await expectShot(page, 'p02-dashboard-1280.png')
+  await page.setViewportSize({ width: 960, height: 860 })
+  await expectShot(page, 'p02-dashboard-960.png')
 })
 
 test('P02C 零活跃账号欢迎页', async ({ page }) => {
