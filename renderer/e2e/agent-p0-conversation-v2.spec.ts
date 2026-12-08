@@ -163,7 +163,10 @@ test('DEV-AI-39 P0 对话页 v2 布局与证据截图', async ({ page, browser, 
   await expect(candidates).toBeHidden()
   await composer.fill('/')
   await expect(candidates.getByRole('option')).toHaveCount(10)
-  await candidates.getByRole('textbox', { name: '筛选候选' }).press('Escape')
+  // 先点进筛选框再按 Esc：CI 上 autoFocus 可能被输入台抢回，直接 press 会丢按键。
+  const candidateFilter = candidates.getByRole('textbox', { name: '筛选候选' })
+  await candidateFilter.click()
+  await candidateFilter.press('Escape')
   await expect(candidates).toBeHidden()
   await composer.fill('')
 

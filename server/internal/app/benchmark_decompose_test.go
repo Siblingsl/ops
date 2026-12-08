@@ -382,6 +382,9 @@ func TestI2ModelCallDoesNotHoldRowLock(t *testing.T) {
 	oldDelay := env.llm.Delay
 	env.llm.Delay = 600 * time.Millisecond
 	t.Cleanup(func() { env.llm.Delay = oldDelay })
+	// 同一测试库里有其它用例产生的 ai_call，必须按本轮增量等待，否则循环会立刻退出，
+	// PATCH 可能抢在拆解事务之前执行，把“模型运行期间更新”退化成普通更新。
+	baselineCalls := countI2Calls(t)
 
 	done := make(chan struct{})
 	var decomposeStatus int
@@ -393,7 +396,7 @@ func TestI2ModelCallDoesNotHoldRowLock(t *testing.T) {
 
 	// 等模型真正开始（ai_call 已落账）再发 PATCH，避免只测到排队阶段。
 	deadline := time.Now().Add(2 * time.Second)
-	for countI2Calls(t) == 0 && time.Now().Before(deadline) {
+	for countI2Calls(t) <= baselineCalls && time.Now().Before(deadline) {
 		time.Sleep(20 * time.Millisecond)
 	}
 	started := time.Now()

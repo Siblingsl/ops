@@ -74,6 +74,9 @@ test('Electron 素材库按原型布局并逐项点击整理操作', async ({ pa
     await expect(page.getByTestId('desktop-material-list')).toContainText(content)
   }
   await tabs.getByRole('tab', { name: '全部' }).click()
+  // 类型必须真的回到「全部」，否则后面的范围/搜索都会只筛在上一个类型里。
+  await expect(page.getByTestId('desktop-material-list')).toContainText('每周三早上')
+  await expect(page.getByTestId('desktop-material-list')).toContainText('共享研究数据')
 
   const scope = page.getByLabel('素材范围')
   await scope.selectOption('account')
