@@ -223,6 +223,7 @@ func TestPlatformMetricsRefreshDueAndRecentTracksDayNodes(t *testing.T) {
 	// 三天前发布、一个节点都没采：D1 与 D3 都已到点，算到期。
 	t.Run("过点且无精确节点算到期", func(t *testing.T) {
 		f := startMetricsRefreshFixture(t)
+		env.srv.loc = time.FixedZone("CST", 8*60*60)
 		due := f.bindWork(t, "三天前发布", "6a7c6caf00000000007333"+uuid.NewString()[:2])
 		setWorkPublishedAt(t, due.ID, env.srv.today().AddDate(0, 0, -3).Add(9*time.Hour))
 		if count := requestDueAndRecentCount(t, f); count != 1 {
@@ -233,8 +234,11 @@ func TestPlatformMetricsRefreshDueAndRecentTracksDayNodes(t *testing.T) {
 	// 今天刚发布：D1 还没到，不算到期。
 	t.Run("未到 D1 不算到期", func(t *testing.T) {
 		f := startMetricsRefreshFixture(t)
+		env.srv.loc = time.FixedZone("CST", 8*60*60)
 		fresh := f.bindWork(t, "今天发布", "6a7c6caf00000000007433"+uuid.NewString()[:2])
-		setWorkPublishedAt(t, fresh.ID, env.srv.today().Add(9*time.Hour))
+		// 用当天 00:01 而不是 09:00：凌晨跑 CI 时 09:00 仍是未来时刻，
+		// 会让「今天发布」落到未写入的日期桶，误判为 D1 到期。
+		setWorkPublishedAt(t, fresh.ID, env.srv.today().Add(time.Minute))
 		if count := requestDueAndRecentCount(t, f); count != 0 {
 			t.Fatalf("今天发布的作品不该到期，实际 %d", count)
 		}
@@ -243,6 +247,7 @@ func TestPlatformMetricsRefreshDueAndRecentTracksDayNodes(t *testing.T) {
 	// 三天前发布但 D1、D3 都已有精确节点：只剩 D7 没到，不算到期。
 	t.Run("精确节点齐全不算到期", func(t *testing.T) {
 		f := startMetricsRefreshFixture(t)
+		env.srv.loc = time.FixedZone("CST", 8*60*60)
 		done := f.bindWork(t, "三天前发布且节点齐全", "6a7c6caf00000000007533"+uuid.NewString()[:2])
 		setWorkPublishedAt(t, done.ID, env.srv.today().AddDate(0, 0, -3).Add(9*time.Hour))
 		insertApprovedNode(t, done.ID, 1)
@@ -255,6 +260,7 @@ func TestPlatformMetricsRefreshDueAndRecentTracksDayNodes(t *testing.T) {
 	// 三天前发布、只有 D1 精确节点：D3 还缺，仍然算到期。
 	t.Run("缺 D3 仍算到期", func(t *testing.T) {
 		f := startMetricsRefreshFixture(t)
+		env.srv.loc = time.FixedZone("CST", 8*60*60)
 		partial := f.bindWork(t, "只采了 D1", "6a7c6caf00000000007633"+uuid.NewString()[:2])
 		setWorkPublishedAt(t, partial.ID, env.srv.today().AddDate(0, 0, -3).Add(9*time.Hour))
 		insertApprovedNode(t, partial.ID, 1)
