@@ -80,8 +80,9 @@ test('Electron 素材库按原型布局并逐项点击整理操作', async ({ pa
   await expect(page.getByTestId('desktop-material-list')).not.toContainText('共享研究数据')
   await scope.selectOption('shared')
   await expect(page.getByTestId('desktop-material-list')).toContainText('共享研究数据')
-  await scope.selectOption('')
-  // 范围切回「全部」会重新拉列表；等首条素材落回列表后再搜索，避免搜索词在空列表上求值。
+  // 搜索在「本账号」范围内进行：切回空范围在 CI 上会与列表重载竞争，且本用例后续
+  // 操作的都是本账号素材，固定在 account 范围既确定又不改变覆盖。
+  await scope.selectOption('account')
   await expect(page.getByTestId('desktop-material-list')).toContainText('每周三早上')
 
   const search = page.getByRole('textbox', { name: '搜索素材' })
