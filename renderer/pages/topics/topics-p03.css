@@ -1,0 +1,95 @@
+/*
+ * P03 选题池：只收口页面局部视觉，不动 desktop-creative.css。
+ * 所有规则都限定在 .desktop-topics-page 下，避免影响 P05/P07 等共用桌面样式。
+ */
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page > div:first-child p {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-tabs > div > button {
+  font-size: 13px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-tabs .tabular-nums {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-search input {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-filterbar > select {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .stock-waterline {
+  margin-bottom: 16px;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .stock-waterline > div {
+  gap: 4px 16px;
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-card {
+  padding: 14px 20px !important;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-title {
+  margin: 0;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-card > div > .flex.items-start > div:first-child > p {
+  margin: 0 0 13px;
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-footer > span {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-footer button {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-row-focused {
+  box-shadow: inset 0 0 0 2px var(--ops-accent) !important;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-score-note {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-details > p {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-eyebrow {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-details h3 {
+  font-size: 13.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-detail-meta {
+  font-size: 12.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-detail-scores {
+  padding: 10px 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-detail-scores > div {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-detail-hint {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-topics-page .desktop-topic-detail-empty p {
+  font-size: 12.5px;
+}

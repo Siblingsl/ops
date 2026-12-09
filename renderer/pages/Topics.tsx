@@ -21,6 +21,7 @@ import { type AIRefs, relTime, runeLen } from '@/lib/format'
 import { useCanWrite, useCurrentAccount, useInvalidate } from '@/lib/session'
 import { deleteWithUndo } from '@/lib/undo'
 import type { ContentFormat, InboxPage, Platform, Series, Topic, TopicPage, TopicStock, Work } from '@/lib/types'
+import './topics/topics-p03.css'
 
 interface Suggestion {
 	hot_item_id?: string | null
@@ -331,7 +332,7 @@ function StockWaterline({ accountId }: { accountId: string }) {
   if (!s) return null
   const low = s.effective_ready < s.warn
   return (
-    <Card className="mb-4 p-3" data-testid="topic-stock-waterline">
+    <Card className="stock-waterline mb-4 p-3" data-testid="topic-stock-waterline">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-mist-600">
         <span className="font-medium text-mist-800">选题库存</span>
         <span data-testid="stock-effective">可排期 <b className={cn('tabular-nums', low ? 'text-gamboge-700' : 'text-mist-900')}>{s.effective_ready}</b>/{s.target}</span>
@@ -457,7 +458,7 @@ function TopicCard({ t, accountId, accountFormat, accountPlatform, series, focus
   const sr = series.find((s) => s.id === t.series_id)
   return (
     <div ref={ref}>
-      <Card data-testid={desktop ? 'desktop-topic-row' : undefined} className={cn('group relative p-4 transition hover:border-mist-300', focused && 'ring-2 ring-ink-300', desktop && 'desktop-topic-row-card', desktop && selected && 'desktop-topic-row-selected')}>
+      <Card data-testid={desktop ? 'desktop-topic-row' : undefined} className={cn('group relative p-4 transition hover:border-mist-300', focused && 'ring-2 ring-ink-300', desktop && focused && 'desktop-topic-row-focused', desktop && 'desktop-topic-row-card', desktop && selected && 'desktop-topic-row-selected')}>
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <div className={cn('font-display text-[15px] font-semibold leading-snug text-mist-900', desktop && 'desktop-topic-row-title')}>
