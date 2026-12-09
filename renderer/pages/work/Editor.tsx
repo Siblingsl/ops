@@ -1262,7 +1262,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           <span>第 {work.revision} 版<span className="desktop-paper-sep">·</span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟阅读</span>
           {!readOnly && <Badge tone="green" className="desktop-paper-ai">AI 初稿 · 可编辑</Badge>}
         </div>}
-        {desktopPresentation && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
+        {desktopPresentation && !isBlankStart && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
         {desktopPresentation && isBlankStart && (
           <HumanGate code="H-02" action={!readOnly ? <Button size="sm" variant="secondary" onClick={() => {
             document.getElementById('step-viewpoint')?.scrollIntoView({ behavior: 'smooth', block: 'center' })

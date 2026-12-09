@@ -43,6 +43,13 @@ test('TestSkillBoundGenerationOwnerAndCollaboratorHistoryReceipts', async ({ pag
   await page.getByRole('button', { name: '启用所选公共技能', exact: true }).click()
   await expect(page.getByTestId(`skill-binding-${shared.id}`)).toBeVisible()
   const work = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '技能引用验收' })
+  // v1.4 空稿不渲染标题卡；技能回执挂在标题模块内，这里先确认一段大纲让标题模块出现。
+  const viewed = await api(page, 'PATCH', `/works/${work.id}`, { viewpoint: '用真实步骤说明如何引用技能。', base_revision: work.revision })
+  await api(page, 'PUT', `/works/${work.id}/outline`, {
+    confirm: true,
+    base_revision: viewed.revision,
+    items: [{ heading: '技能引用', key_point: '标题生成时带上已启用的个人与公共技能', material_ids: [] }],
+  })
   await page.goto(`/works/${work.id}`)
   const title = page.locator('#step-title')
   const generated = page.waitForResponse((response) => response.url().endsWith(`/works/${work.id}/titles`) && response.request().method() === 'POST')

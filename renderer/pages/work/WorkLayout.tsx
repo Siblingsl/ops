@@ -856,7 +856,10 @@ export default function WorkLayout() {
       {canWrite && <MoreMenu className="desktop-work-more" items={[
         ...(location.pathname === `/works/${work.id}` ? [{ label: '口述 / 要点扩写', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:organize-notes')) }] : []),
         ...(location.pathname === `/works/${work.id}` ? [
-          { label: '生成标题候选', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:generate-titles')) },
+          // 空稿纸面按 v1.4 设计不渲染标题卡；标题生成入口只在有正文时出现，避免点击无反馈。
+          ...(!(desktopPresentation && work.sections.length === 0 && !work.outline_confirmed_at)
+            ? [{ label: '生成标题候选', icon: <Wand2 />, onClick: () => window.dispatchEvent(new Event('ops:generate-titles')) }]
+            : []),
         ] : []),
         { label: '一稿多形态', icon: <Layers />, onClick: () => setForms(true) },
         { label: '复制为新草稿', icon: <Copy />, loading: copying, onClick: () => void duplicate() },

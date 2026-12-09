@@ -2050,8 +2050,6 @@ html[data-presentation='ops-creative-desktop'] .desktop-empty-start { display: g
 html[data-presentation='ops-creative-desktop'] .desktop-empty-start-head { display: flex; align-items: center; gap: 8px; color: var(--ops-muted); font-size: 11px; }
 html[data-presentation='ops-creative-desktop'] .desktop-empty-start-head strong { color: var(--ops-text); font-size: 12px; font-weight: 650; }
 html[data-presentation='ops-creative-desktop'] .desktop-empty-start [data-testid='editor-writing-mode'] { border: 1px solid var(--ops-border); border-radius: 10px; box-shadow: none; }
-html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-title .desktop-title-actions { display: none; }
-html[data-presentation='ops-creative-desktop'] .desktop-editor-blank #step-title { padding-top: 6px; }
 html[data-presentation='ops-creative-desktop'] .desktop-card-editor-paper #step-title .desktop-title-actions { display: none; }
 html[data-presentation='ops-creative-desktop'] .desktop-card-editor-paper #step-cards { border: 1px solid var(--ops-border); border-radius: 10px; padding: 12px; box-shadow: none; }
 html[data-presentation='ops-creative-desktop'] .desktop-card-editor-paper #step-cards h2 { font-family: inherit; font-size: 13.5px; }
