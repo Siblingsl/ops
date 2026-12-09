@@ -1,4 +1,4 @@
-import { ChevronDown, Pencil, Plus, Power, RefreshCw, Search, Trash2, Users } from 'lucide-react'
+import { ChevronDown, Info, Pencil, Plus, Power, RefreshCw, Search, Trash2, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -259,7 +259,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
     <Card className={desktop ? 'desktop-basic-information @container' : undefined}>
       <CardHeader
         title="基本信息"
-        desc={!canManage ? '编辑者可查看账号，修改由所有者操作。' : account.status === 'disabled' ? '该账号已停用，启用后可继续使用。' : undefined}
+        desc={!canManage ? '编辑者可查看账号，修改由所有者操作。' : account.status === 'disabled' ? '该账号已停用，启用后可继续使用。' : '账号名称、类型与每日写入上限；保存后立即用于新任务。'}
         className={desktop ? 'desktop-basic-information-header py-3.5' : undefined}
         action={canManage && !desktop ? (
           <div className="flex gap-2">
@@ -275,7 +275,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
           </div>
         ) : undefined}
       />
-      <div className={cn('grid gap-4', desktop ? 'desktop-basic-information-grid gap-x-6 gap-y-4 p-5 @[640px]:grid-cols-2' : 'p-5 sm:grid-cols-2')}>
+      <div className={cn('grid gap-4', desktop ? 'desktop-basic-information-grid gap-x-6 gap-y-4 p-5 @[720px]:grid-cols-2' : 'p-5 sm:grid-cols-2')}>
         <Field label="账号名称">
           <Input value={name} disabled={!canManage || saving} disabledHint={roleReadOnlyHint.owner} onChange={(e) => { setName(e.target.value); setFormError('') }} onBlur={() => !desktop && canManage && name.trim() && name !== account.name && save({ name: name.trim() })} />
         </Field>
@@ -294,20 +294,24 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
             )}
           </div>
         </Field>
-        <Field className={desktop ? '@[640px]:col-span-2' : undefined} label="类型补充说明" hint="只帮助 AI 理解定位，不改变创作流程；最多 200 字">
+        <Field className={desktop ? '@[720px]:col-span-2' : undefined} label="类型补充说明" hint="只帮助 AI 理解定位，不改变创作流程；最多 200 字">
           <Textarea rows={2} value={typeNote} maxLength={200} disabled={!canManage || account.status === 'disabled'} disabledHint={roleReadOnlyHint.owner}
             onChange={(e) => { setTypeNote(e.target.value); setFormError('') }}
             onBlur={() => !desktop && canManage && typeNote !== (account.type_note ?? '') && save({ type_note: typeNote })} />
         </Field>
         {account.platform === 'wechat_mp' && (
           <Field label="每日写入草稿上限" hint="1–20 次，不能关闭。超过后仍可写入，但每次都需要二次确认。">
-            <Input
-              type="number" min={1} max={20} value={limit}
-              disabled={!canManage || account.status === 'disabled' || saving}
-              disabledHint={roleReadOnlyHint.owner}
-              onChange={(e) => { setLimit(e.target.value); setFormError('') }}
-              onBlur={() => !desktop && canManage && Number(limit) !== account.daily_push_limit && save({ daily_push_limit: Number(limit) })}
-            />
+            <div className="flex min-w-0 items-center gap-2">
+              <Input
+                className="min-w-0 flex-1"
+                type="number" min={1} max={20} value={limit}
+                disabled={!canManage || account.status === 'disabled' || saving}
+                disabledHint={roleReadOnlyHint.owner}
+                onChange={(e) => { setLimit(e.target.value); setFormError('') }}
+                onBlur={() => !desktop && canManage && Number(limit) !== account.daily_push_limit && save({ daily_push_limit: Number(limit) })}
+              />
+              <span className="inline-flex h-9 shrink-0 items-center rounded-lg border border-mist-200 bg-mist-50 px-2.5 text-[11.5px] text-mist-500">1–20 篇</span>
+            </div>
           </Field>
         )}
         {!desktop && <Field label="平台">
@@ -331,7 +335,11 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         )}
       </div>
       {desktop && canManage && <div className="desktop-basic-information-footer flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-        <p className="min-w-0 flex-1 text-[12.5px] text-danger" role={formError ? 'alert' : undefined}>{formError}</p>
+        <div className="min-w-0 flex-1">
+          {formError
+            ? <p className="text-[12.5px] text-danger" role="alert">{formError}</p>
+            : <p className="text-[12px] text-mist-500">修改后仅影响之后创建的采集与发布任务。</p>}
+        </div>
         <div className="flex shrink-0 gap-2">
           <Button variant="ghost" disabled={!dirty || saving} disabledHint="没有未保存的修改" onClick={cancelInformation}>取消修改</Button>
           <Button variant="primary" disabled={!dirty || saving} disabledHint={saving ? '正在保存…' : '没有未保存的修改'} onClick={() => void saveInformation()}>{saving ? '保存中…' : '保存信息'}</Button>
@@ -364,7 +372,14 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
       {account.platform === 'wechat_mp' ? (
         canManage ? (
           <Card>
-            <CardHeader title="公众号开发者凭证" desc="在公众号后台「设置与开发 → 基本配置」中获取 AppID 和 AppSecret。" className={desktop ? 'py-3.5' : undefined} />
+            <CardHeader
+              title="公众号开发者凭证"
+              desc="在公众号后台「设置与开发 → 基本配置」中获取 AppID 和 AppSecret。"
+              className={desktop ? 'py-3.5' : undefined}
+              action={<Badge tone={account.credential?.state === 'ok' ? 'green' : account.credential?.state === 'error' ? 'red' : 'gray'}>
+                {account.credential?.state === 'ok' ? '已配置' : account.credential?.state === 'error' ? '凭证异常' : account.credential?.state === 'unchecked' ? '未检测' : '未配置'}
+              </Badge>}
+            />
             <div className={desktop ? 'p-4' : 'p-5'}><CredentialPanel key={account.id} account={account} desktop={desktop} onChanged={() => inv(['accounts'])} /></div>
           </Card>
         ) : (
@@ -378,10 +393,17 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         </Card>
       )}
       {desktop && <Card className="@container">
-        <CardHeader title="数据回填" className="py-3.5" desc={account.platform === 'toutiao'
-          ? '今日头条目前通过作品发布包手动发布；作品数据可在当前账号复盘页粘贴、导入或确认。'
-          : '回填只作用于当前账号。自动读取状态与逐条观测见上方平台连接；人工回填在复盘页完成。'} />
-        {account.platform === 'wechat_mp' && account.metrics_wechat_auto && <div className="grid gap-3 border-b border-line/60 p-4 @[640px]:grid-cols-2 @[640px]:p-5">
+        <CardHeader
+          title="数据回填"
+          className="py-3.5"
+          desc={account.platform === 'toutiao'
+            ? '今日头条目前通过作品发布包手动发布；作品数据可在当前账号复盘页粘贴、导入或确认。'
+            : '回填只作用于当前账号。自动读取状态与逐条观测见上方平台连接；人工回填在复盘页完成。'}
+          action={<Badge tone={account.platform === 'wechat_mp' && account.metrics_wechat_auto?.enabled ? 'green' : 'gray'}>
+            {account.platform === 'wechat_mp' && account.metrics_wechat_auto?.enabled ? '每日同步' : '手动回填'}
+          </Badge>}
+        />
+        {account.platform === 'wechat_mp' && account.metrics_wechat_auto && <div className="grid gap-3 border-b border-line/60 p-4 @[720px]:grid-cols-2 @[720px]:p-5">
           <Field label="公众号数据接口每日同步" hint={account.datacube_state === 'ok'
             ? '每天 10:00 后只读同步最近 7 天群发文章数据。后台扫码会话不代替数据接口权限。'
             : account.datacube_state === 'no_permission' ? '当前公众号没有数据统计接口权限，不会同步；仍可使用人工回填。' : '凭证检测与统计权限确认后才会同步。'}>
@@ -394,7 +416,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
             {account.metrics_wechat_auto.note && <p className="mt-1 text-[12px] text-amber-700">{account.metrics_wechat_auto.note}</p>}
           </Field>
         </div>}
-        <div className="flex flex-wrap gap-2 p-4 @[640px]:p-5">
+        <div className="flex flex-wrap gap-2 border-t border-mist-100 p-4 @[720px]:p-5">
           <Button variant="primary" onClick={() => navigate(`/a/${account.id}/review`)}>打开当前账号复盘与数据回填</Button>
           <Button variant="secondary" onClick={() => navigate(`/a/${account.id}/works`)}>打开当前账号作品</Button>
         </div>
@@ -479,45 +501,113 @@ export default function SettingsAccounts() {
   if (desktop) {
     if (selection.isLoading) return <PageLoading />
     if (selection.error) return <Card className="space-y-3 p-5" role="alert">
-      <div className="font-semibold text-mist-900">当前账号信息暂时无法读取</div>
-      <p className="text-[13px] text-mist-600">{errorMessage(selection.error)}</p>
+      <div className="flex items-start gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mist-100 text-mist-500"><Info className="size-4" /></span>
+        <div className="min-w-0">
+          <div className="font-semibold text-mist-900">当前账号信息暂时无法读取</div>
+          <p className="mt-1 text-[13px] leading-relaxed text-mist-600">{errorMessage(selection.error)}</p>
+        </div>
+      </div>
       <Button variant="secondary" onClick={() => void inv(['me'], ['accounts'])}>重试</Button>
     </Card>
 
     const assertedId = params.get('id')
     if (assertedId && assertedId !== selection.selectedId) return <Card className="space-y-3 p-5">
-      <div className="font-semibold text-mist-900">当前账号与此链接不一致</div>
-      <p className="text-[13px] text-mist-600">请从头像菜单选择目标账号后再打开设置。此页面不会显示链接中其他账号的信息。</p>
+      <div className="flex items-start gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mist-100 text-mist-500"><Info className="size-4" /></span>
+        <div className="min-w-0">
+          <div className="font-semibold text-mist-900">当前账号与此链接不一致</div>
+          <p className="mt-1 text-[13px] leading-relaxed text-mist-600">请从头像菜单选择目标账号后再打开设置。此页面不会显示链接中其他账号的信息。</p>
+        </div>
+      </div>
       <Button variant="primary" onClick={requestDesktopAccountSwitcher}>返回并选择账号</Button>
     </Card>
 
     const current = selection.account
     if (!current || deletedCurrent === current.id) {
       const noAccounts = selection.accounts?.length === 0
-      return <Card className="space-y-3 p-5">
-        <div className="font-semibold text-mist-900">{noAccounts ? '当前工作区还没有平台账号' : '请先在头像菜单选择账号'}</div>
-        <p className="text-[13px] text-mist-600">平台账号设置只显示已选择且已验证的当前账号。</p>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="primary" onClick={requestDesktopAccountSwitcher}>{noAccounts ? '打开账号入口' : '返回并选择账号'}</Button>
-          {noAccounts && canManage && <Button variant="secondary" data-testid="accounts-enter-demo" loading={demoBusy} onClick={() => void enterDemo()}>先用示例账号体验 5 分钟</Button>}
-        </div>
+      return <Card className="@container overflow-hidden">
+        <Empty
+          className="py-10"
+          icon={<Users className="size-5" />}
+          title={noAccounts ? '当前工作区还没有平台账号' : '请先在头像菜单选择账号'}
+          desc={noAccounts
+            ? '先新增一个公众号或小红书账号，再在本机扫码登录并核对平台身份；不会自动继承其他工作区的账号。'
+            : '平台账号设置只显示已选择且已验证的当前账号。'}
+          action={<div className="flex flex-wrap justify-center gap-2">
+            <Button variant="primary" onClick={requestDesktopAccountSwitcher}>{noAccounts ? '打开账号入口' : '返回并选择账号'}</Button>
+            {noAccounts && canManage && <Button variant="secondary" data-testid="accounts-enter-demo" loading={demoBusy} onClick={() => void enterDemo()}>先用示例账号体验 5 分钟</Button>}
+          </div>}
+        />
+        {noAccounts && <div className="border-t border-mist-100 bg-mist-50/40 px-5 py-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-[12.5px] font-semibold text-mist-700">可接入的平台</span>
+            <span className="text-[11.5px] text-mist-400">只支持已实现登录与数据读取的平台</span>
+          </div>
+          <div className="mt-2.5 grid gap-2 @[560px]:grid-cols-2">
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
+              <PlatformMark platform="wechat_mp" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[13px] font-semibold text-mist-900">公众号 · 图文</span>
+                  <Badge tone="gray">未连接</Badge>
+                </div>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">扫码登录公众号后台；读取作品与指标，发布走官方后台。</p>
+                <div className="mt-1.5"><Badge tone="ink">支持自动采集</Badge></div>
+              </div>
+            </div>
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
+              <PlatformMark platform="xhs" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[13px] font-semibold text-mist-900">小红书</span>
+                  <Badge tone="gray">未连接</Badge>
+                </div>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">本机专用浏览器登录；账号与设备分别管理，不读取日常浏览器会话。</p>
+                <div className="mt-1.5"><Badge tone="ink">需要本机浏览器</Badge></div>
+              </div>
+            </div>
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
+              <PlatformMark platform="toutiao" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[13px] font-semibold text-mist-900">今日头条 · 实验平台</span>
+                  <Badge tone="gray">未连接</Badge>
+                </div>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">仅支持发布包与手动导入，暂缓维护；新建时在“更多实验平台”中展开。</p>
+                <div className="mt-1.5"><Badge tone="gray">实验平台 · 暂缓维护</Badge></div>
+              </div>
+            </div>
+          </div>
+        </div>}
       </Card>
     }
 
     return <div className="desktop-current-account-settings min-w-0 max-w-[960px] space-y-4">
-      <Card className="desktop-current-account-summary @container min-w-0 border-l-[3px] border-l-ink-400">
+      <p className="max-w-[640px] text-[12.5px] leading-relaxed text-mist-500">当前工作区选中的平台账号。桌面端从这里管理登录态、基本信息、平台凭证与数据读取边界；工作区共享账号，成员按角色只读或可编辑。</p>
+      {current.status === 'disabled' && <Notice tone="red" icon={<Info className="size-4" />}>
+        <b>此账号已停用。</b> 不能领取采集任务，不能发起发布；历史作品、指标与导出仍可访问。owner / admin 可重新启用，启用后需要重新核对平台身份。
+      </Notice>}
+      <Card className="desktop-current-account-summary @container min-w-0">
         <div className="grid gap-3 p-4 @[760px]:grid-cols-[minmax(0,1fr)_max-content] @[760px]:items-center @[760px]:gap-4">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3.5">
             <PlatformMark platform={current.platform} size="lg" />
             <div className="min-w-0 flex-1">
-              <div className="flex min-w-0 items-center gap-2">
-                <div className="min-w-0 truncate text-[16px] font-semibold text-mist-900" title={current.name}>{current.name}</div>
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                <h2 className="min-w-0 max-w-full truncate text-[17px] font-semibold tracking-[-0.01em] text-mist-900" title={current.name}>{current.name}</h2>
                 {current.is_demo && <Badge className="shrink-0" tone="gamboge">示例</Badge>}
-                <Badge className="shrink-0" tone={current.status === 'disabled' ? 'gamboge' : 'green'}>{current.status === 'disabled' ? '已停用' : '使用中'}</Badge>
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[12.5px] text-mist-500">
-                <span>{platformLabel[current.platform]}</span><span aria-hidden="true">·</span>
-                <span>{platformFormatLabel(current.platform, current.content_format)}</span>
+              <p className="mt-0.5 text-[12px] leading-relaxed text-mist-500">
+                {platformLabel[current.platform]} · {platformFormatLabel(current.platform, current.content_format)}
+                {current.platform === 'toutiao' ? ' · 工作区共享账号，通过发布包人工发布' : ' · 工作区共享账号，仅读取本人账号数据'}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <Badge tone={current.status === 'disabled' ? 'gamboge' : 'green'}>
+                  <span className={cn('mr-0.5 size-1.5 rounded-full', current.status === 'disabled' ? 'bg-gamboge-400' : 'bg-emerald-500')} />
+                  {current.status === 'disabled' ? '已停用' : '使用中'}
+                </Badge>
+                <Badge tone="ink">{canManage ? 'owner 可管理' : '成员只读'}</Badge>
+                <Badge tone="gray">{current.platform === 'toutiao' ? '实验平台' : '会话保存在本机'}</Badge>
               </div>
             </div>
           </div>
