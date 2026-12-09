@@ -183,7 +183,7 @@ export default function SkillEditor({ def: initialDef, copyFrom, initial, fixedA
       {form.scope === 'account' && !def && <Notice>保存后将同时为该账号启用这一条公共技能。</Notice>}
       {form.scope === 'personal' && <p className="text-xs text-mist-500">个人技能仅本人可见、跨工作区携带，需在每个账号档案中分别启用。</p>}
       {builtinCopy && <Notice>将完整内置内容另存为独立副本；保存后可编辑副本，原内置保持不变。</Notice>}
-      <fieldset disabled={locked || builtinCopy} className="space-y-4">
+      <fieldset disabled={locked || builtinCopy} className="space-y-4 rounded-xl border border-mist-200 bg-white p-4">
         <div className="grid gap-3 sm:grid-cols-2"><Field label="名称" counter={{ value: runeLen(normalized.name), max: 30 }}><Input value={form.name} onChange={e => set({ name: e.target.value })} /></Field>
           <Field label="用途（summary）" counter={{ value: runeLen(normalized.summary), max: 60 }}><Input value={form.summary} onChange={e => set({ summary: e.target.value })} /></Field></div>
         <Field label="触发说明（什么时候适用）" counter={{ value: runeLen(normalized.triggers), max: 120 }}><Input value={form.triggers} onChange={e => set({ triggers: e.target.value })} /></Field>
@@ -218,16 +218,16 @@ export default function SkillEditor({ def: initialDef, copyFrom, initial, fixedA
         {(quotaFull || bindingsFull) && <Notice tone="gamboge">{quotaFull ? '该范围定义额度已满' : '账号公共绑定额度已满'}。请先单项管理已有技能。<a className="underline" href={bindingsFull ? `/a/${form.account_id}/profile?tab=skills` : '/settings/skills'}>管理已有技能</a></Notice>}
         {(quota.error || bindings.error) && <Notice tone="gamboge">额度读取失败，保存已暂停。<Button onClick={() => { void quota.refetch(); if (form.scope === 'account') void bindings.refetch() }}>重试额度检查</Button></Notice>}
       </div>}
-      {publicScope && <label className="flex items-start gap-2 rounded border border-mist-200 bg-mist-50 p-3 text-sm"><Switch label="确认公开这个技能" checked={confirmPublic} disabled={locked} onChange={setConfirmPublic} />
+      {publicScope && <label className="flex items-start gap-2 rounded-xl border border-mist-200 bg-mist-50 p-3 text-sm"><Switch label="确认公开这个技能" checked={confirmPublic} disabled={locked} onChange={setConfirmPublic} />
         <span>我确认将以上技能内容公开给{form.scope === 'workspace' ? '当前工作区全体成员' : '该账号所在工作区全体成员（含观察者）'}。{copyFrom?.scope === 'personal' && '原个人定义保留，公开副本独立。'}</span></label>}
       {publicScope && !confirmPublic && <p className="text-xs text-gamboge-700">公开保存前需勾选确认；未确认不会写入。</p>}
       {importMode && <Notice tone="gamboge">{warnings.length ? `解析告警 ${warnings.length} 条：${warnings.map(w => `${w.field}：${w.message}`).join('；')}` : '导入内容已解析，确认字段后保存。'}</Notice>}
-      {!viewer && !builtinCopy && !importMode && <div className="space-y-2 rounded border border-mist-200 p-3">
+      {!viewer && !builtinCopy && !importMode && <div className="space-y-2 rounded-xl border border-mist-200 bg-mist-50/40 p-4">
         <p className="text-sm font-medium">AI 辅助起草（可选）</p><Textarea rows={2} disabled={locked} placeholder="描述你想要的技能，例如：起草小红书笔记开头的方法" value={draftBrief} onChange={e => setDraftBrief(e.target.value)} />
         <Button variant="ghost" loading={drafting} disabled={busy || !draftBrief.trim()} onClick={() => void draft()}>生成草稿</Button>{stage && <p role="status">{stage}</p>}
         <p className="text-xs text-mist-500">草稿需确认后保存；失败保留当前表单。调用产生的用量仍计入用量记录。</p>
       </div>}
-      {!def && !copyFrom && !importMode && <div className="space-y-2 rounded border border-mist-200 p-3">
+      {!def && !copyFrom && !importMode && <div className="space-y-2 rounded-xl border border-mist-200 bg-mist-50/40 p-4">
         <p className="text-sm font-medium">导入 .md 文件内容</p><input type="file" accept=".md,text/markdown,text/plain" aria-label="选择技能文件" disabled={locked} onChange={e => { void chooseFile(e.target.files?.[0]); e.target.value = '' }} />
         <Textarea rows={4} disabled={locked} aria-label="导入 Markdown 内容" value={importContent} onChange={e => setImportContent(e.target.value)} />
         <Button variant="ghost" loading={busy} disabled={drafting || !importContent.trim()} onClick={() => void parseImport()}>解析预览</Button>

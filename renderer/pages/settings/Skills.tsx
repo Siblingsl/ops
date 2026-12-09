@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Download, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { Download, Pencil, Plus, Search, Sparkles, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -79,14 +79,18 @@ function SkillsLibrary() {
         <div className="divide-y divide-mist-100">
           {!list.isPending && !list.error && list.data?.pages[0].total === 0 && <Empty title="还没有匹配的技能" desc="新建一条个人技能，或从内置技能另存为副本。" />}
           {list.data?.pages.flatMap(p => p.items).map(skill => (
-            <div key={skill.id} className="flex items-start gap-3 px-5 py-3.5">
+            <div key={skill.id} className="flex items-start gap-3 px-5 py-3.5 transition hover:bg-mist-50/60">
+              <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600 ring-1 ring-inset ring-ink-100">
+                <Sparkles className="size-4" />
+              </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2"><span className="text-[14px] font-medium text-ink-800">{skill.name}</span>
-                  <Badge>{skillScopeLabel(skill.scope)}</Badge>{skill.status === 'disabled' && <Badge>已停用</Badge>}
+                  <Badge>{skillScopeLabel(skill.scope)}</Badge>
+                  <Badge tone={skill.status === 'active' ? 'green' : 'gray'}>{skill.status === 'active' ? '启用中' : '已停用'}</Badge>
                   {skill.origin === 'imported' && <Badge>导入</Badge>}{skill.origin === 'copied' && <Badge>另存</Badge>}
                   <span className="text-[12px] text-mist-400">v{skill.revision}</span></div>
-                <p className="mt-0.5 truncate text-[13px] text-mist-500">{skill.summary}</p>
-                <p className="mt-0.5 truncate text-[12px] text-mist-400">触发：{skill.triggers}</p>
+                <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-mist-500">{skill.summary}</p>
+                <p className="mt-0.5 line-clamp-2 text-[12px] text-mist-400">触发：{skill.triggers}</p>
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-1">
                 <Button variant="ghost" size="sm" onClick={() => setSelected({ id: skill.id, mode: 'view' })}>查看详情</Button>
@@ -118,11 +122,38 @@ function SkillDefinitionDialog({ id, mode, onClose, onCopy, onSaved }: {
   if (mode !== 'view') return <SkillEditor def={mode === 'edit' ? def : undefined} copyFrom={mode === 'copy' ? def : undefined}
     initial={{ ...skillFields(def), status: mode === 'edit' ? def.status : 'active', scope: mode === 'edit' ? def.scope : 'personal', account_id: mode === 'edit' ? def.account_id : '' }} onClose={onClose} onSaved={onSaved} />
   return <Dialog open onClose={onClose} title="技能详情" ariaLabel="技能详情" width="max-w-2xl" footer={<SkillReplayFooter skill={def} onCopy={onCopy} />}>
-    <div className="space-y-3 text-sm"><h2 className="font-semibold">{def.name}</h2><p>{skillScopeLabel(def.scope)} · v{def.revision} · {def.status === 'active' ? '启用中' : '已停用'}</p>
-      <p>用途：{def.summary}</p><p>触发：{def.triggers}</p><p>平台：{def.platforms.join('、') || '全部'}；形态：{def.content_formats.join('、') || '全部'}；任务：{def.task_types.join('、') || '默认创作集合'}</p>
-      <pre className="whitespace-pre-wrap break-words rounded bg-mist-50 p-3 font-sans">{def.instructions}</pre>
+    <div data-testid="s03-skill-detail" className="space-y-4 text-sm">
+      <div className="rounded-xl border border-mist-200 bg-mist-50/40 p-4">
+        <div className="flex items-start gap-3">
+          <div className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-ink-600 ring-1 ring-inset ring-ink-100"><Sparkles className="size-4" /></div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2"><h2 className="font-semibold text-ink-900">{def.name}</h2>
+              <Badge tone={def.status === 'active' ? 'green' : 'gray'}>{def.status === 'active' ? '启用中' : '已停用'}</Badge></div>
+            <p className="mt-0.5 text-[12.5px] text-mist-500">{skillScopeLabel(def.scope)} · 可复用创作指令包</p>
+          </div>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="rounded-lg bg-white p-2.5 ring-1 ring-inset ring-mist-100"><span className="block text-[11.5px] text-mist-400">保存范围</span><span className="mt-0.5 block font-medium text-ink-800">{skillScopeLabel(def.scope)}</span></div>
+          <div className="rounded-lg bg-white p-2.5 ring-1 ring-inset ring-mist-100"><span className="block text-[11.5px] text-mist-400">版本</span><span className="mt-0.5 block font-medium text-ink-800">v{def.revision}</span></div>
+          <div className="rounded-lg bg-white p-2.5 ring-1 ring-inset ring-mist-100"><span className="block text-[11.5px] text-mist-400">入口</span><span className="mt-0.5 block font-medium text-ink-800">{def.task_enabled || def.agent_enabled ? '已开启' : '未开启'}</span></div>
+        </div>
+      </div>
+      <section className="rounded-xl border border-mist-100 bg-white p-4">
+        <h3 className="text-[13px] font-semibold text-ink-800">用途</h3>
+        <p className="mt-1 leading-relaxed text-mist-600">{def.summary}</p>
+        <h3 className="mt-4 text-[13px] font-semibold text-ink-800">触发说明</h3>
+        <p className="mt-1 leading-relaxed text-mist-600">{def.triggers}</p>
+      </section>
+      <section className="rounded-xl border border-mist-100 bg-white p-4">
+        <h3 className="text-[13px] font-semibold text-ink-800">适用配置</h3>
+        <p className="mt-1 leading-relaxed text-mist-600">平台：{def.platforms.join('、') || '全部'}；形态：{def.content_formats.join('、') || '全部'}；任务：{def.task_types.join('、') || '默认创作集合'}</p>
+      </section>
+      <section className="rounded-xl border border-mist-100 bg-white p-4">
+        <h3 className="text-[13px] font-semibold text-ink-800">完整指令（只读）</h3>
+        <pre className="mt-2 whitespace-pre-wrap break-words rounded-lg bg-mist-50 p-3 font-sans text-[13px] leading-relaxed text-mist-700">{def.instructions}</pre>
+      </section>
       {(def.procedure?.length ?? 0) > 0 && <SkillProcedureTimeline skill={def} />}
-      <p>{def.task_enabled ? '生成入口已开启' : '生成入口已关闭'}；{def.agent_enabled ? '智能体入口已开启' : '智能体入口已关闭'}</p>
+      <p className="rounded-lg bg-mist-50 px-3 py-2 text-[12.5px] text-mist-500">{def.task_enabled ? '生成入口已开启' : '生成入口已关闭'}；{def.agent_enabled ? '智能体入口已开启' : '智能体入口已关闭'}</p>
     </div>
   </Dialog>
 }
@@ -160,16 +191,15 @@ function DeleteSkillButton({ skill, onDeleted }: { skill: SkillDefinition; onDel
  * gate=confirm 标注“需确认”。只展示，不执行。
  */
 function SkillProcedureTimeline({ skill }: { skill: SkillDefinition }) {
-  return <div data-testid="skill-procedure-timeline" className="rounded border border-mist-200 p-3">
-    <p className="text-[13px] font-medium text-ink-700">流程步骤（v{skill.procedure_version ?? 1}）</p>
-    <ol className="mt-2 space-y-2">
-      {(skill.procedure ?? []).map(step => <li key={step.seq} data-testid={`skill-procedure-step-${step.seq}`} className="flex gap-2 text-[13px]">
-        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-mist-100 text-[11px] font-medium">{step.seq}</span>
+  return <div data-testid="skill-procedure-timeline" className="rounded-xl border border-mist-100 bg-white p-4">
+    <p className="text-[13px] font-semibold text-ink-800">流程步骤（v{skill.procedure_version ?? 1}）</p>
+    <ol className="mt-3 space-y-3">
+      {(skill.procedure ?? []).map(step => <li key={step.seq} data-testid={`skill-procedure-step-${step.seq}`} className="flex gap-3 text-[13px]">
+        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-[11.5px] font-semibold text-ink-600 ring-1 ring-inset ring-ink-100">{step.seq}</span>
         <span className="min-w-0">
-          <span className="font-medium">{step.title}</span>
-          {step.gate === 'confirm' && <Badge>需确认</Badge>}
-          <span className="block text-mist-500">{step.action}</span>
-          {step.tool && <span className="block text-[12px] text-mist-400">工具：{step.tool}</span>}
+          <span className="flex flex-wrap items-center gap-2 font-medium text-ink-800">{step.title}{step.gate === 'confirm' && <Badge tone="gamboge">需确认</Badge>}</span>
+          <span className="mt-0.5 block leading-relaxed text-mist-500">{step.action}</span>
+          {step.tool && <span className="mt-0.5 block text-[12px] text-mist-400">工具：{step.tool}</span>}
         </span>
       </li>)}
     </ol>

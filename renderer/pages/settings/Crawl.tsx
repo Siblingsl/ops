@@ -224,39 +224,82 @@ export function HotSources() {
   }
   const presets = query.data?.presets ?? []
   const searchSource = query.data?.sources.find((s) => s.kind === 'search')
-  return <div className="max-w-3xl animate-fade-in space-y-5"><PageHeader title="工作区热点来源" desc="只使用全站已启用的来源和本工作区的 RSS。" />
-    {query.isError ? <Notice tone="red">{errorMessage(query.error)}</Notice> : query.isPending ? <Spinner /> : <Card><div className="space-y-4 p-5">
-      {!query.data.enabled && <Notice>热点采集未开启；来源配置会保存，当前不发出采集请求。{me?.is_system_admin && <> 请前往「<Link to="/settings/crawl" className="font-medium underline underline-offset-2">热点采集与日志</Link>」开启全站采集。</>}</Notice>}
-      {query.data.sources.map((s) => {
-        const activePause = isActivePause(s.paused_until)
-        return <div key={s.key} className="space-y-1">
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" title={!owner ? roleReadOnlyHint.owner : busy ? '正在保存…' : undefined} disabled={!owner || busy} checked={selected.includes(s.key)} onChange={(e) => setSelected((v) => e.target.checked ? [...v, s.key] : v.filter((key) => key !== s.key))} />{s.name}{s.kind === 'search' && <Badge tone="ink">联网搜索</Badge>}</label>
-          {(!!s.error?.trim() || activePause) && <div className="flex flex-wrap items-center gap-2 pl-6">
-            <span className={activePause ? 'text-xs text-gamboge-700' : 'text-xs text-danger'}>{sourceIssue(s).reason}{activePause ? ` · 暂停至 ${new Date(s.paused_until!).toLocaleString('zh-CN')}` : ''}</span>
-            <Button size="sm" variant="ghost" onClick={() => setFallbackIssues([sourceIssue(s)])}>查看原因与手动粘贴参考</Button>
-          </div>}
-        </div>
-      })}
-      {!query.data.sources.length && <Notice>暂无可选全站来源，可添加行业 RSS。</Notice>}
-      <div className="space-y-3" data-testid="hot-source-presets">
-        <h3 className="font-semibold">推荐公开 RSS 模板（一键填入）</h3>
-        <p className="text-xs text-mist-500">均为公开 RSS / Atom 地址；填入后仍需点击「保存来源」入库并勾选，才会进入采集。</p>
-        {presets.map((preset) => {
-          const filled = rss.some((r) => r.url.trim() === preset.url.trim())
-          const blocked = !owner || busy || rss.length >= 10
-          return <div key={preset.key} className="space-y-1 rounded-lg border border-mist-200 p-3">
-            <div className="flex flex-wrap items-center gap-2"><strong className="text-sm">{preset.name}</strong><Badge>{preset.category}</Badge></div>
-            <p className="text-xs text-mist-600">{preset.description}</p>
-            <p className="break-all text-xs text-mist-400">{preset.url}</p>
-            <Button size="sm" disabled={filled || blocked} disabledHint={!owner ? roleReadOnlyHint.owner : filled ? '该地址已在下方表单中' : '最多 10 个自定义 RSS'} onClick={() => setRSS((v) => [...v, { key: '', name: preset.name, url: preset.url }])}>{filled ? '已填入' : '一键填入'}</Button>
+  const collectionEnabled = query.data?.enabled ?? false
+  const collectionLabel = query.data ? collectionEnabled ? '采集已开启' : '采集未开启' : '读取中'
+  return <div className="max-w-3xl animate-fade-in space-y-5">
+    <PageHeader title="热点来源" desc="只使用公开来源做内部参考；固定来源与行业 RSS 由工作区共享，联网搜索默认关闭。"
+      action={<Badge tone={collectionEnabled ? 'green' : 'gray'}>{collectionLabel}</Badge>} />
+    {query.isError ? <Notice tone="red">{errorMessage(query.error)}</Notice> : query.isPending ? <Spinner /> : <Card>
+      <CardHeader title="来源开关" desc="勾选后才会进入采集；关闭不会删除配置。" />
+      {!query.data.enabled && <div className="px-5 pt-4"><Notice>热点采集未开启；来源配置会保存，当前不发出采集请求。{me?.is_system_admin && <> 请前往「<Link to="/settings/crawl" className="font-medium underline underline-offset-2">热点采集与日志</Link>」开启全站采集。</>}</Notice></div>}
+      <div className="divide-y divide-mist-100">
+        {query.data.sources.map((s) => {
+          const activePause = isActivePause(s.paused_until)
+          return <div key={s.key} className="px-5 py-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
+                <input type="checkbox" aria-label={s.name} title={!owner ? roleReadOnlyHint.owner : busy ? '正在保存…' : undefined} disabled={!owner || busy} checked={selected.includes(s.key)} onChange={(e) => setSelected((v) => e.target.checked ? [...v, s.key] : v.filter((key) => key !== s.key))} className="mt-0.5 size-4 shrink-0 rounded border-mist-300 accent-ink-600" />
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-ink-800">
+                    {s.name}
+                    {s.kind === 'search' && <Badge tone="ink">联网搜索</Badge>}
+                    {activePause ? <Badge tone="red">临时暂停</Badge> : s.error?.trim() ? <Badge tone="red">异常</Badge> : <Badge tone={selected.includes(s.key) ? 'green' : 'gray'}>{selected.includes(s.key) ? '已启用' : '已关闭'}</Badge>}
+                  </span>
+                  <span className="mt-0.5 block text-[11.5px] text-mist-400">
+                    {s.kind === 'search' ? '联网搜索' : s.workspace_id ? '工作区 RSS' : '全站公开来源'} · 每 {s.interval_min} 分钟 · 每次最多 {s.max_items} 条
+                  </span>
+                </span>
+              </label>
+            </div>
+            {(!!s.error?.trim() || activePause) && <div className="mt-2 flex flex-wrap items-center gap-2 pl-7">
+              <span className={activePause ? 'text-xs text-gamboge-700' : 'text-xs text-danger'}>{sourceIssue(s).reason}{activePause ? ` · 暂停至 ${new Date(s.paused_until!).toLocaleString('zh-CN')}` : ''}</span>
+              <Button size="sm" variant="ghost" onClick={() => setFallbackIssues([sourceIssue(s)])}>查看原因与手动粘贴参考</Button>
+            </div>}
           </div>
         })}
       </div>
-      <h3 className="font-semibold">自定义 RSS</h3>
-      {rss.map((r, i) => <div key={i} className="space-y-2 rounded-lg border border-mist-200 p-3"><Field label="名称"><Input disabled={!owner || busy} disabledHint={!owner ? roleReadOnlyHint.owner : '正在保存…'} value={r.name} onChange={(e) => setRSS((v) => v.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} /></Field><Field label="订阅地址"><Textarea rows={1} disabled={!owner || busy} disabledHint={!owner ? roleReadOnlyHint.owner : '正在保存…'} value={r.url} onChange={(e) => setRSS((v) => v.map((x, j) => j === i ? { ...x, url: e.target.value } : x))} /></Field>{!r.key && <Button size="sm" variant="ghost" disabled={!owner || busy} onClick={() => setRSS((v) => v.filter((_, j) => j !== i))}>移除</Button>}</div>)}
-      <SearchSourceForm disabled={!owner} refresh={() => inv(['hot-sources'])} source={searchSource} />
- {owner && <div className="flex gap-2"><Button disabled={busy || rss.length >= 10} onClick={() => setRSS((r) => [...r, { key: '', name: '', url: '' }])}>添加 RSS</Button><Button variant="primary" loading={busy} onClick={save}>保存来源</Button></div>}
-    </div></Card>}
+      {!query.data.sources.length && <div className="px-5 py-4"><Notice>暂无可选全站来源，可添加行业 RSS。</Notice></div>}
+      <div className="space-y-5 p-5">
+        <div className="space-y-3 rounded-xl border border-mist-200 bg-mist-50/40 p-4" data-testid="hot-source-presets">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 className="font-semibold text-ink-800">推荐公开 RSS 模板</h3>
+              <p className="mt-0.5 text-xs text-mist-500">均为公开 RSS / Atom 地址；填入后仍需点击「保存来源」入库并勾选，才会进入采集。</p>
+            </div>
+            <Badge>{presets.length} 个可选</Badge>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {presets.map((preset) => {
+              const filled = rss.some((r) => r.url.trim() === preset.url.trim())
+              const blocked = !owner || busy || rss.length >= 10
+              return <div key={preset.key} className="space-y-2 rounded-lg border border-mist-200 bg-white p-3">
+                <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-ink-800">{preset.name}</strong><Badge>{preset.category}</Badge></div>
+                <p className="text-xs leading-relaxed text-mist-600">{preset.description}</p>
+                <p className="break-all text-[11.5px] text-mist-400">{preset.url}</p>
+                <Button size="sm" disabled={filled || blocked} disabledHint={!owner ? roleReadOnlyHint.owner : filled ? '该地址已在下方表单中' : '最多 10 个自定义 RSS'} onClick={() => setRSS((v) => [...v, { key: '', name: preset.name, url: preset.url }])}>{filled ? '已填入' : '一键填入'}</Button>
+              </div>
+            })}
+          </div>
+        </div>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-semibold text-ink-800">自定义 RSS</h3>
+            <Badge>{rss.length} / 10</Badge>
+          </div>
+          {rss.length === 0 && <p className="text-xs text-mist-500">还没有自定义 RSS；可从上方模板一键填入，或手动添加。</p>}
+          {rss.map((r, i) => <div key={i} className="grid gap-3 rounded-xl border border-mist-200 bg-white p-4 lg:grid-cols-[150px_minmax(0,1fr)_auto] lg:items-end">
+            <Field label="名称"><Input disabled={!owner || busy} disabledHint={!owner ? roleReadOnlyHint.owner : '正在保存…'} value={r.name} onChange={(e) => setRSS((v) => v.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} /></Field>
+            <Field label="订阅地址"><Textarea rows={1} className="min-h-9 resize-none" disabled={!owner || busy} disabledHint={!owner ? roleReadOnlyHint.owner : '正在保存…'} value={r.url} onChange={(e) => setRSS((v) => v.map((x, j) => j === i ? { ...x, url: e.target.value } : x))} /></Field>
+            {!r.key && <Button size="sm" variant="ghost" disabled={!owner || busy} onClick={() => setRSS((v) => v.filter((_, j) => j !== i))}>移除</Button>}
+          </div>)}
+        </div>
+        <SearchSourceForm disabled={!owner} refresh={() => inv(['hot-sources'])} source={searchSource} />
+        {owner && <div className="flex flex-wrap items-center gap-2 border-t border-mist-100 pt-4">
+          <Button disabled={busy || rss.length >= 10} onClick={() => setRSS((r) => [...r, { key: '', name: '', url: '' }])}>添加 RSS</Button>
+          <Button variant="primary" loading={busy} onClick={save}>保存来源</Button>
+        </div>}
+      </div>
+    </Card>}
     <HotFallbackDialog open={fallbackIssues.length > 0} onClose={() => setFallbackIssues([])} issues={fallbackIssues} accountId={account?.id} />
   </div>
 }

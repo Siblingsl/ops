@@ -2,7 +2,7 @@ import { Keyboard } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Button, Card, CardHeader, cn, Notice, PageHeader, Switch } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, cn, Notice, PageHeader, Switch } from '@/components/ui'
 import { confirm } from '@/components/dialog'
 import { errorMessage } from '@/lib/api'
 import { getPlatformCollectionDisabledInfo, useDesktopCapabilities } from '@/lib/desktop-capabilities'
@@ -17,6 +17,12 @@ import DesktopUpdateDialog from '@/components/desktop-update-dialog'
 // 读不到的状态一律如实显示「不可读」，绝不伪造成在线或健康。
 const diagnosticsConnectionLabels = { online: '已连接', offline: '离线', unknown: '状态未知' } as const
 const diagnosticsChannelLabels = { disconnected: '未连接', connecting: '连接中', ready: '已连接', error: '通道异常' } as const
+
+const costTierOptions = [
+  { value: 'economy', label: '省钱', desc: '优先用便宜、快速的模型，适合整理笔记、打标签等轻任务。' },
+  { value: 'standard', label: '标准', desc: '默认档位，兼顾质量与花费。' },
+  { value: 'quality', label: '高质量', desc: '优先用效果最好的模型，适合重要文章；token 花费更高。' },
+] as const
 
 function Row({ title, desc, children }: { title: string; desc?: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -171,7 +177,7 @@ export default function Preferences() {
   }
   return (
     <div className="max-w-3xl animate-fade-in">
-      <PageHeader title="偏好设置" desc="只影响你自己，不影响同一工作区的其他成员。"
+      <PageHeader title="偏好设置" desc="只影响你自己，写作偏好随账号保存；AI 档位在模型配置里为每档指定具体模型。"
         action={<Button icon={<Keyboard className="size-4" />} onClick={() => window.dispatchEvent(new Event('ops:shortcuts'))}>查看快捷键</Button>} />
       {desktop && <Card className="mb-5">
         <CardHeader title="此电脑" desc="以下设置和状态只针对当前客户端。" />
@@ -246,7 +252,7 @@ export default function Preferences() {
         </div>
       </Card>}
       <Card className="mb-5">
-        <CardHeader title="写作" desc="段落起草、续写与检查的默认行为" />
+        <CardHeader title="写作" desc="段落起草、续写与检查的默认行为" action={<Badge tone="ink">个人偏好</Badge>} />
         <div className="divide-y divide-mist-100">
           <Row title="每次生成几个候选" desc="选 3 个时会并排给出三个版本，你挑一个再改；更费 token。">
             <Choice value={prefs.default_variants} onChange={(v) => set({ default_variants: v })} options={[{ value: 1, label: '1 个' }, { value: 3, label: '3 个' }]} />
@@ -277,14 +283,19 @@ export default function Preferences() {
         </div>
       </Card>
       <Card className="mb-5">
-        <CardHeader title="AI 档位" desc="影响起草、改写等任务默认用哪一档模型；在模型配置里可为每档指定具体模型。" />
-        <div className="px-5 py-4">
-          <Choice value={prefs.cost_tier} onChange={(v) => set({ cost_tier: v })} options={[
-            { value: 'economy', label: '省钱' }, { value: 'standard', label: '标准' }, { value: 'quality', label: '高质量' },
-          ]} />
-          <p className="mt-2 text-[12.5px] text-mist-500">
-            {prefs.cost_tier === 'economy' ? '优先用便宜、快速的模型，适合整理笔记、打标签等轻任务。' : prefs.cost_tier === 'quality' ? '优先用效果最好的模型，适合重要文章；token 花费更高。' : '默认档位，兼顾质量与花费。'}
-          </p>
+        <CardHeader title="AI 档位" desc="影响起草、改写等任务默认用哪一档模型；在模型配置里可为每档指定具体模型。" action={<Badge>草稿与改写</Badge>} />
+        <div className="grid gap-2.5 p-5 sm:grid-cols-3">
+          {costTierOptions.map((option) => {
+            const active = prefs.cost_tier === option.value
+            return <button key={option.value} type="button" aria-pressed={active} onClick={() => set({ cost_tier: option.value })}
+              className={cn('cursor-pointer rounded-xl border p-3 text-left transition', active ? 'border-ink-500 bg-ink-50/70 shadow-sm' : 'border-mist-200 bg-white hover:border-mist-300 hover:bg-mist-50/50')}>
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-[13px] font-semibold text-mist-900">{option.label}</span>
+                {active && <Badge tone="ink">当前</Badge>}
+              </span>
+              <span className="mt-1 block text-[12px] leading-relaxed text-mist-500">{option.desc}</span>
+            </button>
+          })}
         </div>
       </Card>
       <Card>
