@@ -95,9 +95,12 @@ function AgentRoleManager({ owner }: { owner: boolean }) {
   const canSave = form.name.trim().length > 0 && !save.isPending
   return (
     <Card data-testid="agent-role-manager">
-      <CardHeader title="执行角色" desc="角色决定对话可用的工具白名单与单轮预算；内置角色只能停用，不能删除。" action={owner
-        ? <Button size="sm" variant="primary" data-testid="agent-role-create" onClick={openCreate}><Plus className="size-3.5" />新建角色</Button>
-        : undefined} />
+      <CardHeader title="执行角色" desc="角色决定对话可用的工具白名单与单轮预算；内置角色只能停用，不能删除。" action={(
+        <div className="flex items-center gap-2">
+          {roles.data && <Badge>{roles.data.roles.filter((role) => role.status === 'active').length} 个生效</Badge>}
+          {owner && <Button size="sm" variant="primary" data-testid="agent-role-create" onClick={openCreate}><Plus className="size-3.5" />新建角色</Button>}
+        </div>
+      )} />
       {roles.isLoading && <PageState loading onRetry={() => void roles.refetch()} />}
       {!roles.isLoading && roles.error && <PageState loading={false} error={roles.error} onRetry={() => void roles.refetch()} />}
       {!roles.isLoading && !roles.error && (roles.data?.roles.length ?? 0) === 0 && <Empty title="还没有角色" desc="内置角色会在工作区创建时自动生成；也可以新建自定义角色。" />}
@@ -167,15 +170,19 @@ export default function Agent() {
   useSettingsDraft(false, save.isPending)
   return (
     <div className="max-w-3xl animate-fade-in space-y-5">
-      <PageHeader title="智能体设置" desc="影响当前工作区的所有成员，仅所有者可修改。" />
+      <PageHeader title="智能体设置" desc="影响当前工作区的所有成员，仅所有者可修改；写入仍逐张确认。" action={<Badge tone={owner ? 'ink' : 'gray'}>{owner ? 'owner 可修改' : '只读'}</Badge>} />
       {q.isLoading || !settings ? <PageState loading={q.isLoading} error={q.error ?? q.failureReason} retrying={q.isFetching} onRetry={() => void q.refetch()} emptyTitle="暂无智能体设置" /> : <>
         {!owner && <Notice tone="ink">当前为只读模式，请联系工作区所有者修改设置。</Notice>}
         <Card>
-          <CardHeader title="使用权限" desc="对话仅本人可见，关闭智能体不会删除已有对话。" />
+          <CardHeader title="使用权限" desc="对话仅本人可见，关闭智能体不会删除已有对话。"
+            action={<Badge tone={options.filter((option) => settings[option.key]).length > 0 ? 'green' : 'gray'}>{options.filter((option) => settings[option.key]).length}/3 开启</Badge>} />
           <div className="divide-y divide-mist-100">
-            {options.map((option) => <div key={option.key} className="flex items-start justify-between gap-6 px-5 py-3.5">
-              <div>
-                <div className="text-[13.5px] font-medium text-mist-800">{option.title}</div>
+            {options.map((option) => <div key={option.key} className="flex flex-wrap items-start justify-between gap-4 px-5 py-3.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[13.5px] font-medium text-mist-800">{option.title}</span>
+                  <Badge tone={settings[option.key] ? 'green' : 'gray'}>{settings[option.key] ? '已开启' : '已关闭'}</Badge>
+                </div>
                 <p className="mt-0.5 text-[12.5px] leading-relaxed text-mist-500">{option.desc}</p>
               </div>
               <Switch label={option.title} checked={settings[option.key]} disabled={!owner || save.isPending} disabledHint={roleReadOnlyHint.owner} onChange={(value) => save.mutate({ [option.key]: value })} />

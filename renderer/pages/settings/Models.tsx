@@ -529,7 +529,7 @@ function ThreeSlotCard({ providers }: { providers: Provider[] }) {
       {mainMixed && <div className="border-b border-orange-100 bg-orange-50 px-5 py-2 text-[12.5px] text-orange-800">
         当前「默认模型」与「智能体对话」指向不同模型；保存后会统一为主写作模型。
       </div>}
-      <div className="grid gap-3 p-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 p-5 lg:grid-cols-3">
         {modelSlots.map((slot) => {
           const pick = picks[slot.key]
           const cap = capOf(pick)
@@ -591,19 +591,24 @@ function RoutesCard({ providers }: { providers: Provider[] }) {
   }
   const active = providers.filter((p) => p.status === 'active')
   return (
-    <Card>
+    <Card data-testid="s02-routing">
       <CardHeader title="任务路由" desc="每类任务可以指定不同模型和备用模型。主模型网络错误、限流或超时时自动改用备用模型。未指定的任务使用「默认模型」；经济档 / 质量档在个人偏好中切换。"
-        action={<Button size="sm" variant="primary" loading={busy} onClick={save}>保存路由</Button>} />
-      <div className="hidden grid-cols-[160px_1fr_1fr_1fr_1fr] gap-3 border-b border-mist-100 px-5 py-2 text-[12px] text-mist-400 lg:grid">
-        <span>任务</span><span>供应商</span><span>模型</span><span>备用供应商</span><span>备用模型</span>
-      </div>
-      <div className="divide-y divide-mist-100">
+        action={<div className="flex items-center gap-2">
+          <Badge>共 {routes.length} 类</Badge>
+          <Button size="sm" variant="primary" loading={busy} onClick={save}>保存路由</Button>
+        </div>} />
+      <div className="overflow-x-auto">
+        <div className="min-w-[760px]">
+          <div className="grid grid-cols-[160px_1fr_1fr_1fr_1fr] gap-3 border-b border-mist-100 px-5 py-2 text-[12px] text-mist-400">
+            <span>任务</span><span>供应商</span><span>模型</span><span>备用供应商</span><span>备用模型</span>
+          </div>
+          <div className="divide-y divide-mist-100">
         {routes.map((r, i) => {
           if (!showAll && !keyRoutes.includes(r.task_type)) return null
           const prov = providers.find((p) => p.id === r.provider_id)
           const fb = providers.find((p) => p.id === r.fallback_provider_id)
           return (
-            <div key={r.task_type} className="grid grid-cols-2 items-center gap-3 px-5 py-2.5 lg:grid-cols-[160px_1fr_1fr_1fr_1fr]">
+            <div key={r.task_type} className="grid grid-cols-[160px_1fr_1fr_1fr_1fr] items-center gap-3 px-5 py-2.5">
               <div className="text-[13.5px] font-medium text-mist-800">{r.label}{r.task_type === 'default' && <Badge tone="ink" className="ml-1.5">必填</Badge>}</div>
               <Select aria-label={`${r.label} 供应商`} value={r.provider_id ?? ''} onChange={(e) => {
                 const p = providers.find((x) => x.id === e.target.value)
@@ -630,8 +635,10 @@ function RoutesCard({ providers }: { providers: Provider[] }) {
             </div>
           )
         })}
+          </div>
+        </div>
       </div>
-      <button type="button" onClick={() => setShowAll((v) => !v)}
+      <button type="button" data-testid="s02-routing-all" onClick={() => setShowAll((v) => !v)}
         className="w-full cursor-pointer border-t border-mist-100 px-5 py-2.5 text-left text-[12.5px] text-mist-500 hover:bg-mist-50 hover:text-ink-700">
         {showAll ? '收起其他任务' : `其他 ${routes.length - keyRoutes.length} 类任务默认跟随主力模型，需要时再单独指定${custom ? `（已单独指定 ${custom} 类）` : ''} →`}
       </button>
@@ -659,15 +666,18 @@ function SamplingCard() {
       toast.success('采样温度已保存')
     } catch (e) { toast.error(errorMessage(e)) } finally { setBusy(false) }
   }
-  return <Card className="space-y-4 p-5">
-    <div className="flex items-start gap-4">
-      <div className="flex-1"><div className="text-[15px] font-semibold text-mist-900">采样温度</div>
-        <p className="mt-0.5 text-[13px] text-mist-500">默认按任务设置：标题和选题更发散，事实核查更稳定。部分模型会忽略此参数，以供应商支持为准。</p>
+  return <Card>
+    <CardHeader title="采样温度" desc="默认按任务设置：标题和选题更发散，事实核查更稳定。部分模型会忽略此参数，以供应商支持为准。"
+      action={<Switch checked={fixed} onChange={setFixed} label="统一温度" />} />
+    <div className="space-y-4 p-5">
+      {fixed
+        ? <Field label="统一温度值" hint="0–2；建议 0.7，事实核查可设 0.2–0.4。"><Input type="number" min={0} max={2} step={0.1} value={value} onChange={e => setValue(e.target.value)} /></Field>
+        : <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-mist-500">当前按任务自动取样：标题 / 选题更发散，事实核查更稳定。</p>}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 pt-3">
+        <p className="text-[11.5px] text-mist-500">修改后保存才会写入工作区设置。</p>
+        <Button size="sm" loading={busy} onClick={save} disabled={fixed && (value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 2)}>保存采样温度</Button>
       </div>
-      <Switch checked={fixed} onChange={setFixed} label="统一温度" />
     </div>
-    {fixed && <Field label="统一温度值"><Input type="number" min={0} max={2} step={0.1} value={value} onChange={e => setValue(e.target.value)} /></Field>}
-    <Button size="sm" loading={busy} onClick={save} disabled={fixed && (value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 2)}>保存采样温度</Button>
   </Card>
 }
 
@@ -686,21 +696,21 @@ function LimitCard() {
     }
   }
   return (
-    <Card className="p-5">
-      <div className="flex items-start gap-4">
-        <div className="flex-1">
-          <div className="text-[15px] font-semibold text-mist-900">每日 token 上限</div>
-          <p className="mt-0.5 text-[13px] text-mist-500">达到上限后，当天的 AI 功能暂停，写作、检查和推送不受影响。</p>
-        </div>
-        <Switch checked={limit.enabled} onChange={(v) => save({ ...limit, enabled: v })} label="启用上限" />
+    <Card>
+      <CardHeader title="每日 token 上限" desc="达到上限后，当天的 AI 功能暂停，写作、检查和推送不受影响。"
+        action={<Switch checked={limit.enabled} onChange={(v) => save({ ...limit, enabled: v })} label="启用上限" />} />
+      <div className="p-5">
+        {limit.enabled ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <Input type="number" min={1000} step={10000} value={limit.daily_tokens} className="w-48"
+              onChange={(e) => setLimit({ ...limit, daily_tokens: Number(e.target.value) })} onBlur={() => save(limit)} />
+            <span className="text-[13px] text-mist-500">token / 天</span>
+            <span className="text-[11.5px] text-mist-400">修改后失焦自动保存；次日 00:00 重置。</span>
+          </div>
+        ) : (
+          <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-[12.5px] text-mist-500">当前未启用每日上限；开启后可设置工作区每天可用的 token 总量。</p>
+        )}
       </div>
-      {limit.enabled && (
-        <div className="mt-4 flex items-center gap-2">
-          <Input type="number" min={1000} step={10000} value={limit.daily_tokens} className="w-48"
-            onChange={(e) => setLimit({ ...limit, daily_tokens: Number(e.target.value) })} onBlur={() => save(limit)} />
-          <span className="text-[13px] text-mist-500">token / 天</span>
-        </div>
-      )}
     </Card>
   )
 }
@@ -723,15 +733,16 @@ function WeeklyDraftCard() {
     } finally { setBusy(false) }
   }
   return (
-    <Card className="p-5">
-      <div className="flex items-start gap-4">
-        <div className="flex-1">
-          <div className="text-[15px] font-semibold text-mist-900">每周复盘草稿</div>
-          <p className="mt-0.5 text-[13px] text-mist-500">
-            每周一在后台用经济档模型，按近 30 天作品的第 7 天数据为每个账号生成一份复盘草稿，并发通知。草稿里的建议仍要逐条采纳；第 7 天数据少于 3 篇时不生成，只提醒先补数据。会消耗 AI 用量。
-          </p>
-        </div>
-        <Switch checked={on} onChange={save} disabled={busy} label="每周复盘草稿" />
+    <Card>
+      <CardHeader title="每周复盘草稿" desc="每周一在后台用经济档模型，按近 30 天作品的第 7 天数据为每个账号生成一份复盘草稿，并发通知。草稿里的建议仍要逐条采纳；第 7 天数据少于 3 篇时不生成，只提醒先补数据。会消耗 AI 用量。"
+        action={<div className="flex items-center gap-2">
+          <Badge tone={on ? 'green' : 'gray'}>{on ? '已开启' : '默认关闭'}</Badge>
+          <Switch checked={on} onChange={save} disabled={busy} label="每周复盘草稿" />
+        </div>} />
+      <div className="grid grid-cols-1 gap-3 p-5 text-[12.5px] text-mist-500 sm:grid-cols-3">
+        <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">运行时间</span><div className="mt-0.5 font-medium text-mist-700">每周一 · 后台</div></div>
+        <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">数据口径</span><div className="mt-0.5 font-medium text-mist-700">近 30 天作品第 7 天</div></div>
+        <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">生成条件</span><div className="mt-0.5 font-medium text-mist-700">每个账号至少 3 篇</div></div>
       </div>
     </Card>
   )
@@ -878,26 +889,59 @@ export default function Models() {
           </div>
         </div>
       )}
+      {list.length > 0 && <div className="flex flex-wrap items-end justify-between gap-2 border-t border-mist-100 pt-4">
+        <div>
+          <h2 className="text-[15px] font-semibold text-mist-900">模型供应商</h2>
+          <p className="mt-0.5 text-[12.5px] text-mist-500">每张卡片对应一个 OpenAI 兼容接口；模型名与能力自检结果按供应商展示。</p>
+        </div>
+        <span className="text-[12px] text-mist-500">{list.length} 个供应商 · {list.reduce((count, provider) => count + provider.models.length, 0)} 个模型</span>
+      </div>}
       {list.length === 0 ? (
-        <Card><Empty icon={<Cpu className="size-5" />} title="还没有配置模型" desc="没有模型时 AI 按钮不可用，写作、检查和推送不受影响。快速配置只需选供应商、填一次密钥，按用途填模型名。"
-          action={isOwner ? <Button variant="primary" icon={<Zap className="size-4" />} onClick={() => setQuick(true)}>快速配置</Button> : undefined} /></Card>
+        <>
+          <Card>
+            <Empty icon={<Cpu className="size-5" />} title="还没有配置模型" desc="没有模型时 AI 按钮不可用，写作、检查和推送不受影响。快速配置只需选供应商、填一次密钥，按用途填模型名。"
+              action={isOwner ? <div className="flex flex-wrap items-center justify-center gap-2">
+                <Button variant="primary" icon={<Zap className="size-4" />} onClick={() => setQuick(true)}>快速配置</Button>
+                <Button icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>手动添加</Button>
+              </div> : undefined} />
+          </Card>
+          <Card className="@container">
+            <CardHeader title="配置前先确认" desc="服务器执行要求接口可从公网访问；本机执行适合 Ollama、LM Studio 与回环地址。" />
+            <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-3">
+              <div className="rounded-lg bg-mist-50 px-3 py-2.5">
+                <div className="text-[11.5px] text-mist-500">推荐接口</div>
+                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">OpenAI 兼容 /v1</div>
+              </div>
+              <div className="rounded-lg bg-mist-50 px-3 py-2.5">
+                <div className="text-[11.5px] text-mist-500">必填</div>
+                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">地址 · 密钥 · 模型名</div>
+              </div>
+              <div className="rounded-lg bg-mist-50 px-3 py-2.5">
+                <div className="text-[11.5px] text-mist-500">保存后</div>
+                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">先自检再套用槽位</div>
+              </div>
+            </div>
+          </Card>
+        </>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           {list.map((p) => (
             <Card key={p.id} className="group p-5">
-              <div className="flex items-start gap-3">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Cpu className="size-4.5" /></div>
+              <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Cpu className="size-4.5" /></div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[15px] font-semibold text-mist-900">{p.name}</span>
+                  <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                    <span className="min-w-0 break-words text-[15px] font-semibold leading-snug text-mist-900">{p.name}</span>
                     {p.status === 'disabled' && <Badge>已停用</Badge>}
-                    {p.status === 'active' && p.circuit_state === 'closed' && <Badge>未熔断</Badge>}
+                    {p.status === 'active' && p.circuit_state === 'closed' && <Badge tone="green">运行中</Badge>}
                     {p.status === 'active' && p.circuit_state === 'half_open' && <Badge tone="gamboge">等待恢复探测</Badge>}
+                    {p.status === 'active' && p.circuit_state === 'open' && <Badge tone="red">熔断中</Badge>}
+                    <Badge>{p.models.length} 个模型</Badge>
                   </div>
-                  <div className="truncate font-mono text-xs text-mist-500">{p.base_url}</div>
+                  <div className="mt-0.5 truncate font-mono text-xs text-mist-500" title={p.base_url}>{p.base_url}</div>
                 </div>
                 {isOwner && (
-                  <div className="flex opacity-0 transition group-hover:opacity-100">
+                  <div className="flex shrink-0 opacity-0 transition group-hover:opacity-100">
                     <IconButton label="编辑" onClick={() => setDialog({ editing: p })}><Pencil className="size-3.5" /></IconButton>
                     <IconButton label="删除" className="hover:text-danger" onClick={() => remove(p)}><Trash2 className="size-3.5" /></IconButton>
                   </div>
@@ -911,8 +955,8 @@ export default function Models() {
                   return (
                     // 结论行单独占一行：窄卡片里把长句塞进能力标签同一行会把「未测试」拆成两行。
                     <div key={m} data-testid="model-usable-row" className="rounded border border-mist-200 bg-white px-2 py-1.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-[11.5px] text-mist-700">{m}</span>
+                      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                        <span className="min-w-0 break-all font-mono text-[11.5px] leading-snug text-mist-700" title={m}>{m}</span>
                         <CapabilityTag label="工具调用" ok={cap?.tools_ok} />
                         <CapabilityTag label="看图" ok={cap?.vision_ok} />
                       </div>
@@ -922,7 +966,7 @@ export default function Models() {
                   )
                 })}
               </div>
-              <div className="mt-3 flex items-center gap-2 border-t border-mist-100 pt-3 text-xs">
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-mist-100 pt-3 text-xs">
                 <span className="font-mono text-mist-400">{p.key_mask}</span>
                 {(p.input_price_micros_per_1k != null || p.price_per_1k_prompt != null) && (
                   <span className="text-mist-400">
