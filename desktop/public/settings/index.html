@@ -37,7 +37,7 @@
       </nav>
 
       <div class="settings-content" id="settings-content">
-        <section class="settings-tab-panel" id="panel-connection" role="tabpanel" aria-labelledby="tab-connection" tabindex="0" data-settings-panel="connection">
+        <section class="settings-tab-panel" id="panel-connection" role="tabpanel" aria-labelledby="tab-connection" tabindex="0" data-settings-panel="connection" data-testid="s05-connection">
           <h2>连接与模式</h2>
           <p class="settings-description">业务数据仍由线上服务提供；连接通道不调用模型，自检需单独启动。</p>
           <section class="card" aria-labelledby="connection-title">
@@ -77,7 +77,7 @@
           </div>
         </section>
 
-        <section class="settings-tab-panel" id="panel-models" role="tabpanel" aria-labelledby="tab-models" tabindex="0" data-settings-panel="models" hidden>
+        <section class="settings-tab-panel" id="panel-models" role="tabpanel" aria-labelledby="tab-models" tabindex="0" data-settings-panel="models" data-testid="s05-models" hidden>
           <h2>本机模型</h2>
           <p class="settings-description">API Key 只保存在此 Windows 用户的系统加密存储中，不会返回业务页面。</p>
           <section class="card" aria-labelledby="models-title">
@@ -124,7 +124,7 @@
           </section>
         </section>
 
-        <section class="settings-tab-panel" id="panel-selftest" role="tabpanel" aria-labelledby="tab-selftest" tabindex="0" data-settings-panel="selftest" hidden>
+        <section class="settings-tab-panel" id="panel-selftest" role="tabpanel" aria-labelledby="tab-selftest" tabindex="0" data-settings-panel="selftest" data-testid="s05-selftest" hidden>
           <h2>能力自检</h2>
           <p class="settings-description">网络连通性、WSS 连接和模型能力自检相互独立。</p>
           <section class="card" aria-labelledby="selftest-title">
@@ -137,7 +137,7 @@
           </section>
         </section>
 
-        <section class="settings-tab-panel" id="panel-routes" role="tabpanel" aria-labelledby="tab-routes" tabindex="0" data-settings-panel="routes" hidden>
+        <section class="settings-tab-panel" id="panel-routes" role="tabpanel" aria-labelledby="tab-routes" tabindex="0" data-settings-panel="routes" data-testid="s05-routes" hidden>
           <h2>任务映射</h2>
           <p class="settings-description">保存后仍是本机草稿；确认应用此客户端 AI 模式时才提交线上映射。</p>
           <section class="card" aria-labelledby="routes-title">
@@ -153,7 +153,7 @@
           </section>
         </section>
 
-        <section class="settings-tab-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" tabindex="0" data-settings-panel="account" hidden>
+        <section class="settings-tab-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" tabindex="0" data-settings-panel="account" data-testid="s05-account-device" hidden>
           <h2>账号与设备</h2>
           <p class="settings-description">本机密钥与线上设备分别管理；清理本机数据不会撤销线上设备。</p>
           <section class="card" aria-labelledby="account-title">
@@ -215,7 +215,7 @@
           </section>
         </section>
 
-        <section class="settings-tab-panel" id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" tabindex="0" data-settings-panel="diagnostics" hidden>
+        <section class="settings-tab-panel" id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" tabindex="0" data-settings-panel="diagnostics" data-testid="s05-diagnostics" hidden>
           <h2>诊断与支持</h2>
           <p class="settings-description">导出文件仅含脱敏连接和版本信息，可用于支持排查。</p>
           <section class="card" aria-labelledby="diagnostics-title">
