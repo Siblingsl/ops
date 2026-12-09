@@ -27,22 +27,24 @@
   box-shadow: 0 0 0 1px rgb(15 23 42 / 0.06), 0 20px 44px -18px rgb(15 23 42 / 0.22);
 }
 
-.desktop-settings-navigation { display: flex; min-height: 0; flex-direction: column; padding: 22px 12px 12px; background: var(--ops-subtle); }
+.desktop-settings-navigation { display: flex; min-height: 0; flex-direction: column; padding: 22px 12px 12px; background: var(--ops-subtle); border-right: 1px solid var(--ops-border); }
 .desktop-settings-search { display: flex; align-items: center; gap: 7px; flex-shrink: 0; margin: 0 3px 12px; padding: 9px 10px; border: 1px solid var(--ops-border); border-radius: 9px; background: var(--ops-surface); color: var(--ops-muted); }
 .desktop-settings-search svg { width: 15px; height: 15px; flex-shrink: 0; }
 .desktop-settings-search input { width: 100%; min-width: 0; outline: none; background: transparent; color: var(--ops-text); font-size: 13px; }
 .desktop-settings-search:focus-within { outline: 2px solid var(--ops-accent); outline-offset: 1px; }
 .desktop-settings-navigation nav { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.desktop-settings-group { margin-bottom: 5px; }
-.desktop-settings-group-label { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 8px 10px; border-radius: 8px; text-align: left; color: var(--ops-text); font-size: 13px; font-weight: 600; cursor: pointer; }
+.desktop-settings-group { margin-bottom: 4px; }
+.desktop-settings-group-label { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--ops-text); font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .desktop-settings-group-label:hover { background: var(--ops-surface); }
 .desktop-settings-group-label svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--ops-muted); }
+.desktop-settings-group-title { min-width: 0; overflow-wrap: anywhere; }
 .desktop-settings-group-items { padding-left: 8px; }
-.desktop-settings-group-items button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 8px 10px; border-radius: 8px; text-align: left; font-size: 13px; cursor: pointer; }
-.desktop-settings-group-items button:hover { background: var(--ops-surface); }
+.desktop-settings-group-items button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--ops-muted); font-size: 13px; line-height: 1.4; cursor: pointer; }
+.desktop-settings-group-items button:hover { background: var(--ops-surface); color: var(--ops-text); }
 .desktop-settings-group-items button[aria-current='page'] { background: var(--ops-accent-soft); color: var(--ops-accent); font-weight: 600; }
-.desktop-settings-group-items button svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--ops-muted); }
+.desktop-settings-group-items button svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--ops-muted); }
 .desktop-settings-empty { padding: 16px 10px; color: var(--ops-muted); font-size: 13px; }
+[data-testid='desktop-settings-advanced-separator'] { margin: 10px 12px 8px; border-color: var(--ops-border); }
 .desktop-settings-pane { display: flex; min-width: 0; min-height: 0; flex-direction: column; container: desktop-settings / inline-size; }
 .desktop-settings-heading { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; }
 .desktop-settings-heading span { color: var(--ops-muted); font-size: 12px; }
@@ -104,6 +106,15 @@
   .desktop-current-account-settings .grid { grid-template-columns: minmax(0, 1fr) !important; }
   .desktop-current-account-settings .desktop-current-account-summary { align-items: flex-start; }
   .desktop-current-account-settings .desktop-account-actions summary span { display: none; }
+}
+
+@media (max-width: 1180px) {
+  .desktop-settings-window { grid-template-columns: 200px minmax(0, 1fr); }
+}
+
+@media (max-width: 980px) {
+  .desktop-settings-window { grid-template-columns: 178px minmax(0, 1fr); }
+  .desktop-settings-navigation { padding-inline: 9px; }
 }
 
 @media (max-width: 800px) {
