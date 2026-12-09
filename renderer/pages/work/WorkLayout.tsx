@@ -779,6 +779,9 @@ export default function WorkLayout() {
   const overviewPath = location.pathname.endsWith('/overview')
   // W01 v1.4：编辑器页只保留「发布进度」条，发布分区面板属于 W00 概览/检查页；编辑器不再常驻占 218px。
   const editorPath = /^\/works\/[^/]+$/.test(location.pathname)
+  // W02 v1.2：对照页有自己的页面导语与双栏摘要，不再显示版本族条与发布分区；
+  // 源稿更新也改用页面内私有 sourceNew 提示，避免公共黄条与对照区语义冲突。
+  const comparePath = /\/compare$/.test(location.pathname)
   const steps = [
     { to: overviewPath ? `/works/${work.id}/overview` : '', label: comic ? '漫画' : imageMsg ? '卡片' : '创作', end: true, done: creationReady },
     ...(work.source && !imageMsg ? [{ to: 'compare', label: '对照改写', end: false, done: false }] : []),
@@ -938,7 +941,7 @@ export default function WorkLayout() {
           </nav>
           <span className="w00-flow-note">与左栏共用「创作」完成判定 · 点步骤可跳转</span>
         </div>}
-        {!focus && <FamilyStrip work={work} desktop={desktopPresentation} />}
+        {!focus && !comparePath && <FamilyStrip work={work} desktop={desktopPresentation} />}
         {!canWrite && (
           <div className="desktop-readonly-banner" data-testid="desktop-readonly-banner">
             <Lock className="size-4" />
@@ -952,7 +955,7 @@ export default function WorkLayout() {
             {canWrite && <Button size="sm" variant="secondary" className="ml-auto" onClick={unlock}>解锁编辑</Button>}
           </div>
         )}
-        {work.source_updated && (
+        {work.source_updated && !comparePath && (
           <div className="border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-[13px] text-gamboge-700">
             {comic
               ? '源稿已更新。衍生漫画不会自动同步，请在漫画编辑器中核对并改写旁白、对白。'
@@ -989,7 +992,7 @@ export default function WorkLayout() {
           desktop-work-layout 是固定高度 + overflow: clip，面板留在 header 内会被
           底部 26px 状态栏裁掉“改为手动/重新填写”按钮（P4 加入能力块后撑高）。 */}
       <div className={cn('contents', desktopPresentation && 'w00-body', desktopPresentation && focus && 'w00-body-focus')}>
-        {!focus && !editorPath && (desktopPresentation
+        {!focus && !editorPath && !comparePath && (desktopPresentation
           ? <div className="w00-publish"><PublishManifestPanel work={work} compact /></div>
           : <PublishManifestPanel work={work} />)}
         <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && location.pathname.endsWith('/overview') && 'w00-outlet-overview', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>

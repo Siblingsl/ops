@@ -28,6 +28,7 @@ process.env.OPS_E2E_MOCK_BASE_URL = 'http://127.0.0.1:8297/v1'
 
 const desktopOnly = [
   'w01-editor-special-states.spec.ts',
+  'w02-compare.spec.ts',
   // DV2 十页永久视觉回归基线；Windows / Linux 各存一套快照，CI 只校验 Linux 快照。
   'visual-baseline.spec.ts',
   'agent-p0-conversation-v2.spec.ts',

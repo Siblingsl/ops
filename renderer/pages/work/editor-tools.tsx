@@ -213,7 +213,7 @@ export function VariantsCard({ title, original, variants, onPick, onClose, onMor
 
 const revOrigin: Record<string, string> = { ai: 'AI 生成', human: '人工编辑', mixed: 'AI + 人工修改', rewrite: '改写替换' }
 
-export function RevisionsDialog({ section, workId, onClose, onRestored }: { section: Section; workId: string; onClose: () => void; onRestored: (w: Work) => void }) {
+export function RevisionsDialog({ section, workId, onClose, onRestored, readOnly = false }: { section: Section; workId: string; onClose: () => void; onRestored: (w: Work) => void; readOnly?: boolean }) {
   const q = useQuery({ queryKey: ['section-revisions', section.id], queryFn: () => get<SectionRevision[]>(`/sections/${section.id}/revisions`) })
   const [pick, setPick] = useState<SectionRevision | null>(null)
   const [busy, setBusy] = useState(false)
@@ -222,7 +222,7 @@ export function RevisionsDialog({ section, workId, onClose, onRestored }: { sect
     if (!pick && q.data?.length) setPick(q.data[0])
   }, [q.data, pick])
   const restore = async (base = section.revision) => {
-    if (!pick) return
+    if (!pick || readOnly) return
     setBusy(true)
     try {
       onRestored(await post<Work>(`/sections/${section.id}/revisions/${pick.id}/restore`, { base_revision: base }))
@@ -237,7 +237,7 @@ export function RevisionsDialog({ section, workId, onClose, onRestored }: { sect
   }
   return (
     <Dialog open onClose={onClose} title={`段落历史 · ${section.heading || section.key_point || '本段'}`} desc="最近 10 次变化。回退只影响这一段，整篇版本历史仍然保留。" width="max-w-3xl"
-      footer={<><Button variant="ghost" onClick={onClose}>关闭</Button><Button variant="primary" loading={busy} disabled={!pick} icon={<RotateCcw className="size-3.5" />} onClick={() => restore()}>回退到这个版本</Button></>}>
+      footer={<><Button variant="ghost" onClick={onClose}>关闭</Button><Button variant="primary" loading={busy} disabled={!pick || readOnly} disabledHint={readOnly ? '观察者只读，不能回退段落' : undefined} icon={<RotateCcw className="size-3.5" />} onClick={() => restore()}>回退到这个版本</Button></>}>
       {q.isLoading ? <Spinner /> : (q.data ?? []).length === 0 ? <p className="py-8 text-center text-sm text-mist-400">这一段还没有历史记录。</p> : (
         <div className="grid gap-3 md:grid-cols-[200px_1fr]">
           <ul className="scrollbar-thin max-h-[50vh] space-y-1 overflow-y-auto">
