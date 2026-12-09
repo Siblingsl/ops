@@ -5,6 +5,7 @@ import { BudgetSettings } from '@/pages/settings/DesktopPanels'
 import DesktopPolicy from '@/pages/settings/DesktopPolicy'
 
 const Preferences = lazy(() => import('@/pages/settings/Preferences'))
+const PersonalMemory = lazy(() => import('@/pages/settings/PersonalMemory'))
 const Accounts = lazy(() => import('@/pages/settings/Accounts'))
 const Members = lazy(() => import('@/pages/settings/Members'))
 const Models = lazy(() => import('@/pages/settings/Models'))
@@ -24,6 +25,7 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
     <Route path="settings">
       <Route index element={<Preferences />} />
       <Route path="preferences" element={<Preferences />} />
+      <Route path="memory" element={<PersonalMemory />} />
       <Route path="accounts" element={<Accounts />} />
       <Route path="members" element={<Members />} />
       <Route path="models" element={<Models />} />
