@@ -24,11 +24,32 @@ interface JobRun {
 
 const CATCHABLE = new Set(['daily-brief', 'weekly-digest', 'metric-reminder', 'publish-patrol', 'memory-decay', 'benchmark-monitor'])
 
+const RUN_STATUS: Record<string, { label: string; tone: 'green' | 'red' | 'gamboge' | 'blue'; dot: string }> = {
+  succeeded: { label: '成功', tone: 'green', dot: 'bg-emerald-500' },
+  failed: { label: '失败', tone: 'red', dot: 'bg-orange-500' },
+  skipped: { label: '跳过（幂等）', tone: 'gamboge', dot: 'bg-gamboge-500' },
+  running: { label: '运行中', tone: 'blue', dot: 'bg-sky-500' },
+}
+
 function statusBadge(status: string) {
-  if (status === 'succeeded') return <Badge>成功</Badge>
-  if (status === 'failed') return <Badge>失败</Badge>
-  if (status === 'skipped') return <Badge>跳过（幂等）</Badge>
-  return <Badge>运行中</Badge>
+  const meta = RUN_STATUS[status] ?? RUN_STATUS.running
+  return <Badge tone={meta.tone} className="gap-1.5">
+    <span className={`size-1.5 rounded-full ${meta.dot}`} />
+    {meta.label}
+  </Badge>
+}
+
+function formatScheduledAt(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
+function runError(run: JobRun) {
+  if (!run.error_message) return run.error_code || ''
+  if (!run.error_code || run.error_message.includes(run.error_code)) return run.error_message
+  return `${run.error_message}（${run.error_code}）`
 }
 
 export default function JobRunsSettings() {
@@ -45,34 +66,60 @@ export default function JobRunsSettings() {
     } catch (e) { toast.error(errorMessage(e)) } finally { setBusyKey('') }
   }
   const isOwner = me.data?.role === 'owner'
+  const items = runs.data?.items ?? []
   return (
-    <div className="max-w-3xl animate-fade-in">
+    <div className="animate-fade-in">
       <PageHeader title="系统任务" desc="定时任务执行台账：最近状态、耗时与补跑记录。每日/每周任务错过窗口且 7 天内自动补跑一次；高频任务不补跑。" />
       {!isOwner && <Notice>只有工作区所有者可以查看系统任务台账与手动补跑。</Notice>}
       {(runs.isPending || runs.error) && <PageState loading={runs.isPending} error={runs.error} onRetry={() => void runs.refetch()} />}
-      {runs.data?.items.length === 0 && <Empty title="还没有任务执行记录" desc="调度器运行后这里会出现 job_run 台账。" />}
-      {isOwner && <AlertRulesCard />}
-      <Card data-testid="job-runs-card">
-        <CardHeader title="最近执行（最新 50 条）" />
-        <div className="divide-y divide-mist-100">
-          {runs.data?.items.map(run => <div key={run.id} data-testid={`job-run-${run.id}`} className="flex items-start gap-3 px-5 py-3 text-[13px]">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-medium text-ink-800">{run.job_key}</span>
-                {statusBadge(run.status)}
-                {run.catch_up && <Badge>补跑</Badge>}
-                {run.workspace_id ? <span className="text-mist-400">工作区任务</span> : <span className="text-mist-400">系统任务</span>}
-              </div>
-              <p className="mt-0.5 text-mist-500">计划 {new Date(run.scheduled_at).toLocaleString()}
-                {run.duration_ms !== null && <> · 耗时 {run.duration_ms}ms</>}
-                {run.error_message && <> · {run.error_message}</>}</p>
-            </div>
-            {isOwner && CATCHABLE.has(run.job_key) &&
-              <Button variant="ghost" size="sm" loading={busyKey === run.job_key} data-testid={`job-run-now-${run.job_key}`}
-                onClick={() => void runNow(run.job_key)}>立即补跑</Button>}
-          </div>)}
-        </div>
+      <Card className="mb-4" data-testid="job-runs-card">
+        <CardHeader title="最近执行" desc="按计划时间倒序；执行记录只读。"
+          action={<span className="text-[11.5px] tabular-nums text-mist-400">{items.length} 条 · 上限 50</span>} />
+        {items.length === 0
+          ? (runs.data && <div className="p-4"><Empty title="还没有任务执行记录" desc="调度器运行后这里会出现 job_run 台账。" /></div>)
+          : <div className="overflow-x-auto">
+            <table className="w-full min-w-[800px] table-fixed text-left text-[13px]">
+              <thead className="bg-mist-50/60 text-[11px] font-medium text-mist-500">
+                <tr className="border-b border-mist-100">
+                  <th className="w-[23%] px-5 py-2.5">任务 / 计划时间</th>
+                  <th className="w-[12%] px-3 py-2.5">状态</th>
+                  <th className="w-[8%] px-3 py-2.5">耗时</th>
+                  <th className="w-[13%] px-3 py-2.5">触发</th>
+                  <th className="w-[29%] px-3 py-2.5">错误</th>
+                  <th className="w-[15%] px-3 py-2.5 text-right">动作</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-mist-100">
+                {items.map(run => <tr key={run.id} data-testid={`job-run-${run.id}`} className="align-top hover:bg-mist-50/40">
+                  <td className="px-5 py-2">
+                    <div className="truncate text-[13px] leading-4 font-medium text-ink-800" title={run.job_key}>{run.job_key}</div>
+                    <div className="mt-0.5 text-[11px] leading-3 tabular-nums text-mist-400">计划 {formatScheduledAt(run.scheduled_at)}</div>
+                  </td>
+                  <td className="px-3 py-2">{statusBadge(run.status)}</td>
+                  <td className="px-3 py-2 tabular-nums text-mist-600">{run.duration_ms !== null ? `${run.duration_ms}ms` : '—'}</td>
+                  <td className="px-3 py-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {run.catch_up ? <Badge tone="gamboge">补跑</Badge> : <span className="text-mist-600">定时</span>}
+                      <span className="text-[11.5px] text-mist-400">· {run.workspace_id ? '工作区' : '系统'}</span>
+                    </div>
+                  </td>
+                  <td className="px-3 py-2">
+                    {runError(run)
+                      ? <p className="truncate text-red-600" title={runError(run)}>{runError(run)}</p>
+                      : <span className="text-mist-400">—</span>}
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {isOwner && CATCHABLE.has(run.job_key)
+                      ? <Button variant="ghost" size="sm" loading={busyKey === run.job_key} data-testid={`job-run-now-${run.job_key}`}
+                        onClick={() => void runNow(run.job_key)}>{busyKey === run.job_key ? '补跑中' : '立即补跑'}</Button>
+                      : isOwner ? <span className="whitespace-nowrap text-[11.5px] text-mist-400">不在白名单 · 不补跑</span> : <span className="text-mist-400">—</span>}
+                  </td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>}
       </Card>
+      {isOwner && <AlertRulesCard />}
     </div>
   )
 }
