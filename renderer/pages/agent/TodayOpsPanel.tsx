@@ -91,7 +91,7 @@ export function TodayOpsPanel({ accountID, onClose }: { accountID: string; onClo
   const forbidden = query.error instanceof ApiError && query.error.status === 403
   const missingAccount = query.error instanceof ApiError && query.error.status === 422
 
-  return <section className="desktop-agent-today-ops" role="dialog" aria-modal="true" aria-label="今日运营" data-testid="today-ops-panel">
+  return <section className="desktop-agent-today-ops desktop-agent-p01-today-ops" role="dialog" aria-modal="true" aria-label="今日运营" data-testid="today-ops-panel" data-agent-block="today-ops">
     <header className="desktop-agent-today-ops-header">
       <div>
         <div className="desktop-agent-today-ops-kicker">TODAY / READ ONLY</div>

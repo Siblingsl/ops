@@ -355,7 +355,7 @@ export function AgentMessageStream(props: AgentMessageStreamProps) {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       {p.dragging && <div className="absolute inset-3 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-ink-400 bg-white/90 text-ink-700">松开以上传图片或文本</div>}
-      <div className={`scrollbar-thin min-h-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6 ${p.desktopPresentation ? 'desktop-agent-chat-stream' : ''}`} onWheel={() => { stream.manualScrollRef.current = true }} onTouchStart={() => { stream.manualScrollRef.current = true }} onPointerDown={() => { stream.manualScrollRef.current = true }} onKeyDown={(event) => { if (['End', 'PageDown', 'ArrowDown'].includes(event.key)) stream.manualScrollRef.current = true }} onScroll={(event) => {
+      <div className={`scrollbar-thin min-h-0 flex-1 overflow-y-auto px-3 py-5 sm:px-6 ${p.desktopPresentation ? 'desktop-agent-chat-stream desktop-agent-p01-stream' : ''}`} data-agent-block={p.desktopPresentation ? 'message-stream' : undefined} onWheel={() => { stream.manualScrollRef.current = true }} onTouchStart={() => { stream.manualScrollRef.current = true }} onPointerDown={() => { stream.manualScrollRef.current = true }} onKeyDown={(event) => { if (['End', 'PageDown', 'ArrowDown'].includes(event.key)) stream.manualScrollRef.current = true }} onScroll={(event) => {
         if (!stream.manualScrollRef.current || stream.manualUnreadSuppressedID !== p.conversationId) return
         const node = event.currentTarget
         if (node.scrollHeight - node.scrollTop - node.clientHeight <= 8) {

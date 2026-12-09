@@ -112,7 +112,7 @@ export function OperationDirectoryDrawer({ open, onClose, accountID, selected, o
   return <Drawer open={open} onClose={onClose} title={<span className="flex items-center gap-2"><Library className="size-4" />运营目录</span>}
     desc="只读浏览当前账号的资料与排期；点击只生成输入台引用，不会自动发送，也不提供批量操作。"
     width="w-[480px]">
-    <div data-testid="agent-operation-directory" data-width="480" className="space-y-3">
+    <div data-testid="agent-operation-directory" data-width="480" data-agent-block="operation-directory" className="space-y-3">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2">
         <Select aria-label="目录账号" value={accountID} disabled>
           <option value="">未选择账号</option>

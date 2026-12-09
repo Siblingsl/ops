@@ -1,0 +1,105 @@
+/* DV2-17 P01：七块结构的页面级 Studio v7 收口。
+   只作用于 .desktop-agent-workbench（workbench_ui=true），不改变旧布局回退、
+   不改变 1456/1168 产品断点，也不改任何运行/会话状态机。 */
+
+/* 1. 壳层：会话头、费用条与顶部警示条保持 56px 头 / 原有断点，只收敛留白与表面层级。 */
+.desktop-agent-workbench .desktop-agent-p01-cost-bar {
+  padding: 4px 14px;
+  background: var(--ops-surface);
+  border-bottom: 1px solid var(--ops-border);
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.desktop-agent-workbench .desktop-agent-p01-warning {
+  padding: 7px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ops-confirm) 24%, var(--ops-border));
+  background: var(--ops-confirm-soft);
+  color: var(--ops-text);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* 2. 会话列表：248px 栏内的标题/新对话/搜索/筛选收成一个有边界的上区。 */
+.desktop-agent-workbench .desktop-agent-p01-list-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+}
+.desktop-agent-workbench .desktop-agent-p01-list-top > * { margin: 0 !important; }
+.desktop-agent-workbench .desktop-agent-p01-list-top > :first-child {
+  padding: 0 !important;
+  color: var(--ops-text);
+  font-size: 14px !important;
+  line-height: 20px;
+  letter-spacing: 0 !important;
+}
+.desktop-agent-workbench .desktop-agent-p01-list-top .desktop-agent-list-search input {
+  height: 34px;
+  background: var(--ops-canvas);
+}
+.desktop-agent-workbench .desktop-agent-p01-list-top .desktop-agent-list-new > button { min-height: 32px; }
+.desktop-agent-workbench .desktop-agent-privacy-note {
+  margin: 8px 10px 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+/* 3. 消息流：严格画布底，收紧上下留白；欢迎卡加实体阴影但保持 160px。 */
+.desktop-agent-workbench .desktop-agent-p01-stream {
+  padding: 12px 18px 10px !important;
+}
+.desktop-agent-workbench .desktop-agent-welcome-card { box-shadow: var(--shadow-card); }
+.desktop-agent-workbench .desktop-agent-welcome-card:hover { box-shadow: var(--shadow-card); }
+
+/* 4. 输入台：按设计稿压缩容器，语音条收为输入框上方的单行工具带。 */
+.desktop-agent-workbench .desktop-agent-p01-compose-area {
+  padding: 8px 18px 10px;
+  background: var(--ops-canvas);
+}
+.desktop-agent-workbench .desktop-agent-p01-compose {
+  border-radius: 14px;
+  padding: 8px 11px;
+  box-shadow: var(--shadow-card);
+}
+.desktop-agent-workbench .desktop-agent-p01-compose:focus-within { border-color: var(--ops-accent); }
+.desktop-agent-workbench .desktop-agent-p01-voice-dock {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 6px;
+  padding: 0 0 6px;
+  border-bottom: 1px dashed var(--ops-border);
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.desktop-agent-workbench .desktop-agent-p01-voice-dock > .desktop-agent-voice-bar {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.desktop-agent-workbench .desktop-agent-p01-voice-dock:has(.desktop-agent-voice-bar[data-state='reviewable']),
+.desktop-agent-workbench .desktop-agent-p01-voice-dock:has(.desktop-agent-voice-bar[data-state='reviewable']) > .desktop-agent-voice-bar { display: flex; width: 100%; flex-direction: column; align-items: stretch; }
+.desktop-agent-workbench .desktop-agent-p01-voice-hint { margin-left: auto; color: var(--ops-muted); font-size: 12px; white-space: nowrap; }
+
+/* 5. 右栏：任务面板头与 Tab 间距对齐设计稿，不改 320~760 / 600 宽规则。 */
+.desktop-agent-workbench .desktop-agent-p01-panel .desktop-agent-side-panel-heading {
+  padding: 12px 14px 0;
+}
+.desktop-agent-workbench .desktop-agent-p01-panel .desktop-agent-side-tabs { gap: 14px; }
+.desktop-agent-workbench .desktop-agent-p01-panel .desktop-agent-side-content { padding: 16px 14px; }
+
+/* 6. 语音：仅为输入台上方的语音条提供共同容器；VoiceBar/RealtimeVoiceBar 状态机不动。 */
+
+/* 7. 今日运营：现有全屏六块面板已使用 Studio v7 token；保留其固定顺序与只读边界。 */

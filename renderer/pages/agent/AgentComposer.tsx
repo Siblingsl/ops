@@ -178,12 +178,12 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
   }
 
   return (
-    <div className={`shrink-0 border-t border-mist-200 bg-white px-3 pb-[calc(env(safe-area-inset-bottom)+4.5rem)] pt-3 md:pb-4 ${v.desktopPresentation ? 'desktop-agent-compose-area' : ''} ${v.workbenchUI ? 'desktop-agent-workbench-compose-area' : ''}`}>
+    <div className={`shrink-0 border-t border-mist-200 bg-white px-3 pb-[calc(env(safe-area-inset-bottom)+4.5rem)] pt-3 md:pb-4 ${v.desktopPresentation ? 'desktop-agent-compose-area' : ''} ${v.workbenchUI ? 'desktop-agent-workbench-compose-area desktop-agent-p01-compose-area' : ''}`} data-agent-block={v.workbenchUI ? 'composer-area' : undefined}>
       {(!v.desktopPresentation || !v.visibleRunID && (v.workbenchUI || !!run.streamError)) && <RunStatus activeRun={run.activeRun} streamStage={run.streamStage} toolName={v.messages.filter((message) => message.run_id === run.activeRun?.id).flatMap((message) => message.tool_calls ?? []).find((call) => call.status === 'running')?.name} connection={run.streamConnection} pendingActions={run.pendingActions} error={run.streamError} errors={run.streamErrors} completedNotice={run.completedNotice} onErrorAction={run.handleRunErrorAction} />}
       <RunOutcomeNotice run={v.detail?.last_run} />
       {!v.desktopPresentation && v.bootstrapData.features.plans && v.runtimeSummary && <p className="mx-auto mb-3 max-w-3xl px-3 text-xs text-mist-500" data-testid="agent-runtime-config">{v.runtimeSummary}</p>}
       {!v.desktopPresentation && v.runCostSummary && <p className="mx-auto mb-3 max-w-3xl px-3 text-xs text-mist-500" data-testid="agent-run-cost">{v.runCostSummary}</p>}
-      {v.onboarding && !v.onboardingDismissed && <div className="desktop-agent-onboarding mx-auto mb-2 max-w-3xl" role="status" data-testid="agent-onboarding-hint" data-hint={v.onboarding.id}>
+      {v.onboarding && !v.onboardingDismissed && <div className="desktop-agent-onboarding mx-auto mb-2 max-w-3xl" role="status" data-testid="agent-onboarding-hint" data-hint={v.onboarding.id} data-agent-block="onboarding-hint">
         <span>{v.onboarding.text}</span>
         {v.onboarding.action === '去模型配置' || v.onboarding.action === '去自检' ? <a href="/settings/models" className="underline">{v.onboarding.action}</a>
           : v.onboarding.action === '选择账号' ? <button type="button" className="underline" onClick={() => window.dispatchEvent(new Event('ops-desktop-account-switcher-request'))}>{v.onboarding.action}</button>
@@ -221,11 +221,16 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
 
       <input ref={fileRef} type="file" multiple accept={'image/jpeg,image/png,image/webp,image/gif,.txt,.md' + (v.bootstrapData.features.document_parse ? ',.pdf,.docx,.csv' : '')} className="hidden" onChange={(event) => { if (event.target.files) void addFiles(event.target.files); event.target.value = '' }} />
       {v.desktopPresentation ? <>
-        <div className={`desktop-agent-compose ${v.workbenchUI ? 'desktop-agent-workbench-compose' : ''}`} ref={composerRootRef}>
+        <div className={`desktop-agent-compose ${v.workbenchUI ? 'desktop-agent-workbench-compose desktop-agent-p01-compose' : ''}`} ref={composerRootRef} data-agent-block={v.workbenchUI ? 'composer' : undefined}>
           {renderAttachmentQueue(true)}
           {/* DEV-AI27-16（W16c）：语音输入完整链路；D-224 软冻结：voice_dictation 关闭时不挂载。 */}
-          {v.conversationId && v.bootstrapData.features.voice_dictation === true && <VoiceBar conversationId={v.conversationId} voiceDictationEnabled onInsert={(voiceText) => { v.setText((old) => old ? `${old}${voiceText}` : voiceText); window.setTimeout(() => v.inputRef.current?.focus(), 0) }} />}
-          {v.conversationId && v.bootstrapData.features.voice_realtime === true && <RealtimeVoiceBar conversationId={v.conversationId} enabled onInsert={(voiceText) => { v.setText((old) => old ? `${old}${voiceText}` : voiceText); window.setTimeout(() => v.inputRef.current?.focus(), 0) }} />}
+          {v.conversationId && (v.bootstrapData.features.voice_dictation === true || v.bootstrapData.features.voice_realtime === true) && (
+            <div className="desktop-agent-p01-voice-dock" data-agent-block={v.workbenchUI ? 'voice' : undefined}>
+              {v.bootstrapData.features.voice_dictation === true && <VoiceBar conversationId={v.conversationId} voiceDictationEnabled onInsert={(voiceText) => { v.setText((old) => old ? `${old}${voiceText}` : voiceText); window.setTimeout(() => v.inputRef.current?.focus(), 0) }} />}
+              {v.bootstrapData.features.voice_realtime === true && <RealtimeVoiceBar conversationId={v.conversationId} enabled onInsert={(voiceText) => { v.setText((old) => old ? `${old}${voiceText}` : voiceText); window.setTimeout(() => v.inputRef.current?.focus(), 0) }} />}
+              {v.workbenchUI && <span className="desktop-agent-p01-voice-hint">语音先入终稿，发送仍逐次确认</span>}
+            </div>
+          )}
           {v.workbenchUI && v.composerTrigger && !v.inputDisabled && <ComposerCandidates trigger={v.composerTrigger} accountID={v.selectedAccount} contextRefs={v.contextRefs} skillRequests={v.skillRequests}
             onAddContext={v.addContextSelection} onAddSkill={v.addSkillSelection} onCommand={v.runComposerCommand}
             onClose={() => { v.suppressComposerTrigger(v.text); v.setComposerTrigger(null); v.focusComposer() }} />}

@@ -67,6 +67,7 @@ export function AgentConversationList({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      <div className={desktopPresentation ? 'desktop-agent-p01-list-top' : undefined} style={desktopPresentation ? undefined : { display: 'contents' }}>
       {sidebarTitle !== undefined && <div className={cn('mb-1.5 min-w-0 px-6 pt-3 text-[12px] font-semibold tracking-[0.16em] text-mist-400', desktopPresentation && 'desktop-agent-list-title')}><div className="truncate" title={sidebarTitle}>{sidebarTitle}</div></div>}
       <div className={cn('flex items-center gap-2', desktopPresentation ? 'desktop-agent-list-new' : sidebarTitle !== undefined ? 'px-3 pb-3 pt-0' : 'p-3')}>
         <Button variant={desktopPresentation ? 'secondary' : 'primary'} className="flex-1" icon={<MessageSquarePlus className="size-4" />} onClick={onNew}>新对话</Button>
@@ -95,6 +96,7 @@ export function AgentConversationList({
       {!organizeEnabled && goalsEnabled && <label className="mx-3 mb-3 block"><Select aria-label="筛选对话状态" value={stateFilter} onChange={(event) => setStateFilter(event.target.value)}><option value="">全部对话</option><option value="task">我的任务（含已归档）</option></Select></label>}
       {goalsEnabled && stateFilter === 'task' && <p className="mx-4 -mt-2 mb-2 text-[12px] text-mist-400">跨会话显示任务，包含已归档对话。</p>}
       {organizeEnabled && groupQuery.isError && <p role="alert" className="mx-4 mb-2 text-xs text-danger">分组加载失败。<button type="button" className="ml-1 underline" onClick={() => void groupQuery.refetch()}>重试</button></p>}
+      </div>
       {list.isLoading ? <StateBlock tone="loading" title="正在加载对话…" /> : list.isError ? (
         <StateBlock tone="error" title="对话列表读取失败" desc={errorMessage(list.error)} action={<Button size="sm" variant="outline" onClick={() => void list.refetch()}>重试</Button>} />
       ) : (

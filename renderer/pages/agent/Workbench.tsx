@@ -104,7 +104,7 @@ export function WorkbenchSidePanel({
     ...(showBrowserTab ? [{ id: 'browser' as const, label: '浏览器', count: browserMode === 'chrome' && browserConnectState.kind === 'paired' ? browserConnectState.bindings.length : inappTabs }] : []),
   ] as const
   const taskStatus = busy ? '正在运行' : pendingActions ? `等待你逐张处理 ${pendingActions} 项` : conversation ? '当前没有运行中的任务' : '发送第一条消息后，这里会显示对话任务状态'
-  return <aside id="agent-workbench-panel" className="desktop-agent-side-panel" style={width ? { width, flexBasis: width } : undefined} data-testid="desktop-agent-side-panel" aria-label="任务面板">
+  return <aside id="agent-workbench-panel" className="desktop-agent-side-panel desktop-agent-p01-panel" style={width ? { width, flexBasis: width } : undefined} data-testid="desktop-agent-side-panel" data-agent-block="right-panel" aria-label="任务面板">
     <header className="desktop-agent-side-panel-heading">
       <div className="desktop-agent-side-heading-row"><h2>任务面板</h2><IconButton label="关闭任务面板" onClick={close}><X className="size-4" /></IconButton></div>
       <PanelTabs tabs={[...tabs]} tab={tab} setTab={(value) => setTab(value as WorkbenchTab)} />

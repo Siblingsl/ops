@@ -45,6 +45,7 @@ import type { AgentCommand, ComposerTrigger } from '@/lib/agent-ui.js'
 import { modelKey, type PendingAgentMessage } from '@/pages/agent/MessageChrome'
 import { useAgentRun } from '@/pages/agent/useAgentRun'
 import { WorkbenchSidePanel, type WorkbenchTab } from '@/pages/agent/Workbench'
+import '@/pages/agent/agent-p01.css'
 
 export default function Agent() {
   const { conversationId } = useParams()
@@ -1004,11 +1005,11 @@ ${draft.text}` : draft.text))
         {routinesEnabled && <IconButton label="例行任务" onClick={() => setRoutinePanelOpen(true)}><CalendarClock className="size-4" /></IconButton>}
         <IconButton label="对话设置" onClick={() => setSettingsOpen(true)}><Settings2 className="size-4" /></IconButton>
       </>, toolbarSlot)}
-      <div className={`relative flex h-full min-h-0 overflow-hidden bg-[var(--ops-canvas)] ${desktopPresentation ? 'desktop-agent-workspace' : ''} ${workbenchUI ? 'desktop-agent-workbench' : ''}`} data-list-collapsed={workbenchListCollapsed} data-panel-open={workbenchPanelOpen}>
-      {desktopPresentation && <aside className="desktop-agent-list" aria-label="AI 对话列表" data-testid="desktop-agent-list">
+      <div className={`relative flex h-full min-h-0 overflow-hidden bg-[var(--ops-canvas)] ${desktopPresentation ? 'desktop-agent-workspace' : ''} ${workbenchUI ? 'desktop-agent-workbench desktop-agent-p01-shell' : ''}`} data-list-collapsed={workbenchListCollapsed} data-panel-open={workbenchPanelOpen} data-agent-block={workbenchUI ? 'shell' : undefined}>
+      {desktopPresentation && <aside className="desktop-agent-list desktop-agent-p01-list" aria-label="AI 对话列表" data-testid="desktop-agent-list" data-agent-block="conversation-list">
         <AgentConversationList currentID={conversationId} search={search} setSearch={setSearch} onSelect={openConversation} onNew={newConversation} sidebarTitle="AI 对话" desktopPresentation organizeEnabled={organizeEnabled} goalsEnabled={goalsEnabled} />
       </aside>}
-      <section className={`flex min-w-0 flex-1 flex-col ${workbenchUI ? 'desktop-agent-workbench-main' : ''}`}>
+      <section className={`flex min-w-0 flex-1 flex-col ${workbenchUI ? 'desktop-agent-workbench-main' : ''}`} data-agent-block={workbenchUI ? 'conversation' : undefined}>
         {workbenchUI
           ? <ConversationHeader state={headerState} editable={!!conversation && !bootstrapData.read_only} onRename={(title) => void renameConversation(title)}
             onTogglePanel={() => { setMobileListOpen(false); setWorkbenchPanelOpen((value) => !value) }} onOpenModels={() => navigate('/settings/models')}
@@ -1024,9 +1025,9 @@ ${draft.text}` : draft.text))
             </div>
             {desktopPresentation ? null : <IconButton label="对话设置" onClick={() => setSettingsOpen(true)}><Settings2 className="size-4" /></IconButton>}
           </header>}
-        {workbenchUI && runCostSummary && <div className="border-b border-mist-100 bg-white px-4 py-1 text-center text-xs text-mist-500" data-testid="agent-run-cost">{runCostSummary}</div>}
-        {bootstrapData.read_only && <div className="border-b border-gamboge-200 bg-gamboge-50 px-4 py-2 text-center text-[12px] text-gamboge-800">当前为观察者：智能体只能查询，不能修改。</div>}
-        {accountMismatch && <div className="border-b border-gamboge-200 bg-gamboge-50 px-4 py-2 text-center text-[12px] text-gamboge-800" data-testid="agent-account-switched">此对话属于「{historyAccountName}」，当前账号为「{selectedAccountName}」。<button type="button" className="ml-2 underline" onClick={newConversation}>为当前账号新建对话</button></div>}
+        {workbenchUI && runCostSummary && <div className="desktop-agent-p01-cost-bar" data-testid="agent-run-cost">{runCostSummary}</div>}
+        {bootstrapData.read_only && <div className="desktop-agent-p01-warning">当前为观察者：智能体只能查询，不能修改。</div>}
+        {accountMismatch && <div className="desktop-agent-p01-warning" data-testid="agent-account-switched">此对话属于「{historyAccountName}」，当前账号为「{selectedAccountName}」。<button type="button" className="ml-2 underline" onClick={newConversation}>为当前账号新建对话</button></div>}
 
       <AgentMessageStream
         stream={messageStream} desktopPresentation={desktopPresentation} workbenchUI={workbenchUI} conversationId={conversationId} conversation={conversation}
