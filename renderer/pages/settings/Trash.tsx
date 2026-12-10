@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { RotateCcw, Trash2 } from 'lucide-react'
+import { AlertTriangle, Info, RotateCcw, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -45,37 +45,73 @@ export default function Trash() {
     }
   }
   const count = (t: Item['type']) => all.filter((i) => i.type === t).length
+  const urgent = list.filter((i) => i.days_left <= 3).length
+  const tabLabel = tab === 'all' ? '全部' : typeLabel[tab]
   return (
     <div className="animate-fade-in">
-      <PageHeader title="回收站" desc="删除的内容保留 30 天，到期后自动彻底删除。" action={<BackToSettings />} />
+      <PageHeader
+        eyebrow="团队与工作区 / 回收站"
+        title="回收站"
+        desc={<span>删除的内容保留 <b className="font-semibold text-mist-700">30 天</b>，到期后自动彻底删除。</span>}
+        action={<BackToSettings />}
+      />
       {isError && <Notice tone="red" className="mb-4">{errorMessage(error ?? failureReason)} <Button size="sm" variant="ghost" onClick={() => void refetch()}>重试</Button></Notice>}
-      <Tabs value={tab} onChange={setTab} className="mb-5" items={[
-        { value: 'all', label: '全部', count: all.length },
-        { value: 'work', label: '作品', count: count('work') },
-        { value: 'topic', label: '选题', count: count('topic') },
-        { value: 'material', label: '素材', count: count('material') },
-        { value: 'style_sample', label: '风格样本', count: count('style_sample') },
-        { value: 'character_card', label: '角色卡', count: count('character_card') },
- { value: 'reference', label: '对标参考', count: count('reference') },
-         { value: 'sensitive_word', label: '敏感词', count: count('sensitive_word') },
-      ]} />
-      <Card>
-        {list.length === 0 ? <Empty icon={<Trash2 className="size-5" />} title="回收站是空的" /> : (
-          <ul className="divide-y divide-mist-100">
-            {list.map((i) => (
-              <li key={i.type + i.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-                <Badge>{typeLabel[i.type]}</Badge>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[14px] text-mist-800">{i.title}</div>
-                  <div className="text-xs text-mist-400">{i.platform ? `${platformLabel[i.platform]} · ` : ''}{i.content_format && i.platform ? `${platformFormatLabel(i.platform, i.content_format)} · ` : ''}{i.account_name ?? '共享'} · 删除于 {fmtTime(i.deleted_at)}</div>
-                </div>
-                <span className={cn('text-xs tabular-nums', i.days_left <= 3 ? 'font-medium text-danger' : 'text-mist-400')}>{i.days_left} 天后清除</span>
-                {canWrite && <Button size="sm" variant="ghost" icon={<RotateCcw className="size-3.5" />} onClick={() => restore(i)}>恢复</Button>}
-                {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" onClick={() => restore(i, true)}>恢复并查看</Button>}
-                {canWrite && <Button size="sm" variant="ghost" className="text-danger hover:bg-orange-50" onClick={() => purge(i)}>彻底删除</Button>}
-              </li>
-            ))}
-          </ul>
+      {urgent > 0 && (
+        <div className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-orange-200/70 bg-gamboge-50 px-3.5 py-2.5 text-[12px] leading-relaxed text-gamboge-700">
+          <AlertTriangle className="mt-px size-3.5 shrink-0" />
+          <p><b className="font-bold">{urgent} 项</b>将在 3 天内自动清除，如需保留请尽快恢复。</p>
+        </div>
+      )}
+      <div className="mb-5 overflow-x-auto pb-0.5">
+        <Tabs value={tab} onChange={setTab} items={[
+          { value: 'all', label: '全部', count: all.length },
+          { value: 'work', label: '作品', count: count('work') },
+          { value: 'topic', label: '选题', count: count('topic') },
+          { value: 'material', label: '素材', count: count('material') },
+          { value: 'style_sample', label: '风格样本', count: count('style_sample') },
+          { value: 'character_card', label: '角色卡', count: count('character_card') },
+          { value: 'reference', label: '对标参考', count: count('reference') },
+          { value: 'sensitive_word', label: '敏感词', count: count('sensitive_word') },
+        ]} />
+      </div>
+      <Card className="overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-mist-100 px-5 py-2.5">
+          <p className="text-[12px] font-medium text-mist-600">{tabLabel} · {tab === 'all' ? '按类型分组' : '按删除时间倒序'}</p>
+          <p className="text-[11.5px] tabular-nums text-mist-400">{list.length} 项{urgent > 0 ? ` · ${urgent} 项 ≤3 天` : ''}</p>
+        </div>
+        {list.length === 0 ? (
+          <Empty
+            className="min-h-[300px] py-12"
+            icon={<Trash2 className="size-5" />}
+            title="回收站是空的"
+            desc="删除的作品、选题、素材等内容会在这里保留 30 天，期间可以随时恢复。"
+          />
+        ) : (
+          <>
+            <div className="overflow-x-auto">
+              <ul className="min-w-0 divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
+                {list.map((i) => (
+                  <li key={i.type + i.id} className="grid min-h-[64px] grid-cols-[72px_minmax(0,1fr)_92px_auto] items-center gap-3 px-[18px] py-[11px] transition-colors hover:bg-mist-50/60">
+                    <Badge className="font-semibold">{typeLabel[i.type]}</Badge>
+                    <div className="min-w-0">
+                      <div className="truncate text-[14px] font-[560] leading-[1.45] tracking-[-0.005em] text-mist-800">{i.title}</div>
+                      <div className="mt-[3px] truncate text-[11.5px] leading-[1.5] text-mist-400">{i.platform ? `${platformLabel[i.platform]} · ` : ''}{i.content_format && i.platform ? `${platformFormatLabel(i.platform, i.content_format)} · ` : ''}{i.account_name ?? '共享'} · 删除于 {fmtTime(i.deleted_at)}</div>
+                    </div>
+                    <span className={cn('justify-self-end whitespace-nowrap text-[11.5px] tabular-nums', i.days_left <= 3 ? 'rounded-full bg-orange-50 px-2 py-0.5 font-bold text-danger ring-1 ring-inset ring-orange-200' : 'text-mist-400')}>{i.days_left} 天后清除</span>
+                    <div className="flex items-center justify-end gap-0.5">
+                      {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-[7px] px-2 text-[11.5px] font-semibold" icon={<RotateCcw className="size-3.5" />} onClick={() => restore(i)}>恢复</Button>}
+                      {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-[7px] px-2 text-[11.5px] font-semibold" onClick={() => restore(i, true)}>恢复并查看</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" onClick={() => purge(i)}>彻底删除</Button>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-mist-100 bg-mist-50/40 px-[18px] py-2.5 text-[11.5px] leading-relaxed text-mist-400">
+              <Info className="size-3.5 shrink-0" />
+              <span>恢复后内容会回到原列表；彻底删除无法撤销，作品的图片与版本历史会一并清除。</span>
+            </div>
+          </>
         )}
       </Card>
     </div>
