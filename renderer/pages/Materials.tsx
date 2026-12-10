@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { CalendarClock, Check, Copy, Inbox, Library, Link2, Pencil, Plus, Scissors, Search, Tag, Trash2, Wand2 } from 'lucide-react'
+import { CalendarClock, Check, Copy, Inbox, Library, Link2, Pencil, Plus, Scissors, Search, Tag, Trash2, Wand2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -15,6 +15,7 @@ import { relTime } from '@/lib/format'
 import { deleteWithUndo } from '@/lib/undo'
 import { useCanWrite, useCurrentAccount, useInvalidate } from '@/lib/session'
 import type { AIJob, Material, MaterialPreview, MaterialKind, WorkStatus } from '@/lib/types'
+import './materials/materials-p06.css'
 
 export const kindMeta: Record<MaterialKind, { label: string; desc: string; tone: 'ink' | 'blue' | 'gamboge' | 'green' }> = {
   experience: { label: '经历', desc: '亲身经历、故事、见闻', tone: 'ink' },
@@ -362,6 +363,7 @@ export default function Materials() {
   const q = params.get('q') ?? ''
   const [visibleCount, setVisibleCount] = useState(50)
   const [selectedMaterialId, setSelectedMaterialId] = useState<string | null>(null)
+  const [detailOpen, setDetailOpen] = useState(false)
   const focusedMaterial = useRef<string | null>(null)
   const updateFilter = (name: string, value: string | null) => {
     const next = new URLSearchParams(params)
@@ -402,6 +404,14 @@ export default function Materials() {
     }
     setSelectedMaterialId((current) => current && data.some((m) => m.id === current) ? current : data[0].id)
   }, [data])
+  useEffect(() => {
+    if (!desktopPresentation || !detailOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDetailOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [desktopPresentation, detailOpen])
   useEffect(() => {
     if (params.get('extract')) {
       const n = new URLSearchParams(params)
@@ -535,7 +545,7 @@ export default function Materials() {
           {isLoading ? <PageLoading /> : list.length === 0 ? (
             <Empty className="desktop-material-empty" icon={<Library className="size-5" />} title={q || kind || usage || tag !== null ? '没有符合条件的素材' : '素材库还是空的'}
               desc="把你的经历、观点、案例和数据存进来。"
-              action={!q && canWrite && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button>} />
+              action={!(q || kind || usage || tag !== null) && canWrite && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button>} />
           ) : <>
             {list.slice(0, visibleCount).map((m) => {
               const headline = materialHeadline(m.content)
@@ -553,7 +563,7 @@ export default function Materials() {
                   {/* CF-P2-DESKSTAR-01：桌面双栏列表行也提供收藏星标入口（与 Web 单栏同构，数据通路共用 /stars）。 */}
                   <StarButton type="material" id={m.id} className="ml-auto" />
                 </div>
-                <button type="button" className="desktop-material-select" aria-pressed={selectedMaterial?.id === m.id} onClick={() => setSelectedMaterialId(m.id)}>
+                <button type="button" className="desktop-material-select" aria-pressed={selectedMaterial?.id === m.id} onClick={() => { setSelectedMaterialId(m.id); setDetailOpen(true) }}>
                   <strong>{headline}</strong>
                   {preview && <span>{preview.slice(0, 150)}{preview.length > 150 ? '…' : ''}</span>}
                 </button>
@@ -572,7 +582,9 @@ export default function Materials() {
             {list.length > visibleCount && <div className="desktop-material-load-more"><Button variant="outline" onClick={() => setVisibleCount((count) => Math.min(count + 50, list.length))}>加载更多素材</Button></div>}
           </>}
         </section>
-        <aside className="desktop-material-details" data-testid="desktop-material-details" aria-label="素材详情">
+        {desktopPresentation && detailOpen && <button type="button" className="materials-p06-detail-scrim is-open" data-testid="materials-p06-detail-scrim" aria-label="关闭素材详情" onClick={() => setDetailOpen(false)} />}
+        <aside className={cn('desktop-material-details', detailOpen && 'is-open')} data-testid="desktop-material-details" aria-label="素材详情">
+          {desktopPresentation && <button type="button" className="materials-p06-detail-close" data-testid="materials-p06-detail-close" aria-label="关闭素材详情" onClick={() => setDetailOpen(false)}><X className="size-4" /></button>}
           {selectedMaterial ? <>
             <div className="desktop-material-eyebrow">素材详情</div>
             <div className="desktop-material-detail-badges"><Badge tone={kindMeta[selectedMaterial.kind].tone}>{kindMeta[selectedMaterial.kind].label}</Badge>{selectedMaterial.shared && <Badge>工作区共享</Badge>}{selectedMaterial.expired && <Badge tone="red">已过期</Badge>}</div>
@@ -631,11 +643,11 @@ export default function Materials() {
           <Button variant="outline" onClick={() => setVisibleCount((count) => Math.min(count + 50, list.length))}>加载更多素材</Button>
         </div>
       )}
-      {inboxOpen && <Drawer open onClose={() => setInboxOpen(false)} title="从收件箱整理" desc="逐条确认灵感，可选择转为选题或存为素材。">
+      {inboxOpen && <Drawer open onClose={() => setInboxOpen(false)} title="从收件箱整理" desc="逐条确认灵感，可选择转为选题或存为素材。" width="w-[600px]">
         <InboxPanel accountId={acc.id} />
       </Drawer>}
       {dialog && <MaterialDialog open onClose={() => setDialog(null)} accountId={acc.id} editing={dialog.editing} />}
-      <Drawer open={!!detail} onClose={() => setDetail(null)} title="素材全文">
+      <Drawer open={!!detail} onClose={() => setDetail(null)} title="素材全文" width="w-[520px]">
         <p className="whitespace-pre-wrap">{detail?.content}</p>
       </Drawer>
       <ExtractDrawer open={extract} onClose={() => setExtract(false)} accountId={acc.id} />

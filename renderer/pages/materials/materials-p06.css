@@ -1,0 +1,272 @@
+/*
+ * DV2-21 · P06 素材库：页面级 Studio v7 视觉草稿。
+ *
+ * 本文件暂未 import，待“档期放行”后再接入 Materials.tsx。
+ * 设计来源：docs/design/desktop-v2/pages/P06-素材库-Materials.html
+ * - 页头：612-645（现状已对齐，本文件不覆盖）
+ * - 类型 tabs：647-678
+ * - 多选条：772-799
+ * - 双栏 / 列表：802-1016
+ * - 空态：1024-1069
+ * - 详情：1108-1211
+ * - 960 响应式：1939-1963；960 覆盖层为用户 DV2-21 拍板，设计稿本身为单栏
+ *
+ * 抽屉宽度不写在本文件：按拍板使用现有 Drawer 的 width prop
+ * （全文 520、收件箱 600；提炼/相似 600、批量标签 560），避免改 dialog.tsx。
+ */
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page {
+  min-width: 0;
+}
+
+/* ---------- 类型 tabs（设计 647-678） ---------- */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-type-tabs > button {
+  font-size: 12px;
+}
+
+/* ---------- 多选 sticky bar（设计 772-799） ---------- */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-materials-pickbar {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ops-surface) 95%, transparent);
+  padding: 8px 14px;
+  box-shadow: 0 4px 12px rgb(20 26 38 / 0.06);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-materials-pickbar > span {
+  color: var(--ops-muted);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-materials-pickbar > span strong {
+  color: var(--ops-text);
+  font-weight: 650;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-materials-pickbar .btn {
+  min-height: 29px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* ---------- 列表行（设计 802-1016） ---------- */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row {
+  padding: 20px 22px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row.has-preview {
+  min-height: 154px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-meta {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-meta > small {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 150px;
+  color: var(--ops-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-meta .badge {
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-select {
+  gap: 8px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-select strong {
+  line-height: 1.55;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-select span {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-footer {
+  gap: 12px;
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-footer > span:first-child {
+  overflow: hidden;
+  min-width: 0;
+  flex: 0 1 auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-row-actions > button {
+  padding: 2px 0;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* ---------- 空态（设计 1024-1069；生产 Empty 结构见 ui.tsx:371-379） ---------- */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-empty > div:first-child,
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-empty > div:first-child {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 0;
+  border-radius: 13px;
+  background: var(--ops-subtle);
+  color: var(--ops-soft-text);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-empty > p:first-of-type,
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-empty > p:first-of-type {
+  margin: 12px 0 4px;
+  color: var(--ops-text);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-empty > p + p,
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-empty > p + p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--ops-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-empty > div:not(:first-child) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-empty > div:not(:first-child) button {
+  min-height: 31px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* ---------- 详情（设计 1108-1211） ---------- */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-eyebrow {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-badges .badge {
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-details dl {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-hint {
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-actions .btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-detail-actions .danger-link {
+  padding: 4px 2px;
+  font-size: 12px;
+}
+
+/* 1440 / 1280 必须隐藏覆盖层附件；这里不需要额外的 min-width 分支。 */
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .materials-p06-detail-scrim,
+html[data-presentation='ops-creative-desktop'] .desktop-materials-page .materials-p06-detail-close {
+  display: none;
+}
+
+/* ---------- 960 详情覆盖层（用户 DV2-21 拍板；设计 1939-1963 原为单栏） ---------- */
+@media (max-width: 980px) {
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-materials-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-details {
+    position: fixed;
+    top: env(titlebar-area-height, 38px);
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 30;
+    width: min(300px, calc(100vw - 88px));
+    max-width: calc(100vw - 88px);
+    align-self: auto;
+    overflow-y: auto;
+    border-radius: 16px 0 0 16px;
+    box-shadow: var(--shadow-pop);
+    transform: translateX(calc(100% + 24px));
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 180ms ease, opacity 180ms ease, visibility 180ms ease;
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-details.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .materials-p06-detail-scrim {
+    position: fixed;
+    inset: env(titlebar-area-height, 38px) 0 0;
+    z-index: 20;
+    display: none;
+    border: 0;
+    padding: 0;
+    background: rgb(15 23 42 / 0.24);
+    backdrop-filter: blur(1.5px);
+    cursor: pointer;
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .materials-p06-detail-scrim.is-open {
+    display: block;
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .materials-p06-detail-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 31;
+    display: none;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ops-border);
+    border-radius: 8px;
+    background: var(--ops-surface);
+    color: var(--ops-muted);
+    cursor: pointer;
+  }
+
+  html[data-presentation='ops-creative-desktop'] .desktop-materials-page .desktop-material-details.is-open .materials-p06-detail-close {
+    display: inline-flex;
+  }
+}
