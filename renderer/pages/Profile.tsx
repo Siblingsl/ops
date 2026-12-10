@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { confirm, Dialog } from '@/components/dialog'
 import { AIFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
-import { Badge, Button, Card, CardHeader, cn, Empty, Field, formatLabel, IconButton, Input, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, Switch, Tabs, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, formatLabel, IconButton, Input, Notice, PageHeader, PageLoading, PageState, platformLabel, PlatformMark, Select, Switch, Tabs, Textarea } from '@/components/ui'
 import { HealthRing } from '@/components/health-ring'
 import { del, errorMessage, get, patch, post, put, rawRequest, stream } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
@@ -26,6 +26,8 @@ import CommentInboxTab from './comment-inbox-tab'
 import StandardsTab from './standards-tab'
 
 const splitList = (s: string) => s.split(/[,，、\s]+/).map((x) => x.trim()).filter(Boolean)
+// P10 定位档案：只压低 Field 内部标签/提示密度，不改变 Field 结构。
+const fieldDensity = '[&>div>span]:text-[12.5px] [&>p]:text-[12px] [&>p]:leading-[1.55]'
 
 interface BootstrapDraft {
   positioning_tags: string[]
@@ -553,31 +555,34 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
     }
   }
   return (
-    <Card>
-      <CardHeader title="定位档案" desc="AI 每次生成都会带上这份档案。"
+    <Card className="rounded-[16px] border-0">
+      <CardHeader
+        title="定位档案"
+        desc="AI 每次生成都会带上这份档案。变更只影响之后的生成，不追溯改写已发布作品。"
+        className="border-0 px-5 pb-3 pt-[18px] [&_h3]:text-[16px] [&_h3]:leading-[1.35] [&_p]:mt-[5px] [&_p]:text-[12.5px] [&_p]:leading-[1.65]"
         action={<Button size="sm" icon={<Wand2 className="size-3.5" />} onClick={() => setWizard(true)}>从过往作品生成</Button>} />
       {wizard && <BootstrapWizard account={account} onClose={closeWizard} onApply={apply} />}
       <NextStepAfterProfile account={account} />
-      <div className="grid gap-5 p-5 md:grid-cols-2">
-        <Field label="账号类型" hint="如需更换请到设置 → 账号的「修改类型」；已有作品保持原类型。业务定位（标签、读者、人设等）可随时调整" plain>
-          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-sm text-mist-700"><PlatformMark platform={account.platform} size="sm" />{formatLabel[account.content_format]}</div>
+      <div className="grid grid-cols-1 gap-[14px_18px] p-[8px_20px_20px] min-[1041px]:grid-cols-2">
+        <Field label="账号类型" hint="如需更换请到设置 → 账号的「修改类型」；已有作品保持原类型。业务定位（标签、读者、人设等）可随时调整" plain className={fieldDensity}>
+          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-[12.5px] text-mist-700"><PlatformMark platform={account.platform} size="sm" />{formatLabel[account.content_format]}</div>
         </Field>
         {me?.role === 'owner' && <>
-          <Field label="目标库存" hint="可排期选题目标，1–100 条"><Input aria-label="目标库存" type="number" min={1} max={100} step={1} value={stockTarget} onChange={(e) => { setStockTarget(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
-          <Field label="补给警戒" hint="低于该数量时提示补给，不得超过目标库存"><Input aria-label="补给警戒" type="number" min={1} max={100} step={1} value={stockWarn} onChange={(e) => { setStockWarn(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
+          <Field label="目标库存" hint="可排期选题目标，1–100 条" className={fieldDensity}><Input aria-label="目标库存" className="text-[12.5px]" type="number" min={1} max={100} step={1} value={stockTarget} onChange={(e) => { setStockTarget(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
+          <Field label="补给警戒" hint="低于该数量时提示补给，不得超过目标库存" className={fieldDensity}><Input aria-label="补给警戒" className="text-[12.5px]" type="number" min={1} max={100} step={1} value={stockWarn} onChange={(e) => { setStockWarn(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
         </>}
-        <Field label="账号时区" hint="IANA 时区名，用于运营标准生效日与「今天」的口径；留空按 Asia/Shanghai" error={tzError}>
-          <Input aria-label="账号时区" list="account-timezone-options" value={timezone} onChange={(e) => { setTimezone(e.target.value); setTzError('') }} placeholder="Asia/Shanghai" />
+        <Field label="账号时区" hint="IANA 时区名，用于运营标准生效日与「今天」的口径；留空按 Asia/Shanghai" error={tzError} className={fieldDensity}>
+          <Input aria-label="账号时区" className="text-[12.5px]" list="account-timezone-options" value={timezone} onChange={(e) => { setTimezone(e.target.value); setTzError('') }} placeholder="Asia/Shanghai" />
           <datalist id="account-timezone-options">
             {['Asia/Shanghai', 'Asia/Hong_Kong', 'Asia/Taipei', 'Asia/Tokyo', 'Asia/Singapore', 'Europe/London', 'Europe/Paris', 'America/New_York', 'America/Los_Angeles', 'Pacific/Honolulu', 'UTC'].map((tz) => <option key={tz} value={tz} />)}
           </datalist>
         </Field>
-        <Field label="定位标签" hint="空格或逗号分隔"><Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="职场 效率 新人成长" /></Field>
-        <Field label="目标读者"><Textarea rows={2} value={audience} onChange={(e) => setAudience(e.target.value)} /></Field>
-        <Field label="人设与语气"><Textarea rows={2} value={tone} onChange={(e) => setTone(e.target.value)} /></Field>
-        <Field label="禁用词" hint="AI 生成时避免使用；发布前检查会单独标出" className="md:col-span-2"><Input value={banned} onChange={(e) => setBanned(e.target.value)} placeholder="空格分隔，例如：颠覆 震惊 必看" /></Field>
-        <Field label="风格描述" hint="可从风格样本 AI 提炼，再人工编辑保存；后续生成使用你保存的版本。" className="md:col-span-2">
-          <Textarea rows={4} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={genBusy}
+        <Field label="定位标签" hint="空格或逗号分隔" className={fieldDensity}><Input className="text-[12.5px]" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="职场 效率 新人成长" /></Field>
+        <Field label="目标读者" className={fieldDensity}><Textarea className="text-[12.5px]" rows={2} value={audience} onChange={(e) => setAudience(e.target.value)} /></Field>
+        <Field label="人设与语气" className={fieldDensity}><Textarea className="text-[12.5px]" rows={2} value={tone} onChange={(e) => setTone(e.target.value)} /></Field>
+        <Field label="禁用词" hint="AI 生成时避免使用；发布前检查会单独标出" className={cn(fieldDensity, 'min-[1041px]:col-span-2')}><Input className="text-[12.5px]" value={banned} onChange={(e) => setBanned(e.target.value)} placeholder="空格分隔，例如：颠覆 震惊 必看" /></Field>
+        <Field label="风格描述" hint="可从风格样本 AI 提炼，再人工编辑保存；后续生成使用你保存的版本。" className={cn(fieldDensity, 'min-[1041px]:col-span-2')}>
+          <Textarea className="text-[12.5px]" rows={4} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={genBusy}
             placeholder="例如：短句为主，多用具体场景开头；结论先行；不用感叹号。" />
           <div className="mt-2 flex gap-2">
             <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={genBusy} onClick={genSummary}>从样本生成</Button>
@@ -585,7 +590,7 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
           </div>
         </Field>
       </div>
-      <div className="flex justify-end border-t border-mist-100 px-5 py-3"><Button variant="primary" loading={busy} onClick={save} disabled={genBusy || (me?.role === 'owner' && !stockValid)}>保存档案</Button></div>
+      <div className="flex justify-end border-t border-mist-100 bg-[color-mix(in_srgb,var(--ops-subtle)_52%,var(--ops-surface))] p-[12px_20px]"><Button variant="primary" loading={busy} onClick={save} disabled={genBusy || (me?.role === 'owner' && !stockValid)}>保存档案</Button></div>
     </Card>
   )
 }
@@ -836,12 +841,15 @@ function LayoutTab({ account, profile, onSaved }: { account: Account; profile: P
 
 export default function ProfilePage() {
   const acc = useCurrentAccount()
+  const { data: me } = useMe()
   const [params, setParams] = useSearchParams()
   const tab = (params.get('tab') as 'positioning' | 'samples' | 'memory' | 'characters' | 'layout' | 'visual-dna' | 'skills' | 'analysis' | 'profile-check' | 'benchmarks' | 'comments' | 'standards') || 'positioning'
   const { data, isLoading, error, failureReason, isFetching, refetch } = useQuery({ queryKey: ['profile', acc?.id], queryFn: () => get<Profile>(`/accounts/${acc!.id}/profile`), enabled: !!acc })
   const [profile, setProfile] = useState<Profile | null>(null)
   useEffect(() => setProfile(data ?? null), [data])
   if (!acc || isLoading || !profile) return <PageState loading={!acc || isLoading || (!!data && !profile)} error={error ?? failureReason} retrying={isFetching} onRetry={() => void refetch()} emptyTitle="暂无账号档案" />
+  const roleLabel = me?.role === 'owner' ? '工作区所有者' : me?.role === 'editor' ? '编辑者' : '观察者 · 只读'
+  const accountActive = acc.status === 'active'
   const wx = acc.platform === 'wechat_mp'
   const comic = acc.content_format === 'comic'
   const items = [
@@ -859,10 +867,33 @@ export default function ProfilePage() {
     ...(wx ? [{ value: 'layout' as const, label: '排版' }] : []),
   ]
   return (
-    <div className="animate-fade-in">
-      <PageHeader eyebrow={acc.name} title="账号档案" desc="定位、风格和默认设置。每个账号单独维护。" />
+    <div className="mx-auto max-w-[1540px] animate-fade-in [&>div:first-child]:mb-[18px] [&>div:first-child]:gap-[18px] [&>div:first-child_h1]:text-[28px] [&>div:first-child_h1]:leading-[1.25] [&>div:first-child_h1]:tracking-[-.035em] [&>div:first-child_p]:mt-[7px] [&>div:first-child_p]:text-[12.5px] [&>div:first-child_p]:leading-[1.6] [&>div:first-child>div:first-child>div:first-child]:mb-[5px] [&>div:first-child>div:first-child>div:first-child]:text-[12.5px]">
+      <PageHeader
+        eyebrow={`${acc.name} / ${platformLabel[acc.platform]} · ${formatLabel[acc.content_format]}`}
+        title="账号档案"
+        desc="定位、风格和默认设置。每个账号单独维护。"
+        action={
+          <div className="flex flex-wrap items-center justify-end gap-2 pb-[3px]">
+            {me && (
+              <span className="inline-flex h-[25px] items-center rounded-[7px] bg-white px-[9px] text-[12px] font-semibold text-mist-500 shadow-card">
+                {roleLabel}
+              </span>
+            )}
+            <Badge tone={accountActive ? 'green' : 'red'} className="h-[21px] px-[7px] text-[12px]">
+              {accountActive ? '账号正常' : '账号已停用'}
+            </Badge>
+          </div>
+        }
+      />
       <HealthRing accountId={acc.id} />
-      <Tabs value={tab} onChange={(v) => setParams({ tab: v }, { replace: true })} items={items} className="mb-5" />
+      <div className="sticky top-0 z-[12] mb-[14px] rounded-[12px] bg-[var(--ops-subtle)] p-[5px_6px] shadow-[0_1px_0_rgba(15,23,42,.03)]">
+        <Tabs
+          value={tab}
+          onChange={(v) => setParams({ tab: v }, { replace: true })}
+          items={items}
+          className="w-full min-w-0 gap-[2px] overflow-x-auto rounded-none bg-transparent p-0 [&>button]:h-8 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:px-3 [&>button]:text-[12.5px]"
+        />
+      </div>
       {tab === 'positioning' && <PositioningTab key={acc.id} account={acc} profile={profile} onSaved={(p) => { setProfile(p); refetch() }} />}
       {tab === 'samples' && <SamplesTab account={acc} />}
       {tab === 'memory' && <MemoryTab account={acc} />}
