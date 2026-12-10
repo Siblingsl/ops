@@ -89,6 +89,7 @@ const sourceKeys: { key: 'nickname' | 'bio' | 'avatar_ref'; title: string; platf
   { key: 'bio', title: '简介', platformKey: 'bio' },
   { key: 'avatar_ref', title: '头像引用', platformKey: 'avatar_ref' },
 ]
+const cardHeaderClass = 'items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]'
 
 export default function ProfileCheckTab({ accountId }: { accountId: string }) {
   const canWrite = useCanWrite()
@@ -171,22 +172,22 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
     }
   }
 
-  if (basis.isPending || !form) return <div data-testid="profile-check-tab" className="space-y-4"><Card><div className="p-5 text-sm text-mist-500">正在读取主页自检依据…</div></Card></div>
-  if (basis.error || !basis.data) return <div data-testid="profile-check-tab" className="space-y-4"><Notice tone="red"><p>{errorMessage(basis.error)}</p></Notice><Button variant="outline" onClick={() => void basis.refetch()}>重试</Button></div>
+  if (basis.isPending || !form) return <div data-testid="profile-check-tab" className="space-y-[14px]"><Card className="overflow-hidden border-0 shadow-card"><div className="px-5 py-5 text-sm text-mist-500">正在读取主页自检依据…</div></Card></div>
+  if (basis.error || !basis.data) return <div data-testid="profile-check-tab" className="space-y-[14px]"><Notice tone="red"><p>{errorMessage(basis.error)}</p></Notice><Button variant="outline" onClick={() => void basis.refetch()}>重试</Button></div>
 
   const snapshot = basis.data.platform_snapshot
   const savedInputSources = savedResult?.input_sources ?? {}
   const resultIsAttempt = attempt != null
 
-  return <div className="space-y-4" data-testid="profile-check-tab">
+  return <div className="space-y-[14px]" data-testid="profile-check-tab">
     <Notice tone="ink"><p>主页自检只读取本人已有资料和镜像作品。平台字段、人工判断与 AI 文字模拟分别标注来源；未知项不计为通过，也不会阻止发布。</p></Notice>
     {!canWrite && <Notice tone="gamboge"><p>观察者可以查看自检记录，不能保存、模拟或修改人工判断。</p></Notice>}
     {basis.data.stale && <Notice tone="gamboge"><p>已保存的自检依据发生变化，历史结果仍保留但可能过期。{basis.data.stale_reasons.join('；')}</p></Notice>}
     {basis.data.new_platform_basis_available && <Notice tone="gamboge"><p>平台资料有了较新的快照。人工选择的资料不会自动替换；若要采用新快照，请在对应字段点击“使用当前快照”。</p></Notice>}
 
-    <Card>
-      <CardHeader title="选择主页资料来源" desc="本人平台快照与人工补充分开保存。同步只产生新依据，不会覆盖你的人工选择。" />
-      <div className="space-y-4 p-5">
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="选择主页资料来源" desc="本人平台快照与人工补充分开保存。同步只产生新依据，不会覆盖你的人工选择。" />
+      <div className="space-y-4 px-5 pb-5 pt-2">
         {!snapshot && <Notice tone="gamboge"><p>尚无可用的平台资料快照；昵称、简介与头像引用可人工补充，来源会明确标注。</p></Notice>}
         {sourceKeys.map(({ key, title, platformKey }) => {
           const input = form[key]
@@ -222,10 +223,10 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
       </div>
     </Card>
 
-    <Card>
-      <CardHeader title="选择本人作品" desc="只用于人工核对当前内容支柱，不发送作品正文或指标给主页模拟任务。最多选择 20 篇。" />
-      <div className="space-y-3 p-5">
-        {works.isPending ? <p className="text-sm text-mist-500">正在读取已同步作品目录…</p> : works.error ? <Notice tone="red"><p>{errorMessage(works.error)}</p></Notice> : workItems.length === 0 ? <Empty title="暂时没有可选的平台作品" desc="内容支柱覆盖将保持未知；可先完成其他主页自检项。" /> : <div className="max-h-64 space-y-1 overflow-auto rounded-lg border border-mist-200 p-2">
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="选择本人作品" desc="只用于人工核对当前内容支柱，不发送作品正文或指标给主页模拟任务。最多选择 20 篇。" />
+      <div className="space-y-3 px-5 pb-5 pt-2">
+        {works.isPending ? <p className="text-sm text-mist-500">正在读取已同步作品目录…</p> : works.error ? <Notice tone="red"><p>{errorMessage(works.error)}</p></Notice> : workItems.length === 0 ? <Empty title="暂时没有可选的平台作品" desc="内容支柱覆盖将保持未知；可先完成其他主页自检项。" /> : <div className="max-h-[196px] space-y-1 overflow-auto rounded-lg border border-mist-200 p-2" data-testid="profile-check-works">
           {workItems.map((work: PlatformWorkMirrorListItem) => <label key={work.id} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-2 hover:bg-mist-50">
             <input type="checkbox" checked={form.selected[work.id] != null} disabled={!canWrite || busy} onChange={(event) => setForm((value) => {
               if (!value) return value
@@ -245,19 +246,19 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
       </div>
     </Card>
 
-    <Card>
-      <CardHeader title="逐项人工确认" desc="每一项由你明确选择通过、未通过或未知。头像视觉与置顶状态不由模型推断。" />
-      <div className="space-y-4 p-5">
-        {confirmationFields.map(({ key, label, prompt }) => <div key={key} className="grid gap-3 rounded-lg border border-mist-200 p-3 md:grid-cols-[minmax(0,1fr)_150px]">
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="逐项人工确认" desc="每一项由你明确选择通过、未通过或未知。头像视觉与置顶状态不由模型推断。" />
+      <div className="space-y-4 px-5 pb-5 pt-2">
+        {confirmationFields.map(({ key, label, prompt }) => <div key={key} data-testid={`profile-check-confirm-${key}`} className="grid gap-3 rounded-lg border border-mist-200 p-3 md:grid-cols-[minmax(0,1fr)_116px]">
           <div><h3 className="text-sm font-semibold">{label}</h3><p className="mt-1 text-xs text-mist-500">{prompt}</p><Textarea aria-label={`${label}判断依据`} placeholder="填写判断依据；未知时可留空" value={form.confirmations[key]?.note ?? ''} rows={2} disabled={!canWrite || busy} onChange={(event) => updateConfirmation(key, { note: event.target.value })} /></div>
           <Field label="判断状态"><Select aria-label={`${label}状态`} value={form.confirmations[key]?.status ?? 'unknown'} disabled={!canWrite || busy} onChange={(event) => updateConfirmation(key, { status: event.target.value as Confirmation['status'] })}><option value="unknown">未知</option><option value="pass">通过</option><option value="fail">未通过</option></Select></Field>
         </div>)}
       </div>
     </Card>
 
-    <Card>
-      <CardHeader title="保存或模拟读者反应" desc="模拟只读取文字摘要，不是真实读者测试；不会读取头像图像、作品正文、粉丝数或效果数据。" />
-      <div className="space-y-3 p-5">
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="保存或模拟读者反应" desc="模拟只读取文字摘要，不是真实读者测试；不会读取头像图像、作品正文、粉丝数或效果数据。" />
+      <div className="space-y-3 px-5 pb-5 pt-2">
         <div className="flex flex-wrap gap-2">
           <Button variant="primary" loading={busy} disabled={!canWrite} onClick={() => void save(true)}>保存并模拟文字第一印象</Button>
           <Button variant="outline" loading={busy} disabled={!canWrite} onClick={() => void save(false)}>仅保存当前自检</Button>
@@ -268,16 +269,18 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
       </div>
     </Card>
 
-    {currentCheck && <Card data-testid="profile-check-result">
-      <CardHeader title={resultIsAttempt ? '本次未保存的尝试' : '主页自检结果'} desc={`${relTime(currentCheck.checked_at)} · ${sourceName('simulated')} · ${currentCheck.model || '未运行模型'} · 提示词版本 ${currentCheck.prompt_version ?? '未知'}`} action={<Badge tone={resultIsAttempt ? 'gamboge' : currentCheck.items.some((item) => item.status === 'unknown') ? 'gamboge' : 'green'}>{resultIsAttempt ? '未保存' : `已完成 ${completed}/7`}</Badge>} />
-      <div className="space-y-4 p-5">
+    {currentCheck && <Card data-testid="profile-check-result" className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title={resultIsAttempt ? '本次未保存的尝试' : '主页自检结果'} desc={`${relTime(currentCheck.checked_at)} · ${sourceName('simulated')} · ${currentCheck.model || '未运行模型'} · 提示词版本 ${currentCheck.prompt_version ?? '未知'}`} action={<Badge tone={resultIsAttempt ? 'gamboge' : currentCheck.items.some((item) => item.status === 'unknown') ? 'gamboge' : 'green'}>{resultIsAttempt ? '未保存' : `已完成 ${completed}/7`}</Badge>} />
+      <div className="space-y-4 px-5 pb-5 pt-2">
         {resultIsAttempt && <Notice tone="gamboge"><p>本次结果未覆盖已保存记录。你当前的输入仍在上方表单中；旧记录保持不变。</p></Notice>}
+        <div className="grid gap-3 min-[1041px]:grid-cols-2" data-testid="profile-check-result-grid">
         {currentCheck.items.map((item) => <div key={item.key} className="rounded-lg border border-mist-200 p-3">
           <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-mist-800">{item.label}</strong><Badge tone={statusTone(item.status)}>{statusName(item.status)}</Badge><Badge>{sourceName(item.source)}</Badge></div>
           <p className="mt-1 text-sm leading-6 text-mist-700">{item.reason}</p>
           {item.key === 'first_impression' && item.detail && <div className="mt-2 space-y-1 rounded-md bg-mist-50 p-3 text-sm text-mist-600"><p>可能理解：{String(item.detail.understood ?? '未知')}</p><p>可能获得：{String(item.detail.value ?? '未知')}</p>{Array.isArray(item.detail.unclear) && item.detail.unclear.length > 0 && <p>仍不清楚：{item.detail.unclear.map(String).join('、')}</p>}<p className="text-xs text-mist-500">AI 模拟推断，不代表真实读者测试、受众反馈或内容效果。</p></div>}
         </div>)}
-        <details><summary className="cursor-pointer text-sm font-medium">查看来源、版本与缺失说明</summary><div className="mt-3 grid gap-2 md:grid-cols-2">{Object.entries(currentCheck.input_sources).map(([key, source]) => <div key={key} className="rounded-lg border border-mist-200 p-3"><div className="flex items-center justify-between gap-2"><strong className="text-xs">{key} · {sourceName(source.kind)}</strong><Badge>{source.state}</Badge></div><p className="mt-1 text-xs text-mist-500">{source.revision != null ? `修订 ${source.revision}` : '无平台修订号'} · {source.observed_at ? `观测于 ${relTime(source.observed_at)}` : '无平台观测时间'}</p>{source.reason && <p className="mt-1 text-xs text-mist-600">{source.reason}</p>}</div>)}</div><p className="mt-2 text-xs text-mist-500">资料版本 {currentCheck.profile_version.slice(0, 12)}… · 快照修订 {currentCheck.platform_snapshot_revision ?? '无'} · 记录时间 {new Date(currentCheck.checked_at).toLocaleString()}</p></details>
+        </div>
+        <details><summary className="cursor-pointer text-sm font-medium">查看来源、版本与缺失说明</summary><div className="mt-3 grid gap-2 min-[1041px]:grid-cols-2" data-testid="profile-check-source-grid">{Object.entries(currentCheck.input_sources).map(([key, source]) => <div key={key} className="rounded-lg border border-mist-200 p-3"><div className="flex items-center justify-between gap-2"><strong className="text-xs">{key} · {sourceName(source.kind)}</strong><Badge>{source.state}</Badge></div><p className="mt-1 text-xs text-mist-500">{source.revision != null ? `修订 ${source.revision}` : '无平台修订号'} · {source.observed_at ? `观测于 ${relTime(source.observed_at)}` : '无平台观测时间'}</p>{source.reason && <p className="mt-1 text-xs text-mist-600">{source.reason}</p>}</div>)}</div><p className="mt-2 text-xs text-mist-500">资料版本 {currentCheck.profile_version.slice(0, 12)}… · 快照修订 {currentCheck.platform_snapshot_revision ?? '无'} · 记录时间 {new Date(currentCheck.checked_at).toLocaleString()}</p></details>
         <Notice tone="ink"><p>该结果是辅助核对清单，不是发布门槛。所有建议和状态都需要你逐项查看；没有任何自动采用、起草或写入动作。</p></Notice>
       </div>
     </Card>}
