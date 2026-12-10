@@ -8,6 +8,7 @@ import { Button, Card, cn, Notice, PageHeader, PageLoading, PageState, PlatformM
 import { errorMessage, get, patch } from '@/lib/api'
 import { useAccounts, useCanWrite, useCurrentAccount } from '@/lib/session'
 import type { CalendarItem, TopicPage, WorkListItem, WorkStatus } from '@/lib/types'
+import './calendar/calendar-p05.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -82,11 +83,18 @@ export default function CalendarPage() {
     enabled: !!acc,
   })
   if (!acc) return <PageLoading />
+  const pageHeader = <PageHeader title="内容日历" desc={desktopPresentation ? '计划是提醒，发布仍由你在平台完成。' : '把作品和选题拖到某一天，设为「计划发布日」。到日子只会提醒你，发布永远由你在平台后台完成。'}
+    action={desktopPresentation
+      ? <label className="desktop-calendar-scope-label"><span>账号范围</span><Select aria-label="日历账号范围" className="desktop-calendar-scope" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}><option value="account">当前账号</option><option value="all">全部账号</option></Select></label>
+      : <Tabs value={scope} onChange={setScope} items={[{ value: 'account', label: '当前账号' }, { value: 'all', label: '全部账号' }]} />} />
   // XC-04：日历请求失败要给"加载失败 + 重试"，不能显示成空白日历。
   if (cal.isError || works.isError || topics.isError) {
-    return <div className="mx-auto max-w-2xl px-6 py-16"><PageState loading={false}
-      error={cal.error ?? works.error ?? topics.error}
-      onRetry={() => { void cal.refetch(); void works.refetch(); void topics.refetch() }} /></div>
+    return <div className="animate-fade-in desktop-calendar-page">
+      {pageHeader}
+      <div className="mx-auto max-w-2xl px-6 py-16 desktop-calendar-state-wrap"><PageState loading={false}
+        error={cal.error ?? works.error ?? topics.error}
+        onRetry={() => { void cal.refetch(); void works.refetch(); void topics.refetch() }} /></div>
+    </div>
   }
   const colorOf = (accountId: string) => {
     const i = (accounts ?? []).findIndex((a) => a.id === accountId)
@@ -142,31 +150,56 @@ export default function CalendarPage() {
     : `${month.getFullYear()} 年 ${month.getMonth() + 1} 月`
   const perCell = view === 'week' ? 30 : 4
 
+  const isLoadingCalendar = cal.isLoading && !cal.data
+  const isEmptyMonth = !isLoadingCalendar && (cal.data?.items.length ?? 0) === 0
+
   return (
     <div className="animate-fade-in desktop-calendar-page">
-      <PageHeader title="内容日历" desc={desktopPresentation ? '计划是提醒，发布仍由你在平台完成。' : '把作品和选题拖到某一天，设为「计划发布日」。到日子只会提醒你，发布永远由你在平台后台完成。'}
-        action={desktopPresentation
-          ? <Select aria-label="日历账号范围" className="desktop-calendar-scope" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}><option value="account">当前账号</option><option value="all">全部账号</option></Select>
-          : <Tabs value={scope} onChange={setScope} items={[{ value: 'account', label: '当前账号' }, { value: 'all', label: '全部账号' }]} />} />
+      {pageHeader}
+      {desktopPresentation && isLoadingCalendar ? (
+        <div className="calendar-loading-card desktop-calendar-loading" aria-busy="true">
+          <div className="calendar-loading-head">
+            <div><div className="calendar-loading-title" /><div className="calendar-loading-sub" /></div>
+            <div className="calendar-loading-title calendar-loading-date" />
+          </div>
+          <div className="calendar-loading-grid">
+            {Array.from({ length: 35 }, (_, i) => (
+              <div className="calendar-loading-cell" key={i}>
+                <div className="calendar-loading-line date" />
+                <div className="calendar-loading-line" />
+                <div className="calendar-loading-line short" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <>
+      {desktopPresentation && isEmptyMonth && (
+        <div className="calendar-empty-note show desktop-calendar-empty-note">
+          <CalendarDays className="size-4 shrink-0" />
+          <span>{view === 'month' ? '这个月还没有计划发布日。点任意日期，或从下方未排期作品开始。' : '这个周还没有计划发布日。点任意日期，或从下方未排期作品开始。'}</span>
+        </div>
+      )}
       <div className="grid gap-5 xl:grid-cols-[1fr_280px] desktop-calendar-layout" data-testid="desktop-calendar-layout">
         <div className="desktop-calendar-main">
           <div className="flex flex-wrap items-center justify-between gap-2 desktop-calendar-toolbar" data-testid="desktop-calendar-toolbar">
-            <div className="flex items-center gap-1">
-              <Button size="sm" variant="ghost" className="desktop-calendar-nav-button" aria-label="上一页" icon={<ChevronLeft className="size-4" />} onClick={() => shift(-1)} />
-              <span className="font-display text-[16px] font-semibold text-mist-900">{label}</span>
-              <Button size="sm" variant="ghost" className="desktop-calendar-nav-button" aria-label="下一页" icon={<ChevronRight className="size-4" />} onClick={() => shift(1)} />
+            <div className="calendar-nav flex items-center gap-1">
+              <Button size="sm" variant="ghost" className="desktop-calendar-nav-button calendar-nav-btn" aria-label="上一页" icon={<ChevronLeft className="size-4" />} onClick={() => shift(-1)} />
+              <span className="font-display calendar-label text-[16px] font-semibold text-mist-900">{label}</span>
+              <Button size="sm" variant="ghost" className="desktop-calendar-nav-button calendar-nav-btn" aria-label="下一页" icon={<ChevronRight className="size-4" />} onClick={() => shift(1)} />
             </div>
-            <div className="flex items-center gap-2">
-              <Button size="sm" variant="ghost" onClick={() => setAnchor(new Date())}>{view === 'week' ? '回到本周' : '回到本月'}</Button>
-              <Tabs value={view} onChange={setView} className="desktop-calendar-view-tabs" items={[{ value: 'month', label: '月' }, { value: 'week', label: '周' }]} />
+            <div className="calendar-toolbar-right flex items-center gap-2">
+              <span className="calendar-toolbar-hint show"><Info className="size-3.5" />计划日只提醒，不自动发布</span>
+              <Button size="sm" variant="ghost" className="calendar-today-btn" onClick={() => setAnchor(new Date())}>{view === 'week' ? '回到本周' : '回到本月'}</Button>
+              <Tabs value={view} onChange={setView} className="desktop-calendar-view-tabs calendar-view-tabs" items={[{ value: 'month', label: '月' }, { value: 'week', label: '周' }]} />
             </div>
           </div>
-          <Card className="overflow-hidden desktop-calendar-card" data-testid="desktop-calendar-card">
-          <div key={view} className="animate-fade-in desktop-calendar-days" data-testid="desktop-calendar-days">
-            <div className="grid grid-cols-7 bg-mist-50/60 text-center text-[11.5px] text-mist-400 desktop-calendar-weekdays" data-testid="desktop-calendar-weekdays">
-              {WEEK.map((w, i) => <div key={w} className="py-1.5">周{w}{view === 'week' && ` · ${grid[i].getDate()}`}</div>)}
+          <Card className="overflow-hidden desktop-calendar-card calendar-card" data-testid="desktop-calendar-card">
+          <div key={view} className="animate-fade-in desktop-calendar-days calendar-days" data-testid="desktop-calendar-days">
+            <div className="grid grid-cols-7 bg-mist-50/60 text-center text-[11.5px] text-mist-400 desktop-calendar-weekdays calendar-weekdays" data-testid="desktop-calendar-weekdays">
+              {WEEK.map((w, i) => <div key={w} className="calendar-weekday py-1.5">周{w}{view === 'week' && ` · ${grid[i].getDate()}`}</div>)}
             </div>
-            <div className="grid grid-cols-7 desktop-calendar-month-grid" data-testid="desktop-calendar-month-grid">
+            <div className="grid grid-cols-7 desktop-calendar-month-grid calendar-grid" data-testid="desktop-calendar-month-grid">
               {grid.map((d) => {
                 const k = iso(d)
                 const items = byDate.get(k) ?? []
@@ -186,41 +219,45 @@ export default function CalendarPage() {
                     onDragOver={(e) => { if (canWrite) { e.preventDefault(); setDragOver(k) } }}
                     onDragLeave={() => setDragOver((v) => (v === k ? '' : v))}
                     onDrop={(e) => onDrop(k, e)}
-                    className={cn('border-b border-r border-mist-100 p-1.5 transition-colors', view === 'week' ? 'min-h-[420px]' : 'min-h-[92px] sm:min-h-[110px]',
-                      other && 'bg-mist-50/50', dragOver === k && 'bg-ink-50 ring-2 ring-inset ring-ink-300')}>
+                    className={cn('calendar-day border-b border-r border-mist-100 p-1.5 transition-colors', view === 'week' ? 'week-cell min-h-[420px]' : 'min-h-[92px] sm:min-h-[110px]',
+                      other && 'other-month bg-mist-50/50', k === today && 'today', dragOver === k && 'drag-over bg-ink-50 ring-2 ring-inset ring-ink-300')}>
                     {view === 'month' && (
-                      <div className={cn('mb-1 flex size-6 items-center justify-center rounded-full text-[12px] tabular-nums',
-                        k === today ? 'bg-ink-600 font-bold text-white' : other ? 'text-mist-300' : 'text-mist-600')}>{d.getDate()}</div>
+                      <div className="calendar-date">
+                        <span className={cn('flex size-6 items-center justify-center rounded-full text-[12px] tabular-nums calendar-date-num',
+                          k === today ? 'bg-ink-600 font-bold text-white' : other ? 'text-mist-300' : 'text-mist-600')}>{d.getDate()}</span>
+                      </div>
                     )}
-                    {view === 'week' && k === today && <div className="mb-1 h-0.5 rounded bg-ink-500" />}
-                    <div className="space-y-1">
+                    {view === 'week' && k === today && <div className="calendar-week-today-line mb-1 h-0.5 rounded bg-ink-500" />}
+                    <div className="calendar-events space-y-1">
                       {items.slice(0, perCell).map((it) => {
                         const action = it.kind === 'work'
                           ? nextWorkAction(it)
                           : { to: `/a/${it.account_id}/topics?focus=${it.id}`, label: '查看选题' }
+                        const phase = phaseOf(it)
                         const itemTitle = `${platformLabel[it.platform]} · ${it.content_format ? platformFormatLabel(it.platform,it.content_format) : '选题'} · ${it.account_name} · ${it.title || '未命名'}${it.date_kind === 'published' ? '（已发布）' : '（计划）'} · 下一步：${action.label}`
-                        return <div key={it.kind + it.id} className="flex min-w-0 items-center gap-0.5">
+                        return <div key={it.kind + it.id} className="calendar-event-row flex min-w-0 items-center gap-0.5">
                           <Link to={action.to} draggable={canWrite && it.date_kind === 'planned'} onDragStart={dragStart(it.kind, it.id)}
                             title={itemTitle} aria-label={`${it.title || '未命名'}；下一步：${action.label}`}
-                            style={scope === 'all' ? { borderLeft: `3px solid ${colorOf(it.account_id)}` } : undefined}
-                            className={cn('flex min-w-0 flex-1 flex-col gap-0.5 rounded px-1 py-0.5 leading-tight', view === 'week' ? 'text-[12px]' : 'text-[11.5px]',
-                              it.kind === 'topic' ? 'border border-dashed border-gamboge-300 text-gamboge-700' : phaseClass[phaseOf(it)])}>
-                            <span className="flex min-w-0 items-center gap-1">
-                              {scope === 'all' && <PlatformMark platform={it.platform} size="sm" />}
-                              {it.kind === 'topic' && <Lightbulb className="size-3 shrink-0" />}
-                              <span className={view === 'week' ? 'min-w-0 line-clamp-2' : 'min-w-0 truncate'}>{it.platform === 'toutiao' && it.content_format ? `今日头条 · ${platformFormatLabel(it.platform,it.content_format)} · ` : ''}{it.title || '未命名'}</span>
+                            style={scope === 'all' ? { borderLeft: `4px solid ${colorOf(it.account_id)}` } : undefined}
+                            className={cn('calendar-event flex min-w-0 flex-1 flex-col gap-0.5 rounded px-1 py-0.5 leading-tight', phase, it.kind === 'topic' ? 'topic' : '', scope === 'all' && 'scope-all',
+                              view === 'week' ? 'text-[12px]' : 'text-[11.5px]',
+                              it.kind === 'topic' ? 'border border-dashed border-gamboge-300 text-gamboge-700' : phaseClass[phase])}>
+                            <span className="calendar-event-title flex min-w-0 items-center gap-1">
+                              {scope === 'all' && <span className="calendar-platform"><PlatformMark platform={it.platform} size="sm" /></span>}
+                              {it.kind === 'topic' && <Lightbulb className="calendar-topic-icon size-3 shrink-0" />}
+                              <span className={cn('title-text', view === 'week' ? 'min-w-0 line-clamp-2' : 'min-w-0 truncate')}>{it.platform === 'toutiao' && it.content_format ? `今日头条 · ${platformFormatLabel(it.platform,it.content_format)} · ` : ''}{it.title || '未命名'}</span>
                             </span>
-                            <span className="truncate pl-1 text-[10px] opacity-75">下一步：{action.label}</span>
+                            <span className="calendar-event-next truncate pl-1 text-[10px] opacity-75">下一步：{action.label}</span>
                           </Link>
                           {canWrite && it.date_kind === 'planned' && <button type="button"
                             aria-label={`清除《${it.title || '未命名作品'}》的计划发布日`} title="清除计划发布日"
                             onClick={(e) => { e.stopPropagation(); void setDate(it.kind, it.id, '') }}
-                            className="shrink-0 rounded p-0.5 text-mist-400 hover:bg-white hover:text-danger">
+                            className="calendar-clear shrink-0 rounded p-0.5 text-mist-400 hover:bg-white hover:text-danger">
                             <X className="size-3" />
                           </button>}
                         </div>
                       })}
-                      {items.length > perCell && <div className="px-1 text-[11px] text-mist-400">还有 {items.length - perCell} 项</div>}
+                      {items.length > perCell && <div className="calendar-more px-1 text-[11px] text-mist-400">还有 {items.length - perCell} 项</div>}
                     </div>
                   </div>
                 )
@@ -229,29 +266,33 @@ export default function CalendarPage() {
           </div>
           </Card>
         </div>
-        <div className="space-y-4">
-          <Card className="desktop-calendar-unplanned p-4" data-testid="desktop-calendar-unplanned">
+        <div className="space-y-4 desktop-calendar-side">
+          <Card className="desktop-calendar-unplanned calendar-unplanned p-4" data-testid="desktop-calendar-unplanned">
             {desktopPresentation ? (
               <>
-                <div className="desktop-calendar-unplanned-heading">
+                <div className="desktop-calendar-unplanned-heading calendar-unplanned-head">
                   <h2>未排期的作品与选题</h2>
-                  <Button size="sm" variant="ghost" onClick={openSchedule}>选择日期排期</Button>
+                  <Button size="sm" variant="ghost" className="calendar-unplanned-cta" onClick={openSchedule}>选择日期排期</Button>
                 </div>
+                <p className="calendar-unplanned-count">共 {unplanned.length} 篇作品、{unplannedTopics.length} 条选题未排期</p>
                 {unplanned[0] ? (
-                  <div className="desktop-calendar-unplanned-meta" draggable={canWrite} onDragStart={dragStart('work', unplanned[0].id)}>
+                  <div className="desktop-calendar-unplanned-meta calendar-unplanned-meta" draggable={canWrite} onDragStart={dragStart('work', unplanned[0].id)}>
                     <FileText className="size-4 shrink-0" />
-                    <Link to={`/works/${unplanned[0].id}`} className="desktop-calendar-unplanned-title">{unplanned[0].title || '未命名作品'}</Link>
+                    <Link to={`/works/${unplanned[0].id}`} className="desktop-calendar-unplanned-title calendar-unplanned-title">{unplanned[0].title || '未命名作品'}</Link>
                     <StatusBadge status={unplanned[0].status as WorkStatus} />
-                    <span>可拖动到日期；也可用日期输入完成同一操作。</span>
+                    <span>可拖动到日期；也可点「选择日期排期」。</span>
                   </div>
                 ) : unplannedTopics[0] ? (
-                  <div className="desktop-calendar-unplanned-meta" draggable={canWrite} onDragStart={dragStart('topic', unplannedTopics[0].id)}>
+                  <div className="desktop-calendar-unplanned-meta calendar-unplanned-meta" draggable={canWrite} onDragStart={dragStart('topic', unplannedTopics[0].id)}>
                     <Lightbulb className="size-4 shrink-0" />
-                    <Link to={`/a/${acc.id}/topics?focus=${unplannedTopics[0].id}`} className="desktop-calendar-unplanned-title">{unplannedTopics[0].title}</Link>
+                    <Link to={`/a/${acc.id}/topics?focus=${unplannedTopics[0].id}`} className="desktop-calendar-unplanned-title calendar-unplanned-title">{unplannedTopics[0].title}</Link>
                     <span>{unplannedTopics[0].status === 'adopted' ? '已采用' : '待定'}</span>
-                    <span>可拖动到日期；也可用日期输入完成同一操作。</span>
+                    <span>可拖动到日期；也可点「选择日期排期」。</span>
                   </div>
-                ) : <p className="desktop-calendar-unplanned-empty">没有待排期的作品或选题</p>}
+                ) : <p className="desktop-calendar-unplanned-empty calendar-unplanned-empty">没有待排期的作品或选题</p>}
+                {(unplanned.length + unplannedTopics.length) > 1 && (
+                  <p className="calendar-unplanned-count">还有 {unplanned.length + unplannedTopics.length - 1} 项，可在弹窗中查看并逐项设置。</p>
+                )}
               </>
             ) : (
               <>
@@ -296,6 +337,23 @@ export default function CalendarPage() {
               </>
             )}
           </Card>
+          {desktopPresentation && (
+            <div className="calendar-legend desktop-calendar-legend">
+              <span className="calendar-legend-item"><i className="calendar-legend-dot writing" />创作中</span>
+              <span className="calendar-legend-item"><i className="calendar-legend-dot ready" />可发布 / 已推送 / 发布包</span>
+              <span className="calendar-legend-item"><i className="calendar-legend-dot published" />已发布</span>
+              <span className="calendar-legend-item"><i className="calendar-legend-dot topic" />计划中的选题</span>
+              <span className="calendar-legend-note">计划发布日只是提醒；到日子只会在工作台出现，系统不会自动写入草稿、推送或发布。</span>
+            </div>
+          )}
+          {desktopPresentation && scope === 'all' && shownAccounts.length > 0 && (
+            <div className="calendar-account-legend show desktop-calendar-account-legend">
+              <strong>账号颜色</strong>
+              {shownAccounts.map(([id, name]) => (
+                <span key={id} className="calendar-account-item"><i className="calendar-account-dot" style={{ background: colorOf(id) }} />{name}</span>
+              ))}
+            </div>
+          )}
           {!desktopPresentation && <Notice icon={<Info className="size-4" />}>
             <b>计划发布日</b>只是给人看的提醒：到日子会出现在工作台「现在最值得做的」里。系统不会在这一天自动写入草稿、推送或发布。
           </Notice>}
@@ -314,27 +372,34 @@ export default function CalendarPage() {
           )}
         </div>
       </div>
+        </>
+      )}
       {desktopPresentation && (
-        <Dialog open={scheduleOpen} onClose={() => setScheduleOpen(false)} title="计划发布日" desc="日期只用于提醒，不自动推送或发布。" width="max-w-md"
+        <Dialog open={scheduleOpen} onClose={() => setScheduleOpen(false)} title="计划发布日" desc="日期只用于提醒，不自动推送或发布。" width="max-w-[440px]" className="calendar-schedule-dialog"
           footer={<><Button variant="ghost" onClick={() => setScheduleOpen(false)}>取消</Button><Button variant="primary" onClick={() => void saveSchedule()} disabled={!scheduleSelection || !scheduleDate}>保存排期</Button></>}>
-          <div className="space-y-4">
+          <div className="space-y-4 calendar-schedule-body">
             <Tabs value={side} onChange={(next) => {
               setSide(next)
               const options = next === 'works' ? unplanned : unplannedTopics
               setScheduleSelection(options[0]?.id ?? '')
-            }} items={[{ value: 'works', label: `作品 ${unplanned.length}` }, { value: 'topics', label: `选题 ${unplannedTopics.length}` }]} />
+            }} className="calendar-schedule-tabs" items={[{ value: 'works', label: `作品 ${unplanned.length}` }, { value: 'topics', label: `选题 ${unplannedTopics.length}` }]} />
             {scheduleOptions.length > 0 ? (
-              <label className="block space-y-1.5 text-[12px] text-mist-600">
+              <label className="block space-y-1.5 text-[12px] text-mist-600 calendar-schedule-field">
                 <span>选择{side === 'works' ? '作品' : '选题'}</span>
-                <Select aria-label={`选择${side === 'works' ? '作品' : '选题'}`} value={scheduleSelection} onChange={(e) => setScheduleSelection(e.target.value)}>
+                <Select aria-label={`选择${side === 'works' ? '作品' : '选题'}`} className="calendar-schedule-select" value={scheduleSelection} onChange={(e) => setScheduleSelection(e.target.value)}>
                   {scheduleOptions.map((option) => <option key={option.id} value={option.id}>{option.title}</option>)}
                 </Select>
               </label>
-            ) : <p className="text-[12px] text-mist-500">没有待排期的{side === 'works' ? '作品' : '选题'}</p>}
-            <label className="block space-y-1.5 text-[12px] text-mist-600">
+            ) : <p className="calendar-schedule-empty">没有待排期的{side === 'works' ? '作品' : '选题'}</p>}
+            {scheduleSelection && <p className="calendar-schedule-selected">已选：{scheduleOptions.find((option) => option.id === scheduleSelection)?.title}</p>}
+            <label className="block space-y-1.5 text-[12px] text-mist-600 calendar-schedule-field">
               <span>选择日期</span>
-              <input type="date" aria-label="计划发布日" value={scheduleDate} onChange={(e) => setScheduleDate(e.target.value)} className="w-full rounded-lg border border-mist-200 px-3 py-2 text-[13px] text-mist-800" />
+              <input type="date" aria-label="计划发布日" value={scheduleDate} onChange={(e) => setScheduleDate(e.target.value)} className="calendar-schedule-date w-full rounded-lg border border-mist-200 px-3 py-2 text-[13px] text-mist-800" />
             </label>
+            <div className="calendar-schedule-note">
+              <Info className="size-3.5 shrink-0" />
+              <span><strong>只是计划：</strong>到日子会出现在工作台提醒里，发布仍由你在平台后台完成。</span>
+            </div>
           </div>
         </Dialog>
       )}
