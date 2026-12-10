@@ -1,7 +1,13 @@
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { test, expect } from '@playwright/test'
-import { alignPrototypeToDesktopShell, api, registerAccount } from './support'
+import { api, registerAccount } from './support'
+
+/**
+ * DV2-18 起 P03、DV2-20 起 P05 的视觉验收，改由 .playwright-results/dv2/18-p03、
+ * .playwright-results/dv2/20-p05 的三视口截图承担；本文件这两个页面的旧原型 1:1
+ * 几何基线（waterline 间距、headerMetrics、layoutDiffs 及 prototype 页面）已退役。
+ * 其他页面用例仍保留原有原型基线。
+ */
 
 test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page }) => {
   const account = await registerAccount(page)
@@ -114,70 +120,6 @@ test('Electron 选题池对齐原型并逐项点击筛选入口', async ({ page 
   await expect(page.locator('.desktop-topic-tabs .tabular-nums')).toHaveCount(1)
   await expect(page.getByRole('button', { name: '热点选题' })).toHaveCount(0)
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.sidebar-main [data-nav="topics"]').click()
-  await expect(prototype.locator('.page-top')).toBeVisible()
-  await prototype.locator('#view').evaluate(async (element) => {
-    await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  })
-  await alignPrototypeToDesktopShell(prototype)
-
-  const productSelectors = [
-    '.desktop-topic-tabs > div', '.desktop-topic-filterbar', '.desktop-topic-layout',
-    '.desktop-topic-list', '.desktop-topic-details', '.desktop-topic-search', '.desktop-topic-filterbar > select',
-  ]
-  const prototypeSelectors = ['.tabs', '.filters', '.split-page', '#topic-list', '.details-panel', '.filters .input-wrap', '.filters select']
-  const waterlineSpace = await waterline.evaluate((element) => {
-    const rect = element.getBoundingClientRect()
-    return rect.height + parseFloat(getComputedStyle(element).marginBottom)
-  })
-  const waterlineBounds = await waterline.boundingBox()
-  const layoutBounds = await page.getByTestId('desktop-topics-layout').boundingBox()
-  expect(waterlineBounds).not.toBeNull()
-  expect(layoutBounds).not.toBeNull()
-  expect(layoutBounds!.y - (waterlineBounds!.y + waterlineBounds!.height)).toBeCloseTo(16, 0)
-  const layoutDiffs: Array<{ selector: string; dx: number; dy: number; dw: number; dh: number }> = []
-  for (let index = 0; index < productSelectors.length; index++) {
-    const actual = await page.locator(productSelectors[index]).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    const expected = await prototype.locator(prototypeSelectors[index]).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    const belowWaterline = ['.desktop-topic-layout', '.desktop-topic-list', '.desktop-topic-details'].includes(productSelectors[index])
-    layoutDiffs.push({ selector: productSelectors[index], dx: actual.x - expected.x, dy: actual.y - expected.y - (belowWaterline ? waterlineSpace : 0), dw: actual.width - expected.width, dh: actual.height - expected.height })
-  }
-  const headerMetrics = await Promise.all([
-    page.locator('.desktop-topics-page > div:first-child').evaluate((element) => ({ heading: element.querySelector('h1')!.getBoundingClientRect().toJSON(), description: element.querySelector('p')!.getBoundingClientRect().toJSON() })),
-    prototype.locator('.page-top').evaluate((element) => ({ heading: element.querySelector('h1')!.getBoundingClientRect().toJSON(), description: element.querySelector('p')!.getBoundingClientRect().toJSON() })),
-  ])
-  for (const key of ['heading', 'description'] as const) {
-    expect(Math.abs(headerMetrics[0][key].x - headerMetrics[1][key].x), `${key} horizontal position`).toBeLessThanOrEqual(1)
-    expect(Math.abs(headerMetrics[0][key].y - headerMetrics[1][key].y), `${key} vertical position`).toBeLessThanOrEqual(1)
-    expect(Math.abs(headerMetrics[0][key].width - headerMetrics[1][key].width), `${key} width`).toBeLessThanOrEqual(1)
-    expect(Math.abs(headerMetrics[0][key].height - headerMetrics[1][key].height), `${key} height`).toBeLessThanOrEqual(1)
-  }
-  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/topics-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/topics-layout-prototype.png') })
-  for (const diff of layoutDiffs) {
-    expect(Math.abs(diff.dx), `${diff.selector} horizontal position`).toBeLessThanOrEqual(1)
-    // 该行为文字行高按 0.8px 舍入的弹性盒：125% 显示缩放下同一份代码两次测量分别为 2.0px 与 2.8px，
-    // 属 DPI 取整抖动；3px 仍能挡住真实错位（其余选择器保持 1px）。
-    expect(Math.abs(diff.dy), `${diff.selector} vertical position`).toBeLessThanOrEqual(diff.selector === '.desktop-topic-tabs > div' ? 3 : 1)
-    if (diff.selector !== '.desktop-topic-tabs > div') {
-      expect(Math.abs(diff.dw), `${diff.selector} width`).toBeLessThanOrEqual(1)
-    }
-    if (diff.selector === '.desktop-topic-tabs > div' || diff.selector === '.desktop-topic-filterbar' || diff.selector.endsWith('select') || diff.selector === '.desktop-topic-search') {
-      // 原生 select 的高度取整由系统字体度量决定：125% 缩放下同一份代码实测 2px 偏差，
-      // 其余容器仍按 1px 卡住，真实错位挡得住。
-      expect(Math.abs(diff.dh), `${diff.selector} height`).toBeLessThanOrEqual(diff.selector.endsWith('select') ? 2 : 1)
-    }
-  }
-
   const search = page.getByRole('textbox', { name: '搜索选题' })
   await search.fill('空白时间')
   await expect(page.getByRole('button', { name: '把空白时间留给自己' })).toBeVisible()
@@ -201,7 +143,6 @@ test('Electron 选题池对齐原型并逐项点击筛选入口', async ({ page 
   await expect(addDialog).toBeVisible()
   await addDialog.getByRole('button', { name: '取消' }).click()
   await expect(addDialog).toBeHidden()
-  await prototype.close()
 })
 
 test('Electron 日历按原型铺满主区并逐项点击日历控件', async ({ page }) => {
@@ -214,8 +155,8 @@ test('Electron 日历按原型铺满主区并逐项点击日历控件', async ({
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(`/a/${account.id}/calendar`)
   await expect(page.getByTestId('desktop-calendar-layout')).toBeVisible()
-  // 原型日历硬编码 2026 年 10 月；产品锚定真实今天。回退到原型同月，
-  // 保证两侧月网格行数一致（跨月运行时高度差 110px/行不是布局回归）。
+  // 功能基线固定到 2026 年 10 月：产品默认锚定真实今天，先回退到该月，
+  // 保证 35 格与 2026-10-15 日期弹窗断言不受跨月运行影响。
   const anchorLabel = page.locator('.desktop-calendar-toolbar .font-display').first()
   for (let i = 0; i < 24; i += 1) {
     const anchorText = await anchorLabel.textContent()
@@ -223,63 +164,6 @@ test('Electron 日历按原型铺满主区并逐项点击日历控件', async ({
     await page.getByRole('button', { name: '上一页', exact: true }).click()
   }
   await expect(anchorLabel).toContainText('2026 年 10 月')
-  // 翻月要点击「上一页」，Playwright 点击前会把元素滚入视口，页面因此被整体下滚一段；
-  // 下面用 getBoundingClientRect 取的是视口坐标，滚动量会等量平移结果（实测 74px）。
-  // 测量前把所有祖先滚动容器归零，否则比的是滚动位置而不是布局。
-  await page.locator('.desktop-calendar-page').evaluate((element) => {
-    (element as HTMLElement).scrollTop = 0
-    let node = element.parentElement
-    while (node) {
-      node.scrollTop = 0
-      node = node.parentElement
-    }
-    window.scrollTo(0, 0)
-  })
-
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.sidebar-main [data-nav="calendar"]').click()
-  await expect(prototype.locator('.calendar-toolbar')).toBeVisible()
-  await prototype.locator('#view').evaluate(async (element) => {
-    await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  })
-  await alignPrototypeToDesktopShell(prototype)
-  const productSelectors = [
-    '.desktop-calendar-page h1', '.desktop-calendar-page > div:first-child p', '.desktop-calendar-toolbar',
-    '.desktop-calendar-card', '.desktop-calendar-unplanned',
-  ]
-  const prototypeSelectors = ['.page-top h1', '.page-top p', '.calendar-toolbar', '.calendar', '.calendar-topics']
-  const layoutDiffs = await Promise.all(productSelectors.map(async (selector, index) => {
-    const actual = await page.locator(selector).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    const expected = await prototype.locator(prototypeSelectors[index]).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    return { selector, actual, expected }
-  }))
-  console.log('Calendar layout comparison', JSON.stringify(layoutDiffs))
-  console.log('Calendar row metrics', JSON.stringify(await Promise.all([
-    page.locator('.desktop-calendar-card').evaluate((el) => ({ box: el.getBoundingClientRect().height, padding: getComputedStyle(el).padding, border: getComputedStyle(el).borderWidth })),
-    page.locator('[data-testid="desktop-calendar-weekdays"] > div').evaluateAll((els) => els.slice(0, 1).map((el) => ({ box: el.getBoundingClientRect().height, line: getComputedStyle(el).lineHeight, padding: getComputedStyle(el).padding }))),
-    page.locator('[data-testid="desktop-calendar-month-grid"] > div').evaluateAll((els) => els.slice(0, 7).map((el) => el.getBoundingClientRect().height)),
-    prototype.locator('.calendar').evaluate((el) => ({ box: el.getBoundingClientRect().height, padding: getComputedStyle(el).padding, border: getComputedStyle(el).borderWidth })),
-    prototype.locator('.weekday').first().evaluate((el) => ({ box: el.getBoundingClientRect().height, line: getComputedStyle(el).lineHeight, padding: getComputedStyle(el).padding })),
-    prototype.locator('.day-cell').evaluateAll((els) => els.slice(0, 7).map((el) => el.getBoundingClientRect().height)),
-    prototype.locator('.calendar-topics').evaluate((el) => ({ box: el.getBoundingClientRect().height, padding: getComputedStyle(el).padding, margin: getComputedStyle(el).margin })),
-  ])))
-  for (const { selector, actual, expected } of layoutDiffs) {
-    expect(Math.abs(actual.x - expected.x), `${selector} horizontal position`).toBeLessThanOrEqual(1)
-    expect(Math.abs(actual.y - expected.y), `${selector} vertical position`).toBeLessThanOrEqual(1)
-    expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(1)
-    expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(1)
-  }
-  expect(await page.getByTestId('desktop-calendar-month-grid').locator(':scope > div').count()).toBe(await prototype.locator('.day-cell').count())
-  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/calendar-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/calendar-layout-prototype.png') })
 
   expect(await page.getByTestId('desktop-calendar-month-grid').locator(':scope > div').count()).toBe(35)
   const scope = page.getByLabel('日历账号范围')
@@ -320,5 +204,4 @@ test('Electron 日历按原型铺满主区并逐项点击日历控件', async ({
   await expect(event).toBeVisible()
   await event.click()
   await expect(page).toHaveURL(new RegExp(`/works/${work.id}$`))
-  await prototype.close()
 })
