@@ -49,7 +49,7 @@ export default function Words() {
           ]} />} action={
             <div className="relative w-40">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-mist-400" />
-              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索" aria-label="搜索敏感词" className="h-8 pl-8 text-[13px]" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索" aria-label="搜索" className="h-8 pl-8 text-[13px]" />
             </div>
           } />
           <div className="flex min-h-[220px] flex-wrap content-start gap-2 p-5">
