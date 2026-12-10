@@ -40,6 +40,7 @@ import type {
   StrategyRevision,
 } from '@/lib/types'
 import HotPanel from './ops/Hot'
+import './ops/ops-p08.css'
 
 const stages = { cold_start: '起号', growth: '成长', stable: '稳定' }
 const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
@@ -870,7 +871,7 @@ function PlanPanel({ account }: { account: Account }) {
               </Button>
             </div>
           )}
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto desktop-ops-table-scroll">
             <table className="w-full min-w-[1100px] table-fixed border-collapse text-sm">
               <thead>
                 <tr>
@@ -1029,7 +1030,7 @@ export default function Ops() {
             {desktopTab === 'hot' && <HotPanel key={`hot-${account.id}`} account={account} />}
             {desktopTab === 'references' && <References key={`refs-${account.id}`} accountId={account.id} />}
             {desktopTab === 'daily' && <DailyPanel key={`daily-${account.id}`} accountId={account.id} />}
-            {desktopTab === 'stats' && <DailyStatsCard key={`stats-${account.id}`} accountId={account.id} />}
+            {desktopTab === 'stats' && <div className="desktop-ops-stats"><DailyStatsCard key={`stats-${account.id}`} accountId={account.id} /></div>}
           </section>
           <aside className="desktop-ops-aside" aria-label="创作节奏">
             <Card className="desktop-ops-rhythm">

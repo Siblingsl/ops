@@ -1,0 +1,395 @@
+/* P08 运营中心 · DV2-23 页面级视觉收口草稿
+ *
+ * 作用域：所有选择器均限定 html[data-presentation='ops-creative-desktop']。
+ * 不含任何强制优先级声明；不修改 desktop-creative.css。
+ * 只覆盖四类：Tab 条上间距、发布任务板数据卡、表格密度、状态色。
+ * 内容节奏卡、策略卡、热点/参考/每日/方案结构一律不动。
+ *
+ * 取值来源：docs/design/desktop-v2/pages/P08-运营中心-Ops.html
+ *   Tab 条 L632-661；发布任务板 L699-760；状态 badge L139-145 / L1854-1858；
+ *   统计表 L1270-1281；响应式 L1322-1358。
+ */
+
+/* ================= 1. Tab 条 ================= */
+
+/* 页面 .desktop-ops-page 已有 gap:15px；设计稿上间距 18px（L638），
+ * 因此只补 3px；下 margin 保持共享样式里的 7px，避免破坏
+ * desktop-ops-restoration.spec.ts 以 tabs 为锚点的整体平移算法。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-tabs {
+  margin-top: 3px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-tabs button:focus-visible {
+  outline: 2px solid var(--ops-accent);
+  outline-offset: 2px;
+}
+
+/* 设计稿 active 阴影为 rgb(15 23 42 / 9%)（L660）；共享样式是 6%。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-tabs button.active {
+  box-shadow: 0 2px 7px rgb(15 23 42 / 9%);
+}
+
+/* ================= 2. 发布任务板数据卡 ================= */
+
+/* 列网格：设计稿 gap 9、左右 20、底部 18（L699-704）。
+ * 顶部补 12px 代替设计稿 pb-notice 的下外边距，避免任务卡贴住提示条。 */
+html[data-presentation='ops-creative-desktop'] [data-testid='publish-task-board'] > div.grid {
+  gap: 9px;
+  padding: 12px 20px 18px;
+}
+
+/* 列卡：浅底列 + 1px 边框 + 12px 圆角（L705-711）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] {
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  padding: 9px 10px 10px;
+  background: color-mix(in srgb, var(--ops-subtle) 36%, var(--ops-surface));
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div:first-child {
+  margin-bottom: 7px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div:first-child strong {
+  color: var(--ops-text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* 列头计数 badge：18px 高、5px 内边距、11px 字号（L714）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div:first-child span {
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-size: 11px;
+  box-shadow: none;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > p {
+  margin: 0;
+  padding: 3px 0 2px;
+  color: var(--ops-muted);
+  font-size: 10.5px;
+}
+
+/* 任务卡：白底 + 1px ring + 9px 圆角 + 8/9 内边距（L716-723）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] {
+  margin-bottom: 0;
+  border-radius: 9px;
+  padding: 8px 9px;
+  background: var(--ops-surface);
+  box-shadow: 0 0 0 1px var(--ops-border);
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] + div[data-testid^='publish-task-'] {
+  margin-top: 6px;
+}
+
+/* 任务首行：平台名 11.5/600、次数 10.5、打开链接 10.5（L724-728）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div:first-child {
+  gap: 5px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div:first-child > span:first-child {
+  color: var(--ops-text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div:first-child > span:last-of-type {
+  color: var(--ops-muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div:first-child > a {
+  color: var(--ops-accent);
+  font-size: 10.5px;
+  text-decoration: none;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div:first-child > a:hover {
+  text-decoration: underline;
+}
+
+/* 错误码 / 失败原因（L729）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > p[class*='text-rose-600'] {
+  margin: 5px 0 0;
+  color: var(--ops-danger);
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 计划/平台时间与漂移（L730-731）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-schedule-'] {
+  display: grid;
+  gap: 1px;
+  margin-top: 5px;
+  color: var(--ops-muted);
+  font-size: 10px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-schedule-'] p {
+  margin: 0;
+  color: var(--ops-muted);
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-schedule-'] p[class*='text-rose-600'] {
+  color: var(--ops-danger);
+  font-weight: 600;
+}
+
+/* 小红书人工发布提示（L732）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > p[data-testid^='publish-task-xhs-draft-'] {
+  margin: 5px 0 0;
+  color: var(--ops-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* 重试 / 改为手动 / 跳过：24px 高、6px 圆角、10.5px（L733-734）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div.flex.gap-1 {
+  gap: 8px;
+  margin-top: 6px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div.flex.gap-1 button[data-variant] {
+  height: 24px;
+  min-height: 24px;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+/* 登记已发布 / 立即提交（L735-745）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] > div[data-testid^='publish-task-'] > div.flex.items-center.gap-3 {
+  gap: 8px;
+  margin-top: 6px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] button[data-testid^='publish-task-adopt-'],
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] button[data-testid^='publish-task-submit-now-'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ops-accent);
+  font-size: 10.5px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] button[data-testid^='publish-task-submit-now-'] {
+  color: var(--ops-danger);
+  font-weight: 600;
+}
+
+/* 登记已发布行内表单（L746-760）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-adopt-form-'] {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-adopt-form-'] input {
+  width: 100%;
+  height: 25px;
+  border: 1px solid var(--ops-border);
+  border-radius: 6px;
+  background: var(--ops-surface);
+  color: var(--ops-text);
+  padding: 0 7px;
+  font-size: 10.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-adopt-form-'] input:focus {
+  outline: none;
+  border-color: var(--ops-accent);
+  box-shadow: 0 0 0 2px var(--ops-accent-soft);
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-adopt-form-'] button[data-variant] {
+  height: 24px;
+  min-height: 24px;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [data-testid^='publish-task-adopt-form-'] p {
+  margin: 1px 0 0;
+  color: var(--ops-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ================= 3. 状态色 ================= */
+
+/* 已发布：低饱和绿（设计 L143）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [class~='bg-emerald-50'],
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll [class~='bg-emerald-50'] {
+  background: var(--ops-success-soft);
+  color: var(--ops-success);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ops-success) 18%, transparent);
+}
+
+/* 失败 / 掉线：源码 red tone 实际落 orange 色系，这里归位到风险红（L144）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [class~='bg-orange-50'] {
+  background: var(--ops-danger-soft);
+  color: var(--ops-danger);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ops-danger) 18%, transparent);
+}
+
+/* 待排队 / 填写中：人工确认色（L142）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [class~='bg-gamboge-50'] {
+  background: var(--ops-confirm-soft);
+  color: var(--ops-confirm);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ops-confirm) 22%, transparent);
+}
+
+/* 已填入 / 已提交 / 已预约 / 已停止：墨色中性（L141）。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [class~='bg-ink-50'] {
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+  box-shadow: inset 0 0 0 1px var(--ops-border);
+}
+
+/* 列计数与中性 badge。 */
+html[data-presentation='ops-creative-desktop'] [data-testid^='publish-task-column-'] [class~='bg-mist-100'] {
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  box-shadow: none;
+}
+
+/* ================= 4. 表格密度 ================= */
+
+/* 内容大纲表：容器内横向滚动，960 不撑破页面。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* 设计稿大纲不是表格，密度取 7 日格 L1111-1147 与统计表 L1275-1280：
+ * 10.5px 基准、7/8 内边距、辅助文字 10px、表内按钮 21px。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll > table {
+  font-size: 10.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll th,
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll td {
+  padding: 7px 8px;
+  border-color: var(--ops-border);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll thead th {
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-weight: 600;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll td {
+  color: var(--ops-text);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll :is(.text-xs) {
+  font-size: 10px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll :is(.text-sm) {
+  font-size: 10.5px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll .font-medium {
+  font-weight: 600;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-table-scroll button[data-variant] {
+  height: 21px;
+  min-height: 21px;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 9px;
+}
+
+/* 推荐统计表：外框 + 10px 圆角 + 700px 最小宽度（L1274-1281）。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats .overflow-x-auto {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  overscroll-behavior-x: contain;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  text-align: left;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats th,
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--ops-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats thead th {
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+  font-weight: 600;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats td {
+  color: var(--ops-text);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats tbody tr {
+  border-top: 0;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 统计摘要：整行 11px（L1270-1273）；数字 strong 需要改 DailyStats.tsx，
+ * 超出白名单，故不在这里伪造。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats .space-y-4 > p:first-child {
+  color: var(--ops-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 推荐表现两行：10.5px muted（L1283）。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats .space-y-4 > p:not(:first-child) {
+  color: var(--ops-muted);
+  font-size: 10.5px;
+}
+
+/* 数据卡头部描述：13px → 11px（L793）。 */
+html[data-presentation='ops-creative-desktop'] .desktop-ops-stats > div > div:first-child p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ================= 5. 窄屏 ================= */
+
+/* 设计稿在 ≤1200 收窄看板左右留白（L1327-1329）。 */
+@media (max-width: 1200px) {
+  html[data-presentation='ops-creative-desktop'] [data-testid='publish-task-board'] > div.grid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
