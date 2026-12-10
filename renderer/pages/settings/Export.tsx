@@ -32,10 +32,10 @@ export default function ExportPage() {
   }
   return (
     <div className="animate-fade-in">
-      <PageHeader title="数据导出" desc="导出作品、素材或复盘结果。若会话需要，会先要求确认登录密码。" action={<BackToSettings />} />
+      <PageHeader eyebrow="团队与工作区 / 数据导出" title="数据导出" desc="导出作品、素材或复盘结果。若会话需要，会先要求确认登录密码。" action={<BackToSettings />} />
       <Card className="p-5">
-        <CardHeader title="选择范围" />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <CardHeader title="选择范围" desc="一次一个文件 · 当前工作区" />
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div>
             <div className="mb-1.5 text-[13px] font-medium text-mist-700">类型</div>
             <Select value={kind} onChange={(e) => setKind(e.target.value)}>
@@ -54,7 +54,8 @@ export default function ExportPage() {
             </div>
           )}
         </div>
-        <div className="mt-5 flex justify-end">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 pt-4">
+          <p className="rounded-lg bg-mist-50 px-3 py-2 text-[12px] leading-relaxed text-mist-400">导出属于敏感操作；若会话需要，服务端会先要求确认身份，确认后自动继续本次导出。</p>
           <Button variant="primary" loading={busy} onClick={run}>导出</Button>
         </div>
       </Card>
