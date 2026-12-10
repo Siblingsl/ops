@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { KeyRound, Mail, Terminal } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { Badge, Button, Card, CardHeader, Field, Input, Notice, PageHeader, Select } from '@/components/ui'
 import { errorMessage, get, patch, post, put } from '@/lib/api'
@@ -23,18 +23,25 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
   const [pw2, setPw2] = useState('')
   const [busy, setBusy] = useState(false)
   const [smtp, setSmtp] = useState({ host: '', port: '587', username: '', from: '', password: '' })
+  // GET /settings 迟到时不得覆盖用户已经输入的字段（d126「各类配置实际保存」的 hydration 竞态）。
+  const smtpTouched = useRef({ host: false, port: false, username: false, from: false })
+  const editSmtp = (field: 'host' | 'port' | 'username' | 'from', value: string) => {
+    smtpTouched.current[field] = true
+    setSmtp((prev) => ({ ...prev, [field]: value }))
+  }
   const savedSMTP = settings.data?.smtp
   const smtpDirty = !!smtp.password || !!savedSMTP && (smtp.host !== (savedSMTP.host || '') || smtp.port !== String(savedSMTP.port || 587) || smtp.username !== (savedSMTP.username || '') || smtp.from !== (savedSMTP.from || ''))
   useSettingsDraft(section === 'smtp' ? smtpDirty : !!(old || pw || pw2), busy)
   useEffect(() => {
     const s = settings.data?.smtp
     if (!s) return
+    const touched = smtpTouched.current
     setSmtp((prev) => ({
       ...prev,
-      host: s.host || '',
-      port: String(s.port || 587),
-      username: s.username || '',
-      from: s.from || '',
+      host: touched.host ? prev.host : s.host || '',
+      port: touched.port ? prev.port : String(s.port || 587),
+      username: touched.username ? prev.username : s.username || '',
+      from: touched.from ? prev.from : s.from || '',
     }))
   }, [settings.data])
   const short = pw.length > 0 && runeLen(pw) < 12
@@ -87,10 +94,10 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
           />
           <div className="space-y-4 p-5">
             <div className="grid gap-4 @[720px]:grid-cols-2">
-              <Field label="SMTP 主机"><Input value={smtp.host} onChange={(e) => setSmtp({ ...smtp, host: e.target.value })} placeholder="smtp.example.com" /></Field>
-              <Field label="端口" hint="常用：587（STARTTLS）或 465（SSL）。"><Input value={smtp.port} onChange={(e) => setSmtp({ ...smtp, port: e.target.value })} placeholder="587" /></Field>
-              <Field label="用户名"><Input value={smtp.username} onChange={(e) => setSmtp({ ...smtp, username: e.target.value })} /></Field>
-              <Field label="发件人 From"><Input value={smtp.from} onChange={(e) => setSmtp({ ...smtp, from: e.target.value })} placeholder="ops@example.com" /></Field>
+              <Field label="SMTP 主机"><Input value={smtp.host} onChange={(e) => editSmtp('host', e.target.value)} placeholder="smtp.example.com" /></Field>
+              <Field label="端口" hint="常用：587（STARTTLS）或 465（SSL）。"><Input value={smtp.port} onChange={(e) => editSmtp('port', e.target.value)} placeholder="587" /></Field>
+              <Field label="用户名"><Input value={smtp.username} onChange={(e) => editSmtp('username', e.target.value)} /></Field>
+              <Field label="发件人 From"><Input value={smtp.from} onChange={(e) => editSmtp('from', e.target.value)} placeholder="ops@example.com" /></Field>
               <Field label="密码" className="@[720px]:col-span-2" hint="密码不会回显；留空表示保留原密码。">
                 <Input type="password" value={smtp.password} onChange={(e) => setSmtp({ ...smtp, password: e.target.value })} placeholder={settings.data?.smtp?.has_password ? '已配置，留空不改' : 'SMTP 密码'} />
               </Field>
@@ -118,6 +125,7 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
                   toast.success('SMTP 已保存')
                   setSmtp((s) => ({ ...s, password: '' }))
                   await inv(['settings'])
+                  smtpTouched.current = { host: false, port: false, username: false, from: false }
                 } catch (e) {
                   toast.error(errorMessage(e))
                 } finally {
