@@ -87,25 +87,35 @@ const AdminUserRow = memo(function AdminUserRow({
   onRevokeSessions: (user: AdminUser) => void
   onPatchUser: (id: string, body: { disabled?: boolean; is_system_admin?: boolean }) => void
 }) {
+  const protection = user.username === 'skyeder'
+    ? '内置超级管理员账号，不可撤销或禁用。'
+    : user.id === currentUserId
+      ? '当前登录账号，不能在此禁用。'
+      : user.is_system_admin && systemAdminCount <= 1
+        ? '最后一名超级管理员，不可撤销。'
+        : null
   return (
-    <li className="flex flex-wrap items-center gap-3 px-5 py-3">
-      <div className="min-w-0 flex-1">
+    <li className="grid min-h-[62px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 px-[18px] py-[9px] transition-colors hover:bg-mist-50/50">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-mist-900">{user.username}</span>
-          {user.is_system_admin && <Badge>超级管理员</Badge>}
-          {user.disabled_at && <Badge tone="red">已禁用</Badge>}
+          <span className="truncate font-mono text-[12.5px] font-semibold tracking-[-0.01em] text-mist-900">{user.username}</span>
+          {user.is_system_admin && <Badge tone="ink" className="h-[19px] px-1.5 text-[10.5px] font-semibold">超级管理员</Badge>}
+          {user.disabled_at && <Badge tone="red" className="h-[19px] px-1.5 text-[10.5px] font-semibold">已禁用</Badge>}
+          {user.id === currentUserId && <Badge tone="green" className="h-[19px] px-1.5 text-[10.5px] font-semibold">当前登录</Badge>}
         </div>
-        <div className="mt-0.5 text-xs text-mist-400">
+        <div className="mt-0.5 truncate text-[11px] text-mist-400">
           工作区 {user.workspace_count} · 会话 {user.session_count}
           {user.last_login_at ? ` · 最近登录 ${fmtTime(user.last_login_at)}` : ''}
         </div>
+        {protection && <div className="mt-0.5 text-[10.5px] leading-relaxed text-gamboge-700">{protection}</div>}
       </div>
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="ghost" disabled={busy} onClick={() => onResetPassword(user)}>重置密码</Button>
-        <Button size="sm" variant="ghost" disabled={busy} onClick={() => onRevokeSessions(user)}>踢会话</Button>
+      <div className="flex flex-wrap items-center justify-end gap-1">
+        <Button size="sm" variant="secondary" className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold" disabled={busy} onClick={() => onResetPassword(user)}>重置密码</Button>
+        <Button size="sm" variant="secondary" className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold" disabled={busy} onClick={() => onRevokeSessions(user)}>踢会话</Button>
         <Button
           size="sm"
-          variant="ghost"
+          variant="secondary"
+          className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold"
           disabled={busy || user.username === 'skyeder' || (user.is_system_admin && systemAdminCount <= 1)}
           onClick={() => onPatchUser(user.id, { is_system_admin: !user.is_system_admin })}
         >
@@ -114,6 +124,7 @@ const AdminUserRow = memo(function AdminUserRow({
         <Button
           size="sm"
           variant={user.disabled_at ? 'secondary' : 'danger'}
+          className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold"
           disabled={busy || user.id === currentUserId || user.username === 'skyeder'}
           onClick={() => onPatchUser(user.id, { disabled: !user.disabled_at })}
         >
@@ -147,14 +158,17 @@ const AdminWorkspaceRow = memo(function AdminWorkspaceRow({
   onEnter: (workspace: AdminWorkspace) => void
 }) {
   return (
-    <li className="flex flex-wrap items-center gap-3 px-5 py-3">
-      <div className="min-w-0 flex-1">
-        <div className="font-medium text-mist-900">{workspace.name}</div>
-        <div className="mt-0.5 text-xs text-mist-400">
-          创建者 {workspace.created_by ?? '—'} · 成员 {workspace.member_count} · 平台账号 {workspace.account_count} · {fmtTime(workspace.created_at)}
+    <li className="grid min-h-[56px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-[18px] py-2.5 transition-colors hover:bg-mist-50/50">
+      <div className="min-w-0">
+        <div className="truncate text-[13px] font-semibold text-mist-900">{workspace.name}</div>
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-mist-400">
+          <span>创建者 {workspace.created_by ?? '—'}</span>
+          <Badge className="h-[18px] px-1.5 text-[10px]">成员 {workspace.member_count}</Badge>
+          <Badge className="h-[18px] px-1.5 text-[10px]">平台账号 {workspace.account_count}</Badge>
+          <span>{fmtTime(workspace.created_at)}</span>
         </div>
       </div>
-      <Button size="sm" disabled={busy} onClick={() => onEnter(workspace)}>进入并管理</Button>
+      <Button size="sm" variant="secondary" className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold" disabled={busy} onClick={() => onEnter(workspace)}>进入并管理</Button>
     </li>
   )
 }, (previous, next) => previous.busy === next.busy && previous.workspace === next.workspace)
@@ -200,6 +214,9 @@ export default function SettingsAdmin() {
     enabled: !!me?.is_system_admin,
   })
   const systemAdminCount = users.data?.filter((user) => user.is_system_admin).length ?? 0
+  const enabledFeatureCount = settings.data
+    ? AGENT_FEATURE_LABELS.filter((item) => !!settings.data.agent_features?.[item.name] && !settings.data.agent_features_env_blocked).length
+    : 0
   const updateUserCache = (id: string, update: Partial<AdminUser>) => {
     queryClient.setQueryData<AdminUser[]>(['admin-users'], (current) =>
       current?.map((user) => user.id === id ? { ...user, ...update } : user))
@@ -376,36 +393,55 @@ export default function SettingsAdmin() {
     <div className="animate-fade-in space-y-8">
       <PageHeader
         title="系统管理"
+        eyebrow="高级与诊断 / 系统管理"
         desc="全站超级管理员：管控用户与工作区、查看跨租户审计与用量、开关注册与维护模式。"
-        action={<BackToSettings />}
+        action={(
+          <div className="flex items-center gap-2">
+            <Badge tone="ink" className="h-[19px] gap-1 px-1.5 text-[10.5px] font-semibold">
+              <Shield className="size-3" />
+              系统管理员
+            </Badge>
+            <BackToSettings />
+          </div>
+        )}
       />
 
       <Card>
         <CardHeader title="全局开关" />
-        <div className="space-y-4 px-5 pb-5">
+        <div className="divide-y divide-mist-100 px-5 pb-2">
           {!settings.data ? <PageLoading /> : (
             <>
-              <Field label="开放注册">
+              <Field label="开放注册" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">关闭后新用户无法自助注册（空库首次 setup 不受影响）。</p>
-                  <Switch
-                    checked={settings.data.registration_open}
-                    disabled={busy}
-                    onChange={(v) => saveSettings({ registration_open: v })}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className={settings.data.registration_open ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
+                      {settings.data.registration_open ? '开放' : '关闭'}
+                    </span>
+                    <Switch
+                      checked={settings.data.registration_open}
+                      disabled={busy}
+                      onChange={(v) => saveSettings({ registration_open: v })}
+                    />
+                  </div>
                 </div>
               </Field>
-              <Field label="维护模式">
+              <Field label="维护模式" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">开启后普通用户无法使用业务功能；超级管理员仍可登录并关闭维护。</p>
-                  <Switch
-                    checked={settings.data.maintenance_mode}
-                    disabled={busy}
-                    onChange={(v) => saveSettings({ maintenance_mode: v })}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className={settings.data.maintenance_mode ? 'text-[11px] font-semibold text-gamboge-600' : 'text-[11px] font-semibold text-mist-400'}>
+                      {settings.data.maintenance_mode ? '维护中' : '正常'}
+                    </span>
+                    <Switch
+                      checked={settings.data.maintenance_mode}
+                      disabled={busy}
+                      onChange={(v) => saveSettings({ maintenance_mode: v })}
+                    />
+                  </div>
                 </div>
               </Field>
-              <Field label="平台数据采集总开关">
+              <Field label="平台数据采集总开关" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">
                     关闭后立即停止领取新任务并拒绝提交。
@@ -413,11 +449,19 @@ export default function SettingsAdmin() {
                       ? ' 当前部署环境变量已紧急关闭，界面无法顶开。'
                       : ' 日常由本开关控制；仅当部署将 OPS_DESKTOP_PLATFORM_ENABLED 设为 0 时紧急全关。'}
                   </p>
-                  <Switch
-                    checked={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked}
-                    disabled={busy || !!settings.data.platform_process_env_blocked}
-                    onChange={(v) => saveSettings({ platform_kill_switch: !v })}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {settings.data.platform_process_env_blocked && (
+                      <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
+                    )}
+                    <span className={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-danger'}>
+                      {!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? '运行中' : '已关闭'}
+                    </span>
+                    <Switch
+                      checked={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked}
+                      disabled={busy || !!settings.data.platform_process_env_blocked}
+                      onChange={(v) => saveSettings({ platform_kill_switch: !v })}
+                    />
+                  </div>
                 </div>
               </Field>
             </>
@@ -427,33 +471,49 @@ export default function SettingsAdmin() {
 
       <Card>
         <CardHeader title="桌面能力" desc="默认关闭。日常由超管开启；部署环境变量显式为 0/false 时紧急全关且不可在此顶开。" />
-        <div className="space-y-4 px-5 pb-5">
+        <div className="divide-y divide-mist-100 px-5 pb-2">
           {!settings.data ? <PageLoading /> : (
             <>
-              <Field label="桌面本机 AI">
+              <Field label="桌面本机 AI" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">
                     {settings.data.desktop_ai_env_blocked ? '部署已紧急关闭桌面 AI。' : '允许工作区在策略开启后使用本机桌面 AI 通道。'}
                   </p>
-                  <Switch
-                    checked={!!settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked}
-                    disabled={busy || !!settings.data.desktop_ai_env_blocked}
-                    onChange={(v) => saveSettings({ desktop_ai_enabled: v })}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {settings.data.desktop_ai_env_blocked && (
+                      <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
+                    )}
+                    <span className={settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
+                      {settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked ? '已启用' : '已停用'}
+                    </span>
+                    <Switch
+                      checked={!!settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked}
+                      disabled={busy || !!settings.data.desktop_ai_env_blocked}
+                      onChange={(v) => saveSettings({ desktop_ai_enabled: v })}
+                    />
+                  </div>
                 </div>
               </Field>
-              <Field label="平台自动采用">
+              <Field label="平台自动采用" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">
                     {settings.data.desktop_platform_auto_adopt_env_blocked
                       ? '部署已紧急关闭自动采用。'
                       : '允许连接在验收后开启「自动采用写入正式指标」（仍需连接级开关）。'}
                   </p>
-                  <Switch
-                    checked={!!settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked}
-                    disabled={busy || !!settings.data.desktop_platform_auto_adopt_env_blocked}
-                    onChange={(v) => saveSettings({ desktop_platform_auto_adopt: v })}
-                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    {settings.data.desktop_platform_auto_adopt_env_blocked && (
+                      <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
+                    )}
+                    <span className={settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
+                      {settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked ? '已启用' : '已停用'}
+                    </span>
+                    <Switch
+                      checked={!!settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked}
+                      disabled={busy || !!settings.data.desktop_platform_auto_adopt_env_blocked}
+                      onChange={(v) => saveSettings({ desktop_platform_auto_adopt: v })}
+                    />
+                  </div>
                 </div>
               </Field>
             </>
@@ -467,19 +527,24 @@ export default function SettingsAdmin() {
           desc={settings.data?.agent_features_env_blocked
             ? '部署已将 OPS_AGENT_WORKBENCH_FEATURES 设为紧急全关，下列开关只读。'
             : '逐项开启；目标/例行任务仍受服务端依赖降级约束。不提供一键全开。'}
+          action={(
+            <Badge tone="gray" className="h-[19px] px-1.5 text-[10.5px] font-semibold">
+              {settings.data ? `${enabledFeatureCount} / 24` : '— / 24'}
+            </Badge>
+          )}
         />
-        <div className="space-y-3 px-5 pb-5">
+        <div className="grid grid-cols-2 gap-x-6 px-[18px] pb-2 max-[1080px]:grid-cols-1">
           {!settings.data ? <PageLoading /> : AGENT_FEATURE_LABELS.map((item) => {
             const enabled = !!settings.data.agent_features?.[item.name] && !settings.data.agent_features_env_blocked
             // CF-GATE-03（D-187 P3）：B 档默认关，未启用时明示原因；跳转按项指向对应设置页。
             const jump = item.reason ? AGENT_FEATURE_JUMP[item.name] : undefined
             return (
-              <Field key={item.name} label={item.label} hint={item.hint} plain={!!jump}>
+              <Field key={item.name} label={item.label} hint={item.hint} plain={!!jump} className="border-b border-mist-100/70 py-2.5">
                 <div className="flex items-center justify-between gap-4">
                   {enabled || !item.reason ? <div className="flex-1" /> : (
-                    <p className="text-xs text-mist-500" data-testid={`agent-feature-reason-${item.name}`}>
+                    <p className="text-[11px] leading-relaxed text-gamboge-700" data-testid={`agent-feature-reason-${item.name}`}>
                       未启用（{item.reason}）
-                      {jump && <Button size="sm" variant="ghost" className="ml-2" onClick={() => navigate(jump)}>前往设置</Button>}
+                      {jump && <Button size="sm" variant="ghost" className="ml-1.5 h-[22px] rounded-md px-1.5 text-[10.5px] font-semibold" onClick={() => navigate(jump)}>前往设置</Button>}
                     </p>
                   )}
                   <div className="flex justify-end">
@@ -501,58 +566,88 @@ export default function SettingsAdmin() {
           title="平台同步能力"
           desc="按平台逐项开启「账号同步」与「指标刷新」。关闭总开关或平台未通过真实账号验收前，保持默认关闭；开关不代替验收。"
         />
-        <div className="space-y-4 px-5 pb-5">
+        <div className="max-[1023px]:overflow-x-auto px-[18px] pb-2">
           {!settings.data ? <PageLoading /> : (
-            <>
-              {(['account_sync', 'metrics_refresh'] as const).map((feature) => (
-                <Field key={feature} label={feature === 'account_sync' ? '账号同步（同步平台作品与资料）' : '指标刷新（刷新已同步作品的数据）'}>
-                  <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-                    {(['xhs', 'wechat_mp'] as const).map((platform) => (
-                      <label key={platform} className="flex items-center gap-2 text-[13px] text-mist-700">
-                        <Switch
-                          checked={settings.data.platform_features[feature][platform]}
-                          disabled={busy}
-                          onChange={(v) => savePlatformFeature(feature, platform, v)}
-                        />
-                        {platform === 'xhs' ? '小红书' : '微信公众号'}
-                      </label>
-                    ))}
-                  </div>
-                </Field>
-              ))}
-            </>
+            <table className="w-full table-fixed border-collapse text-[12.5px] max-[1023px]:min-w-[560px]">
+              <thead className="border-b border-mist-100 bg-mist-50/70 text-[11px] text-mist-500">
+                <tr>
+                  <th className="w-[46%] px-3 py-2 text-left font-medium">能力</th>
+                  <th className="px-3 py-2 text-center font-medium">小红书</th>
+                  <th className="px-3 py-2 text-center font-medium">微信公众号</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(['account_sync', 'metrics_refresh'] as const).map((feature) => (
+                  <tr key={feature} className="border-b border-mist-100 last:border-0">
+                    <td className="px-3 py-2.5">
+                      <div className="font-semibold text-mist-800">{feature === 'account_sync' ? '账号同步' : '指标刷新'}</div>
+                      <div className="mt-0.5 text-[10.5px] text-mist-400">
+                        {feature === 'account_sync' ? '同步平台作品与资料' : '刷新已同步作品的数据'}
+                      </div>
+                    </td>
+                    {(['xhs', 'wechat_mp'] as const).map((platform) => {
+                      const platformLabel = platform === 'xhs' ? '小红书' : '微信公众号'
+                      const checked = settings.data.platform_features[feature][platform]
+                      return (
+                        <td key={platform} className="px-3 py-2.5 text-center">
+                          <div className="flex flex-col items-center gap-1">
+                            <Switch
+                              checked={checked}
+                              disabled={busy}
+                              label={`${platformLabel} ${feature === 'account_sync' ? '账号同步' : '指标刷新'}`}
+                              onChange={(v) => savePlatformFeature(feature, platform, v)}
+                            />
+                            <span className={checked ? 'text-[10.5px] font-semibold text-emerald-600' : 'text-[10.5px] font-semibold text-mist-400'}>
+                              {checked ? '已开启' : '未开启'}
+                            </span>
+                          </div>
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
       </Card>
 
       <Card>
         <CardHeader title="用户" desc={`共 ${users.data?.length ?? 0} 人`} />
-        {!users.data ? <PageLoading /> : users.data.length === 0 ? <Empty icon={<Shield className="size-5" />} title="暂无用户" /> : (
-          <ul className="divide-y divide-mist-100">
-            {users.data.map((user) => (
-              <AdminUserRow
-                key={user.id}
-                user={user}
-                busy={busy || busyUserId === user.id}
-                currentUserId={me.user_id}
-                systemAdminCount={systemAdminCount}
-                onResetPassword={resetPassword}
-                onRevokeSessions={revokeSessions}
-                onPatchUser={patchUser}
-              />
-            ))}
-          </ul>
+        {!users.data ? <PageLoading /> : users.data.length === 0 ? (
+          <Empty icon={<Shield className="size-5" />} title="暂无用户" desc="新用户注册后会出现在这里。" className="min-h-[220px] py-10" />
+        ) : (
+          <div className="max-[1023px]:overflow-x-auto">
+            <ul className="divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
+              {users.data.map((user) => (
+                <AdminUserRow
+                  key={user.id}
+                  user={user}
+                  busy={busy || busyUserId === user.id}
+                  currentUserId={me.user_id}
+                  systemAdminCount={systemAdminCount}
+                  onResetPassword={resetPassword}
+                  onRevokeSessions={revokeSessions}
+                  onPatchUser={patchUser}
+                />
+              ))}
+            </ul>
+          </div>
         )}
       </Card>
 
       <Card>
         <CardHeader title="工作区" desc={`共 ${workspaces.data?.length ?? 0} 个`} />
-        {!workspaces.data ? <PageLoading /> : workspaces.data.length === 0 ? <Empty title="暂无工作区" /> : (
-          <ul className="divide-y divide-mist-100">
-            {workspaces.data.map((workspace) => (
-              <AdminWorkspaceRow key={workspace.id} workspace={workspace} busy={busy} onEnter={enterWorkspace} />
-            ))}
-          </ul>
+        {!workspaces.data ? <PageLoading /> : workspaces.data.length === 0 ? (
+          <Empty title="暂无工作区" desc="创建或加入工作区后会出现在这里。" className="min-h-[220px] py-10" />
+        ) : (
+          <div className="max-[1023px]:overflow-x-auto">
+            <ul className="divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
+              {workspaces.data.map((workspace) => (
+                <AdminWorkspaceRow key={workspace.id} workspace={workspace} busy={busy} onEnter={enterWorkspace} />
+              ))}
+            </ul>
+          </div>
         )}
       </Card>
 
@@ -562,31 +657,35 @@ export default function SettingsAdmin() {
           desc="页面结构变化时按平台+适配器版本全局熔断，熔断期间不派发任务。恢复必须已发布更高 mapping_version 并重新实测。"
         />
         {!breakers.data ? <PageLoading /> : breakers.data.breakers.length === 0 ? (
-          <Empty title="没有熔断记录" desc="所有适配器版本均正常工作。" />
+          <Empty title="没有熔断记录" desc="所有适配器版本均正常工作。" className="min-h-[180px] py-10" />
         ) : (
-          <ul className="divide-y divide-mist-100">
-            {breakers.data.breakers.map((b) => (
-              <li key={b.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-mist-900">{b.platform}</span>
-                    <span className="text-xs text-mist-500">适配器 {b.adapter_version}</span>
-                    <Badge tone={b.state === 'open' ? 'red' : 'green'}>
-                      {b.state === 'open' ? '熔断中' : '已恢复'}
-                    </Badge>
+          <div className="max-[1023px]:overflow-x-auto">
+            <ul className="divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
+              {breakers.data.breakers.map((b) => (
+                <li key={b.id} className={`relative grid min-h-[62px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-l-[3px] py-3 pl-[18px] pr-5 ${b.state === 'open' ? 'border-danger' : 'border-emerald-400'}`}>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-mist-900">
+                        {b.platform === 'xhs' ? '小红书' : b.platform === 'wechat_mp' ? '微信公众号' : b.platform}
+                      </span>
+                      <span className="font-mono text-[11px] text-mist-500">适配器 {b.adapter_version}</span>
+                      <Badge tone={b.state === 'open' ? 'red' : 'green'} className="h-[19px] px-1.5 text-[10.5px] font-semibold">
+                        {b.state === 'open' ? '熔断中' : '已恢复'}
+                      </Badge>
+                    </div>
+                    <div className="mt-0.5 text-[11px] leading-relaxed text-mist-400">
+                      触发 {b.error_code} · 映射版本 {b.mapping_version ?? '—'} · 影响 {b.affected_connections} 个连接 · {fmtTime(b.opened_at)}
+                      {b.resolved_at ? ` · 恢复于 ${fmtTime(b.resolved_at)}` : ''}
+                    </div>
+                    {b.note ? <div className="mt-1 text-[11px] leading-relaxed text-mist-500">{b.note}</div> : null}
                   </div>
-                  <div className="mt-0.5 text-xs text-mist-400">
-                    触发 {b.error_code} · 映射版本 {b.mapping_version ?? '—'} · 影响 {b.affected_connections} 个连接 · {fmtTime(b.opened_at)}
-                    {b.resolved_at ? ` · 恢复于 ${fmtTime(b.resolved_at)}` : ''}
-                  </div>
-                  {b.note ? <div className="mt-0.5 text-xs text-mist-400">{b.note}</div> : null}
-                </div>
-                {b.state === 'open'
-                  ? <Button size="sm" disabled={busy} onClick={() => resolveBreaker(b)}>恢复</Button>
-                  : null}
-              </li>
-            ))}
-          </ul>
+                  {b.state === 'open'
+                    ? <Button size="sm" variant="danger" className="h-[27px] rounded-[7px] px-2 text-[11px] font-semibold" disabled={busy} onClick={() => resolveBreaker(b)}>恢复</Button>
+                    : null}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Card>
 
