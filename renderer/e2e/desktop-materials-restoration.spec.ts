@@ -1,7 +1,14 @@
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { test, expect } from '@playwright/test'
-import { alignPrototypeToDesktopShell, api, registerAccount } from './support'
+import { api, registerAccount } from './support'
+
+/**
+ * DV2-18 起 P03、DV2-20 起 P05、DV2-21 起 P06 的视觉验收，改由
+ * .playwright-results/dv2/18-p03、.playwright-results/dv2/20-p05、
+ * .playwright-results/dv2/21-p06 的三视口截图承担；本文件 P06 的旧原型 1:1
+ * 几何基线（prototype 页面、materials 布局 metrics 对比与 prototype 截图）已退役。
+ * 筛选、搜索、详情、编辑、收件箱、添加等功能断言全部保留。
+ */
 
 test('Electron 素材库按原型布局并逐项点击整理操作', async ({ page }) => {
   const account = await registerAccount(page)
@@ -25,46 +32,9 @@ test('Electron 素材库按原型布局并逐项点击整理操作', async ({ pa
     await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
   })
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.sidebar-main [data-nav="materials"]').click()
-  await expect(prototype.locator('#material-list')).toBeVisible()
-  await prototype.locator('#view').evaluate(async (element) => {
-    await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  })
-  await alignPrototypeToDesktopShell(prototype)
-
-  const productSelectors = [
-    '.desktop-materials-page h1', '.desktop-materials-page > div:first-child p', '.desktop-material-type-tabs',
-    '.desktop-materials-filterbar', '.desktop-materials-layout', '.desktop-material-list', '.desktop-material-details',
-    '.desktop-materials-search input', '.desktop-material-scope', '.desktop-material-row:first-child',
-  ]
-  const prototypeSelectors = ['.page-top h1', '.page-top p', '.tabs', '.filters', '.split-page', '#material-list', '.details-panel', '.filters input', '.filters select', '#material-list > .topic-row:first-child']
-  const metrics = await Promise.all(productSelectors.map(async (selector, index) => {
-    const actual = await page.locator(selector).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    const expected = await prototype.locator(prototypeSelectors[index]).evaluate((element) => {
-      const rect = element.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
-    })
-    return { selector, actual, expected }
-  }))
-  console.log('Materials layout comparison', JSON.stringify(metrics))
-  for (const { selector, actual, expected } of metrics) {
-    expect(Math.abs(actual.x - expected.x), `${selector} horizontal position`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.y - expected.y), `${selector} vertical position`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(2)
-    if (selector === '.desktop-materials-page h1' || selector.endsWith(' p') || selector.includes('search input') || selector.endsWith('scope') || selector.endsWith('row:first-child')) {
-      expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(2)
-    }
-  }
   await expect(page.getByRole('button', { name: '相似素材' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '从长文提炼' })).toHaveCount(0)
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/materials-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/materials-layout-prototype.png') })
 
   const tabs = page.getByRole('tablist', { name: '素材类型' })
   for (const [label, content] of [
@@ -145,7 +115,6 @@ test('Electron 素材库按原型布局并逐项点击整理操作', async ({ pa
   await addDialog.getByLabel('来源').fill('浏览器点击验收')
   await addDialog.getByRole('button', { name: '保存' }).click()
   await expect(page.getByTestId('desktop-material-list')).toContainText(addedContent)
-  await prototype.close()
 })
 
 test('桌面素材空态隐藏长文提炼', async ({ page }) => {
