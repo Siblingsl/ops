@@ -10,6 +10,7 @@ import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
 import { useAccounts, useCanWrite } from '@/lib/session'
 import type { LibraryAsset } from '@/lib/types'
+import './images/images-p07.css'
 
 /** 图片库（EX-G-04）：工作区内所有作品的图片；复用在编辑器"从图片库选择"里完成，不重复上传。 */
 export default function ImagesPage() {
@@ -88,8 +89,8 @@ export default function ImagesPage() {
         {!desktopPresentation && <span className="ml-auto text-[12px] text-mist-400">{fmtNum(visibleList.length)} 张</span>}
       </Card>
       {q.isLoading ? <Spinner /> : visibleList.length === 0 ? (
-        <Card>
-          <Empty icon={<ImagesIcon className="size-5" />} title={account || workId || ai || imageQuery.trim() ? '没有符合条件的图片' : '图片库还是空的'}
+        <Card className="desktop-image-empty-card">
+          <Empty className="desktop-image-empty" icon={<ImagesIcon className="size-5" />} title={account || workId || ai || imageQuery.trim() ? '没有符合条件的图片' : '图片库还是空的'}
             desc={account || workId || ai || imageQuery.trim() ? '换个筛选条件试试。' : '在作品编辑器里上传或生成配图后，会自动汇总到这里。'}
             action={account || workId || ai || imageQuery.trim()
               ? <Button size="sm" onClick={() => { setParams({}, { replace: true }); setImageQuery('') }}>清除筛选</Button>
@@ -101,7 +102,7 @@ export default function ImagesPage() {
             <button key={a.id} type="button" onClick={() => { setAltText(a.alt_text ?? ''); setOpen(a) }}
               className="group relative cursor-pointer overflow-hidden rounded-xl border border-mist-200 bg-mist-50 text-left transition hover:border-ink-400">
               <img src={`${assetUrl(a.url)}?variant=256`} alt={a.alt_text || ''} loading="lazy" className="aspect-square w-full object-cover" />
-              {a.ai_generated && <span className="absolute left-1.5 top-1.5 rounded bg-mist-900/70 px-1.5 text-[10.5px] text-white">AI</span>}
+              {a.ai_generated && <span className="absolute left-1.5 top-1.5 rounded bg-mist-900/70 px-1.5 text-[10.5px] text-white desktop-image-ai-badge">AI</span>}
               <div className="bg-white px-2 py-1.5">
                 <div className="truncate text-[12.5px] font-medium text-mist-800">{a.work_title || '未命名'}</div>
                 <div className="truncate text-[11px] text-mist-400">{a.account_name || '—'}{a.created_at && ` · ${relTime(a.created_at)}`}</div>
@@ -111,8 +112,8 @@ export default function ImagesPage() {
         </div>
       )}
       {open && (
-        <Dialog open onClose={() => setOpen(null)} title={open.work_title || '未命名'} desc={`${open.account_name} · ${open.width}×${open.height} · ${open.ai_generated ? 'AI 生成' : '上传'}`} width="max-w-3xl"
-          footer={<div className="flex flex-wrap items-center justify-between gap-2">
+        <Dialog open onClose={() => setOpen(null)} title={open.work_title || '未命名'} desc={`${open.account_name} · ${open.width}×${open.height} · ${open.ai_generated ? 'AI 生成' : '上传'}`} width="max-w-3xl" className="desktop-image-detail-dialog"
+          footer={<div className="desktop-image-detail-actions flex flex-wrap items-center justify-between gap-2">
             {canWrite && <div className="flex gap-2">
               <Button variant="ghost" icon={<Sparkles className="size-3.5" />} loading={suggestingAlt} disabled={savingAlt || suggestingAlt}
                 onClick={async () => {
@@ -144,7 +145,7 @@ export default function ImagesPage() {
               <Link to={`/works/${open.work_id}`}><Button variant="secondary" icon={<ExternalLink className="size-3.5" />}>打开所在作品</Button></Link>
             </div>
           </div>}>
-          <img src={assetUrl(open.url)} alt={open.alt_text || ''} className="max-h-[55vh] w-full rounded-lg object-contain" />
+          <img src={assetUrl(open.url)} alt={open.alt_text || ''} className="desktop-image-detail-preview max-h-[55vh] w-full rounded-lg object-contain" />
           <p className="mt-2 text-[12px] text-mist-500" data-testid="image-source">
             来自《{open.work_title || '未命名'}》{open.account_name ? ` · ${open.account_name}` : ''}。{targetWorkId
               ? `可以直接加入《${targetWorkTitle || '当前作品'}》，同一张图不会重复占用上传额度。`

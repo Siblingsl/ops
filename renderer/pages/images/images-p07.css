@@ -1,0 +1,97 @@
+/* P07 图片库页面级视觉收口。全部选择器限定在桌面呈现作用域，不改共享 desktop-creative.css。 */
+html[data-presentation='ops-creative-desktop'] .desktop-image-page > div:first-child {
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0 0 25px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page > div:first-child p {
+  max-width: 680px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-search input {
+  border-radius: 10px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-work-select {
+  padding-left: 10px;
+  padding-right: 26px;
+  font-size: 12px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-grid {
+  align-items: start;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-grid > button img {
+  background: var(--ops-subtle);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-grid > button:focus-visible {
+  outline: 2px solid var(--ops-accent);
+  outline-offset: 2px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-grid > button > .desktop-image-ai-badge {
+  left: 8px;
+  top: 8px;
+  min-width: 22px;
+  height: 18px;
+  border-radius: 5px;
+  padding: 0 6px;
+  background: rgb(20 26 38 / 74%);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty-card {
+  border-radius: 17px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty {
+  min-height: 360px;
+  padding: 56px 24px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty > div:first-child {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty > p:first-of-type {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty > p + p {
+  max-width: 360px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-page .desktop-image-empty > div:last-child {
+  margin-top: 18px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-detail-dialog {
+  border-radius: 18px;
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-detail-dialog .desktop-image-detail-preview {
+  border-radius: 12px;
+  background: var(--ops-subtle);
+}
+
+html[data-presentation='ops-creative-desktop'] .desktop-image-detail-dialog .desktop-image-detail-actions {
+  width: 100%;
+}
