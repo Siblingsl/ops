@@ -255,14 +255,14 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       {variant === 'dropzone' ? (
         <div data-testid="review-screenshot-dropzone" data-dragging={dragging ? 'true' : 'false'}
           onDragOver={onDragOver} onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}
-          className={cn('rounded-xl border border-dashed px-4 py-3.5 transition-colors',
+          className={cn('rounded-[14px] border border-dashed px-4 py-[13px] transition-colors',
             dragging ? 'border-ink-400 bg-ink-50 ring-2 ring-ink-200' : 'border-mist-200 bg-white')}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[13.5px] font-medium text-mist-800">
+              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--ops-text)]">
                 <ClipboardPaste className="size-3.5 text-ink-600" />截图粘贴 / 拖拽一键识图录入
               </div>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-mist-500">
+              <p className="mt-1 text-[12px] leading-[1.7] text-[var(--ops-muted)]">
                 用微信 / QQ / Win+Shift+S 截完数据页后，直接在本页按 Ctrl+V 粘贴，或将 1–9 张 PNG/JPEG 截图拖到这里；识别后仍逐行核对确认，无「全部导入」。
               </p>
               {highlightHint && <p className="mt-1.5 rounded-md bg-ink-50 px-2.5 py-1.5 text-[12.5px] leading-relaxed text-ink-800">{highlightHint}</p>}
@@ -281,7 +281,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       <Dialog open={!!upload} onClose={close} title="核对截图识别结果" width="max-w-5xl"
         desc="对照左边的截图逐行核对，改对数字后点「导入这一行」；没导入的行不会保存。"
         footer={<Button variant="ghost" onClick={close}>完成</Button>}>
-        <div className="grid gap-4 md:grid-cols-[260px_1fr]">
+        <div className="grid grid-cols-[190px_minmax(0,1fr)] gap-3 min-[961px]:grid-cols-[240px_minmax(0,1fr)]">
           <div className="scrollbar-thin max-h-[18vh] space-y-2 overflow-y-auto md:max-h-[60vh]">
             {previews.map((u, i) => <img key={u} src={u} alt={`截图 ${i + 1}`} className="w-full rounded-lg border border-mist-200" />)}
           </div>
@@ -290,10 +290,10 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
               const d = drafts[i]
               if (!d) return null
               return (
-                <div key={i} className={cn('rounded-lg border p-3', d.done ? 'border-emerald-200 bg-emerald-50/50' : 'border-mist-200')}>
+                <div key={i} className={cn('rounded-[10px] border p-[9px_10px]', d.done ? 'border-emerald-200 bg-emerald-50/50' : 'border-mist-200')}>
                   <div className="grid gap-2 sm:grid-cols-[1fr_220px]">
                     <div className="min-w-0">
-                      <div className="truncate text-[13.5px] font-medium text-mist-800">{r.title || '（截图里没有标题）'}</div>
+                      <div className="truncate text-[11px] font-medium text-[var(--ops-text)]">{r.title || '（截图里没有标题）'}</div>
                       <div className="text-xs text-mist-400">
                         {platform === 'toutiao' && r.content_format && `${platformFormatLabel(platform, r.content_format)} · `}
                         {matchText(r)}{r.day_hint && ` · ${r.day_hint}`}{r.published_hint && ` · 发布于 ${r.published_hint}`}
@@ -314,7 +314,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                       </label>
                     </div>
                   )}
-                  <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                  <div className="mt-2 grid grid-cols-3 gap-2 min-[961px]:grid-cols-6">
                     {fields.map((f) => (
                       <label key={f.key} className="text-[12px] text-mist-500">
                         {f.label}

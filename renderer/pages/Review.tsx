@@ -20,6 +20,7 @@ import { metricFields, type MetricKey, ScreenshotImport } from './review-screens
 import { ReviewPeerCompare } from './review-peer'
 import { PanelReviewCard } from './work/panel-review'
 import { ReviewCX21 } from './review-cx21'
+import './review/review-p09.css'
 
 const metricSourceLabel: Record<MetricSource, string> = {
   manual: '手动录入', paste: '粘贴回填', file: '表格导入', wechat_api: '公众号接口', screenshot: '截图识别',
@@ -781,7 +782,7 @@ export default function Review() {
     {!desktopPresentation && canWrite && <ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} />}
   </>
   return (
-    <div className={cn('animate-fade-in', desktopPresentation && 'desktop-review-page')}>
+    <div className={cn('animate-fade-in', desktopPresentation && 'desktop-review-page max-[960px]:[&>div:first-child>div:last-child]:w-full max-[960px]:[&>div:first-child>div:last-child]:flex-wrap max-[960px]:[&>div:first-child>div:last-child>button]:flex-1 [&>#desktop-review-board]:mb-[19px] [&>#desktop-review-board]:rounded-[16px]')}>
       <PageHeader title="数据复盘" desc={desktopPresentation ? '先记录真实结果，再把观察变成下一次创作的参考。' : '手动录入平台数据，让 AI 帮你找规律。复盘建议需要你逐条采纳。'} action={desktopPresentation && <>
         <ScreenshotImport accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']); inv(['data-preferences', acc.id]) }} label="截图识别" />
         <Button variant="primary" disabled={!rows.length} onClick={() => rows[0] && setParams({ work: rows[0].id })}>录入数据</Button>
@@ -823,7 +824,7 @@ export default function Review() {
         ) : (
           <div className="overflow-x-auto">
             {desktopPresentation ? (
-              <table className="desktop-review-table" data-testid="desktop-review-table">
+              <table className="desktop-review-table min-w-[760px]" data-testid="desktop-review-table">
                 <thead><tr><th>作品</th><th className="text-right">阅读</th>{acc.platform === 'toutiao' && <><th className="text-right">展现</th><th className="text-right">CTR</th></>}<th className="text-right">收藏</th><th className="text-right">分享</th><th>记录方式</th></tr></thead>
                 <tbody>{rows.map((r) => (
                   <tr key={r.id}>
@@ -903,7 +904,7 @@ export default function Review() {
           <div className="desktop-review-teaser-actions"><Button variant="secondary" onClick={() => revealAdvanced('desktop-review-insights')}>查看趋势</Button></div>
         </Card>
       </div>}
-      <div className="mt-6"><ConversionCard accountId={acc.id} /></div>
+      <div className="mt-6 [&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px]"><ConversionCard accountId={acc.id} /></div>
       <ReviewCX21 accountId={acc.id} platform={acc.platform} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : acc.content_format} works={rows}
         proposal={experimentProposal} onProposalUsed={() => setExperimentProposal(null)} />
 
@@ -933,9 +934,9 @@ export default function Review() {
       </div>}
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-followers" className="mt-6 space-y-6 scroll-mt-24">
         <FollowersCard accountId={acc.id} platform={acc.platform} canManage={canWrite} />
-        <DailyStatsCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} />
+        <div className="[&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px] [&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-[9.5px] [&_th]:p-[6px] [&_td]:p-[6px]"><DailyStatsCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} /></div>
         <div id="desktop-review-insights" className="scroll-mt-24"><AttributionCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} /></div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-[13px] min-[1101px]:grid-cols-2">
           <TopWorksCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} />
           <div id="digests" className={cn('rounded-xl transition', params.get('tab') === 'digest' && 'ring-2 ring-ink-300')}>
             <DigestsCard accountId={acc.id} />

@@ -64,10 +64,10 @@ export function AttributionCard({ accountId, contentFormat }: { accountId: strin
     }
   }
   return (
-    <Card>
+    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
       <CardHeader title="什么在起作用" desc={contentFormat ? `仅分析${contentFormat === 'micro_post' ? '微头条' : '文章'}，按标题特征、发布时间、正文长度和话题分组` : '按标题特征、发布时间、正文长度和话题分组，对比本账号作品的平均阅读和互动'}
-        action={<Button size="sm" variant="secondary" loading={busy} icon={<TrendingUp className="size-3.5" />} onClick={run}>{data ? '重新分析' : '开始分析'}</Button>} />
-      <div className="p-5">
+        action={<Button size="sm" variant="secondary" loading={busy} icon={<TrendingUp className="size-3.5" />} onClick={run}>{data ? '重新分析' : '开始分析'}</Button>} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
+      <div className="p-[16px_18px]">
         <section className="mb-5 border-b border-mist-100 pb-5">
           <div className="mb-1 text-[13px] font-semibold text-mist-700">写作生成使用的统计偏好</div>
           <p className="mb-3 text-[12px] text-mist-500">只有标记为“当前可用”的偏好会进入指定生成任务；其他记录保留供查看，不会注入。</p>
@@ -175,9 +175,9 @@ export function TopWorksCard({ accountId, contentFormat }: { accountId: string; 
     }
   }
   return (
-    <Card>
-      <CardHeader title="表现最好的作品" desc={contentFormat ? `${contentFormat === 'micro_post' ? '微头条' : '文章'}中阅读和互动排名前 10% 的作品` : '本账号阅读和互动排名前 10% 的作品，可以拆解它为什么有效'} />
-      <div className="p-5">
+    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
+      <CardHeader title="表现最好的作品" desc={contentFormat ? `${contentFormat === 'micro_post' ? '微头条' : '文章'}中阅读和互动排名前 10% 的作品` : '本账号阅读和互动排名前 10% 的作品，可以拆解它为什么有效'} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
+      <div className="p-[16px_18px]">
         {top.isLoading ? null : !top.data?.length ? <Empty icon={<FileSearch className="size-5" />} title="还没有足够的数据" desc="录入作品数据后，这里会列出表现最好的作品。"
           action={<Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>去录入数据</Button>} /> : (
           <ul className="space-y-2">
@@ -290,9 +290,9 @@ export function DigestsCard({ accountId }: { accountId: string }) {
   const q = useQuery({ queryKey: ['digests', accountId], queryFn: () => get<Digest[]>(`/accounts/${accountId}/digests`) })
   const [open, setOpen] = useState<string | null>(null)
   return (
-    <Card>
-      <CardHeader title="历史周报" desc="每周一根据上周数据生成；没有数据的周不生成" />
-      <div className="p-5">
+    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
+      <CardHeader title="历史周报" desc="每周一根据上周数据生成；没有数据的周不生成" className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
+      <div className="p-[16px_18px]">
         {!q.data?.length ? <Empty icon={<CalendarRange className="size-5" />} title="还没有周报" desc="有作品发布并录入数据后，下周一会生成第一份周报。"
           action={<Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>去录入数据</Button>} /> : (
           <ul className="space-y-2">

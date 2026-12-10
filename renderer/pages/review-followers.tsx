@@ -148,8 +148,9 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
     : '桌面实时、平台后台抄录和逐日回填都会保留来源；同一天按公众号接口/桌面实时、手动、回填的优先级取值'
   const loadError = q.error ?? summary.error
   return (
-    <Card data-testid="i6-followers-card">
+    <Card data-testid="i6-followers-card" className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
       <CardHeader title="账号粉丝变化（近 30 天）" desc={`${desc}；当前账号：${showPlatform(platform)}`}
+        className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]"
         action={canManage ? (
           <div className="flex items-center gap-2">
             <input ref={importInput} type="file" accept=".csv,text/csv" className="hidden" data-testid="i6-followers-import-input"
@@ -170,7 +171,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
         </div>
       )}
       {snap && (
-        <div className="grid gap-3 border-b border-mist-100 px-5 py-4 sm:grid-cols-3" data-testid="i6-follower-summary">
+        <div className="grid grid-cols-1 gap-[10px] border-b border-[var(--ops-border)] px-[18px] py-[13px] min-[961px]:grid-cols-[1.1fr_1fr_1.2fr]" data-testid="i6-follower-summary">
           <div data-testid="i6-follower-total">
             <div className="text-xs text-mist-400">合计粉丝（仅有值平台）</div>
             <div className="mt-1 text-2xl font-semibold tabular-nums text-mist-900">{showNumber(snap.total)}</div>
@@ -209,7 +210,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
       {snap && snap.platforms.length > 0 && (
         <div className="divide-y divide-mist-50 border-b border-mist-100" data-testid="i6-platform-list">
           {snap.platforms.map((p) => (
-            <div key={`${p.platform}-${p.account_id}`} className="grid gap-3 px-5 py-4 sm:grid-cols-[150px_1fr_130px] sm:items-center" data-testid="i6-platform-row" data-platform={p.platform}>
+            <div key={`${p.platform}-${p.account_id}`} className="grid grid-cols-1 gap-3 px-[18px] py-[12px] min-[961px]:grid-cols-[150px_minmax(0,1fr)_132px] min-[961px]:items-center max-[960px]:grid-cols-[130px_minmax(0,1fr)] max-[960px]:items-center" data-testid="i6-platform-row" data-platform={p.platform}>
               <div>
                 <div className="text-[13px] font-medium text-mist-800">{showPlatform(p.platform)}</div>
                 <div className="text-xs text-mist-400">{p.account_name}</div>
@@ -220,7 +221,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
                 <span className="text-xs text-mist-400" data-testid="i6-platform-collected">{showCollected(p.collected_at)}</span>
                 <Sparkline series={p.series} />
               </div>
-              <div>
+              <div className="max-[960px]:col-start-2">
                 {platformGaps(p).length === 0 ? (
                   <div className="text-xs text-mist-400">30 天无缺口</div>
                 ) : (
@@ -245,7 +246,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
         <p className="p-5 text-[13px] text-mist-500">{q.data?.api ? '还没有同步到粉丝数据，点「同步公众号数据」或等每天的自动同步。' : '还没有粉丝数据。'}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-[13.5px]" data-testid="i6-followers-days-table">
+          <table className="w-full min-w-[660px] text-[11px] [&_th]:px-4 [&_th]:py-[9px] [&_td]:px-4 [&_td]:py-2" data-testid="i6-followers-days-table">
             <thead>
               <tr className="border-b border-mist-100 text-left text-xs text-mist-400">
                 <th className="py-2.5 pl-5 font-medium">日期</th>
