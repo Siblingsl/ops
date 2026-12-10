@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ClipboardList, FlaskConical, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, ClipboardList, FlaskConical, Plus, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -45,15 +45,15 @@ function BatchReplay({ cases, label }: { cases: EvalCase[]; label: (t: string) =
   }
   const types = Object.keys(counts).sort()
   return (
-    <Card className="p-5">
+    <Card className="min-w-0 overflow-hidden">
       <CardHeader title="批量重放（当前模型）" desc="把保存的用例用当前模型与模板逐条重跑，检验真实输出质量与 JSON 合规率。调用计入 AI 用量（标记为对比测试）；不会自动修改提示词。"
         action={<Button size="sm" variant="primary" icon={<ClipboardList className="size-4" />} loading={busy} disabled={!types.length} onClick={start}>开始重放</Button>} />
-      {types.length === 0 ? <p className="text-[13px] text-mist-400">还没有测试用例。先在左侧保存用例。</p> : (
-        <div className="flex flex-wrap gap-2">
+      {types.length === 0 ? <p className="px-5 py-4 text-[13px] text-mist-400">还没有测试用例。先在左侧保存用例。</p> : (
+        <div className="flex flex-wrap gap-2 px-5 py-4">
           {types.map((t) => (
             <button key={t} type="button" onClick={() => toggle(t)}
-              className={cn('cursor-pointer rounded-full px-3 py-1 text-[12.5px] transition',
-                selected.includes(t) ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>
+              className={cn('cursor-pointer rounded-full border px-3 py-1 text-[12.5px] transition',
+                selected.includes(t) ? 'border-ink-600 bg-ink-600 text-white' : 'border-mist-200 bg-mist-100 text-mist-600 hover:bg-mist-200')}>
               {label(t)} · {counts[t]}
             </button>
           ))}
@@ -61,10 +61,10 @@ function BatchReplay({ cases, label }: { cases: EvalCase[]; label: (t: string) =
         </div>
       )}
       {result && (
-        <div className="mt-4 space-y-3">
+        <div className="space-y-3 border-t border-mist-100 px-5 py-4">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {result.tasks.map((t) => (
-              <div key={t.task_type} className="rounded-lg border border-mist-100 bg-mist-50/60 p-3 text-[12.5px]">
+              <div key={t.task_type} className="min-w-0 rounded-lg border border-mist-100 bg-mist-50/60 p-3 text-[12.5px]">
                 <div className="font-semibold text-mist-800">{label(t.task_type)}</div>
                 <div className="mt-1 text-mist-500">
                   {t.cases} 条 · JSON 合规 {t.json_ok}/{t.cases - t.failed} · 失败 {t.failed} · 平均 {t.avg_chars} 字
@@ -74,12 +74,12 @@ function BatchReplay({ cases, label }: { cases: EvalCase[]; label: (t: string) =
           </div>
           <div className="scrollbar-thin max-h-80 divide-y divide-mist-100 overflow-y-auto rounded-lg border border-mist-100">
             {result.rows.map((r) => (
-              <div key={r.case_id} className="px-3 py-2.5 text-[12.5px]">
-                <div className="flex items-center gap-2">
-                  <span className="truncate font-medium text-mist-800">{r.name}</span>
+              <div key={r.case_id} className="min-w-0 px-3 py-2.5 text-[12.5px]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="min-w-0 truncate font-medium text-mist-800">{r.name}</span>
                   <Badge tone={r.ok ? 'green' : 'red'}>{r.ok ? '成功' : '失败'}</Badge>
                   {r.json_ok != null && <Badge tone={r.json_ok ? 'green' : 'red'}>{r.json_ok ? 'JSON 合规' : 'JSON 不合规'}</Badge>}
-                  <span className="ml-auto font-mono text-[11px] text-mist-400">{r.chars} 字 · {r.latency_ms}ms</span>
+                  <span className="ml-auto shrink-0 font-mono text-[11px] text-mist-400">{r.chars} 字 · {r.latency_ms}ms</span>
                 </div>
                 {r.error && <p className="mt-0.5 text-danger">{r.error}</p>}
                 <p className="mt-0.5 line-clamp-2 whitespace-pre-wrap text-mist-500">{r.output}</p>
@@ -129,11 +129,12 @@ function MetricCards({ m, pending }: { m: Metrics; pending: number }) {
   ]
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-      {items.map((x) => (
-        <Card key={x.label} className="p-4">
-          <div className="text-xs text-mist-500">{x.label}</div>
-          <div className="mt-1 font-display text-[24px] font-bold tabular-nums text-mist-900">{x.value}</div>
-          <div className="mt-1.5 text-[11.5px] leading-snug text-mist-400">{x.def}</div>
+      {items.map((x, i) => (
+        <Card key={x.label} className="relative min-w-0 p-4">
+          <span className="absolute right-4 top-3 font-mono text-[10.5px] tabular-nums text-mist-300">{String(i + 1).padStart(2, '0')}</span>
+          <div className="text-[12px] text-mist-500">{x.label}</div>
+          <div className="mt-1 font-display text-[28px] font-bold leading-tight tabular-nums text-mist-900">{x.value}</div>
+          <div className="mt-2 text-[11.5px] leading-snug text-mist-400">{x.def}</div>
         </Card>
       ))}
     </div>
@@ -153,29 +154,34 @@ export function QualityBoard() {
   if (isLoading || !data) return <PageState loading={isLoading} error={error ?? failureReason} retrying={isFetching} onRetry={() => void refetch()} emptyTitle="暂无质量数据" />
   const maxCalls = Math.max(1, ...data.trend.map((t) => t.calls))
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3">
+    <div className="min-w-0 space-y-5">
+      <Card className="flex flex-wrap items-center gap-3 px-4 py-3">
         <Tabs value={days} onChange={setDays} items={[{ value: '7', label: '近 7 天' }, { value: '30', label: '近 30 天' }, { value: '90', label: '近 90 天' }]} />
         <span className="text-[12.5px] text-mist-500">提示词对比测试的调用不计入这里的统计</span>
-      </div>
+      </Card>
       {data.metrics && <MetricCards m={data.metrics} pending={data.avg_pending_per_work} />}
-      <Card>
+      <Card className="overflow-hidden">
         <CardHeader title="各任务效果" desc="采纳率 = 直接采纳或改后采纳 / 有反馈的次数；改动比例越低说明生成结果越接近你最终想要的。点一行查看最近调用。" />
         {data.tasks.length === 0 ? <Empty title="这段时间还没有 AI 调用" /> : (
           <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
+            <table className="w-full min-w-[900px] text-[13px]">
               <thead className="bg-mist-50/60 text-left text-[11.5px] text-mist-500">
                 <tr>
-                  <th className="px-5 py-2 font-medium">任务</th><th className="px-3 py-2 font-medium">调用</th><th className="px-3 py-2 font-medium">采纳率</th>
-                  <th className="px-3 py-2 font-medium">重来率</th><th className="px-3 py-2 font-medium">平均改动</th><th className="px-3 py-2 font-medium">👎</th>
-                  <th className="px-3 py-2 font-medium">备用模型</th><th className="px-3 py-2 font-medium">主要原因</th>
+                  <th className="whitespace-nowrap px-5 py-2 font-medium">任务</th><th className="whitespace-nowrap px-3 py-2 font-medium">调用</th><th className="whitespace-nowrap px-3 py-2 font-medium">采纳率</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-medium">重来率</th><th className="whitespace-nowrap px-3 py-2 font-medium">平均改动</th><th className="whitespace-nowrap px-3 py-2 font-medium">👎</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-medium">备用模型</th><th className="whitespace-nowrap px-3 py-2 font-medium">主要原因</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-mist-100">
                 {data.tasks.map((t) => (
                   <tr key={t.task_type} onClick={() => setDrill(drill === t.task_type ? null : t.task_type)}
-                    className={cn('cursor-pointer hover:bg-mist-50', drill === t.task_type && 'bg-ink-50/50')}>
-                    <td className="px-5 py-2.5 font-medium text-mist-800">{t.label}</td>
+                    className={cn('cursor-pointer transition-colors hover:bg-mist-50', drill === t.task_type && 'bg-ink-50/50')}>
+                    <td className="px-5 py-2.5 font-medium text-mist-800">
+                      <div className="flex items-center gap-1.5">
+                        <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 text-mist-300 transition-transform', drill === t.task_type && 'rotate-180')} />
+                        <span className="whitespace-nowrap">{t.label}</span>
+                      </div>
+                    </td>
                     <td className="px-3 py-2.5 tabular-nums">{t.calls}</td>
                     <td className="px-3 py-2.5 tabular-nums">{pct(t.adoption_rate)}</td>
                     <td className="px-3 py-2.5 tabular-nums">{pct(t.retry_rate)}</td>
@@ -195,11 +201,11 @@ export function QualityBoard() {
         )}
       </Card>
       {drill && (
-        <Card>
+        <Card className="overflow-hidden">
           <CardHeader title="最近调用" desc="反馈只保存结果和原因标签，不保存正文。" />
           <ul className="divide-y divide-mist-100 text-[12.5px]">
             {(calls.data ?? []).map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2">
+              <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 transition-colors hover:bg-mist-50/60">
                 <span className="w-20 text-mist-400">{relTime(c.at)}</span>
                 <span className="w-28 truncate text-mist-600">{c.account || '—'}</span>
                 <span className="w-44 truncate font-mono text-[11.5px] text-mist-500">{c.model}</span>
@@ -213,7 +219,7 @@ export function QualityBoard() {
         </Card>
       )}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card className="p-5">
+        <Card className="min-w-0 p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="shrink-0 whitespace-nowrap text-[14px] font-semibold text-mist-900">每周趋势</h3>
             <Select value={trendTask} onChange={(e) => setTrendTask(e.target.value)} className="h-8 w-40 shrink-0 text-[12.5px]">
@@ -232,7 +238,7 @@ export function QualityBoard() {
             ))}
           </div>
         </Card>
-        <Card className="p-5">
+        <Card className="min-w-0 p-5">
           <h3 className="mb-1 text-[14px] font-semibold text-mist-900">体验事件</h3>
           <p className="mb-3 text-[12px] text-mist-500">只统计在「偏好设置」里主动开启记录的成员；只有事件名，没有内容。</p>
           {Object.keys(data.ux_events).length === 0 ? <p className="text-[12.5px] text-mist-400">暂无数据</p> : (
@@ -285,8 +291,8 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
     void runs.refetch()
   }
   return (
-    <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-      <Card className="p-4">
+    <div className="grid min-w-0 gap-5 lg:grid-cols-[320px_1fr]">
+      <Card className="min-w-0 p-4">
         <p className="mb-3 text-[12.5px] leading-relaxed text-mist-500">改提示词前，先把真实的调用上下文存成测试用例，再用新旧两版各跑一次，人工对比哪版更好。</p>
         {owner ? (
           <div className="mb-4 flex gap-2">
@@ -301,7 +307,8 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             {(cases.data ?? []).map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => { setSel(c); setTplB(candidate && c.task_type === initialTask ? candidate : tpls.data?.find((x) => x.task_type === c.task_type)?.content ?? '') }}
-                  className={cn('flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px]', sel?.id === c.id ? 'bg-ink-50 text-ink-800' : 'hover:bg-mist-50')}>
+                  className={cn('relative flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-lg px-2.5 py-2 text-left text-[13px]', sel?.id === c.id ? 'bg-ink-50 text-ink-800' : 'hover:bg-mist-50')}>
+                  {sel?.id === c.id && <span aria-hidden className="absolute inset-y-1 left-0 w-[3px] rounded-r bg-ink-500" />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{c.name}</span>
                     <span className="text-[11.5px] text-mist-400">{label(c.task_type)} · {relTime(c.created_at)}</span>
@@ -322,11 +329,16 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
         )}
       </Card>
       {owner && <BatchReplay cases={cases.data ?? []} label={label} />}
-      {!owner && <Card className="p-4"><p className="text-[12.5px] text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：质量看板可查看，批量重放与提示词对比由所有者执行。</p></Card>}
+      {!owner && <Card className="min-w-0 p-4"><p className="text-[12.5px] text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：质量看板可查看，批量重放与提示词对比由所有者执行。</p></Card>}
       {sel ? (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {owner ? (
-            <Card className="p-4">
+            <Card className="min-w-0 p-4">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-[11.5px]">
+                <span className="rounded-md bg-mist-100 px-2 py-0.5 font-medium text-mist-600">A 当前版本</span>
+                <span aria-hidden className="text-mist-300">→</span>
+                <span className="rounded-md bg-ink-50 px-2 py-0.5 font-medium text-ink-700">B 候选提示词</span>
+              </div>
               <Field label="候选提示词（B）" hint="A 为当前正在使用的版本。对比满意后，到「提示词模板」里保存为新版本。">
                 <Textarea rows={8} value={tplB} onChange={(e) => setTplB(e.target.value)} />
               </Field>
@@ -334,7 +346,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             </Card>
           ) : <p className="text-[12.5px] text-mist-500">新旧对比跑批由所有者执行；你仍可查看历史对比结果。</p>}
           {(runs.data ?? []).map((r) => (
-            <Card key={r.id} className="p-4">
+            <Card key={r.id} className="min-w-0 p-4">
               <div className="mb-2 flex items-center justify-between text-[12px] text-mist-500">
                 <span>{relTime(r.created_at)} · A=v{r.template_version_a}，B=候选</span>
                 <div className="flex gap-1">
@@ -343,7 +355,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
                   ))}
                 </div>
               </div>
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3 lg:grid-cols-2">
                 {[['A（当前）', r.output_a], ['B（候选）', r.output_b]].map(([t, o]) => (
                   <div key={t} className="rounded-lg border border-mist-100 bg-mist-50/50 p-3">
                     <div className="mb-1 text-[11.5px] font-semibold text-mist-500">{t}</div>
@@ -354,7 +366,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             </Card>
           ))}
         </div>
-      ) : <Card><Empty icon={<FlaskConical className="size-5" />} title="选一个测试用例" desc="左侧选择用例后，可以用候选提示词和当前版本对比输出。" /></Card>}
+      ) : <Card className="min-w-0"><Empty icon={<FlaskConical className="size-5" />} title="选一个测试用例" desc="左侧选择用例后，可以用候选提示词和当前版本对比输出。" /></Card>}
     </div>
   )
 }
@@ -365,7 +377,7 @@ export default function Quality() {
   const tab = params.get('tab') === 'eval' ? 'eval' : 'board'
   return (
     <div className="animate-fade-in">
-      <PageHeader title="AI 质量看板" desc="看看 AI 在哪些任务上帮得好、在哪些任务上总被重来，再有针对性地调整提示词或模型。"
+      <PageHeader eyebrow="高级与诊断 / AI 质量看板" title="AI 质量看板" desc="看看 AI 在哪些任务上帮得好、在哪些任务上总被重来，再有针对性地调整提示词或模型。"
         action={<><BackToSettings /><Tabs value={tab} onChange={(v) => setParams(v === 'eval' ? { tab: 'eval' } : {}, { replace: true })} items={[{ value: 'board', label: '效果统计' }, { value: 'eval', label: '提示词回归' }]} /></>} />
       {tab === 'board' ? <QualityBoard /> : <PromptEval initialTask={params.get('task') ?? ''} />}
     </div>
