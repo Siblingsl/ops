@@ -144,7 +144,7 @@ function BenchmarkTrendChart({ targetId, points }: { targetId: string; points: B
   return (
     <div className="mt-2 rounded border border-mist-200 bg-white/70 p-1.5" data-testid={`benchmark-trend-chart-${targetId}`}>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="竞对观测趋势：x 轴为观测序号，仅正常观测连线，失败或部分缺失不连线"
-        className="h-24 w-full max-w-[360px]">
+        className="h-[54px] w-full max-w-[360px]">
         <line x1={padX} y1={height - padY} x2={width - padX} y2={height - padY} stroke="#e5e7eb" />
         {segments.map((segment, index) => <polyline key={index} points={segment} fill="none" stroke="#41695b" strokeWidth="2" />)}
         {rows.map((row) => row.numeric == null
@@ -183,76 +183,78 @@ function MonitorPanel({ target, canWrite }: { target: BenchmarkTarget; canWrite:
   })
   const points = trendQuery.data?.points ?? []
   return (
-    <div className="mt-2 rounded-lg border border-mist-200 bg-mist-50/60 p-2.5" data-testid={`benchmark-monitor-${target.id}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-semibold text-mist-800">监控</span>
-        {enabled ? <Badge tone="green">开启</Badge> : <Badge tone="gray">关闭</Badge>}
-        <label className="flex items-center gap-1 text-[11.5px] text-mist-600">
-          间隔
-          <input type="number" min={6} max={168} value={interval} disabled={!canWrite || busy}
-            data-testid={`benchmark-monitor-interval-${target.id}`}
-            className="h-7 w-16 rounded border border-mist-200 px-1.5 text-[11.5px]"
-            onChange={(e) => setIntervalValue(Number(e.target.value))} />
-          小时（6–168）
-        </label>
-        {enabled
-          ? <Button size="sm" variant="ghost" disabled={!canWrite || busy} onClick={() => void toggle(false)}>关闭监控</Button>
-          : <Button size="sm" variant="secondary" disabled={!canWrite || busy} data-testid={`benchmark-monitor-enable-${target.id}`} onClick={() => void toggle(true)}>开启监控</Button>}
-        {enabled && target.next_observe_at && <span className="text-[11px] text-mist-400">下次观测 {new Date(target.next_observe_at).toLocaleString('zh-CN')}</span>}
-      </div>
-      {enabled && (
-        <div className="mt-2 space-y-1">
-          {coverageQuery.isError && (
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-rose-600" role="alert"
-              data-testid={`benchmark-coverage-error-${target.id}`}>
-              <span>覆盖数据加载失败：{errorMessage(coverageQuery.error)}</span>
-              <Button size="sm" variant="ghost" onClick={() => void coverageQuery.refetch()}>重试</Button>
-            </div>
-          )}
-          {coverageQuery.data && (coverageQuery.data.observed < 2) && (
-            <p className="text-[11px] text-gamboge-700" data-testid={`benchmark-coverage-hint-${target.id}`}>
-              覆盖不足：仅 {coverageQuery.data.observed} 次观测，趋势仅供参考。
-            </p>
-          )}
-          {trendQuery.isLoading
-            ? <p className="text-[11px] text-mist-400">趋势加载中…</p>
-            : trendQuery.isError
-              ? (
-                <div className="flex flex-wrap items-center gap-2 text-[11px] text-rose-600" role="alert"
-                  data-testid={`benchmark-trend-error-${target.id}`}>
-                  <span>趋势加载失败：{errorMessage(trendQuery.error)}</span>
-                  <Button size="sm" variant="ghost" onClick={() => void trendQuery.refetch()}>重试</Button>
-                </div>
-              )
-              : points.length === 0
-                ? <p className="text-[11px] text-mist-400">尚无观测数据；开启后由桌面采集按间隔记录。</p>
-                : (
-                  <>
-                    <BenchmarkTrendChart targetId={target.id} points={points} />
-                    <ul className="space-y-0.5" data-testid={`benchmark-trend-${target.id}`}>
-                      {points.map((point) => (
-                        <li key={point.seq} className="flex flex-wrap items-center gap-x-2 text-[11px]">
-                          <span className="font-medium text-mist-700">第 {point.seq} 次观测</span>
-                          <span className="text-mist-400">{new Date(point.observed_at).toLocaleString('zh-CN')}</span>
-                          {point.interval_days != null && <span className="text-mist-500">间隔 {point.interval_days} 天</span>}
-                          {point.age_days != null
-                            ? <span className="text-mist-500">日龄 {Math.round(point.age_days)} 天</span>
-                            : <span className="text-mist-400">日龄未知</span>}
-                          {point.quality_state !== 'ok' && (
-                            <span className={point.quality_state === 'failed' ? 'text-rose-600' : 'text-gamboge-700'}>
-                              {point.quality_state === 'failed' ? '采集失败（不计入 0）' : '部分字段缺失'}
-                            </span>
-                          )}
-                          <span className="text-mist-600">
-                            {Object.entries(point.values).filter(([, v]) => typeof v === 'number').map(([k, v]) => `${k} ${v}`).join(' · ') || '无数值'}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
+    <div className="mt-[10px] border-t border-mist-200 pt-[9px]" data-testid={`benchmark-monitor-${target.id}`}>
+      <div className={`grid gap-3 ${enabled ? 'min-[1041px]:grid-cols-[190px_minmax(0,1fr)] min-[1041px]:items-start' : ''}`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[12px] font-semibold text-mist-800">监控</span>
+          {enabled ? <Badge tone="green">开启</Badge> : <Badge tone="gray">关闭</Badge>}
+          <label className="flex items-center gap-1 text-[12px] text-mist-600">
+            间隔
+            <input type="number" min={6} max={168} value={interval} disabled={!canWrite || busy}
+              data-testid={`benchmark-monitor-interval-${target.id}`}
+              className="h-7 w-[62px] rounded border border-mist-200 px-1.5 text-[12px]"
+              onChange={(e) => setIntervalValue(Number(e.target.value))} />
+            小时（6–168）
+          </label>
+          {enabled
+            ? <Button size="sm" variant="ghost" disabled={!canWrite || busy} onClick={() => void toggle(false)}>关闭监控</Button>
+            : <Button size="sm" variant="secondary" disabled={!canWrite || busy} data-testid={`benchmark-monitor-enable-${target.id}`} onClick={() => void toggle(true)}>开启监控</Button>}
+          {enabled && target.next_observe_at && <span className="text-[12px] text-mist-400">下次观测 {new Date(target.next_observe_at).toLocaleString('zh-CN')}</span>}
         </div>
-      )}
+        {enabled && (
+          <div className="min-w-0 space-y-1">
+            {coverageQuery.isError && (
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-rose-600" role="alert"
+                data-testid={`benchmark-coverage-error-${target.id}`}>
+                <span>覆盖数据加载失败：{errorMessage(coverageQuery.error)}</span>
+                <Button size="sm" variant="ghost" onClick={() => void coverageQuery.refetch()}>重试</Button>
+              </div>
+            )}
+            {coverageQuery.data && (coverageQuery.data.observed < 2) && (
+              <p className="text-[11px] text-gamboge-700" data-testid={`benchmark-coverage-hint-${target.id}`}>
+                覆盖不足：仅 {coverageQuery.data.observed} 次观测，趋势仅供参考。
+              </p>
+            )}
+            {trendQuery.isLoading
+              ? <p className="text-[11px] text-mist-400">趋势加载中…</p>
+              : trendQuery.isError
+                ? (
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-rose-600" role="alert"
+                    data-testid={`benchmark-trend-error-${target.id}`}>
+                    <span>趋势加载失败：{errorMessage(trendQuery.error)}</span>
+                    <Button size="sm" variant="ghost" onClick={() => void trendQuery.refetch()}>重试</Button>
+                  </div>
+                )
+                : points.length === 0
+                  ? <p className="text-[11px] text-mist-400">尚无观测数据；开启后由桌面采集按间隔记录。</p>
+                  : (
+                    <>
+                      <BenchmarkTrendChart targetId={target.id} points={points} />
+                      <ul className="space-y-0.5" data-testid={`benchmark-trend-${target.id}`}>
+                        {points.map((point) => (
+                          <li key={point.seq} className="flex flex-wrap items-center gap-x-2 text-[11px]">
+                            <span className="font-medium text-mist-700">第 {point.seq} 次观测</span>
+                            <span className="text-mist-400">{new Date(point.observed_at).toLocaleString('zh-CN')}</span>
+                            {point.interval_days != null && <span className="text-mist-500">间隔 {point.interval_days} 天</span>}
+                            {point.age_days != null
+                              ? <span className="text-mist-500">日龄 {Math.round(point.age_days)} 天</span>
+                              : <span className="text-mist-400">日龄未知</span>}
+                            {point.quality_state !== 'ok' && (
+                              <span className={point.quality_state === 'failed' ? 'text-rose-600' : 'text-gamboge-700'}>
+                                {point.quality_state === 'failed' ? '采集失败（不计入 0）' : '部分字段缺失'}
+                              </span>
+                            )}
+                            <span className="text-mist-600">
+                              {Object.entries(point.values).filter(([, v]) => typeof v === 'number').map(([k, v]) => `${k} ${v}`).join(' · ') || '无数值'}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
@@ -280,12 +282,12 @@ function TargetEditor({ target, canWrite, onSaved }: { target: BenchmarkTarget; 
   }
 
   return (
-    <div className="mt-2 space-y-2 rounded-md border border-mist-100 bg-mist-50/40 p-2.5">
-      <p className="text-[11px] font-semibold text-mist-700">四问匹配（yes=25 / no=0，必须给理由；unknown 不算 no，不足 4 问不计分）</p>
+    <div className="mt-[9px] space-y-[6px] rounded-[9px] border border-[color-mix(in_srgb,var(--ops-accent)_24%,var(--ops-border))] bg-[color-mix(in_srgb,var(--ops-accent-soft)_36%,var(--ops-surface))] px-[10px] py-[9px]">
+      <p className="text-[12.5px] font-semibold leading-[1.55] text-mist-800">四问匹配（yes=25 / no=0，必须给理由；unknown 不算 no，不足 4 问不计分）</p>
       {answerKeys.map((key) => (
-        <div key={key} className="grid gap-1.5 sm:grid-cols-[150px_110px_1fr] sm:items-center">
-          <span className="text-[11px] text-mist-600">{answerLabels[key]}</span>
-          <Select aria-label={`${answerLabels[key]}答案`} className="h-8 text-[12px]" disabled={!canWrite || busy}
+        <div key={key} className="grid gap-1.5 min-[1041px]:grid-cols-[86px_104px_minmax(0,1fr)] min-[1041px]:items-center">
+          <span className="text-[12px] font-semibold text-mist-700">{answerLabels[key]}</span>
+          <Select aria-label={`${answerLabels[key]}答案`} className="h-[30px] text-[12px]" disabled={!canWrite || busy}
             value={answers[key]?.answer ?? ''}
             onChange={(e) => {
               const value = e.target.value as BenchmarkAnswer['answer'] | ''
@@ -301,21 +303,21 @@ function TargetEditor({ target, canWrite, onSaved }: { target: BenchmarkTarget; 
             <option value="no">no</option>
             <option value="unknown">unknown（不计分）</option>
           </Select>
-          <Input aria-label={`${answerLabels[key]}理由`} className="h-8 text-[12px]" placeholder="yes/no 必须写理由（1..500 码点）"
+          <Input aria-label={`${answerLabels[key]}理由`} className="h-[30px] text-[12px]" placeholder="yes/no 必须写理由（1..500 码点）"
             disabled={!canWrite || busy || answers[key]?.answer === 'unknown' || !answers[key]}
             value={answers[key]?.reason ?? ''}
             onChange={(e) => setAnswers((current) => ({ ...current, [key]: { answer: current[key]?.answer ?? 'yes', reason: e.target.value } }))} />
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] text-mist-500">状态</span>
-        <Select aria-label="对标状态" className="h-8 w-28 text-[12px]" disabled={!canWrite || busy} value={status}
+        <span className="text-[12px] text-mist-500">状态</span>
+        <Select aria-label="对标状态" className="h-[30px] w-28 text-[12px]" disabled={!canWrite || busy} value={status}
           onChange={(e) => setStatus(e.target.value as BenchmarkTarget['status'])}>
           <option value="candidate">候选</option>
           <option value="active">激活</option>
           <option value="dropped">放弃</option>
         </Select>
-        <span className="text-[11px] text-mist-500">
+        <span className="text-[12px] text-mist-500">
           {target.fit_score === null
             ? `已答 ${answeredLocally}/4 · 总分待四问答完由服务端计算`
             : `fit_score ${target.fit_score}${target.weak_fit ? ' · weak_fit（低匹配提示，不改排序）' : ''}`}
@@ -713,65 +715,70 @@ export default function BenchmarkTab({ account }: { account: Account }) {
   }
 
   return (
-    <div className="space-y-4" data-testid="benchmark-tab">
-      <Card className="p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-[15px] font-bold text-mist-900">对标账号库</h2>
-          <Badge tone="gray">候选 / 激活 / 放弃 · 上限 50 个未归档</Badge>
+    <div className="space-y-[14px]" data-testid="benchmark-tab">
+      <Card className="overflow-hidden border-0 shadow-card">
+        <div className="flex flex-wrap items-start justify-between gap-x-[18px] gap-y-3 px-5 pb-3 pt-[18px]">
+          <div className="min-w-0">
+            <h2 className="flex flex-wrap items-center gap-2 text-[16px] font-bold leading-[1.35] tracking-[-0.012em] text-mist-900">
+              对标账号库 <Badge tone="gray">候选 / 激活 / 放弃 · 上限 50 个未归档</Badge>
+            </h2>
+            <p className="mt-[5px] max-w-[860px] text-[12.5px] leading-[1.65] text-mist-500">
+              记录值得学习的对标账号与笔记拆解；库归属当前账号，platform 是对方平台，不代表我方身份。不访问 URL，也不自动生成任何内容。
+            </p>
+          </div>
           <div className="ml-auto flex items-center gap-2">
-            <span className="text-[11px] text-mist-500">状态过滤</span>
-            <Select aria-label="对标状态过滤" className="h-8 w-24 text-[12px]" value={filter}
+            <span className="text-[12px] text-mist-500">状态过滤</span>
+            <Select aria-label="对标状态过滤" className="h-[31px] w-[92px] text-[12px]" value={filter}
               onChange={(e) => setFilter(e.target.value as typeof filter)}>
               <option value="all">全部</option><option value="candidate">候选</option>
               <option value="active">激活</option><option value="dropped">放弃</option>
             </Select>
           </div>
         </div>
-        <p className="mt-1 text-[12px] leading-relaxed text-mist-500">
-          记录值得学习的对标账号与笔记拆解；库归属当前账号，platform 是对方平台，不代表我方身份。不访问 URL，也不自动生成任何内容。
-        </p>
-        {error && <div className="mt-2"><Notice tone="red">{error}</Notice></div>}
-        {canWrite && <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-          <Field label="名称（1..100 码点）"><Input value={name} maxLength={100} onChange={(e) => setName(e.target.value)} /></Field>
-          <Field label="主页 URL（可选）"><Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></Field>
-          <Field label="定位摘要（可选）"><Input value={positioning} maxLength={500} onChange={(e) => setPositioning(e.target.value)} /></Field>
-          <div className="flex items-end gap-2">
+        <div className="px-5 pb-5 pt-2">
+          {error && <div className="mb-2"><Notice tone="red">{error}</Notice></div>}
+          {canWrite && <div className="grid grid-cols-2 gap-2 rounded-[11px] border border-mist-200/80 bg-[color-mix(in_srgb,var(--ops-subtle)_42%,var(--ops-surface))] p-[11px] min-[861px]:grid-cols-3 min-[1261px]:grid-cols-[1.1fr_1.4fr_1.2fr_.8fr_auto]">
+            <Field label="名称（1..100 码点）"><Input className="h-8 text-[12px]" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} /></Field>
+            <Field label="主页 URL（可选）"><Input className="h-8 text-[12px]" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></Field>
+            <Field label="定位摘要（可选）"><Input className="h-8 text-[12px]" value={positioning} maxLength={500} onChange={(e) => setPositioning(e.target.value)} /></Field>
             <Field label="粉丝量级">
-              <Select className="h-9 text-[12px]" value={band} onChange={(e) => setBand(e.target.value)}>
+              <Select className="h-8 text-[12px]" value={band} onChange={(e) => setBand(e.target.value)}>
                 <option value="unknown">未知</option><option value="<1k">&lt;1k</option>
                 <option value="1k-1w">1k-1w</option><option value="1w-10w">1w-10w</option><option value="10w+">10w+</option>
               </Select>
             </Field>
-            <Button size="sm" variant="primary" className="mb-0.5" icon={<Plus className="size-3.5" />} loading={busy}
-              disabled={!canWrite || busy || !name.trim()} onClick={() => void create()}>添加对标</Button>
-          </div>
-        </div>}
-        {page.isLoading && <p className="mt-3 text-[12px] text-mist-400">加载中…</p>}
-        {page.data && page.data.items.length === 0 && <p className="mt-3 text-[12px] text-mist-400">还没有对标账号。旧的运营方案对标不会自动带答案，会以候选状态出现在这里。</p>}
-        <div className="mt-3 space-y-2" data-testid="benchmark-list">
-          {page.data?.items.map((target) => (
-            <Card key={target.id} className="p-3" data-testid="benchmark-target-item">
-              <div className="flex flex-wrap items-center gap-2">
-                <strong className="text-[13px] text-mist-900">{target.name}</strong>
-                <Badge tone="gray">{statusLabel[target.status]}</Badge>
-                {target.weak_fit && <Badge tone="gamboge">weak_fit</Badge>}
-                {target.migration_source_key && <span className="text-[10px] text-mist-400">来自旧方案，未作答</span>}
-                <div className="ml-auto flex gap-1">
-                  {target.status !== 'active' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'active' })}>激活</Button>}
-                  {target.status !== 'candidate' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'candidate' })}>转候选</Button>}
-                  {target.status !== 'dropped' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'dropped' })}>放弃</Button>}
-                  <Button size="sm" variant="ghost" icon={<Archive className="size-3.5" />} disabled={!canWrite} aria-label="归档对标"
-                    onClick={() => void patchTarget(target, { archived: true })} />
+            <div className="flex items-end">
+              <Button size="sm" variant="primary" className="mb-0.5" icon={<Plus className="size-3.5" />} loading={busy}
+                disabled={!canWrite || busy || !name.trim()} onClick={() => void create()}>添加对标</Button>
+            </div>
+          </div>}
+          {page.isLoading && <p className="mt-2 text-[12px] text-mist-400">加载中…</p>}
+          {page.data && page.data.items.length === 0 && <p className="mt-2 text-[12px] text-mist-400">还没有对标账号。旧的运营方案对标不会自动带答案，会以候选状态出现在这里。</p>}
+          <div className="mt-[9px] space-y-[9px]" data-testid="benchmark-list">
+            {page.data?.items.map((target) => (
+              <div key={target.id} className="rounded-[12px] border border-mist-200/80 bg-[var(--ops-surface)] p-[13px]" data-testid="benchmark-target-item">
+                <div className="flex flex-wrap items-center gap-[7px]">
+                  <strong className="min-w-0 break-words text-[14px] font-bold leading-[1.4] text-mist-900">{target.name}</strong>
+                  <Badge tone="gray">{statusLabel[target.status]}</Badge>
+                  {target.weak_fit && <Badge tone="gamboge">weak_fit</Badge>}
+                  {target.migration_source_key && <span className="text-[12px] text-mist-400">来自旧方案，未作答</span>}
+                  <div className="ml-auto flex flex-wrap gap-2">
+                    {target.status !== 'active' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'active' })}>激活</Button>}
+                    {target.status !== 'candidate' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'candidate' })}>转候选</Button>}
+                    {target.status !== 'dropped' && <Button size="sm" variant="ghost" disabled={!canWrite} onClick={() => void patchTarget(target, { status: 'dropped' })}>放弃</Button>}
+                    <Button size="sm" variant="ghost" icon={<Archive className="size-3.5" />} disabled={!canWrite} aria-label="归档对标"
+                      onClick={() => void patchTarget(target, { archived: true })} />
+                  </div>
                 </div>
+                {target.url && <p className="mt-1 break-all text-[12px] text-mist-400">{target.url}</p>}
+                {target.positioning && <p className="mt-1 break-words text-[12px] text-mist-600">{target.positioning}</p>}
+                <p className="mt-1 break-words text-[12px] text-mist-400">{target.platform} · 粉丝 {target.follower_band === 'unknown' ? '未知' : target.follower_band}{target.entry ? ` · 来源 ${target.entry}` : ''}</p>
+                <TargetEditor target={target} canWrite={canWrite} onSaved={() => void qc.invalidateQueries({ queryKey: ['benchmarks', account.id] })} />
+                <MonitorPanel target={target} canWrite={canWrite} />
+                <NotesSection target={target} canWrite={canWrite} />
               </div>
-              {target.url && <p className="mt-0.5 break-all text-[11px] text-mist-400">{target.url}</p>}
-              {target.positioning && <p className="mt-0.5 text-[11px] text-mist-600">{target.positioning}</p>}
-              <p className="mt-0.5 text-[11px] text-mist-400">{target.platform} · 粉丝 {target.follower_band === 'unknown' ? '未知' : target.follower_band}{target.entry ? ` · 来源 ${target.entry}` : ''}</p>
-              <TargetEditor target={target} canWrite={canWrite} onSaved={() => void qc.invalidateQueries({ queryKey: ['benchmarks', account.id] })} />
-              <MonitorPanel target={target} canWrite={canWrite} />
-              <NotesSection target={target} canWrite={canWrite} />
-            </Card>
-          ))}
+            ))}
+          </div>
         </div>
       </Card>
     </div>
