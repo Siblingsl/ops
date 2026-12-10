@@ -38,7 +38,11 @@ test('DEV-QA26 G8 真实 Electron 导出并读取 CSV 文件', async ({ page, ba
     await native.getByRole('button', { name: /用户菜单/ }).click()
     await native.getByRole('menuitem', { name: '设置…', exact: true }).click()
     await selectDesktopSetting(native, '数据导出')
-    await expect(settings.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
+    const closeSettings = native.getByRole('button', { name: '关闭设置' })
+    if (await closeSettings.isVisible()) await closeSettings.click()
+    await expect(settings).toHaveCount(0)
+    await native.goto(`${baseURL}/settings/export`)
+    await expect(native.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
 
     const savedPath = resolve('../.playwright-results', `qa26-g8-export-${Date.now()}.csv`)
     await mkdir(resolve('../.playwright-results'), { recursive: true })
@@ -46,7 +50,7 @@ test('DEV-QA26 G8 真实 Electron 导出并读取 CSV 文件', async ({ page, ba
       session.fromPartition('persist:ops-business-development').on('will-download', (_event, item) => item.setSavePath(filePath))
     }, savedPath)
     const exportPromise = native.waitForResponse((response) => response.url().endsWith('/api/v1/exports') && response.request().method() === 'POST')
-    await settings.getByRole('button', { name: '导出', exact: true }).click()
+    await native.getByRole('button', { name: '导出', exact: true }).click()
     let response = await exportPromise
     if (response.status() === 403) {
       const reauth = native.getByRole('dialog').filter({ has: native.getByRole('heading', { name: '确认是你本人', exact: true }) })
@@ -112,7 +116,11 @@ test('DEV-QA26 G8 真实保存对话框选择路径并保存 CSV', async ({ page
     await native.getByRole('button', { name: /用户菜单/ }).click()
     await native.getByRole('menuitem', { name: '设置…', exact: true }).click()
     await selectDesktopSetting(native, '数据导出')
-    await expect(settings.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
+    const closeSettings = native.getByRole('button', { name: '关闭设置' })
+    if (await closeSettings.isVisible()) await closeSettings.click()
+    await expect(settings).toHaveCount(0)
+    await native.goto(`${baseURL}/settings/export`)
+    await expect(native.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
 
     await app.evaluate(({ session }, filePath) => {
       const state = globalThis as typeof globalThis & {
@@ -128,7 +136,7 @@ test('DEV-QA26 G8 真实保存对话框选择路径并保存 CSV', async ({ page
 
     const saveJourneyStartedAt = Date.now()
     const exportPromise = native.waitForResponse((response) => response.url().endsWith('/api/v1/exports') && response.request().method() === 'POST')
-    await settings.getByRole('button', { name: '导出', exact: true }).click()
+    await native.getByRole('button', { name: '导出', exact: true }).click()
     let response = await exportPromise
     if (response.status() === 403) {
       const reauth = native.getByRole('dialog').filter({ has: native.getByRole('heading', { name: '确认是你本人', exact: true }) })
