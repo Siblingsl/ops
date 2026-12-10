@@ -51,6 +51,7 @@ const selectionKey = (selected: Record<string, number>, metrics: boolean, follow
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' })
 const areaLabel: Record<Analysis['findings'][number]['area'], string> = { positioning: '定位', content: '内容', visual: '视觉', performance: '表现假设' }
 const stateLabel = (state: string) => ({ present: '已取得', partial: '部分可用', unavailable: '不可用', unknown: '未知', failed: '读取失败' }[state] ?? state)
+const cardHeaderClass = 'items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]'
 
 export default function AccountAnalysisTab({ accountId }: { accountId: string }) {
   const canWrite = useCanWrite()
@@ -194,20 +195,20 @@ export default function AccountAnalysisTab({ accountId }: { accountId: string })
   const updateAction = (index: number, fields: Partial<Draft['actions'][number]>) => setDraft((value) => value && ({ ...value, actions: value.actions.map((item, i) => i === index ? { ...item, ...fields } : item) }))
   const selectedWorks = workItems.filter((item) => selected[item.id] != null)
 
-  return <div className="space-y-4" data-testid="account-analysis-tab">
+  return <div className="space-y-[14px]" data-testid="account-analysis-tab">
     <Notice tone="ink"><p>账号资料与当前定位始终纳入分析依据。可选择同步作品，并控制是否包含正式指标和粉丝数据；缺失字段会标成未知，不会当作零。</p></Notice>
     {!canWrite && <Notice tone="gamboge"><p>观察者可以查看报告历史，不能预览、生成、编辑或反馈。</p></Notice>}
 
-    <Card>
-      <CardHeader title="选择本次依据" desc="只读取当前账号已有的平台镜像与服务端快照，不会启动新的平台采集。" />
-      <div className="space-y-4 p-5">
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="选择本次依据" desc="只读取当前账号已有的平台镜像与服务端快照，不会启动新的平台采集。" />
+      <div className="space-y-4 px-5 pb-5 pt-2">
         <div className="flex flex-wrap gap-4">
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includeMetrics} disabled={!canWrite || busy} onChange={(event) => setIncludeMetrics(event.target.checked)} />包含正式作品指标</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includeFollowers} disabled={!canWrite || busy} onChange={(event) => setIncludeFollowers(event.target.checked)} />包含粉丝数据</label>
         </div>
         <p className="text-xs text-mist-500">账号平台资料、定位和策略由服务端按当前版本读取；未勾选任何作品时，服务端默认选择最近最多 20 篇。</p>
-        {works.isPending ? <p className="text-sm text-mist-500">正在读取已同步作品目录…</p> : works.error ? <Notice tone="red"><p>{errorMessage(works.error)}</p></Notice> : workItems.length === 0 ? <Empty title="暂时没有可选的平台作品" desc="仍可根据账号资料与定位继续分析。" /> : <div className="max-h-64 space-y-1 overflow-auto rounded-lg border border-mist-200 p-2">
-          {workItems.map((work: PlatformWorkMirrorListItem) => <label key={work.id} className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-2 hover:bg-mist-50">
+        {works.isPending ? <p className="text-sm text-mist-500">正在读取已同步作品目录…</p> : works.error ? <Notice tone="red"><p>{errorMessage(works.error)}</p></Notice> : workItems.length === 0 ? <Empty title="暂时没有可选的平台作品" desc="仍可根据账号资料与定位继续分析。" /> : <div className="max-h-[196px] space-y-1 overflow-auto rounded-[10px] border border-mist-200 p-[5px]" data-testid="account-analysis-works">
+          {workItems.map((work: PlatformWorkMirrorListItem) => <label key={work.id} className="flex cursor-pointer items-start gap-2 rounded-[7px] px-2 py-[7px] hover:bg-mist-50">
             <input type="checkbox" checked={selected[work.id] != null} disabled={!canWrite || busy} onChange={(event) => setSelected((value) => {
               const next = { ...value }
               if (event.target.checked) {
@@ -220,7 +221,7 @@ export default function AccountAnalysisTab({ accountId }: { accountId: string })
               else delete next[work.id]
               return next
             })} />
-            <span className="min-w-0 flex-1"><span className="block truncate text-sm text-mist-800">{work.title || '无标题作品'}</span><span className="mt-0.5 block text-[11px] text-mist-500">{work.published_at ? `发布于 ${new Date(work.published_at).toLocaleDateString()}` : '发布时间未知'} · 正文状态 {work.content_state}</span></span>
+            <span className="min-w-0 flex-1"><span className="block truncate text-[12.5px] font-semibold text-mist-800">{work.title || '无标题作品'}</span><span className="mt-0.5 block text-xs text-[#7A8699]">{work.published_at ? `发布于 ${new Date(work.published_at).toLocaleDateString()}` : '发布时间未知'} · 正文状态 {work.content_state}</span></span>
           </label>)}
           {works.hasNextPage && <Button size="sm" variant="outline" loading={works.isFetchingNextPage} onClick={() => void works.fetchNextPage()}>加载更多作品</Button>}
         </div>}
@@ -235,14 +236,14 @@ export default function AccountAnalysisTab({ accountId }: { accountId: string })
       </div>
     </Card>
 
-    {preview && <Card data-testid="account-analysis-preview">
-      <CardHeader title="本次提交快照" desc="以下内容来自服务端；提交时会再次检查来源、提示词和模型路由版本。" />
-      <div className="space-y-4 p-5">
+    {preview && <Card data-testid="account-analysis-preview" className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="本次提交快照" desc="以下内容来自服务端；提交时会再次检查来源、提示词和模型路由版本。" />
+      <div className="space-y-4 px-5 pb-5 pt-2">
         <div className="flex flex-wrap gap-2"><Badge tone={preview.cx_basis.coverage === 'ready' ? 'green' : 'gamboge'}>依据覆盖：{preview.cx_basis.coverage}</Badge><Badge>{preview.task_type}</Badge><Badge>{preview.prompt_version}</Badge><Badge>{preview.model_route.primary.provider_name} / {preview.model_route.primary.model}</Badge>{preview.model_route.fallback && <Badge>备用：{preview.model_route.fallback.provider_name} / {preview.model_route.fallback.model}</Badge>}</div>
-        <p className="text-xs text-mist-500">定位依据版本 {preview.cx_basis.profile_hash.slice(0, 12)}… · 输入版本 {preview.cx_basis.input_hash.slice(0, 12)}… · 模型上下文 {preview.context_hash.slice(0, 12)}…</p>
-        {preview.source_facts.length ? <div className="grid gap-2 md:grid-cols-2">{preview.source_facts.map((fact) => <div key={fact.source_ref} className="rounded-lg border border-mist-200 p-3">
-          <div className="flex items-center justify-between gap-2"><strong className="text-xs text-mist-800">{fact.kind} · {fact.source_ref}</strong><Badge tone={fact.state === 'present' ? 'green' : 'gamboge'}>{stateLabel(fact.state)}</Badge></div>
-          <p className="mt-1 text-[11px] text-mist-500">{fact.as_of_at ? `观测于 ${relTime(fact.as_of_at)}` : fact.as_of_date ? `统计日期 ${fact.as_of_date}` : '无单独观测时间'}</p>
+        <p className="text-xs text-[#7A8699]">定位依据版本 {preview.cx_basis.profile_hash.slice(0, 12)}… · 输入版本 {preview.cx_basis.input_hash.slice(0, 12)}… · 模型上下文 {preview.context_hash.slice(0, 12)}…</p>
+        {preview.source_facts.length ? <div className="grid gap-[9px] min-[1041px]:grid-cols-2" data-testid="account-analysis-fact-grid">{preview.source_facts.map((fact) => <div key={fact.source_ref} className="min-w-0 rounded-[10px] border border-mist-200 px-[11px] py-[10px]">
+          <div className="flex flex-wrap items-center justify-between gap-2"><strong className="min-w-0 text-xs text-mist-800 [overflow-wrap:anywhere]">{fact.kind} · {fact.source_ref}</strong><Badge tone={fact.state === 'present' ? 'green' : 'gamboge'}>{stateLabel(fact.state)}</Badge></div>
+          <p className="mt-1 text-xs text-[#7A8699]">{fact.as_of_at ? `观测于 ${relTime(fact.as_of_at)}` : fact.as_of_date ? `统计日期 ${fact.as_of_date}` : '无单独观测时间'}</p>
           <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-mist-600">{JSON.stringify(fact.values, null, 2)}</pre>
         </div>)}</div> : <Empty title="本次没有可展示的事实字段" desc="仍可查看缺失原因并决定是否继续分析。" />}
         {!!preview.cx_basis.omitted.length && <Notice tone="gamboge"><p className="font-medium">本次缺失项</p><ul className="mt-1 list-disc pl-5">{preview.cx_basis.omitted.map((item) => <li key={`${item.ref}:${item.reason}`}>{item.ref}：{item.reason}</li>)}</ul></Notice>}
@@ -250,18 +251,18 @@ export default function AccountAnalysisTab({ accountId }: { accountId: string })
       </div>
     </Card>}
 
-    <Card>
-      <CardHeader title="分析历史" desc="历史只读回看；每份报告按当前依据计算是否过期。" />
-      <div className="space-y-2 p-4">
-        {history.isPending ? <p className="text-sm text-mist-500">正在读取历史…</p> : history.error ? <Notice tone="red"><p>{errorMessage(history.error)}</p></Notice> : !history.data?.items.length ? <Empty title="还没有账号分析报告" desc="预览本次依据后即可手动生成。" /> : history.data.items.map((item) => <button key={item.diagnosis_id} type="button" onClick={() => { setReportID(item.diagnosis_id); setEditing(false); setConflict(false) }} className={`flex w-full items-start gap-3 rounded-lg border p-3 text-left ${reportID === item.diagnosis_id ? 'border-ink-300 bg-ink-50/50' : 'border-mist-200 hover:bg-mist-50'}`}>
-          <span className="min-w-0 flex-1"><span className="block text-sm font-medium text-mist-800">{item.result.analysis.overview}</span><span className="mt-1 block text-xs text-mist-500">{relTime(item.created_at)} · 修订 {item.result_revision} · {item.model || '模型信息缺失'}</span></span><Badge tone={item.stale ? 'gamboge' : 'green'}>{item.stale ? '依据已变化' : '依据当前'}</Badge>
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="分析历史" desc="历史只读回看；每份报告按当前依据计算是否过期。" />
+      <div className="space-y-[7px] px-5 pb-5 pt-2" data-testid="account-analysis-history">
+        {history.isPending ? <p className="text-sm text-mist-500">正在读取历史…</p> : history.error ? <Notice tone="red"><p>{errorMessage(history.error)}</p></Notice> : !history.data?.items.length ? <Empty title="还没有账号分析报告" desc="预览本次依据后即可手动生成。" /> : history.data.items.map((item) => <button key={item.diagnosis_id} type="button" onClick={() => { setReportID(item.diagnosis_id); setEditing(false); setConflict(false) }} className={`flex w-full items-start gap-3 rounded-[10px] border px-[10px] py-[9px] text-left ${reportID === item.diagnosis_id ? 'border-ink-300 bg-ink-50/50' : 'border-mist-200 hover:bg-mist-50'}`}>
+          <span className="min-w-0 flex-1"><span className="block text-[12.5px] font-semibold text-mist-800">{item.result.analysis.overview}</span><span className="mt-1 block text-xs text-[#7A8699]">{relTime(item.created_at)} · 修订 {item.result_revision} · {item.model || '模型信息缺失'}</span></span><Badge tone={item.stale ? 'gamboge' : 'green'}>{item.stale ? '依据已变化' : '依据当前'}</Badge>
         </button>)}
       </div>
     </Card>
 
-    {active && draft && <Card data-testid="account-analysis-report">
-      <CardHeader title="分析报告" desc={`生成于 ${relTime(active.created_at)} · ${active.model || '模型信息缺失'} · 提示词 ${active.prompt_version} · 原始调用 ${active.ai_call_id} · 修订 ${active.result_revision}`} action={<div className="flex gap-2"><Badge tone={active.stale ? 'gamboge' : 'green'}>{active.stale ? '依据已变化，保留历史' : '依据当前'}</Badge>{canWrite && !editing && <Button size="sm" variant="outline" onClick={() => { setDraft(editable(active.result.analysis)); setDraftRevision(active.result_revision); setEditing(true); setConflict(false) }}>编辑报告</Button>}</div>} />
-      <div className="space-y-5 p-5">
+    {active && draft && <Card data-testid="account-analysis-report" className="overflow-hidden border-0 shadow-card">
+      <CardHeader className={cardHeaderClass} title="分析报告" desc={`生成于 ${relTime(active.created_at)} · ${active.model || '模型信息缺失'} · 提示词 ${active.prompt_version} · 原始调用 ${active.ai_call_id} · 修订 ${active.result_revision}`} action={<div className="flex gap-2"><Badge tone={active.stale ? 'gamboge' : 'green'}>{active.stale ? '依据已变化，保留历史' : '依据当前'}</Badge>{canWrite && !editing && <Button size="sm" variant="outline" onClick={() => { setDraft(editable(active.result.analysis)); setDraftRevision(active.result_revision); setEditing(true); setConflict(false) }}>编辑报告</Button>}</div>} />
+      <div className="space-y-3 px-5 pb-5 pt-2">
         {conflict && <Notice tone="gamboge"><p>{notice} <button type="button" className="underline" onClick={() => { void detail.refetch().then((result) => { if (result.data) { setDraft(editable(result.data.result.analysis)); setDraftRevision(result.data.result_revision); setConflict(false); setNotice('') } }) }}>载入最新版本</button></p></Notice>}
         {editing ? <>
           <Field label="分析摘要" hint="最多 500 字；数字、链接与未经验证的事实会被服务端校验。"><Textarea value={draft.overview} onChange={(event) => setDraft({ ...draft, overview: event.target.value })} rows={4} /></Field>
@@ -284,15 +285,17 @@ export default function AccountAnalysisTab({ accountId }: { accountId: string })
           </section>
           <div className="flex flex-wrap gap-2"><Button variant="primary" loading={busy} onClick={() => void save()}>保存报告</Button><Button variant="outline" disabled={busy} onClick={() => { setDraft(editable(active.result.analysis)); setEditing(false); setConflict(false); setNotice('') }}>放弃本次编辑</Button></div>
         </> : <>
-          <section><h3 className="mb-2 text-sm font-semibold">分析摘要</h3><p className="whitespace-pre-wrap text-sm leading-6 text-mist-700">{active.result.analysis.overview}</p></section>
-          {!!active.result.analysis.pillars.length && <section><h3 className="mb-2 text-sm font-semibold">内容支柱</h3><ul className="list-disc space-y-1 pl-5 text-sm text-mist-700">{active.result.analysis.pillars.map((pillar, index) => <li key={index}>{pillar}</li>)}</ul></section>}
-          {!!active.result.analysis.findings.length && <section className="space-y-2"><h3 className="text-sm font-semibold">发现与假设</h3>{active.result.analysis.findings.map((finding, index) => <div key={index} className="rounded-lg border border-mist-200 p-3"><div className="mb-1 flex gap-2"><Badge>{areaLabel[finding.area]}</Badge><Badge tone="gamboge">待验证</Badge></div><p className="text-sm text-mist-700">{finding.message}</p>{finding.source_refs.length > 0 && <p className="mt-1 text-xs text-mist-500">来源：{finding.source_refs.join('、')}</p>}</div>)}</section>}
-          <section className="space-y-2"><h3 className="text-sm font-semibold">逐项建议</h3>{active.result.analysis.actions.length ? active.result.analysis.actions.map((action, index) => {
+          <section><h3 className="mb-2 text-[13px] font-semibold">分析摘要</h3><div className="rounded-r-[10px] border-l-[3px] border-ink-300 bg-ink-50/50 px-[14px] py-3 text-[13px] leading-[1.7] text-mist-800"><p className="whitespace-pre-wrap">{active.result.analysis.overview}</p></div></section>
+          <div className="grid gap-3 min-[1041px]:grid-cols-2" data-testid="account-analysis-report-grid">
+          {!!active.result.analysis.pillars.length && <section className="min-w-0 rounded-[11px] border border-mist-200 p-3"><h3 className="mb-2 text-[13px] font-semibold">内容支柱</h3><ul className="list-disc space-y-1 pl-5 text-[12.5px] leading-[1.7] text-mist-700">{active.result.analysis.pillars.map((pillar, index) => <li key={index}>{pillar}</li>)}</ul></section>}
+          {!!active.result.analysis.findings.length && <section className="min-w-0 space-y-1.5 rounded-[11px] border border-mist-200 p-3"><h3 className="mb-2 text-[13px] font-semibold">发现与假设</h3>{active.result.analysis.findings.map((finding, index) => <div key={index} className="rounded-[9px] border border-mist-200 p-[9px_10px]"><div className="mb-1 flex gap-2"><Badge>{areaLabel[finding.area]}</Badge><Badge tone="gamboge">待验证</Badge></div><p className="text-[12.5px] leading-[1.6] text-mist-700">{finding.message}</p>{finding.source_refs.length > 0 && <p className="mt-1 text-xs text-[#7A8699]">来源：{finding.source_refs.join('、')}</p>}</div>)}</section>}
+          </div>
+          <section className="space-y-1.5 rounded-[11px] border border-mist-200 p-3"><h3 className="text-[13px] font-semibold">逐项建议</h3>{active.result.analysis.actions.length ? active.result.analysis.actions.map((action, index) => {
             const state = currentStates.get(index)
-            return <div key={index} className="rounded-lg border border-mist-200 p-3"><div className="flex flex-wrap items-center gap-2"><Badge tone={action.priority === 'high' ? 'red' : 'gray'}>{action.priority === 'high' ? '优先级高' : action.priority === 'medium' ? '优先级中' : '优先级低'}</Badge>{state && <Badge tone={state === 'adopted' ? 'green' : 'gamboge'}>{state === 'adopted' ? '已标记采用' : '已标记拒绝'}</Badge>}</div><p className="mt-2 text-sm leading-6 text-mist-700">{action.proposal}</p>{action.source_refs.length > 0 && <p className="mt-1 text-xs text-mist-500">依据：{action.source_refs.join('、')}</p>}{canWrite && <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={busy || state === 'adopted'} onClick={() => void recordAction(index, 'adopted')}>标记采用</Button><Button size="sm" variant="outline" disabled={busy || state === 'dismissed'} onClick={() => void recordAction(index, 'dismissed')}>标记拒绝</Button></div>}</div>
+            return <div key={index} className="rounded-[9px] border border-mist-200 p-[9px_10px]"><div className="flex flex-wrap items-center gap-2"><Badge tone={action.priority === 'high' ? 'red' : 'gray'}>{action.priority === 'high' ? '优先级高' : action.priority === 'medium' ? '优先级中' : '优先级低'}</Badge>{state && <Badge tone={state === 'adopted' ? 'green' : 'gamboge'}>{state === 'adopted' ? '已标记采用' : '已标记拒绝'}</Badge>}</div><p className="mt-1 text-[12.5px] leading-[1.6] text-mist-700">{action.proposal}</p>{action.source_refs.length > 0 && <p className="mt-1 text-xs text-[#7A8699]">依据：{action.source_refs.join('、')}</p>}{canWrite && <div className="mt-2 flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={busy || state === 'adopted'} onClick={() => void recordAction(index, 'adopted')}>标记采用</Button><Button size="sm" variant="outline" disabled={busy || state === 'dismissed'} onClick={() => void recordAction(index, 'dismissed')}>标记拒绝</Button></div>}</div>
           }) : <Empty title="本次没有生成建议" />}</section>
           <Notice tone="ink"><p>采用/拒绝只记录这条报告建议的人工反馈，不会自动起草、入库、发布或修改账号资料。</p></Notice>
-          {!!active.result.source_facts.length && <details><summary className="cursor-pointer text-sm font-medium">查看原始依据与数据状态（{active.result.source_facts.length} 项）</summary><div className="mt-3 grid gap-2 md:grid-cols-2">{active.result.source_facts.map((fact) => <div key={fact.source_ref} className="rounded-lg border border-mist-200 p-3"><div className="flex justify-between gap-2"><strong className="text-xs">{fact.kind} · {fact.source_ref}</strong><Badge>{stateLabel(fact.state)}</Badge></div><pre className="mt-2 whitespace-pre-wrap break-words text-xs text-mist-600">{JSON.stringify(fact.values, null, 2)}</pre></div>)}</div></details>}
+          {!!active.result.source_facts.length && <details><summary className="cursor-pointer text-sm font-medium">查看原始依据与数据状态（{active.result.source_facts.length} 项）</summary><div className="mt-3 grid gap-[9px] min-[1041px]:grid-cols-2" data-testid="account-analysis-source-grid">{active.result.source_facts.map((fact) => <div key={fact.source_ref} className="min-w-0 rounded-[10px] border border-mist-200 px-[11px] py-[10px]"><div className="flex justify-between gap-2"><strong className="min-w-0 text-xs [overflow-wrap:anywhere]">{fact.kind} · {fact.source_ref}</strong><Badge>{stateLabel(fact.state)}</Badge></div><pre className="mt-2 whitespace-pre-wrap break-words text-xs text-mist-600">{JSON.stringify(fact.values, null, 2)}</pre></div>)}</div></details>}
         </>}
       </div>
     </Card>}
