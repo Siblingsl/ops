@@ -366,28 +366,28 @@ function ExtractSection({ target, canWrite, onCreated }: { target: BenchmarkTarg
   }
 
   return (
-    <div className="mt-2">
-      <button type="button" className="flex items-center gap-1 text-[11px] font-semibold text-mist-600" onClick={() => setOpen((v) => !v)}>
+    <div className="mt-[9px]">
+      <button type="button" className="flex items-center gap-[6px] text-[12px] font-semibold text-mist-600" onClick={() => setOpen((v) => !v)}>
         <ChevronRight className={`size-3 transition-transform ${open ? 'rotate-90' : ''}`} />
         <Wand2 className="size-3" /> AI 结构拆解
         <span className="font-normal text-mist-400">（粘贴单篇正文，300..20000 码点）</span>
       </button>
-      {open && <div className="mt-2 space-y-2 rounded-md border border-mist-100 p-2.5">
-        <p className="text-[10px] leading-relaxed text-mist-500">
+      {open && <div className="mt-[9px] min-w-0 space-y-[9px] rounded-[9px] border border-mist-100 p-[9px_10px]">
+        <p className="text-[12px] leading-[1.55] text-mist-500">
           参考正文只用于本次请求发送给所选模型，不会保存到作品、笔记或上下文；模型返回前会校验与原文的重合度，重合过高时拒绝保存。不会自动抓取链接。
         </p>
-        <Textarea aria-label="参考正文" rows={6} value={reference} disabled={!canWrite || busy}
+        <Textarea aria-label="参考正文" rows={6} value={reference} disabled={!canWrite || busy} className="min-w-0 text-[12px] leading-[1.55]"
           onChange={(e) => setReference(e.target.value)} placeholder="粘贴一篇对标笔记的完整正文（300..20000 码点）" />
-        <p className="text-[10px] text-mist-400">{codePoints} 码点{tooShort ? ' · 不足 300' : tooLong ? ' · 超过 20000，请精简' : ''}</p>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Field label="笔记 URL（可选，同 URL 将更新已有笔记）"><Input value={noteURL} onChange={(e) => setNoteURL(e.target.value)} placeholder="https://" /></Field>
-          <Field label="你看到这篇的时间（可选）"><Input type="date" value={capturedAt} onChange={(e) => setCapturedAt(e.target.value)} /></Field>
+        <p className="text-[11px] text-mist-400">{codePoints} 码点{tooShort ? ' · 不足 300' : tooLong ? ' · 超过 20000，请精简' : ''}</p>
+        <div className="grid gap-[7px] sm:grid-cols-2">
+          <Field label="笔记 URL（可选，同 URL 将更新已有笔记）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input className="h-[30px] min-w-0 text-[12px]" value={noteURL} onChange={(e) => setNoteURL(e.target.value)} placeholder="https://" /></Field>
+          <Field label="你看到这篇的时间（可选）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input type="date" className="h-[30px] min-w-0 text-[12px]" value={capturedAt} onChange={(e) => setCapturedAt(e.target.value)} /></Field>
         </div>
-        <Button size="sm" variant="secondary" loading={busy} disabled={!canWrite || busy || tooShort || tooLong} onClick={() => void extract()}>生成结构拆解</Button>
+        <Button size="sm" variant="secondary" className="shrink-0" loading={busy} disabled={!canWrite || busy || tooShort || tooLong} onClick={() => void extract()}>生成结构拆解</Button>
         {error && <Notice tone="red">{error}</Notice>}
-        {result && <div className="rounded-md border border-ink-100 bg-ink-50/40 p-2 text-[11px]" data-testid="structure-extract-result">
+        {result && <div className="rounded-[8px] border border-ink-100 bg-ink-50/40 p-[8px_9px] text-[12px] break-words" data-testid="structure-extract-result">
           <p className="font-semibold text-ink-800">拆解完成，已存入下方笔记列表（哈希 {result.structure_hash.slice(0, 12)}…）</p>
-          <p className="mt-1 text-mist-600">钩子：{String((result.structure as Record<string, string>).hook_type)} · CTA：{String((result.structure as Record<string, string>).cta_type)}</p>
+          <p className="mt-[4px] text-mist-600">钩子：{String((result.structure as Record<string, string>).hook_type)} · CTA：{String((result.structure as Record<string, string>).cta_type)}</p>
         </div>}
       </div>}
     </div>
@@ -425,18 +425,18 @@ function NoteContentSummary({ note, canWrite, onChanged }: { note: BenchmarkNote
       setBusy(false)
     }
   }
-  return <div className="mt-1 rounded-md bg-mist-50/60 p-1.5" data-testid="benchmark-note-content-summary">
+  return <div className="mt-[4px] min-w-0 rounded-[8px] bg-mist-50/60 p-[8px_9px]" data-testid="benchmark-note-content-summary">
     {editing ? <>
-      <Field label="原文摘要（最多 4000 字；只保存摘要，不保存全文）">
-        <Textarea aria-label="编辑原文摘要" rows={4} value={value} maxLength={4000} disabled={!canWrite || busy} onChange={(e) => setValue(e.target.value)} />
+      <Field label="原文摘要（最多 4000 字；只保存摘要，不保存全文）" className="min-w-0 [&>div:first-child>span]:text-[12px]">
+        <Textarea aria-label="编辑原文摘要" rows={4} value={value} maxLength={4000} disabled={!canWrite || busy} className="min-w-0 text-[12px] leading-[1.55]" onChange={(e) => setValue(e.target.value)} />
       </Field>
-      <div className="mt-1 flex items-center gap-2">
-        <span className="text-[10px] text-mist-400">{Array.from(value).length}/4000</span>
-        <Button size="sm" variant="secondary" loading={busy} disabled={!canWrite || busy} onClick={() => void save()}>保存摘要</Button>
-        <Button size="sm" variant="ghost" disabled={busy} onClick={() => { setValue(note.content_summary ?? ''); setEditing(false); setError('') }}>取消</Button>
+      <div className="mt-[6px] flex flex-wrap items-center gap-2">
+        <span className="text-[11px] text-mist-400">{Array.from(value).length}/4000</span>
+        <Button size="sm" variant="secondary" className="shrink-0" loading={busy} disabled={!canWrite || busy} onClick={() => void save()}>保存摘要</Button>
+        <Button size="sm" variant="ghost" className="shrink-0" disabled={busy} onClick={() => { setValue(note.content_summary ?? ''); setEditing(false); setError('') }}>取消</Button>
       </div>
       {error && <Notice tone="red">{error}</Notice>}
-    </> : <p className="break-words text-[10px] text-mist-500">
+    </> : <p className="break-words text-[12px] leading-[1.55] text-mist-500">
       原文摘要：{note.content_summary ? note.content_summary.slice(0, 240) + (note.content_summary.length > 240 ? '…' : '') : '未填写（AI 初拆前需补充）'}
       {canWrite && <button type="button" className="ml-1 font-semibold text-ink-600" disabled={busy} onClick={() => setEditing(true)}>编辑摘要</button>}
     </p>}
@@ -455,14 +455,14 @@ function NoteDecomposePanel({ note, canWrite, onChanged }: { note: BenchmarkNote
   const [error, setError] = useState('')
 
   if (note.decompose_state === 'confirmed') {
-    return <div className="mt-2 rounded-md border border-emerald-100 bg-emerald-50/40 p-2" data-testid="benchmark-decompose-confirmed">
-      <p className="text-[11px] font-semibold text-emerald-800">已确认入库 · 拆解修订 {note.decompose_revision}</p>
-      {note.decompose_confirmed_at && <p className="text-[10px] text-mist-500">确认时间：{note.decompose_confirmed_at.slice(0, 16).replace('T', ' ')}</p>}
-      {note.decompose_error && <p className="mt-1 text-[10px] text-red-600">上次失败：{note.decompose_error}</p>}
+    return <div className="mt-[7px] min-w-0 rounded-[8px] border border-emerald-100 bg-emerald-50/40 p-[8px_9px]" data-testid="benchmark-decompose-confirmed">
+      <p className="text-[12px] font-semibold text-emerald-800">已确认入库 · 拆解修订 {note.decompose_revision}</p>
+      {note.decompose_confirmed_at && <p className="text-[11px] text-mist-500">确认时间：{note.decompose_confirmed_at.slice(0, 16).replace('T', ' ')}</p>}
+      {note.decompose_error && <p className="mt-1 text-[11px] text-red-600">上次失败：{note.decompose_error}</p>}
     </div>
   }
   if (!noteHasDecomposeDraft(note)) {
-    return <div className="mt-2 rounded-md border border-mist-100 bg-mist-50/40 p-2 text-[11px]" data-testid="benchmark-decompose-empty">
+    return <div className="mt-[7px] min-w-0 rounded-[8px] border border-mist-100 bg-mist-50/40 p-[8px_9px] text-[12px]" data-testid="benchmark-decompose-empty">
       {note.decompose_state === 'failed'
         ? <p className="text-red-600">上次 AI 初拆失败：{note.decompose_error || '未知原因'}；当前结构未改变，可重试。</p>
         : <p className="text-mist-500">尚未 AI 初拆。AI 只生成结构草稿，确认前不写当前结构。</p>}
@@ -500,25 +500,25 @@ function NoteDecomposePanel({ note, canWrite, onChanged }: { note: BenchmarkNote
     }
   }
 
-  return <div className="mt-2 space-y-2 rounded-md border border-amber-100 bg-amber-50/30 p-2" data-testid="benchmark-decompose-draft">
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="text-[11px] font-semibold text-amber-900">结构草稿（AI 初拆，未入库）</span>
-      <Badge tone="gray">置信度 {Math.round((raw.confidence ?? 0) * 100)}%</Badge>
-      {note.decompose_ai_call_id && <span className="text-[10px] text-mist-400">AI call {note.decompose_ai_call_id.slice(0, 8)}…</span>}
+  return <div className="mt-[7px] min-w-0 space-y-[7px] rounded-[8px] border border-amber-100 bg-amber-50/30 p-[9px_10px]" data-testid="benchmark-decompose-draft">
+    <div className="flex flex-wrap items-center gap-[6px]">
+      <span className="text-[12px] font-semibold text-amber-900">结构草稿（AI 初拆，未入库）</span>
+      <Badge tone="gray" className="h-[18px] px-[6px] text-[12px]">置信度 {Math.round((raw.confidence ?? 0) * 100)}%</Badge>
+      {note.decompose_ai_call_id && <span className="text-[11px] text-mist-400">AI call {note.decompose_ai_call_id.slice(0, 8)}…</span>}
     </div>
-    <p className="text-[10px] leading-relaxed text-mist-500">当前结构没有被修改。你可以编辑草稿；只有点“确认入库”才写 structure/takeaways/not_borrowable。</p>
-    <p className="text-[10px] leading-relaxed text-mist-500" data-testid="benchmark-decompose-source">原文摘要（用户提供，最多 4000 字；只保存摘要，不保存全文）：{note.content_summary ? note.content_summary.slice(0, 800) + (note.content_summary.length > 800 ? '…' : '') : '（未填写）'}</p>
-    <Field label="hook（开头钩子）"><Input aria-label="拆解 hook" data-testid="benchmark-decompose-hook" value={hook} maxLength={200} disabled={!canWrite || busy} onChange={(e) => setHook(e.target.value)} /></Field>
-    <Field label="structure（每行一项，最多 8 项）"><Textarea aria-label="拆解 structure" data-testid="benchmark-decompose-structure" rows={4} value={structure} disabled={!canWrite || busy} onChange={(e) => setStructure(e.target.value)} /></Field>
-    <Field label="rhythm（节奏）"><Input aria-label="拆解 rhythm" value={rhythm} maxLength={200} disabled={!canWrite || busy} onChange={(e) => setRhythm(e.target.value)} /></Field>
-    <div className="grid gap-2 sm:grid-cols-2">
-      <Field label="takeaways（每行一项）"><Textarea aria-label="拆解 takeaways" rows={3} value={takeaways} disabled={!canWrite || busy} onChange={(e) => setTakeaways(e.target.value)} /></Field>
-      <Field label="not_borrowable（每行一项）"><Textarea aria-label="拆解 not_borrowable" rows={3} value={notBorrowable} disabled={!canWrite || busy} onChange={(e) => setNotBorrowable(e.target.value)} /></Field>
+    <p className="text-[12px] leading-[1.55] text-mist-500">当前结构没有被修改。你可以编辑草稿；只有点“确认入库”才写 structure/takeaways/not_borrowable。</p>
+    <p className="break-words text-[12px] leading-[1.55] text-mist-500" data-testid="benchmark-decompose-source">原文摘要（用户提供，最多 4000 字；只保存摘要，不保存全文）：{note.content_summary ? note.content_summary.slice(0, 800) + (note.content_summary.length > 800 ? '…' : '') : '（未填写）'}</p>
+    <Field label="hook（开头钩子）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input aria-label="拆解 hook" data-testid="benchmark-decompose-hook" className="h-[30px] min-w-0 text-[12px]" value={hook} maxLength={200} disabled={!canWrite || busy} onChange={(e) => setHook(e.target.value)} /></Field>
+    <Field label="structure（每行一项，最多 8 项）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Textarea aria-label="拆解 structure" data-testid="benchmark-decompose-structure" rows={4} value={structure} disabled={!canWrite || busy} className="min-w-0 text-[12px] leading-[1.55]" onChange={(e) => setStructure(e.target.value)} /></Field>
+    <Field label="rhythm（节奏）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input aria-label="拆解 rhythm" className="h-[30px] min-w-0 text-[12px]" value={rhythm} maxLength={200} disabled={!canWrite || busy} onChange={(e) => setRhythm(e.target.value)} /></Field>
+    <div className="grid min-w-0 gap-[7px] min-[1041px]:grid-cols-2">
+      <Field label="takeaways（每行一项）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Textarea aria-label="拆解 takeaways" rows={3} value={takeaways} disabled={!canWrite || busy} className="min-w-0 text-[12px] leading-[1.55]" onChange={(e) => setTakeaways(e.target.value)} /></Field>
+      <Field label="not_borrowable（每行一项）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Textarea aria-label="拆解 not_borrowable" rows={3} value={notBorrowable} disabled={!canWrite || busy} className="min-w-0 text-[12px] leading-[1.55]" onChange={(e) => setNotBorrowable(e.target.value)} /></Field>
     </div>
     {error && <Notice tone="red">{error}</Notice>}
-    <div className="flex flex-wrap gap-2">
-      <Button size="sm" variant="primary" loading={busy} disabled={!canWrite || busy} data-testid="benchmark-decompose-confirm" onClick={() => void confirm()}>确认入库</Button>
-      <Button size="sm" variant="ghost" disabled={!canWrite || busy} data-testid="benchmark-decompose-discard" onClick={() => void discard()}>丢弃草稿</Button>
+    <div className="flex flex-wrap gap-[6px]">
+      <Button size="sm" variant="primary" className="shrink-0" loading={busy} disabled={!canWrite || busy} data-testid="benchmark-decompose-confirm" onClick={() => void confirm()}>确认入库</Button>
+      <Button size="sm" variant="ghost" className="shrink-0" disabled={!canWrite || busy} data-testid="benchmark-decompose-discard" onClick={() => void discard()}>丢弃草稿</Button>
     </div>
   </div>
 }
@@ -614,61 +614,61 @@ function NotesSection({ target, canWrite }: { target: BenchmarkTarget; canWrite:
   }
 
   return (
-    <div className="mt-2 border-t border-mist-100 pt-2">
-      <button type="button" className="flex items-center gap-1 text-[11px] font-semibold text-mist-600" onClick={() => setOpen((v) => !v)}>
+    <div className="mt-[9px] border-t border-mist-100 pt-[9px]">
+      <button type="button" className="flex items-center gap-[6px] text-[12px] font-semibold text-mist-600" onClick={() => setOpen((v) => !v)}>
         <ChevronRight className={`size-3 transition-transform ${open ? 'rotate-90' : ''}`} />
         <NotebookPen className="size-3" /> 笔记拆解库
         {page.data && <span className="font-normal text-mist-400">（{page.data.items.length} 篇未归档）</span>}
       </button>
-      {open && <div className="mt-2 space-y-2">
+      {open && <div className="mt-[9px] min-w-0 space-y-[9px]">
         {error && <Notice tone="red">{error}</Notice>}
         {batchError && <Notice tone="red">{batchError}</Notice>}
-        {canWrite && <div className="flex flex-wrap items-center gap-2 rounded-md border border-amber-100 bg-amber-50/40 p-2" data-testid="benchmark-decompose-batch">
-          <span className="text-[11px] font-semibold text-amber-900">批量 AI 初拆</span>
-          <span className="text-[10px] text-mist-500">已选 {selected.length}/5 · 只生成草稿，确认仍需逐条</span>
-          <Button size="sm" variant="secondary" className="ml-auto" loading={batchBusy} disabled={batchBusy || selected.length < 1} data-testid="benchmark-decompose-batch-button" onClick={() => void batchDecompose()}>批量初拆</Button>
+        {canWrite && <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-amber-100 bg-amber-50/40 p-[7px_9px]" data-testid="benchmark-decompose-batch">
+          <span className="text-[12px] font-semibold text-amber-900">批量 AI 初拆</span>
+          <span className="min-w-0 text-[12px] text-mist-500">已选 {selected.length}/5 · 只生成草稿，确认仍需逐条</span>
+          <Button size="sm" variant="secondary" className="ml-auto shrink-0" loading={batchBusy} disabled={batchBusy || selected.length < 1} data-testid="benchmark-decompose-batch-button" onClick={() => void batchDecompose()}>批量初拆</Button>
         </div>}
-        {canWrite && <div className="grid gap-2 rounded-md border border-mist-100 p-2.5 sm:grid-cols-2">
-          <Field label="笔记标题"><Input value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} /></Field>
-          <Field label="来源 URL（可选）"><Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></Field>
-          <div className="sm:col-span-2">
-            <Field label="原文摘要（最多 4000 字；只保存摘要，不保存全文）">
-              <Textarea aria-label="原文摘要" rows={3} value={contentSummary} maxLength={4000} onChange={(e) => setContentSummary(e.target.value)} placeholder="用自己的话概括原文的开头钩子、段落推进、节奏和结尾；不要粘贴全文" />
+        {canWrite && <div className="grid min-w-0 gap-[7px] rounded-[9px] border border-mist-100 p-[9px] sm:grid-cols-2">
+          <Field label="笔记标题" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input className="h-[30px] min-w-0 text-[12px]" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} /></Field>
+          <Field label="来源 URL（可选）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input className="h-[30px] min-w-0 text-[12px]" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" /></Field>
+          <div className="min-w-0 sm:col-span-2">
+            <Field label="原文摘要（最多 4000 字；只保存摘要，不保存全文）" className="min-w-0 [&>div:first-child>span]:text-[12px]">
+              <Textarea aria-label="原文摘要" rows={3} value={contentSummary} maxLength={4000} onChange={(e) => setContentSummary(e.target.value)} className="min-w-0 text-[12px] leading-[1.55]" placeholder="用自己的话概括原文的开头钩子、段落推进、节奏和结尾；不要粘贴全文" />
             </Field>
-            <p className="mt-1 text-[10px] text-mist-400">{Array.from(contentSummary).length}/4000 · AI 初拆会使用这段摘要</p>
+            <p className="mt-[4px] text-[11px] text-mist-400">{Array.from(contentSummary).length}/4000 · AI 初拆会使用这段摘要</p>
           </div>
-          <Field label="学到什么（takeaway）"><Input value={takeaway} maxLength={200} onChange={(e) => setTakeaway(e.target.value)} /></Field>
-          <Field label="不借鉴什么"><Input value={notBorrow} maxLength={200} onChange={(e) => setNotBorrow(e.target.value)} /></Field>
-          <Field label="你看到这篇的时间"><Input type="date" value={capturedAt} onChange={(e) => setCapturedAt(e.target.value)} /></Field>
-          <div className="flex items-end"><Button size="sm" variant="secondary" loading={busy} disabled={!canWrite || busy || !title.trim()} onClick={() => void create()}>登记笔记</Button></div>
+          <Field label="学到什么（takeaway）" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input className="h-[30px] min-w-0 text-[12px]" value={takeaway} maxLength={200} onChange={(e) => setTakeaway(e.target.value)} /></Field>
+          <Field label="不借鉴什么" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input className="h-[30px] min-w-0 text-[12px]" value={notBorrow} maxLength={200} onChange={(e) => setNotBorrow(e.target.value)} /></Field>
+          <Field label="你看到这篇的时间" className="min-w-0 [&>div:first-child>span]:text-[12px]"><Input type="date" className="h-[30px] min-w-0 text-[12px]" value={capturedAt} onChange={(e) => setCapturedAt(e.target.value)} /></Field>
+          <div className="flex items-end"><Button size="sm" variant="secondary" className="shrink-0" loading={busy} disabled={!canWrite || busy || !title.trim()} onClick={() => void create()}>登记笔记</Button></div>
         </div>}
         {page.data?.items.map((note) => (
-          <div key={note.id} className="rounded-md border border-mist-100 p-2 text-[11px]" data-testid="benchmark-note-item">
-            <div className="flex items-center gap-2">
-              {canWrite && !note.archived_at && <input type="checkbox" aria-label={`选择拆解 ${note.title || note.id}`} data-testid="benchmark-note-select" checked={selected.includes(note.id)} disabled={!selected.includes(note.id) && selected.length >= 5} onChange={() => toggleSelected(note.id)} />}
-              <strong className="text-mist-800">{note.title || '（无标题）'}</strong>
-              <span className="text-mist-400">修订 {note.revision}</span>
-              {note.decompose_state === 'confirmed' && <Badge tone="gray">已拆解 · 修订 {note.decompose_revision}</Badge>}
-              {note.decompose_state === 'ai_draft' && <Badge tone="gray">草稿待确认</Badge>}
-              {note.decompose_state === 'failed' && <Badge tone="gray">拆解失败</Badge>}
-              {canWrite && <Button size="sm" variant="secondary" className="ml-auto" loading={decomposingId === note.id}
+          <div key={note.id} className="min-w-0 rounded-[9px] border border-mist-100 p-[9px_10px] text-[12px]" data-testid="benchmark-note-item">
+            <div className="flex flex-wrap items-center gap-x-[6px] gap-y-[4px]">
+              {canWrite && !note.archived_at && <input type="checkbox" aria-label={`选择拆解 ${note.title || note.id}`} data-testid="benchmark-note-select" className="size-[13px] shrink-0 accent-[var(--ops-accent)]" checked={selected.includes(note.id)} disabled={!selected.includes(note.id) && selected.length >= 5} onChange={() => toggleSelected(note.id)} />}
+              <strong className="min-w-0 break-words text-[12.5px] font-semibold text-mist-800">{note.title || '（无标题）'}</strong>
+              <span className="shrink-0 text-[12px] text-mist-400">修订 {note.revision}</span>
+              {note.decompose_state === 'confirmed' && <Badge tone="green" className="h-[18px] px-[6px] text-[12px]">已拆解 · 修订 {note.decompose_revision}</Badge>}
+              {note.decompose_state === 'ai_draft' && <Badge tone="gamboge" className="h-[18px] px-[6px] text-[12px]">草稿待确认</Badge>}
+              {note.decompose_state === 'failed' && <Badge tone="red" className="h-[18px] px-[6px] text-[12px]">拆解失败</Badge>}
+              {canWrite && <Button size="sm" variant="secondary" className="ml-auto shrink-0" loading={decomposingId === note.id}
                 disabled={!canWrite || Boolean(decomposingId) || Boolean(note.archived_at) || !(note.content_summary ?? '').trim()} title={!(note.content_summary ?? '').trim() ? '请先补充原文摘要' : undefined} data-testid="benchmark-note-decompose"
                 onClick={() => void decompose(note)}>{note.decompose_state === 'ai_draft' ? '查看/重试' : 'AI 初拆'}</Button>}
-              <Button size="sm" variant="ghost" className={canWrite ? '' : 'ml-auto'} icon={note.archived_at ? <ArchiveRestore className="size-3" /> : <Archive className="size-3" />}
+              <Button size="sm" variant="ghost" className={canWrite ? 'shrink-0' : 'ml-auto shrink-0'} icon={note.archived_at ? <ArchiveRestore className="size-3" /> : <Archive className="size-3" />}
                 disabled={!canWrite} onClick={() => void archive(note, !note.archived_at)}>
                 {note.archived_at ? '恢复' : '归档'}
               </Button>
             </div>
-            {note.url && <p className="mt-0.5 break-all text-mist-400">{note.url}</p>}
+            {note.url && <p className="mt-[4px] break-all text-[12px] text-mist-400">{note.url}</p>}
             <NoteContentSummary note={note} canWrite={canWrite && !note.archived_at} onChanged={() => void qc.invalidateQueries({ queryKey: ['benchmark-notes', target.id] })} />
-            <p className="mt-1 break-words text-[10px] text-mist-500" data-testid="benchmark-note-current-structure">当前结构：{JSON.stringify(note.structure).slice(0, 180) || '空'}</p>
-            {(note.takeaways ?? []).length > 0 && <p className="mt-1 text-mist-600">学习点：{(note.takeaways ?? []).join('；')}</p>}
-            {(note.not_borrowable ?? []).length > 0 && <p className="text-mist-600">不借鉴：{(note.not_borrowable ?? []).join('；')}</p>}
-            {note.captured_at && <p className="text-mist-400">看到时间：{note.captured_at.slice(0, 10)}（你提供的时间，非系统抓取）</p>}
+            <p className="mt-[4px] break-words text-[12px] text-mist-500" data-testid="benchmark-note-current-structure">当前结构：{JSON.stringify(note.structure).slice(0, 180) || '空'}</p>
+            {(note.takeaways ?? []).length > 0 && <p className="mt-[4px] break-words text-[12px] text-mist-600">学习点：{(note.takeaways ?? []).join('；')}</p>}
+            {(note.not_borrowable ?? []).length > 0 && <p className="break-words text-[12px] text-mist-600">不借鉴：{(note.not_borrowable ?? []).join('；')}</p>}
+            {note.captured_at && <p className="text-[11px] text-mist-400">看到时间：{note.captured_at.slice(0, 10)}（你提供的时间，非系统抓取）</p>}
             {(note.decompose_state === 'ai_draft' || note.decompose_state === 'confirmed' || note.decompose_state === 'failed') && <NoteDecomposePanel key={`${note.id}-${note.decompose_state}-${note.decompose_ai_call_id ?? ''}-${note.decompose_revision}`} note={note} canWrite={canWrite} onChanged={() => void qc.invalidateQueries({ queryKey: ['benchmark-notes', target.id] })} />}
           </div>
         ))}
-        {!page.data?.items.length && page.isSuccess && <p className="text-[11px] text-mist-400">还没有笔记；每篇拆解单独登记，不自动抓取链接。</p>}
+        {!page.data?.items.length && page.isSuccess && <p className="text-[12px] text-mist-400">还没有笔记；每篇拆解单独登记，不自动抓取链接。</p>}
         <ExtractSection target={target} canWrite={canWrite} onCreated={() => void qc.invalidateQueries({ queryKey: ['benchmark-notes', target.id] })} />
       </div>}
     </div>
