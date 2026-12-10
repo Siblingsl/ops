@@ -18,6 +18,7 @@ import { useCreateWork } from './Dashboard'
 import { openCreateWork } from '@/components/create-work-panel'
 import { WorkImportDialog } from './work-import-dialog'
 import { PlatformWorksView } from './platform-works'
+import './works/works-p04.css'
 
 type Filter = 'all' | 'drafting' | 'checking' | 'reviewing' | 'ready' | 'out' | 'published'
 const filterStatus: Record<Filter, WorkStatus[] | null> = {
@@ -195,11 +196,11 @@ export default function Works() {
   const shown = list.filter((w) => !filterStatus[filter] || filterStatus[filter]!.includes(w.status))
   const count = (f: Filter) => list.filter((w) => !filterStatus[f] || filterStatus[f]!.includes(w.status)).length
   const savedViews = <SavedViews current={params.toString()} onApply={(query) => setParams(new URLSearchParams(query), { replace: true })} className={desktopPresentation ? 'desktop-works-saved-views' : undefined} />
-  const searchField = <div className="relative ml-auto w-full sm:w-64">
+  const searchField = <div className="desktop-works-search relative ml-auto w-full sm:w-64">
     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-400" />
     <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={desktopPresentation ? '搜索作品名称或标签' : '搜索标题'} className="pl-9" />
   </div>
-  const quickFilters = <div className="flex items-center gap-1.5">
+  const quickFilters = <div className="desktop-works-quick flex items-center gap-1.5">
     <button onClick={() => setParam('star', onlyStar ? '' : '1')}
       className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[12.5px]', onlyStar ? 'border-gamboge-300 bg-gamboge-50 text-gamboge-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
       <Star className="size-3.5" />收藏
@@ -244,15 +245,15 @@ export default function Works() {
         {acc.platform === 'wechat_mp' && acc.content_format === 'long_article' && <Button variant="secondary" onClick={() => setImportOpen(true)}>导入旧文</Button>}
         <Button variant="primary" icon={<PenLine className="size-4" />} onClick={() => create()}>新建作品</Button>
       </div> : undefined} />
-      <div className="mb-5">
-        <Tabs role="tablist" ariaLabel="作品来源" value={sourceView} onChange={setSourceView} items={[
+      <div className="desktop-works-source-row mb-5">
+        <Tabs className="desktop-works-source-tabs" role="tablist" ariaLabel="作品来源" value={sourceView} onChange={setSourceView} items={[
           { value: 'local', label: '本地创作' },
           { value: 'platform', label: '平台作品' },
         ]} />
       </div>
       {sourceView === 'platform' ? <PlatformWorksView account={acc} canWrite={canWrite} /> : <>
       <div className={desktopPresentation ? 'desktop-works-status-row' : 'mb-5 flex flex-wrap items-center gap-3'}>
-        <Tabs role="tablist" ariaLabel="作品状态" value={filter} onChange={setFilter} items={[
+        <Tabs className="desktop-works-status-tabs" role="tablist" ariaLabel="作品状态" value={filter} onChange={setFilter} items={[
           { value: 'all', label: '全部', count: count('all') },
           { value: 'drafting', label: '创作中', count: count('drafting') },
           { value: 'checking', label: '检查中', count: count('checking') },
@@ -267,12 +268,12 @@ export default function Works() {
         <div className="flex items-center gap-1.5">
           {!desktopPresentation && quickFilters}
           <select aria-label="按标签筛选" value={tag} onChange={(e) => setParam('tag', e.target.value)}
-            className="h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
+            className="desktop-works-tag-select h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
             <option value="">全部标签</option>
             {tagOptions.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
           {desktopPresentation && <select aria-label="负责人" value={assignee} onChange={(e) => setParam('assignee', e.target.value)}
-            className="h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
+            className="desktop-works-assignee-select h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
             <option value="">全部负责人</option>
             {(members.data ?? []).filter((member) => member.status === 'active').map((member) => <option key={member.user_id} value={member.user_id}>{member.username}</option>)}
           </select>}
@@ -368,7 +369,7 @@ export default function Works() {
         </Card>
       )}
       {!isLoading && hasNextPage && (
-        <div className="mt-4 flex flex-col items-center gap-1.5">
+        <div className="desktop-works-foot mt-4 flex flex-col items-center gap-1.5">
           <Button variant="secondary" loading={isFetchingNextPage} onClick={() => void fetchNextPage()}>
             加载更多作品
           </Button>
@@ -377,9 +378,9 @@ export default function Works() {
         </div>
       )}
       {!isLoading && !hasNextPage && totalCount > shown.length && (
-        <p className="mt-4 text-center text-[11.5px] text-mist-500">共 {totalCount} 篇，当前筛选显示 {shown.length} 篇</p>
+        <p className="desktop-works-foot desktop-works-count-note mt-4 text-center text-[11.5px] text-mist-500">共 {totalCount} 篇，当前筛选显示 {shown.length} 篇</p>
       )}
-      {!isLoading && <p className="mt-[14px] text-[11px] text-mist-500">计划发布日只用于提醒；公众号草稿、小红书与头条发布包仍需你在对应平台完成发布。</p>}
+      {!isLoading && <p className="desktop-works-note mt-[14px] text-[11px] text-mist-500">计划发布日只用于提醒；公众号草稿、小红书与头条发布包仍需你在对应平台完成发布。</p>}
       {derive && canWrite && <DeriveDialog open onClose={() => setDerive(null)} workId={derive.id} platform={acc.platform} format={derive.content_format} />}
       {tagEditing && canWrite && <WorkTagsDialog key={tagEditing.id} work={tagEditing} onClose={() => setTagEditing(null)} onSave={saveTags} />}
       {importOpen && canWrite && <WorkImportDialog accountId={acc.id} onClose={() => setImportOpen(false)} onImported={id => { setImportOpen(false); inv(['works', acc.id]); nav(`/works/${id}`) }} />}

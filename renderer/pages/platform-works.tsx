@@ -109,7 +109,7 @@ function PlatformMirrorLinkDialog({ account, mirror, onClose, onLinked }: {
   }
 
   return (
-    <Dialog open onClose={onClose} title="关联现有作品" desc="系统只按平台作品编号建立关联，不按标题或封面相似度自动匹配。" width="max-w-2xl">
+    <Dialog open onClose={onClose} title="关联现有作品" desc="系统只按平台作品编号建立关联，不按标题或封面相似度自动匹配。" width="max-w-[720px]" className="desktop-works-link-dialog">
       <div className="space-y-4">
         <div className="rounded-lg bg-mist-50 p-3 text-[13px] text-mist-700">
           <div><strong>当前账号：</strong>{account.name}（{account.platform === 'xhs' ? '小红书' : '公众号'}）</div>
@@ -186,17 +186,17 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
   const draftRepair = mirror && draftBlockReason ? mirrorDraftRepair(mirror) : null
   const latestMetric = mirror?.metric_observations[0]
   return (
-    <Dialog open onClose={onClose} title={mirror?.title || '平台作品详情'} desc="此处展示同步到当前工作区的镜像；正文与统计不会自动进入本地发布状态。" width="max-w-4xl">
+    <Dialog open onClose={onClose} title={mirror?.title || '平台作品详情'} desc="此处展示同步到当前工作区的镜像；正文与统计不会自动进入本地发布状态。" width="max-w-[980px]" className="desktop-works-mirror-dialog">
       {query.isLoading ? <PageLoading /> : query.isError ? (
         <div className="py-8 text-center text-sm text-danger">{errorMessage(query.error)} <button className="ml-1 underline" onClick={() => void query.refetch()}>重试</button></div>
-      ) : mirror ? <div className="space-y-5 text-[13px] text-mist-700">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-ink-50 px-2.5 py-1 text-ink-700">{contentTypeName[mirror.remote_content_type] ?? mirror.remote_content_type}</span>
-          <span className="rounded-full bg-mist-100 px-2.5 py-1">{remoteStatusName[mirror.remote_status] ?? mirror.remote_status}</span>
-          <span className="rounded-full bg-mist-100 px-2.5 py-1">{contentStateName[mirror.content_state] ?? mirror.content_state}</span>
+      ) : mirror ? <div className="desktop-works-mirror space-y-5 text-[13px] text-mist-700">
+        <div className="desktop-works-mirror-chips flex flex-wrap items-center gap-2">
+          <span className="desktop-works-mirror-chip rounded-full bg-ink-50 px-2.5 py-1 text-ink-700">{contentTypeName[mirror.remote_content_type] ?? mirror.remote_content_type}</span>
+          <span className="desktop-works-mirror-chip rounded-full bg-mist-100 px-2.5 py-1">{remoteStatusName[mirror.remote_status] ?? mirror.remote_status}</span>
+          <span className="desktop-works-mirror-chip rounded-full bg-mist-100 px-2.5 py-1">{contentStateName[mirror.content_state] ?? mirror.content_state}</span>
           <span className="rounded-full bg-mist-100 px-2.5 py-1">{mirror.is_bound || mirror.bindings.length ? '已关联本地作品' : '尚未关联'}</span>
         </div>
-        <dl className="grid gap-3 rounded-lg bg-mist-50 p-4 sm:grid-cols-2">
+        <dl className="desktop-works-mirror-meta grid gap-3 rounded-lg bg-mist-50 p-4 sm:grid-cols-2">
           <div><dt className="text-mist-500">平台作品编号</dt><dd className="mt-1 break-all font-mono text-xs">{mirror.external_id}</dd></div>
           <div><dt className="text-mist-500">发布时间</dt><dd className="mt-1">{dateText(mirror.published_at)}</dd></div>
           <div><dt className="text-mist-500">最近内容同步</dt><dd className="mt-1">{dateText(mirror.content_observed_at)}</dd></div>
@@ -205,7 +205,7 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
           <div><dt className="text-mist-500">统计读取时间</dt><dd className="mt-1">{dateText(latestMetric?.observed_at)}</dd></div>
         </dl>
         {/* PB-13：字段状态与错误码走中文映射，让用户能判断是平台不给、解析失败还是权限问题。 */}
-        {mirror.content_error_code && <p className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-orange-800" data-testid="mirror-content-error">
+        {mirror.content_error_code && <p className="desktop-works-mirror-error rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-orange-800" data-testid="mirror-content-error">
           正文同步原因：{platformErrorCopy(mirror.content_error_code)?.title ?? '同步遇到未预期的问题'}
           {platformErrorCopy(mirror.content_error_code)?.hint ? ` — ${platformErrorCopy(mirror.content_error_code)!.hint}` : ''}
         </p>}
@@ -253,7 +253,7 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
           </li>)}</ul>
         </section>}
         {mirror.canonical_url && <a href={mirror.canonical_url} target="_blank" rel="noopener noreferrer" className="inline-block text-ink-700 underline">在平台打开原作品</a>}
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-mist-100 pt-4">
+        <div className="desktop-works-mirror-actions flex flex-wrap items-center justify-end gap-2 border-t border-mist-100 pt-4">
           {metricOperationID && <span className="mr-auto text-xs text-mist-500">
             {metricOperation.data?.operation.status === 'running' ? '正在刷新这篇作品的指标…' : '已排入这篇作品的指标刷新；进度可在账号设置查看。'}
           </span>}
@@ -383,24 +383,24 @@ export function PlatformWorksView({ account, canWrite }: { account: Account; can
     }
   }
 
-  return <div className="space-y-4">
-    <div className="flex flex-wrap items-center gap-3">
-      <Input className="max-w-sm" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索平台作品标题" aria-label="搜索平台作品" />
-      <p className="text-xs text-mist-500">镜像只读展示，不计入本地创作和发布数量。</p>
+  return <div className="desktop-works-platform space-y-4">
+    <div className="desktop-works-platform-head flex flex-wrap items-center gap-3">
+      <Input className="desktop-works-platform-search max-w-sm" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索平台作品标题" aria-label="搜索平台作品" />
+      <p className="desktop-works-platform-note text-xs text-mist-500">镜像只读展示，不计入本地创作和发布数量。</p>
     </div>
-    {accountSyncText && <p className="rounded-lg border border-ink-100 bg-white px-3 py-2 text-xs text-mist-600" role="status" aria-live="polite">
+    {accountSyncText && <p className="desktop-works-platform-banner rounded-lg border border-ink-100 bg-white px-3 py-2 text-xs text-mist-600" role="status" aria-live="polite">
       {accountSyncText}{activeAccountSync && <span className="ml-2 text-mist-500">新发现的作品会自动显示。</span>}
     </p>}
-    {works.isLoading ? <PageLoading /> : works.isError ? <div className="rounded-xl border border-danger/20 bg-danger/5 p-5 text-sm text-danger">{errorMessage(works.error)} <button className="ml-1 underline" onClick={() => void works.refetch()}>重试</button></div>
-      : items.length === 0 ? <div className="rounded-xl border border-mist-200 bg-white p-5"><Empty
+    {works.isLoading ? <PageLoading /> : works.isError ? <div className="desktop-works-platform-error rounded-xl border border-danger/20 bg-danger/5 p-5 text-sm text-danger">{errorMessage(works.error)} <button className="ml-1 underline" onClick={() => void works.refetch()}>重试</button></div>
+      : items.length === 0 ? <div className="desktop-works-platform-empty rounded-xl border border-mist-200 bg-white p-5"><Empty
         title={activeAccountSync ? '正在同步平台作品' : accountSync?.status === 'failed' ? '上次同步失败' : accountSync?.status === 'partial' ? '上次同步部分完成' : accountSync?.status === 'succeeded' ? '同步完成，暂无可显示作品' : '还没有同步的平台作品'}
         desc={activeAccountSync ? '已保存到项目的作品会自动显示在这里；目录同步期间列表会定时刷新。'
           : accountSync?.status === 'failed' ? '请到账号设置查看同步失败原因后重试。'
             : accountSync?.status === 'partial' ? '请到账号设置查看未完成范围；已保存的作品会显示在这里。'
               : accountSync?.status === 'succeeded' ? '本次同步没有返回可显示的已发布作品，请到账号设置查看目录覆盖情况。'
                 : '请先在账号设置中发起平台账号同步。平台能力尚未核验时，同步入口会显示具体限制。'} /></div>
-        : <div className="space-y-2">{items.map((item: PlatformWorkMirrorListItem) => <button key={item.id} type="button" onClick={() => setSelectedID(item.id)}
-          className="grid w-full cursor-pointer gap-3 rounded-xl border border-mist-200 bg-white p-4 text-left transition hover:border-ink-300 sm:grid-cols-[minmax(0,1fr)_auto]">
+        : <div className="desktop-works-platform-list">{items.map((item: PlatformWorkMirrorListItem) => <button key={item.id} type="button" onClick={() => setSelectedID(item.id)}
+          className="desktop-works-platform-card grid w-full cursor-pointer gap-3 rounded-xl border border-mist-200 bg-white p-4 text-left transition hover:border-ink-300 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2"><strong className="truncate font-display text-[15px] text-mist-900">{item.title || '未命名作品'}</strong>
               <span className="rounded-full bg-ink-50 px-2 py-0.5 text-xs text-ink-700">{contentTypeName[item.remote_content_type] ?? item.remote_content_type}</span>
@@ -419,7 +419,7 @@ export function PlatformWorksView({ account, canWrite }: { account: Account; can
             <span>目录发现：{relTime(item.last_seen_at)}</span>
           </div>
         </button>)}</div>}
-    {works.hasNextPage && <div className="flex justify-center"><Button variant="secondary" loading={works.isFetchingNextPage} onClick={() => void works.fetchNextPage()}>加载更多平台作品</Button></div>}
+    {works.hasNextPage && <div className="desktop-works-platform-foot flex justify-center"><Button variant="secondary" loading={works.isFetchingNextPage} onClick={() => void works.fetchNextPage()}>加载更多平台作品</Button></div>}
     {selectedID && <MirrorDetail key={selectedID} account={account} mirrorID={selectedID} canWrite={canWrite} onClose={() => setSelectedID('')}
       metricRefreshReason={metricRefreshReason} onRefreshMetrics={refreshSingleWorkMetrics}
       onLink={(mirror) => setLinkingMirror(mirror)} onCreateDraft={(mirror) => void createDraft(mirror)} />}
