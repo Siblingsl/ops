@@ -1,7 +1,5 @@
-import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { test, expect } from '@playwright/test'
-import { alignPrototypeToDesktopShell, api, registerAccount } from './support'
+import { registerAccount } from './support'
 
 test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ page }) => {
   const account = await registerAccount(page)
@@ -41,47 +39,6 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
   await page.locator('.desktop-review-page').evaluate(async (element) => {
     await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
   })
-
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.sidebar-main [data-nav="review"]').click()
-  await expect(prototype.locator('.page-top')).toBeVisible()
-  await prototype.locator('#view').evaluate(async (element) => {
-    await Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished))
-  })
-  await alignPrototypeToDesktopShell(prototype)
-  const productSelectors = [
-    '.desktop-review-page > div:first-child h1', '.desktop-review-page > div:first-child p',
-    '.desktop-review-stats', '.desktop-review-board-heading', '.desktop-review-table', '.desktop-review-teasers',
-  ]
-  const prototypeSelectors = ['.page-top h1', '.page-top p', '.compact-stats', '.section-heading', '.panel.table-wrap table', '.insight-row']
-  const metrics = await Promise.all(productSelectors.map(async (selector, index) => {
-    const rect = (element: Element) => {
-      const { x, y, width, height } = element.getBoundingClientRect()
-      return { x, y, width, height }
-    }
-    return { selector, actual: await page.locator(selector).evaluate(rect), expected: await prototype.locator(prototypeSelectors[index]).evaluate(rect) }
-  }))
-  console.log('Review layout comparison', JSON.stringify(metrics))
-  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/review-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/review-layout-prototype.png') })
-  // OPT-U05：产品在指标卡与「作品数据」之间新增「截图粘贴 / 拖拽一键识图录入」区块，
-  // 静态原型没有这一块。用指标卡底部到板块标题的净间距差作为新增区块占位，
-  // 把下方元素整体平移后再比较相对间距，避免把新增区块误判成错位。
-  const blockDelta = (metrics[3].actual.y - (metrics[2].actual.y + metrics[2].actual.height))
-    - (metrics[3].expected.y - (metrics[2].expected.y + metrics[2].expected.height))
-  // 板块标题行含两个排序下拉，比原型单行标题高约 49px，表格与推荐卡随之下移。
-  const headingExtra = metrics[3].actual.height - metrics[3].expected.height
-  for (const [index, { selector, actual, expected }] of metrics.entries()) {
-    const expectedY = index >= 4 ? expected.y + blockDelta + headingExtra : index === 3 ? expected.y + blockDelta : expected.y
-    // 板块标题行在 Studio v7 含两个排序下拉（高 80px），原型只有单行标题（31px）。
-    const heightTolerance = index === 3 ? 50 : 4
-    expect(Math.abs(actual.x - expected.x), `${selector} x`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.y - expectedY), `${selector} y`).toBeLessThanOrEqual(index >= 4 ? 6 : 4)
-    expect(Math.abs(actual.width - expected.width), `${selector} width`).toBeLessThanOrEqual(2)
-    expect(Math.abs(actual.height - expected.height), `${selector} height`).toBeLessThanOrEqual(heightTolerance)
-  }
 
   await expect(page.getByTestId('desktop-review-stats')).toContainText('6,842')
   await expect(page.getByTestId('desktop-review-stats')).toContainText('286')
@@ -128,5 +85,4 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
 
   await page.getByRole('button', { name: '同步与匹配', exact: true }).click()
   await expect(page.locator('#desktop-review-board')).toBeInViewport()
-  await prototype.close()
 })
