@@ -614,7 +614,7 @@ function SampleDialog({ accountId, editing, onClose }: { accountId: string; edit
     }
   }
   return (
-    <Dialog open onClose={onClose} title={editing ? '编辑风格样本' : '添加风格样本'} width="max-w-2xl"
+    <Dialog open onClose={onClose} title={editing ? '编辑风格样本' : '添加风格样本'} width="max-w-[620px]"
       footer={<><Button variant="ghost" onClick={onClose}>取消</Button><Button variant="primary" loading={busy} disabled={!title.trim() || !content.trim()} onClick={save}>保存</Button></>}>
       <div className="space-y-4">
         <Field label="标题"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
@@ -637,29 +637,41 @@ function SamplesTab({ account }: { account: Account }) {
     inv(['samples', account.id], ['health', account.id], ['dashboard', account.id])
   }
   return (
-    <Card>
-      <CardHeader title={<span className="flex items-center gap-2">风格样本<Badge tone={list.length >= 3 ? 'green' : 'gamboge'}>{list.length} 篇</Badge></span>}
-        desc="建议 3–10 篇。生成时按篇幅挑选最相关的几篇放入提示词。"
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
+        title={<span className="flex items-center gap-2">风格样本<Badge tone={list.length >= 3 ? 'green' : 'gamboge'}>{list.length} 篇</Badge></span>}
+        desc="建议 3–10 篇。生成时按篇幅挑选最相关的几篇放入提示词，只模仿语气与结构，不复用其中的事实。"
         action={<Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => setDialog({ editing: null })} disabled={list.length >= 10}>添加</Button>} />
       {isLoading ? <PageLoading /> : list.length === 0 ? (
         <Empty icon={<FileText className="size-5" />} title="还没有风格样本" desc="粘贴你过去写的作品，AI 起草时会模仿你的语气和段落节奏。"
           action={<Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>粘贴第一篇样本</Button>} />
       ) : (
-        <ul className="divide-y divide-mist-100">
-          {list.map((s) => (
-            <li key={s.id} className="group flex items-center gap-3 px-5 py-3.5">
-              <FileText className="size-4 shrink-0 text-mist-400" />
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[14px] font-medium text-mist-800">{s.title}</div>
-                <div className="truncate text-xs text-mist-400">{s.char_count.toLocaleString()} 字 · {relTime(s.created_at)} · {s.content_md.slice(0, 60)}</div>
-              </div>
-              <div className="flex opacity-0 transition group-hover:opacity-100">
-                <IconButton label="编辑" onClick={() => setDialog({ editing: s })}><Pencil className="size-3.5" /></IconButton>
-                <IconButton label="删除" className="hover:text-danger" onClick={() => remove(s)}><Trash2 className="size-3.5" /></IconButton>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="p-[1px_20px_20px]">
+          <ul className="divide-y divide-mist-100">
+            {list.map((s) => (
+              <li key={s.id} className="group flex items-start gap-3 py-[13px] first:pt-[3px]">
+                <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-[var(--ops-subtle)] text-mist-400">
+                  <FileText className="size-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13.5px] font-[650] leading-[1.45] text-mist-800">{s.title}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mist-400">
+                    <span>{s.char_count.toLocaleString()} 字</span>
+                    <span>·</span>
+                    <span>{relTime(s.created_at)}</span>
+                    <span>·</span>
+                    <span>用于语气与结构参考</span>
+                  </div>
+                  <div className="mt-1 line-clamp-2 text-[12px] leading-[1.55] text-mist-500">{s.content_md}</div>
+                </div>
+                <div className="flex shrink-0 items-center gap-0.5 self-start opacity-[.68] transition group-hover:opacity-100">
+                  <IconButton label="编辑" onClick={() => setDialog({ editing: s })}><Pencil className="size-3.5" /></IconButton>
+                  <IconButton label="删除" className="hover:text-danger" onClick={() => remove(s)}><Trash2 className="size-3.5" /></IconButton>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {dialog && <SampleDialog accountId={account.id} editing={dialog.editing} onClose={() => setDialog(null)} />}
     </Card>
