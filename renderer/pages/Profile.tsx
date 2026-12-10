@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Brain, Check, FileText, Palette, Pencil, Plus, Sparkles, Trash2, Wand2, X } from 'lucide-react'
+import { AlertCircle, Brain, Check, FileText, Palette, Pencil, Plus, Sparkles, Trash2, Wand2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -294,8 +294,9 @@ function MemoryTab({ account }: { account: Account }) {
     { status: 'disabled', title: '已停用', desc: '' },
   ]
   return (
-    <Card>
-      <CardHeader title="AI 写作记忆" desc="记住你的偏好，让 AI 越用越懂你。每条记忆都要你确认后才生效，随时可以停用。"
+    <Card className="overflow-hidden border-0 shadow-card">
+      <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
+        title="AI 写作记忆" desc="记住你的偏好，让 AI 越用越懂你。每条记忆都要你确认后才生效，随时可以停用。"
         action={canWrite ? <>
           <Button size="sm" icon={<Brain className="size-3.5" />} onClick={distill}>从最近修改中提炼</Button>
           <Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => open(null)}>手动添加</Button>
@@ -304,23 +305,26 @@ function MemoryTab({ account }: { account: Account }) {
         <Empty icon={<Brain className="size-5" />} title="还没有记忆" desc="例如「不用感叹号」「结尾给一个可执行的小建议」。你在编辑器里反复使用的指令，也会被建议成记忆。"
           action={canWrite ? <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => open(null)}>写下第一条记忆</Button> : undefined} />
       ) : (
-        <div className="divide-y divide-mist-100">
+        <div className="p-[8px_20px_20px]">
           {groups.map((g) => {
             const items = list.filter((m) => m.status === g.status)
             if (items.length === 0) return null
             return (
-              <div key={g.status} className="px-5 py-4">
-                <div className="mb-2 flex items-baseline gap-2">
-                  <h4 className="text-[13.5px] font-semibold text-mist-800">{g.title}</h4>
-                  <span className="text-xs text-mist-400">{items.length}</span>
+              <div key={g.status} className="border-t border-mist-100 pt-[14px] first:border-t-0 first:pt-[2px]">
+                <div className="mb-[9px] flex flex-wrap items-baseline gap-[7px]">
+                  <h4 className="text-[13px] font-[650] text-mist-800">{g.title}</h4>
+                  <span className="text-[12px] text-mist-400">{items.length}</span>
                   {g.desc && <span className="text-[12px] text-mist-400">{g.desc}</span>}
                 </div>
                 <ul className="space-y-2">
                   {items.map((m) => (
-                    <li key={m.id} className={cn('flex items-start gap-3 rounded-lg border px-3 py-2.5', m.status === 'suggested' ? 'border-gamboge-200 bg-gamboge-50/40' : 'border-mist-100')}>
+                    <li key={m.id} className={cn('flex items-start gap-3 rounded-[11px] border px-3 py-[11px]',
+                      m.status === 'suggested' ? 'border-gamboge-200 bg-gamboge-50/40'
+                        : m.status === 'disabled' ? 'border-mist-100 bg-[color-mix(in_srgb,var(--ops-subtle)_35%,var(--ops-surface))]'
+                          : 'border-mist-100')}>
                       <div className="min-w-0 flex-1">
-                        <p className={cn('text-[13.5px] text-mist-800', m.status === 'disabled' && 'text-mist-400 line-through')}>{m.text}</p>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px] text-mist-400">
+                        <p className={cn('text-[13px] leading-[1.55] text-mist-800', m.status === 'disabled' && 'text-mist-400 line-through')}>{m.text}</p>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-[7px] gap-y-1 text-[12px] text-mist-400">
                           <Badge>{memoryKindLabel[m.kind]}</Badge>
                           <Badge>{memoryScopeLabel[m.scope]}</Badge>
                           <span>{memorySourceLabel[m.source] ?? m.source}</span>
@@ -331,9 +335,15 @@ function MemoryTab({ account }: { account: Account }) {
                           {m.use_count > 0 && <span>· 生成时已使用 {m.use_count} 次</span>}
                           <span>· {relTime(m.created_at)}</span>
                         </div>
+                        {m.status === 'suggested' && (
+                          <div className="mt-[7px] flex items-start gap-[7px] rounded-lg bg-[var(--ops-subtle)] px-[9px] py-[7px] text-[12px] leading-[1.5] text-mist-500">
+                            <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
+                            <span>确认前不会影响任何生成；忽略后可在「已停用」中重新启用。</span>
+                          </div>
+                        )}
                       </div>
                       {canWrite && (
-                        <div className="flex shrink-0 items-center gap-1">
+                        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
                           {m.status === 'suggested' && <Button size="sm" variant="human" icon={<Check className="size-3.5" />} onClick={() => setStatus(m, 'active')}>确认</Button>}
                           {m.status === 'active' && <Switch checked onChange={() => setStatus(m, 'disabled')} label="停用" />}
                           {m.status === 'disabled' && <Switch checked={false} onChange={() => setStatus(m, 'active')} label="启用" />}
