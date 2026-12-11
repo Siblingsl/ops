@@ -1,7 +1,47 @@
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { api, registerAccount } from './support'
+
+type Box = { x: number; y: number; width: number; height: number }
+
+async function expectBox(locator: Locator, label: string): Promise<Box> {
+  await expect(locator, `${label}可见`).toBeVisible()
+  const box = await locator.boundingBox()
+  expect(box, `${label}应有布局框`).not.toBeNull()
+  expect(box!.width, `${label}宽度`).toBeGreaterThan(0)
+  expect(box!.height, `${label}高度`).toBeGreaterThan(0)
+  return box!
+}
+
+function expectWithin(box: Box, container: Box, label: string) {
+  expect(box.x, `${label}左边界`).toBeGreaterThanOrEqual(container.x - 1)
+  expect(box.x + box.width, `${label}右边界`).toBeLessThanOrEqual(container.x + container.width + 1)
+}
+
+function expectNoOverlap(left: Box, right: Box, label: string) {
+  expect(left.x + left.width, `${label}水平不重叠`).toBeLessThanOrEqual(right.x + 1)
+  const overlap = Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y)
+  expect(overlap, `${label}同排`).toBeGreaterThan(0)
+}
+
+async function expectBefore(first: Locator, second: Locator, label: string) {
+  const firstHandle = await first.elementHandle()
+  const secondHandle = await second.elementHandle()
+  expect(firstHandle, `${label}第一个节点`).not.toBeNull()
+  expect(secondHandle, `${label}第二个节点`).not.toBeNull()
+  const before = await firstHandle!.evaluate((element, other) => Boolean(element.compareDocumentPosition(other as Element) & 4), secondHandle!)
+  expect(before, label).toBe(true)
+  await firstHandle!.dispose()
+  await secondHandle!.dispose()
+}
+
+async function settleLayout(page: Page) {
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+}
+
+async function expectNoHorizontalOverflow(page: Page, label: string) {
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: `${label}横向溢出` }).toBeLessThanOrEqual(0)
+}
 
 test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', async ({ page }) => {
   // 本用例验证D-119旧布局回退；D-152新布局由agent-workbench.spec.ts验收。
@@ -80,69 +120,91 @@ test('关闭workbench_ui时Electron保留原型布局与会话聊天操作', asy
   await page.reload()
   await expect(page.getByRole('textbox', { name: '对话标题' })).toHaveValue('本周选题与写作安排')
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.assistant-invite [data-nav="agent"]').click()
-  await expect(prototype.locator('.creative-agent-layout')).toBeVisible()
-  await prototype.waitForTimeout(250)
-  const productTargets = [
-    page.locator('.desktop-agent-list'), page.locator('.desktop-agent-workspace'), page.locator('.desktop-agent-list input'),
-    page.locator('.desktop-agent-workspace > section'), page.locator('.desktop-agent-workspace > section > div.relative.flex > div.scrollbar-thin'),
-    page.locator('.desktop-agent-message-column'), page.locator('.desktop-agent-compose'), page.locator('.desktop-agent-compose textarea'),
-    page.locator('.desktop-agent-chat-heading input'), page.locator('.desktop-agent-private-tag'),
-  ]
-  const expectedTargets = [
-    prototype.locator('.agent-conversations'), prototype.locator('.creative-agent-layout'), prototype.locator('.agent-conversations input'),
-    prototype.locator('.agent-shell'), prototype.locator('.chat-stream'), prototype.locator('.chat-inner'),
-    prototype.locator('.compose-box'), prototype.locator('.compose-box textarea'),
-    prototype.locator('.chat-header .meta strong'), prototype.locator('.chat-header .meta .tag'),
-  ]
-  const selectors = ['会话列表', '智能体页面框架', '会话搜索框', '聊天区', '消息滚动区', '消息内容列', '消息输入框容器', '消息输入框', '对话标题', '私密标记']
   const attachmentLimitNote = page.getByText('PDF / DOCX / CSV ≤20MB；文档≤100页，CSV≤10000行×100列。DOCX分页不可验证时请转PDF。', { exact: true })
   await expect(attachmentLimitNote).toBeVisible()
-  const attachmentLimitNoteHeight = await attachmentLimitNote.evaluate((element) => element.getBoundingClientRect().height + parseFloat(getComputedStyle(element).marginBottom))
-  const metrics = await Promise.all(selectors.map(async (selector, index) => {
-    const rect = (element: Element) => {
-      const { x, y, width, height } = element.getBoundingClientRect()
-      return { x, y, width, height }
-    }
-    return { selector, actual: await productTargets[index].evaluate(rect), expected: await expectedTargets[index].evaluate(rect) }
-  }))
-  console.log('Agent layout comparison', JSON.stringify(metrics))
-  // 桌面壳改为 64px 图标侧栏并移除 60px 业务顶栏；静态原型仍保留旧外壳。
-  // 下方仅补偿外壳造成的几何变化，继续比较会话列表、聊天区与输入框自身布局。
-  const shellAdjustments: Record<number, { x: number; y: number; width: number; height: number }> = {
-    0: { x: -24, y: -60, width: 0, height: 47 },
-    1: { x: -24, y: -60, width: 24, height: 48 },
-    2: { x: -24, y: -60, width: 0, height: 0 },
-    3: { x: -24, y: -60, width: 24, height: 47 },
-    4: { x: -24, y: -60, width: 24, height: 47.5 },
-    6: { x: -12, y: -12.5, width: 0, height: 0 },
-    7: { x: -12, y: -12.5, width: 0, height: 0 },
-    8: { x: -24, y: -60, width: 0, height: 0 },
-    9: { x: -24, y: -60, width: 0, height: 0 },
+
+  // Studio v7 实时不变量：不再以旧 desktop-creative 原型为几何真值。
+  const workspace = page.locator('.desktop-agent-workspace')
+  const chat = workspace.locator(':scope > section')
+  const header = workspace.locator('.desktop-agent-chat-header')
+  const stream = workspace.locator('.desktop-agent-chat-stream')
+  const messageColumn = workspace.locator('.desktop-agent-message-column').first()
+  const composer = workspace.locator('.desktop-agent-compose')
+  const composerInput = composer.locator('textarea')
+  const layoutTitle = page.getByRole('textbox', { name: '对话标题' })
+  const privateTag = workspace.locator('.desktop-agent-private-tag')
+  const listSearch = list.getByRole('textbox', { name: '搜索对话' })
+
+  const viewport1440 = { x: 0, y: 0, width: 1440, height: 900 }
+  const workspaceBox = await expectBox(workspace, '智能体页面框架')
+  expectWithin(workspaceBox, viewport1440, '智能体页面框架')
+  const listBox = await expectBox(list, '会话列表')
+  const chatBox = await expectBox(chat, '聊天区')
+  expect(listBox.x + listBox.width, '会话列表与聊天区不重叠').toBeLessThanOrEqual(chatBox.x + 1)
+  expect(chatBox.width, '聊天区应为主栏').toBeGreaterThan(listBox.width)
+  expect(Math.abs(listBox.y - chatBox.y), '会话列表与聊天区同顶').toBeLessThanOrEqual(1)
+  expect(Math.abs(listBox.height - chatBox.height), '会话列表与聊天区同高').toBeLessThanOrEqual(1)
+  expectNoOverlap(listBox, chatBox, '会话列表/聊天区')
+
+  const innerSections: Array<[string, Locator]> = [
+    ['会话搜索框', listSearch],
+    ['聊天头部', header],
+    ['消息滚动区', stream],
+    ['消息内容列', messageColumn],
+    ['消息输入框容器', composer],
+    ['消息输入框', composerInput],
+    ['对话标题', layoutTitle],
+    ['私密标记', privateTag],
+  ]
+  for (const [label, locator] of innerSections) {
+    const box = await expectBox(locator, label)
+    expectWithin(box, workspaceBox, label)
   }
-  for (const index of [0, 1, 2, 3, 4, 6, 7, 8, 9]) {
-    const { selector, actual, expected } = metrics[index]
-    const adjustment = shellAdjustments[index]
-    const tolerance = index === 4 ? 3 : 2
-    // Studio v7 输入台上方提示区比静态原型高约 20px，只影响消息滚动区可用高度。
-    const heightTolerance = index === 4 ? 24 : tolerance
-    // 提示区把输入台整体下移（原型无该提示块），输入台自身内部间距仍按原型校验。
-    const yTolerance = index === 6 || index === 7 ? 26 : tolerance
-    // Studio v7 私密标记内边距加宽，标签自身宽高按新规格放宽。
-    const widthTolerance = index === 9 ? 12 : tolerance
-    const tagHeightTolerance = index === 9 ? 4 : heightTolerance
-    // AW11 的附件限制提示占用消息区高度；静态原型不包含该新增提示。
-    const expectedHeight = (index === 4 ? expected.height - attachmentLimitNoteHeight : expected.height) + adjustment.height
-    expect(Math.abs(actual.x - (expected.x + adjustment.x)), `${selector} 水平位置`).toBeLessThanOrEqual(tolerance)
-    expect(Math.abs(actual.y - (expected.y + adjustment.y)), `${selector} 垂直位置`).toBeLessThanOrEqual(yTolerance)
-    expect(Math.abs(actual.width - (expected.width + adjustment.width)), `${selector} 宽度`).toBeLessThanOrEqual(widthTolerance)
-    expect(Math.abs(actual.height - expectedHeight), `${selector} 高度`).toBeLessThanOrEqual(tagHeightTolerance)
+
+  const headerBox = await expectBox(header, '聊天头部')
+  const streamBox = await expectBox(stream, '消息滚动区')
+  const composerBox = await expectBox(composer, '消息输入框容器')
+  const messageBox = await expectBox(messageColumn, '消息内容列')
+  const inputBox = await expectBox(composerInput, '消息输入框')
+  const titleBox = await expectBox(layoutTitle, '对话标题')
+  const privateTagBox = await expectBox(privateTag, '私密标记')
+  expect(headerBox.y + headerBox.height, '聊天头部在消息流上方').toBeLessThanOrEqual(streamBox.y + 1)
+  expect(streamBox.y + streamBox.height, '消息流在输入台上方').toBeLessThanOrEqual(composerBox.y + 1)
+  expectWithin(messageBox, streamBox, '消息内容列')
+  expectWithin(inputBox, composerBox, '消息输入框')
+  expectWithin(titleBox, headerBox, '对话标题')
+  expectWithin(privateTagBox, headerBox, '私密标记')
+  expect(titleBox.x + titleBox.width, '标题在私密标记左侧').toBeLessThanOrEqual(privateTagBox.x + 1)
+  await expectBefore(list, chat, '会话列表位于聊天区之前')
+  await expectBefore(header, stream, '聊天头部位于消息流之前')
+  await expectBefore(stream, composer, '消息流位于输入台之前')
+  await expectBefore(layoutTitle, privateTag, '对话标题位于私密标记之前')
+
+  async function expectAgentNarrowLayout(width: number, height: number) {
+    await page.setViewportSize({ width, height })
+    await settleLayout(page)
+    await expectNoHorizontalOverflow(page, `智能体 ${width}px`)
+    const viewport = { x: 0, y: 0, width, height }
+    const narrowWorkspace = await expectBox(workspace, `智能体页面框架 ${width}px`)
+    const narrowList = await expectBox(list, `会话列表 ${width}px`)
+    const narrowChat = await expectBox(chat, `聊天区 ${width}px`)
+    expectWithin(narrowWorkspace, viewport, `智能体页面框架 ${width}px`)
+    expectWithin(narrowList, narrowWorkspace, `会话列表 ${width}px`)
+    expectWithin(narrowChat, narrowWorkspace, `聊天区 ${width}px`)
+    expect(narrowList.x + narrowList.width, `会话列表与聊天区不重叠 ${width}px`).toBeLessThanOrEqual(narrowChat.x + 1)
+    expect(narrowChat.width, `聊天区应为主栏 ${width}px`).toBeGreaterThan(narrowList.width)
+    expectNoOverlap(narrowList, narrowChat, `会话列表/聊天区 ${width}px`)
+    await expect(header).toBeVisible()
+    await expect(composer).toBeVisible()
+    await expect(composerInput).toBeVisible()
   }
+
+  await expectAgentNarrowLayout(960, 640)
+  await expectAgentNarrowLayout(1024, 768)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await settleLayout(page)
+
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-layout-prototype.png') })
 
   await card.scrollIntoViewIfNeeded()
   await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/agent-action-card-after.png') })

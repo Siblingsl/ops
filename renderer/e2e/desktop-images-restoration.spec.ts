@@ -1,7 +1,51 @@
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { expect, test } from '@playwright/test'
-import { alignPrototypeToDesktopShell, api, registerAccount } from './support'
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { api, registerAccount } from './support'
+
+type Box = { x: number; y: number; width: number; height: number }
+
+async function expectBox(locator: Locator, label: string): Promise<Box> {
+  await expect(locator, `${label}可见`).toBeVisible()
+  const box = await locator.boundingBox()
+  expect(box, `${label}应有布局框`).not.toBeNull()
+  expect(box!.width, `${label}宽度`).toBeGreaterThan(0)
+  expect(box!.height, `${label}高度`).toBeGreaterThan(0)
+  return box!
+}
+
+function expectWithin(box: Box, container: Box, label: string) {
+  expect(box.x, `${label}左边界`).toBeGreaterThanOrEqual(container.x - 1)
+  expect(box.x + box.width, `${label}右边界`).toBeLessThanOrEqual(container.x + container.width + 1)
+}
+
+function expectNoOverlap(left: Box, right: Box, label: string) {
+  expect(left.x + left.width, `${label}水平不重叠`).toBeLessThanOrEqual(right.x + 1)
+  const overlap = Math.min(left.y + left.height, right.y + right.height) - Math.max(left.y, right.y)
+  expect(overlap, `${label}同排`).toBeGreaterThan(0)
+}
+
+async function expectBefore(first: Locator, second: Locator, label: string) {
+  const firstHandle = await first.elementHandle()
+  const secondHandle = await second.elementHandle()
+  expect(firstHandle, `${label}第一个节点`).not.toBeNull()
+  expect(secondHandle, `${label}第二个节点`).not.toBeNull()
+  const before = await firstHandle!.evaluate((element, other) => Boolean(element.compareDocumentPosition(other as Element) & 4), secondHandle!)
+  expect(before, label).toBe(true)
+  await firstHandle!.dispose()
+  await secondHandle!.dispose()
+}
+
+async function settleLayout(page: Page) {
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+}
+
+async function expectNoHorizontalOverflow(page: Page, label: string) {
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: `${label}横向溢出` }).toBeLessThanOrEqual(0)
+}
+
+async function gridColumnCount(locator: Locator): Promise<number> {
+  return locator.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length)
+}
 
 test('Electron 图片库按原型布局并逐项点击筛选与详情操作', async ({ page }) => {
   const account = await registerAccount(page)
@@ -64,46 +108,108 @@ test('Electron 图片库按原型布局并逐项点击筛选与详情操作', as
   await page.goto('/images')
   await expect(page.getByTestId('desktop-image-grid')).toBeVisible()
 
-  const prototype = await page.context().newPage()
-  await prototype.setViewportSize({ width: 1440, height: 900 })
-  await prototype.goto(pathToFileURL(resolve(process.cwd(), '../docs/design/desktop-creative/prototype/index.html')).href)
-  await prototype.locator('.sidebar-main [data-nav="images"]').click()
-  await expect(prototype.locator('.image-grid')).toBeVisible()
-  await alignPrototypeToDesktopShell(prototype)
+  // Studio v7 实时不变量：关键分区、分栏顺序与窄窗零溢出直接对生产页面校验。
+  const frame = page.getByTestId('desktop-page-frame')
+  const heading = page.getByRole('heading', { name: '图片库', exact: true })
+  const desc = page.getByText('当前工作区的图片，打开详情即可查看来源、替代文字与复用位置。', { exact: true })
+  const toolbar = page.locator('.desktop-image-toolbar')
+  const searchRegion = page.locator('.desktop-image-search')
+  const searchInput = page.getByTestId('desktop-image-search')
+  const workSelect = page.getByLabel('按作品筛选')
+  const grid = page.getByTestId('desktop-image-grid')
+  const firstCard = grid.locator('> button').first()
+  const firstImage = firstCard.locator('img')
+  const firstCaption = firstCard.locator('> div')
 
-  const productSelectors = [
-    '.desktop-page-frame h1', '.desktop-page-frame > div:first-child p', '.desktop-image-toolbar',
-    '.desktop-image-search', '.desktop-image-search input', '.desktop-image-work-select', '.desktop-image-grid',
-    '.desktop-image-grid > button:first-child img', '.desktop-image-grid > button:first-child > div',
+  const viewport1440 = { x: 0, y: 0, width: 1440, height: 900 }
+  const frameBox = await expectBox(frame, '图片库页面框架')
+  expectWithin(frameBox, viewport1440, '图片库页面框架')
+  const sections: Array<[string, Locator]> = [
+    ['页面标题', heading],
+    ['页面说明', desc],
+    ['图片工具栏', toolbar],
+    ['搜索框', searchRegion],
+    ['搜索输入', searchInput],
+    ['作品筛选', workSelect],
+    ['图片网格', grid],
+    ['首图', firstImage],
+    ['首图说明', firstCaption],
   ]
-  const prototypeSelectors = ['.page-top h1', '.page-top p', '.filters', '.filters > .input-wrap', '.filters > .input-wrap input', '.filters > select', '.image-grid', '.image-grid > button:first-child .image-art', '.image-grid > button:first-child .caption']
-  const metrics = await Promise.all(productSelectors.map(async (selector, index) => {
-    const rect = (element: Element) => {
-      const { x, y, width, height } = element.getBoundingClientRect()
-      return { x, y, width, height }
-    }
-    const actual = await page.locator(selector).evaluate(rect)
-    const expected = await prototype.locator(prototypeSelectors[index]).evaluate(rect)
-    return { selector, actual, expected }
-  }))
-  console.log('Images layout comparison', JSON.stringify(metrics))
-  const toolbarStyle = await page.locator('.desktop-image-toolbar').evaluate((element) => {
+  for (const [label, locator] of sections) {
+    const box = await expectBox(locator, label)
+    expectWithin(box, frameBox, label)
+  }
+
+  const headingBox = await expectBox(heading, '页面标题')
+  const descBox = await expectBox(desc, '页面说明')
+  const toolbarBox = await expectBox(toolbar, '图片工具栏')
+  const searchBox = await expectBox(searchRegion, '搜索框')
+  const searchInputBox = await expectBox(searchInput, '搜索输入')
+  const workSelectBox = await expectBox(workSelect, '作品筛选')
+  const gridBox = await expectBox(grid, '图片网格')
+  const cardBox = await expectBox(firstCard, '首图卡片')
+  const imageBox = await expectBox(firstImage, '首图')
+  const captionBox = await expectBox(firstCaption, '首图说明')
+  expect(Math.abs(headingBox.x - descBox.x), '标题与说明左对齐').toBeLessThanOrEqual(1)
+  expect(headingBox.y + headingBox.height, '标题在说明上方').toBeLessThanOrEqual(descBox.y + 1)
+  expect(descBox.y + descBox.height, '说明在工具栏上方').toBeLessThanOrEqual(toolbarBox.y + 1)
+  expect(Math.abs(toolbarBox.x - gridBox.x), '工具栏与网格左对齐').toBeLessThanOrEqual(1)
+  expect(Math.abs(toolbarBox.width - gridBox.width), '工具栏与网格同宽').toBeLessThanOrEqual(1)
+  expect(toolbarBox.y + toolbarBox.height, '工具栏在网格上方').toBeLessThanOrEqual(gridBox.y + 1)
+  expectWithin(searchInputBox, searchBox, '搜索输入')
+  expect(searchBox.x + searchBox.width, '搜索框在作品筛选左侧').toBeLessThanOrEqual(workSelectBox.x + 1)
+  expectNoOverlap(searchBox, workSelectBox, '搜索框/作品筛选')
+  expect(Math.abs(imageBox.width - cardBox.width), '首图铺满卡片内容区').toBeLessThanOrEqual(2)
+  expect(Math.abs(captionBox.width - cardBox.width), '首图说明铺满卡片内容区').toBeLessThanOrEqual(2)
+  expect(Math.abs(imageBox.width - captionBox.width), '首图与说明同宽').toBeLessThanOrEqual(1)
+  expect(imageBox.y + imageBox.height, '首图说明在图下方').toBeLessThanOrEqual(captionBox.y + 1)
+  expectWithin(cardBox, gridBox, '首图卡片')
+  await expectBefore(heading, desc, '标题位于说明之前')
+  await expectBefore(desc, toolbar, '说明位于工具栏之前')
+  await expectBefore(toolbar, grid, '工具栏位于图片网格之前')
+  await expectBefore(grid, firstCard, '网格位于首图卡片之前')
+  await expectBefore(firstImage, firstCaption, '首图位于说明之前')
+  expect(await gridColumnCount(grid), '1440px 图片网格为四列').toBe(4)
+
+  const toolbarStyle = await toolbar.evaluate((element) => {
     const style = getComputedStyle(element)
     return { background: style.backgroundColor, border: style.borderTopWidth, radius: style.borderRadius, shadow: style.boxShadow }
   })
-  expect(toolbarStyle).toEqual({ background: 'rgba(0, 0, 0, 0)', border: '0px', radius: '0px', shadow: 'none' })
-  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/images-layout-after.png') })
-  await prototype.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/images-layout-prototype.png') })
-  // 容差 2px 是给两套渲染的亚像素差异留的余量。但 getBoundingClientRect 的返回值
-  // 本身是 1/64px 精度的浮点数，差值会落在 2.0000152 这种刚好越界的位置上，把余量吃光。
-  // 比较前把差值收敛到 0.01px：容差意图不变，也不再受浮点噪声影响。
-  const deviation = (actual: number, expected: number) => Math.round(Math.abs(actual - expected) * 100) / 100
-  for (const { selector, actual, expected } of metrics) {
-    expect(deviation(actual.x, expected.x), `${selector} horizontal position`).toBeLessThanOrEqual(2)
-    expect(deviation(actual.y, expected.y), `${selector} vertical position`).toBeLessThanOrEqual(2)
-    expect(deviation(actual.width, expected.width), `${selector} width`).toBeLessThanOrEqual(2)
-    expect(deviation(actual.height, expected.height), `${selector} height`).toBeLessThanOrEqual(2)
+  // Studio v7 的生产基准：图片工具栏贴页面，不再是一张独立卡片。
+  expect(toolbarStyle.border, '工具栏无边框').toBe('0px')
+  expect(toolbarStyle.radius, '工具栏无卡片圆角').toBe('0px')
+  expect(toolbarStyle.shadow, '工具栏无卡片阴影').toBe('none')
+  expect(['rgba(0, 0, 0, 0)', 'transparent'], '工具栏不另铺底色').toContain(toolbarStyle.background)
+
+  async function expectImagesNarrowLayout(width: number, height: number, expectedColumns: number) {
+    await page.setViewportSize({ width, height })
+    await settleLayout(page)
+    await expectNoHorizontalOverflow(page, `图片库 ${width}px`)
+    const viewport = { x: 0, y: 0, width, height }
+    const narrowFrame = await expectBox(frame, `图片库页面框架 ${width}px`)
+    expectWithin(narrowFrame, viewport, `图片库页面框架 ${width}px`)
+    const narrowHeading = await expectBox(heading, `页面标题 ${width}px`)
+    const narrowToolbar = await expectBox(toolbar, `图片工具栏 ${width}px`)
+    const narrowSearch = await expectBox(searchRegion, `搜索框 ${width}px`)
+    const narrowSelect = await expectBox(workSelect, `作品筛选 ${width}px`)
+    const narrowGrid = await expectBox(grid, `图片网格 ${width}px`)
+    const narrowCard = await expectBox(firstCard, `首图卡片 ${width}px`)
+    expectWithin(narrowHeading, narrowFrame, `页面标题 ${width}px`)
+    expectWithin(narrowToolbar, narrowFrame, `图片工具栏 ${width}px`)
+    expectWithin(narrowGrid, narrowFrame, `图片网格 ${width}px`)
+    expect(narrowToolbar.y + narrowToolbar.height, `工具栏在网格上方 ${width}px`).toBeLessThanOrEqual(narrowGrid.y + 1)
+    expect(narrowSearch.x + narrowSearch.width, `搜索框在作品筛选左侧 ${width}px`).toBeLessThanOrEqual(narrowSelect.x + 1)
+    expectNoOverlap(narrowSearch, narrowSelect, `搜索框/作品筛选 ${width}px`)
+    expect(await gridColumnCount(grid), `${width}px 图片网格列数`).toBe(expectedColumns)
+    expectWithin(narrowCard, narrowGrid, `首图卡片 ${width}px`)
   }
+
+  await expectImagesNarrowLayout(960, 640, 3)
+  await expectImagesNarrowLayout(1024, 768, 3)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await settleLayout(page)
+
+  await page.screenshot({ path: resolve(process.cwd(), '../output/playwright/desktop-creative/qa-2026-10-17/screenshots/images-layout-after.png') })
   await expect(page.locator('.desktop-image-grid > button')).toHaveCount(8)
   await expect(page.getByLabel('按账号筛选')).toHaveCount(0)
   await expect(page.getByLabel('按来源筛选')).toHaveCount(0)
@@ -130,5 +236,4 @@ test('Electron 图片库按原型布局并逐项点击筛选与详情操作', as
   await dialog.getByRole('link', { name: '打开所在作品' }).click()
   await expect(page).toHaveURL(new RegExp(`/works/${works[0].id}$`))
   await expect(page.getByTestId('desktop-editor-layout')).toBeVisible()
-  await prototype.close()
 })
