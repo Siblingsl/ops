@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useId } from 'react'
+import { Wrench } from 'lucide-react'
 import { desktopSettingsLabel, settingsEntries, settingsEntryFor, settingsGroupOf, type SettingsEntry } from './settings-registry'
 
 export { currentAccountSettingsPath } from './settings-registry'
@@ -9,9 +10,22 @@ export { settingsGroupOf }
 /** 桌面设置窗的条目清单 = 同一事实源（GL-02），仅此处按桌面呈现取别名并隐藏 Web 专属页与 D-224 软冻结项。 */
 export const desktopSettingsEntries = settingsEntries.filter((entry) => !entry.desktopHidden && !entry.frozenHidden)
 
+/** 数据与工具目录：不进入 28 项注册表/左导航，只作为设置窗标题区入口的目录页。 */
+export const DESKTOP_TOOL_CATALOG_PATH = '/settings/tools'
+const toolCatalogEntry: SettingsEntry = {
+  path: DESKTOP_TOOL_CATALOG_PATH,
+  label: '工具目录',
+  desktopLabel: '工具目录',
+  group: '高级与诊断',
+  scope: '工作区',
+  icon: Wrench,
+  keywords: '数据与工具 工具目录 导出 用量 质量 日志 回收站 系统管理 热点采集',
+}
+
 // D-224 软冻结：desktopSettingsPanel 保持原样，不加 frozenHidden 判断。
 // 冻结项只从导航列表与搜索里消失，紧急排障仍可用深链直达（/settings/desktop-ai、/settings/mail 的路由挂在 DesktopSettingsContent）。
 export function desktopSettingsPanel(pathname: string) {
+  if (pathname.replace(/\/$/, '') === DESKTOP_TOOL_CATALOG_PATH) return toolCatalogEntry
   const entry = settingsEntryFor(pathname)
   return entry?.tool || entry?.desktopHidden ? undefined : entry
 }

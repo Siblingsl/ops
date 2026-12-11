@@ -127,3 +127,79 @@
   .desktop-settings-body { padding: 0 16px 18px; }
   .desktop-settings-footer { padding: 9px 16px; }
 }
+
+.desktop-settings-heading-actions { display: flex; align-items: center; gap: 6px; }
+.desktop-settings-heading .desktop-settings-tools-entry {
+  width: auto;
+  height: 30px;
+  gap: 4px;
+  padding: 0 9px;
+  border: 1px solid var(--ops-border);
+  border-radius: 7px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+.desktop-settings-heading .desktop-settings-tools-entry:hover { background: var(--ops-subtle); color: var(--ops-text); }
+.desktop-settings-heading .desktop-settings-tools-entry svg { width: 13px; height: 13px; }
+.desktop-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.desktop-tool-card {
+  min-width: 0;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-surface);
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+.desktop-tool-card:hover { border-color: var(--ops-accent); box-shadow: 0 6px 16px -12px rgb(15 23 42 / 0.28); transform: translateY(-1px); }
+.desktop-tool-card:focus-visible { outline: 2px solid var(--ops-accent); outline-offset: 2px; }
+.desktop-tool-card-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent);
+}
+.desktop-tool-card-icon svg { width: 15px; height: 15px; }
+.desktop-retained-card {
+  min-width: 0;
+  border: 1px solid var(--ops-border);
+  border-radius: 9px;
+  background: var(--ops-subtle);
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.desktop-retained-card:hover { border-color: var(--ops-accent); background: var(--ops-surface); }
+.desktop-retained-card:focus-visible { outline: 2px solid var(--ops-accent); outline-offset: 2px; }
+@container desktop-settings (max-width: 640px) {
+  .desktop-tool-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.settings-export-layout {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+.settings-export-layout > * { min-width: 0; }
+@media (max-width: 1280px) {
+  .settings-export-layout { grid-template-columns: minmax(0, 1fr) 318px; }
+}
+@media (max-width: 1040px) {
+  .settings-export-layout { grid-template-columns: minmax(0, 1fr); }
+}

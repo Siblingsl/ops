@@ -19,6 +19,7 @@ const HotSources = lazy(() => import('@/pages/settings/Crawl').then((module) => 
 const Feishu = lazy(() => import('@/pages/settings/Feishu'))
 const JobRuns = lazy(() => import('@/pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('@/pages/settings/ParserDiagnostics'))
+const DataTools = lazy(() => import('@/pages/settings/DataTools'))
 
 export default function DesktopSettingsContent({ location }: { location: Location }) {
   return <Suspense fallback={<PageLoading />}><Routes location={location}>
@@ -40,6 +41,7 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
       <Route path="feishu" element={<Feishu />} />
       <Route path="job-runs" element={<JobRuns />} />
       <Route path="parser-diagnostics" element={<ParserDiagnostics />} />
+      <Route path="tools" element={<DataTools />} />
       <Route path="budget" element={<BudgetSettings />} />
       <Route path="desktop-ai" element={<DesktopPolicy />} />
       <Route path="local/connection" element={<LocalSettingsFallback panel="connection" />} />

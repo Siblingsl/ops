@@ -511,6 +511,7 @@ const Skills = lazy(() => import('./pages/settings/Skills'))
 const Feishu = lazy(() => import('./pages/settings/Feishu'))
 const JobRuns = lazy(() => import('./pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('./pages/settings/ParserDiagnostics'))
+const DataTools = lazy(() => import('./pages/settings/DataTools'))
 const WorkLayout = lazy(() => import('./pages/work/WorkLayout'))
 const WorkOverview = lazy(() => import('./pages/work/WorkOverview'))
 const Editor = lazy(() => import('./pages/work/Editor'))
@@ -680,6 +681,7 @@ function Authed() {
           <Route path="feishu" element={<S><Feishu /></S>} />
           <Route path="job-runs" element={<S><JobRuns /></S>} />
           <Route path="parser-diagnostics" element={<S><ParserDiagnostics /></S>} />
+          <Route path="tools" element={<S><DataTools /></S>} />
           <Route path="desktop-ai" element={<S><DesktopPolicy /></S>} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

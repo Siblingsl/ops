@@ -1,11 +1,11 @@
-import { ArrowUpRight, ChevronDown, ChevronRight, Search, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronRight, Search, Wrench, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Routes, useLocation, useNavigate, type Location } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm } from '@/components/dialog'
 import { ErrorBoundary } from '@/components/error-boundary'
-import { currentAccountSettingsPath, DESKTOP_ACCOUNT_CREATE_READY, DESKTOP_ACCOUNT_CREATE_REQUEST, DESKTOP_ACCOUNT_SWITCHER_FROM_SETTINGS_REQUEST, DESKTOP_ACCOUNT_SWITCHER_READY, DESKTOP_ACCOUNT_SWITCHER_REQUEST, DESKTOP_LEAVE_GUARD_RELEASE, DESKTOP_LEAVE_GUARD_REQUEST, DESKTOP_LOCAL_SETTINGS_REQUEST, DesktopSettingsContext, desktopSettingsEntries, desktopSettingsEntryLabel, desktopSettingsPanel, requestDesktopLeaveGuard, settingsGroupOf, ADVANCED_SETTINGS_GROUP, SETTINGS_GROUP_ORDER, type SettingsGroupName } from '@/lib/desktop-settings'
+import { currentAccountSettingsPath, DESKTOP_ACCOUNT_CREATE_READY, DESKTOP_ACCOUNT_CREATE_REQUEST, DESKTOP_ACCOUNT_SWITCHER_FROM_SETTINGS_REQUEST, DESKTOP_ACCOUNT_SWITCHER_READY, DESKTOP_ACCOUNT_SWITCHER_REQUEST, DESKTOP_LEAVE_GUARD_RELEASE, DESKTOP_LEAVE_GUARD_REQUEST, DESKTOP_LOCAL_SETTINGS_REQUEST, DESKTOP_TOOL_CATALOG_PATH, DesktopSettingsContext, desktopSettingsEntries, desktopSettingsEntryLabel, desktopSettingsPanel, requestDesktopLeaveGuard, settingsGroupOf, ADVANCED_SETTINGS_GROUP, SETTINGS_GROUP_ORDER, type SettingsGroupName } from '@/lib/desktop-settings'
 import { isElectronDesktop } from '@/lib/desktop-presentation.js'
 import { hasDesktopBridgeMethod, isDesktopBridgeAvailable, setDesktopLocalSettingsPanel, subscribeDesktopLocalSettingsState, subscribeDesktopOpenSettings } from '@/lib/platform-bridge'
 import { rememberAccount, useCurrentAccountSelection, useMe } from '@/lib/session'
@@ -389,7 +389,10 @@ function SettingsWindow({ path, onClose, dirty, children }: { path: string; onCl
             <small>工作区 · {me?.workspace.name ?? ''}</small>
           </> : <span>{entry.scope === '工作区' ? `工作区 · ${me?.workspace.name ?? ''}` : entry.scope === '个人' ? '仅影响你的账号' : entry.scope === '此电脑' ? '仅在此电脑生效' : '服务信息'}</span>}
           <h1 id="desktop-settings-title">{desktopSettingsEntryLabel(entry)}</h1>
-        </div><button type="button" aria-label="关闭设置" onClick={onClose}><X /></button></header>
+        </div><div className="desktop-settings-heading-actions">
+          {path.replace(/\/$/, '') !== DESKTOP_TOOL_CATALOG_PATH && <button type="button" className="desktop-settings-tools-entry" onClick={() => navigate(DESKTOP_TOOL_CATALOG_PATH)} title="打开工具目录"><Wrench aria-hidden="true" />工具目录</button>}
+          <button type="button" aria-label="关闭设置" onClick={onClose}><X /></button>
+        </div></header>
         <div className="desktop-settings-body" key={path}>{children}</div>
         <footer className="desktop-settings-footer">{dirty ? '有未保存的修改' : '配置按各项说明保存；独立工具在主窗口打开'}</footer>
       </section>
