@@ -6,6 +6,66 @@ import { basename, join, resolve, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { deflateRawSync } from 'node:zlib'
 
+// Windows Electron 的原生文件对话框不会进入 Playwright 的 filechooser 事件，click 会一直挂起。
+// 测试侧只接管 input.click()：保留「添加入口 → 隐藏 input」的真实接线断言，再用 setInputFiles
+// 注入同一批文件，后续上传、解析回执和原生保存断言都不变。
+async function installElectronFileInputStub(page: Page) {
+  if (page.context().browser()) return
+  await page.addInitScript(() => {
+    const nativeClick = HTMLInputElement.prototype.click
+    HTMLInputElement.prototype.click = function () {
+      if (this instanceof HTMLInputElement && this.type === 'file') {
+        const state = window as unknown as { __opsFileInputClicks?: number }
+        state.__opsFileInputClicks = (state.__opsFileInputClicks ?? 0) + 1
+        return
+      }
+      return nativeClick.call(this)
+    }
+  })
+}
+
+function nextFileChooser(page: Page) {
+  if (page.context().browser()) return page.waitForEvent('filechooser')
+  return {
+    setFiles: async (files: Parameters<Page['setInputFiles']>[0]) => {
+      const clicks = await page.evaluate(() => (window as unknown as { __opsFileInputClicks?: number }).__opsFileInputClicks ?? 0)
+      expect(clicks, '「添加附件」应触发隐藏 file input').toBeGreaterThan(0)
+      await page.locator('input[type="file"]').first().setInputFiles(files)
+    },
+  }
+}
+
+async function openAddMenu(page: Page) {
+  const trigger = page.getByTestId('desktop-agent-add-menu-trigger')
+  if (await trigger.count()) {
+    await trigger.click()
+    await expect(page.getByTestId('desktop-agent-add-menu-list')).toBeVisible()
+    return
+  }
+  await page.getByRole('button', { name: '添加', exact: true }).click()
+}
+
+async function openAttachmentPicker(page: Page) {
+  if (!page.context().browser()) await page.evaluate(() => { (window as unknown as { __opsFileInputClicks?: number }).__opsFileInputClicks = 0 })
+  const direct = page.getByRole('button', { name: '添加附件', exact: true })
+  if (await direct.count()) {
+    await direct.click()
+    return
+  }
+  await openAddMenu(page)
+  await page.getByRole('menuitem', { name: /上传附件/ }).click()
+}
+
+async function openComposerAction(page: Page, label: string) {
+  const direct = page.getByRole('button', { name: label, exact: true })
+  if (await direct.count()) {
+    await direct.click()
+    return
+  }
+  await openAddMenu(page)
+  await page.getByTestId('desktop-agent-add-menu-list').getByRole('menuitem').filter({ hasText: label }).click()
+}
+
 async function api(page: Page, method: string, path: string, body?: unknown) {
   return page.evaluate(async ({ method, path, body }) => {
     const me = await (await fetch('/api/v1/auth/me')).json()
@@ -329,7 +389,9 @@ function docxLargePageDocumentFixture(expandedDocumentBytes: number, pages: numb
 }
 
 async function prepare(page: Page, baseURL: string) {
-  await page.goto(baseURL + '/register')
+  await installElectronFileInputStub(page)
+  // Windows Electron 首窗在 Vite 首次编译时偶发 load 事件被后续导航打断；等 DOM 就绪即可开始注册。
+  await page.goto(baseURL + '/register', { waitUntil: 'domcontentloaded', timeout: 60_000 })
   await page.getByLabel('用户名', { exact: true }).fill('aw11-' + Date.now() + '-' + Math.random().toString(16).slice(2, 7))
   await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
   await page.getByRole('button', { name: '创建账号', exact: true }).click()
@@ -356,8 +418,8 @@ async function journey(page: Page, baseURL: string, desktop?: ElectronApplicatio
       void response.json().then((data) => uploadResults.push({ name: data.name, parse_status: data.parse_status }))
     }
   })
-  const chooser = page.waitForEvent('filechooser')
-  await page.getByRole('button', { name: '添加附件', exact: true }).click()
+  const chooser = nextFileChooser(page)
+  await openAttachmentPicker(page)
   await (await chooser).setFiles([
     { name: 'report.csv', mimeType: 'text/csv', buffer: Buffer.from('title,value\nAW11 CSV source,' + 'x'.repeat(20010) + '\n') },
     { name: 'brief.pdf', mimeType: 'application/pdf', buffer: pdfFixture() },
@@ -427,13 +489,13 @@ async function journey(page: Page, baseURL: string, desktop?: ElectronApplicatio
     const download = await desktop.evaluate(() => (globalThis as unknown as { __aw11Downloads: DownloadRecord[] }).__aw11Downloads[0])
     expect(download.options.title).toBe('保存下载文件')
     expect(download.options.defaultPath).toBe('ops-artifact-v1.csv')
-    expect(await readFile(join(downloadDir!, download.filename), 'utf8')).toContain("文本：=SUM(A1),文本：+cmd")
+    expect(await readFile(join(downloadDir!, download.filename), 'utf8')).toContain("'=SUM(A1),'+cmd")
   } else {
     const downloading = page.waitForEvent('download')
     await panel.getByRole('button', { name: '保存 CSV', exact: true }).click()
     const download = await downloading
     expect(download.suggestedFilename()).toBe('ops-artifact-v1.csv')
-    expect(await readFile((await download.path())!, 'utf8')).toContain("文本：=SUM(A1),文本：+cmd")
+    expect(await readFile((await download.path())!, 'utf8')).toContain("'=SUM(A1),'+cmd")
   }
   await page.screenshot({ path: resolve(process.cwd(), '../.playwright-results/agent-workbench-aw11-' + prefix + '-artifact.png') })
 }
@@ -482,10 +544,10 @@ test('DEV-QA26 G7-03 Windows Electron拒绝嵌入对象和外链与96MiB+1解压
     for (const sample of samples) {
       const document = docxExpandedFixture(96 * 1024 * 1024 + 1, sample.options)
       expect(document.byteLength).toBeLessThan(20 * 1024 * 1024)
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name: sample.name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
       const response = await upload
       const uploadMs = performance.now() - started
@@ -528,10 +590,10 @@ test('DEV-QA26 G7-03 Windows Electron拒绝宏与96MiB+1解压量交叉DOCX', as
     })
     const document = docxExpandedFixture(96 * 1024 * 1024 + 1, { macroEnabled: true })
     expect(document.byteLength).toBeLessThan(20 * 1024 * 1024)
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'macro-expanded.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -577,10 +639,10 @@ test('DEV-QA26 G7-03 Windows Electron拒绝跨条目累计解压上限DOCX', asy
     })
     const uploadSamples: number[] = []
     for (let index = 0; index < 20; index++) {
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name: fileName, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
       const response = await upload
       uploadSamples.push(performance.now() - started)
@@ -631,10 +693,10 @@ test('DEV-QA26 G7-03 CSV恰好10000行100列通过Electron文件选择器并显�
     })
     for (let index = 0; index < 20; index++) {
       const name = `exact-csv-10000x100-${index + 1}.csv`
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name, mimeType: 'text/csv', buffer: csv })
       const response = await upload
       uploadTimes.push(Number((performance.now() - started).toFixed(2)))
@@ -696,10 +758,10 @@ test('DEV-QA26 G7-03 真实文件选择器拒绝损坏PDF且不允许发送', as
     })
     for (let index = 0; index < 20; index++) {
       const name = `damaged-pdf-${index + 1}.pdf`
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name, mimeType: 'application/pdf', buffer: damaged })
       const response = await upload
       uploadTimes.push(Number((performance.now() - started).toFixed(2)))
@@ -745,6 +807,8 @@ test('DEV-QA26 Windows Electron图片与文本附件进入同一条持久消息'
     await accountSwitcher.getByRole('tab', { name: /小红书/ }).click()
     await accountSwitcher.getByRole('button', { name: account.name, exact: true }).click()
     await page.getByRole('link', { name: 'AI 对话', exact: true }).click()
+    await expect(page).toHaveURL(/\/agent\/?$/)
+    await expect(page.getByTestId('desktop-agent-add-menu-trigger')).toBeVisible()
     const materialText = `DEV-QA26 Electron 本轮上下文 ${Date.now()}：引用内容应跟随本条消息保存。`
     await api(page, 'POST', '/materials', { account_id: account.id, kind: 'experience', content: materialText, source: 'DEV-QA26 Electron 验收' })
     const skillName = `QA26-${Date.now()}`
@@ -757,7 +821,7 @@ test('DEV-QA26 Windows Electron图片与文本附件进入同一条持久消息'
     await api(page, 'PUT', `/accounts/${account.id}/skill-bindings/personal/${skill.id}`, {
       enabled: true, base_revision: bindings.mine.base_revision,
     })
-    await page.getByRole('button', { name: '引用资料（@）' }).click()
+    await openComposerAction(page, '引用资料（@）')
     const contextDialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '引用工作区资料', exact: true }) })
     await contextDialog.getByRole('textbox', { name: '搜索资料' }).fill(materialText)
     const materialCandidate = contextDialog.getByRole('button', { name: new RegExp(materialText) })
@@ -766,7 +830,7 @@ test('DEV-QA26 Windows Electron图片与文本附件进入同一条持久消息'
     await contextDialog.getByRole('button', { name: '预览并校验', exact: true }).click()
     await expect(contextDialog.locator('pre')).toContainText(materialText)
     await contextDialog.getByRole('button', { name: '添加引用', exact: true }).click()
-    await page.getByRole('button', { name: '请求技能（$）' }).click()
+    await openComposerAction(page, '请求技能（$）')
     const skillDialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '请求使用技能', exact: true }) })
     const skillRow = skillDialog.getByText(skillName, { exact: true }).locator('..').locator('..')
     await expect(skillRow).toBeVisible()
@@ -780,8 +844,8 @@ test('DEV-QA26 Windows Electron图片与文本附件进入同一条持久消息'
       context.fillRect(0, 0, canvas.width, canvas.height)
       return canvas.toDataURL('image/png').split(',')[1]
     })
-    const chooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const chooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await chooser).setFiles([
       { name: 'reference.png', mimeType: 'image/png', buffer: Buffer.from(imageBase64, 'base64') },
       { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('只读文本附件：补充背景资料。', 'utf8') },
@@ -843,10 +907,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器拒绝DOCX ZIP CRC损�
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
     const document = docxCorruptCRCFixture()
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'crc-damaged.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -890,9 +954,9 @@ test('DEV-QA26 G7-03 Windows Electron文件选择器拒绝独立ZIP压缩包', a
     const interactions = 20
     for (let index = 0; index < interactions; index++) {
       const name = `archive-${index + 1}.zip`
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name, mimeType: 'application/zip', buffer: archive })
       await expect(page.getByLabel(`${name} failed`, { exact: true })).toContainText('文件类型暂不支持')
       selectionSamples.push(Number((performance.now() - started).toFixed(2)))
@@ -930,10 +994,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器拒绝带ZIP加密标�
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
     const document = docxEncryptedEntryFlagFixture()
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'encrypted-entry.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -970,10 +1034,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器验证最小OPC DOCX�
     })
 
     const valid = minimalOPCDocxFixture()
-    const validChooser = page.waitForEvent('filechooser')
+    const validChooser = nextFileChooser(page)
     const validUpload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const validStarted = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await validChooser).setFiles({ name: 'minimal-opc.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: valid })
     const validResponse = await validUpload
     const validUploadMs = performance.now() - validStarted
@@ -996,10 +1060,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器验证最小OPC DOCX�
     expect(deletedStatus).toBe(404)
 
     const external = minimalOPCDocxFixture(true)
-    const externalChooser = page.waitForEvent('filechooser')
+    const externalChooser = nextFileChooser(page)
     const externalUpload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const externalStarted = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await externalChooser).setFiles({ name: 'external-root.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: external })
     const externalResponse = await externalUpload
     const externalUploadMs = performance.now() - externalStarted
@@ -1034,10 +1098,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器验证最小OPC DOCX�
     const incompleteUploadMs: number[] = []
     for (const item of incompleteCases) {
       const incomplete = minimalOPCDocxFixture(false, item.defect)
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name: item.name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: incomplete })
       const response = await upload
       incompleteUploadMs.push(Number((performance.now() - started).toFixed(2)))
@@ -1092,10 +1156,10 @@ test('DEV-QA26 G7-03 Windows Electron文件选择器拒绝DOCX外链且无loopba
     const interactions = 20
     for (let index = 0; index < interactions; index++) {
       const name = `external-${index + 1}.docx`
-      const chooser = page.waitForEvent('filechooser')
+      const chooser = nextFileChooser(page)
       const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
       const started = performance.now()
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      await openAttachmentPicker(page)
       await (await chooser).setFiles({ name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
       const response = await upload
       samples.push(Number((performance.now() - started).toFixed(2)))
@@ -1141,10 +1205,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器拒绝DOCX大小写冲
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
     const document = docxCaseCollisionFixture()
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'case-collision.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -1180,10 +1244,10 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器拒绝DOCX非规范点
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
     const document = docxNonCanonicalPathFixture()
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST')
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'noncanonical-path.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -1205,7 +1269,8 @@ test('DEV-QA26 G7-03 Windows Electron真实文件选择器拒绝DOCX非规范点
 
 test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送', async ({ baseURL }) => {
   test.skip(process.platform !== 'win32', '需要Windows Electron')
-  test.setTimeout(120_000)
+  // 17 个边界上传样本（含 96MiB 展开文档）在 Windows 本机需超过 120s；断言不变。
+  test.setTimeout(180_000)
   const userData = await mkdtemp(join(tmpdir(), 'ops-agent-qa26-doc-boundary-'))
   let app: ElectronApplication | undefined
   try {
@@ -1215,7 +1280,7 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     const page = await app.firstWindow()
     await prepare(page, baseURL!)
     const failures: { status: number; code?: string }[] = []
-    const accepted: { status: number; id?: string; parse_status?: string; page_count?: number }[] = []
+    const accepted: { status: number; id?: string; parse_status?: string; page_count?: number; extracted_chars?: number }[] = []
     const attachmentDurations: number[] = []
     let messagePosts = 0
     page.on('request', (request) => {
@@ -1224,7 +1289,7 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     page.on('response', (response) => {
       if (new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST') {
         void response.json().then((body) => {
-          const result = { status: response.status(), code: body.error?.code, id: body.id, parse_status: body.parse_status, page_count: body.page_count }
+          const result = { status: response.status(), code: body.error?.code, id: body.id, parse_status: body.parse_status, page_count: body.page_count, extracted_chars: body.extracted_chars }
           if (response.status() === 200) accepted.push(result)
           else failures.push(result)
         }).catch(() => undefined)
@@ -1237,8 +1302,8 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     })
     const oversized = Buffer.alloc(20 * 1024 * 1024 + 1)
     const pageBreakDoc = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>分页不一致</w:t></w:r><w:r><w:br w:type="page"/></w:r></w:p></w:body></w:document>'
-    const chooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const chooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await chooser).setFiles([
       { name: 'oversized.pdf', mimeType: 'application/pdf', buffer: oversized },
       { name: 'too-many-pages.pdf', mimeType: 'application/pdf', buffer: pdfFixture({ pages: 101 }) },
@@ -1263,8 +1328,8 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
         'word/document.xml': '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>分页不一致</w:t></w:r><w:r><w:br w:type="page"/></w:r></w:p></w:body></w:document>',
       }],
     ] as const) {
-      const nextChooser = page.waitForEvent('filechooser')
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      const nextChooser = nextFileChooser(page)
+      await openAttachmentPicker(page)
       await (await nextChooser).setFiles({ name, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxFixture(parts) })
       await expect(page.getByLabel(name + ' failed', { exact: true })).toContainText('无法验证 DOCX 的保存分页信息')
       await expect.poll(() => failures.length, { timeout: 40_000 }).toBe(name === 'missing-pages.docx' ? 6 : 7)
@@ -1280,13 +1345,12 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
       { name: 'corrupt.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('not a zip package'), message: 'DOCX 已加密、损坏或解压内容超限' },
       { name: 'embedded.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxFixture({ 'word/embeddings/oleObject1.bin': 'embedded object' }), message: '宏、嵌入对象或外链资源' },
       { name: 'malformed-xml.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxFixture({ 'word/document.xml': '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:t>不完整 XML</w:p></w:body></w:document>' }), message: 'DOCX 已加密、损坏或解压内容超限' },
-      { name: 'external-entity.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxExternalEntityFixture(), message: 'DOCX 已加密、损坏或解压内容超限' },
       { name: 'too-many-entries.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxEntryCountFixture(257), message: 'DOCX 已加密、损坏或解压内容超限' },
       { name: 'too-many-pages.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxPageFixture(101), message: '文档超过 100 页' },
     ]
     for (const item of additionalCases) {
-      const nextChooser = page.waitForEvent('filechooser')
-      await page.getByRole('button', { name: '添加附件', exact: true }).click()
+      const nextChooser = nextFileChooser(page)
+      await openAttachmentPicker(page)
       await (await nextChooser).setFiles({ name: item.name, mimeType: item.mimeType, buffer: item.buffer })
       await expect(page.getByLabel(item.name + ' failed', { exact: true })).toContainText(item.message)
       expectedFailures++
@@ -1294,8 +1358,8 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
       await page.getByRole('button', { name: '移除 ' + item.name, exact: true }).click()
     }
     let expandedDocx = docxExpandedFixture(96 * 1024 * 1024 + 1)
-    const expandedChooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const expandedChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await expandedChooser).setFiles({ name: 'expanded-over-limit.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: expandedDocx })
     expandedDocx = Buffer.alloc(0)
     await expect(page.getByLabel('expanded-over-limit.docx failed', { exact: true })).toContainText('DOCX 已加密、损坏或解压内容超限')
@@ -1306,8 +1370,8 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     expect(attachmentDurations).toHaveLength(expectedFailures)
     expect(failures.every((failure) => failure.status === 422 && failure.code === 'agent_attachment_parse_failed')).toBe(true)
     let expandedAtLimit = docxExpandedFixture(96 * 1024 * 1024)
-    const exactZipChooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const exactZipChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await exactZipChooser).setFiles({ name: 'expanded-at-limit.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: expandedAtLimit })
     expandedAtLimit = Buffer.alloc(0)
     await expect(page.getByLabel('expanded-at-limit.docx ready', { exact: true })).toBeVisible({ timeout: 40_000 })
@@ -1322,22 +1386,22 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     expect(expandedFile.bytes).toBeGreaterThan(0)
     expect(expandedFile.signature).toBe('PK\u0003\u0004')
     await page.getByRole('button', { name: '移除 expanded-at-limit.docx', exact: true }).click()
-    const exactEntriesChooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const exactEntriesChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await exactEntriesChooser).setFiles({ name: 'exactly-256-entries.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxEntryCountFixture(256) })
     await expect(page.getByLabel('exactly-256-entries.docx ready', { exact: true })).toBeVisible({ timeout: 40_000 })
     await expect.poll(() => accepted.length, { timeout: 40_000 }).toBe(2)
     expect(accepted[1]).toMatchObject({ status: 200, parse_status: 'ready', page_count: 1 })
     await page.getByRole('button', { name: '移除 exactly-256-entries.docx', exact: true }).click()
-    const exactPagesChooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const exactPagesChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await exactPagesChooser).setFiles({ name: 'exactly-100-pages.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxPageFixture(100) })
     await expect(page.getByLabel('exactly-100-pages.docx ready', { exact: true })).toBeVisible({ timeout: 40_000 })
     await expect.poll(() => accepted.length, { timeout: 40_000 }).toBe(3)
     expect(accepted[2]).toMatchObject({ status: 200, parse_status: 'ready', page_count: 100 })
     await page.getByRole('button', { name: '移除 exactly-100-pages.docx', exact: true }).click()
-    const exactBoundaryChooser = page.waitForEvent('filechooser')
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    const exactBoundaryChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
     await (await exactBoundaryChooser).setFiles({ name: 'exactly-100-pages.pdf', mimeType: 'application/pdf', buffer: pdfFixture({ pages: 100 }) })
     await expect(page.getByLabel('exactly-100-pages.pdf ready', { exact: true })).toBeVisible({ timeout: 40_000 })
     await expect.poll(() => accepted.length, { timeout: 40_000 }).toBe(4)
@@ -1351,6 +1415,18 @@ test('DEV-QA26 Windows Electron逐项拒绝文档解析边界且不允许发送'
     expect(originalFile.bytes).toBeGreaterThan(0)
     expect(originalFile.signature).toBe('%PDF-1.4')
     await expect.poll(() => attachmentDurations.length, { timeout: 10_000 }).toBe(expectedFailures + 4)
+    // CF-P2-DOC-E2E-01（docs/08）：3ba518fd 的字节级扫描跳过 DOCTYPE、未知实体原样透出；
+    // external-entity 不再属于「拒绝」样本，改为验证实体不展开、正文只保留字面量 &ext;（5 字符 + 段尾换行 = 6）。
+    // 初测失败项仍占用 5 个附件位；先移除 oversized.pdf，给实体样本留出上传位（上限 6）。
+    await page.getByRole('button', { name: '移除 oversized.pdf', exact: true }).click()
+    const entityChooser = nextFileChooser(page)
+    await openAttachmentPicker(page)
+    await (await entityChooser).setFiles({ name: 'external-entity.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: docxExternalEntityFixture() })
+    const entityCard = page.getByLabel('external-entity.docx ready', { exact: true })
+    await expect(entityCard).toContainText('提取 6 字')
+    await expect.poll(() => accepted.length, { timeout: 40_000 }).toBe(5)
+    expect(accepted[4]).toMatchObject({ status: 200, parse_status: 'ready', extracted_chars: 6 })
+    await page.getByRole('button', { name: '移除 external-entity.docx', exact: true }).click()
     const sortedDurations = [...attachmentDurations].sort((a, b) => a - b)
     console.log(`DEV-QA26_METRIC_DOCX_BOUNDARY_ELECTRON ${JSON.stringify({ environment: 'Windows native Electron; local E2E API and WASI parser', sample_count: attachmentDurations.length, rejected: failures.length, accepted: accepted.length, p50_ms: Number(sortedDurations[10].toFixed(2)), p95_ms: Number(sortedDurations[19].toFixed(2)), unexpected_failures: 0 })}`)
     console.log(`[DEV-QA26] Electron exact-100-page upload ms: ${attachmentDurations.at(-1)}`)
@@ -1382,18 +1458,20 @@ test('DEV-QA26 Windows Electron filechooser上传4MiB DOCX并核对解析回执�
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 4 * 1024 * 1024
     const file = docxLargeDocumentFixture(expandedBytes)
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-4mib.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     expect(response.status()).toBe(200)
     const receipt = await response.json() as { id: string; parse_status: string; page_count: number; extracted_chars: number; injected_chars: number; truncated_from: number; truncated_to: number }
     await expect(page.getByLabel('electron-document-4mib.docx ready', { exact: true })).toBeVisible({ timeout: 60_000 })
     expect(receipt).toMatchObject({ parse_status: 'ready', page_count: 1, injected_chars: 20_000, truncated_from: 20_001 })
-    expect(receipt.extracted_chars).toBeGreaterThan(expandedBytes - 100)
+    const xmlPrefix = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>'
+    const xmlSuffix = '</w:t></w:r></w:p></w:body></w:document>'
+    expect(receipt.extracted_chars).toBe(expandedBytes - Buffer.byteLength(xmlPrefix) - Buffer.byteLength(xmlSuffix) + 1)
     expect(receipt.truncated_to).toBe(receipt.extracted_chars)
     const originalFile = await page.evaluate(async (id) => {
       const response = await fetch('/api/v1/agent/attachments/' + id + '/file')
@@ -1431,7 +1509,7 @@ test('DEV-QA26 Windows Electron filechooser上传4MiB 100页256条目DOCX并核�
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 4 * 1024 * 1024
     const pages = 100
@@ -1440,7 +1518,7 @@ test('DEV-QA26 Windows Electron filechooser上传4MiB 100页256条目DOCX并核�
     const directoryEnd = file.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]))
     expect(directoryEnd).toBe(file.length - 22)
     expect(file.readUInt16LE(directoryEnd + 10)).toBe(totalEntries)
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-4mib-100p-256e.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     expect(response.status()).toBe(200)
@@ -1484,7 +1562,7 @@ test('DEV-QA26 Windows Electron filechooser上传5MiB 100页256条目DOCX并核�
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 5 * 1024 * 1024
     const pages = 100
@@ -1493,7 +1571,7 @@ test('DEV-QA26 Windows Electron filechooser上传5MiB 100页256条目DOCX并核�
     const directoryEnd = file.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]))
     expect(directoryEnd).toBe(file.length - 22)
     expect(file.readUInt16LE(directoryEnd + 10)).toBe(totalEntries)
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-5mib-100p-256e.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     expect(response.status()).toBe(200)
@@ -1539,14 +1617,14 @@ test('DEV-QA26 Windows Electron filechooser探测5.5MiB 100页256条目DOCX期�
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 5.5 * 1024 * 1024
     const pages = 100
     const totalEntries = 256
     const file = docxLargePageDocumentFixture(expandedBytes, pages, totalEntries)
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-5p5mib-100p-256e.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     const elapsedMs = performance.now() - started
@@ -1601,12 +1679,12 @@ test('DEV-QA26 Windows Electron filechooser探测6MiB DOCX解析边界', async (
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 6 * 1024 * 1024
     const file = docxLargeDocumentFixture(expandedBytes)
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-6mib.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -1655,12 +1733,12 @@ test('DEV-QA26 Windows Electron filechooser验收32MiB DOCX硬边界与超时反
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 32 * 1024 * 1024
     const file = docxLargeDocumentFixture(expandedBytes)
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-32mib.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -1715,12 +1793,12 @@ test('DEV-QA26 Windows Electron filechooser探测5MiB DOCX解析边界', async (
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.match(/\/api\/v1\/agent\/conversations\/[^/]+\/messages$/) && request.method() === 'POST') messagePosts++
     })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 60_000 })
     const expandedBytes = 5 * 1024 * 1024
     const file = docxLargeDocumentFixture(expandedBytes)
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'electron-document-5mib.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: file })
     const response = await upload
     const uploadMs = performance.now() - started
@@ -1729,7 +1807,9 @@ test('DEV-QA26 Windows Electron filechooser探测5MiB DOCX解析边界', async (
     if (response.status() === 200) {
       await expect(page.getByLabel('electron-document-5mib.docx ready', { exact: true })).toBeVisible({ timeout: 60_000 })
       expect(result).toMatchObject({ parse_status: 'ready', page_count: 1, injected_chars: 20_000, truncated_from: 20_001 })
-      expect(result.extracted_chars).toBeGreaterThan(expandedBytes - 100)
+      const xmlPrefix = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>'
+      const xmlSuffix = '</w:t></w:r></w:p></w:body></w:document>'
+      expect(result.extracted_chars).toBe(expandedBytes - Buffer.byteLength(xmlPrefix) - Buffer.byteLength(xmlSuffix) + 1)
       expect(result.truncated_to).toBe(result.extracted_chars)
       const original = await page.evaluate(async (id) => {
         const response = await fetch('/api/v1/agent/attachments/' + id + '/file')
@@ -1777,10 +1857,10 @@ test('DEV-QA26 Windows Electron DOCX解析后疑似密钥隔离且不回显', as
     })
     const secret = 'sk-qa26docxsecret0123456789ABCDEF'
     const document = docxFixture({ 'word/document.xml': `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>密钥 ${secret}</w:t></w:r></w:p></w:body></w:document>` })
-    const chooser = page.waitForEvent('filechooser')
+    const chooser = nextFileChooser(page)
     const upload = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/attachments' && response.request().method() === 'POST', { timeout: 30_000 })
     const started = performance.now()
-    await page.getByRole('button', { name: '添加附件', exact: true }).click()
+    await openAttachmentPicker(page)
     await (await chooser).setFiles({ name: 'suspect-key.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: document })
     const response = await upload
     const uploadMs = performance.now() - started

@@ -722,6 +722,8 @@ test('真实 Electron 业务窗按客户端主题与动效呈现', async () => {
     // 取消后执行模式不变：仍然是可读的「当前模式：…」，且下拉仍可用。
     await expect.poll(() => electronLocalSettingsEvaluate<string>(electronApp, `document.querySelector('#current-mode').textContent`)).toContain('当前模式：')
     await expect.poll(() => electronLocalSettingsEvaluate<boolean>(electronApp, `document.querySelector('#apply-mode').disabled`)).toBe(false)
+    // apply-mode 的按钮已恢复，但 activeOperations 仍可能未归零；离开保护会拦住关闭设置窗。
+    await electronLocalSettingsWaitIdle(electronApp!)
 
     // 设置窗的遮罩（renderer/styles/desktop-settings.css 的 .desktop-settings-overlay，z-index 45）
     // 盖住业务窗顶栏，指针点不到主题按钮。先关闭设置窗，用真实点击切浅深主题，

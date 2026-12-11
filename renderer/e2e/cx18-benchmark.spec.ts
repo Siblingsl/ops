@@ -216,7 +216,7 @@ test('DEV-CX15 桌面改写度检查：同源 fail、理由确认与原文不落
 
   // 检查页出现改写度待处理项；已知悉需要 20..500 字理由。
   await page.reload()
-  const rewriteCard = page.locator('div.rounded-lg', { hasText: '改写度' }).filter({ hasText: '明显同源' }).first()
+  const rewriteCard = page.getByTestId(/^check-item-/).filter({ hasText: '改写度' }).filter({ hasText: '明显同源' }).first()
   await expect(rewriteCard).toBeVisible()
   await rewriteCard.getByText('已知悉风险', { exact: true }).click()
   const reasonBox = rewriteCard.getByPlaceholder(/说明原因/)
@@ -285,7 +285,7 @@ test('DEV-CX12 桌面改写度骨架引用：undetermined、互斥与归档失�
 
   // 检查页出现骨架改写度项；已知悉理由与正文路径同一约束（20..500 码点）。
   await page.reload()
-  const rewriteCard = page.locator('div.rounded-lg', { hasText: '改写度' }).filter({ hasText: '结构骨架' }).first()
+  const rewriteCard = page.getByTestId(/^check-item-/).filter({ hasText: '改写度' }).filter({ hasText: '结构骨架' }).first()
   await expect(rewriteCard).toBeVisible()
   await expect(rewriteCard).toContainText('仅参考骨架，需完整正文复核')
   await rewriteCard.getByText('已知悉风险', { exact: true }).click()
