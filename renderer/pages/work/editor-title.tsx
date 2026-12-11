@@ -390,6 +390,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
           </div>}
           {desktopPresentation && !readOnly && !internalName && <div className="desktop-title-actions">
             <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={toggleTitleWorkbench}>标题工作台</Button>
+            {wx && <Button size="sm" variant="ghost" icon={diagnosisBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} disabled={!title.trim() || busy !== null && !diagnosisBusy} onFocus={() => { titleDiagnosisFocus.current = true }} onClick={() => void runTitleDiagnosis()}>{diagnosisBusy ? '取消诊断' : '诊断标题'}</Button>}
             <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>诊断历史</Button>
             <Button size="sm" variant="ghost" disabled={!localRules} onClick={() => setRulePreviewOpen((open) => !open)}>规则预览</Button>
             {wx && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void genSummary()}>生成摘要</Button>}

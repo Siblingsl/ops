@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Activity, AtSign, Bot, Cpu, Library, ListChecks, MessageSquarePlus, Paperclip, Plug, Plus, Sparkles, Users } from 'lucide-react'
+import { Activity, AtSign, Bot, CalendarClock, Cpu, Library, ListChecks, MessageSquarePlus, Paperclip, Plug, Plus, Sparkles, Users } from 'lucide-react'
 import { IconButton } from '@/components/ui'
 
 // DEV-AI27-07（W07）：统一添加菜单（27 §5.5/§5.10）。
@@ -40,6 +40,7 @@ export function AddMenu({
   pluginsEnabled,
   subagentsEnabled,
   workflowTemplatesEnabled,
+  routinesEnabled,
 }: {
   disabled: boolean
   onAction: (action: AddMenuAction) => void
@@ -51,6 +52,7 @@ export function AddMenu({
   pluginsEnabled?: boolean
   subagentsEnabled?: boolean
   workflowTemplatesEnabled?: boolean
+  routinesEnabled?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -81,6 +83,7 @@ export function AddMenu({
     // REF41 A7：工作流模板（启动只建计划，逐步确认执行）。
     ...(workflowTemplatesEnabled ? [{ id: 'workflow_templates' as const, label: '工作流模板', hint: '内置三模板；启动只建计划', icon: ListChecks }] : []),
     { id: 'goal', label: '任务目标与整理', hint: '长任务与预算', icon: Bot },
+    ...(routinesEnabled ? [{ id: 'routine' as const, label: '例行任务', hint: '按计划只读查询并生成本人报告', icon: CalendarClock }] : []),
     // D-224（OPT-S02）：冻结能力仅在对应后端开关显式为 true 时展示；默认关闭时不出入口，不渲染灰色禁用占位。
     ...(pluginsEnabled ? [{ id: 'plugins' as const, label: '插件与工具', hint: '外部 MCP 连接与工具', icon: Plug }] : []),
     ...(subagentsEnabled ? [{ id: 'subagents' as const, label: '并行协作', hint: '本次任务允许拆成 2 个只读子任务', icon: Users }] : []),

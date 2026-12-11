@@ -39,7 +39,8 @@ test('DEV-QA26 G8 真实 Electron 导出并读取 CSV 文件', async ({ page, ba
     await native.getByRole('menuitem', { name: '设置…', exact: true }).click()
     await selectDesktopSetting(native, '数据导出')
     const closeSettings = native.getByRole('button', { name: '关闭设置' })
-    if (await closeSettings.isVisible()) await closeSettings.click()
+    // 选择「数据导出」后设置浮层可能已在关闭动画中，按钮会 detach；只做一次带短超时的关闭，最终仍以浮层消失为准。
+    if (await closeSettings.isVisible().catch(() => false)) await closeSettings.click({ timeout: 5_000 }).catch(() => {})
     await expect(settings).toHaveCount(0)
     await native.goto(`${baseURL}/settings/export`)
     await expect(native.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()
@@ -117,7 +118,8 @@ test('DEV-QA26 G8 真实保存对话框选择路径并保存 CSV', async ({ page
     await native.getByRole('menuitem', { name: '设置…', exact: true }).click()
     await selectDesktopSetting(native, '数据导出')
     const closeSettings = native.getByRole('button', { name: '关闭设置' })
-    if (await closeSettings.isVisible()) await closeSettings.click()
+    // 选择「数据导出」后设置浮层可能已在关闭动画中，按钮会 detach；只做一次带短超时的关闭，最终仍以浮层消失为准。
+    if (await closeSettings.isVisible().catch(() => false)) await closeSettings.click({ timeout: 5_000 }).catch(() => {})
     await expect(settings).toHaveCount(0)
     await native.goto(`${baseURL}/settings/export`)
     await expect(native.getByRole('heading', { name: '数据导出', exact: true })).toBeVisible()

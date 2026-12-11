@@ -37,6 +37,11 @@ test('TestSkillRealElectronGenerationUsesBoundSkillAndPrivateReceipt', async ({ 
     const bindings = await api(page, 'GET', `/accounts/${account.id}/skill-bindings`)
     await api(page, 'PUT', `/accounts/${account.id}/skill-bindings/personal/${skill.id}`, { enabled: true, base_revision: bindings.mine.base_revision })
     const work = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '真实桌面技能生成验收' })
+    // P13 空稿首屏不挂标题卡；补观点与一段大纲让标题/摘要编辑器可见，保持原技能生成路径。
+    await api(page, 'PATCH', `/works/${work.id}`, { viewpoint: '技能真实生成验收观点。' })
+    await api(page, 'PUT', `/works/${work.id}/outline`, {
+      items: [{ heading: '正文', key_point: '', material_ids: [] }], confirm: true,
+    })
     await page.goto(`${baseURL}/works/${work.id}`)
     await expect(page.locator('html')).toHaveAttribute('data-presentation', 'ops-creative-desktop')
     await expect(page.locator('#step-title')).toBeVisible()

@@ -249,7 +249,11 @@ test('REF41 P2 双端（桌面）发布任务看板：3 条任务逐条推进，
     await expect(board.getByTestId('publish-task-column-filled')).toContainText('0')
     await assertNoBatchEntries(native)
 
-    await native.goto(`${baseURL}/works/${works[0].id}`)
+    await native.goto(`${baseURL}/works/${works[0].id}/pack`)
+    const publishPanel = native.getByTestId('publish-manifest-panel')
+    await expect(publishPanel).toBeVisible({ timeout: 30_000 })
+    const expandPanel = native.getByRole('button', { name: '展开', exact: true })
+    if (await expandPanel.isVisible().catch(() => false)) await expandPanel.click()
     const meta = native.getByTestId('publish-task-meta-xhs')
     await expect(meta).toContainText('已提交', { timeout: 30_000 })
     await expect(meta).toContainText('1/2')

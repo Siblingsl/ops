@@ -211,7 +211,7 @@ test('REF41 P6 双端（桌面）人工兜底：adopt 登记不重发、事件�
     expect(again.adopted).toBe(false)
 
     // A6：作品发布区最近事件可见；桌面截图。
-    await page.goto(`${baseURL}/works/${work.id}`, { waitUntil: 'load' })
+    await page.goto(`${baseURL}/works/${work.id}/push`, { waitUntil: 'load' })
     await expect(page.getByTestId('publish-task-meta-xhs')).toContainText('最近事件')
     await page.screenshot({ path: '../output/playwright/p6-desktop-adopt.png', timeout: 30_000 })
   } finally {

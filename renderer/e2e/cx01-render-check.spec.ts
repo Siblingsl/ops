@@ -81,7 +81,7 @@ test('真实 Electron 可查看公众号语法报告并定位问题段，检查�
     const before = await api(page, origin, 'GET', `/works/${work.id}`)
 
     await page.goto(`${origin}/works/${work.id}`)
-    await page.getByRole('button', { name: '检查排版语法', exact: true }).click()
+    await page.getByRole('button', { name: '运行排版检查', exact: true }).click()
     await expect(page.getByText('发现不能可靠排版的语法', { exact: true })).toBeVisible()
     await expect(page.getByText(/第 1 行，第 3 列/).first()).toBeVisible()
     await expect(page.getByText(/定义列表/).first()).toBeVisible()

@@ -164,6 +164,9 @@ export default function Agent() {
   })
   const detail = detailQuery.data
   const conversation = detail?.conversation
+  // 连续切换模式时详细信息刷新尚未回流，用最近一次 PATCH 返回的 revision，避免第二次拿到旧 revision 被 409 回滚。
+  const modeRevisionRef = useRef<number | undefined>(conversation?.revision)
+  useEffect(() => { modeRevisionRef.current = conversation?.revision }, [conversation?.revision])
   const accountMismatch = desktopPresentation && !!conversation?.account_id && conversation.account_id !== selectedAccount
   const activeRun = detail?.active_run
   const actions = detail?.actions ?? []
@@ -743,7 +746,8 @@ ${draft.text}` : draft.text))
     setSelectedMode(mode)
     if (!conversationId) return
     try {
-      await patch(`/agent/conversations/${conversationId}`, { expected_revision: conversation?.revision, mode })
+      const updated = await patch<AgentConversationDetail>(`/agent/conversations/${conversationId}`, { expected_revision: modeRevisionRef.current ?? conversation?.revision, mode })
+      modeRevisionRef.current = updated.conversation.revision
       await invalidate()
     } catch (error) { setSelectedMode(previous); toast.error(errorMessage(error)); void detailQuery.refetch() }
   }

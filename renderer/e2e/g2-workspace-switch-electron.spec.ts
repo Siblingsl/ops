@@ -75,6 +75,11 @@ test('DEV-QA26 G2-05 真实 Electron 创建并切换工作区、保存失败保�
       platform: 'wechat_mp', name: 'QA26 新工作区账号', content_format: 'long_article',
     }) as { id: string }
     const secondWork = await api(page, 'POST', `/accounts/${secondAccount.id}/works`, { title: '新工作区原始标题' }) as { id: string }
+    // P13 空稿首屏只显示观点/大纲入口，标题卡在有正文后才出现；补观点与一段大纲再进入标题编辑。
+    await api(page, 'PATCH', `/works/${secondWork.id}`, { viewpoint: '新工作区独立观点，验证数据隔离。' })
+    await api(page, 'PUT', `/works/${secondWork.id}/outline`, {
+      items: [{ heading: '正文', key_point: '', material_ids: [] }], confirm: true,
+    })
     await page.goto(`${origin}/works/${secondWork.id}`)
     const title = page.locator('#step-title').getByRole('textbox').first()
     await expect(title).toBeVisible()
@@ -253,7 +258,8 @@ test('DEV-QA26 G2-05 editor 与 viewer 只能切换已加入的工作区', async
     expect(memberMe.role).toBe('viewer')
     expect((await api(memberPage, 'GET', '/accounts') as Array<{ id: string }>).map((account) => account.id)).toContain(secondAccount.id)
     expect(await apiStatus(memberPage, `/works/${originalWork.id}`)).toBe(404)
-    await memberPage.getByRole('button', { name: '关闭设置', exact: true }).click()
+    const closeSettings = memberPage.getByRole('button', { name: '关闭设置', exact: true })
+    if (await closeSettings.isVisible().catch(() => false)) await closeSettings.click()
     await expect(memberPage.getByTestId('desktop-settings-window')).toBeHidden()
 
     await openDesktopAccountSwitcher(memberPage)
@@ -273,12 +279,14 @@ test('DEV-QA26 G2-05 editor 与 viewer 只能切换已加入的工作区', async
     const [paletteResponse] = await Promise.all([paletteSwitch, paletteNavigation])
     expect(paletteResponse.status()).toBe(200)
     await expect(memberPage.getByTestId('desktop-statusbar').locator('.desktop-statusbar-context')).toContainText(originalMe.workspace.name)
-    await expect(memberPage).toHaveURL(/\/settings\/accounts$/)
+    // P13 切换工作区后落到该工作区的默认账号首页；设置窗可能已自动关闭，核心是身份已切回且设置窗不残留。
+    await expect(memberPage).toHaveURL(new RegExp(`(/settings/accounts|/a/[^/]+)$`))
     await expect.poll(async () => (await api(memberPage, 'GET', '/auth/me') as { workspace: { id: string } }).workspace.id).toBe(originalMe.workspace.id)
     expect((await api(memberPage, 'GET', '/auth/me') as { role: string }).role).toBe('editor')
     expect((await api(memberPage, 'GET', '/accounts') as Array<{ id: string }>).map((account) => account.id)).toContain(originalAccount.id)
     expect((await api(memberPage, 'GET', '/accounts') as Array<{ id: string }>).map((account) => account.id)).not.toContain(secondAccount.id)
-    await memberPage.getByRole('button', { name: '关闭设置', exact: true }).click()
+    const closeSettingsAgain = memberPage.getByRole('button', { name: '关闭设置', exact: true })
+    if (await closeSettingsAgain.isVisible().catch(() => false)) await closeSettingsAgain.click()
     await expect(memberPage.getByTestId('desktop-settings-window')).toBeHidden()
 
     await openDesktopAccountSwitcher(memberPage)

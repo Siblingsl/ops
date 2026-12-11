@@ -31,6 +31,16 @@ async function makeNoPermissionPresentation(page: Page, accountID: string) {
   })
 }
 
+async function clearRememberedAccount(page: Page, baseURL: string) {
+  await page.evaluate(() => {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('ops.currentAccount.v2:')) localStorage.removeItem(key)
+    }
+  })
+  // Electron 的 page.goto 需要绝对地址，相对路径会报 Cannot navigate to invalid URL。
+  await page.goto(`${baseURL}/settings/accounts`)
+}
+
 test('DEV-QA26 G6 真实 Electron 粉丝同步、权限提示与手动回退', async ({ page, baseURL }) => {
   test.skip(process.platform !== 'win32', '需要 Windows Electron')
   test.skip(process.env.OPS_E2E_PROD === '1', '本场景使用本地模拟 API')
@@ -59,6 +69,7 @@ test('DEV-QA26 G6 真实 Electron 粉丝同步、权限提示与手动回退', a
     await native.getByLabel('密码', { exact: true }).fill(password)
     await native.getByRole('button', { name: '登录', exact: true }).click()
     await expect.poll(() => native.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+    await clearRememberedAccount(native, baseURL!)
     const accountSettings = native.getByTestId('desktop-settings-window')
     await expect(accountSettings.getByText('请先在头像菜单选择账号', { exact: true })).toBeVisible()
     await accountSettings.getByRole('button', { name: '返回并选择账号', exact: true }).click()
@@ -167,6 +178,7 @@ test('DEV-QA26 G6 真实 Electron 每日同步开关保存重载与20次延迟�
     await native.getByLabel('密码', { exact: true }).fill(password)
     await native.getByRole('button', { name: '登录', exact: true }).click()
     await expect.poll(() => native.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+    await clearRememberedAccount(native, baseURL!)
     const initialSettings = native.getByTestId('desktop-settings-window')
     await expect(initialSettings.getByRole('button', { name: '返回并选择账号', exact: true })).toBeVisible()
     await initialSettings.getByRole('button', { name: '返回并选择账号', exact: true }).click()

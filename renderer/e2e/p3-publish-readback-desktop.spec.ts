@@ -175,8 +175,10 @@ test('REF41 P3 双端（桌面）回读核对：字段差异、改手动、重�
     })
     expect(failed.state).toBe('failed')
 
-    await page.goto(`${baseURL}/works/${work.id}`)
-    await page.getByRole('button', { name: '展开', exact: true }).click()
+    await page.goto(`${baseURL}/works/${work.id}/pack`)
+    await expect(page.getByTestId('publish-manifest-panel')).toBeVisible({ timeout: 30_000 })
+    const expand = page.getByRole('button', { name: '展开', exact: true })
+    if (await expand.isVisible().catch(() => false)) await expand.click()
     const panel = page.getByTestId('publish-readback-panel-xhs')
     await expect(panel).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('publish-readback-status-xhs')).toContainText('不一致')
@@ -185,6 +187,9 @@ test('REF41 P3 双端（桌面）回读核对：字段差异、改手动、重�
     await expect(page.getByTestId('publish-readback-field-xhs-body')).toContainText('实际 798 字')
     await expect(page.getByTestId('publish-readback-field-xhs-tags')).toContainText('首项 #账号名')
     await expect(page.getByTestId('publish-readback-field-xhs-cover')).toContainText('0.75')
+    const storedList = await api(page, baseURL!, 'GET', `/works/${work.id}/publish-tasks`) as Array<{ id: string; evidence?: { readback?: { screenshot_asset_id?: string } } }>
+    const stored = storedList.find((candidate) => candidate.id === task.id)!
+    expect(stored.evidence?.readback?.screenshot_asset_id, JSON.stringify(stored.evidence)).toBe(asset.id)
     const shotLink = panel.getByRole('link', { name: '查看回读截图' })
     await expect(shotLink).toHaveAttribute('href', `/api/v1/assets/${asset.id}/file`)
     await expect(page.getByTestId('publish-readback-shot-xhs')).toBeVisible()

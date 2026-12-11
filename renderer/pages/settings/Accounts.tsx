@@ -487,14 +487,14 @@ export default function SettingsAccounts() {
   }, [focusSearch])
 
   useEffect(() => {
-    if (!selected && filtered.length) setSelected(filtered.find((account) => account.id === params.get('id'))?.id ?? filtered[0].id)
-  }, [filtered, selected, params])
+    if (!desktop && !selected && filtered.length) setSelected(filtered.find((account) => account.id === params.get('id'))?.id ?? filtered[0].id)
+  }, [desktop, filtered, selected, params])
 
   useEffect(() => {
     if (selected && !filtered.some((a) => a.id === selected)) {
-      setSelected(filtered[0]?.id ?? null)
+      setSelected(desktop ? null : filtered[0]?.id ?? null)
     }
-  }, [filtered, selected])
+  }, [desktop, filtered, selected])
 
   if (isLoading) return <PageLoading />
 

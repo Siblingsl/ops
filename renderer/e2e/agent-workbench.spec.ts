@@ -300,8 +300,18 @@ test('DEV-QA26 Windows Electron会话分组、未读、搜索、归档与恢复'
     const privacy = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '智能体隐私说明', exact: true }) })
     await privacy.getByRole('button', { name: '我知道了', exact: true }).click()
 
+    const openList = page.getByRole('button', { name: '打开对话列表', exact: true })
+    if (await openList.isVisible().catch(() => false)) await openList.click()
+    // 窄窗（默认 1024）下列表收进抽屉，按钮文案是「收起会话列表」，点它才会打开抽屉。
+    const list = page.getByTestId('desktop-agent-list')
+    if (!(await list.isVisible().catch(() => false))) {
+      const listToggle = page.getByRole('button', { name: '收起会话列表', exact: true })
+      if (await listToggle.isVisible().catch(() => false)) await listToggle.click()
+    }
+    const groupButton = page.getByRole('button', { name: '新建分组', exact: true })
+    await expect(groupButton).toBeVisible({ timeout: 30_000 })
     const groupResponse = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/agent/conversation-groups' && response.request().method() === 'POST')
-    await page.getByRole('button', { name: '新建分组', exact: true }).click()
+    await groupButton.click()
     const groupDialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '新建私有分组', exact: true }) })
     await groupDialog.getByRole('textbox', { name: '分组名称' }).fill('本周选题')
     await groupDialog.getByRole('button', { name: '保存', exact: true }).click()

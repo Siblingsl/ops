@@ -180,8 +180,10 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
     })
     const wechatWork = await api(page, baseURL!, 'POST', `/accounts/${wechat.id}/works`, { title: 'P4 桌面公众号能力' })
 
-    await page.goto(`${baseURL}/works/${wechatWork.id}`)
-    await page.getByRole('button', { name: '展开', exact: true }).click()
+    await page.goto(`${baseURL}/works/${wechatWork.id}/pack`)
+    await expect(page.getByTestId('publish-manifest-panel')).toBeVisible({ timeout: 30_000 })
+    const expand = page.getByRole('button', { name: '展开', exact: true })
+    if (await expand.isVisible().catch(() => false)) await expand.click()
     for (const platform of ['wechat_mp', 'xhs', 'toutiao']) {
       const panel = page.getByTestId(`publish-capability-panel-${platform}`)
       await expect(panel).toBeVisible({ timeout: 30_000 })
@@ -202,7 +204,7 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
     const readyWork = await api(page, baseURL!, 'GET', `/works/${work.id}`)
     expect(readyWork.status).toBe('ready')
     await api(page, baseURL!, 'POST', `/works/${work.id}/xhs/pack`, { basis_revision: readyWork.revision })
-    await page.goto(`${baseURL}/works/${work.id}`)
+    await page.goto(`${baseURL}/works/${work.id}/pack`)
     await page.getByRole('button', { name: '展开', exact: true }).click()
     await expect(page.getByTestId('publish-capability-xhs-desktop')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('publish-capability-disabled-xhs-desktop')).toBeDisabled()
@@ -254,7 +256,7 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
     await api(page, baseURL!, 'POST', `/works/${published.work.id}/publish-manifests/toutiao`, {})
     await api(page, baseURL!, 'POST', `/works/${published.work.id}/publish-tasks`, { platforms: ['wechat_mp', 'toutiao'], mode: 'desktop' })
     await api(page, baseURL!, 'POST', `/works/${published.work.id}/published`, {})
-    await page.goto(`${baseURL}/works/${published.work.id}`)
+    await page.goto(`${baseURL}/works/${published.work.id}/pack`)
     await page.getByRole('button', { name: '展开', exact: true }).click()
     await expect(page.getByTestId('publish-status-xhs')).toContainText('已发布', { timeout: 30_000 })
     // 非作品平台：xhs pack 推进 publish_revision 后其 manifest 合法地变为 stale（“已过期”），

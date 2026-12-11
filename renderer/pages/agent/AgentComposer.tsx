@@ -253,6 +253,7 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
               pluginsEnabled={bootstrapData.features.plugin_mcp === true}
               subagentsEnabled={v.bootstrapData.features.subagents === true}
               workflowTemplatesEnabled={v.bootstrapData.features.workflow_templates === true}
+              routinesEnabled={v.routinesEnabled}
               onAction={(action) => {
                 if (action === 'attachment') fileRef.current?.click()
                 else if (action === 'context_refs') v.setContextPickerOpen(true)

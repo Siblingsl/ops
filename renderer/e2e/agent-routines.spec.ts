@@ -13,6 +13,20 @@ async function closeQaElectron(app: Awaited<ReturnType<typeof _electron.launch>>
   await Promise.race([app.close().catch(() => undefined), new Promise((done) => setTimeout(done, 2_000))])
 }
 
+// P13 后桌面输入台统一走“添加”菜单；非桌面分支仍保留直接的“例行任务”图标。
+async function openRoutinePanel(page: Page) {
+  const direct = page.getByRole('button', { name: '例行任务', exact: true })
+  const addMenu = page.getByTestId('desktop-agent-add-menu-trigger')
+  // 页面 hydration 完成前两个入口都可能暂时为 0；先等任一入口出现，避免把加载竞态误判成“没有入口”。
+  await expect.poll(async () => (await direct.count()) + (await addMenu.count()), { timeout: 20_000 }).toBeGreaterThan(0)
+  if (await direct.count()) {
+    await direct.last().click()
+    return
+  }
+  await addMenu.click()
+  await page.getByTestId('desktop-agent-add-menu-list').getByRole('menuitem').filter({ hasText: '例行任务' }).click()
+}
+
 async function api(page: Page, method: string, path: string, body?: unknown) {
   return page.evaluate(async ({ method, path, body }) => {
     const me = await (await fetch('/api/v1/auth/me')).json()
@@ -27,10 +41,18 @@ async function api(page: Page, method: string, path: string, body?: unknown) {
 }
 
 async function prepareRoutine(page: Page, baseURL: string, modelBaseURL = 'http://127.0.0.1:8297/v1') {
-  await page.goto(`${baseURL}/register`)
-  await page.getByLabel('用户名', { exact: true }).fill(`aw10-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`)
-  await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
-  await page.getByRole('button', { name: '创建账号', exact: true }).click()
+  // Electron 首窗可能在应用自身启动导航时触发 ERR_ABORTED，或导航后重置表单状态。
+  // 注册步骤整体重试，直到表单真实可提交，再进入业务断言；不放宽任何功能断言。
+  const username = `aw10-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`
+  const password = 'local-e2e-password-123'
+  const submit = page.getByRole('button', { name: '创建账号', exact: true })
+  await expect(async () => {
+    await page.goto(`${baseURL}/register`)
+    await page.getByLabel('用户名', { exact: true }).fill(username)
+    await page.getByLabel('密码（至少 12 位）').fill(password)
+    await expect(submit).toBeEnabled({ timeout: 2_000 })
+  }).toPass({ timeout: 30_000 })
+  await submit.click()
   await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
   const account = await api(page, 'POST', '/accounts', { platform: 'xhs', name: 'AW10 例行任务验收号', content_format: 'image_note', type_note: '' })
   const provider = await api(page, 'POST', '/model-providers', {
@@ -196,7 +218,7 @@ async function routineJourney(page: Page, baseURL: string, screenshotName: strin
   const material = await api(page, 'POST', '/materials', {
     account_id: account.id, kind: 'case', content: `${materialName}：经授权的公开运营背景资料。`, source: '本地端到端测试',
   })
-  await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+  await openRoutinePanel(page)
   const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole('combobox', { name: '服务器模型', exact: true }).locator('option')).toHaveCount(2)
@@ -258,7 +280,7 @@ async function routineJourney(page: Page, baseURL: string, screenshotName: strin
     await expect(page.getByText('已停用', { exact: true }).first()).toBeVisible()
 
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const disabledTask = page.locator('article').filter({ hasText: name })
     const controlPath = `/api/v1/agent/routines/${routine.id}/control`
     await expect(disabledTask.getByText('已暂停', { exact: true })).toBeVisible()
@@ -277,7 +299,7 @@ async function routineJourney(page: Page, baseURL: string, screenshotName: strin
     expect((await api(page, 'GET', '/agent/routines')).items.find((item: { id: string }) => item.id === routine.id)?.status).toBe('paused')
 
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const restoredTask = page.locator('article').filter({ hasText: name })
     const enableRoutine = page.waitForResponse((response) => new URL(response.url()).pathname === controlPath && response.request().method() === 'POST')
     await restoredTask.getByRole('button', { name: '重新启用', exact: true }).click()
@@ -336,7 +358,7 @@ test('DEV-QA26 Windows Electron例行任务连续失败三次暂停并手动恢�
       env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL! }, timeout: 60_000 })
     const page = await app.firstWindow()
     const account = await prepareRoutine(page, baseURL!, proxy.baseURL)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
     const name = `QA26 连续失败暂停 ${Date.now()}`
     await dialog.getByLabel('名称', { exact: true }).fill(name)
@@ -365,7 +387,7 @@ test('DEV-QA26 Windows Electron例行任务连续失败三次暂停并手动恢�
         expect(persisted.next_due_at).toBeFalsy()
       }
       await page.reload()
-      await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+      await openRoutinePanel(page)
       const task = page.locator('article').filter({ hasText: name })
       await expect(task).toContainText(`连续失败 ${failure}/3`)
       await task.getByRole('button', { name: '执行记录', exact: true }).click()
@@ -442,7 +464,7 @@ test('DEV-QA26 Windows Electron创建者降为观察者与移出后暂停例行�
     const privacy = editorPage.getByRole('dialog').filter({ has: editorPage.getByRole('heading', { name: '智能体隐私说明', exact: true }) })
     await expect(privacy).toBeVisible()
     await privacy.getByRole('button', { name: '我知道了', exact: true }).click()
-    await editorPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(editorPage)
     const dialog = editorPage.getByRole('dialog').filter({ has: editorPage.getByRole('heading', { name: '受限例行任务', exact: true }) })
     await expect(dialog).toBeVisible()
     await expect(dialog.getByRole('combobox', { name: '运营账号', exact: true })).toHaveValue(account.id)
@@ -475,7 +497,7 @@ test('DEV-QA26 Windows Electron创建者降为观察者与移出后暂停例行�
     expect((await api(editorPage, 'GET', '/notifications')).items.some((item: { kind: string; title: string }) => item.kind === 'agent_routine' && item.title === '例行任务已暂停')).toBe(true)
 
     await editorPage.goto(`${baseURL}/agent`)
-    await editorPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(editorPage)
     const pausedTask = editorPage.locator('article').filter({ hasText: name })
     await expect(pausedTask.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(pausedTask.getByText(/恢复编辑权限后，请手动重新启用此任务/)).toBeVisible()
@@ -484,7 +506,7 @@ test('DEV-QA26 Windows Electron创建者降为观察者与移出后暂停例行�
     await roleSelect.selectOption('editor')
     await expect.poll(async () => (await api(ownerPage, 'GET', '/workspaces/current/members')).find((item: { username: string }) => item.username === editorUsername)?.role).toBe('editor')
     await editorPage.reload()
-    await editorPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(editorPage)
     const restoredTask = editorPage.locator('article').filter({ hasText: name })
     const enableRoutine = editorPage.waitForResponse((response) => new URL(response.url()).pathname === `/api/v1/agent/routines/${routine.id}/control` && response.request().method() === 'POST')
     await restoredTask.getByRole('button', { name: '重新启用', exact: true }).click()
@@ -522,7 +544,7 @@ test('DEV-QA26 Windows Electron创建者降为观察者与移出后暂停例行�
     expect(rejoinedIdentity.status()).toBe(200)
     expect(((await rejoinedIdentity.json()) as { workspace: { id: string } }).workspace.id).toBe(ownerMe.workspace.id)
     await editorPage.goto(`${baseURL}/agent`)
-    await editorPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(editorPage)
     const afterRejoinTask = editorPage.locator('article').filter({ hasText: name })
     await expect(afterRejoinTask.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(afterRejoinTask.getByText(/重新加入并恢复编辑权限后，请手动重新启用此任务/)).toBeVisible()
@@ -571,7 +593,7 @@ test('DEV-QA26 Windows Electron关闭工作区智能体后暂停例行任务并�
     console.log(`DEV-QA26_METRIC_AGENT_TOGGLE_ELECTRON ${JSON.stringify(toggleMetrics)}`)
     await testInfo.attach('agent-toggle-20-samples.json', { body: JSON.stringify(toggleMetrics, null, 2), contentType: 'application/json' })
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
     const name = `QA26 智能体关闭 ${Date.now()}`
     await dialog.getByLabel('名称', { exact: true }).fill(name)
@@ -598,7 +620,7 @@ test('DEV-QA26 Windows Electron关闭工作区智能体后暂停例行任务并�
     expect(paused.next_due_at).toBeFalsy()
     expect((await api(page, 'GET', '/notifications')).items.some((item: { kind: string; body: string }) => item.kind === 'agent_routine' && item.body.includes('工作区已关闭智能体'))).toBe(true)
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const task = page.locator('article').filter({ hasText: name })
     await expect(task.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(task.getByText(/工作区已关闭智能体.*请手动重新启用此任务/)).toBeVisible()
@@ -623,7 +645,7 @@ test('DEV-QA26 Windows Electron停用例行任务模型后应立即暂停', asyn
       env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL! }, timeout: 60_000 })
     const page = await app.firstWindow()
     await prepareRoutine(page, baseURL!)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
     const name = `QA26 模型停用 ${Date.now()}`
     await dialog.getByLabel('名称', { exact: true }).fill(name)
@@ -654,7 +676,7 @@ test('DEV-QA26 Windows Electron停用例行任务模型后应立即暂停', asyn
     await expect.poll(async () => (await api(page, 'GET', '/model-providers')).find((item: { id: string }) => item.id === provider.id)?.status).toBe('active')
     expect((await api(page, 'GET', '/agent/routines')).items.find((item: { id: string }) => item.id === routine.id)?.status).toBe('paused')
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const readyTask = page.locator('article').filter({ hasText: name })
     await expect(readyTask.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(readyTask.getByText(/任务模型不可用或未通过工具能力自检/)).toBeVisible()
@@ -681,7 +703,7 @@ test('DEV-QA26 Windows Electron修改模型密钥后自检失败暂停例行任�
       env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL! }, timeout: 60_000 })
     const page = await app.firstWindow()
     await prepareRoutine(page, baseURL!)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
     const name = `QA26 模型自检失败 ${Date.now()}`
     await dialog.getByLabel('名称', { exact: true }).fill(name)
@@ -776,7 +798,7 @@ test('DEV-QA26 Windows Electron修改模型密钥后自检失败暂停例行任�
     expect((await api(page, 'GET', '/model-providers')).find((item: { id: string }) => item.id === provider.id)?.status).toBe('active')
 
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const routineCard = page.locator('article').filter({ hasText: name })
     await expect(routineCard.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(routineCard.getByText(/任务模型不可用.*请手动重新启用此任务/)).toBeVisible()
@@ -816,7 +838,7 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
     const username = identity.username as string
     const name = `QA26 系统用户停用 ${Date.now()}`
     await userPage.goto(`${baseURL}/agent`)
-    await userPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(userPage)
     const routineDialog = userPage.getByRole('dialog').filter({ has: userPage.getByRole('heading', { name: '受限例行任务', exact: true }) })
     await routineDialog.getByLabel('名称', { exact: true }).fill(name)
     await routineDialog.getByLabel('任务提示（最多 4000 字）', { exact: true }).fill('按只读权限核对账号表现并生成报告。')
@@ -974,7 +996,7 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
     await userPage.getByRole('button', { name: '登录', exact: true }).click()
     expect((await userLogin).status()).toBe(200)
     await userPage.goto(`${baseURL}/agent`)
-    await userPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(userPage)
     const task = userPage.locator('article').filter({ hasText: name })
     await expect(task.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(task.getByText(/系统用户已停用；重新启用用户后，请手动重新启用此任务。/)).toBeVisible()
@@ -987,7 +1009,7 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
     expect((await api(userPage, 'GET', '/notifications')).items.some((item: { kind: string; body: string; link: string }) => item.kind === 'agent_routine' && item.body.includes('系统用户已停用') && item.link.includes(routine.id))).toBe(true)
     await userPage.reload()
     await userPage.goto(`${baseURL}/agent`)
-    await userPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(userPage)
     const restoredTask = userPage.locator('article').filter({ hasText: name })
     const reenabled = userPage.waitForResponse((response) => new URL(response.url()).pathname === `/api/v1/agent/routines/${routine.id}/control` && response.request().method() === 'POST')
     await restoredTask.getByRole('button', { name: '重新启用', exact: true }).click()
@@ -1035,7 +1057,7 @@ test('DEV-QA26 Windows Electron系统用户停用在途例行任务后保留中�
     const username = identity.username as string
     const name = `QA26 在途例行任务停止 ${Date.now()}`
     await userPage.goto(`${baseURL}/agent`)
-    await userPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(userPage)
     const routineDialog = userPage.getByRole('dialog').filter({ has: userPage.getByRole('heading', { name: '受限例行任务', exact: true }) })
     await routineDialog.getByLabel('名称', { exact: true }).fill(name)
     await routineDialog.getByLabel('任务提示（最多 4000 字）', { exact: true }).fill('只读查询账号表现，等待本次运行被系统管理员停止。')
@@ -1094,7 +1116,7 @@ test('DEV-QA26 Windows Electron系统用户停用在途例行任务后保留中�
     await userPage.getByRole('button', { name: '登录', exact: true }).click()
     expect((await userLogin).status()).toBe(200)
     await userPage.goto(`${baseURL}/agent`)
-    await userPage.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(userPage)
     const pausedTask = userPage.locator('article').filter({ hasText: name })
     await expect(pausedTask.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(pausedTask.getByText(/系统用户已停用；重新启用用户后，请手动重新启用此任务。/)).toBeVisible()
@@ -1171,7 +1193,7 @@ test('DEV-QA26 Windows Electron修改模型接口地址后暂停例行任务并�
       env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL! }, timeout: 60_000 })
     const page = await app.firstWindow()
     await prepareRoutine(page, baseURL!)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const createDialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '受限例行任务', exact: true }) })
     const name = `QA26 模型地址变更 ${Date.now()}`
     await createDialog.getByLabel('名称', { exact: true }).fill(name)
@@ -1246,7 +1268,7 @@ test('DEV-QA26 Windows Electron修改模型接口地址后暂停例行任务并�
     expect((await api(page, 'GET', '/agent/routines')).items.find((item: { id: string }) => item.id === routine.id)).toMatchObject({ status: 'paused', error_code: 'model_unavailable' })
 
     await page.goto(`${baseURL}/agent`)
-    await page.getByRole('button', { name: '例行任务', exact: true }).last().click()
+    await openRoutinePanel(page)
     const task = page.locator('article').filter({ hasText: name })
     await expect(task.getByText('已暂停', { exact: true })).toBeVisible()
     await expect(task.getByText(/任务模型不可用.*请手动重新启用此任务/)).toBeVisible()

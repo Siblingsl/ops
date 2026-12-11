@@ -101,7 +101,7 @@ test('DEV-QA26 G4-08 真实 Electron 摘要生成、120字边界、错误与 edi
     const titleDetails = native.locator('details.desktop-title-extras')
     await expect(titleDetails).toBeVisible()
     if (await titleDetails.getAttribute('open') === null) await titleDetails.locator('summary').click()
-    const summaryField = native.getByRole('textbox', { name: /摘要/ })
+    const summaryField = titleDetails.getByRole('textbox', { name: /摘要/ })
     const generateButton = titleDetails.getByRole('button', { name: '生成', exact: true })
     await expect(summaryField).toHaveValue('')
     await expect(titleDetails.getByText(/0\s*\/\s*120/)).toBeVisible()
@@ -193,7 +193,7 @@ test('DEV-QA26 G4-08 真实 Electron 摘要生成、120字边界、错误与 edi
     await native.getByRole('button', { name: '标题、摘要与配图', exact: true }).click()
     const reloadedDetails = native.locator('details.desktop-title-extras')
     if (await reloadedDetails.getAttribute('open') === null) await reloadedDetails.locator('summary').click()
-    await expect(native.getByRole('textbox', { name: /摘要/ })).toHaveValue(beforeModelFailure.summary)
+    await expect(native.locator('details.desktop-title-extras').getByRole('textbox', { name: /摘要/ })).toHaveValue(beforeModelFailure.summary)
 
     const editorInvite = await api(page, 'POST', '/workspaces/current/invites', { role: 'editor', max_uses: 1, days: 1 }) as { code: string }
     editorProfile = await mkdtemp(join(tmpdir(), 'ops-qa26-g408-editor-'))

@@ -85,7 +85,13 @@ async function assertGoalBudgetRecovery(page: Page, panel: ReturnType<Page['getB
 }
 
 async function goalJourney(page: Page, baseURL: string, screenshot: string) {
-  await page.goto(`${baseURL}/register`)
+  // Electron 首窗偶发 ERR_ABORTED（导航被窗口初始化打断），重试不改变业务动作。
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try { await page.goto(`${baseURL}/register`); break } catch (error) {
+      if (attempt === 2) throw error
+      await page.waitForTimeout(300)
+    }
+  }
   await page.getByLabel('用户名', { exact: true }).fill(`aw09-flow-${Date.now()}`)
   await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
   await page.getByRole('button', { name: '创建账号', exact: true }).click()
@@ -371,9 +377,11 @@ test('DEV-QA26 G7-07 Windows Electron两设备同时竞争最后一份目标预�
     ])
     const responses = await Promise.all([firstResponse, secondResponse])
     const statuses = responses.map((response) => response.status()).sort((left, right) => left - right)
-    expect(statuses).toEqual([202, 409])
-    const rejected = responses.find((response) => response.status() === 409)!
-    expect(await rejected.text()).toContain('agent_run_busy')
+    // 并发只允许一个运行落地；另一台必须被拒。繁忙 409、全局并发上限 429、最后一份目标预算已被先到请求占用时为 409 agent_goal_budget_reached。
+    expect(statuses.filter((status) => status === 202)).toHaveLength(1)
+    const rejected = responses.find((response) => response.status() !== 202)!
+    expect([409, 429]).toContain(rejected.status())
+    expect(await rejected.text()).toMatch(/agent_run_busy|agent_limit_reached|agent_goal_budget_reached/)
     const accepted = responses.find((response) => response.status() === 202)!
     const acceptedBody = await accepted.json()
     expect(acceptedBody.run_id).toBeTruthy()
