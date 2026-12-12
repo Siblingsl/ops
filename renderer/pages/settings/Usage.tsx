@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { Card, CardHeader, cn, Empty, Input, PageHeader, PageState, Tabs } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { get } from '@/lib/api'
@@ -49,6 +50,8 @@ function AgentCostStats() {
   const [group, setGroup] = useState<'day' | 'model' | 'origin' | 'run'>('day')
   const [from, setFrom] = useState(day(new Date(Date.now() - 29 * 86400_000)))
   const [to, setTo] = useState(day(new Date()))
+  const changeFrom = (value: string) => { if (value > to) { toast.error('开始日期不能晚于结束日期'); return } setFrom(value) }
+  const changeTo = (value: string) => { if (value < from) { toast.error('结束日期不能早于开始日期'); return } setTo(value) }
   const { data, isLoading, error, failureReason, isFetching, refetch } = useQuery({
     queryKey: ['agent-cost', group, from, to],
     queryFn: () => get<AgentCostResp>(`/usage/agent-cost?group_by=${group}&from=${from}&to=${to}`),
@@ -86,8 +89,8 @@ function AgentCostStats() {
       <Card data-testid="agent-cost-table">
         <CardHeader className="max-xl:flex-col max-xl:items-stretch max-xl:gap-3" title={<Tabs value={group} onChange={setGroup} items={[{ value: 'day', label: '按天' }, { value: 'model', label: '按模型' }, { value: 'origin', label: '按来源' }, { value: 'run', label: '按 run' }]} />}
           action={<div className="flex items-center gap-2 text-[13px] text-mist-500">
-            <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
-            <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="h-8 w-36 text-[13px]" />
+            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
+            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-[13px]" />
           </div>} />
         {data.rows.length === 0 ? <Empty title="这段时间没有智能体运行" /> : (
           <div className="overflow-x-auto">
@@ -137,6 +140,8 @@ function UsageStats() {
   const [group, setGroup] = useState<'day' | 'task' | 'model' | 'account'>('day')
   const [from, setFrom] = useState(day(new Date(Date.now() - 29 * 86400_000)))
   const [to, setTo] = useState(day(new Date()))
+  const changeFrom = (value: string) => { if (value > to) { toast.error('开始日期不能晚于结束日期'); return } setFrom(value) }
+  const changeTo = (value: string) => { if (value < from) { toast.error('结束日期不能早于开始日期'); return } setTo(value) }
   const { data, isLoading, error, failureReason, isFetching, refetch } = useQuery({ queryKey: ['usage', group, from, to], queryFn: () => get<UsageResp>(`/usage?group_by=${group}&from=${from}&to=${to}`) })
   if (isLoading || !data) return <PageState loading={isLoading} error={error ?? failureReason} retrying={isFetching} onRetry={() => void refetch()} emptyTitle="暂无用量数据" />
   const max = Math.max(1, ...data.rows.map((r) => r.prompt_tokens + r.completion_tokens))
@@ -174,8 +179,8 @@ function UsageStats() {
       <Card data-testid="usage-table">
         <CardHeader className="max-xl:flex-col max-xl:items-stretch max-xl:gap-3" title={<Tabs value={group} onChange={setGroup} items={[{ value: 'day', label: '按天' }, { value: 'task', label: '按任务' }, { value: 'model', label: '按模型' }, { value: 'account', label: '按账号' }]} />}
           action={<div className="flex items-center gap-2 text-[13px] text-mist-500">
-            <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
-            <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="h-8 w-36 text-[13px]" />
+            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
+            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-[13px]" />
           </div>} />
         {data.rows.length === 0 ? <Empty title="这段时间没有 AI 调用" /> : (
           <div className="overflow-x-auto">

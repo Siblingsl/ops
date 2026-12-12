@@ -113,6 +113,9 @@ const desktopOnly = [
   'nw-create-work-desktop.spec.ts',
   'p02c-cold-start-desktop.spec.ts',
   'w00-work-overview-desktop.spec.ts',
+  // DV2-46 主窗线 P06/P07/P09/P11 生产状态与字段闭环。
+  'p06-materials-production.spec.ts',
+  'p07-p11-p09-production-states.spec.ts',
 ]
 
 const sharedScenarios = [
@@ -180,6 +183,7 @@ export default defineConfig({
         'agent-fn11-today-ops.spec.ts',
         'agent-p1-br08-control.spec.ts',
         'plugins-settings.spec.ts',
+        'd131-platform-login-electron.spec.ts',
         'desktop-window-drag.spec.ts', 'desktop-window-zoom.spec.ts', 'platform-intents-real-electron.local.spec.ts',
         'skills-electron.spec.ts', 'toutiao-electron.spec.ts',
         'cx13-account-analysis.spec.ts', 'cx01-render-check.spec.ts', 'cx01-shared-fixtures.spec.ts',

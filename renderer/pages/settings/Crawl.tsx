@@ -144,6 +144,7 @@ function SourceRow({ source, onChange, disabled }: { source: CrawlSource; onChan
   const [maxItems, setMaxItems] = useState(source.max_items)
   const [busy, setBusy] = useState(false)
   const [preview, setPreview] = useState<string>('')
+  const [lastError, setLastError] = useState('')
   const [fallbackIssue, setFallbackIssue] = useState<HotSourceIssue | null>(null)
   const account = useCurrentAccount()
   const sensitive = source.kind === 'xhs_page' || source.kind === 'wechat_page'
@@ -155,8 +156,9 @@ function SourceRow({ source, onChange, disabled }: { source: CrawlSource; onChan
       : 'border-l-transparent'
   const save = async (enabled: boolean) => {
     setBusy(true)
+    setLastError('')
     try { await put(`/admin/crawl/sources/${encodeURIComponent(source.key)}`, { enabled, interval_min: interval, max_items: maxItems }); onChange(); toast.success('来源已更新') }
-    catch (e) { toast.error(errorMessage(e)) } finally { setBusy(false) }
+    catch (e) { const message = errorMessage(e); setLastError(message); toast.error(message) } finally { setBusy(false) }
   }
   const test = async () => {
     setBusy(true)
@@ -188,6 +190,7 @@ function SourceRow({ source, onChange, disabled }: { source: CrawlSource; onChan
       <Button size="sm" className="h-[27px] rounded-[7px] px-2 text-[11px]" disabled={busy || !source.enabled || disabled} onClick={() => save(source.enabled)}>保存限额</Button>
       <Button size="sm" variant="ghost" className="h-[27px] rounded-[7px] px-2 text-[11px]" disabled={busy || disabled || !source.enabled} onClick={test}>试采一次</Button>
     </div>}
+    {lastError && <p role="alert" data-testid={`crawl-source-error-${source.key}`} className="mt-1 text-[11.5px] leading-relaxed text-danger">{lastError}</p>}
     <p className="text-[11px] text-mist-400">
       {source.workspace_id ? '工作区来源' : '全站来源'} · 最近成功：{source.last_ok_at ? formatTime(source.last_ok_at) : '尚无'}
       {activePause ? ` · 暂停至 ${formatTime(source.paused_until)}` : ''}

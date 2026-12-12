@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { FlaskConical } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { Badge, Button, Card, CardHeader, cn, Field, PageHeader, PageLoading, Tabs, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, PageHeader, PageLoading, PageState, Tabs, Textarea } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { errorMessage, get, put } from '@/lib/api'
 import { runeLen } from '@/lib/format'
@@ -18,13 +18,14 @@ interface PromptTemplate {
 }
 
 export default function Prompts() {
-  const { data, isLoading, refetch } = useQuery({ queryKey: ['prompt-templates'], queryFn: () => get<PromptTemplate[]>('/prompt-templates') })
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['prompt-templates'], queryFn: () => get<PromptTemplate[]>('/prompt-templates') })
   const [editing, setEditing] = useState<PromptTemplate | null>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [tab, setTab] = useState<'templates' | 'eval'>('templates')
   const [evalFor, setEvalFor] = useState<{ task: string; candidate?: string }>({ task: '' })
   if (isLoading) return <PageLoading />
+  if (error) return <PageState loading={false} error={error} onRetry={() => void refetch()} />
   const list = data ?? []
   const open = (t: PromptTemplate) => {
     setEditing(t)
@@ -59,6 +60,7 @@ export default function Prompts() {
         <div className={cn('grid min-w-0 gap-5', editing && 'lg:grid-cols-[minmax(0,1.2fr)_minmax(380px,1fr)]')}>
           <Card className={cn('order-2 min-w-0 self-start overflow-hidden', editing && 'lg:order-1')}>
             <CardHeader title="任务模板" desc={`${list.length} 个任务类型 · 保存只追加版本`} />
+            {list.length === 0 ? <div className="px-5 py-10"><Empty title="还没有可编辑的提示词模板" desc="系统模板会在首次启动时初始化；如为空请检查服务端初始化状态。" /></div> : (
             <ul data-testid="prompt-template-list" className="max-h-[360px] divide-y divide-mist-100 overflow-y-auto scrollbar-thin">
               {list.map((t) => (
                 <li key={t.task_type} data-testid="prompt-template-card"
@@ -71,6 +73,7 @@ export default function Prompts() {
                 </li>
               ))}
             </ul>
+            )}
             <p className="border-t border-mist-100 px-5 py-3 text-[11.5px] leading-relaxed text-mist-500">{list.length} 个模板 · 当前每个任务只展示最新活动版本，保存不会覆盖旧版本</p>
           </Card>
           {editing && (

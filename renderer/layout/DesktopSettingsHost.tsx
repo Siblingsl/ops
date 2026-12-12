@@ -364,12 +364,17 @@ function SettingsWindow({ path, onClose, dirty, children }: { path: string; onCl
   const renderSettingsGroup = (group: SettingsGroupName, index: number, advanced = false) => {
     const expanded = advanced ? advancedExpanded : searching || expandedGroup === group
     const groupId = `desktop-settings-group-${index}`
+    const items = visible.filter((item) => desktopSettingsGroup(item) === group)
     return <div key={group} className="desktop-settings-group" data-testid={advanced ? 'desktop-settings-advanced-group' : undefined}>
       <button type="button" className="desktop-settings-group-label" aria-expanded={expanded} aria-controls={groupId}
         onClick={() => { if (advanced) setAdvancedOpen(!advancedOpen); else setExpandedGroup(expandedGroup === group ? '' : group) }}>
-        <span className="desktop-settings-group-title">{group}</span>{expanded ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+        <span className="desktop-settings-group-title">{group}</span>
+        <span className="desktop-settings-group-meta">
+          <span className="desktop-settings-group-count" aria-hidden="true" data-testid={`desktop-settings-group-count-${group}`}>{items.length}</span>
+          {expanded ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+        </span>
       </button>
-      <div id={groupId} className="desktop-settings-group-items" hidden={!expanded}>{visible.filter((item) => desktopSettingsGroup(item) === group).map((item) => <button key={item.path} type="button" aria-current={path === item.path ? 'page' : undefined} aria-description={item.tool ? '在主窗口打开' : undefined} onClick={() => navigate(item.path)} title={item.tool ? `${desktopSettingsEntryLabel(item)} · 在主窗口打开` : desktopSettingsEntryLabel(item)}><span>{desktopSettingsEntryLabel(item)}</span>{item.tool && <ArrowUpRight aria-hidden="true" />}</button>)}</div>
+      <div id={groupId} className="desktop-settings-group-items" hidden={!expanded}>{items.map((item) => <button key={item.path} type="button" aria-current={path === item.path ? 'page' : undefined} aria-description={item.tool ? '在主窗口打开' : undefined} onClick={() => navigate(item.path)} title={item.tool ? `${desktopSettingsEntryLabel(item)} · 在主窗口打开` : desktopSettingsEntryLabel(item)}><span>{desktopSettingsEntryLabel(item)}</span>{item.tool && <ArrowUpRight aria-hidden="true" />}</button>)}</div>
     </div>
   }
 

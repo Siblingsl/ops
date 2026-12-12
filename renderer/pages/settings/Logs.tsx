@@ -95,7 +95,7 @@ export default function Logs() {
   return (
     <div className="animate-fade-in">
       <PageHeader eyebrow="高级与诊断 / 操作日志" title="操作日志" desc="登录、凭证、推送、检查确认等关键操作都会记录。日志中不包含密钥和正文。"
-        action={<><BackToSettings /><Select aria-label="筛选操作类型" value={action} onChange={(e) => setAction(e.target.value)} className="w-40 text-[12.5px]">{filters.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}</Select></>} />
+        action={<><BackToSettings /><Select aria-label="筛选操作类型" value={action} onChange={(e) => setAction(e.target.value)} disabled={q.isLoading || q.isFetchingNextPage} title={q.isLoading || q.isFetchingNextPage ? '正在读取操作日志，暂不能切换筛选' : undefined} className="w-40 text-[12.5px]">{filters.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}</Select></>} />
       <Card className="overflow-hidden" data-testid="logs-card">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-mist-100 px-5 py-2.5">
           <p className="text-[12px] font-medium text-mist-600">{filterLabel} · 按时间倒序</p>
@@ -137,7 +137,11 @@ export default function Logs() {
             })}
           </ul>
         )}
-        {q.hasNextPage ? <div className="border-t border-mist-100 p-3 text-center"><Button size="sm" variant="ghost" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>加载更多</Button></div>
+        {q.isFetchNextPageError ? <div role="alert" data-testid="logs-load-more-error" className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-4 py-3 text-[12px] text-danger">
+            <span>{errorMessage(q.error)}</span>
+            <Button size="sm" variant="outline" onClick={() => void q.fetchNextPage()}>重试加载</Button>
+          </div>
+          : q.hasNextPage ? <div className="border-t border-mist-100 p-3 text-center"><Button size="sm" variant="ghost" loading={q.isFetchingNextPage} onClick={() => q.fetchNextPage()}>加载更多</Button></div>
           : !q.isError && list.length > 0 ? <div className="flex items-center justify-center gap-2 border-t border-mist-100 px-3 py-3 text-[11px] text-mist-400"><span className="h-px w-[22px] bg-mist-200" /><span>已显示全部 {list.length} 条</span><span className="h-px w-[22px] bg-mist-200" /></div> : null}
       </Card>
       <Drawer open={!!active} onClose={() => setActive(null)} title="日志详情" desc={active ? `${logLabel(active)} · ${fmtTime(active.created_at, true)}` : undefined}

@@ -38,6 +38,8 @@
 .desktop-settings-group-label:hover { background: var(--ops-surface); }
 .desktop-settings-group-label svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--ops-muted); }
 .desktop-settings-group-title { min-width: 0; overflow-wrap: anywhere; }
+.desktop-settings-group-meta { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; }
+.desktop-settings-group-count { display: inline-flex; height: 20px; align-items: center; justify-content: center; padding: 0 6px; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10.5px; font-weight: 600; line-height: 1; }
 .desktop-settings-group-items { padding-left: 8px; }
 .desktop-settings-group-items button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--ops-muted); font-size: 13px; line-height: 1.4; cursor: pointer; }
 .desktop-settings-group-items button:hover { background: var(--ops-surface); color: var(--ops-text); }

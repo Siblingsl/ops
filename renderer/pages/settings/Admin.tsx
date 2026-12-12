@@ -4,7 +4,7 @@ import { memo, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, Empty, Field, PageHeader, PageLoading, Select, Switch } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, Field, PageHeader, PageLoading, PageState, Select, Switch } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
@@ -224,6 +224,10 @@ export default function SettingsAdmin() {
 
   if (meLoading) return <PageLoading />
   if (!me?.is_system_admin) return <Navigate to="/settings/accounts" replace />
+
+  const coreError = users.error ?? workspaces.error ?? settings.error ?? usage.error
+  if (coreError) return <PageState loading={false} error={coreError} retrying={users.isFetching || workspaces.isFetching || settings.isFetching || usage.isFetching}
+    onRetry={() => { void users.refetch(); void workspaces.refetch(); void settings.refetch(); void usage.refetch() }} />
 
   // resolveBreaker 恢复一次熔断。要求输入新的 mapping_version，
   // 因为"只翻状态不换映射"等于让同一个坏适配器继续写数（§12）。

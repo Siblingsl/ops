@@ -117,12 +117,21 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
   const [scopes, setScopes] = useState('')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [loadError, setLoadError] = useState('')
 
   const load = useCallback(async () => {
-    if (!hasDesktopBridgeMethod('getMcpOAuthStatus') || !conn.url) return
+    setLoadError('')
+    if (!hasDesktopBridgeMethod('getMcpOAuthStatus') || !conn.url) {
+      setLoadError('当前客户端无法读取 OAuth 状态；请升级到支持该能力的 OPS Desktop。')
+      return
+    }
     const s = readStoredOAuth(conn.id)
     setStored(s)
-    setStatus(await getDesktopMcpOAuthStatus(oauthInput(conn, s.client_id, s.scopes)))
+    try {
+      setStatus(await getDesktopMcpOAuthStatus(oauthInput(conn, s.client_id, s.scopes)))
+    } catch (e) {
+      setLoadError(e instanceof Error && e.message ? e.message : '无法读取 OAuth 状态。')
+    }
   }, [conn.id, conn.url])
 
   useEffect(() => {
@@ -169,7 +178,7 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
     onRevoked()
   }
 
-  return <div className="mt-3 rounded-xl border border-mist-200 bg-mist-50/50 p-3" data-testid={`plugin-oauth-${conn.id}`} data-oauth-state={status?.state ?? 'loading'}>
+  return <div className="mt-3 rounded-xl border border-mist-200 bg-mist-50/50 p-3" data-testid={`plugin-oauth-${conn.id}`} data-oauth-state={status?.state ?? (loadError ? 'error' : 'loading')}>
     <div className="flex flex-wrap items-center gap-2 text-[12px]">
       <KeyRound className="size-3.5 text-mist-500" />
       <span className="font-semibold text-mist-700">OAuth 授权</span>
@@ -177,6 +186,7 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
         ? <span className={status.state === 'authorized' ? 'rounded-full border border-[#BFE3D1] bg-[var(--ops-success-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-success)]' : status.state === 'needs_reauth' ? 'rounded-full border border-gamboge-200 bg-gamboge-50 px-2 py-0.5 text-[11px] text-gamboge-700' : status.state === 'authorizing' ? 'rounded-full border border-[#C9D8F8] bg-[var(--ops-accent-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-accent)]' : 'rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500'}>
           {oauthStateLabels[status.state] ?? status.state}
         </span>
+        : loadError ? <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700">无法读取</span>
         : <span className="rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500">读取中…</span>}
       {busy && <Loader2 className="size-3.5 animate-spin text-mist-400" />}
       {status?.state === 'authorized' && status.expires_at &&
@@ -188,6 +198,10 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
           {status.state === 'needs_reauth' ? '重新授权' : '开始授权'}
         </Button>}
     </div>
+    {loadError && <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] leading-relaxed text-orange-700" role="alert" data-testid="plugin-oauth-error">
+      <span>{loadError}</span>
+      <Button size="sm" variant="ghost" disabled={busy} onClick={() => void load()}>重试</Button>
+    </p>}
     {status?.state === 'needs_reauth' && !showForm &&
       <p className="mt-1.5 text-[11.5px] leading-relaxed text-gamboge-700">令牌缺失或已失效；重新授权后连接恢复，验证失败原因见上方错误行。</p>}
     {showForm && <div className="mt-3 space-y-3" data-testid="plugin-oauth-form">
@@ -300,6 +314,7 @@ function PluginsSideRail({ bridgeReady }: { bridgeReady: boolean }) {
 export default function Plugins() {
   const [connections, setConnections] = useState<PluginConnection[]>([])
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [showAdd, setShowAdd] = useState(false)
   const [draft, setDraft] = useState({
@@ -308,12 +323,15 @@ export default function Plugins() {
   })
 
   const reload = useCallback(async () => {
+    setLoading(true)
     try {
       const data = await api('GET', '/agent/plugin-connections')
       setConnections((data as { connections: PluginConnection[] }).connections)
       setError('')
     } catch (err) {
       setError(String(err instanceof Error ? err.message : err))
+    } finally {
+      setLoading(false)
     }
   }, [])
 
@@ -429,7 +447,7 @@ export default function Plugins() {
 
     <div className="min-[1181px]:grid min-[1181px]:grid-cols-[minmax(0,1fr)_296px] min-[1181px]:items-start min-[1181px]:gap-5">
       <div className="min-w-0 space-y-5">
-        {error && <Notice tone="gamboge">{error}</Notice>}
+        {error && <Notice tone="gamboge"><span className="flex flex-wrap items-center justify-between gap-2"><span>{error}</span><Button size="sm" variant="ghost" disabled={loading} onClick={() => void reload()}>重试读取</Button></span></Notice>}
 
         {showAdd && <section className="space-y-3 rounded-xl border border-mist-200 bg-white p-4 shadow-card" data-testid="plugin-add-form">
           <h2 className="text-sm font-semibold text-ink-700">添加 MCP 连接</h2>
@@ -474,13 +492,15 @@ export default function Plugins() {
             <h2 className="text-sm font-semibold text-ink-700">连接列表（{connections.length}）</h2>
             <span className="text-[11.5px] text-mist-400">按最近更新 · 最多 100 个</span>
           </div>
-          {connections.length === 0 && <section className="rounded-xl border border-mist-200 bg-white px-6 py-12 text-center shadow-card">
+          {loading ? <div className="space-y-3" data-testid="plugin-list-loading" aria-label="正在读取连接">
+            {[0, 1, 2].map((i) => <div key={i} className="h-[118px] animate-pulse rounded-xl border border-mist-200 bg-white shadow-card"><div className="m-4 h-3 w-40 rounded bg-mist-100" /><div className="mx-4 mt-3 h-3 w-64 rounded bg-mist-50" /><div className="mx-4 mt-3 h-3 w-32 rounded bg-mist-50" /></div>)}
+          </div> : connections.length === 0 && !error ? <section className="rounded-xl border border-mist-200 bg-white px-6 py-12 text-center shadow-card">
             <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-mist-100 text-mist-500"><Link2 className="size-5" /></div>
             <h3 className="mt-4 text-[14px] font-semibold text-ink-700">还没有已注册的 MCP 连接。</h3>
             <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-mist-500">添加一个本机 stdio 或远程 HTTPS MCP 连接；创建后先验证，再单独启用。</p>
             <div className="mt-4"><Button size="sm" variant="primary" aria-label="添加第一个连接" onClick={() => setShowAdd(true)}>添加连接</Button></div>
-          </section>}
-          {connections.map((conn) => {
+          </section> : null}
+          {!loading && connections.map((conn) => {
             const tone = stateToneOf(conn.state)
             const transportHref = conn.transport === 'http'
             return <article key={conn.id} className={`min-w-0 rounded-xl border border-l-4 border-mist-200 bg-white p-4 shadow-card ${tone.rail}`} data-testid={`plugin-conn-${conn.id}`} data-state={conn.state}>

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, Info, RotateCcw, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm } from '@/components/dialog'
@@ -21,10 +21,16 @@ export default function Trash() {
   const inv = useInvalidate()
   const canWrite = useCanWrite()
   const navigate = useNavigate()
+  const [busyKey, setBusyKey] = useState('')
+  const busyRef = useRef(false)
   if (isLoading || (isError && !data)) return <PageState loading={isLoading} error={error ?? failureReason} retrying={isFetching} onRetry={() => void refetch()} />
   const all = data ?? []
   const list = all.filter((i) => tab === 'all' || i.type === tab)
   const restore = async (i: Item, open = false) => {
+    const key = `restore:${i.type}:${i.id}`
+    if (busyRef.current) return
+    busyRef.current = true
+    setBusyKey(key)
     try {
       await post(`/trash/${i.type}/${i.id}/restore`)
       toast.success(`已恢复${typeLabel[i.type]}`)
@@ -33,15 +39,24 @@ export default function Trash() {
       if (open && i.type === 'work') navigate(`/works/${i.id}`)
     } catch (e) {
       toast.error(errorMessage(e))
+    } finally {
+      busyRef.current = false
+      setBusyKey('')
     }
   }
   const purge = async (i: Item) => {
     if (!(await confirm({ title: '彻底删除？', desc: `「${i.title}」将被永久删除${i.type === 'work' ? '，包括图片文件和版本历史' : ''}，无法恢复。`, confirmText: '彻底删除', danger: true }))) return
+    if (busyRef.current) return
+    busyRef.current = true
+    setBusyKey(`purge:${i.type}:${i.id}`)
     try {
       await del(`/trash/${i.type}/${i.id}?confirm=true`)
       refetch()
     } catch (e) {
       toast.error(errorMessage(e))
+    } finally {
+      busyRef.current = false
+      setBusyKey('')
     }
   }
   const count = (t: Item['type']) => all.filter((i) => i.type === t).length
@@ -99,9 +114,9 @@ export default function Trash() {
                     </div>
                     <span className={cn('justify-self-end whitespace-nowrap text-[11.5px] tabular-nums', i.days_left <= 3 ? 'rounded-full bg-orange-50 px-2 py-0.5 font-bold text-danger ring-1 ring-inset ring-orange-200' : 'text-mist-400')}>{i.days_left} 天后清除</span>
                     <div className="flex items-center justify-end gap-0.5">
-                      {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-[7px] px-2 text-[11.5px] font-semibold" icon={<RotateCcw className="size-3.5" />} onClick={() => restore(i)}>恢复</Button>}
-                      {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-[7px] px-2 text-[11.5px] font-semibold" onClick={() => restore(i, true)}>恢复并查看</Button>}
-                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" onClick={() => purge(i)}>彻底删除</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-[7px] px-2 text-[11.5px] font-semibold" icon={<RotateCcw className="size-3.5" />} loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i)}>恢复</Button>}
+                      {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-[7px] px-2 text-[11.5px] font-semibold" loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i, true)}>恢复并查看</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" loading={busyKey === `purge:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => purge(i)}>彻底删除</Button>}
                     </div>
                   </li>
                 ))}

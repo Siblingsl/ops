@@ -34,7 +34,7 @@ const FILE_SCOPE = {
 } as const
 
 export default function ExportPage() {
-  const { data: accounts } = useAccounts()
+  const { data: accounts, isError: accountsError, error: accountsErrorObj, refetch: refetchAccounts } = useAccounts()
   const [kind, setKind] = useState('works')
   const [accountId, setAccountId] = useState('')
   const [busy, setBusy] = useState(false)
@@ -80,6 +80,10 @@ export default function ExportPage() {
                   <option value="">全部账号</option>
                   {(accounts ?? []).map((a) => <option key={a.id} value={a.id}>{platformLabel[a.platform]} · {a.name}</option>)}
                 </Select>
+                {accountsError && <p role="alert" data-testid="export-accounts-error" className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] leading-relaxed text-orange-700">
+                  <span>账号列表读取失败（{errorMessage(accountsErrorObj)}），当前只能按“全部账号”导出。</span>
+                  <Button size="sm" variant="ghost" onClick={() => void refetchAccounts()}>重试</Button>
+                </p>}
               </div>
             )}
           </div>

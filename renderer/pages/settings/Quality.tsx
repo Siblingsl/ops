@@ -203,19 +203,25 @@ export function QualityBoard() {
       {drill && (
         <Card className="overflow-hidden">
           <CardHeader title="最近调用" desc="反馈只保存结果和原因标签，不保存正文。" />
-          <ul className="divide-y divide-mist-100 text-[12.5px]">
-            {(calls.data ?? []).map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 transition-colors hover:bg-mist-50/60">
-                <span className="w-20 text-mist-400">{relTime(c.at)}</span>
-                <span className="w-28 truncate text-mist-600">{c.account || '—'}</span>
-                <span className="w-44 truncate font-mono text-[11.5px] text-mist-500">{c.model}</span>
-                <span className="tabular-nums text-mist-500">{c.tokens} token · {(c.latency_ms / 1000).toFixed(1)}s</span>
-                <Badge tone={c.outcome === 'accepted' || c.outcome === 'edited' ? 'green' : c.outcome ? 'gamboge' : 'gray'}>{outcomeLabel[c.outcome] ?? c.outcome}</Badge>
-                {c.rating === -1 && <Badge tone="red">👎 {c.reasons.join('、')}</Badge>}
-                {c.edit_ratio != null && <span className="text-mist-400">改动 {pct(c.edit_ratio)}</span>}
-              </li>
-            ))}
-          </ul>
+          {calls.isPending ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400">正在读取最近调用…</p>
+            : calls.isError ? <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-[12.5px] text-red-600" role="alert" data-testid="quality-calls-error">
+                <span>{errorMessage(calls.error)}</span>
+                <Button size="sm" variant="ghost" onClick={() => void calls.refetch()}>重试</Button>
+              </div>
+            : !calls.data?.length ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400" data-testid="quality-calls-empty">这段时间没有调用</p>
+            : <ul className="divide-y divide-mist-100 text-[12.5px]">
+                {(calls.data ?? []).map((c) => (
+                  <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 transition-colors hover:bg-mist-50/60">
+                    <span className="w-20 text-mist-400">{relTime(c.at)}</span>
+                    <span className="w-28 truncate text-mist-600">{c.account || '—'}</span>
+                    <span className="w-44 truncate font-mono text-[11.5px] text-mist-500">{c.model}</span>
+                    <span className="tabular-nums text-mist-500">{c.tokens} token · {(c.latency_ms / 1000).toFixed(1)}s</span>
+                    <Badge tone={c.outcome === 'accepted' || c.outcome === 'edited' ? 'green' : c.outcome ? 'gamboge' : 'gray'}>{outcomeLabel[c.outcome] ?? c.outcome}</Badge>
+                    {c.rating === -1 && <Badge tone="red">👎 {c.reasons.join('、')}</Badge>}
+                    {c.edit_ratio != null && <span className="text-mist-400">改动 {pct(c.edit_ratio)}</span>}
+                  </li>
+                ))}
+              </ul>}
         </Card>
       )}
       <div className="grid gap-5 lg:grid-cols-2">
@@ -263,15 +269,20 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
   const [sel, setSel] = useState<EvalCase | null>(null)
   const [tplB, setTplB] = useState('')
   const [busy, setBusy] = useState(false)
+  const [adding, setAdding] = useState(false)
   const runs = useQuery({ queryKey: ['eval-runs', sel?.id], queryFn: () => get<EvalRun[]>(`/prompt-eval/cases/${sel!.id}/runs`), enabled: !!sel })
   const label = (t: string) => tpls.data?.find((x) => x.task_type === t)?.label ?? t
   const addCase = async () => {
+    if (adding) return
+    setAdding(true)
     try {
       await post('/prompt-eval/cases', { task_type: task || tpls.data?.[0]?.task_type })
       toast.success('已把最近一次调用的上下文保存为测试用例')
       void cases.refetch()
     } catch (e) {
       toast.error(errorMessage(e))
+    } finally {
+      setAdding(false)
     }
   }
   const run = async () => {
@@ -299,10 +310,15 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             <Select value={task} onChange={(e) => setTask(e.target.value)} className="min-w-0 flex-1">
               {(tpls.data ?? []).map((t) => <option key={t.task_type} value={t.task_type}>{t.label}</option>)}
             </Select>
-            <Button icon={<Plus className="size-4" />} onClick={addCase}>保存用例</Button>
+            <Button icon={<Plus className="size-4" />} data-testid="prompt-add-case" loading={adding} disabled={adding} onClick={addCase}>保存用例</Button>
           </div>
         ) : <p className="mb-4 text-[12.5px] leading-relaxed text-mist-500">只读模式：用例可查看，保存与对比跑批由所有者执行。</p>}
-        {(cases.data ?? []).length === 0 ? <p className="py-6 text-center text-[12.5px] text-mist-400">还没有测试用例</p> : (
+        {(cases.isPending) ? <p data-testid="prompt-eval-cases-loading" className="py-6 text-center text-[12.5px] text-mist-400">正在读取测试用例…</p>
+          : cases.isError ? <div role="alert" data-testid="prompt-eval-cases-error" className="space-y-2 py-4 text-[12.5px] text-red-600">
+              <p>{errorMessage(cases.error)}</p>
+              <Button size="sm" variant="outline" onClick={() => void cases.refetch()}>重试</Button>
+            </div>
+          : (cases.data ?? []).length === 0 ? <p data-testid="prompt-eval-cases-empty" className="py-6 text-center text-[12.5px] text-mist-400">还没有测试用例</p> : (
           <ul className="space-y-1">
             {(cases.data ?? []).map((c) => (
               <li key={c.id}>
@@ -345,7 +361,13 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
               <div className="mt-3 flex justify-end"><Button variant="primary" icon={<FlaskConical className="size-4" />} loading={busy} disabled={!tplB.trim()} onClick={run}>新旧各跑一次</Button></div>
             </Card>
           ) : <p className="text-[12.5px] text-mist-500">新旧对比跑批由所有者执行；你仍可查看历史对比结果。</p>}
-          {(runs.data ?? []).map((r) => (
+          {runs.isPending ? <p className="py-4 text-center text-[12.5px] text-mist-400">正在读取历史对比…</p>
+            : runs.isError ? <div role="alert" data-testid="prompt-eval-runs-error" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-100 bg-red-50/60 px-3 py-2 text-[12.5px] text-red-600">
+                <span>{errorMessage(runs.error)}</span>
+                <Button size="sm" variant="ghost" onClick={() => void runs.refetch()}>重试</Button>
+              </div>
+            : !runs.data?.length ? <p className="py-4 text-center text-[12.5px] text-mist-400">还没有对比结果；修改候选提示词后点「新旧各跑一次」。</p>
+            : (runs.data ?? []).map((r) => (
             <Card key={r.id} className="min-w-0 p-4">
               <div className="mb-2 flex items-center justify-between text-[12px] text-mist-500">
                 <span>{relTime(r.created_at)} · A=v{r.template_version_a}，B=候选</span>
