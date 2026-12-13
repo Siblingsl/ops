@@ -29,6 +29,20 @@ const (
 
 var metricShotKeys = []string{"impressions", "reads", "likes", "wows", "favorites", "comments", "shares", "follows_gained"}
 
+// metricShotKeysFor keeps recognition aligned with the platform prompt. A model may
+// hallucinate a field from another platform; only fields the prompt asked for are
+// allowed into the pending row.
+func metricShotKeysFor(platform string) []string {
+	switch platform {
+	case "wechat_mp":
+		return []string{"reads", "likes", "wows", "favorites", "shares", "comments", "follows_gained"}
+	case "xhs":
+		return []string{"reads", "likes", "favorites", "comments", "shares", "follows_gained"}
+	default:
+		return metricShotKeys
+	}
+}
+
 var metricShotLabels = map[string]string{
 	"reads": "阅读/观看", "likes": "点赞", "wows": "在看", "favorites": "收藏",
 	"comments": "评论/留言", "shares": "分享", "follows_gained": "涨粉/新增关注",
@@ -213,7 +227,7 @@ func metricShotPrompt(platform string, works []recentWork) string {
 		}
 		b.WriteString("\n")
 	}
-	fields := "reads=阅读，likes=点赞，wows=在看，shares=分享，comments=留言，follows_gained=新增关注"
+	fields := "reads=阅读，likes=点赞，wows=在看，favorites=收藏，shares=分享，comments=留言，follows_gained=新增关注"
 	if platform == "xhs" {
 		fields = "reads=观看/浏览，likes=点赞，favorites=收藏，comments=评论，shares=分享，follows_gained=涨粉"
 	} else if platform == "toutiao" {
@@ -363,7 +377,7 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 		seen := rawNumbers(row.RawText)
 		seen64 := rawNumbers64(row.RawText)
 		found := false
-		for _, k := range metricShotKeys {
+		for _, k := range metricShotKeysFor(a.Platform) {
 			if k == "follows_gained" && row.AccountFollowerHint {
 				row.Dropped = append(row.Dropped, "账号净粉丝不能作为单篇新增关注")
 				continue

@@ -32,6 +32,10 @@ async function makeNoPermissionPresentation(page: Page, accountID: string) {
 }
 
 async function clearRememberedAccount(page: Page, baseURL: string) {
+  // 先进入设置路由再清 key：登录后首页会把第一个活跃账号兜底写入 localStorage，
+  // 若先清 key 再 goto，首页 effect 可能在导航前把 key 写回，空账号态会偶发
+  // 变成“已选中账号”。先离开首页可让清理结果稳定保留到下一次加载。
+  await page.goto(`${baseURL}/settings/accounts`)
   await page.evaluate(() => {
     for (const key of Object.keys(localStorage)) {
       if (key.startsWith('ops.currentAccount.v2:')) localStorage.removeItem(key)

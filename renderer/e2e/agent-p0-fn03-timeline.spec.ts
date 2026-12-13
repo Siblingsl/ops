@@ -36,6 +36,12 @@ test('DEV-AI-39 FN-03 运行时间线成功折叠与失败展开', async ({ page
   const successHead = successTimeline.locator('.desktop-agent-timeline-head')
   await expect(successHead).toContainText(/已读取 2 项资料/)
   await expect(successHead).toHaveAttribute('aria-expanded', 'false')
+  // 运行结束时 AgentMessageStream 会从 visibleRunID 兜底时间线切换到持久化的 assistant-run
+  // 时间线，同一个 runId 的组件会重新挂载并把 open 重置。先等 run 真正收尾，避免点击落在
+  // 即将卸载的旧按钮上；后续展开断言不变。
+  const conversationPath = new URL(page.url()).pathname
+  await expect.poll(async () => (await api(page, 'GET', `/agent/conversations/${conversationPath.split('/').pop()!}`)).active_run, { timeout: 30_000 }).toBeNull()
+  await expect(page.locator('.desktop-agent-run-live')).toHaveCount(0)
   const headMetrics = await successHead.evaluate((element) => ({
     fontSize: getComputedStyle(element).fontSize,
     minHeight: getComputedStyle(element).minHeight,
@@ -64,7 +70,6 @@ test('DEV-AI-39 FN-03 运行时间线成功折叠与失败展开', async ({ page
   expect(objectMetrics.fontSize).toBe('12px')
   expect(objectMetrics.text, '对象名不携带 JSON 参数').not.toMatch(/[{}"]/)
 
-  const conversationPath = new URL(page.url()).pathname
   await expect.poll(async () => (await api(page, 'GET', `/agent/conversations/${conversationPath.split('/').pop()!}`)).active_run, { timeout: 30_000 }).toBeNull()
   await expect(page.locator('.desktop-agent-run-live')).toHaveCount(0)
   const screenshotDir = resolve(process.cwd(), '../.playwright-results')

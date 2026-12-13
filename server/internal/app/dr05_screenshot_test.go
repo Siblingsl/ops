@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -111,6 +112,54 @@ func TestDR05NumberFaithfulness(t *testing.T) {
 	got64 := rawNumbers64("展现 9007199254740993 阅读 89")
 	if !got64[9007199254740993] || !got64[89] {
 		t.Fatalf("int64 literal numbers missing: %v", got64)
+	}
+}
+
+// P09 §11.1/§11.3：公众号数据接口本身返回 add_to_fav_user，截图也可出现“收藏”，
+// 因此公众号识别提示必须是 7 字段，且解析/确认链路必须保留 favorites；不能只改前端列。
+func TestDR05WechatScreenshotPromptAndFavorites(t *testing.T) {
+	prompt := metricShotPrompt("wechat_mp", nil)
+	for _, want := range []string{"reads=阅读", "likes=点赞", "wows=在看", "favorites=收藏", "comments=留言", "shares=分享", "follows_gained=新增关注"} {
+		if !strings.Contains(prompt, want) {
+			t.Fatalf("wechat prompt missing %q: %s", want, prompt)
+		}
+	}
+	if strings.Contains(prompt, "impressions=") {
+		t.Fatalf("wechat prompt must not ask for impressions: %s", prompt)
+	}
+	keys := metricShotKeysFor("wechat_mp")
+	if !slices.Contains(keys, "favorites") || slices.Contains(keys, "impressions") {
+		t.Fatalf("wechat screenshot keys must contain favorites and exclude impressions: %v", keys)
+	}
+	fav := 8
+	if err := (&metricInput{Favorites: &fav}).validate("wechat_mp"); err != nil {
+		t.Fatalf("wechat metric favorites must validate: %v", err)
+	}
+
+	seedMetricScreenshotRoute(t)
+	a := drAccount(t, "wechat_mp", "公众号收藏解析号")
+	publishedAt := env.srv.now().AddDate(0, 0, -2)
+	w := drWork(t, a, "公众号收藏解析作品", "published", &publishedAt)
+	st, body := uploadShots(t, a.ID.String(), 1, "")
+	if st != 200 {
+		t.Fatalf("recognize: %d %s", st, body)
+	}
+	var res shotResp
+	if err := json.Unmarshal(body, &res); err != nil || len(res.Rows) != 1 {
+		t.Fatalf("decode: %v %s", err, body)
+	}
+	row := res.Rows[0]
+	if row.WorkID == nil || *row.WorkID != w.ID || row.Favorites == nil || *row.Favorites != fav {
+		t.Fatalf("wechat screenshot must parse favorites: %+v", row)
+	}
+	if !strings.Contains(row.RawText, "收藏 8") {
+		t.Fatalf("raw_text must keep the source 收藏 value: %q", row.RawText)
+	}
+	var got metricResp
+	env.mustJSON(t, "POST", "/api/v1/metrics/screenshots/"+res.ID+"/rows/0/confirm",
+		map[string]any{"work_id": w.ID, "favorites": fav}, &got)
+	if got.Source != "screenshot" || got.Favorites == nil || *got.Favorites != fav {
+		t.Fatalf("confirmed wechat favorites: %+v", got.Metric)
 	}
 }
 

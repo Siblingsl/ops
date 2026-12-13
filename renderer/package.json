@@ -49,6 +49,9 @@
   "pnpm": {
     "overrides": {
       "markdown-it": "^14.3.3"
+    },
+    "patchedDependencies": {
+      "playwright@1.64.0": "patches/playwright@1.64.0.patch"
     }
   }
 }

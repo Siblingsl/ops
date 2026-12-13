@@ -1,0 +1,18 @@
+diff --git a/lib/runner/index.js b/lib/runner/index.js
+index 35b52d207c30d3888143315273c35a9bef0d1237..a71beaae003eb936def11033949ca4d6e749aa4a 100644
+--- a/lib/runner/index.js
++++ b/lib/runner/index.js
+@@ -2033,6 +2033,13 @@ var ProcessHost = class extends import_events.EventEmitter {
+         const result = await raceAgainstDeadline2(() => exitPromise, lastHeartbeat + timeout);
+         if (!result.timedOut)
+           return;
++        // The worker process may already have exited while its artifacts removal is still
++        // running in onExit(). No heartbeat follows an exit and there is nothing to kill;
++        // wait for cleanup without reporting a false force-kill. Mirrors upstream #44304.
++        if (this._processDidExit) {
++          await exitPromise;
++          return;
++        }
+         if (monotonicTime3() < lastHeartbeat + timeout)
+           continue;
+         this.emit("processError", { message: `Error: ${this._processName} process did not exit within ${timeout}ms after stop, force-killed it` });
