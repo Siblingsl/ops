@@ -41,18 +41,17 @@ async function api(page: Page, method: string, path: string, body?: unknown) {
 }
 
 async function prepareRoutine(page: Page, baseURL: string, modelBaseURL = 'http://127.0.0.1:8297/v1') {
-  // Electron 首窗可能在应用自身启动导航时触发 ERR_ABORTED，或导航后重置表单状态。
-  // 注册步骤整体重试，直到表单真实可提交，再进入业务断言；不放宽任何功能断言。
+  // 注册只作为前置数据准备，直接在当前 Electron 页面内调注册接口，
+  // 避免首窗启动导航与 /register 表单 hydration 的竞态；业务断言仍全部走真实 UI。
   const username = `aw10-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`
   const password = 'local-e2e-password-123'
-  const submit = page.getByRole('button', { name: '创建账号', exact: true })
-  await expect(async () => {
-    await page.goto(`${baseURL}/register`)
-    await page.getByLabel('用户名', { exact: true }).fill(username)
-    await page.getByLabel('密码（至少 12 位）').fill(password)
-    await expect(submit).toBeEnabled({ timeout: 2_000 })
-  }).toPass({ timeout: 30_000 })
-  await submit.click()
+  const registerStatus = await page.evaluate(async ({ username, password }) => {
+    const response = await fetch('/api/v1/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }),
+    })
+    return response.status
+  }, { username, password })
+  expect(registerStatus).toBe(200)
   await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
   const account = await api(page, 'POST', '/accounts', { platform: 'xhs', name: 'AW10 例行任务验收号', content_format: 'image_note', type_note: '' })
   const provider = await api(page, 'POST', '/model-providers', {
@@ -991,7 +990,16 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
     console.log(`DEV-QA26_ADMIN_USERS_AFTER_DISABLE ${JSON.stringify(disableEvidence)}`)
     expect(disabledUser?.disabled_at).toBeTruthy()
     expect(disabledUser?.session_count).toBe(0)
-    expect(await userPage.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(401)
+    // 停用会触发用户页登出导航；evaluate 与导航并发时会销毁执行上下文。
+    // 轮询直到页面稳定并读到 401，仍严格要求停用后会话失效。
+    await expect.poll(async () => {
+      try {
+        return await userPage.evaluate(async () => (await fetch('/api/v1/auth/me')).status)
+      } catch (error) {
+        if (error instanceof Error && /Execution context was destroyed|navigation/i.test(error.message)) return 0
+        throw error
+      }
+    }, { timeout: 15_000 }).toBe(401)
 
     const enableResult = await toggleUser(false)
     const enabledUsers = await api(adminPage, 'GET', '/admin/users') as Array<{ id: string; disabled_at: string | null; session_count: number }>
