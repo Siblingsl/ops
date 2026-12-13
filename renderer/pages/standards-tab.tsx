@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Archive, ArchiveRestore, Plus } from 'lucide-react'
 import { useState } from 'react'
-import { Badge, Button, Card, CardHeader, Field, Input, Notice, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Field, Input, Notice, PageState, Textarea } from '@/components/ui'
 import { ApiError, errorMessage, get, post } from '@/lib/api'
 import { useCanWrite } from '@/lib/session'
 import type { Account } from '@/lib/types'
@@ -82,10 +82,25 @@ export default function StandardsTab({ account }: { account: Account }) {
           desc="这是给你的软口径备忘：定位说明与文本建议只约束你自己的写作取舍，不替代平台硬检查；当前生效版本会随每次发布前检查冻结留档。" />
         <div className="p-[8px_20px_20px]">
           {error && <div className="mb-2"><Notice tone="red">{error}</Notice></div>}
-          {effective.data?.standard && <div className="mt-2 flex flex-wrap items-start gap-2 rounded-[9px] border border-[rgba(30,145,98,.2)] bg-[color-mix(in_srgb,var(--ops-success-soft)_60%,var(--ops-surface))] px-[11px] py-[10px] text-[12px]" data-testid="standards-effective">
-            <p className="text-[12.5px] font-semibold text-[var(--ops-success)]">当前生效 v{effective.data.standard.version}（自 {effective.data.standard.effective_from}）</p>
-            {effective.data.standard.positioning && <p className="w-full text-mist-600">{effective.data.standard.positioning}</p>}
-          </div>}
+          {effective.isError ? (
+            <div className="mt-2" data-testid="standards-effective-error">
+              <Notice tone="red">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span>当前生效标准读取失败：{errorMessage(effective.error)}</span>
+                  <Button size="sm" variant="secondary" loading={effective.isFetching} onClick={() => void effective.refetch()}>重试</Button>
+                </div>
+              </Notice>
+            </div>
+          ) : effective.isLoading ? (
+            <p className="mt-2 text-[12px] text-mist-400" data-testid="standards-effective-loading">正在读取当前生效标准…</p>
+          ) : effective.data?.standard ? (
+            <div className="mt-2 flex flex-wrap items-start gap-2 rounded-[9px] border border-[rgba(30,145,98,.2)] bg-[color-mix(in_srgb,var(--ops-success-soft)_60%,var(--ops-surface))] px-[11px] py-[10px] text-[12px]" data-testid="standards-effective">
+              <p className="text-[12.5px] font-semibold text-[var(--ops-success)]">当前生效 v{effective.data.standard.version}（自 {effective.data.standard.effective_from}）</p>
+              {effective.data.standard.positioning && <p className="w-full text-mist-600">{effective.data.standard.positioning}</p>}
+            </div>
+          ) : (
+            <p className="mt-2 text-[12px] text-mist-400" data-testid="standards-effective-empty">当前没有生效的回复标准。</p>
+          )}
           <div className="mt-3 grid grid-cols-1 gap-[14px] min-[1261px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
             {canWrite && <div className="space-y-2">
               <Field label={`定位说明（≤500 字，不回写账号定位）`}>
@@ -104,7 +119,7 @@ export default function StandardsTab({ account }: { account: Account }) {
               </div>
             </div>}
             <div data-testid="standards-list" className={`min-w-0 space-y-[7px] ${canWrite ? '' : 'min-[1261px]:col-span-2'}`}>
-              {list.data?.items.map((item) => (
+              {list.isError ? <PageState loading={false} error={list.error} retrying={list.isFetching} onRetry={() => void list.refetch()} /> : list.isLoading ? <p className="text-[12px] text-mist-400" data-testid="standards-list-loading">正在读取标准版本…</p> : list.data?.items.map((item) => (
                 <Card key={item.version} className={`rounded-[10px] border border-mist-100 bg-white p-[10px_11px] shadow-none ${item.archived_at ? 'border-dashed opacity-80' : ''}`} data-testid="standard-version-item">
                   <div className="flex flex-wrap items-center gap-[6px]">
                     <strong className="text-[13px] font-semibold text-mist-900">v{item.version}</strong>
@@ -122,7 +137,7 @@ export default function StandardsTab({ account }: { account: Account }) {
                   </ul>}
                 </Card>
               ))}
-              {list.data && list.data.items.length === 0 && <p className="text-[12px] text-mist-400">还没有标准版本。留空也可以，发布前检查不因此阻断。</p>}
+              {!list.isError && !list.isLoading && list.data && list.data.items.length === 0 && <p className="text-[12px] text-mist-400">还没有标准版本。留空也可以，发布前检查不因此阻断。</p>}
             </div>
           </div>
         </div>

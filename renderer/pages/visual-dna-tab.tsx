@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
-import { Badge, Button, Card, CardHeader, Field, Input, Notice, Select, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Field, Input, Notice, PageState, Select, Textarea } from '@/components/ui'
 import { ApiError, errorMessage, get, post, put } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { useCanWrite, useMe } from '@/lib/session'
@@ -167,8 +167,9 @@ export default function VisualDNATab({ account }: { account: Account }) {
   const pages = history.data?.pages ?? []
   const versions = pages.flatMap((page) => page.items)
   const lockedReason = account.status !== 'active' ? '账号已停用，不能修改视觉 DNA' : !isOwner ? '只有工作区所有者可以修改' : ''
-  const logoMissing = !!draft?.logo_asset_id && !assets.data?.some((asset) => asset.id === draft.logo_asset_id)
+  const logoMissing = !!draft?.logo_asset_id && !!assets.data && !assets.data.some((asset) => asset.id === draft.logo_asset_id)
 
+  if (currentQuery.isError) return <PageState loading={false} error={currentQuery.error} retrying={currentQuery.isFetching} onRetry={() => void currentQuery.refetch()} />
   if (!draft || currentQuery.isLoading) return <div className="rounded-xl border border-mist-200 bg-white p-5 text-sm text-mist-500">正在读取账号视觉 DNA…</div>
 
   return (
@@ -222,7 +223,18 @@ export default function VisualDNATab({ account }: { account: Account }) {
                 <option value="">不设置 Logo</option>
                 {(assets.data ?? []).map((asset) => <option key={asset.id} value={asset.id}>{asset.alt_text || asset.id} · {asset.width}×{asset.height}</option>)}
               </Select>
-              {!assets.data?.length && <p className="mt-1 text-xs text-mist-500">暂无账号级图片；此页不新增上传入口。</p>}
+              {assets.isError ? (
+                <div className="mt-1" data-testid="visual-dna-assets-error">
+                  <Notice tone="red">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span>账号级图片读取失败：{errorMessage(assets.error)}</span>
+                      <Button size="sm" variant="secondary" loading={assets.isFetching} onClick={() => void assets.refetch()}>重试</Button>
+                    </div>
+                  </Notice>
+                </div>
+              ) : assets.isLoading ? (
+                <p className="mt-1 text-xs text-mist-500" data-testid="visual-dna-assets-loading">正在读取账号级图片…</p>
+              ) : !assets.data?.length ? <p className="mt-1 text-xs text-mist-500">暂无账号级图片；此页不新增上传入口。</p> : null}
             </Field>
             <Field className="min-w-0" label="水印文字" hint="最多 40 个字符">
               <Input aria-label="水印文字" maxLength={40} value={draft.watermark.text} disabled={!canManage || busy} title={lockedReason || undefined} onChange={(event) => update((value) => ({ ...value, watermark: { ...value.watermark, text: event.target.value } }))} />
@@ -257,7 +269,7 @@ export default function VisualDNATab({ account }: { account: Account }) {
       <Card className="overflow-hidden border-0 shadow-card">
         <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]" title="视觉 DNA 历史" desc="历史令牌保持完整；回滚会复制所选版本并创建一个新版本。" />
         <div className="px-5 pb-5 pt-2">
-          {history.isLoading ? <p className="text-sm text-mist-500">正在读取历史版本…</p> : versions.length === 0 ? <p className="text-sm text-mist-500">尚无历史版本。</p> : (
+          {history.isError ? <PageState loading={false} error={history.error} retrying={history.isFetching} onRetry={() => void history.refetch()} /> : history.isLoading ? <p className="text-sm text-mist-500">正在读取历史版本…</p> : versions.length === 0 ? <p className="text-sm text-mist-500">尚无历史版本。</p> : (
             <ol className="divide-y divide-mist-100" data-testid="visual-dna-history">
               {versions.map((item) => (
                 <li key={item.version} data-testid={`visual-dna-version-${item.version}`} className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
@@ -268,7 +280,7 @@ export default function VisualDNATab({ account }: { account: Account }) {
               ))}
             </ol>
           )}
-          {history.hasNextPage && <div className="mt-3 flex justify-center border-t border-mist-100 pt-3"><Button variant="ghost" loading={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>加载更早版本</Button></div>}
+          {!history.isError && history.hasNextPage && <div className="mt-3 flex justify-center border-t border-mist-100 pt-3"><Button variant="ghost" loading={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>加载更早版本</Button></div>}
         </div>
       </Card>
     </div>

@@ -242,7 +242,7 @@ function BootstrapWizard({ account, onClose, onApply }: { account: Account; onCl
 function MemoryTab({ account }: { account: Account }) {
   const canWrite = useCanWrite()
   const inv = useInvalidate()
-  const { data, isLoading } = useQuery({ queryKey: ['memories', account.id], queryFn: () => get<Memory[]>(`/accounts/${account.id}/memories`) })
+  const { data, isLoading, isError, error, isFetching, refetch } = useQuery({ queryKey: ['memories', account.id], queryFn: () => get<Memory[]>(`/accounts/${account.id}/memories`) })
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState<Memory | null>(null)
   const [text, setText] = useState('')
@@ -294,14 +294,14 @@ function MemoryTab({ account }: { account: Account }) {
     { status: 'disabled', title: '已停用', desc: '' },
   ]
   return (
-    <Card className="overflow-hidden border-0 shadow-card">
+    <Card className="overflow-hidden border-0 shadow-card" data-testid="profile-memory-tab">
       <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
         title="AI 写作记忆" desc="记住你的偏好，让 AI 越用越懂你。每条记忆都要你确认后才生效，随时可以停用。"
         action={canWrite ? <>
           <Button size="sm" icon={<Brain className="size-3.5" />} onClick={distill}>从最近修改中提炼</Button>
           <Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => open(null)}>手动添加</Button>
         </> : undefined} />
-      {isLoading ? <PageLoading /> : list.length === 0 ? (
+      {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
         <Empty icon={<Brain className="size-5" />} title="还没有记忆" desc="例如「不用感叹号」「结尾给一个可执行的小建议」。你在编辑器里反复使用的指令，也会被建议成记忆。"
           action={canWrite ? <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => open(null)}>写下第一条记忆</Button> : undefined} />
       ) : (
@@ -637,7 +637,7 @@ function SampleDialog({ accountId, editing, onClose }: { accountId: string; edit
 }
 
 function SamplesTab({ account }: { account: Account }) {
-  const { data, isLoading } = useQuery({ queryKey: ['samples', account.id], queryFn: () => get<StyleSample[]>(`/accounts/${account.id}/style-samples`) })
+  const { data, isLoading, isError, error, isFetching, refetch } = useQuery({ queryKey: ['samples', account.id], queryFn: () => get<StyleSample[]>(`/accounts/${account.id}/style-samples`) })
   const [dialog, setDialog] = useState<{ editing: StyleSample | null } | null>(null)
   const inv = useInvalidate()
   const list = data ?? []
@@ -647,12 +647,12 @@ function SamplesTab({ account }: { account: Account }) {
     inv(['samples', account.id], ['health', account.id], ['dashboard', account.id])
   }
   return (
-    <Card className="overflow-hidden border-0 shadow-card">
+    <Card className="overflow-hidden border-0 shadow-card" data-testid="profile-samples-tab">
       <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
-        title={<span className="flex items-center gap-2">风格样本<Badge tone={list.length >= 3 ? 'green' : 'gamboge'}>{list.length} 篇</Badge></span>}
+        title={<span className="flex items-center gap-2">风格样本<Badge tone={isError ? 'gray' : list.length >= 3 ? 'green' : 'gamboge'}>{isError ? '—' : `${list.length} 篇`}</Badge></span>}
         desc="建议 3–10 篇。生成时按篇幅挑选最相关的几篇放入提示词，只模仿语气与结构，不复用其中的事实。"
         action={<Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => setDialog({ editing: null })} disabled={list.length >= 10}>添加</Button>} />
-      {isLoading ? <PageLoading /> : list.length === 0 ? (
+      {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
         <Empty icon={<FileText className="size-5" />} title="还没有风格样本" desc="粘贴你过去写的作品，AI 起草时会模仿你的语气和段落节奏。"
           action={<Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>粘贴第一篇样本</Button>} />
       ) : (
@@ -771,7 +771,7 @@ function CharacterDialog({ accountId, editing, onClose }: { accountId: string; e
 }
 
 function CharactersTab({ account }: { account: Account }) {
-  const { data, isLoading } = useQuery({ queryKey: ['characters', account.id], queryFn: () => get<CharacterCard[]>(`/accounts/${account.id}/characters`) })
+  const { data, isLoading, isError, error, isFetching, refetch } = useQuery({ queryKey: ['characters', account.id], queryFn: () => get<CharacterCard[]>(`/accounts/${account.id}/characters`) })
   const [dialog, setDialog] = useState<{ editing: CharacterCard | null } | null>(null)
   const inv = useInvalidate()
   const list = data ?? []
@@ -781,11 +781,11 @@ function CharactersTab({ account }: { account: Account }) {
     inv(['characters', account.id])
   }
   return (
-    <Card>
-      <CardHeader title={<span className="flex items-center gap-2">角色设定卡<Badge>{list.length}</Badge></span>}
+    <Card data-testid="profile-characters-tab">
+      <CardHeader title={<span className="flex items-center gap-2">角色设定卡<Badge>{isError ? '—' : list.length}</Badge></span>}
         desc="归属本账号，可被所有漫画作品引用。可上传参考图，出图时用于保持外貌一致。"
         action={<Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => setDialog({ editing: null })}>添加角色</Button>} />
-      {isLoading ? <PageLoading /> : list.length === 0 ? (
+      {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
         <Empty icon={<FileText className="size-5" />} title="还没有角色" desc="先建立固定角色，分镜和绘图提示词才会稳定。"
           action={<Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一个角色</Button>} />
       ) : (

@@ -71,6 +71,7 @@ const desktopOnly = [
   'i2-benchmark-decompose.spec.ts',
   'cx13-account-timezone-desktop.spec.ts',
   'cx13-standards.spec.ts',
+  'p10-profile-tab-states.spec.ts',
   'cx12-skeleton-reference.spec.ts',
   'cx18-benchmark.spec.ts',
   'cx11-writing-basis.spec.ts',
