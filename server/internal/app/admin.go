@@ -141,12 +141,26 @@ func (s *Server) adminListUsers(w http.ResponseWriter, r *http.Request) error {
 	if err := s.requireSystemAdmin(r.Context()); err != nil {
 		return err
 	}
+	// 大数据量下不能对每个用户做两条相关子查询；先按 user_id 聚合再 LEFT JOIN。
+	// 新注册用户排在最前，系统管理页默认展示最近用户，避免被历史测试/生产数据淹没。
 	rows, err := s.db.Query(r.Context(), `
 		SELECT u.id, u.username, u.is_system_admin, u.disabled_at, u.last_login_at, u.created_at,
-		       (SELECT count(*) FROM workspace_member wm WHERE wm.user_id=u.id AND wm.status='active'),
-		       (SELECT count(*) FROM session s WHERE s.user_id=u.id AND s.expires_at > now())
+		       COALESCE(wm.active_workspaces, 0),
+		       COALESCE(s.active_sessions, 0)
 		FROM app_user u
-		ORDER BY u.created_at ASC`)
+		LEFT JOIN (
+			SELECT user_id, count(*) AS active_workspaces
+			FROM workspace_member
+			WHERE status='active'
+			GROUP BY user_id
+		) wm ON wm.user_id=u.id
+		LEFT JOIN (
+			SELECT user_id, count(*) AS active_sessions
+			FROM session
+			WHERE expires_at > now()
+			GROUP BY user_id
+		) s ON s.user_id=u.id
+		ORDER BY u.created_at DESC`)
 	if err != nil {
 		return err
 	}
@@ -320,13 +334,26 @@ func (s *Server) adminListWorkspaces(w http.ResponseWriter, r *http.Request) err
 	if err := s.requireSystemAdmin(r.Context()); err != nil {
 		return err
 	}
+	// 与用户列表同口径：先聚合再 JOIN，避免工作区数量增长后每行两条相关子查询。
+	// 最近创建的工作区排在最前，页面默认先展示最近一批。
 	rows, err := s.db.Query(r.Context(), `
 		SELECT w.id, w.name, w.created_at, u.username,
-		       (SELECT count(*) FROM workspace_member wm WHERE wm.workspace_id=w.id AND wm.status='active'),
-		       (SELECT count(*) FROM platform_account a WHERE a.workspace_id=w.id)
+		       COALESCE(wm.active_members, 0),
+		       COALESCE(a.platform_accounts, 0)
 		FROM workspace w
 		LEFT JOIN app_user u ON u.id = w.created_by_user_id
-		ORDER BY w.created_at ASC`)
+		LEFT JOIN (
+			SELECT workspace_id, count(*) AS active_members
+			FROM workspace_member
+			WHERE status='active'
+			GROUP BY workspace_id
+		) wm ON wm.workspace_id=w.id
+		LEFT JOIN (
+			SELECT workspace_id, count(*) AS platform_accounts
+			FROM platform_account
+			GROUP BY workspace_id
+		) a ON a.workspace_id=w.id
+		ORDER BY w.created_at DESC`)
 	if err != nil {
 		return err
 	}

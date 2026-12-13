@@ -182,6 +182,9 @@ export default function SettingsAdmin() {
   const [busyUserId, setBusyUserId] = useState<string | null>(null)
   const userActionBusy = useRef(false)
   const [usageGroup, setUsageGroup] = useState('day')
+  // 生产/长期 E2E 库可能有数千用户与工作区；默认只渲染最近一批，避免整页 DOM 卡死。
+  const [userLimit, setUserLimit] = useState(50)
+  const [workspaceLimit, setWorkspaceLimit] = useState(50)
 
   const users = useQuery({
     queryKey: ['admin-users'],
@@ -635,12 +638,14 @@ export default function SettingsAdmin() {
 
       <Card>
         <CardHeader title="用户" desc={`共 ${users.data?.length ?? 0} 人`} />
-        {!users.data ? <PageLoading /> : users.data.length === 0 ? (
+        {users.isError ? (
+          <PageState loading={false} error={users.error} retrying={users.isFetching} onRetry={() => void users.refetch()} />
+        ) : !users.data ? <PageLoading /> : users.data.length === 0 ? (
           <Empty icon={<Shield className="size-5" />} title="暂无用户" desc="新用户注册后会出现在这里。" className="min-h-[220px] py-10" />
         ) : (
           <div className="max-[1023px]:overflow-x-auto">
             <ul className="divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
-              {users.data.map((user) => (
+              {users.data.slice(0, userLimit).map((user) => (
                 <AdminUserRow
                   key={user.id}
                   user={user}
@@ -653,21 +658,37 @@ export default function SettingsAdmin() {
                 />
               ))}
             </ul>
+            {users.data.length > userLimit && (
+              <div className="flex justify-center border-t border-mist-100 py-3">
+                <Button size="sm" variant="ghost" onClick={() => setUserLimit((n) => n + 50)}>
+                  显示更多用户（剩余 {users.data.length - userLimit}）
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </Card>
 
       <Card>
         <CardHeader title="工作区" desc={`共 ${workspaces.data?.length ?? 0} 个`} />
-        {!workspaces.data ? <PageLoading /> : workspaces.data.length === 0 ? (
+        {workspaces.isError ? (
+          <PageState loading={false} error={workspaces.error} retrying={workspaces.isFetching} onRetry={() => void workspaces.refetch()} />
+        ) : !workspaces.data ? <PageLoading /> : workspaces.data.length === 0 ? (
           <Empty title="暂无工作区" desc="创建或加入工作区后会出现在这里。" className="min-h-[220px] py-10" />
         ) : (
           <div className="max-[1023px]:overflow-x-auto">
             <ul className="divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
-              {workspaces.data.map((workspace) => (
+              {workspaces.data.slice(0, workspaceLimit).map((workspace) => (
                 <AdminWorkspaceRow key={workspace.id} workspace={workspace} busy={busy} onEnter={enterWorkspace} />
               ))}
             </ul>
+            {workspaces.data.length > workspaceLimit && (
+              <div className="flex justify-center border-t border-mist-100 py-3">
+                <Button size="sm" variant="ghost" onClick={() => setWorkspaceLimit((n) => n + 50)}>
+                  显示更多工作区（剩余 {workspaces.data.length - workspaceLimit}）
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </Card>
