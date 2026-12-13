@@ -1000,7 +1000,7 @@ html[data-presentation='ops-creative-desktop'] .desktop-calendar-layout { grid-t
 .desktop-calendar-view-tabs > button.bg-white { background: var(--ops-primary); color: #fff; box-shadow: 0 4px 10px rgb(15 23 42 / 0.08); }
 .desktop-calendar-weekdays > div { display: grid; height: 43.5px; min-height: 43.5px; place-items: center; border-right: 1px solid var(--ops-border); border-bottom: 1px solid var(--ops-border); padding: 0 13px !important; }
 .desktop-calendar-month-grid > div { height: 110px; min-height: 110px; padding: 10px; }
-.desktop-calendar-month-grid a { border: 0; border-left: 3px solid var(--ops-accent); border-radius: 5px; padding: 5px 6px; background: var(--ops-accent-soft); color: var(--ops-accent); }
+.desktop-calendar-month-grid a { border: 1px solid transparent; border-radius: 5px; padding: 5px 6px; }
 .desktop-calendar-card { border: 0 !important; }
 .desktop-calendar-days { border-top: 1px solid var(--ops-border); border-left: 1px solid var(--ops-border); border-radius: 16px; overflow: hidden; }
 .desktop-calendar-unplanned { min-height: 105px; margin-top: 16px; border-radius: 16px !important; padding: 17px !important; }

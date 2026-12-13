@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
 import { Button, Card, cn, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, StatusBadge, Tabs, platformLabel, platformFormatLabel } from '@/components/ui'
 import { errorMessage, get, patch } from '@/lib/api'
-import { useAccounts, useCanWrite, useCurrentAccount } from '@/lib/session'
+import { useAccounts, useCanWrite, useCurrentAccount, useMe } from '@/lib/session'
 import type { CalendarItem, TopicPage, WorkListItem, WorkStatus } from '@/lib/types'
 import './calendar/calendar-p05.css'
 
@@ -47,7 +47,10 @@ function nextWorkAction(it: CalendarItem): { to: string; label: string } {
 export default function CalendarPage() {
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
   const acc = useCurrentAccount()
-  const canWrite = useCanWrite()
+  const roleCanWrite = useCanWrite()
+  const { data: me } = useMe()
+  // P05 §6-1：viewer 只读。me 尚未加载时也按只读处理，避免首帧误开排期弹窗。
+  const canWrite = Boolean(me) && roleCanWrite
   const { data: accounts } = useAccounts()
   const [view, setView] = useState<'month' | 'week'>('month')
   const [anchor, setAnchor] = useState(() => new Date())
@@ -112,6 +115,10 @@ export default function CalendarPage() {
   const shownAccounts = [...new Map((cal.data?.items ?? []).map((it) => [it.account_id, it.account_name])).entries()]
 
   const setDate = async (kind: 'work' | 'topic', id: string, date: string) => {
+    if (!canWrite) {
+      toast.info('只读成员不能修改计划发布日')
+      return false
+    }
     try {
       await patch(kind === 'work' ? `/works/${id}` : `/topics/${id}`, { planned_date: date })
       void cal.refetch()
@@ -124,12 +131,16 @@ export default function CalendarPage() {
     }
   }
   const openSchedule = () => {
+    if (!canWrite) {
+      toast.info('只读成员不能修改计划发布日')
+      return
+    }
     setScheduleSelection(scheduleOptions[0]?.id ?? '')
     setScheduleDate(iso(new Date()))
     setScheduleOpen(true)
   }
   const saveSchedule = async () => {
-    if (!scheduleSelection || !scheduleDate) return
+    if (!canWrite || !scheduleSelection || !scheduleDate) return
     const saved = await setDate(side === 'works' ? 'work' : 'topic', scheduleSelection, scheduleDate)
     if (saved) setScheduleOpen(false)
   }
@@ -138,8 +149,15 @@ export default function CalendarPage() {
     setDragOver('')
     const raw = e.dataTransfer.getData('text/ops-plan')
     if (!raw || !canWrite) return
-    const { kind, id } = JSON.parse(raw) as { kind: 'work' | 'topic'; id: string }
-    void setDate(kind, id, date)
+    let payload: { kind?: unknown; id?: unknown }
+    try {
+      payload = JSON.parse(raw) as { kind?: unknown; id?: unknown }
+    } catch {
+      // 外部拖拽内容不可信；坏 JSON 直接忽略，不能把异常抛到页面。
+      return
+    }
+    if ((payload.kind !== 'work' && payload.kind !== 'topic') || typeof payload.id !== 'string' || !payload.id) return
+    void setDate(payload.kind, payload.id, date)
   }
   const dragStart = (kind: string, id: string) => (e: React.DragEvent) => e.dataTransfer.setData('text/ops-plan', JSON.stringify({ kind, id }))
   const shift = (n: number) => setAnchor(view === 'week'
@@ -207,10 +225,14 @@ export default function CalendarPage() {
                 return (
                   <div key={k}
                     data-date={k}
-                    role={desktopPresentation ? 'button' : undefined}
-                    tabIndex={desktopPresentation ? 0 : undefined}
+                    role={desktopPresentation && canWrite ? 'button' : undefined}
+                    tabIndex={desktopPresentation && canWrite ? 0 : undefined}
                     onClick={(e) => {
                       if (!desktopPresentation || (e.target as HTMLElement).closest('a,button')) return
+                      if (!canWrite) {
+                        toast.info('只读成员不能修改计划发布日')
+                        return
+                      }
                       setScheduleDate(k)
                       setSide('works')
                       setScheduleSelection(unplanned[0]?.id ?? '')
@@ -272,7 +294,7 @@ export default function CalendarPage() {
               <>
                 <div className="desktop-calendar-unplanned-heading calendar-unplanned-head">
                   <h2>未排期的作品与选题</h2>
-                  <Button size="sm" variant="ghost" className="calendar-unplanned-cta" onClick={openSchedule}>选择日期排期</Button>
+                  <Button size="sm" variant="ghost" className="calendar-unplanned-cta" onClick={openSchedule} disabled={!canWrite}>选择日期排期</Button>
                 </div>
                 <p className="calendar-unplanned-count">共 {unplanned.length} 篇作品、{unplannedTopics.length} 条选题未排期</p>
                 {unplanned[0] ? (
@@ -376,7 +398,7 @@ export default function CalendarPage() {
       )}
       {desktopPresentation && (
         <Dialog open={scheduleOpen} onClose={() => setScheduleOpen(false)} title="计划发布日" desc="日期只用于提醒，不自动推送或发布。" width="max-w-[440px]" className="calendar-schedule-dialog"
-          footer={<><Button variant="ghost" onClick={() => setScheduleOpen(false)}>取消</Button><Button variant="primary" onClick={() => void saveSchedule()} disabled={!scheduleSelection || !scheduleDate}>保存排期</Button></>}>
+          footer={<><Button variant="ghost" onClick={() => setScheduleOpen(false)}>取消</Button><Button variant="primary" onClick={() => void saveSchedule()} disabled={!canWrite || !scheduleSelection || !scheduleDate}>保存排期</Button></>}>
           <div className="space-y-4 calendar-schedule-body">
             <Tabs value={side} onChange={(next) => {
               setSide(next)

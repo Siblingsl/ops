@@ -89,6 +89,7 @@ const desktopOnly = [
   'desktop-agent-account-model.spec.ts',
   'desktop-editor-restoration.spec.ts',
   'desktop-dashboard-restoration.spec.ts',
+  'p05-calendar.spec.ts',
   'desktop-ops-restoration.spec.ts',
   'desktop-agent-restoration.spec.ts',
   'desktop-materials-restoration.spec.ts',
