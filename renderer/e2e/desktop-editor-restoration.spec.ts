@@ -209,7 +209,8 @@ test('W01 编辑器逐项复核并对齐设计稿', async ({ page }) => {
   await page.getByRole('button', { name: '打开版本历史', exact: true }).click()
   await expect(page.getByRole('heading', { name: '版本历史' })).toBeVisible()
   await page.getByRole('button', { name: '保存当前版本' }).click()
-  await expect(page.getByText('手动保存', { exact: true })).toBeVisible()
+  // 版本历史按最新在前排列；首行即本次保存产生的版本，历史行同样带"手动保存"徽标。
+  await expect(page.getByText('手动保存', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: '关闭' }).last().click()
   await expect(page.getByRole('heading', { name: '版本历史' })).toBeHidden()
 
