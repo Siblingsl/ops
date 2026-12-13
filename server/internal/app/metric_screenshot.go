@@ -23,8 +23,11 @@ import (
 // ---------- 数据截图识别（DEV-DR05，14 文档 4.4） ----------
 
 const (
-	maxMetricShots   = 9
-	metricUploadDays = 7
+	maxMetricShots     = 9
+	maxMetricShotBytes = 5 << 20
+	// 9 张 5MB 截图再加 1MB multipart 头部余量；不能复用全局 assets 的 20MB 上限。
+	maxMetricUploadBytes = maxMetricShots*maxMetricShotBytes + 1<<20
+	metricUploadDays     = 7
 )
 
 var metricShotKeys = []string{"impressions", "reads", "likes", "wows", "favorites", "comments", "shares", "follows_gained"}
@@ -284,9 +287,9 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 		return err
 	}
 	ctx := r.Context()
-	r.Body = http.MaxBytesReader(w, r.Body, maxMetricShots*maxUploadBytes+1<<20)
-	if err := r.ParseMultipartForm(32 << 20); err != nil {
-		return validation("请上传 1–9 张截图（单张不超过 20MB）")
+	r.Body = http.MaxBytesReader(w, r.Body, maxMetricUploadBytes)
+	if err := r.ParseMultipartForm(maxMetricUploadBytes); err != nil {
+		return validation("请上传 1–9 张截图（单张不超过 5MB）")
 	}
 	files := r.MultipartForm.File["files"]
 	if len(files) == 0 {
@@ -326,15 +329,15 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 			cleanup()
 			return validation("截图读取失败，请重新选择")
 		}
-		raw, err := io.ReadAll(io.LimitReader(f, maxUploadBytes+1))
+		raw, err := io.ReadAll(io.LimitReader(f, maxMetricShotBytes+1))
 		f.Close()
 		if err != nil {
 			cleanup()
 			return err
 		}
-		if len(raw) > maxUploadBytes {
+		if len(raw) > maxMetricShotBytes {
 			cleanup()
-			return validation(fmt.Sprintf("第 %d 张截图超过 20MB", i+1))
+			return validation(fmt.Sprintf("第 %d 张截图超过 5MB", i+1))
 		}
 		data, mime, _, _, err := processImage(raw)
 		if err != nil {

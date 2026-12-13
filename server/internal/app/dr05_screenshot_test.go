@@ -39,6 +39,21 @@ func uploadShots(t *testing.T, accountID string, n int, workID string) (int, []b
 	return resp.StatusCode, b
 }
 
+func uploadShotBytes(t *testing.T, accountID string, files ...[]byte) (int, []byte) {
+	t.Helper()
+	var buf bytes.Buffer
+	mw := multipart.NewWriter(&buf)
+	for _, raw := range files {
+		fw, _ := mw.CreateFormFile("files", "shot.png")
+		_, _ = fw.Write(raw)
+	}
+	_ = mw.Close()
+	resp := env.request("POST", "/api/v1/accounts/"+accountID+"/metrics/screenshots", &buf, mw.FormDataContentType())
+	defer resp.Body.Close()
+	b, _ := io.ReadAll(resp.Body)
+	return resp.StatusCode, b
+}
+
 // seedMetricScreenshotRoute 确保本工作区有 metric_screenshot 视觉路由（A22 乱序隔离）：
 // 共享 mock LLM 对任意模型名返回截图识别响应；此前该路由依赖 OPT39/UX01 等用例
 // 在乱序中恰好先跑留下的残留——确定性播种 + 用例结束清理。
@@ -160,6 +175,28 @@ func TestDR05WechatScreenshotPromptAndFavorites(t *testing.T) {
 		map[string]any{"work_id": w.ID, "favorites": fav}, &got)
 	if got.Source != "screenshot" || got.Favorites == nil || *got.Favorites != fav {
 		t.Fatalf("confirmed wechat favorites: %+v", got.Metric)
+	}
+}
+
+// P09 §0.6 #7/§7.3/§14.2：单张截图 5MB 是前后端同时生效的上限，不能只写提示；
+// 恰好 5MB 应通过，超过 5MB 按第几张明确拒绝。
+func TestDR05MetricScreenshotFiveMBLimit(t *testing.T) {
+	seedMetricScreenshotRoute(t)
+	a := drAccount(t, "wechat_mp", "截图5MB边界号")
+
+	base := testPNG(40, 80)
+	exact := make([]byte, maxMetricShotBytes)
+	copy(exact, base)
+	st, body := uploadShotBytes(t, a.ID.String(), exact)
+	if st != 200 {
+		t.Fatalf("exactly 5MB screenshot must pass: %d %s", st, body)
+	}
+
+	over := make([]byte, maxMetricShotBytes+1)
+	copy(over, base)
+	st, body = uploadShotBytes(t, a.ID.String(), base, over)
+	if st != 422 || !strings.Contains(string(body), "第 2 张截图超过 5MB") {
+		t.Fatalf("oversized second screenshot must be rejected with position: %d %s", st, body)
 	}
 }
 

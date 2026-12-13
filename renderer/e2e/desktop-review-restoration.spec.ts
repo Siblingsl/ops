@@ -86,3 +86,30 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
   await page.getByRole('button', { name: '同步与匹配', exact: true }).click()
   await expect(page.locator('#desktop-review-board')).toBeInViewport()
 })
+
+test('P09 截图超过 5MB 在本地拦截且不发起识别请求', async ({ page }) => {
+  const account = await registerAccount(page)
+  await page.route(`**/api/v1/accounts/${account.id}/board`, (route) => route.fulfill({ status: 200, json: [] }))
+  await page.route('**/api/v1/ai/status', (route) => route.fulfill({ status: 200, json: { ready: true, vision_route: true, image_route: false, tokens_today: 0 } }))
+
+  let recognizeRequests = 0
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname.endsWith('/metrics/screenshots')) recognizeRequests++
+  })
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}/review`)
+  await expect(page.getByRole('button', { name: '截图识别', exact: true })).toBeVisible()
+  await expect(page.getByText(/单张不超过 5MB/).first()).toBeVisible()
+
+  const chooserPromise = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: '截图识别', exact: true }).click()
+  await (await chooserPromise).setFiles({ name: 'oversize.png', mimeType: 'image/png', buffer: Buffer.alloc(5 * 1024 * 1024 + 1) })
+  await expect(page.getByText('单张截图不能超过 5MB', { exact: true })).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(recognizeRequests).toBe(0)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})

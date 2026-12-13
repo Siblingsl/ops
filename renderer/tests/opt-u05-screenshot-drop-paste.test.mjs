@@ -59,7 +59,7 @@ test('截图识图：拖拽 / 粘贴 / 选文件共用同一套前置校验与�
   assert.match(source, /const pick = async \(\) => \{\n    if \(!\(await ensureModelReady\(\)\)\) return\n    input\.current\?\.click\(\)/);
   // 选文件的模型校验只在 pick() 里做一次：onChange 带 skipModelCheck=true，否则无 vision_route 会连弹两次确认框。
   assert.match(source, /const handleIncomingFiles = async \(rawFiles: File\[\], skipModelCheck = false\) => \{/);
-  assert.match(source, /if \(!skipModelCheck && !\(await ensureModelReady\(\)\)\) return\n    void recognize\(valid\)/);
+  assert.match(source, /if \(!skipModelCheck && !\(await ensureModelReady\(\)\)\) return\n    void recognize\(withinLimit\)/);
   // 并发保护：识别中或核对弹窗未关闭时，拖拽 / 粘贴直接忽略。
   assert.match(source, /if \(busy \|\| !!upload\) return/);
   assert.match(source, /const liveRef = useRef\(\{ busy, upload, handle: handleIncomingFiles \}\)/);
@@ -73,9 +73,14 @@ test('截图识图：拖拽 / 粘贴 / 选文件共用同一套前置校验与�
   assert.match(source, /仅支持 PNG \/ JPEG 格式截图，请重新截取或转换后再试/);
   assert.equal(count(source, '仅支持 PNG / JPEG 格式截图，请重新截取或转换后再试'), 2);
   assert.match(source, /if \(!valid\.length\) \{/);
-  // 9 张上限沿用原提示，且依然在真正发请求前拦下。
+  // 5MB 单张上限与 9 张上限都在真正发请求前拦下；超限文件不进入 recognize。
+  assert.match(source, /export const MAX_SHOT_BYTES = 5 \* 1024 \* 1024/);
+  assert.match(source, /const oversize = valid\.map\(\(file, index\) => \(\{ file, index \}\)\)\.filter\(\(\{ file \}\) => file\.size > MAX_SHOT_BYTES\)/);
+  assert.match(source, /toast\.error\('单张截图不能超过 5MB'/);
+  assert.match(source, /const withinLimit = valid\.filter\(\(file\) => file\.size <= MAX_SHOT_BYTES\)/);
+  assert.match(source, /if \(!withinLimit\.length\) return/);
   assert.match(source, /const MAX_SHOTS = 9/);
-  assert.match(source, /if \(valid\.length > MAX_SHOTS\) \{/);
+  assert.match(source, /if \(withinLimit\.length > MAX_SHOTS\) \{/);
   assert.ok(source.includes('toast.error(`一次最多识别 ${MAX_SHOTS} 张截图`)'));
   assert.equal(count(source, '一次最多识别 ${MAX_SHOTS} 张截图'), 2);
   // 选择文件也要走统一入口，不再绕过校验直连 recognize；但模型确认只由 pick() 弹一次。

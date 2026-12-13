@@ -36,6 +36,7 @@ type ShotRow = {
 type Draft = { work_id: string; vals: Record<MetricKey, string>; cumulativeConfirmed: boolean; done: boolean }
 
 const MAX_SHOTS = 9
+export const MAX_SHOT_BYTES = 5 * 1024 * 1024
 
 const matchText = (r: ShotRow) =>
   r.match_type === 'exact' ? '按标题精确匹配' : r.match_type === 'fuzzy' ? `模糊匹配 ${Math.round(r.similarity * 100)}%，请确认`
@@ -139,12 +140,20 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       return
     }
     if (rawFiles.length > valid.length) toast.error('仅支持 PNG / JPEG 格式截图，请重新截取或转换后再试')
-    if (valid.length > MAX_SHOTS) {
+    const oversize = valid.map((file, index) => ({ file, index })).filter(({ file }) => file.size > MAX_SHOT_BYTES)
+    if (oversize.length) {
+      toast.error('单张截图不能超过 5MB', {
+        description: `${oversize.map(({ index }) => `第 ${index + 1} 张`).join('、')}超过上限，请压缩或重新截图后再试。`,
+      })
+    }
+    const withinLimit = valid.filter((file) => file.size <= MAX_SHOT_BYTES)
+    if (!withinLimit.length) return
+    if (withinLimit.length > MAX_SHOTS) {
       toast.error(`一次最多识别 ${MAX_SHOTS} 张截图`)
       return
     }
     if (!skipModelCheck && !(await ensureModelReady())) return
-    void recognize(valid)
+    void recognize(withinLimit)
   }
 
   // 粘贴监听挂在 window 上，闭包必须拿最新状态，否则一次识别后 busy/upload 会停留在旧值。
@@ -263,7 +272,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                 <ClipboardPaste className="size-3.5 text-ink-600" />截图粘贴 / 拖拽一键识图录入
               </div>
               <p className="mt-1 text-[12px] leading-[1.7] text-[var(--ops-muted)]">
-                用微信 / QQ / Win+Shift+S 截完数据页后，直接在本页按 Ctrl+V 粘贴，或将 1–9 张 PNG/JPEG 截图拖到这里；识别后仍逐行核对确认，无「全部导入」。
+                用微信 / QQ / Win+Shift+S 截完数据页后，直接在本页按 Ctrl+V 粘贴，或将 1–9 张 PNG/JPEG 截图（单张不超过 5MB）拖到这里；识别后仍逐行核对确认，无「全部导入」。
               </p>
               {highlightHint && <p className="mt-1.5 rounded-md bg-ink-50 px-2.5 py-1.5 text-[12.5px] leading-relaxed text-ink-800">{highlightHint}</p>}
             </div>
