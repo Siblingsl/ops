@@ -651,6 +651,7 @@ html[data-presentation='ops-creative-desktop'] .agent-markdown h4 { color: var(-
 .desktop-statusbar-health[data-status='error'] .desktop-statusbar-health-dot, .desktop-statusbar-health[data-status='failed'] .desktop-statusbar-health-dot { background: var(--ops-danger); }
 .desktop-statusbar-action svg, .desktop-statusbar-save svg { width: 13px; height: 13px; flex: 0 0 auto; }
 .desktop-statusbar-spacer { min-width: 0; flex: 1; }
+.desktop-statusbar-page { flex: 0 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ops-muted); }
 .desktop-statusbar-save { overflow: hidden; text-overflow: ellipsis; }
 /* UI-09：离线重试按钮（底栏唯一可点元素，danger 色提示恢复动作）。 */
 .desktop-statusbar-retry { height: 24px; border: 0; border-radius: 7px; padding: 0 7px; background: transparent; color: var(--ops-danger); font: inherit; cursor: pointer; }

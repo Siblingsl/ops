@@ -865,7 +865,7 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
     const initialUsersRead = adminPage.waitForResponse((response) =>
       new URL(response.url()).pathname === '/api/v1/admin/users' && response.request().method() === 'GET')
     await adminPage.goto(`${baseURL}/settings/admin`)
-    await expect(adminPage.getByText('用户', { exact: true })).toBeVisible()
+    await expect(adminPage.getByRole('heading', { name: '用户', exact: true })).toBeVisible()
     const initialUsersResponse = await initialUsersRead
     const initialUsersBody = await initialUsersResponse.body()
     const initialUsers = JSON.parse(initialUsersBody.toString('utf8')) as Array<{ id: string; username: string; disabled_at: string | null; session_count: number }>

@@ -1,13 +1,14 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Shield } from 'lucide-react'
-import { memo, useRef, useState } from 'react'
+import { AlertTriangle, LayoutGrid, Shield, SlidersHorizontal, Users, Zap } from 'lucide-react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, Empty, Field, PageHeader, PageLoading, PageState, Select, Switch } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, Field, PageHeader, PageLoading, Select, Switch, cn } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
+import { setPageStatus } from '@/lib/page-status'
 import { useInvalidate, useMe } from '@/lib/session'
 import type { AdminUser, AdminWorkspace, AgentWorkbenchFeatureName, SystemSettings } from '@/lib/types'
 
@@ -68,6 +69,72 @@ interface PlatformBreaker {
   resolved_at: string | null
   affected_connections: number
   note: string | null
+}
+
+// 设计稿 §1.2：九张业务卡的顺序与页内定位锚点。key 同时用于卡片 id 与锚点 testid。
+const ADMIN_SECTIONS = [
+  ['global', '全局开关'],
+  ['desktop', '桌面能力'],
+  ['agent', '工作台特性'],
+  ['platform', '平台同步'],
+  ['users', '用户'],
+  ['workspaces', '工作区'],
+  ['breakers', '熔断'],
+  ['usage', 'AI 用量'],
+  ['logs', '操作日志'],
+] as const
+
+// 设计稿 §3.3：卡头右侧 10.5px 小胶囊；中性 / 主色 / 警示 / 危险 / 成功五类。
+function MetaPill({ tone = 'neutral', children }: { tone?: 'neutral' | 'accent' | 'warn' | 'danger' | 'success'; children: React.ReactNode }) {
+  return (
+    <span className={cn(
+      'inline-flex h-[21px] items-center whitespace-nowrap rounded-[6px] px-1.5 text-[10.5px] font-semibold tabular-nums',
+      tone === 'accent' ? 'bg-ink-50 text-ink-700'
+        : tone === 'warn' ? 'bg-gamboge-50 text-gamboge-700'
+          : tone === 'danger' ? 'bg-orange-50 text-orange-700'
+            : tone === 'success' ? 'bg-emerald-50 text-emerald-700'
+              : 'bg-mist-100 text-mist-500',
+    )}>
+      {children}
+    </span>
+  )
+}
+
+// 设计稿 §7.1：查询失败时区块内保留可见错误与重试，不再整页停在 PageLoading。
+function SectionError({ title, error, retrying, onRetry }: { title: string; error: unknown; retrying: boolean; onRetry: () => void }) {
+  return (
+    <div role="alert" className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-[12.5px]">
+      <span className="min-w-0 text-danger">{title}：{errorMessage(error)}</span>
+      <Button size="sm" variant="ghost" loading={retrying} onClick={onRetry}>重试</Button>
+    </div>
+  )
+}
+
+// 设计稿 §3.3：只读概览四卡；数值 20px，meta 11px，1440/1280 四列、960 两列。
+function AdminStat({ testid, label, icon, value, meta, tone }: { testid: string; label: string; icon: React.ReactNode; value: React.ReactNode; meta: React.ReactNode; tone?: 'warn' | 'ok' | 'blocked' }) {
+  return (
+    <div
+      data-testid={testid}
+      className={cn(
+        'min-w-0 rounded-[12px] border px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]',
+        tone === 'warn' ? 'border-orange-200/80 bg-orange-50/50'
+          : tone === 'blocked' ? 'border-gamboge-200/80 bg-gamboge-50/45'
+            : 'border-mist-200/80 bg-white',
+      )}
+    >
+      <div className="flex items-center gap-1.5 truncate text-[11.5px] font-semibold text-mist-500">
+        <span className="text-mist-500" aria-hidden="true">{icon}</span>
+        {label}
+      </div>
+      <div className={cn(
+        'mt-1 text-[20px] font-semibold leading-tight tracking-[-0.02em] tabular-nums',
+        tone === 'warn' ? 'text-danger' : tone === 'ok' ? 'text-emerald-600' : tone === 'blocked' ? 'text-gamboge-700' : 'text-mist-900',
+      )}>
+        {value}
+      </div>
+      <div className="mt-0.5 truncate text-[11px] leading-relaxed text-mist-500">{meta}</div>
+    </div>
+  )
 }
 
 const AdminUserRow = memo(function AdminUserRow({
@@ -185,6 +252,9 @@ export default function SettingsAdmin() {
   // 生产/长期 E2E 库可能有数千用户与工作区；默认只渲染最近一批，避免整页 DOM 卡死。
   const [userLimit, setUserLimit] = useState(50)
   const [workspaceLimit, setWorkspaceLimit] = useState(50)
+  // 设计稿 §4：粘性页内定位的当前分区（滚动时跟随，点击锚点即时切换）。
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [activeSection, setActiveSection] = useState<string>('global')
 
   const users = useQuery({
     queryKey: ['admin-users'],
@@ -217,6 +287,10 @@ export default function SettingsAdmin() {
     enabled: !!me?.is_system_admin,
   })
   const systemAdminCount = users.data?.filter((user) => user.is_system_admin).length ?? 0
+  const disabledUserCount = users.data?.filter((user) => user.disabled_at).length ?? 0
+  const memberCount = (workspaces.data ?? []).reduce((sum, workspace) => sum + workspace.member_count, 0)
+  const accountCount = (workspaces.data ?? []).reduce((sum, workspace) => sum + workspace.account_count, 0)
+  const openBreakerCount = (breakers.data?.breakers ?? []).filter((breaker) => breaker.state === 'open').length
   const enabledFeatureCount = settings.data
     ? AGENT_FEATURE_LABELS.filter((item) => !!settings.data.agent_features?.[item.name] && !settings.data.agent_features_env_blocked).length
     : 0
@@ -225,12 +299,67 @@ export default function SettingsAdmin() {
       current?.map((user) => user.id === id ? { ...user, ...update } : user))
   }
 
+  // 设计稿 §7.1：卡片全部渲染后再建立滚动监听；找不到 main 时静默跳过（嵌入式宿主）。
+  useEffect(() => {
+    const main = rootRef.current?.closest('main')
+    if (!main) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const threshold = main.getBoundingClientRect().top + 64
+      let current: string = 'global'
+      for (const [key] of ADMIN_SECTIONS) {
+        const card = document.getElementById(`admin-card-${key}`)
+        if (card && card.getBoundingClientRect().top <= threshold) current = key
+      }
+      setActiveSection(current)
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    main.addEventListener('scroll', onScroll, { passive: true })
+    update()
+    return () => {
+      main.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  const failedQueries = [
+    settings.error ? '系统设置' : '',
+    users.error ? '用户' : '',
+    workspaces.error ? '工作区' : '',
+    breakers.error ? '平台熔断' : '',
+    usage.error ? '全站用量' : '',
+    logs.error ? '操作日志' : '',
+  ].filter(Boolean)
+  const anyError = failedQueries.length > 0
+  const statusMode = meLoading
+    ? '正在校验系统管理员'
+    : !me?.is_system_admin
+      ? '非系统管理员 · 重定向'
+      : busy
+        ? '正在保存…'
+        : anyError
+          ? '部分数据读取失败'
+          : settings.data?.agent_features_env_blocked
+            ? '环境变量强制关闭'
+            : `${enabledFeatureCount} / ${AGENT_FEATURE_LABELS.length} 特性开启`
+  // 设计稿 §1.2：页面状态写入壳层 26px 状态栏；离开本页立即清空，避免污染其他页面。
+  useEffect(() => {
+    setPageStatus(`系统管理 · ${statusMode}`)
+    return () => setPageStatus(null)
+  }, [statusMode])
+
   if (meLoading) return <PageLoading />
   if (!me?.is_system_admin) return <Navigate to="/settings/accounts" replace />
 
-  const coreError = users.error ?? workspaces.error ?? settings.error ?? usage.error
-  if (coreError) return <PageState loading={false} error={coreError} retrying={users.isFetching || workspaces.isFetching || settings.isFetching || usage.isFetching}
-    onRetry={() => { void users.refetch(); void workspaces.refetch(); void settings.refetch(); void usage.refetch() }} />
+  const jumpToSection = (key: string) => {
+    const main = rootRef.current?.closest('main')
+    const card = document.getElementById(`admin-card-${key}`)
+    if (!main || !card) return
+    const delta = card.getBoundingClientRect().top - main.getBoundingClientRect().top - 46
+    main.scrollTo({ top: main.scrollTop + delta, behavior: 'smooth' })
+    setActiveSection(key)
+  }
 
   // resolveBreaker 恢复一次熔断。要求输入新的 mapping_version，
   // 因为"只翻状态不换映射"等于让同一个坏适配器继续写数（§12）。
@@ -413,8 +542,10 @@ export default function SettingsAdmin() {
     }
   }
 
+  const dash = <span className="text-mist-400">—</span>
+
   return (
-    <div className="animate-fade-in space-y-8">
+    <div ref={rootRef} className="animate-fade-in">
       <PageHeader
         title="系统管理"
         eyebrow="高级与诊断 / 系统管理"
@@ -430,17 +561,103 @@ export default function SettingsAdmin() {
         )}
       />
 
-      <Card>
-        <CardHeader title="全局开关" />
+      {/* 设计稿 §3.3：只读概览；1440/1280 四列，960 两列。 */}
+      <section data-testid="admin-summary" aria-label="只读概览" className="mb-3 grid grid-cols-2 gap-2.5 min-[1200px]:grid-cols-4">
+        <AdminStat
+          testid="admin-stat-users"
+          label="用户"
+          icon={<Users className="size-3.5" />}
+          value={users.error ? dash : users.data ? fmtNum(users.data.length) : dash}
+          meta={users.error ? '读取失败' : users.data ? `${systemAdminCount} 位超管 · ${disabledUserCount} 位禁用` : '读取中'}
+          tone={users.error ? 'warn' : undefined}
+        />
+        <AdminStat
+          testid="admin-stat-workspaces"
+          label="工作区"
+          icon={<LayoutGrid className="size-3.5" />}
+          value={workspaces.error ? dash : workspaces.data ? fmtNum(workspaces.data.length) : dash}
+          meta={workspaces.error ? '读取失败' : workspaces.data ? `${memberCount} 名成员 · ${accountCount} 个平台账号` : '读取中'}
+          tone={workspaces.error ? 'warn' : undefined}
+        />
+        <AdminStat
+          testid="admin-stat-breakers"
+          label="平台熔断"
+          icon={<Zap className="size-3.5" />}
+          value={breakers.error ? dash : breakers.data ? fmtNum(openBreakerCount) : dash}
+          meta={breakers.error ? '读取失败' : breakers.data ? (openBreakerCount ? `${openBreakerCount} 个适配器版本受影响` : '所有适配器正常工作') : '读取中'}
+          tone={breakers.error ? 'warn' : breakers.data ? (openBreakerCount ? 'warn' : 'ok') : undefined}
+        />
+        <AdminStat
+          testid="admin-stat-features"
+          label="工作台特性"
+          icon={<SlidersHorizontal className="size-3.5" />}
+          value={settings.error || !settings.data ? dash : (
+            <>
+              {settings.data.agent_features_env_blocked ? '0' : fmtNum(enabledFeatureCount)}
+              <small className="ml-1 text-[12px] font-medium tracking-normal text-mist-400">/ {AGENT_FEATURE_LABELS.length}</small>
+            </>
+          )}
+          meta={settings.error ? '读取失败' : !settings.data ? '读取中' : settings.data.agent_features_env_blocked ? '环境变量强制关闭' : `${enabledFeatureCount} 开 · ${AGENT_FEATURE_LABELS.length - enabledFeatureCount} 关 · 不提供一键全开`}
+          tone={settings.error ? 'warn' : settings.data?.agent_features_env_blocked ? 'blocked' : undefined}
+        />
+      </section>
+
+      {anyError && (
+        <div role="alert" data-testid="admin-error-banner" className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-orange-200/80 bg-orange-50/60 px-3.5 py-2.5 text-[12.5px]">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-gamboge-600" aria-hidden="true" />
+          <div className="min-w-0 space-y-0.5">
+            <p className="font-semibold text-gamboge-700">部分管理数据读取失败</p>
+            <p className="leading-relaxed text-mist-600">{failedQueries.join('、')}共 {failedQueries.length} 个查询失败。接口错误不会自动恢复，请在各区块内单独重试；页面不提供批量操作。</p>
+          </div>
+        </div>
+      )}
+
+      {/* 设计稿 §3.3：单行横向滚动、sticky top -18px、canvas 实底并向上补 18px，滚动时不露后景。 */}
+      <nav
+        data-testid="admin-toc"
+        aria-label="页内分区定位"
+        className="sticky top-[-18px] z-30 -mx-0.5 mb-3 flex items-center gap-[3px] overflow-x-auto overflow-y-hidden bg-[var(--ops-canvas)] px-1 pb-[6px] pt-[22px] shadow-[0_-18px_0_var(--ops-canvas)] scrollbar-thin"
+      >
+        <span className="mr-1 shrink-0 text-[11px] font-semibold tracking-[0.04em] text-mist-400">页内定位</span>
+        {ADMIN_SECTIONS.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            data-testid={`admin-toc-${key}`}
+            aria-current={activeSection === key ? 'location' : undefined}
+            onClick={() => jumpToSection(key)}
+            className={cn(
+              'h-[26px] shrink-0 whitespace-nowrap rounded-[7px] px-2 text-[11.5px] transition-colors',
+              activeSection === key
+                ? 'bg-[var(--ops-surface)] font-semibold text-ink-700 shadow-[0_1px_2px_rgba(15,23,42,0.08)]'
+                : 'font-medium text-mist-500 hover:bg-[var(--ops-surface)] hover:text-mist-800',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="space-y-3.5">
+      <Card id="admin-card-global" data-card="global" data-testid="admin-card-global" className="scroll-mt-[46px]">
+        <CardHeader
+          title="全局开关"
+          action={(
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <MetaPill tone="accent">即时生效</MetaPill>
+              <MetaPill>服务端二次校验</MetaPill>
+            </div>
+          )}
+        />
         <div className="divide-y divide-mist-100 px-5 pb-2">
-          {!settings.data ? <PageLoading /> : (
+          {settings.isError ? <SectionError title="系统设置读取失败" error={settings.error} retrying={settings.isFetching} onRetry={() => void settings.refetch()} /> : !settings.data ? <PageLoading /> : (
             <>
               <Field label="开放注册" className="py-3">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] text-mist-500">关闭后新用户无法自助注册（空库首次 setup 不受影响）。</p>
                   <div className="flex shrink-0 items-center gap-2">
                     <span className={settings.data.registration_open ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
-                      {settings.data.registration_open ? '开放' : '关闭'}
+                      {settings.data.registration_open ? '已开启' : '已关闭'}
                     </span>
                     <Switch
                       checked={settings.data.registration_open}
@@ -455,7 +672,7 @@ export default function SettingsAdmin() {
                   <p className="text-[13px] text-mist-500">开启后普通用户无法使用业务功能；超级管理员仍可登录并关闭维护。</p>
                   <div className="flex shrink-0 items-center gap-2">
                     <span className={settings.data.maintenance_mode ? 'text-[11px] font-semibold text-gamboge-600' : 'text-[11px] font-semibold text-mist-400'}>
-                      {settings.data.maintenance_mode ? '维护中' : '正常'}
+                      {settings.data.maintenance_mode ? '已开启' : '已关闭'}
                     </span>
                     <Switch
                       checked={settings.data.maintenance_mode}
@@ -477,8 +694,8 @@ export default function SettingsAdmin() {
                     {settings.data.platform_process_env_blocked && (
                       <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
                     )}
-                    <span className={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-danger'}>
-                      {!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? '运行中' : '已关闭'}
+                    <span className={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
+                      {!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked ? '已开启' : '已关闭'}
                     </span>
                     <Switch
                       checked={!settings.data.platform_kill_switch && !settings.data.platform_process_env_blocked}
@@ -493,10 +710,14 @@ export default function SettingsAdmin() {
         </div>
       </Card>
 
-      <Card>
-        <CardHeader title="桌面能力" desc="默认关闭。日常由超管开启；部署环境变量显式为 0/false 时紧急全关且不可在此顶开。" />
+      <Card id="admin-card-desktop" data-card="desktop" data-testid="admin-card-desktop" className="scroll-mt-[46px]">
+        <CardHeader
+          title="桌面能力"
+          desc="默认关闭。日常由超管开启；部署环境变量显式为 0/false 时紧急全关且不可在此顶开。"
+          action={<MetaPill>默认关闭</MetaPill>}
+        />
         <div className="divide-y divide-mist-100 px-5 pb-2">
-          {!settings.data ? <PageLoading /> : (
+          {settings.isError ? <SectionError title="系统设置读取失败" error={settings.error} retrying={settings.isFetching} onRetry={() => void settings.refetch()} /> : !settings.data ? <PageLoading /> : (
             <>
               <Field label="桌面本机 AI" className="py-3">
                 <div className="flex items-center justify-between gap-4">
@@ -508,7 +729,7 @@ export default function SettingsAdmin() {
                       <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
                     )}
                     <span className={settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
-                      {settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked ? '已启用' : '已停用'}
+                      {settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked ? '已开启' : '已关闭'}
                     </span>
                     <Switch
                       checked={!!settings.data.desktop_ai_enabled && !settings.data.desktop_ai_env_blocked}
@@ -530,7 +751,7 @@ export default function SettingsAdmin() {
                       <span className="inline-flex h-[19px] items-center rounded-[5px] bg-gamboge-50 px-1.5 text-[10.5px] font-semibold text-gamboge-700">部署已锁定</span>
                     )}
                     <span className={settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked ? 'text-[11px] font-semibold text-emerald-600' : 'text-[11px] font-semibold text-mist-400'}>
-                      {settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked ? '已启用' : '已停用'}
+                      {settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked ? '已开启' : '已关闭'}
                     </span>
                     <Switch
                       checked={!!settings.data.desktop_platform_auto_adopt && !settings.data.desktop_platform_auto_adopt_env_blocked}
@@ -545,20 +766,31 @@ export default function SettingsAdmin() {
         </div>
       </Card>
 
-      <Card>
+      <Card id="admin-card-agent" data-card="agent" data-testid="admin-card-agent" className="scroll-mt-[46px]">
         <CardHeader
           title="智能体工作台特性"
           desc={settings.data?.agent_features_env_blocked
             ? '部署已将 OPS_AGENT_WORKBENCH_FEATURES 设为紧急全关，下列开关只读。'
             : '逐项开启；目标/例行任务仍受服务端依赖降级约束。不提供一键全开。'}
           action={(
-            <Badge tone="gray" className="h-[19px] px-1.5 text-[10.5px] font-semibold">
-              {settings.data ? `${enabledFeatureCount} / 24` : '— / 24'}
-            </Badge>
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              {settings.data?.agent_features_env_blocked ? (
+                <>
+                  <MetaPill tone="danger">部署锁定</MetaPill>
+                  <MetaPill>24 项只读</MetaPill>
+                </>
+              ) : (
+                <>
+                  <MetaPill tone="success">{settings.data ? `${enabledFeatureCount} / 24 开` : '— / 24 开'}</MetaPill>
+                  <MetaPill>11 项默认关</MetaPill>
+                  <MetaPill>不提供一键全开</MetaPill>
+                </>
+              )}
+            </div>
           )}
         />
         <div className="grid grid-cols-2 gap-x-6 px-[18px] pb-2 max-[1080px]:grid-cols-1">
-          {!settings.data ? <PageLoading /> : AGENT_FEATURE_LABELS.map((item) => {
+          {settings.isError ? <div className="col-span-2 max-[1080px]:col-span-1"><SectionError title="系统设置读取失败" error={settings.error} retrying={settings.isFetching} onRetry={() => void settings.refetch()} /></div> : !settings.data ? <PageLoading /> : AGENT_FEATURE_LABELS.map((item) => {
             const enabled = !!settings.data.agent_features?.[item.name] && !settings.data.agent_features_env_blocked
             // CF-GATE-03（D-187 P3）：B 档默认关，未启用时明示原因；跳转按项指向对应设置页。
             const jump = item.reason ? AGENT_FEATURE_JUMP[item.name] : undefined
@@ -585,13 +817,14 @@ export default function SettingsAdmin() {
         </div>
       </Card>
 
-      <Card>
+      <Card id="admin-card-platform" data-card="platform" data-testid="admin-card-platform" className="scroll-mt-[46px]">
         <CardHeader
           title="平台同步能力"
           desc="按平台逐项开启「账号同步」与「指标刷新」。关闭总开关或平台未通过真实账号验收前，保持默认关闭；开关不代替验收。"
+          action={<MetaPill>2 能力 × 2 平台</MetaPill>}
         />
         <div className="max-[1023px]:overflow-x-auto px-[18px] pb-2">
-          {!settings.data ? <PageLoading /> : (
+          {settings.isError ? <SectionError title="系统设置读取失败" error={settings.error} retrying={settings.isFetching} onRetry={() => void settings.refetch()} /> : !settings.data ? <PageLoading /> : (
             <table className="w-full table-fixed border-collapse text-[12.5px] max-[1023px]:min-w-[560px]">
               <thead className="border-b border-mist-100 bg-mist-50/70 text-[11px] text-mist-500">
                 <tr>
@@ -622,7 +855,7 @@ export default function SettingsAdmin() {
                               onChange={(v) => savePlatformFeature(feature, platform, v)}
                             />
                             <span className={checked ? 'text-[10.5px] font-semibold text-emerald-600' : 'text-[10.5px] font-semibold text-mist-400'}>
-                              {checked ? '已开启' : '未开启'}
+                              {checked ? '已开启' : '已关闭'}
                             </span>
                           </div>
                         </td>
@@ -636,10 +869,20 @@ export default function SettingsAdmin() {
         </div>
       </Card>
 
-      <Card>
-        <CardHeader title="用户" desc={`共 ${users.data?.length ?? 0} 人`} />
+      <Card id="admin-card-users" data-card="users" data-testid="admin-card-users" className="scroll-mt-[46px]">
+        <CardHeader
+          title="用户"
+          desc={`共 ${users.data?.length ?? 0} 人`}
+          action={(
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <MetaPill tone="accent">{systemAdminCount} 超管</MetaPill>
+              <MetaPill>{disabledUserCount} 禁用</MetaPill>
+              <MetaPill>逐项确认</MetaPill>
+            </div>
+          )}
+        />
         {users.isError ? (
-          <PageState loading={false} error={users.error} retrying={users.isFetching} onRetry={() => void users.refetch()} />
+          <SectionError title="用户读取失败" error={users.error} retrying={users.isFetching} onRetry={() => void users.refetch()} />
         ) : !users.data ? <PageLoading /> : users.data.length === 0 ? (
           <Empty icon={<Shield className="size-5" />} title="暂无用户" desc="新用户注册后会出现在这里。" className="min-h-[220px] py-10" />
         ) : (
@@ -669,10 +912,19 @@ export default function SettingsAdmin() {
         )}
       </Card>
 
-      <Card>
-        <CardHeader title="工作区" desc={`共 ${workspaces.data?.length ?? 0} 个`} />
+      <Card id="admin-card-workspaces" data-card="workspaces" data-testid="admin-card-workspaces" className="scroll-mt-[46px]">
+        <CardHeader
+          title="工作区"
+          desc={`共 ${workspaces.data?.length ?? 0} 个`}
+          action={(
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <MetaPill>{memberCount} 成员</MetaPill>
+              <MetaPill>进入后获得所有者权限</MetaPill>
+            </div>
+          )}
+        />
         {workspaces.isError ? (
-          <PageState loading={false} error={workspaces.error} retrying={workspaces.isFetching} onRetry={() => void workspaces.refetch()} />
+          <SectionError title="工作区读取失败" error={workspaces.error} retrying={workspaces.isFetching} onRetry={() => void workspaces.refetch()} />
         ) : !workspaces.data ? <PageLoading /> : workspaces.data.length === 0 ? (
           <Empty title="暂无工作区" desc="创建或加入工作区后会出现在这里。" className="min-h-[220px] py-10" />
         ) : (
@@ -693,12 +945,13 @@ export default function SettingsAdmin() {
         )}
       </Card>
 
-      <Card>
+      <Card id="admin-card-breakers" data-card="breakers" data-testid="admin-card-breakers" className="scroll-mt-[46px]">
         <CardHeader
           title="平台采集适配器熔断"
           desc="页面结构变化时按平台+适配器版本全局熔断，熔断期间不派发任务。恢复必须已发布更高 mapping_version 并重新实测。"
+          action={<MetaPill tone={openBreakerCount > 0 ? 'danger' : 'success'}>{openBreakerCount} 熔断中</MetaPill>}
         />
-        {!breakers.data ? <PageLoading /> : breakers.data.breakers.length === 0 ? (
+        {breakers.isError ? <SectionError title="平台熔断读取失败" error={breakers.error} retrying={breakers.isFetching} onRetry={() => void breakers.refetch()} /> : !breakers.data ? <PageLoading /> : breakers.data.breakers.length === 0 ? (
           <Empty title="没有熔断记录" desc="所有适配器版本均正常工作。" className="min-h-[180px] py-10" />
         ) : (
           <div className="max-[1023px]:overflow-x-auto">
@@ -731,20 +984,23 @@ export default function SettingsAdmin() {
         )}
       </Card>
 
-      <Card>
+      <Card id="admin-card-usage" data-card="usage" data-testid="admin-card-usage" className="scroll-mt-[46px]">
         <CardHeader
           title="全站 AI 用量"
           action={(
-            <Select value={usageGroup} onChange={(e) => setUsageGroup(e.target.value)} className="w-36">
-              <option value="day">按天</option>
-              <option value="task">按任务</option>
-              <option value="model">按模型</option>
-              <option value="workspace">按工作区</option>
-              <option value="account">按账号</option>
-            </Select>
+            <div className="flex items-center gap-2">
+              <MetaPill>近 30 天</MetaPill>
+              <Select value={usageGroup} onChange={(e) => setUsageGroup(e.target.value)} className="w-36">
+                <option value="day">按天</option>
+                <option value="task">按任务</option>
+                <option value="model">按模型</option>
+                <option value="workspace">按工作区</option>
+                <option value="account">按账号</option>
+              </Select>
+            </div>
           )}
         />
-        {!usage.data ? <PageLoading /> : (
+        {usage.isError ? <SectionError title="全站用量读取失败" error={usage.error} retrying={usage.isFetching} onRetry={() => void usage.refetch()} /> : !usage.data ? <PageLoading /> : (
           <div className="px-5 pb-5">
             <div className="mb-3 text-sm text-mist-500">
               合计调用 {fmtNum(usage.data.total.calls)} · token {fmtNum(usage.data.total.prompt_tokens + usage.data.total.completion_tokens)}
@@ -775,9 +1031,17 @@ export default function SettingsAdmin() {
         )}
       </Card>
 
-      <Card>
-        <CardHeader title="全站操作日志" />
-        {!logs.data ? <PageLoading /> : logs.data.length === 0 ? <Empty title="暂无日志" /> : (
+      <Card id="admin-card-logs" data-card="logs" data-testid="admin-card-logs" className="scroll-mt-[46px]">
+        <CardHeader
+          title="全站操作日志"
+          action={(
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <MetaPill>最近 40 条</MetaPill>
+              <MetaPill>只读</MetaPill>
+            </div>
+          )}
+        />
+        {logs.isError ? <SectionError title="操作日志读取失败" error={logs.error} retrying={logs.isFetching} onRetry={() => void logs.refetch()} /> : !logs.data ? <PageLoading /> : logs.data.length === 0 ? <Empty title="暂无日志" /> : (
           <ul className="divide-y divide-mist-100">
             {logs.data.map((l) => (
               <li key={l.id} className="flex items-start gap-4 px-5 py-3 text-[13px]">
@@ -789,6 +1053,7 @@ export default function SettingsAdmin() {
           </ul>
         )}
       </Card>
+      </div>
     </div>
   )
 }

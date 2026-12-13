@@ -523,3 +523,154 @@ test('S04T02 质量看板任务行支持 Enter/Space 展开收起且空态文案
   await row.click()
   await expect(row).toHaveAttribute('aria-expanded', 'true')
 })
+
+async function loginAsSystemAdmin(page: Page) {
+  await page.goto('/login')
+  await page.getByLabel('用户名', { exact: true }).fill('skyeder')
+  await page.getByLabel('密码', { exact: true }).fill('local-e2e-admin-pass-456')
+  await page.getByRole('button', { name: '登录', exact: true }).click()
+  await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+}
+
+/**
+ * S04T07 设计稿 §3.3 / §4：概览四卡、9 锚点粘性页内定位、卡头 meta、开关文案统一、整页失败态。
+ * 1440 / 960 两档同一条用例内验证，截图落在 .playwright-results/dv2/s04-design-restoration/。
+ */
+test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1440/960）', async ({ page }) => {
+  test.setTimeout(120_000)
+  await electronPresentation(page)
+  await loginAsSystemAdmin(page)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/settings/admin')
+  await expect(page.getByRole('heading', { name: '系统管理', exact: true })).toBeVisible()
+  const summary = page.getByTestId('admin-summary')
+  await expect(summary).toBeVisible()
+  const stats = ['admin-stat-users', 'admin-stat-workspaces', 'admin-stat-breakers', 'admin-stat-features']
+  await Promise.all(stats.map((id) => expect(page.getByTestId(id)).toBeVisible()))
+  // 1440：四列同排。
+  const wide = await Promise.all(stats.map((id) => page.getByTestId(id).boundingBox()))
+  expect(new Set(wide.map((box) => Math.round(box!.y))).size).toBe(1)
+  expect(new Set(wide.map((box) => Math.round(box!.x))).size).toBe(4)
+  // 数值 20px、meta 11px。
+  const userStat = page.getByTestId('admin-stat-users')
+  expect(await userStat.locator('div').nth(1).evaluate((el) => getComputedStyle(el).fontSize)).toBe('20px')
+  expect(await userStat.locator('div').nth(2).evaluate((el) => getComputedStyle(el).fontSize)).toBe('11px')
+  // 9 锚点单行、sticky -18px、canvas 实底向上补 18px。
+  const toc = page.getByTestId('admin-toc')
+  await expect(toc.getByRole('button')).toHaveCount(9)
+  const tocStyle = await toc.evaluate((el) => {
+    const style = getComputedStyle(el)
+    return {
+      position: style.position, top: style.top, overflowX: style.overflowX, overflowY: style.overflowY,
+      flexWrap: style.flexWrap, background: style.backgroundColor, shadow: style.boxShadow,
+    }
+  })
+  expect(tocStyle.position).toBe('sticky')
+  expect(tocStyle.top).toBe('-18px')
+  expect(tocStyle.overflowX).toBe('auto')
+  expect(tocStyle.overflowY).toBe('hidden')
+  expect(tocStyle.flexWrap).toBe('nowrap')
+  expect(tocStyle.background).toBe('rgb(248, 250, 253)')
+  expect(tocStyle.shadow).toContain('-18px')
+  // 卡头 meta 胶囊：10.5px 且文案存在。
+  const globalMeta = page.getByTestId('admin-card-global').locator('span', { hasText: '即时生效' })
+  await expect(globalMeta).toBeVisible()
+  expect(await globalMeta.evaluate((el) => getComputedStyle(el).fontSize)).toBe('10.5px')
+  await expect(page.getByTestId('admin-card-global').getByText('服务端二次校验', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('admin-card-desktop').getByText('默认关闭', { exact: true })).toBeVisible()
+  // 开关状态文案统一「已开启 / 已关闭」。
+  await expect(page.getByTestId('admin-card-global')).toContainText('已开启')
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-1440.png' })
+
+  // 滚动到日志卡：TOC 吸附在 main 顶部 -18px，文字仍完整可见（顶部 18px 被 canvas 实底覆盖）。
+  const main = page.locator('main')
+  await main.evaluate((el) => { el.scrollTop = el.scrollHeight })
+  await expect.poll(async () => {
+    const tocBox = await toc.boundingBox()
+    const mainBox = await main.boundingBox()
+    return Math.round((tocBox!.y - mainBox!.y) * 10) / 10
+  }).toBe(-18)
+  const labelBox = await toc.getByText('页内定位', { exact: true }).boundingBox()
+  const mainBox = await main.boundingBox()
+  expect(labelBox!.y).toBeGreaterThanOrEqual(mainBox!.y)
+  await expect(page.getByTestId('admin-toc-logs')).toHaveAttribute('aria-current', 'location')
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-1440-sticky.png' })
+
+  // 960：两列。
+  await page.setViewportSize({ width: 960, height: 1000 })
+  await page.goto('/settings/admin')
+  await expect(page.getByTestId('admin-summary')).toBeVisible()
+  const narrow = await Promise.all(stats.map((id) => page.getByTestId(id).boundingBox()))
+  expect(new Set(narrow.map((box) => Math.round(box!.y))).size).toBe(2)
+  expect(new Set(narrow.map((box) => Math.round(box!.x))).size).toBe(2)
+  expect(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-960.png' })
+
+  // 整页失败：概览全部 —，状态栏进入「部分数据读取失败」，页面仍保留九卡。
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.route('**/api/v1/admin/**', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ status: 503, json: { error: { message: '503 Service Unavailable' } } })
+    } else await route.continue()
+  })
+  await page.goto('/settings/admin')
+  await expect(page.getByTestId('admin-error-banner')).toBeVisible()
+  await expect(page.getByTestId('admin-error-banner')).toContainText('部分管理数据读取失败')
+  await expect(page.getByTestId('admin-error-banner')).toContainText('共 6 个查询失败')
+  for (const id of stats) {
+    await expect(page.getByTestId(id).locator('div').nth(1)).toHaveText('—')
+  }
+  await expect(page.getByTestId('admin-stat-users').locator('div').nth(2)).toHaveText('读取失败')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('系统设置读取失败')
+  await expect(page.getByTestId('desktop-statusbar-page')).toContainText('系统管理')
+  await expect(page.getByTestId('desktop-statusbar-page')).toContainText('部分数据读取失败')
+  await expect(page.getByTestId('admin-card-logs')).toBeVisible()
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-error-1440.png' })
+})
+
+/**
+ * S04T04 设计稿 §4：右侧「版本与边界」整块面板、任务行两行 hint、1181 双列 / 1180 单列。
+ */
+test('S04T04 提示词模板设计补齐：版本与边界面板与两行 hint（1440/960）', async ({ page }) => {
+  test.setTimeout(120_000)
+  await registerAccount(page)
+  await electronPresentation(page)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/settings/prompts')
+  const infoCard = page.getByTestId('prompt-info-card')
+  await expect(infoCard).toBeVisible()
+  await expect(page.getByTestId('prompt-info-stat-tasks')).toContainText('24')
+  await expect(page.getByTestId('prompt-info-stat-rules')).toContainText('6')
+  await expect(page.getByTestId('prompt-info-stat-version')).toContainText('N+1')
+  await expect(page.getByTestId('prompt-flow-step')).toHaveCount(3)
+  await expect(page.getByTestId('prompt-rule-preview').locator(':scope > div')).toHaveCount(3)
+  await expect(page.getByTestId('prompt-rule-limit')).toContainText('8,000')
+  // 1440：双列（列表左、信息卡右）。
+  const listPanel = page.getByTestId('prompt-template-panel')
+  const listBox = await listPanel.boundingBox()
+  const infoBox = await infoCard.boundingBox()
+  expect(infoBox!.x).toBeGreaterThan(listBox!.x + 100)
+  expect(Math.abs(infoBox!.y - listBox!.y)).toBeLessThanOrEqual(2)
+  // 任务行两行 hint：vN + task_type 一行、预览一行。
+  const firstRow = page.getByTestId('prompt-template-card').first()
+  const version = firstRow.getByTestId('prompt-row-version')
+  const preview = firstRow.getByTestId('prompt-row-preview')
+  await expect(version).toHaveText(/^v\d+$/)
+  await expect(firstRow.getByTestId('prompt-row-task')).toHaveText(/\w+/)
+  await expect(preview).not.toHaveText('')
+  const versionBox = await version.boundingBox()
+  const previewBox = await preview.boundingBox()
+  expect(previewBox!.y).toBeGreaterThan(versionBox!.y + 10)
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/prompts-1440.png' })
+
+  // 960：单列（信息卡在列表下方）。
+  await page.setViewportSize({ width: 960, height: 1000 })
+  await page.goto('/settings/prompts')
+  await expect(page.getByTestId('prompt-info-card')).toBeVisible()
+  const narrowList = await page.getByTestId('prompt-template-panel').boundingBox()
+  const narrowInfo = await page.getByTestId('prompt-info-card').boundingBox()
+  expect(Math.abs(narrowInfo!.x - narrowList!.x)).toBeLessThanOrEqual(2)
+  expect(narrowInfo!.y).toBeGreaterThan(narrowList!.y + 100)
+  expect(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/prompts-960.png' })
+})

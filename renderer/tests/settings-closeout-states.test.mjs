@@ -37,10 +37,27 @@ test('S04T05 日志加载更多失败有可重试错误条', () => {
   assert.match(src, /重试加载/)
 })
 
-test('S04T07 管理页核心查询失败进入 PageState 而非永久 PageLoading', () => {
+test('S04T07 管理页设计结构：概览四卡、九锚点页内定位、失败横幅与状态栏', () => {
   const src = read('../pages/settings/Admin.tsx')
-  assert.match(src, /const coreError = users\.error \?\? workspaces\.error \?\? settings\.error \?\? usage\.error/)
-  assert.match(src, /if \(coreError\) return <PageState/)
+  assert.match(src, /data-testid="admin-summary"/)
+  for (const id of ['admin-stat-users', 'admin-stat-workspaces', 'admin-stat-breakers', 'admin-stat-features']) {
+    assert.ok(src.includes(`testid="${id}"`), `Admin.tsx 缺少 ${id}`)
+  }
+  assert.match(src, /data-testid="admin-toc"/)
+  assert.match(src, /top-\[-18px\]/)
+  assert.match(src, /shadow-\[0_-18px_0_var\(--ops-canvas\)\]/)
+  assert.match(src, /data-testid="admin-error-banner"/)
+  // 设计稿状态栏在壳层：页面登记模式，DesktopStatusBar 负责展示。
+  assert.match(src, /setPageStatus\(`系统管理 · \$\{statusMode\}`\)/)
+  const statusBar = read('../layout/DesktopStatusBar.tsx')
+  assert.match(statusBar, /data-testid="desktop-statusbar-page"/)
+  assert.match(src, /部分数据读取失败/)
+  assert.match(src, /data-testid=\{`admin-toc-\$\{key\}`\}/)
+  // 设计稿 §3.3：开关状态文案统一为「已开启 / 已关闭」。
+  assert.match(src, /已开启' : '已关闭/)
+  // 整页错误不再提前返回 PageState，改为概览 — + 区块内重试。
+  assert.doesNotMatch(src, /if \(coreError\) return <PageState/)
+  assert.match(src, /<SectionError title="系统设置读取失败"/)
 })
 
 test('S04T06 回收站恢复/彻底删除在请求中禁用，避免双击重复提交', () => {
@@ -104,6 +121,12 @@ test('S04T04 模板页错误/空态可恢复，保存用例有 in-flight 锁', (
   const prompts = read('../pages/settings/Prompts.tsx')
   assert.match(prompts, /if \(error\) return <PageState loading=\{false\} error=\{error\}/)
   assert.match(prompts, /还没有可编辑的提示词模板/)
+  // 设计稿 §4：右侧「版本与边界」整块、两行任务 hint、1181 双列 / 1180 单列。
+  assert.match(prompts, /data-testid="prompt-info-card"/)
+  assert.match(prompts, /min-\[1181px\]:grid-cols-/)
+  assert.match(prompts, /data-testid="prompt-row-preview"/)
+  assert.match(prompts, /data-testid="prompt-rule-limit"/)
+  assert.match(prompts, /8,000/)
   const quality = read('../pages/settings/Quality.tsx')
   assert.match(quality, /const \[adding, setAdding\] = useState\(false\)/)
   assert.match(quality, /data-testid="prompt-add-case" loading=\{adding\} disabled=\{adding\}/)
