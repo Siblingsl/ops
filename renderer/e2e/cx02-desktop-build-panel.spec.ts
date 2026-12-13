@@ -173,6 +173,8 @@ test('DEV-CX03 桌面 422/stale 呈现、下载控件门禁与跨工作区 404',
   await page.unroute('**/api/v1/builds/*/artifacts')
   const tampered = await api(page, 'GET', `/works/${work.id}/builds?limit=8`) as { items: Array<{ id: string; status: string; error_code: string | null }> }
   expect(tampered.items[0]).toMatchObject({ status: 'failed', error_code: 'artifact_hash_mismatch' })
+  // 场景二必须出现“新的一行”才断言，避免第二次点击尚未建行时把上一轮的失败码当成结果。
+  const tamperedBuildID = tampered.items[0].id
   // 失败构建的门禁同样关闭。
   const tamperDetail = await api(page, 'GET', `/builds/${tampered.items[0].id}`) as { download_gate: { allowed: boolean; reason: string } }
   expect(tamperDetail.download_gate).toMatchObject({ allowed: false })
@@ -190,8 +192,10 @@ test('DEV-CX03 桌面 422/stale 呈现、下载控件门禁与跨工作区 404',
   })
   await panel.getByRole('button', { name: '生成校验报告', exact: true }).click()
   await expect.poll(async () => {
-    const list = await api(page, 'GET', `/works/${work.id}/builds?limit=8`) as { items: Array<{ status: string; error_code: string | null }> }
-    return list.items[0]?.error_code ?? ''
+    const list = await api(page, 'GET', `/works/${work.id}/builds?limit=8`) as { items: Array<{ id: string; status: string; error_code: string | null }> }
+    const latest = list.items[0]
+    if (!latest || latest.id === tamperedBuildID) return 'awaiting-new-build'
+    return latest.error_code ?? ''
   }, { timeout: 30_000 }).toBe('build_stale')
   await expect(panel.getByText('构建输入在渲染期间已变化')).toBeVisible({ timeout: 15_000 })
   expect(completeBody).toBeTruthy()
