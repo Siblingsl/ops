@@ -269,6 +269,23 @@ export default function SettingsAdmin() {
       toast.error('另一项用户操作正在处理，请稍后重试')
       return
     }
+    const target = users.data?.find((user) => user.id === id)
+    if (body.disabled === true) {
+      if (!(await confirm({
+        title: `禁用账号 ${target?.username ?? ''}？`,
+        desc: '将删除该账号的全部会话、暂停其例行任务并取消运行中的任务；账号之后可以重新启用。',
+        danger: true,
+        confirmText: '禁用',
+      }))) return
+    }
+    if (body.is_system_admin === false) {
+      if (!(await confirm({
+        title: `撤销 ${target?.username ?? ''} 的超级管理员？`,
+        desc: '撤销后该账号将失去系统管理入口；若撤销的是当前登录账号，会立即失去本页访问。',
+        danger: true,
+        confirmText: '撤超管',
+      }))) return
+    }
     userActionBusy.current = true
     setBusyUserId(id)
     try {

@@ -17,9 +17,12 @@ test('S00 六组导航渲染每组条目数徽标，且徽标不进入可访问�
 
 test('S04T02 最近调用与提示词回归都有加载/错误/空态', () => {
   const src = read('../pages/settings/Quality.tsx')
-  for (const id of ['quality-calls-error', 'quality-calls-empty', 'prompt-eval-cases-error', 'prompt-eval-runs-error']) {
+  for (const id of ['quality-calls-error', 'quality-drill-empty', 'prompt-eval-cases-error', 'prompt-eval-runs-error']) {
     assert.ok(src.includes(id), `Quality.tsx 缺少 ${id}`)
   }
+  assert.match(src, /quality-drill-empty">没有调用记录/)
+  assert.match(src, /role="button" tabIndex=\{0\}/)
+  assert.match(src, /event\.key !== 'Enter' && event\.key !== ' '/)
   assert.match(src, /calls\.isPending/)
   assert.match(src, /cases\.isPending/)
   assert.match(src, /runs\.isPending/)

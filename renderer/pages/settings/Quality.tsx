@@ -173,9 +173,18 @@ export function QualityBoard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-mist-100">
-                {data.tasks.map((t) => (
-                  <tr key={t.task_type} onClick={() => setDrill(drill === t.task_type ? null : t.task_type)}
-                    className={cn('cursor-pointer transition-colors hover:bg-mist-50', drill === t.task_type && 'bg-ink-50/50')}>
+                {data.tasks.map((t) => {
+                  const expanded = drill === t.task_type
+                  const toggle = () => setDrill(expanded ? null : t.task_type)
+                  return (
+                  <tr key={t.task_type} role="button" tabIndex={0} aria-expanded={expanded} aria-label={`${t.label}，${expanded ? '收起' : '展开'}最近调用`}
+                    onClick={toggle}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'Enter' && event.key !== ' ') return
+                      event.preventDefault()
+                      toggle()
+                    }}
+                    className={cn('cursor-pointer transition-colors hover:bg-mist-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink-400', expanded && 'bg-ink-50/50')}>
                     <td className="px-5 py-2.5 font-medium text-mist-800">
                       <div className="flex items-center gap-1.5">
                         <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 text-mist-300 transition-transform', drill === t.task_type && 'rotate-180')} />
@@ -194,7 +203,8 @@ export function QualityBoard() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  )
+                })}
               </tbody>
             </table>
           </div>
@@ -208,7 +218,7 @@ export function QualityBoard() {
                 <span>{errorMessage(calls.error)}</span>
                 <Button size="sm" variant="ghost" onClick={() => void calls.refetch()}>重试</Button>
               </div>
-            : !calls.data?.length ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400" data-testid="quality-calls-empty">这段时间没有调用</p>
+            : !calls.data?.length ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400" data-testid="quality-drill-empty">没有调用记录</p>
             : <ul className="divide-y divide-mist-100 text-[12.5px]">
                 {(calls.data ?? []).map((c) => (
                   <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 transition-colors hover:bg-mist-50/60">

@@ -1868,3 +1868,86 @@ test('DEV-QA26 G7-10 真实 Electron 模型连通测试成功失败与重载', a
     await closeElectron(owner.app, owner.profile, 'model-connectivity')
   }
 })
+
+test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ browser, baseURL }) => {
+  test.skip(process.platform !== 'win32', '需要 Windows Electron')
+  test.setTimeout(240_000)
+  const stamp = Date.now()
+  const username = `s04t07-target-${stamp}`
+  const admin = await launchElectron(baseURL!, 'skyeder', 's04t07-admin', undefined, 'local-e2e-admin-pass-456')
+  const targetContext = await browser.newContext({ baseURL: new URL(baseURL!).origin })
+  try {
+    const invite = await admin.page.evaluate(async () => {
+      const me = await (await fetch('/api/v1/auth/me')).json()
+      const response = await fetch('/api/v1/workspaces/current/invites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': me.csrf_token },
+        body: JSON.stringify({ role: 'editor', max_uses: 1, days: 1 }),
+      })
+      if (!response.ok) throw new Error(`创建邀请失败 ${response.status}: ${await response.text()}`)
+      return await response.json() as { code: string }
+    })
+    const joined = await targetContext.request.post('/api/v1/auth/register', {
+      data: { username, password: 'local-e2e-password-123', invite_code: invite.code },
+    })
+    expect(joined.ok()).toBeTruthy()
+    // 本地 E2E 库累积了数千条历史用户/工作区；只裁剪这两个展示列表，PATCH 仍走真实服务端。
+    await admin.page.route('**/api/v1/admin/users', async (route) => {
+      const response = await route.fetch()
+      const users = await response.json() as Array<{ username: string }>
+      await route.fulfill({ response, json: users.filter((user) => user.username === username || user.username === 'skyeder') })
+    })
+    await admin.page.route('**/api/v1/admin/workspaces', async (route) => {
+      const response = await route.fetch()
+      await route.fulfill({ response, json: [] })
+    })
+    await admin.page.goto(`${baseURL}/settings/admin`)
+    await expect(admin.page.getByRole('heading', { name: '用户', exact: true })).toBeVisible()
+    const userCard = admin.page.getByRole('heading', { name: '用户', exact: true }).locator('..').locator('..').locator('..')
+    const row = userCard.locator('li').filter({ hasText: username })
+    await expect(row).toBeVisible({ timeout: 60_000 })
+
+    // 授超管保持即时，不弹确认。
+    const grantResponse = admin.page.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
+    await row.getByRole('button', { name: '授超管', exact: true }).click()
+    expect((await grantResponse).status()).toBe(200)
+    const revokeButton = row.getByRole('button', { name: '撤超管', exact: true })
+    await expect(revokeButton).toBeVisible()
+
+    const revokeDialog = admin.page.getByRole('dialog').filter({ has: admin.page.getByRole('heading', { name: `撤销 ${username} 的超级管理员？`, exact: true }) })
+    await revokeButton.click()
+    await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByRole('button', { name: '取消', exact: true }).click()
+    await expect(revokeDialog).toHaveCount(0)
+    await expect(revokeButton).toBeVisible()
+
+    const revokeResponse = admin.page.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
+    await revokeButton.click()
+    await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByRole('button', { name: '撤超管', exact: true }).click()
+    expect((await revokeResponse).status()).toBe(200)
+    await expect(row.getByRole('button', { name: '授超管', exact: true })).toBeVisible({ timeout: 60_000 })
+
+    const disableButton = row.getByRole('button', { name: '禁用', exact: true })
+    await expect(disableButton).toBeVisible({ timeout: 60_000 })
+    const disableDialog = admin.page.getByRole('dialog').filter({ has: admin.page.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
+    await disableButton.click()
+    await expect(disableDialog).toBeVisible()
+    await disableDialog.getByRole('button', { name: '取消', exact: true }).click()
+    await expect(disableDialog).toHaveCount(0)
+    await expect(row.getByText('已禁用', { exact: true })).toHaveCount(0)
+
+    const disableResponse = admin.page.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
+    await disableButton.click()
+    await expect(disableDialog).toBeVisible()
+    await disableDialog.getByRole('button', { name: '禁用', exact: true }).click()
+    expect((await disableResponse).status()).toBe(200)
+    await expect(row.getByText('已禁用', { exact: true })).toBeVisible({ timeout: 60_000 })
+  } finally {
+    await targetContext.close()
+    await closeElectron(admin.app, admin.profile, 's04t07-admin')
+  }
+})

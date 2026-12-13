@@ -327,6 +327,10 @@ test('D-126 编辑者与观察者保持工作区只读设置权限，管理员�
       const response = await context.request.post('/api/v1/auth/register', { data: { username: `d126-${role}-${Date.now()}`, password: 'local-e2e-password-123', invite_code: invite.code } })
       expect(response.ok()).toBeTruthy()
       const member = await context.newPage()
+      const feishuRequests: string[] = []
+      member.on('request', (request) => {
+        if (new URL(request.url()).pathname === '/api/v1/feishu-bots') feishuRequests.push(request.url())
+      })
       await electronPresentation(member)
       await member.goto('/settings/accounts')
       const settings = windowFor(member)
@@ -342,6 +346,15 @@ test('D-126 编辑者与观察者保持工作区只读设置权限，管理员�
       await expect(settings.getByRole('heading', { name: '邀请邮件', exact: true })).toBeVisible()
       await expect(settings.getByText('邀请邮件配置仅工作区所有者可查看与修改。')).toBeVisible()
       await expect(settings.getByLabel('SMTP 主机')).toHaveCount(0)
+      // S04D01：非 owner 不请求飞书机器人列表，直接显示只读权限面板。
+      await member.goto('/settings/feishu')
+      await expect(settings.getByRole('heading', { name: '飞书通知', exact: true })).toBeVisible()
+      const readonly = settings.getByTestId('feishu-readonly')
+      await expect(readonly).toBeVisible()
+      await expect(readonly).toContainText('只有工作区所有者可以配置飞书机器人。')
+      await expect(settings.getByRole('button', { name: '新建机器人', exact: true })).toHaveCount(0)
+      await expect(settings.getByRole('alert')).toHaveCount(0)
+      expect(feishuRequests, `${role} 不应请求 /feishu-bots`).toEqual([])
       await selectDesktopSetting(member, 'AI 用量与成本')
       await expect(settings.getByRole('button', { name: '保存每日上限' })).toHaveCount(0)
       await selectDesktopSetting(member, '热点来源')
@@ -477,4 +490,36 @@ test('D-126 焦点循环、历史返回、独立工具与关闭焦点恢复', as
     await expect(settings).toHaveCount(0)
     await expect(page).toHaveURL(new RegExp(`/settings/${path}$`))
   }
+})
+
+test('S04T02 质量看板任务行支持 Enter/Space 展开收起且空态文案逐字', async ({ page }) => {
+  await registerAccount(page)
+  const board = {
+    days: 30,
+    tasks: [{
+      task_type: 'review', label: 'AI 复盘', calls: 1, with_feedback: 1, adopted: 1, regenerated: 0, thumbs_down: 0,
+      avg_edit_ratio: 0.1, adoption_rate: 1, retry_rate: 0, down_reasons: {}, fallback_calls: 0,
+    }],
+    trend: [],
+    avg_pending_per_work: 0,
+    ux_events: {},
+    metrics: { first_accept_rate: 1, retry_rate: 0, avg_edit_ratio: 0.1, first_draft_hours: null, first_draft_works: 0, section_ai_calls: 1, feedback_samples: 1 },
+  }
+  await page.route('**/api/v1/quality?*', (route) => route.fulfill({ json: board }))
+  await page.route('**/api/v1/quality/calls?*', (route) => route.fulfill({ json: [] }))
+  await page.goto('/settings/quality')
+  await expect(page.getByRole('heading', { name: '各任务效果', exact: true })).toBeVisible()
+  const row = page.getByRole('button', { name: /AI 复盘/ })
+  await expect(row).toHaveAttribute('aria-expanded', 'false')
+  await row.focus()
+  await page.keyboard.press('Enter')
+  await expect(row).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('heading', { name: '最近调用', exact: true })).toBeVisible()
+  await expect(page.getByTestId('quality-drill-empty')).toHaveText('没有调用记录')
+  await row.focus()
+  await page.keyboard.press('Space')
+  await expect(row).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('heading', { name: '最近调用', exact: true })).toHaveCount(0)
+  await row.click()
+  await expect(row).toHaveAttribute('aria-expanded', 'true')
 })

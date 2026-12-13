@@ -928,6 +928,11 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
       const responsePromise = adminPage.waitForResponse((response) =>
         new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
       await button.click()
+      if (disable) {
+        const dialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
+        await expect(dialog).toBeVisible()
+        await dialog.getByRole('button', { name: '禁用', exact: true }).click()
+      }
       const response = await responsePromise
       expect(response.status()).toBe(200)
       try {
@@ -948,6 +953,35 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
       console.log(`DEV-QA26_ADMIN_USER_STATUS_SAMPLE_ELECTRON ${JSON.stringify({ sample: statusSamples.length, disable, duration_ms: durationMs })}`)
       return { status: response.status(), duration_ms: durationMs }
     }
+    // S04T07：授超管即时；撤超管先取消再确认；禁用先取消再确认。
+    const grantResponse = adminPage.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
+    await userRow.getByRole('button', { name: '授超管', exact: true }).click()
+    expect((await grantResponse).status()).toBe(200)
+    const revokeButton = userRow.getByRole('button', { name: '撤超管', exact: true })
+    await expect(revokeButton).toBeVisible()
+    await revokeButton.click()
+    const revokeDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `撤销 ${username} 的超级管理员？`, exact: true }) })
+    await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByRole('button', { name: '取消', exact: true }).click()
+    await expect(revokeDialog).toHaveCount(0)
+    await expect(revokeButton).toBeVisible()
+    const revokeResponse = adminPage.waitForResponse((response) =>
+      new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
+    await revokeButton.click()
+    await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByRole('button', { name: '撤超管', exact: true }).click()
+    expect((await revokeResponse).status()).toBe(200)
+    await expect(userRow.getByRole('button', { name: '授超管', exact: true })).toBeVisible()
+
+    const disableButton = userRow.getByRole('button', { name: '禁用', exact: true })
+    await disableButton.click()
+    const disableDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
+    await expect(disableDialog).toBeVisible()
+    await disableDialog.getByRole('button', { name: '取消', exact: true }).click()
+    await expect(disableDialog).toHaveCount(0)
+    await expect(userRow.getByText('已禁用', { exact: true })).toHaveCount(0)
+
     const disableResult = await toggleUser(true)
     const disabledUsers = await api(adminPage, 'GET', '/admin/users') as Array<{ id: string; disabled_at: string | null; session_count: number }>
     const disabledUser = disabledUsers.find((item) => item.id === targetUserId)
@@ -1101,6 +1135,9 @@ test('DEV-QA26 Windows Electron系统用户停用在途例行任务后保留中�
     const revokedSession = userPage.waitForResponse((response) =>
       new URL(response.url()).pathname === '/api/v1/auth/me' && response.request().method() === 'GET' && response.status() === 401)
     await disableButton.click()
+    const stopDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
+    await expect(stopDialog).toBeVisible()
+    await stopDialog.getByRole('button', { name: '禁用', exact: true }).click()
     expect((await disabledResponse).status()).toBe(200)
     await proxy.waitUntilAborted()
     expect((await revokedSession).status()).toBe(401)

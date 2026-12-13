@@ -3,7 +3,7 @@ import { Bot, CalendarDays, Link2, Lock, Plus, Send, Trash2, Users } from 'lucid
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Badge, Button, Card, Empty, Input, Notice, PageState } from '@/components/ui'
+import { Badge, Button, Card, Empty, Input, Notice, PageLoading, PageState } from '@/components/ui'
 import { api, errorMessage, get } from '@/lib/api'
 import { useMe } from '@/lib/session'
 
@@ -39,14 +39,14 @@ function statusChip(active: boolean) {
 export default function FeishuSettings() {
   const me = useMe()
   const queryClient = useQueryClient()
-  const bots = useQuery({ queryKey: ['feishu-bots', me.data?.workspace.id], queryFn: ({ signal }) => get<{ items: FeishuBot[]; events: string[] }>('/feishu-bots', { signal }) })
+  const isOwner = me.data?.role === 'owner'
+  const bots = useQuery({ queryKey: ['feishu-bots', me.data?.workspace.id], queryFn: ({ signal }) => get<{ items: FeishuBot[]; events: string[] }>('/feishu-bots', { signal }), enabled: isOwner })
   const [creating, setCreating] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
   const refresh = async () => {
     setCreating(false); setSelected(null)
     await queryClient.invalidateQueries({ queryKey: ['feishu-bots'] })
   }
-  const isOwner = me.data?.role === 'owner'
   const items = bots.data?.items ?? []
   const activeCount = items.filter((bot) => bot.status === 'active').length
   const disabledCount = items.length - activeCount
@@ -60,62 +60,76 @@ export default function FeishuSettings() {
         </div>
         {isOwner && <div className="flex items-center gap-2"><Button variant="primary" icon={<Plus aria-hidden="true" className="size-4" />} onClick={() => setCreating(true)}>新建机器人</Button></div>}
       </header>
-      {!isOwner && <Notice tone="ink" icon={<Lock aria-hidden="true" className="size-4" />}>只有工作区所有者可以配置飞书机器人。</Notice>}
-      {bots.data && <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="飞书机器人概览">
-        <Badge tone="gray" className="h-6 gap-1.5 px-2.5"><Bot aria-hidden="true" className="size-3.5" />{items.length} 个机器人</Badge>
-        <Badge tone="green" className="h-6 gap-1.5 px-2.5">{activeCount} 启用</Badge>
-        <Badge tone="gamboge" className="h-6 gap-1.5 px-2.5">{disabledCount} 停用</Badge>
-        <Badge tone="blue" className="h-6 gap-1.5 px-2.5">{Object.keys(EVENT_LABELS).length} 类事件</Badge>
-      </div>}
-      <Notice className="mt-4" icon={<Lock aria-hidden="true" className="size-4" />}>
-        Webhook 只在创建时粘贴一次，保存后不在界面回显、不写前端日志。群聊只接收通知与状态查询；不提供发布、确认或群发操作。
-      </Notice>
-      <section className="mt-6">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-[15px] font-semibold text-mist-900">机器人</h2>
-            <p className="mt-0.5 text-[12px] text-mist-400">按事件订阅推送；停用后不接收任何事件。</p>
+      {me.isPending ? <PageLoading /> : !isOwner ? (
+        <Card className="mt-6" data-testid="feishu-readonly">
+          <div className="flex items-start gap-3 px-5 py-4">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Lock aria-hidden="true" className="size-[18px]" /></span>
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-semibold text-mist-900">只读权限</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-mist-600">只有工作区所有者可以配置飞书机器人。</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-mist-400">机器人列表、Webhook 与事件订阅仅向所有者开放；本页不会为非所有者发起配置请求。</p>
+            </div>
           </div>
-          <span className="text-[12px] text-mist-400">{items.length} 个</span>
-        </div>
-        {(bots.isPending || bots.error) && <PageState loading={bots.isPending} error={bots.error} onRetry={() => void bots.refetch()} />}
-        {bots.data?.items.length === 0 && <Empty title="还没有飞书机器人" desc="新建一个机器人并粘贴 webhook 地址，按事件订阅推送。" />}
-        <div className="space-y-3">
-          {bots.data?.items.map(bot => <Card key={bot.id} data-testid={`feishu-bot-${bot.id}`}>
-            <div className="flex items-start gap-3 px-5 py-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Bot aria-hidden="true" className="size-[18px]" /></span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="min-w-0 truncate text-[15px] font-semibold text-mist-900">{bot.name}</h3>
-                  {statusChip(bot.status === 'active')}
-                </div>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mist-400">
-                  {formatCreatedAt(bot.created_at) && <span className="inline-flex items-center gap-1"><CalendarDays aria-hidden="true" className="size-3.5" />创建于 {formatCreatedAt(bot.created_at)}</span>}
-                  <span>{formatCreatedAt(bot.created_at) ? '· ' : ''}事件订阅 {bot.events.length} 项</span>
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[12px] text-mist-400">订阅事件</span>
-                  {bot.events.length === 0
-                    ? <span className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">（空）</span>
-                    : bot.events.map((event) => <span key={event} className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">{EVENT_LABELS[event] ?? event}</span>)}
-                </div>
+        </Card>
+      ) : (
+        <>
+          {bots.data && <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="飞书机器人概览">
+            <Badge tone="gray" className="h-6 gap-1.5 px-2.5"><Bot aria-hidden="true" className="size-3.5" />{items.length} 个机器人</Badge>
+            <Badge tone="green" className="h-6 gap-1.5 px-2.5">{activeCount} 启用</Badge>
+            <Badge tone="gamboge" className="h-6 gap-1.5 px-2.5">{disabledCount} 停用</Badge>
+            <Badge tone="blue" className="h-6 gap-1.5 px-2.5">{Object.keys(EVENT_LABELS).length} 类事件</Badge>
+          </div>}
+          <Notice className="mt-4" icon={<Lock aria-hidden="true" className="size-4" />}>
+            Webhook 只在创建时粘贴一次，保存后不在界面回显、不写前端日志。群聊只接收通知与状态查询；不提供发布、确认或群发操作。
+          </Notice>
+          <section className="mt-6">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-[15px] font-semibold text-mist-900">机器人</h2>
+                <p className="mt-0.5 text-[12px] text-mist-400">按事件订阅推送；停用后不接收任何事件。</p>
               </div>
+              <span className="text-[12px] text-mist-400">{items.length} 个</span>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3">
-              <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-mist-400">
-                {bot.status === 'active' ? '发送测试会向已绑定的群聊或私聊发送一条测试卡。' : '停用期间不接收事件推送；发送测试会由服务端拒绝。'}
-              </p>
-              <div className="flex shrink-0 flex-wrap items-center gap-1">
-                <Button variant="ghost" size="sm" icon={<Link2 aria-hidden="true" className="size-3.5" />} onClick={() => setSelected(bot.id)}>绑定与事件</Button>
-                <TestButton botId={bot.id} />
-                <DeleteButton botId={bot.id} onDeleted={() => void refresh()} />
-              </div>
+            {(bots.isPending || bots.error) && <PageState loading={bots.isPending} error={bots.error} onRetry={() => void bots.refetch()} />}
+            {bots.data?.items.length === 0 && <Empty title="还没有飞书机器人" desc="新建一个机器人并粘贴 webhook 地址，按事件订阅推送。" />}
+            <div className="space-y-3">
+              {bots.data?.items.map(bot => <Card key={bot.id} data-testid={`feishu-bot-${bot.id}`}>
+                <div className="flex items-start gap-3 px-5 py-4">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Bot aria-hidden="true" className="size-[18px]" /></span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="min-w-0 truncate text-[15px] font-semibold text-mist-900">{bot.name}</h3>
+                      {statusChip(bot.status === 'active')}
+                    </div>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mist-400">
+                      {formatCreatedAt(bot.created_at) && <span className="inline-flex items-center gap-1"><CalendarDays aria-hidden="true" className="size-3.5" />创建于 {formatCreatedAt(bot.created_at)}</span>}
+                      <span>{formatCreatedAt(bot.created_at) ? '· ' : ''}事件订阅 {bot.events.length} 项</span>
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[12px] text-mist-400">订阅事件</span>
+                      {bot.events.length === 0
+                        ? <span className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">（空）</span>
+                        : bot.events.map((event) => <span key={event} className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">{EVENT_LABELS[event] ?? event}</span>)}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3">
+                  <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-mist-400">
+                    {bot.status === 'active' ? '发送测试会向已绑定的群聊或私聊发送一条测试卡。' : '停用期间不接收事件推送；发送测试会由服务端拒绝。'}
+                  </p>
+                  <div className="flex shrink-0 flex-wrap items-center gap-1">
+                    <Button variant="ghost" size="sm" icon={<Link2 aria-hidden="true" className="size-3.5" />} onClick={() => setSelected(bot.id)}>绑定与事件</Button>
+                    <TestButton botId={bot.id} />
+                    <DeleteButton botId={bot.id} onDeleted={() => void refresh()} />
+                  </div>
+                </div>
+              </Card>)}
             </div>
-          </Card>)}
-        </div>
-      </section>
-      {creating && <BotEditor onClose={() => setCreating(false)} onSaved={() => void refresh()} />}
-      {selected && <BindingEditor botId={selected} onClose={() => setSelected(null)} />}
+          </section>
+          {creating && <BotEditor onClose={() => setCreating(false)} onSaved={() => void refresh()} />}
+          {selected && <BindingEditor botId={selected} onClose={() => setSelected(null)} />}
+        </>
+      )}
     </div>
   )
 }
