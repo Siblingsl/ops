@@ -181,6 +181,10 @@ test('DEV-CX03 桌面 422/stale 呈现、下载控件门禁与跨工作区 404',
 
   // 场景二：构建启动后、complete 前改写正文 → complete 以 build_stale 拒绝，历史可见。
   // 实现方式：拦截 complete 请求，先 PATCH 正文再放行（complete 会重算当前快照 hash 并与冻结比对）。
+  // 先重载拿干净面板，避免上一轮失败构建残留 busy/选中详情干扰第二次起构建。
+  await page.reload()
+  await expect(panel).toBeVisible({ timeout: 15_000 })
+  await panel.getByRole('checkbox', { name: '离线稳定版 HTML' }).check()
   const current = await api(page, 'GET', `/works/${work.id}`) as { sections: Array<{ id: string; revision: number; content_md: string }> }
   let completeBody: Record<string, unknown> | null = null
   await page.route('**/api/v1/builds/*/complete', async (route) => {
@@ -190,7 +194,9 @@ test('DEV-CX03 桌面 422/stale 呈现、下载控件门禁与跨工作区 404',
     })
     await route.continue()
   })
-  await panel.getByRole('button', { name: '生成校验报告', exact: true }).click()
+  // 场景二必须落在“新构建”上：首轮失败构建已进终态，这里走「重新生成」的强制新建路径，
+  // 再由 complete 拦截制造渲染期间改稿；若用主按钮，产品可能复用既有构建而不再是本场景。
+  await panel.getByRole('button', { name: '重新生成', exact: true }).click()
   await expect.poll(async () => {
     const list = await api(page, 'GET', `/works/${work.id}/builds?limit=8`) as { items: Array<{ id: string; status: string; error_code: string | null }> }
     const latest = list.items[0]

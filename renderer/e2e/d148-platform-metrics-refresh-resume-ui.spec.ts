@@ -41,6 +41,21 @@ async function electronPresentation(page: Page) {
 
 const UUID_PATTERN = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
 
+// 全量长跑时 Vite 偶尔懒加载 chunk 拉取失败，页面停在“正在加载…”；
+// 与 DV2-59 同口径：只重载一次再按同一断言等待，仍失败则照常报错。
+async function openSettings(page: Page, accountID: string) {
+  const settings = page.getByTestId('desktop-settings-window')
+  await page.goto(`/settings/accounts?id=${accountID}`)
+  try {
+    await expect(settings).toBeVisible({ timeout: 15_000 })
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.includes('toBeVisible')) throw error
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(settings).toBeVisible({ timeout: 30_000 })
+  }
+  return settings
+}
+
 test('D-148 指标刷新与继续同步通过固定本机意图发起，并按 requestId 匹配回执', async ({ page }) => {
   const account = await registerAccount(page)
   await electronPresentation(page)
@@ -103,8 +118,7 @@ test('D-148 指标刷新与继续同步通过固定本机意图发起，并按 r
   })
 
   await preferDesktopAccount(page, account.id)
-  await page.goto(`/settings/accounts?id=${account.id}`)
-  const settings = page.getByTestId('desktop-settings-window')
+  const settings = await openSettings(page, account.id)
   const refresh = settings.getByRole('button', { name: '刷新作品指标', exact: true })
   await expect(refresh).toBeEnabled()
   await refresh.click()
@@ -185,8 +199,7 @@ test('D-148 指标刷新失败回执只提示服务端原因，不残留忙碌�
   await page.route(`**/api/v1/accounts/${account.id}/platform-sync-operations**`, (route) => route.fulfill({ json: { items: [] } }))
 
   await preferDesktopAccount(page, account.id)
-  await page.goto(`/settings/accounts?id=${account.id}`)
-  const settings = page.getByTestId('desktop-settings-window')
+  const settings = await openSettings(page, account.id)
   const refresh = settings.getByRole('button', { name: '刷新作品指标', exact: true })
   await expect(refresh).toBeEnabled()
   await refresh.click()

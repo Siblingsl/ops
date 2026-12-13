@@ -29,6 +29,8 @@ test('DEV-AI-39 FN-06 能力中心设置清单', async ({ page }) => {
   await expect(dialog).toContainText('按业务域列出这个智能体能做什么')
   // 域卡片若干，每个域下能力卡带类型/权限/可用 chip。
   const cards = dialog.locator('li.rounded-lg')
+  // 能力清单由 bootstrap 异步返回；先等首卡出现再计数，避免把“仍在加载”当成 0 张。
+  await expect(cards.first()).toBeVisible({ timeout: 15_000 })
   expect(await cards.count()).toBeGreaterThan(3)
   await expect(dialog.getByText('可用', { exact: true }).first()).toBeVisible()
   // 不出现内部名/路径（38：不泄露 path/params、不给 311 条长列表）。
