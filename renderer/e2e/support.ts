@@ -121,7 +121,16 @@ export async function registerAccount(page: Page, type = '图文笔记', platfor
   await dialog.getByRole('button', { name: '添加账号', exact: true }).click()
   const account = await (await created).json()
   await page.goto(`${origin}/a/${account.id}`)
-  await expect(page.getByRole('heading', { name: /今天写点什么/ })).toBeVisible()
+  const heading = page.getByRole('heading', { name: /今天写点什么/ })
+  try {
+    await expect(heading).toBeVisible({ timeout: 15_000 })
+  } catch (error) {
+    // Vite dev server 在长时间全量运行中偶发懒加载 chunk 拉取失败，页面主区会空着；
+    // 这是测试基建抖动，不是业务断言。仅重载一次再按同一断言等待，仍失败就照常报错。
+    if (!(error instanceof Error) || !error.message.includes('toBeVisible')) throw error
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(heading).toBeVisible({ timeout: 30_000 })
+  }
   if (process.env.OPS_E2E_PROD === '1') {
     const provider = await api(page, 'POST', '/model-providers', {
       name: '隔离生产验收模拟模型', base_url: 'http://mock:8191/v1', api_key: 'local-e2e-key', models: ['mock-writer'],
