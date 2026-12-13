@@ -153,7 +153,7 @@ async function goalJourney(page: Page, baseURL: string, screenshot: string) {
   return conversationID
 }
 
-async function assertHiddenGoalNotification(page: Page, conversationID: string) {
+async function assertHiddenGoalNotification(page: Page) {
   await page.addInitScript(() => {
     const w = window as typeof window & { __opsTestNotifications?: Array<{ title: string; body?: string }>; __opsTestHidden?: boolean; __opsTestSources?: Array<any>; __opsTestEmitChanged?: () => void }
     w.__opsTestNotifications = []
@@ -185,7 +185,7 @@ async function assertHiddenGoalNotification(page: Page, conversationID: string) 
     injectedRefresh = true
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
       items: [{ id: 'aw09-hidden-goal-notification', kind: 'agent_goal', title: '敏感会话标题', body: '私密目标内容',
-        link: `/agent/c/${conversationID}`, read_at: null, created_at: new Date().toISOString() }], unread: 1, active_jobs: 0, next_cursor: null,
+        link: '/agent/c/aw09-other-conversation', read_at: null, created_at: new Date().toISOString() }], unread: 1, active_jobs: 0, next_cursor: null,
     }) })
   })
   const initialNotifications = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/notifications' && response.request().method() === 'GET')
@@ -198,15 +198,18 @@ async function assertHiddenGoalNotification(page: Page, conversationID: string) 
   await expect.poll(() => page.evaluate(() => (window as any).__opsTestSources?.length ?? 0)).toBeGreaterThan(1)
   await expect.poll(() => page.evaluate(() => (window as any).__opsTestSources?.at(-1)?.listeners?.has('changed') ?? false)).toBe(true)
   await page.evaluate(() => {
-    history.pushState({}, '', '/dashboard')
-    window.dispatchEvent(new PopStateEvent('popstate'))
     ;(window as any).__opsTestHidden = true
     document.dispatchEvent(new Event('visibilitychange'))
   })
   inject = true
   await page.evaluate(() => (window as any).__opsTestEmitChanged?.())
   await expect.poll(() => injectedRefresh).toBe(true)
-  await expect.poll(() => page.evaluate(() => (window as any).__opsTestNotifications?.length ?? 0)).toBe(1)
+  // 开启桌面提示会触发一次真实通知刷新；若它晚于 mock 响应落地，空列表会覆盖新通知。
+  // 轮询期间重复发送服务端 changed（真实 SSE 允许多次），由 nativeSeen 去重保证只弹一次。
+  await expect.poll(async () => {
+    await page.evaluate(() => (window as any).__opsTestEmitChanged?.())
+    return page.evaluate(() => (window as any).__opsTestNotifications?.length ?? 0)
+  }).toBe(1)
   const notices = await page.evaluate(() => (window as any).__opsTestNotifications)
   expect(notices).toEqual([{ title: 'AI 对话有结果', body: 'AI 对话有结果或需要处理' }])
 }
@@ -221,7 +224,7 @@ test('DEV-AW09 Windows Electron任务目标与整理入口', async ({ baseURL })
       env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL! }, timeout: 60_000 })
     const page = await app.firstWindow()
     const conversationID = await goalJourney(page, baseURL!, 'agent-workbench-aw09-electron')
-    await assertHiddenGoalNotification(page, conversationID)
+    await assertHiddenGoalNotification(page)
   } finally {
     await app?.evaluate(({ app }) => app.exit(0)).catch(() => undefined)
     await app?.close()

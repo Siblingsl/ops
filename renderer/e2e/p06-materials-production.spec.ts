@@ -1,0 +1,49 @@
+import { test, expect } from '@playwright/test'
+import { api, registerAccount } from './support'
+
+/**
+ * P06 生产版主路径：列表、类型筛选、详情、从长文提炼入口。
+ * 旧 desktop-materials-restoration.spec.ts 保留原有列表/范围/搜索/编辑/收件箱覆盖，
+ * 本文件只补生产深链 `?extract=1` 与逐条存入，不替代、不删除旧覆盖。
+ */
+test('P06 素材库生产主路径与长文提炼入口', async ({ page }) => {
+  const account = await registerAccount(page)
+  await api(page, 'POST', '/materials', {
+    account_id: account.id, kind: 'experience',
+    content: 'P06 生产主路径：每次写完长文，先把可复用的段落摘出来。', source: '写作记录', tags: ['提炼'],
+  })
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.route('**/api/v1/materials/extract', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        items: [{ kind: 'data', content: '长文提炼出的生产主路径素材', source_hint: 'P06 长文', tags: ['提炼'] }],
+        ai_call_id: 'p06-extract-call',
+      }),
+    })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}/materials`)
+
+  await expect(page.getByTestId('desktop-materials-layout')).toBeVisible()
+  await expect(page.getByTestId('desktop-material-list')).toContainText('P06 生产主路径')
+  await page.getByRole('tablist', { name: '素材类型' }).getByRole('tab', { name: '经历' }).click()
+  await expect(page.getByTestId('desktop-material-list')).toContainText('P06 生产主路径')
+  await page.getByTestId('desktop-material-list').getByRole('button', { name: /P06 生产主路径/ }).click()
+  await expect(page.getByTestId('desktop-material-details')).toContainText('写作记录')
+
+  await page.goto(`/a/${account.id}/materials?extract=1`)
+  const drawer = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '从长文提炼素材' }) })
+  await expect(drawer).toBeVisible()
+  await expect(drawer.getByRole('button', { name: '开始提炼' })).toBeDisabled()
+  await drawer.locator('textarea').first().fill('这是一篇已经写过的长文，里面包含可以复用的数据与案例。')
+  await expect(drawer.getByRole('button', { name: '开始提炼' })).toBeEnabled()
+  await drawer.getByRole('button', { name: '开始提炼' }).click()
+  await expect(drawer).toContainText('长文提炼出的生产主路径素材')
+  await drawer.getByRole('button', { name: '存入', exact: true }).click()
+  await expect(drawer.getByText('已存入', { exact: true })).toBeVisible()
+})

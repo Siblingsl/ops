@@ -13,7 +13,7 @@ export type MetricKey = 'impressions' | 'reads' | 'likes' | 'wows' | 'favorites'
 export const metricFields: Record<Platform, { key: MetricKey; label: string }[]> = {
   wechat_mp: [
     { key: 'reads', label: '阅读' }, { key: 'likes', label: '点赞' }, { key: 'wows', label: '在看' },
-    { key: 'shares', label: '分享' }, { key: 'comments', label: '留言' }, { key: 'follows_gained', label: '新增关注' },
+    { key: 'favorites', label: '收藏' }, { key: 'shares', label: '分享' }, { key: 'comments', label: '留言' }, { key: 'follows_gained', label: '新增关注' },
   ],
   xhs: [
     { key: 'reads', label: '观看' }, { key: 'likes', label: '点赞' }, { key: 'favorites', label: '收藏' },

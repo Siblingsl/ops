@@ -512,7 +512,8 @@ func (s *Server) listWorks(w http.ResponseWriter, r *http.Request) error {
 	}
 	if q := queryText(r, "q"); q != "" {
 		args = append(args, "%"+q+"%")
-		where += fmt.Sprintf(` AND w.title ILIKE $%d`, len(args))
+		// D-229：桌面搜索框写的是“作品名称或标签”，后端必须同口径；work.tags 为 text[]（00033）。
+		where += fmt.Sprintf(` AND (w.title ILIKE $%d OR EXISTS (SELECT 1 FROM unnest(w.tags) AS tag WHERE tag ILIKE $%d))`, len(args), len(args))
 	}
 	limit := queryInt(r, "limit", worksPageDefault)
 	if limit <= 0 || limit > worksPageMax {

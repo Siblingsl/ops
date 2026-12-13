@@ -370,19 +370,32 @@ func SeedParserEventsHandler(s *Server) http.HandlerFunc {
 			return
 		}
 		ctx := r.Context()
-		rows, err := s.db.Query(ctx, `SELECT id FROM workspace`)
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
+		var in struct {
+			WorkspaceID string `json:"workspace_id"`
 		}
+		_ = json.NewDecoder(r.Body).Decode(&in)
 		var wsIDs []uuid.UUID
-		for rows.Next() {
-			var id uuid.UUID
-			if rows.Scan(&id) == nil {
-				wsIDs = append(wsIDs, id)
+		if in.WorkspaceID != "" {
+			wsID, err := uuid.Parse(in.WorkspaceID)
+			if err != nil {
+				http.Error(w, "invalid workspace_id", http.StatusBadRequest)
+				return
 			}
+			wsIDs = []uuid.UUID{wsID}
+		} else {
+			rows, err := s.db.Query(ctx, `SELECT id FROM workspace`)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			for rows.Next() {
+				var id uuid.UUID
+				if rows.Scan(&id) == nil {
+					wsIDs = append(wsIDs, id)
+				}
+			}
+			rows.Close()
 		}
-		rows.Close()
 		for _, ws := range wsIDs {
 			for i := 0; i < 3; i++ {
 				if _, err := s.db.Exec(ctx, `INSERT INTO parser_event (workspace_id, platform, field, error_code, page_hash)

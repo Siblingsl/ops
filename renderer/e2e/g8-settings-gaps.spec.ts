@@ -286,7 +286,8 @@ test('DEV-QA26 G2-12 原生 Electron操作日志游标分页、viewer工作区�
     const secondPage = await (await secondResponse).json() as Array<{ id: string; action: string; target_id: string; created_at: string }>
     expect(cursorRequest).toBe(lastCursor)
     expect(secondPage).toHaveLength(1)
-    expect(secondPage[0].target_id).toBe(providerIds[0])
+    const firstPageTargets = new Set(firstPage.map((row) => row.target_id))
+    expect(secondPage.map((row) => row.target_id)).toEqual(providerIds.filter((id) => !firstPageTargets.has(id)))
     expect(new Set([...firstPage, ...secondPage].map((row) => row.id)).size).toBe(51)
     expect(new Set([...firstPage, ...secondPage].map((row) => row.target_id))).toEqual(new Set(providerIds))
     await expect(owner.page.locator('li').filter({ hasText: marker })).toHaveCount(51)
@@ -886,6 +887,8 @@ test('DEV-QA26 G2-04 真实 Electron 本机 SMTP sink 投递邀请与失败恢�
     await owner.page.goto(`${baseURL}/settings/mail`)
     settings = owner.page.getByTestId('desktop-settings-window')
     await expect(settings.getByRole('heading', { name: '邀请邮件', exact: true })).toBeVisible()
+    // 等 GET /settings 回填已保存的 127.0.0.1 后再编辑，避免 hydration 与 fill 并发把值拼成两份。
+    await expect(settings.getByLabel('SMTP 主机')).toHaveValue('127.0.0.1')
     await settings.getByLabel('SMTP 主机').fill('127.0.0.1')
     await settings.getByLabel('端口').fill(String(smtp.port))
     await settings.getByLabel('发件人 From').fill('qa26-sender@example.invalid')

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, Empty, Input, PageHeader, Select, Spinner, Textarea } from '@/components/ui'
+import { Button, Card, cn, Empty, Input, PageHeader, PageState, Select, Skeleton, Textarea } from '@/components/ui'
 import { errorMessage, get, patch, post } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
@@ -88,7 +88,20 @@ export default function ImagesPage() {
         </Select>}
         {!desktopPresentation && <span className="ml-auto text-[12px] text-mist-400">{fmtNum(visibleList.length)} 张</span>}
       </Card>
-      {q.isLoading ? <Spinner /> : visibleList.length === 0 ? (
+      {q.isError ? <PageState loading={false} error={q.error} retrying={q.isFetching} onRetry={() => void q.refetch()} />
+        : q.isLoading ? (
+        <div className={desktopPresentation ? 'desktop-image-grid' : 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'} data-testid="desktop-image-skeleton" aria-busy="true" aria-label="图片库加载中">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <div key={i} className="overflow-hidden rounded-xl border border-mist-100 bg-white" data-testid="desktop-image-skeleton-card">
+              <Skeleton className="aspect-square w-full rounded-none" />
+              <div className="space-y-1.5 px-2 py-2">
+                <Skeleton className="h-3 w-3/4" />
+                <Skeleton className="h-2.5 w-1/2" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : visibleList.length === 0 ? (
         <Card className="desktop-image-empty-card">
           <Empty className="desktop-image-empty" icon={<ImagesIcon className="size-5" />} title={account || workId || ai || imageQuery.trim() ? '没有符合条件的图片' : '图片库还是空的'}
             desc={account || workId || ai || imageQuery.trim() ? '换个筛选条件试试。' : '在作品编辑器里上传或生成配图后，会自动汇总到这里。'}

@@ -152,6 +152,12 @@ export default function SearchPage() {
             </ul>
           )}
         </Card>
+      ) : searchPage.isError ? (
+        <Card className="overflow-hidden p-0" data-testid="search-error" role="alert">
+          <Empty icon={<SearchIcon className="size-[22px]" />} title="搜索失败" desc={errorMessage(searchPage.error)}
+            className="min-h-[300px] px-6 py-11"
+            action={<Button loading={searchPage.isFetching} onClick={() => void searchPage.refetch()}>重试</Button>} />
+        </Card>
       ) : searchPage.isLoading ? <div className="flex justify-center py-16"><Spinner /></div> : items.length === 0 ? (
         <Empty icon={<SearchIcon className="size-[22px]" />} title="没有找到相关内容" desc={filters ? '换个说法试试，或放宽筛选条件。' : '换个说法试试，或减少关键词。'}
           className="min-h-[340px] px-6 py-11 [&>div:first-child]:size-[50px] [&>p:first-of-type]:text-[16px] [&>p:first-of-type]:font-[650] [&>p:first-of-type]:text-mist-900 [&>p:nth-of-type(2)]:text-[12.5px] [&>p:nth-of-type(2)]:leading-[1.7] [&>div:last-child]:mt-4"

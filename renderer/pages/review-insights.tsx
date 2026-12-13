@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
 import { AIFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
-import { Badge, Button, Card, CardHeader, Empty, Field, Input, Notice } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, Field, Input, Notice, Skeleton } from '@/components/ui'
 import { errorMessage, get, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
 
@@ -178,7 +178,18 @@ export function TopWorksCard({ accountId, contentFormat }: { accountId: string; 
     <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
       <CardHeader title="表现最好的作品" desc={contentFormat ? `${contentFormat === 'micro_post' ? '微头条' : '文章'}中阅读和互动排名前 10% 的作品` : '本账号阅读和互动排名前 10% 的作品，可以拆解它为什么有效'} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
       <div className="p-[16px_18px]">
-        {top.isLoading ? null : !top.data?.length ? <Empty icon={<FileSearch className="size-5" />} title="还没有足够的数据" desc="录入作品数据后，这里会列出表现最好的作品。"
+        {top.isLoading ? (
+          <div className="space-y-2" data-testid="top-works-loading" aria-busy="true" aria-label="表现最好的作品加载中">
+            {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[62px] w-full rounded-lg" />)}
+          </div>
+        ) : top.isError ? (
+          <Notice tone="gamboge" role="alert" data-testid="top-works-error">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>表现最好的作品加载失败：{errorMessage(top.error)}</span>
+              <Button size="sm" variant="outline" loading={top.isFetching} onClick={() => void top.refetch()}>重试</Button>
+            </div>
+          </Notice>
+        ) : !top.data?.length ? <Empty icon={<FileSearch className="size-5" />} title="还没有足够的数据" desc="录入作品数据后，这里会列出表现最好的作品。"
           action={<Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>去录入数据</Button>} /> : (
           <ul className="space-y-2">
             {top.data.map((w) => (
@@ -293,7 +304,18 @@ export function DigestsCard({ accountId }: { accountId: string }) {
     <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
       <CardHeader title="历史周报" desc="每周一根据上周数据生成；没有数据的周不生成" className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
       <div className="p-[16px_18px]">
-        {!q.data?.length ? <Empty icon={<CalendarRange className="size-5" />} title="还没有周报" desc="有作品发布并录入数据后，下周一会生成第一份周报。"
+        {q.isLoading ? (
+          <div className="space-y-2" data-testid="digests-loading" aria-busy="true" aria-label="历史周报加载中">
+            {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[52px] w-full rounded-lg" />)}
+          </div>
+        ) : q.isError ? (
+          <Notice tone="gamboge" role="alert" data-testid="digests-error">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>历史周报加载失败：{errorMessage(q.error)}</span>
+              <Button size="sm" variant="outline" loading={q.isFetching} onClick={() => void q.refetch()}>重试</Button>
+            </div>
+          </Notice>
+        ) : !q.data?.length ? <Empty icon={<CalendarRange className="size-5" />} title="还没有周报" desc="有作品发布并录入数据后，下周一会生成第一份周报。"
           action={<Button size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>去录入数据</Button>} /> : (
           <ul className="space-y-2">
             {q.data.map((d) => (

@@ -93,6 +93,12 @@ test('DEV-QA26 G4-01 Electron 旧文导入、标签筛选与 viewer 只读', asy
     await native.getByLabel('按标签筛选').selectOption('QA26旧文')
     await expect(native).toHaveURL(/tag=QA26/)
     await expect(rows).toContainText('QA26 真实 Electron 旧文导入')
+    // P04：桌面搜索框承诺“搜索作品名称或标签”，标签检索必须由服务端 q 命中。
+    await native.getByLabel('按标签筛选').selectOption('')
+    await native.getByPlaceholder('搜索作品名称或标签').fill('QA26旧文')
+    await expect(native).toHaveURL(/q=QA26/)
+    await expect(rows).toHaveCount(1)
+    await expect(rows).toContainText('QA26 真实 Electron 旧文导入')
 
     const durations: number[] = []
     for (let i = 0; i < 20; i++) {

@@ -27,7 +27,8 @@ test('REF41 F4 桌面采集诊断与配方状态机', async ({ baseURL }) => {
     await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
     await expect(page.locator('html')).toHaveAttribute('data-presentation', 'ops-creative-desktop')
 
-    const seeded = await page.request.post('http://127.0.0.1:8287/__e2e/parser-events/seed', { data: {} })
+    const me = await page.evaluate(async () => (await fetch('/api/v1/auth/me')).json()) as { workspace: { id: string } }
+    const seeded = await page.request.post('http://127.0.0.1:8287/__e2e/parser-events/seed', { data: { workspace_id: me.workspace.id } })
     expect(seeded.status()).toBe(200)
 
     await page.goto(`${baseURL}/settings/parser-diagnostics`)

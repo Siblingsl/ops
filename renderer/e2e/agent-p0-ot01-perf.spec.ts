@@ -34,6 +34,12 @@ test('DEV-AI-39 OT-01 性能阈值', async ({ page }) => {
 
   const composer = page.getByRole('textbox', { name: '发送消息' })
 
+  // 先预热一次输入通路（首次 fill 会带上 Playwright 首次定位与 React 冷启动开销），
+  // 再以同一 100ms 预算测稳定态输入响应。
+  await composer.fill('OT01 预热')
+  await expect(composer).toHaveValue('OT01 预热')
+  await composer.fill('')
+
   // 输入响应：fill 后下一帧即可读到值（≤16ms 一帧 + 宽松 100ms）。
   const inputStart = Date.now()
   await composer.fill('OT01 输入响应')

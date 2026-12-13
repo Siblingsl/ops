@@ -534,9 +534,9 @@ test('DEV-QA26 G6 Electron微信与小红书手录字段按平台展示并持久
       },
       {
         accountId: wechat.id, workId: wechatWork.id, title: wechatWork.title, platform: 'wechat_mp', readsLabel: '阅读',
-        expectedFields: ['阅读', '点赞', '在看', '分享', '留言', '新增关注'],
-        absentFields: ['观看', '收藏', '评论', '涨粉', '展现量'],
-        values: { reads: 122, likes: 10, wows: 3, shares: 4, comments: 5, follows_gained: 6 },
+        expectedFields: ['阅读', '点赞', '在看', '收藏', '分享', '留言', '新增关注'],
+        absentFields: ['观看', '评论', '涨粉', '展现量'],
+        values: { reads: 122, likes: 10, wows: 3, favorites: 3, shares: 4, comments: 5, follows_gained: 6 },
       },
     ]
     for (const sample of samples) {
@@ -574,7 +574,7 @@ test('DEV-QA26 G6 Electron微信与小红书手录字段按平台展示并持久
       const persisted = await api(page, 'GET', `/works/${sample.workId}/metrics`)
       expect(persisted).toMatchObject([{ source: 'manual', day_offset: 1, ...sample.values }])
       if (sample.platform === 'xhs') expect(persisted[0]).toMatchObject({ impressions: null, wows: null })
-      else expect(persisted[0]).toMatchObject({ impressions: null, favorites: null })
+      else expect(persisted[0]).toMatchObject({ impressions: null, favorites: 3 })
       await drawer.getByRole('button', { name: '关闭', exact: true }).click()
       await expect(drawer).toBeHidden()
     }
