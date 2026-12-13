@@ -55,8 +55,8 @@ const oauthStateLabels: Record<string, string> = {
 
 const stateTone: Record<string, { chip: string; rail: string }> = {
   draft: { chip: 'border-gamboge-200 bg-gamboge-50 text-gamboge-700', rail: 'border-l-gamboge-400' },
-  ready_disabled: { chip: 'border-[#C9D8F8] bg-[var(--ops-accent-soft)] text-[var(--ops-accent)]', rail: 'border-l-[var(--ops-accent)]' },
-  enabled: { chip: 'border-[#BFE3D1] bg-[var(--ops-success-soft)] text-[var(--ops-success)]', rail: 'border-l-[var(--ops-success)]' },
+  ready_disabled: { chip: 'border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] text-[var(--ops-accent)]', rail: 'border-l-[var(--ops-accent)]' },
+  enabled: { chip: 'border-[var(--ops-success-line)] bg-[var(--ops-success-soft)] text-[var(--ops-success)]', rail: 'border-l-[var(--ops-success)]' },
   disabled: { chip: 'border-mist-200 bg-mist-50 text-mist-500', rail: 'border-l-mist-300' },
   revoked: { chip: 'border-mist-200 bg-mist-50 text-mist-500', rail: 'border-l-mist-300' },
   error: { chip: 'border-red-200 bg-red-50 text-red-700', rail: 'border-l-danger' },
@@ -183,7 +183,7 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
       <KeyRound className="size-3.5 text-mist-500" />
       <span className="font-semibold text-mist-700">OAuth 授权</span>
       {status
-        ? <span className={status.state === 'authorized' ? 'rounded-full border border-[#BFE3D1] bg-[var(--ops-success-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-success)]' : status.state === 'needs_reauth' ? 'rounded-full border border-gamboge-200 bg-gamboge-50 px-2 py-0.5 text-[11px] text-gamboge-700' : status.state === 'authorizing' ? 'rounded-full border border-[#C9D8F8] bg-[var(--ops-accent-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-accent)]' : 'rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500'}>
+        ? <span className={status.state === 'authorized' ? 'rounded-full border border-[var(--ops-success-line)] bg-[var(--ops-success-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-success)]' : status.state === 'needs_reauth' ? 'rounded-full border border-gamboge-200 bg-gamboge-50 px-2 py-0.5 text-[11px] text-gamboge-700' : status.state === 'authorizing' ? 'rounded-full border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-accent)]' : 'rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500'}>
           {oauthStateLabels[status.state] ?? status.state}
         </span>
         : loadError ? <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700">无法读取</span>
@@ -512,7 +512,7 @@ export default function Plugins() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="max-w-full truncate text-[14px] font-semibold text-ink-700" title={conn.name}>{conn.name}</span>
-                      <span className={transportHref ? 'rounded border border-[#C9D8F8] bg-[var(--ops-accent-soft)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--ops-accent)]' : 'rounded border border-mist-200 bg-mist-100 px-1.5 py-0.5 font-mono text-[10.5px] text-mist-600'}>{conn.transport}</span>
+                      <span className={transportHref ? 'rounded border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--ops-accent)]' : 'rounded border border-mist-200 bg-mist-100 px-1.5 py-0.5 font-mono text-[10.5px] text-mist-600'}>{conn.transport}</span>
                       <span className={`rounded border px-1.5 py-0.5 text-[10.5px] font-medium ${tone.chip}`}>{stateLabels[conn.state] ?? conn.state}</span>
                     </div>
                     {conn.server_name

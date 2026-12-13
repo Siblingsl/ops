@@ -13,7 +13,9 @@ import './calendar/calendar-p05.css'
 const pad = (n: number) => String(n).padStart(2, '0')
 const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const WEEK = ['一', '二', '三', '四', '五', '六', '日']
-const ACCOUNT_COLORS = ['#3b6fd8', '#d9822b', '#2f9e74', '#b8478f', '#7a5af5', '#c2410c', '#0e7490', '#65a30d']
+// P05 §6-3 禁紫：第 5 色原 #7a5af5（紫罗兰）换成同明度青蓝 #6FCBDD（HSL 190° / L 65%），
+// 调色板色相均需避开 260–300，由 tests/p05-calendar-palette.test.mjs 固化为断言。
+const ACCOUNT_COLORS = ['#3b6fd8', '#d9822b', '#2f9e74', '#b8478f', '#6FCBDD', '#c2410c', '#0e7490', '#65a30d']
 
 const mondayOf = (d: Date) => { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m }
 

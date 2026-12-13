@@ -62,14 +62,14 @@ const TT_CSS = `
 .pk-page .pk-qr-meta span { display: block; color: var(--ops-soft-text); font-size: 9px; }
 .pk-page .pk-link { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 8px; border: 1px solid var(--ops-border); border-radius: 5px; color: var(--ops-accent); font-size: 10px; text-decoration: none; }
 .pk-page .pk-ai { display: flex; align-items: flex-start; gap: 7px; flex-wrap: wrap; margin-top: 10px; padding: 9px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ops-warn) 9%, var(--ops-surface)); color: var(--ops-muted); font-size: 10px; line-height: 1.55; }
-.pk-page .pk-ai b { flex: 0 0 auto; color: #8b6b35; font-size: 10px; }
+.pk-page .pk-ai b { flex: 0 0 auto; color: var(--ops-warn-strong); font-size: 10px; }
 .pk-page .pk-internal { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding: 7px 9px; border-radius: 7px; background: var(--ops-subtle); color: var(--ops-soft-text); font-size: 9px; }
 .pk-page .pk-internal b { max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ops-muted); font-weight: 500; }
 .pk-page .pk-micro { padding: 10px 11px; border: 1px solid color-mix(in srgb, var(--ops-warn) 25%, var(--ops-border)); border-radius: 9px; background: color-mix(in srgb, var(--ops-warn) 4%, var(--ops-surface)); }
 .pk-page .pk-micro-body { margin-top: 7px; color: var(--ops-muted); font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pk-page .pk-combined-copy { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 9px; padding: 8px 9px; border: 1px dashed color-mix(in srgb, var(--ops-warn) 42%, var(--ops-border)); border-radius: 7px; background: color-mix(in srgb, var(--ops-warn) 5%, var(--ops-surface)); }
 .pk-page .pk-combined-copy > div { flex: 1 1 240px; min-width: 0; }
-.pk-page .pk-combined-copy b { display: block; color: #6f4d1f; font-size: 10px; line-height: 1.4; }
+.pk-page .pk-combined-copy b { display: block; color: var(--ops-warn-body); font-size: 10px; line-height: 1.4; }
 .pk-page .pk-combined-copy span { display: block; margin-top: 2px; color: var(--ops-soft-text); font-size: 9px; line-height: 1.5; }
 .pk-page .pk-instructions { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--ops-border); }
 .pk-page .pk-instructions > b { display: block; margin-bottom: 6px; color: var(--ops-muted); font-size: 10px; }
@@ -91,9 +91,9 @@ const TT_CSS = `
 .pk-page .pk-actions-card > b { display: block; margin-bottom: 7px; color: var(--ops-text); font-size: 10px; }
 .pk-page .pk-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .pk-page .pk-actions-card p { margin: 6px 0 0; color: var(--ops-soft-text); font-size: 9px; line-height: 1.5; }
-.pk-page .pk-gate { padding: 9px 10px; border: 1px dashed color-mix(in srgb, var(--ops-warn) 45%, var(--ops-border)); border-radius: 8px; background: color-mix(in srgb, var(--ops-warn) 6%, var(--ops-surface)); color: #926a27; font-size: 9px; line-height: 1.55; }
+.pk-page .pk-gate { padding: 9px 10px; border: 1px dashed color-mix(in srgb, var(--ops-warn) 45%, var(--ops-border)); border-radius: 8px; background: color-mix(in srgb, var(--ops-warn) 6%, var(--ops-surface)); color: var(--ops-warn-note); font-size: 9px; line-height: 1.55; }
 .pk-page .pk-gate b { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 10px; }
-.pk-page .pk-gate span { color: #a48755; }
+.pk-page .pk-gate span { color: var(--ops-warn-muted); }
 .pk-page .pk-backfill { padding: 10px 11px; border: 1px solid var(--ops-border); border-radius: 9px; background: var(--ops-surface); }
 .pk-page .pk-backfill .pk-panel-head { display: flex; align-items: baseline; gap: 6px; }
 .pk-page .pk-panel-head b { color: var(--ops-text); font-size: 10px; }

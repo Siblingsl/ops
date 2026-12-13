@@ -176,7 +176,7 @@ html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 30px; g
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a:hover { background: var(--ops-surface); color: var(--ops-text); }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] { background: var(--ops-primary); color: var(--ops-primary-fg); box-shadow: none; font-weight: 650; }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10px; font-weight: 800; }
-html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] > span:first-child { background: rgb(255 255 255 / .22); color: #fff; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] > span:first-child { background: rgb(255 255 255 / .22); color: var(--ops-on-strong); }
 .w00-flow-note { margin-left: auto; color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
 html[data-presentation='ops-creative-desktop'] .w00-family { border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 26%, var(--ops-surface)); padding: 0 20px; }
 html[data-presentation='ops-creative-desktop'] .w00-family > button { height: 36px; }

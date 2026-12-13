@@ -51,14 +51,14 @@ function AccountSkills({ accountId }: { accountId: string }) {
     return <div className="overflow-hidden rounded-[11px] border border-mist-200 bg-white">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-mist-100 bg-[var(--ops-subtle)] px-[11px] py-[9px]">
         <h3 className="text-[12.5px] font-semibold text-mist-900">{surface === 'task' ? '任务预算预览' : '智能体可加载目录'}</h3>
-        <span className="text-[12px] text-[#7A8699]">预算 {data?.budget ?? 3600} 字</span>
+        <span className="text-[12px] text-mist-500">预算 {data?.budget ?? 3600} 字</span>
       </div>
       <div className="space-y-2 px-[11px] py-[9px] text-sm">
         {(query.isPending || query.error) ? <PageState loading={query.isPending} error={query.error} onRetry={() => void query.refetch()} /> : <>
           {data?.context_status === 'account_disabled' ? <Notice tone="gamboge">账号已停用；配置可维护，生成和加载已暂停。</Notice>
             : data?.context_status === 'task_unsupported' ? <Notice>当前任务不支持技能。</Notice> : <>
-              <p className="text-xs text-[#7A8699]">{surface === 'task' ? `预览装配 ${data?.assembled_chars ?? 0} 字；此处是任务预算预览。` : '入选目录不代表模型已经加载；本次已使用以历史调用回执为准。'}</p>
-              {data?.items.length === 0 && <p className="text-xs text-[#7A8699]">当前上下文没有入选技能，请检查绑定和适用条件。</p>}
+              <p className="text-xs text-mist-500">{surface === 'task' ? `预览装配 ${data?.assembled_chars ?? 0} 字；此处是任务预算预览。` : '入选目录不代表模型已经加载；本次已使用以历史调用回执为准。'}</p>
+              {data?.items.length === 0 && <p className="text-xs text-mist-500">当前上下文没有入选技能，请检查绑定和适用条件。</p>}
               <div className="divide-y divide-mist-100">{data?.items.map(item => <div key={item.id} className="flex flex-wrap items-center gap-1.5 py-[5px] text-[12px]">
                 <span className="break-words">{item.name}</span><Badge>{skillScopeLabel(item.scope)}</Badge><span>v{item.revision}</span>
                 <span className="break-words">{surface === 'task' && item.used ? `预览可装入 ${item.chars} 字` : skillReasonText(item.reason) || '未入选'}</span>
@@ -129,7 +129,7 @@ function BindingPartition({ accountId, audience, part, onSaved }: { accountId: s
   return <div role="region" aria-label={personal ? '我的个人技能' : '公共技能'} className="overflow-hidden rounded-[11px] border border-mist-200 bg-white">
     <div className="flex flex-wrap items-center justify-between gap-x-[7px] gap-y-1.5 border-b border-mist-100 px-[11px] py-[9px]" style={{ background: 'color-mix(in srgb, var(--ops-subtle) 55%, var(--ops-surface))' }}>
       <h3 className="text-[12.5px] font-semibold text-mist-900">{personal ? '我的个人技能' : '公共技能'}</h3>
-      <div className="flex shrink-0 items-center gap-2 text-[12px] text-[#7A8699]">
+      <div className="flex shrink-0 items-center gap-2 text-[12px] text-mist-500">
         {!canWrite && <Badge className="h-[18px] rounded-[6px] px-[6px] text-[11px]">观察者不可修改绑定</Badge>}
         <span>{part.count} / {part.limit}</span>
       </div>
@@ -137,7 +137,7 @@ function BindingPartition({ accountId, audience, part, onSaved }: { accountId: s
     {part.items.length === 0 && <Empty title={personal ? '你还没有绑定个人技能' : '还没有为该账号启用公共技能'} desc="从下方选择一条技能，单项启用后由各任务判断适用性。" />}
     <div className="divide-y divide-mist-100">{part.items.map(item => <div key={item.skill_id} data-testid={`skill-binding-${item.skill_id}`} className="flex items-center gap-[9px] px-[11px] py-[8px]">
       <div className="min-w-0 flex-1"><span className="break-words text-[12.5px] font-semibold">{item.name}</span> <Badge className="h-[18px] rounded-[6px] px-[6px] text-[11px]">{skillScopeLabel(item.scope)}</Badge>
-        {item.definition_status !== 'active' && <Badge className="h-[18px] rounded-[6px] px-[6px] text-[11px]">已配置，技能已停用</Badge>}<p className="mt-0.5 text-xs text-[#7A8699]">优先级 {item.priority}（数值小的先装入）</p></div>
+        {item.definition_status !== 'active' && <Badge className="h-[18px] rounded-[6px] px-[6px] text-[11px]">已配置，技能已停用</Badge>}<p className="mt-0.5 text-xs text-mist-500">优先级 {item.priority}（数值小的先装入）</p></div>
       {canWrite && <><input type="number" min={0} max={999} value={drafts[item.skill_id] ?? item.priority} disabled={busy} aria-label={`${item.name} 的优先级`}
         onChange={e => setDrafts(prev => ({ ...prev, [item.skill_id]: Number(e.target.value) }))}
         onBlur={() => { const value = drafts[item.skill_id]; if (value !== undefined && value !== item.priority) void save(item.skill_id, true, value) }} className="h-[27px] w-[52px] rounded border border-mist-200 px-1.5 text-center text-xs" style={{ borderRadius: 7 }} />

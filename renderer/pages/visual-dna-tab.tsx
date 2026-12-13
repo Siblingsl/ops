@@ -6,10 +6,11 @@ import { assetUrl } from '@/lib/api-base'
 import { useCanWrite, useMe } from '@/lib/session'
 import type { Account, AccountLibraryAsset, CXVisualDNAHistoryPage, CXVisualDNATokens, CXVisualDNAVersion } from '@/lib/types'
 import { useCustomTheme } from '@/lib/v3'
+import { DEFAULT_VISUAL_DNA_PALETTE } from './profile-palette'
 
 const newTokens = (): CXVisualDNATokens => ({
   schema: 'ops.visual-dna/v1',
-  palette: { primary: '#2F5D62', secondary: '#1565C0', background: '#FFFFFF', text: '#212121', muted: '#555555' },
+  palette: { ...DEFAULT_VISUAL_DNA_PALETTE },
   font_stack: 'system-sans', radius: 12, spacing_scale: '1.00', logo_asset_id: null,
   watermark: { text: '', position: 'bottom-right', opacity: '0.00' },
   card_template_default: 'editorial', card_ratio_default: '3:4', end_copy: '',
@@ -274,7 +275,7 @@ export default function VisualDNATab({ account }: { account: Account }) {
               {versions.map((item) => (
                 <li key={item.version} data-testid={`visual-dna-version-${item.version}`} className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
                   <div className="min-w-0"><div className="text-sm font-medium text-mist-800">v{item.version}{item.version === current?.version && <Badge className="ml-2" tone="green">当前</Badge>}</div>
-                    <div className="mt-1 min-w-0 break-all font-mono text-xs text-[#7A8699]">{item.tokens_hash}</div><div className="mt-1 text-xs text-mist-500">{item.created_at ? new Date(item.created_at).toLocaleString() : ''}</div></div>
+                    <div className="mt-1 min-w-0 break-all font-mono text-xs text-mist-500">{item.tokens_hash}</div><div className="mt-1 text-xs text-mist-500">{item.created_at ? new Date(item.created_at).toLocaleString() : ''}</div></div>
                   {canManage && item.version !== current?.version && <Button variant="secondary" size="sm" disabled={busy || !item.tokens} title={lockedReason || undefined} onClick={() => void rollback(item)}>回滚为新版本</Button>}
                 </li>
               ))}

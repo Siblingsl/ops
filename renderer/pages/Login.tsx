@@ -23,10 +23,13 @@ const authCss = `
   --auth-soft-text: #626E81;
   --auth-danger-text: #B23A50;
   --auth-danger-border: rgb(217 75 98 / 0.28);
+  /* 页面私有品牌深调：小红书红压深到白底可读，不直接用品牌原色。 */
   --auth-xhs: #C8233C;
   --auth-shadow-card: 0 0 0 1px rgb(15 23 42 / 0.045), 0 2px 6px -1px rgb(15 23 42 / 0.035), 0 8px 20px rgb(15 23 42 / 0.04);
   --auth-shadow-pop: 0 0 0 1px rgb(15 23 42 / 0.08), 0 16px 36px rgb(15 23 42 / 0.14);
   --auth-shadow-shell: 0 0 0 1px rgb(15 23 42 / 0.07), 0 18px 44px rgb(15 23 42 / 0.10);
+  --auth-aside-radial: radial-gradient(ellipse 62% 52% at 88% 6%, rgb(38 92 232 / 0.11), transparent 64%), radial-gradient(ellipse 52% 44% at 8% 96%, rgb(30 145 98 / 0.055), transparent 66%);
+  --auth-aside-bg: linear-gradient(152deg, #F1F6FE 0%, #F8FAFD 52%, #FCFDFF 100%);
   --auth-main-pad: 44px 24px;
   position: relative;
   display: flex;
@@ -46,6 +49,8 @@ const authCss = `
 
 html[data-palette='atelier'] .auth-window {
   --auth-soft-text: #71685F;
+  --auth-aside-radial: radial-gradient(ellipse 62% 52% at 88% 6%, rgb(27 107 95 / 0.11), transparent 64%), radial-gradient(ellipse 52% 44% at 8% 96%, rgb(197 121 30 / 0.05), transparent 66%);
+  --auth-aside-bg: linear-gradient(152deg, #F4EEE5 0%, #FAF7F2 52%, #FEFCF8 100%);
   --auth-shadow-card: 0 0 0 1px rgb(48 40 30 / 0.05), 0 2px 6px -1px rgb(48 40 30 / 0.035), 0 8px 20px rgb(48 40 30 / 0.04);
   --auth-shadow-pop: 0 0 0 1px rgb(48 40 30 / 0.08), 0 16px 36px rgb(48 40 30 / 0.14);
 }
@@ -55,6 +60,8 @@ html[data-theme='dark'] .auth-window {
   --auth-danger-text: #E46B7E;
   --auth-danger-border: rgb(228 107 126 / 0.28);
   --auth-xhs: #F28B9B;
+  --auth-aside-radial: radial-gradient(ellipse 62% 52% at 88% 6%, rgb(109 162 255 / 0.17), transparent 64%), radial-gradient(ellipse 52% 44% at 8% 96%, rgb(68 180 132 / 0.08), transparent 66%);
+  --auth-aside-bg: linear-gradient(152deg, #101827 0%, #121620 56%, #0E121B 100%);
   --auth-shadow-card: 0 0 0 1px rgb(255 255 255 / 0.08);
   --auth-shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.12), 0 18px 40px rgb(0 0 0 / 0.65);
   --auth-shadow-shell: 0 0 0 1px rgb(255 255 255 / 0.10), 0 20px 50px rgb(0 0 0 / 0.60);
@@ -79,10 +86,7 @@ html[data-theme='dark'] .auth-window {
   overflow: hidden;
   padding: 48px;
   border-right: 1px solid var(--ops-border);
-  background:
-    radial-gradient(ellipse 62% 52% at 88% 6%, rgb(38 92 232 / 0.11), transparent 64%),
-    radial-gradient(ellipse 52% 44% at 8% 96%, rgb(30 145 98 / 0.055), transparent 66%),
-    linear-gradient(152deg, #F1F6FE 0%, #F8FAFD 52%, #FCFDFF 100%);
+  background: var(--auth-aside-radial), var(--auth-aside-bg);
   color: var(--ops-text);
 }
 
@@ -128,7 +132,7 @@ html[data-theme='dark'] .auth-window {
   flex: 0 0 36px;
   border-radius: 12px;
   background: var(--ops-primary);
-  color: #fff;
+  color: var(--ops-on-strong);
   box-shadow: 0 4px 14px rgb(15 23 42 / 0.14);
 }
 
@@ -381,7 +385,7 @@ html[data-theme='dark'] .auth-window {
   border: 1px solid transparent;
   border-radius: 10px;
   background: var(--ops-primary);
-  color: #fff;
+  color: var(--ops-on-strong);
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -407,7 +411,7 @@ html[data-theme='dark'] .auth-window {
   height: 14px;
   flex-shrink: 0;
   border: 2px solid rgb(255 255 255 / 0.36);
-  border-top-color: #fff;
+  border-top-color: var(--ops-on-strong);
   border-radius: 999px;
   animation: auth-spin 0.8s linear infinite;
 }
@@ -490,7 +494,7 @@ html[data-theme='dark'] .auth-window {
   height: 40px;
   border-radius: 13px;
   background: var(--ops-primary);
-  color: #fff;
+  color: var(--ops-on-strong);
   box-shadow: 0 4px 14px rgb(15 23 42 / 0.14);
 }
 
@@ -587,20 +591,6 @@ html[data-theme='dark'] .auth-window {
   }
   .auth-title { font-size: 26px; }
   .auth-fields { margin-top: 26px; }
-}
-
-html[data-palette='atelier'] .auth-aside {
-  background:
-    radial-gradient(ellipse 62% 52% at 88% 6%, rgb(27 107 95 / 0.11), transparent 64%),
-    radial-gradient(ellipse 52% 44% at 8% 96%, rgb(197 121 30 / 0.05), transparent 66%),
-    linear-gradient(152deg, #F4EEE5 0%, #FAF7F2 52%, #FEFCF8 100%);
-}
-
-html[data-theme='dark'] .auth-aside {
-  background:
-    radial-gradient(ellipse 62% 52% at 88% 6%, rgb(109 162 255 / 0.17), transparent 64%),
-    radial-gradient(ellipse 52% 44% at 8% 96%, rgb(68 180 132 / 0.08), transparent 66%),
-    linear-gradient(152deg, #101827 0%, #121620 56%, #0E121B 100%);
 }
 
 html[data-theme='dark'] .auth-aside::before { opacity: 0.055; }

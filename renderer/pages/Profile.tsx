@@ -14,6 +14,7 @@ import { relTime, runeLen } from '@/lib/format'
 import { CUSTOM_THEME_ID, customTheme, renderWechat, themes } from '@/lib/render'
 import { customThemeContrastError } from '@/lib/theme-contrast'
 import { setCustomTheme } from '@/lib/custom-theme-state'
+import { DEFAULT_CUSTOM_THEME_PRIMARY } from './profile-palette'
 import { useCanWrite, useCurrentAccount, useInvalidate, useMe } from '@/lib/session'
 import type { Account, CharacterCard, CustomTheme, Memory, Profile, StyleSample } from '@/lib/types'
 import SkillsTab from './ProfileSkills'
@@ -386,7 +387,7 @@ function MemoryTab({ account }: { account: Account }) {
   )
 }
 
-const defaultCustom: CustomTheme = { base: 'ink', primary_color: '#2F5D62', font_size: 16, line_height: 1.8, paragraph_gap: 18, heading_style: 'underline', quote_style: 'bar' }
+const defaultCustom: CustomTheme = { base: 'ink', primary_color: DEFAULT_CUSTOM_THEME_PRIMARY, font_size: 16, line_height: 1.8, paragraph_gap: 18, heading_style: 'underline', quote_style: 'bar' }
 const previewSections = [
   { heading: '这是一个小标题', content_md: '这是正文段落。好的排版让读者**一眼抓住重点**，也让长文读起来不累。\n\n> 引用的句子会这样显示。\n\n- 列表第一项\n- 列表第二项' },
 ]

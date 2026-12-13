@@ -243,6 +243,9 @@ const P02_CSS = `
     --p02-ballast-bg: linear-gradient(155deg, #1A243B 0%, #111828 100%);
     --p02-ballast-fg: #F5F7FC;
     --p02-ballast-muted: rgba(245, 247, 252, 0.72);
+    /* 深色邀请卡上的白色按钮：恒定浅底深字，不随主题翻转。 */
+    --p02-ballast-cta-bg: #FFFFFF;
+    --p02-ballast-cta-fg: #141A26;
     color: var(--ops-text);
     font-size: 13px;
   }
@@ -274,7 +277,7 @@ const P02_CSS = `
   .p02-dashboard .button.p02-primary {
     min-height: 33px; border-radius: 9px; padding: 0 13px;
     border-color: var(--ops-primary); background: var(--ops-primary);
-    color: var(--ops-primary-fg, #fff); font-size: 12.5px; box-shadow: none;
+    color: var(--ops-primary-fg); font-size: 12.5px; box-shadow: none;
   }
   .p02-dashboard .button.p02-primary:hover { background: var(--ops-primary-hover); border-color: var(--ops-primary-hover); }
   .p02-dashboard .p02-badge {
@@ -455,7 +458,7 @@ const P02_CSS = `
     border: 1px solid var(--ops-border); border-radius: 999px; background: var(--ops-canvas);
     color: var(--ops-muted); font-size: 11px; font-style: normal; font-weight: 700;
   }
-  .p02-dashboard .week-dots .w-day.done i { border-color: var(--ops-success); background: var(--ops-success); color: #fff; }
+  .p02-dashboard .week-dots .w-day.done i { border-color: var(--ops-success); background: var(--ops-success); color: var(--ops-on-strong); }
   .p02-dashboard .week-dots .w-day.planned i { border-color: var(--ops-accent); background: var(--ops-accent-soft); color: var(--ops-accent); }
   .p02-dashboard .assistant-invite {
     margin-top: 0; padding: 16px 17px; border-radius: 16px;
@@ -476,7 +479,7 @@ const P02_CSS = `
   .p02-dashboard .assistant-invite p { margin: 0 0 13px; color: var(--p02-ballast-muted); font-size: 12px; line-height: 1.55; }
   .p02-dashboard .assistant-invite .ballast-cta {
     display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-    border: 0; border-radius: 9px; background: #fff; color: #141A26;
+    border: 0; border-radius: 9px; background: var(--p02-ballast-cta-bg); color: var(--p02-ballast-cta-fg);
     font-size: 12.5px; font-weight: 600; text-decoration: none;
   }
   .p02-dashboard .assistant-invite .ballast-cta:hover { opacity: 0.92; }

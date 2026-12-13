@@ -9,8 +9,11 @@ const root = process.cwd()
 const css = readFileSync(join(root, 'styles/desktop-creative.css'), 'utf8')
 
 test('desktop-creative.css：浅色与深色 :root 都提供 --ops-accent-ink 语义 alias', () => {
-  const hits = css.match(/--ops-accent-ink:\s*var\(--ops-accent\);/g) ?? []
-  assert.equal(hits.length, 2)
+  // 不断言出现次数：atelier 等第三套主题可以再补一份等价 alias。
+  const darkAt = css.indexOf("[data-theme='dark']")
+  assert.ok(darkAt > 0, '缺少深色主题块')
+  assert.match(css.slice(0, darkAt), /--ops-accent-ink:\s*var\(--ops-accent\);/)
+  assert.match(css.slice(darkAt), /--ops-accent-ink:\s*var\(--ops-accent\);/)
 })
 
 test('--ops-accent-ink 不得写成固定色值或与 --ops-accent 脱钩', () => {

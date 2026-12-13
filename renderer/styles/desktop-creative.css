@@ -69,6 +69,41 @@
   --color-success: #1E9162;
   --shadow-card: 0 0 0 1px rgb(15 23 42 / 0.045), 0 2px 6px -1px rgb(15 23 42 / 0.035), 0 8px 20px rgb(15 23 42 / 0.04);
   --shadow-pop: 0 0 0 1px rgb(15 23 42 / 0.07), 0 14px 34px rgb(15 23 42 / 0.14);
+  /* 共享 Token 别名（D-228 / 45 页设计库）：只映射到既有实际值，不改变视觉。 */
+  --ops-shadow-card: var(--shadow-card);
+  --ops-shadow-pop: var(--shadow-pop);
+  --ops-shadow-window: var(--shadow-pop);
+  --ops-shadow-shell: var(--shadow-pop);
+  --ops-soft-text: var(--ops-muted);
+  --ops-primary-fg: #FFFFFF;
+  --ops-border-strong: var(--color-mist-300);
+  --ops-radius-sm: 8px;
+  --ops-ink: var(--ops-text);
+  --ops-line: var(--ops-border);
+  --ops-soft: var(--ops-subtle);
+  --ops-gamboge: var(--ops-confirm);
+  --ops-gamboge-soft: var(--ops-confirm-soft);
+  --ops-gamboge-border: var(--color-gamboge-200);
+  --ops-warn: var(--ops-confirm);
+  --ops-warn-soft: var(--ops-confirm-soft);
+  --ops-warn-text: var(--ops-peach-ink);
+  /* 平台品牌色（来源：微信公众平台 #07C160、小红书 #FF2442、今日头条 #C9161D；仅用于平台识别/预览）。 */
+  --ops-wechat-bg: #07C160;
+  --ops-wechat-fg: #FFFFFF;
+  --ops-wechat-link: #576B95;
+  --ops-xhs-bg: #FF2442;
+  --ops-xhs-fg: #FFFFFF;
+  --ops-toutiao-bg: #C9161D;
+  --ops-toutiao-fg: #FFFFFF;
+  /* 语义扩展：强调底上的文字/描边与状态文字层级，浅色值取自既有页面实色。 */
+  --ops-on-strong: #FFFFFF;
+  --ops-accent-line: #C9D8F8;
+  --ops-success-line: #BFE3D1;
+  --ops-success-ink: #078A46;
+  --ops-warn-body: #6F4D1F;
+  --ops-warn-muted: #A48755;
+  --ops-warn-strong: #8B6B35;
+  --ops-warn-note: #926A27;
 }
 
 :root[data-presentation='ops-creative-desktop'][data-theme='dark'] {
@@ -138,9 +173,42 @@
   --color-success: #44B484;
   --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.08);
   --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.12), 0 18px 40px rgb(0 0 0 / 0.65);
+  /* 共享 Token 别名（同浅色口径，深色下映射到深色实际值）。 */
+  --ops-shadow-card: var(--shadow-card);
+  --ops-shadow-pop: var(--shadow-pop);
+  --ops-shadow-window: var(--shadow-pop);
+  --ops-shadow-shell: var(--shadow-pop);
+  --ops-soft-text: var(--ops-muted);
+  --ops-primary-fg: #FFFFFF;
+  --ops-border-strong: var(--color-mist-300);
+  --ops-radius-sm: 8px;
+  --ops-ink: var(--ops-text);
+  --ops-line: var(--ops-border);
+  --ops-soft: var(--ops-subtle);
+  --ops-gamboge: var(--ops-confirm);
+  --ops-gamboge-soft: var(--ops-confirm-soft);
+  --ops-gamboge-border: var(--color-gamboge-300);
+  --ops-warn: var(--ops-confirm);
+  --ops-warn-soft: var(--ops-confirm-soft);
+  --ops-warn-text: var(--color-gamboge-600);
+  --ops-wechat-bg: #07C160;
+  --ops-wechat-fg: #FFFFFF;
+  --ops-wechat-link: #576B95;
+  --ops-xhs-bg: #FF2442;
+  --ops-xhs-fg: #FFFFFF;
+  --ops-toutiao-bg: #C9161D;
+  --ops-toutiao-fg: #FFFFFF;
+  --ops-on-strong: #FFFFFF;
+  --ops-accent-line: #2C4670;
+  --ops-success-line: #2F6B54;
+  --ops-success-ink: #44B484;
+  --ops-warn-body: #E8C08A;
+  --ops-warn-muted: #B99A6E;
+  --ops-warn-strong: #D9AE6A;
+  --ops-warn-note: #E29B47;
 }
 
-/* Studio v7 可选暖陶浅色（D-228 / 01 §3.1）：只覆盖语义 Token，不重复定义 accent-ink。 */
+/* Studio v7 可选暖陶浅色（D-228 / 01 §3.1）：只覆盖语义 Token；accent-ink 按共享契约显式别名回 accent。 */
 :root[data-presentation='ops-creative-desktop'][data-theme='light'][data-palette='atelier'] {
   color-scheme: light;
   --ops-canvas: #FAF7F2;
@@ -151,6 +219,7 @@
   --ops-border: #E5DED3;
   --ops-accent: #1B6B5F;
   --ops-accent-soft: #E4F0ED;
+  --ops-accent-ink: var(--ops-accent);
   --ops-success: #1E9162;
   --ops-success-soft: #E9F6F0;
   --ops-confirm: #C5791E;
@@ -173,6 +242,39 @@
   --ops-tooltip-fg: #FFFDF9;
   --ops-soft-shadow: 0 18px 64px rgb(48 40 30 / 0.10);
   --ops-paper-shadow: 0 8px 36px rgb(48 40 30 / 0.04);
+  /* 共享 Token 别名（暖陶）：语义沿用本块既有值，品牌色与全局一致。 */
+  --ops-shadow-card: var(--shadow-card);
+  --ops-shadow-pop: var(--shadow-pop);
+  --ops-shadow-window: var(--shadow-pop);
+  --ops-shadow-shell: var(--shadow-pop);
+  --ops-soft-text: var(--ops-muted);
+  --ops-primary-fg: #FFFDF9;
+  --ops-border-strong: var(--color-mist-300);
+  --ops-radius-sm: 8px;
+  --ops-ink: var(--ops-text);
+  --ops-line: var(--ops-border);
+  --ops-soft: var(--ops-subtle);
+  --ops-gamboge: var(--ops-confirm);
+  --ops-gamboge-soft: var(--ops-confirm-soft);
+  --ops-gamboge-border: var(--color-gamboge-200);
+  --ops-warn: var(--ops-confirm);
+  --ops-warn-soft: var(--ops-confirm-soft);
+  --ops-warn-text: var(--ops-peach-ink);
+  --ops-wechat-bg: #07C160;
+  --ops-wechat-fg: #FFFFFF;
+  --ops-wechat-link: #576B95;
+  --ops-xhs-bg: #FF2442;
+  --ops-xhs-fg: #FFFFFF;
+  --ops-toutiao-bg: #C9161D;
+  --ops-toutiao-fg: #FFFFFF;
+  --ops-on-strong: #FFFDF9;
+  --ops-accent-line: #BFD8D2;
+  --ops-success-line: #BFE3D1;
+  --ops-success-ink: #078A46;
+  --ops-warn-body: #6F4D1F;
+  --ops-warn-muted: #A48755;
+  --ops-warn-strong: #8B6B35;
+  --ops-warn-note: #926A27;
 }
 
 html[data-presentation='ops-creative-desktop'] {

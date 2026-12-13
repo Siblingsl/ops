@@ -22,7 +22,7 @@ const sourceLabel: Record<string, string> = {
   desktop_backfill: '桌面回填', import: '导入', wechat_browser: '公众号浏览器', xhs_browser: '小红书浏览器',
 }
 const sourceClass: Record<string, string> = {
-  wechat_api: 'bg-[#e8f8ef] text-[#078a46]', desktop_live: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-100',
+  wechat_api: 'bg-[var(--ops-success-soft)] text-[var(--ops-success-ink)]', desktop_live: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-100',
   manual: 'bg-mist-100 text-mist-600', desktop_backfill: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-100',
   import: 'bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-100',
 }
