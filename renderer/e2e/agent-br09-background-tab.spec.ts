@@ -22,10 +22,21 @@ function playwrightChromium(): string | null {
 }
 
 async function prepare(page: Page, baseURL: string) {
-  await page.goto(baseURL + '/register')
-  await page.getByLabel('用户名', { exact: true }).fill('br09-' + Date.now() + '-' + Math.random().toString(16).slice(2, 7))
-  await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
-  await page.getByRole('button', { name: '创建账号', exact: true }).click()
+  // 注册只作为前置数据准备：在当前 Electron 页面内直接调接口，避免首窗启动导航
+  // 与 /register 表单 hydration 的竞态；后续业务断言仍全部走真实 UI。
+  // firstWindow 可能先返回 about:blank，等 Electron 真正落到应用 origin 后再 fetch，
+  // 否则相对路径 /api/v1/auth/register 会以 about:blank 为 base 直接失败。
+  await page.waitForURL((url) => url.origin === new URL(baseURL).origin, { timeout: 30_000 })
+  await page.waitForLoadState('domcontentloaded').catch(() => {})
+  const username = 'br09-' + Date.now() + '-' + Math.random().toString(16).slice(2, 7)
+  const password = 'local-e2e-password-123'
+  const registerStatus = await page.evaluate(async ({ username, password }) => {
+    const response = await fetch('/api/v1/auth/register', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }),
+    })
+    return response.status
+  }, { username, password })
+  expect(registerStatus).toBe(200)
   await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
   await page.evaluate(async () => {
     const me = await (await fetch('/api/v1/auth/me')).json()
@@ -120,7 +131,17 @@ test('BR-09 后台不抢焦点：双标签、前台输入不受影响、查看�
       executablePath: chromePath!,
       headless: false,
       env: { ...process.env, OPS_DESKTOP_BRIDGE_PORT: '18765' } as Record<string, string>,
-      args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`, '--no-first-run', '--no-default-browser-check'],
+      args: [
+        `--disable-extensions-except=${extensionDir}`,
+        `--load-extension=${extensionDir}`,
+        '--no-first-run',
+        '--no-default-browser-check',
+        // 后台标签仍需在 30s 租约内完成真实导航；关闭 Chromium 对后台窗口的
+        // 定时器/渲染降频，避免机器负载高时慢页面加载被节流成 30s 超时。
+        '--disable-background-timer-throttling',
+        '--disable-backgrounding-occluded-windows',
+        '--disable-renderer-backgrounding',
+      ],
     })
     const worker = await (async () => {
       for (let index = 0; index < 60; index += 1) {
