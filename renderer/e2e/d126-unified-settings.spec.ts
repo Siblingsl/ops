@@ -675,3 +675,42 @@ test('S04T07 空库默认口径：概览 13 / 24 特性开启', async ({ page })
   await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 24 开')
   await expect(page.getByTestId('admin-card-agent')).toContainText('11 项默认关')
 })
+
+// DV2-71：S04T07 §9.3 熔断恢复弹层——不再用 window.prompt，预填可编辑版本号、正整数校验、备注随提交写入。
+test('S04T07 熔断恢复使用自定义弹层：预填版本号、正整数校验、提交带备注', async ({ page }) => {
+  test.setTimeout(120_000)
+  await electronPresentation(page)
+  await loginAsSystemAdmin(page)
+  const breaker = {
+    id: 'br-e2e-1', platform: 'xhs', adapter_version: 'xhs-2026-11', state: 'open', error_code: 'mapping_mismatch',
+    mapping_version: 3, affected_connections: 2, opened_at: new Date().toISOString(), resolved_at: null, note: '',
+  }
+  const posts: { url: string; body: unknown }[] = []
+  await page.route('**/api/v1/admin/platform/breakers**', (route) => {
+    if (route.request().method() === 'POST') {
+      posts.push({ url: route.request().url(), body: route.request().postDataJSON() })
+      return route.fulfill({ json: { ...breaker, state: 'resolved', resolved_at: new Date().toISOString() } })
+    }
+    return route.fulfill({ json: { breakers: [breaker] } })
+  })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/settings/admin')
+  await page.getByTestId('admin-card-breakers').getByRole('button', { name: '恢复', exact: true }).click()
+  const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '恢复适配器熔断', exact: true }) })
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('只翻状态不换映射')
+  const versionInput = dialog.locator('input[inputmode="numeric"]')
+  const noteInput = dialog.locator('input:not([inputmode="numeric"])')
+  await expect(versionInput).toHaveValue('4')
+  await versionInput.fill('0')
+  await expect(dialog.getByRole('alert')).toHaveText('mapping_version 必须是正整数')
+  await expect(dialog.getByRole('button', { name: '确认恢复', exact: true })).toBeDisabled()
+  await versionInput.fill('5')
+  await expect(dialog.getByRole('alert')).toHaveCount(0)
+  await noteInput.fill('已发布 5 并重新实测通过')
+  await dialog.getByRole('button', { name: '确认恢复', exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(posts).toHaveLength(1)
+  expect(posts[0].url).toContain('/admin/platform/breakers/br-e2e-1/resolve')
+  expect(posts[0].body).toEqual({ mapping_version: 5, note: '已发布 5 并重新实测通过' })
+})

@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Layers } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -197,6 +198,11 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
           <span className="rounded-full bg-mist-100 px-2.5 py-1">{mirror.is_bound || mirror.bindings.length ? '已关联本地作品' : '尚未关联'}</span>
         </div>
         <dl className="desktop-works-mirror-meta grid gap-3 rounded-lg bg-mist-50 p-4 sm:grid-cols-2">
+          {/* P04 §10.2 设计增强：源码 6 项 meta 之外补 4 项，全部来自真实 mirror 字段。 */}
+          <div><dt className="text-mist-500">当前账号</dt><dd className="mt-1">{account.name}（{account.platform === 'xhs' ? '小红书' : '公众号'}）</dd></div>
+          <div><dt className="text-mist-500">平台体裁</dt><dd className="mt-1">{contentTypeName[mirror.remote_content_type] ?? mirror.remote_content_type}</dd></div>
+          <div><dt className="text-mist-500">发布状态</dt><dd className="mt-1">{remoteStatusName[mirror.remote_status] ?? mirror.remote_status}</dd></div>
+          <div><dt className="text-mist-500">正文完整性</dt><dd className="mt-1">{mirror.content_state === 'complete' ? (mirror.body_text.trim() ? '正文完整' : '正文为空') : '正文不完整'}</dd></div>
           <div><dt className="text-mist-500">平台作品编号</dt><dd className="mt-1 break-all font-mono text-xs">{mirror.external_id}</dd></div>
           <div><dt className="text-mist-500">发布时间</dt><dd className="mt-1">{dateText(mirror.published_at)}</dd></div>
           <div><dt className="text-mist-500">最近内容同步</dt><dd className="mt-1">{dateText(mirror.content_observed_at)}</dd></div>
@@ -387,10 +393,20 @@ export function PlatformWorksView({ account, canWrite }: { account: Account; can
     <div className="desktop-works-platform-head flex flex-wrap items-center gap-3">
       <Input className="desktop-works-platform-search max-w-sm" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索平台作品标题" aria-label="搜索平台作品" />
       <p className="desktop-works-platform-note text-xs text-mist-500">镜像只读展示，不计入本地创作和发布数量。</p>
+      {/* P04 §10.2 设计增强：只读角色显式标签 + 只读提示（权限仍由服务端判定）。 */}
+      {!canWrite && <span data-testid="platform-readonly-tag" className="rounded-full bg-mist-100 px-2 py-0.5 text-[11px] font-medium text-mist-600" title="当前角色只读：可以查看镜像与统计，不能发起指标刷新、关联作品或建草稿。">只读观察者</span>}
     </div>
-    {accountSyncText && <p className="desktop-works-platform-banner rounded-lg border border-ink-100 bg-white px-3 py-2 text-xs text-mist-600" role="status" aria-live="polite">
-      {accountSyncText}{activeAccountSync && <span className="ml-2 text-mist-500">新发现的作品会自动显示。</span>}
-    </p>}
+    {!canWrite && <p data-testid="platform-readonly-hint" className="desktop-works-platform-readonly text-xs text-mist-500">当前角色只读：可以查看镜像、字段完整性与统计，不能发起指标刷新、关联作品或建草稿。</p>}
+    {/* P04 §10.2 设计增强：banner 品牌化卡片，保留 role=status 与计数/状态语义。 */}
+    {accountSyncText && <div className="desktop-works-platform-banner flex items-start gap-2 rounded-xl border border-ink-100 bg-white px-3 py-2 text-xs text-mist-600 shadow-sm" role="status" aria-live="polite">
+      <Layers aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-ink-500" />
+      <span className="min-w-0 flex-1">
+        <strong className="font-medium text-mist-800">平台目录</strong>
+        <span className="ml-2">{accountSyncText}</span>
+        {activeAccountSync && <span className="ml-2 text-mist-500">新发现的作品会自动显示。</span>}
+        <span className="ml-2 text-mist-500" data-testid="platform-loaded-count">已显示 {items.length} 篇</span>
+      </span>
+    </div>}
     {works.isLoading ? <PageLoading /> : works.isError ? <div className="desktop-works-platform-error rounded-xl border border-danger/20 bg-danger/5 p-5 text-sm text-danger">{errorMessage(works.error)} <button className="ml-1 underline" onClick={() => void works.refetch()}>重试</button></div>
       : items.length === 0 ? <div className="desktop-works-platform-empty rounded-xl border border-mist-200 bg-white p-5"><Empty
         title={activeAccountSync ? '正在同步平台作品' : accountSync?.status === 'failed' ? '上次同步失败' : accountSync?.status === 'partial' ? '上次同步部分完成' : accountSync?.status === 'succeeded' ? '同步完成，暂无可显示作品' : '还没有同步的平台作品'}

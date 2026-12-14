@@ -3,8 +3,8 @@ import { AlertTriangle, LayoutGrid, Shield, SlidersHorizontal, Users, Zap } from
 import { memo, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { confirm } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, Empty, Field, PageHeader, PageLoading, Select, Switch, cn } from '@/components/ui'
+import { confirm, Dialog } from '@/components/dialog'
+import { Badge, Button, Card, CardHeader, Empty, Field, Input, PageHeader, PageLoading, Select, Switch, cn } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
@@ -107,6 +107,41 @@ function SectionError({ title, error, retrying, onRetry }: { title: string; erro
       <span className="min-w-0 text-danger">{title}：{errorMessage(error)}</span>
       <Button size="sm" variant="ghost" loading={retrying} onClick={onRetry}>重试</Button>
     </div>
+  )
+}
+
+// 设计稿 §9.3「自定义熔断弹层」：替换 window.prompt + window.confirm，字段、正整数校验与 note 原样保留。
+function BreakerResolveDialog({ breaker, onClose, onSubmit }: {
+  breaker: PlatformBreaker
+  onClose: () => void
+  onSubmit: (mappingVersion: number, note: string) => Promise<void>
+}) {
+  const [version, setVersion] = useState(String((breaker.mapping_version ?? 1) + 1))
+  const [note, setNote] = useState(`管理页恢复：mapping_version ${breaker.mapping_version ?? '?'} → 新版本`)
+  const [busy, setBusy] = useState(false)
+  const parsed = Number(version)
+  const invalid = !Number.isInteger(parsed) || parsed <= 0
+  return (
+    <Dialog open onClose={onClose} title="恢复适配器熔断" width="max-w-[520px]"
+      desc={`${breaker.platform} / ${breaker.adapter_version}：必须已发布更高的 mapping_version 并重新实测，只翻状态不换映射等于让坏适配器继续写数。`}
+      footer={<div className="flex justify-end gap-2">
+        <Button variant="ghost" disabled={busy} onClick={onClose}>取消</Button>
+        <Button variant="primary" loading={busy} disabled={invalid} onClick={() => void (async () => {
+          setBusy(true)
+          try { await onSubmit(parsed, note.trim() || `管理页恢复：mapping_version ${breaker.mapping_version ?? '?'} → ${parsed}`); onClose() } catch { /* toast 已由调用方提示，弹层保持打开 */ } finally { setBusy(false) }
+        })()}>确认恢复</Button>
+      </div>}>
+      <div className="space-y-3">
+        <Field label="新 mapping_version" hint={`当前 ${breaker.mapping_version ?? '未知'}；必须是正整数，且建议高于当前值。`}>
+          <Input inputMode="numeric" value={version} aria-invalid={invalid} onChange={(event) => setVersion(event.target.value)} />
+        </Field>
+        {invalid && <p className="text-[12px] text-danger" role="alert">mapping_version 必须是正整数</p>}
+        <Field label="恢复备注" hint="写入审计日志，说明本次恢复依据。">
+          <Input value={note} onChange={(event) => setNote(event.target.value)} />
+        </Field>
+        <p className="rounded-lg bg-mist-50 px-3 py-2 text-[12px] text-mist-500">被本次熔断停掉的自动采集不会自动重开，需用户重新确认。</p>
+      </div>
+    </Dialog>
   )
 }
 
@@ -362,37 +397,19 @@ export default function SettingsAdmin() {
   }
 
   // resolveBreaker 恢复一次熔断。要求输入新的 mapping_version，
-  // 因为"只翻状态不换映射"等于让同一个坏适配器继续写数（§12）。
-  const resolveBreaker = async (b: PlatformBreaker) => {
-    const suggested = String((b.mapping_version ?? 1) + 1)
-    const input = window.prompt(
-      `恢复 ${b.platform} 适配器 ${b.adapter_version} 的熔断。\n` +
-      `必须已发布更高的 mapping_version 并重新实测。\n\n新 mapping_version（当前 ${b.mapping_version ?? '未知'}）：`,
-      suggested
-    )
-    if (input === null) return
-    const mappingVersion = Number(input)
-    if (!Number.isInteger(mappingVersion) || mappingVersion <= 0) {
-      toast.error('mapping_version 必须是正整数')
-      return
-    }
-    if (!(await confirm({
-      title: '确认恢复熔断？',
-      desc: `将解除 ${b.platform} / ${b.adapter_version} 的熔断。被本次熔断停掉的自动采集不会自动重开，需用户重新确认。`,
-      confirmText: '恢复',
-    }))) return
-    setBusy(true)
+  // 因为"只翻状态不换映射"等于让同一个坏适配器继续写数（§12）。弹层见 BreakerResolveDialog。
+  const [breakerTarget, setBreakerTarget] = useState<PlatformBreaker | null>(null)
+  const resolveBreaker = (b: PlatformBreaker) => setBreakerTarget(b)
+  const submitBreakerResolve = async (mappingVersion: number, note: string) => {
+    const b = breakerTarget
+    if (!b) return
     try {
-      await post(`/admin/platform/breakers/${b.id}/resolve`, {
-        mapping_version: mappingVersion,
-        note: `管理页恢复：mapping_version ${b.mapping_version ?? '?'} → ${mappingVersion}`,
-      })
+      await post(`/admin/platform/breakers/${b.id}/resolve`, { mapping_version: mappingVersion, note })
       toast.success('熔断已恢复')
       await inv(['admin-breakers'])
     } catch (e) {
       toast.error(errorMessage(e))
-    } finally {
-      setBusy(false)
+      throw e
     }
   }
 
@@ -1063,6 +1080,7 @@ export default function SettingsAdmin() {
         )}
       </Card>
       </div>
+      {breakerTarget && <BreakerResolveDialog breaker={breakerTarget} onClose={() => setBreakerTarget(null)} onSubmit={submitBreakerResolve} />}
     </div>
   )
 }

@@ -148,11 +148,15 @@ test('熔断卡片：必须让用户手填新 mapping_version，不得静默自�
   // 必须有恢复入口与查询。
   assert.match(source, /\/admin\/platform\/breakers/);
   assert.match(source, /breakers\/\$\{[^}]+\}\/resolve/);
-  // 必须要求用户输入版本号（prompt），而不是直接写死 +1 提交。
-  assert.match(source, /window\.prompt\(/);
+  // 必须要求用户输入版本号（自定义弹层，DV2-71 按 S04T07 §9.3 替换 window.prompt），而不是直接写死 +1 提交。
+  assert.doesNotMatch(source, /window\.prompt\(/, '按设计 §9.3 不得再用 window.prompt');
+  assert.match(source, /function BreakerResolveDialog/);
+  assert.match(source, /const \[version, setVersion\] = useState\(String\(\(breaker\.mapping_version \?\? 1\) \+ 1\)\)/);
+  assert.match(source, /onChange=\{\(event\) => setVersion\(event\.target\.value\)\}/);
   assert.match(source, /mapping_version/);
-  // 恢复前必须有二次确认。
-  assert.match(source, /确认恢复熔断/);
+  // 恢复前必须二次确认（弹层确认按钮 + 正整数校验）。
+  assert.match(source, /确认恢复/);
+  assert.match(source, /mapping_version 必须是正整数/);
   // 红线：不得出现“全部恢复/批量恢复”这类操作。
   for (const pattern of [/<Button[^>]*>[^<]*全部恢复/, /<Button[^>]*>[^<]*批量恢复/, /resolveAll/, /batchResolve/]) {
     assert.equal(pattern.test(source), false, `不应出现 ${pattern}`);

@@ -168,7 +168,11 @@ export default function ImagesPage() {
             <label htmlFor="image-alt-text" className="text-[13px] font-medium text-mist-700">替代文字</label>
             {canWrite
               ? <Textarea id="image-alt-text" value={altText} onChange={(e) => setAltText(e.target.value)} rows={3} placeholder="描述图片中重要的主体和信息" disabled={savingAlt || suggestingAlt} />
-              : <p className="text-sm text-mist-500">{open.alt_text || '尚未填写替代文字'}</p>}
+              : <>
+                <p className="text-sm text-mist-500">{open.alt_text || '尚未填写替代文字'}</p>
+                {/* P07 §9.4 设计增强：只读角色显式提示，权限仍以服务端 403 为准。 */}
+                <p className="text-[12px] text-mist-500" data-testid="image-readonly-hint">当前角色只读：可以查看与复制图片，不能修改替代文字或复用图片。</p>
+              </>}
           </div>
         </Dialog>
       )}

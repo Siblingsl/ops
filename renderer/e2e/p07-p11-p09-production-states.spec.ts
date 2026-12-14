@@ -30,6 +30,38 @@ test('P07 图片库加载失败可重试且先显示 8 张骨架', async ({ page
   expect(calls).toBeGreaterThanOrEqual(2)
 })
 
+test('P07 只读角色打开详情显示只读提示且没有编辑入口', async ({ page }) => {
+  const account = await registerAccount(page)
+  const me = await api(page, 'GET', '/auth/me')
+  await page.route('**/api/v1/auth/me', (route) => route.fulfill({ json: { ...me, role: 'viewer' } }))
+  const asset = {
+    id: 'ro-1', work_id: 'w-ro', mime: 'image/svg+xml', width: 1200, height: 900, bytes: 512, position: 0,
+    alt_text: '只读详情样本', url: '/api/v1/assets/ro-1/file', account_id: account.id,
+    account_name: '只读验收号', work_title: '只读作品', ai_generated: false, created_at: new Date().toISOString(),
+  }
+  await page.route(/\/api\/v1\/assets\/ro-1\/file/, (route) => route.fulfill({
+    status: 200, contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#efe8da"/></svg>',
+  }))
+  await page.route((url) => url.pathname === '/api/v1/assets', (route) => route.fulfill({ json: [asset] }))
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/images')
+  const card = page.locator('[data-testid="desktop-image-grid"] button').filter({ hasText: '只读作品' }).first()
+  await expect(card).toBeVisible()
+  await card.click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('只读详情样本')
+  await expect(page.getByTestId('image-readonly-hint')).toBeVisible()
+  await expect(page.getByTestId('image-readonly-hint')).toContainText('不能修改替代文字或复用图片')
+  await expect(dialog.locator('textarea')).toHaveCount(0)
+  await expect(dialog.getByRole('button', { name: '保存替代文字' })).toHaveCount(0)
+  await expect(dialog.getByRole('button', { name: '生成 AI 建议' })).toHaveCount(0)
+})
+
 test('P11 搜索失败显示独立错误态并可重试', async ({ page }) => {
   await registerAccount(page)
   let calls = 0
