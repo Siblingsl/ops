@@ -503,6 +503,10 @@ export default function Materials() {
           <option value="used">已被引用</option>
           <option value="expired">已过有效期</option>
         </Select>}
+        {/* DV2-73：桌面常驻「提炼素材」入口放在筛选工具栏，不占页头；复用 ?extract=1 的 setExtract 状态与同一个 ExtractDrawer。 */}
+        {desktopPresentation && canWrite && (
+          <Button size="sm" variant="outline" data-testid="materials-p06-extract-entry" icon={<Scissors className="size-4" />} onClick={() => setExtract(true)}>提炼素材</Button>
+        )}
         {canWrite && (
           <Button size="sm" variant={selecting ? 'secondary' : 'ghost'} onClick={() => { setSelecting(!selecting); setPicked([]) }}>{selecting ? '退出多选' : '多选'}</Button>
         )}

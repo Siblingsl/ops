@@ -117,7 +117,7 @@ test('Electron 素材库按原型布局并逐项点击整理操作', async ({ pa
   await expect(page.getByTestId('desktop-material-list')).toContainText(addedContent)
 })
 
-test('桌面素材空态隐藏长文提炼', async ({ page }) => {
+test('桌面素材空态保留常驻提炼入口且不显示页头长文按钮', async ({ page }) => {
   const account = await registerAccount(page)
   await page.addInitScript(() => {
     const userAgent = navigator.userAgent
@@ -128,6 +128,13 @@ test('桌面素材空态隐藏长文提炼', async ({ page }) => {
   await expect(page.getByText('素材库还是空的', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '相似素材', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '从长文提炼', exact: true })).toHaveCount(0)
+  // DV2-73：入口常驻在筛选工具栏，空态也可见，且不在页头操作区。
+  const entry = page.getByTestId('materials-p06-extract-entry')
+  await expect(entry).toBeVisible()
+  await expect(page.locator('.desktop-materials-filterbar')).toContainText('提炼素材')
+  await entry.click()
+  await expect(page.getByRole('heading', { name: '从长文提炼素材' })).toBeVisible()
+  await page.locator('.desktop-drawer-overlay').getByRole('button', { name: '关闭', exact: true }).click()
   await page.getByRole('button', { name: '添加第一条素材', exact: true }).click()
   await expect(page.getByRole('dialog').getByRole('heading', { name: '添加素材', exact: true })).toBeVisible()
 })
@@ -151,6 +158,8 @@ test('桌面观察者只能查看素材全文，不能进入编辑表单', async
     await viewer.goto(`/a/${account.id}/materials`)
     await expect(viewer.getByTestId('desktop-material-list')).toContainText('观察者可读取的素材全文')
     await expect(viewer.getByRole('button', { name: /^(添加素材|多选|编辑这条素材|删除这条素材)$/ })).toHaveCount(0)
+    // DV2-73：提炼素材是写入入口，观察者不可见。
+    await expect(viewer.getByTestId('materials-p06-extract-entry')).toHaveCount(0)
     await viewer.getByTestId('desktop-material-list').getByRole('button', { name: /^查看/ }).click()
     await expect(viewer.getByRole('heading', { name: '素材全文', exact: true })).toBeVisible()
     await expect(viewer.locator('.desktop-drawer-overlay')).toContainText(content)
