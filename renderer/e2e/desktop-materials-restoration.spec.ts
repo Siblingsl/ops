@@ -135,7 +135,7 @@ test('桌面素材空态隐藏长文提炼', async ({ page }) => {
 test('桌面观察者只能查看素材全文，不能进入编辑表单', async ({ page, browser }) => {
   const account = await registerAccount(page)
   const content = `观察者可读取的素材全文。${'这是一段超过列表摘要长度的真实经历记录。'.repeat(12)}全文结束。`
-  const material = await api(page, 'POST', '/materials', { account_id: account.id, kind: 'experience', content, tags: [] })
+  const material = await api(page, 'POST', '/materials', { account_id: account.id, kind: 'experience', content, source: '观察记录', tags: ['观察'] })
   const invite = await api(page, 'POST', '/workspaces/current/invites', { role: 'viewer', max_uses: 1 })
   const context = await browser.newContext({ baseURL: new URL(page.url()).origin })
   try {
@@ -154,6 +154,7 @@ test('桌面观察者只能查看素材全文，不能进入编辑表单', async
     await viewer.getByTestId('desktop-material-list').getByRole('button', { name: /^查看/ }).click()
     await expect(viewer.getByRole('heading', { name: '素材全文', exact: true })).toBeVisible()
     await expect(viewer.locator('.desktop-drawer-overlay')).toContainText(content)
+    await expect(viewer.locator('.desktop-drawer-overlay')).toContainText('来源：观察记录 · 标签：观察')
     await expect(viewer.getByRole('button', { name: '保存', exact: true })).toHaveCount(0)
     await expect(viewer.getByRole('textbox')).toHaveCount(1)
     const me = await api(viewer, 'GET', '/auth/me')

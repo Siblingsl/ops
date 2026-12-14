@@ -10,7 +10,7 @@ test('P06 素材库生产主路径与长文提炼入口', async ({ page }) => {
   const account = await registerAccount(page)
   await api(page, 'POST', '/materials', {
     account_id: account.id, kind: 'experience',
-    content: 'P06 生产主路径：每次写完长文，先把可复用的段落摘出来。', source: '写作记录', tags: ['提炼'],
+    content: 'P06 生产主路径：每次写完长文，先把可复用的段落摘出来。', source: '写作记录', tags: ['提炼'], valid_until: '2027-01-01',
   })
   await page.addInitScript(() => {
     const userAgent = navigator.userAgent
@@ -35,6 +35,8 @@ test('P06 素材库生产主路径与长文提炼入口', async ({ page }) => {
   await expect(page.getByTestId('desktop-material-list')).toContainText('P06 生产主路径')
   await page.getByTestId('desktop-material-list').getByRole('button', { name: /P06 生产主路径/ }).click()
   await expect(page.getByTestId('desktop-material-details')).toContainText('写作记录')
+  await expect(page.getByTestId('desktop-material-details')).toContainText('有效期')
+  await expect(page.getByTestId('desktop-material-details')).toContainText('有效至 2027-01-01')
 
   await page.goto(`/a/${account.id}/materials?extract=1`)
   const drawer = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '从长文提炼素材' }) })
@@ -69,4 +71,23 @@ test('P06 列表请求失败显示错误卡与重试', async ({ page }) => {
   await page.unroute('**/api/v1/materials?*')
   await errorCard.getByRole('button', { name: '重试' }).click()
   await expect(page.getByTestId('desktop-material-list')).toContainText('素材库还是空的')
+})
+
+// DV2-69：相似素材抽屉按「第 N 组 / 共 X 条，保留其中一条」分组，与 P06 设计稿 §6 补全项一致。
+test('P06 相似素材分组头', async ({ page }) => {
+  const account = await registerAccount(page)
+  const content = '同一段经历被重复录入了两次，用来验证相似素材分组头。'.repeat(4)
+  await api(page, 'POST', '/materials', { account_id: account.id, kind: 'experience', content, tags: [] })
+  await api(page, 'POST', '/materials', { account_id: account.id, kind: 'experience', content, tags: [] })
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}/materials`)
+  await page.getByRole('button', { name: '逐组查看', exact: true }).click()
+  const drawer = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '相似素材', exact: true }) })
+  await expect(drawer).toBeVisible()
+  await expect(drawer).toContainText('第 1 组')
+  await expect(drawer).toContainText('共 2 条，保留其中一条')
 })

@@ -239,6 +239,10 @@ function DuplicatesDrawer({ open, onClose, accountId }: { open: boolean; onClose
         <div className="space-y-4">
           {data!.map((g, gi) => (
             <div key={gi} className="rounded-xl border border-mist-200 p-3">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <strong className="text-[12.5px] text-mist-800">第 {gi + 1} 组</strong>
+                <span className="text-[11.5px] text-mist-500">共 {g.length} 条，保留其中一条</span>
+              </div>
               <div className="space-y-2">
                 {g.map((m) => (
                   <label key={m.id} className={cn('flex cursor-pointer gap-2 rounded-lg border p-2 text-[13px]', (keep[gi] ?? g[0].id) === m.id ? 'border-ink-300 bg-ink-50/50' : 'border-mist-100')}>
@@ -592,7 +596,7 @@ export default function Materials() {
             <p className="desktop-material-detail-content">{selectedMaterial.content}</p>
             <div className="desktop-material-divider" />
             <h3>引用与关联</h3>
-            <dl><div><dt>素材来源</dt><dd>{selectedMaterial.source || '未记录'}</dd></div><div><dt>标签</dt><dd>{selectedMaterial.tags.length ? selectedMaterial.tags.join('、') : '暂无标签'}</dd></div><div><dt>引用次数</dt><dd><UsagePopover m={selectedMaterial} /></dd></div><div><dt>最近引用</dt><dd>{selectedMaterial.last_used_at ? relTime(selectedMaterial.last_used_at) : '尚未引用'}</dd></div></dl>
+            <dl><div><dt>素材来源</dt><dd>{selectedMaterial.source || '未记录'}</dd></div><div><dt>标签</dt><dd>{selectedMaterial.tags.length ? selectedMaterial.tags.join('、') : '暂无标签'}</dd></div><div><dt>引用次数</dt><dd><UsagePopover m={selectedMaterial} /></dd></div><div><dt>最近引用</dt><dd>{selectedMaterial.last_used_at ? relTime(selectedMaterial.last_used_at) : '尚未引用'}</dd></div><div><dt>有效期</dt><dd>{!selectedMaterial.valid_until ? '长期有效' : selectedMaterial.expired ? `${selectedMaterial.valid_until}（已过期）` : `有效至 ${selectedMaterial.valid_until}`}</dd></div></dl>
             <p className="desktop-material-detail-hint">素材只会作为事实来源；引用前仍请核对来源和有效期。</p>
             <div className="desktop-material-detail-actions">
               {/* CF-P2-DESKSTAR-01：详情面板同样提供收藏入口（所有角色可用，收藏是个人行为）。 */}
@@ -648,7 +652,15 @@ export default function Materials() {
       </Drawer>}
       {dialog && <MaterialDialog open onClose={() => setDialog(null)} accountId={acc.id} editing={dialog.editing} />}
       <Drawer open={!!detail} onClose={() => setDetail(null)} title="素材全文" width="w-[520px]">
-        <p className="whitespace-pre-wrap">{detail?.content}</p>
+        {detail && <>
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            <Badge tone={kindMeta[detail.kind].tone}>{kindMeta[detail.kind].label}</Badge>
+            {(detail as { shared?: boolean }).shared && <Badge>工作区共享</Badge>}
+            {detail.expired && <Badge tone="red">已过期</Badge>}
+          </div>
+          <p className="whitespace-pre-wrap">{detail.content}</p>
+          <p className="mt-3 text-[12px] text-mist-500">来源：{detail.source || '未记录'}{detail.tags.length ? ` · 标签：${detail.tags.join('、')}` : ''}</p>
+        </>}
       </Drawer>
       <ExtractDrawer open={extract} onClose={() => setExtract(false)} accountId={acc.id} />
       <DuplicatesDrawer open={dups} onClose={() => { setDups(false); void dupGroups.refetch() }} accountId={acc.id} />
