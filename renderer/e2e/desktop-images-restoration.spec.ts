@@ -316,12 +316,31 @@ test('P07 作品筛选走服务端 work_id，前 300 条之外的作品也能筛
   // 未筛选时服务端只给了前 300 条，全是「最近的作品」；旧作品一张都不在其中。
   await expect(page.locator('.desktop-image-grid > button')).toHaveCount(300)
   await expect(page.locator('.desktop-image-grid > button').filter({ hasText: '更早的作品' })).toHaveCount(0)
+  // DV2-75：下拉来自账号作品列表，不依赖图库数据，所以旧作品仍可选。
+  await expect(page.getByLabel('按作品筛选').locator('option', { hasText: '更早的作品' })).toHaveCount(1)
 
-  await page.goto(`/images?work=${older.id}`)
+  await page.getByLabel('按作品筛选').selectOption(older.id)
   await expect(page.getByLabel('按作品筛选')).toHaveValue(older.id)
   await expect(page.locator('.desktop-image-grid > button')).toHaveCount(1)
   await expect(page.locator('.desktop-image-grid > button')).toContainText('更早的作品')
   expect(requestedWorkIds).toContain(older.id)
+})
+
+test('P07 没有任何图片的作品也能在作品下拉选中并筛出空结果', async ({ page }) => {
+  const account = await registerAccount(page)
+  const emptyWork = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '零图作品' }) as { id: string }
+  await mockAssetFiles(page)
+
+  await page.goto('/images')
+  await expect(page.getByLabel('按作品筛选').locator('option', { hasText: '零图作品' })).toHaveCount(1)
+  const filtered = page.waitForRequest((request) => new URL(request.url()).pathname === '/api/v1/assets'
+    && new URL(request.url()).searchParams.get('work_id') === emptyWork.id)
+  await page.getByLabel('按作品筛选').selectOption(emptyWork.id)
+  expect((await filtered).method()).toBe('GET')
+  await expect(page.getByLabel('按作品筛选')).toHaveValue(emptyWork.id)
+  await expect(page.getByText('没有符合条件的图片', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '清除筛选', exact: true })).toBeVisible()
+  await expect(page.getByTestId('desktop-image-grid')).toHaveCount(0)
 })
 
 test('P07 替代文字保存成功但列表刷新失败时提示已保存而不是保存失败', async ({ page }) => {

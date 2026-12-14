@@ -5,12 +5,15 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
 import { Button, Card, cn, Empty, Input, PageHeader, PageState, Select, Skeleton, Textarea } from '@/components/ui'
-import { errorMessage, get, patch, post } from '@/lib/api'
+import { errorMessage, get, patch, post, rawRequest } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
 import { useAccounts, useCanWrite } from '@/lib/session'
-import type { LibraryAsset, Work } from '@/lib/types'
+import type { LibraryAsset, Work, WorkListItem } from '@/lib/types'
 import './images/images-p07.css'
+
+const WORK_OPTION_PAGE_SIZE = 300
+const WORK_OPTION_PAGES = 4
 
 /** 图片库（EX-G-04）：工作区内所有作品的图片；复用在编辑器"从图片库选择"里完成，不重复上传。 */
 export default function ImagesPage() {
@@ -38,17 +41,38 @@ export default function ImagesPage() {
   const baseFilters = [account && `account_id=${account}`, ai && `ai=${ai}`].filter(Boolean).join('&')
   const filters = [baseFilters, workId && `work_id=${workId}`].filter(Boolean).join('&')
   const q = useQuery({ queryKey: ['library', 'page', filters], queryFn: () => get<LibraryAsset[]>(`/assets${filters ? `?${filters}` : ''}`) })
-  // 已选作品时，列表只剩这一篇；作品下拉需要另一份不带 work_id 的列表才能切换。
-  const optionsQ = useQuery({
-    queryKey: ['library', 'works', baseFilters],
-    queryFn: () => get<LibraryAsset[]>(`/assets${baseFilters ? `?${baseFilters}` : ''}`),
-    enabled: !!workId,
+  // DV2-75：作品下拉改取账号作品列表（分页），没有图片的作品也必须能选中。
+  // 每账号最多翻 4 页 × 300 篇；超出部分只在深链 `?work=` 时仍可通过图库数据补上。
+  const workAccountIds = useMemo(() => (account ? [account] : (accounts ?? []).map((a) => a.id)), [account, accounts])
+  const worksQ = useQuery({
+    queryKey: ['library', 'work-options', workAccountIds],
+    enabled: workAccountIds.length > 0,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async () => {
+      const out: Array<{ id: string; title: string }> = []
+      for (const accountId of workAccountIds) {
+        let cursor = ''
+        for (let page = 0; page < WORK_OPTION_PAGES; page += 1) {
+          const query = `limit=${WORK_OPTION_PAGE_SIZE}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`
+          const response = await rawRequest('GET', `/accounts/${accountId}/works?${query}`)
+          const rows = await response.json() as WorkListItem[]
+          out.push(...rows.map((row) => ({ id: row.id, title: row.title || '未命名' })))
+          const next = response.headers.get('X-Next-Cursor')
+          if (!next) break
+          cursor = next
+        }
+      }
+      return out
+    },
   })
   const works = useMemo(() => {
     const m = new Map<string, string>()
-    for (const a of [...(optionsQ.data ?? []), ...(q.data ?? [])]) if (!m.has(a.work_id)) m.set(a.work_id, a.work_title || '未命名')
+    for (const w of worksQ.data ?? []) m.set(w.id, w.title)
+    // 作品列表加载失败或尚未返回时，至少保住当前列表里出现过的作品（含 ?work= 深链）。
+    for (const a of q.data ?? []) if (!m.has(a.work_id)) m.set(a.work_id, a.work_title || '未命名')
     return m
-  }, [optionsQ.data, q.data])
+  }, [worksQ.data, q.data])
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
   const list = q.data ?? []
   const visibleList = desktopPresentation && imageQuery.trim()
