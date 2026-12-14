@@ -70,8 +70,10 @@ test('Electron 图片库按原型布局并逐项点击筛选与详情操作', as
     created_at: new Date(Date.now() - index * 60_000).toISOString(),
   }))
   const changes: { id: string; body: unknown }[] = []
+  const listRequests: string[] = []
   await page.route((url) => url.pathname === '/api/v1/assets', async (route) => {
     const query = new URL(route.request().url()).searchParams
+    listRequests.push(route.request().url())
     const filtered = assets.filter((asset) =>
       (!query.get('account_id') || query.get('account_id') === asset.account_id)
       && (!query.get('work_id') || query.get('work_id') === asset.work_id)
@@ -221,6 +223,8 @@ test('Electron 图片库按原型布局并逐项点击筛选与详情操作', as
   await search.fill('')
   await page.getByLabel('按作品筛选').selectOption(works[0].id)
   await expect(page.locator('.desktop-image-grid > button')).toHaveCount(4)
+  // DV2-72：作品筛选必须落到服务端 work_id，而不是只在已取回的数据里客户端过滤。
+  await expect.poll(() => listRequests.filter((url) => new URL(url).searchParams.get('work_id') === works[0].id).length).toBeGreaterThan(0)
   await page.getByLabel('按作品筛选').selectOption('')
 
   await page.locator('.desktop-image-grid > button').first().click()
@@ -236,4 +240,157 @@ test('Electron 图片库按原型布局并逐项点击筛选与详情操作', as
   await dialog.getByRole('link', { name: '打开所在作品' }).click()
   await expect(page).toHaveURL(new RegExp(`/works/${works[0].id}$`))
   await expect(page.getByTestId('desktop-editor-layout')).toBeVisible()
+})
+
+// ---------- DV2-72：work_id 服务端筛选、目标标题口径、保存/刷新错误拆分 ----------
+
+type MockLibraryAsset = {
+  id: string
+  work_id: string
+  mime: string
+  width: number
+  height: number
+  bytes: number
+  position: number
+  alt_text: string
+  url: string
+  account_id: string
+  account_name: string
+  work_title: string
+  ai_generated: boolean
+  created_at: string
+}
+
+function mockAsset(accountId: string, work: { id: string; title: string }, id: string, altText: string): MockLibraryAsset {
+  return {
+    id,
+    work_id: work.id,
+    mime: 'image/svg+xml',
+    width: 1200,
+    height: 900,
+    bytes: 512,
+    position: 0,
+    alt_text: altText,
+    url: `/api/v1/assets/${id}/file`,
+    account_id: accountId,
+    account_name: '浏览器验收号',
+    work_title: work.title,
+    ai_generated: false,
+    created_at: new Date().toISOString(),
+  }
+}
+
+async function mockAssetFiles(page: Page) {
+  await page.route('**/api/v1/assets/*/file*', (route) => route.fulfill({
+    status: 200,
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#efe8da"/></svg>',
+  }))
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+}
+
+test('P07 作品筛选走服务端 work_id，前 300 条之外的作品也能筛出来', async ({ page }) => {
+  const account = await registerAccount(page)
+  const recent = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '最近的作品' }) as { id: string }
+  const older = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '更早的作品' }) as { id: string }
+  const recentAssets = Array.from({ length: 300 }, (_, index) => mockAsset(account.id, { id: recent.id, title: '最近的作品' }, `recent-${index + 1}`, `最近的作品第 ${index + 1} 张`))
+  const olderAsset = mockAsset(account.id, { id: older.id, title: '更早的作品' }, 'older-1', '更早作品的唯一一张图')
+  const requestedWorkIds: Array<string | null> = []
+  await page.route((url) => url.pathname === '/api/v1/assets', async (route) => {
+    const workId = new URL(route.request().url()).searchParams.get('work_id')
+    requestedWorkIds.push(workId)
+    if (workId === older.id) {
+      await route.fulfill({ json: [olderAsset] })
+      return
+    }
+    await route.fulfill({ json: recentAssets })
+  })
+  await mockAssetFiles(page)
+
+  await page.goto('/images')
+  await expect(page.getByTestId('desktop-image-grid')).toBeVisible()
+  // 未筛选时服务端只给了前 300 条，全是「最近的作品」；旧作品一张都不在其中。
+  await expect(page.locator('.desktop-image-grid > button')).toHaveCount(300)
+  await expect(page.locator('.desktop-image-grid > button').filter({ hasText: '更早的作品' })).toHaveCount(0)
+
+  await page.goto(`/images?work=${older.id}`)
+  await expect(page.getByLabel('按作品筛选')).toHaveValue(older.id)
+  await expect(page.locator('.desktop-image-grid > button')).toHaveCount(1)
+  await expect(page.locator('.desktop-image-grid > button')).toContainText('更早的作品')
+  expect(requestedWorkIds).toContain(older.id)
+})
+
+test('P07 替代文字保存成功但列表刷新失败时提示已保存而不是保存失败', async ({ page }) => {
+  const account = await registerAccount(page)
+  const work = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '刷新失败场景' }) as { id: string }
+  const asset = mockAsset(account.id, { id: work.id, title: '刷新失败场景' }, 'refresh-1', '原始描述')
+  let listCalls = 0
+  await page.route((url) => url.pathname === '/api/v1/assets', async (route) => {
+    listCalls += 1
+    if (listCalls === 1) {
+      await route.fulfill({ json: [asset] })
+      return
+    }
+    await route.fulfill({ status: 500, json: { error: { code: 'internal', message: '图库刷新失败' } } })
+  })
+  await page.route((url) => url.pathname === '/api/v1/assets/refresh-1', async (route) => {
+    if (route.request().method() !== 'PATCH') {
+      await route.continue()
+      return
+    }
+    await route.fulfill({ json: [{ ...asset, alt_text: '已保存的新描述' }] })
+  })
+  await mockAssetFiles(page)
+
+  await page.goto('/images')
+  await page.locator('.desktop-image-grid > button').first().click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('替代文字').fill('已保存的新描述')
+  await dialog.getByRole('button', { name: '保存替代文字', exact: true }).click()
+
+  const savedButStale = page.locator('[data-sonner-toast]').filter({ hasText: '替代文字已保存，但列表刷新失败' })
+  await expect(savedButStale).toBeVisible()
+  await expect(savedButStale).toContainText('图库刷新失败')
+  // 不能把已写库的保存报成失败。
+  await expect(page.getByText('替代文字已保存', { exact: true })).toHaveCount(0)
+  await expect(dialog.getByLabel('替代文字')).toHaveValue('已保存的新描述')
+  await expect(page.getByRole('button', { name: '重试', exact: true })).toBeVisible()
+})
+
+test('P07 target_work 标题口径统一，指向当前作品时不再提示可以加入', async ({ page }) => {
+  const account = await registerAccount(page)
+  const source = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '窗边的写作时间' }) as { id: string }
+  const target = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '留白与日常' }) as { id: string }
+  const own = mockAsset(account.id, { id: source.id, title: '窗边的写作时间' }, 'target-own', '来源作品的图')
+  const other = mockAsset(account.id, { id: target.id, title: '留白与日常' }, 'target-other', '目标作品已有的图')
+  const assets = [own, other]
+  await page.route((url) => url.pathname === '/api/v1/assets', async (route) => {
+    const workId = new URL(route.request().url()).searchParams.get('work_id')
+    await route.fulfill({ json: workId ? assets.filter((asset) => asset.work_id === workId) : assets })
+  })
+  await page.route((url) => url.pathname === `/api/v1/works/${source.id}/assets/reuse`, (route) => route.fulfill({ json: {} }))
+  await mockAssetFiles(page)
+
+  // target_work 指向图片自己所在的作品：不再出现「可以加入」，也没有复用按钮。
+  await page.goto(`/images?target_work=${source.id}`)
+  await page.locator('.desktop-image-grid > button').filter({ hasText: '窗边的写作时间' }).first().click()
+  const ownDialog = page.getByRole('dialog')
+  await expect(ownDialog.getByTestId('image-source')).toContainText('这就是当前作品里的图片，无需再次加入')
+  await expect(ownDialog.getByTestId('image-source')).not.toContainText('可以直接加入')
+  await expect(ownDialog.getByTestId('image-reuse-into-work')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(ownDialog).toBeHidden()
+
+  // 跨作品：来源句、按钮、toast 使用同一个目标标题。
+  await page.locator('.desktop-image-grid > button').filter({ hasText: '留白与日常' }).first().click()
+  const crossDialog = page.getByRole('dialog')
+  await expect(crossDialog.getByTestId('image-source')).toContainText('可以直接加入《窗边的写作时间》')
+  const reuse = crossDialog.getByTestId('image-reuse-into-work')
+  await expect(reuse).toHaveText('加入《窗边的写作时间》')
+  await reuse.click()
+  await expect(page.locator('[data-sonner-toast]').filter({ hasText: '已加入《窗边的写作时间》的图片' })).toBeVisible()
 })

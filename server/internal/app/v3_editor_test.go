@@ -421,6 +421,15 @@ func TestImageLibraryFiltersAndReuse(t *testing.T) {
 	if !found {
 		t.Fatalf("uploaded image missing from library: %+v", lib)
 	}
+	// DV2-72：P07 作品筛选必须走服务端 work_id，且不能带出其它作品的图片。
+	lib = nil
+	env.mustJSON(t, "GET", "/api/v1/assets?work_id="+src.ID.String(), nil, &lib)
+	if len(lib) != 1 || lib[0].ID != up.ID {
+		t.Fatalf("work_id filter should return only the source work's image: %+v", lib)
+	}
+	if lib[0].WorkID != src.ID || lib[0].WorkTitle != "图片库来源" {
+		t.Fatalf("work_id filter returned a foreign work: %+v", lib[0])
+	}
 	env.mustJSON(t, "GET", "/api/v1/assets?ai=1", nil, &lib)
 	for _, a := range lib {
 		if a.ID == up.ID {

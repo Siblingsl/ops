@@ -9,7 +9,7 @@ import { errorMessage, get, patch, post } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
 import { useAccounts, useCanWrite } from '@/lib/session'
-import type { LibraryAsset } from '@/lib/types'
+import type { LibraryAsset, Work } from '@/lib/types'
 import './images/images-p07.css'
 
 /** 图片库（EX-G-04）：工作区内所有作品的图片；复用在编辑器"从图片库选择"里完成，不重复上传。 */
@@ -34,21 +34,38 @@ export default function ImagesPage() {
     if (k === 'account') n.delete('work')
     return n
   }, { replace: true })
-  const filters = [account && `account_id=${account}`, ai && `ai=${ai}`].filter(Boolean).join('&')
+  // DV2-72：作品筛选走服务端 work_id，不再依赖「前 300 条里客户端过滤」的兜底。
+  const baseFilters = [account && `account_id=${account}`, ai && `ai=${ai}`].filter(Boolean).join('&')
+  const filters = [baseFilters, workId && `work_id=${workId}`].filter(Boolean).join('&')
   const q = useQuery({ queryKey: ['library', 'page', filters], queryFn: () => get<LibraryAsset[]>(`/assets${filters ? `?${filters}` : ''}`) })
+  // 已选作品时，列表只剩这一篇；作品下拉需要另一份不带 work_id 的列表才能切换。
+  const optionsQ = useQuery({
+    queryKey: ['library', 'works', baseFilters],
+    queryFn: () => get<LibraryAsset[]>(`/assets${baseFilters ? `?${baseFilters}` : ''}`),
+    enabled: !!workId,
+  })
   const works = useMemo(() => {
     const m = new Map<string, string>()
-    for (const a of q.data ?? []) if (!m.has(a.work_id)) m.set(a.work_id, a.work_title || '未命名')
-    return [...m.entries()]
-  }, [q.data])
+    for (const a of [...(optionsQ.data ?? []), ...(q.data ?? [])]) if (!m.has(a.work_id)) m.set(a.work_id, a.work_title || '未命名')
+    return m
+  }, [optionsQ.data, q.data])
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
-  const list = (q.data ?? []).filter((a) => !workId || a.work_id === workId)
+  const list = q.data ?? []
   const visibleList = desktopPresentation && imageQuery.trim()
     ? list.filter((asset) => `${asset.alt_text} ${asset.work_title} ${asset.account_name}`.toLocaleLowerCase().includes(imageQuery.trim().toLocaleLowerCase()))
     : list
   // MT-03：图库本身要能直接复用，不必记住图片再切回编辑器找一遍。
-  // 带 ?work= 进来时（作品筛选或编辑器「从图片库选择」），详情里就能把这张图加进那篇作品。
-  const targetWorkTitle = works.find(([id]) => id === targetWorkId)?.[1] ?? ''
+  // 带 ?target_work= 进来时（编辑器「从图片库选择」），详情里就能把这张图加进那篇作品。
+  // DV2-72：target_work 目标标题三处（来源句/按钮/toast）统一取同一个 label；
+  // 目标作品没图时也从 /works/{id} 取真实标题，避免回退成「当前作品/未命名」两套说法。
+  const targetWorkQuery = useQuery({
+    queryKey: ['work', targetWorkId],
+    queryFn: () => get<Work>(`/works/${targetWorkId}`),
+    enabled: !!targetWorkId,
+    staleTime: 30_000,
+  })
+  const targetWorkTitle = targetWorkQuery.data?.title || works.get(targetWorkId) || ''
+  const targetLabel = targetWorkTitle || '当前作品'
   const [reusing, setReusing] = useState(false)
   const reuseInto = async () => {
     if (!open || !targetWorkId) return
@@ -57,7 +74,7 @@ export default function ImagesPage() {
       await post(`/works/${targetWorkId}/assets/reuse`, { asset_id: open.id })
       void qc.invalidateQueries({ queryKey: ['library', 'page'] })
       void qc.invalidateQueries({ queryKey: ['work', targetWorkId] })
-      toast.success(`已加入《${targetWorkTitle || '未命名'}》的图片`)
+      toast.success(`已加入《${targetLabel}》的图片`)
     } catch (e) { toast.error(errorMessage(e)) } finally { setReusing(false) }
   }
   const copyURL = async () => {
@@ -79,7 +96,7 @@ export default function ImagesPage() {
         </Select>}
         <Select className={cn('h-8 w-48 text-[12.5px]', desktopPresentation && 'desktop-image-work-select')} value={workId} onChange={(e) => set('work', e.target.value)} aria-label="按作品筛选">
           <option value="">全部作品</option>
-          {works.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+          {[...works.entries()].map(([id, title]) => <option key={id} value={id}>{title}</option>)}
         </Select>
         {!desktopPresentation && <Select className="h-8 w-36 text-[12.5px]" value={ai} onChange={(e) => set('ai', e.target.value)} aria-label="按来源筛选">
           <option value="">全部图片</option>
@@ -142,17 +159,27 @@ export default function ImagesPage() {
                   setSavingAlt(true)
                   try {
                     await patch<LibraryAsset[]>(`/assets/${open.id}`, { alt_text: altText })
-                    setOpen({ ...open, alt_text: altText.trim() })
-                    await q.refetch()
-                    void qc.invalidateQueries({ queryKey: ['work', open.work_id] })
-                    toast.success('替代文字已保存')
-                  } catch (e) { toast.error(errorMessage(e)) }
-                  finally { setSavingAlt(false) }
+                  } catch (e) {
+                    toast.error(errorMessage(e))
+                    setSavingAlt(false)
+                    return
+                  }
+                  // DV2-72：PATCH 已写库，后面的刷新失败不能报成「保存失败」。
+                  setOpen({ ...open, alt_text: altText.trim() })
+                  void qc.invalidateQueries({ queryKey: ['work', open.work_id] })
+                  try {
+                    // React Query v5 的 refetch 不会 reject，必须看返回结果里的 isError。
+                    const refreshed = await q.refetch()
+                    if (refreshed.isError) toast.warning(`替代文字已保存，但列表刷新失败：${errorMessage(refreshed.error)}`)
+                    else toast.success('替代文字已保存')
+                  } catch (e) {
+                    toast.warning(`替代文字已保存，但列表刷新失败：${errorMessage(e)}`)
+                  } finally { setSavingAlt(false) }
                 }}>保存替代文字</Button>
             </div>}
             <div className="flex flex-wrap items-center gap-2">
               {canWrite && targetWorkId && open.work_id !== targetWorkId && (
-                <Button variant="primary" loading={reusing} disabled={reusing} data-testid="image-reuse-into-work" onClick={() => void reuseInto()}>加入《{targetWorkTitle || '当前作品'}》</Button>
+                <Button variant="primary" loading={reusing} disabled={reusing} data-testid="image-reuse-into-work" onClick={() => void reuseInto()}>加入《{targetLabel}》</Button>
               )}
               <Button variant="ghost" onClick={() => void copyURL()}>复制图片链接</Button>
               <Link to={`/works/${open.work_id}`}><Button variant="secondary" icon={<ExternalLink className="size-3.5" />}>打开所在作品</Button></Link>
@@ -160,9 +187,11 @@ export default function ImagesPage() {
           </div>}>
           <img src={assetUrl(open.url)} alt={open.alt_text || ''} className="desktop-image-detail-preview max-h-[55vh] w-full rounded-lg object-contain" />
           <p className="mt-2 text-[12px] text-mist-500" data-testid="image-source">
-            来自《{open.work_title || '未命名'}》{open.account_name ? ` · ${open.account_name}` : ''}。{targetWorkId
-              ? `可以直接加入《${targetWorkTitle || '当前作品'}》，同一张图不会重复占用上传额度。`
-              : '要在别的作品里复用，先在作品编辑器里点「从图片库选择」。'}
+            来自《{open.work_title || '未命名'}》{open.account_name ? ` · ${open.account_name}` : ''}。{!targetWorkId
+              ? '要在别的作品里复用，先在作品编辑器里点「从图片库选择」。'
+              : open.work_id === targetWorkId
+                ? '这就是当前作品里的图片，无需再次加入。'
+                : `可以直接加入《${targetLabel}》，同一张图不会重复占用上传额度。`}
           </p>
           <div className="mt-4 space-y-2">
             <label htmlFor="image-alt-text" className="text-[13px] font-medium text-mist-700">替代文字</label>
