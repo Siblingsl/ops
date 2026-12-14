@@ -209,7 +209,6 @@ export default function CalendarPage() {
               <Button size="sm" variant="ghost" className="desktop-calendar-nav-button calendar-nav-btn" aria-label="下一页" icon={<ChevronRight className="size-4" />} onClick={() => shift(1)} />
             </div>
             <div className="calendar-toolbar-right flex items-center gap-2">
-              <span className="calendar-toolbar-hint show"><Info className="size-3.5" />计划日只提醒，不自动发布</span>
               <Button size="sm" variant="ghost" className="calendar-today-btn" onClick={() => setAnchor(new Date())}>{view === 'week' ? '回到本周' : '回到本月'}</Button>
               <Tabs value={view} onChange={setView} className="desktop-calendar-view-tabs calendar-view-tabs" items={[{ value: 'month', label: '月' }, { value: 'week', label: '周' }]} />
             </div>

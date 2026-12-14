@@ -96,14 +96,6 @@ html[data-presentation='ops-creative-desktop'] .desktop-calendar-page .calendar-
   gap: 8px;
 }
 
-html[data-presentation='ops-creative-desktop'] .desktop-calendar-page .calendar-toolbar-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ops-muted);
-  font-size: 12px;
-}
-
 html[data-presentation='ops-creative-desktop'] .desktop-calendar-page .calendar-today-btn {
   height: 30px;
   padding: 4px 9px;
