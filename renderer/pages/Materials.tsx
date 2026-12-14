@@ -8,7 +8,7 @@ import { AIFeedback, sendFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
 import { StarButton } from '@/components/star-button'
 import { InboxPanel } from '@/components/inbox-panel'
-import { Badge, Button, Card, cn, Empty, Field, IconButton, Input, Notice, PageHeader, PageLoading, Select, StatusBadge, Tabs, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, Empty, Field, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, StatusBadge, Tabs, Textarea } from '@/components/ui'
 import { VoiceButton } from '@/components/voice'
 import { errorMessage, get, patch, post } from '@/lib/api'
 import { relTime } from '@/lib/format'
@@ -386,7 +386,7 @@ export default function Materials() {
   const focus = params.get('focus')
   const focusRef = useRef<HTMLDivElement>(null)
   const inv = useInvalidate()
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['materials', acc?.id, scope, q, usage],
     queryFn: () => get<MaterialPreview[]>(`/materials?account_id=${acc!.id}${scope !== 'all' ? `&scope=${scope}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}${usage ? `&usage=${usage}` : ''}`),
     enabled: !!acc,
@@ -542,7 +542,7 @@ export default function Materials() {
       )}
       {desktopPresentation ? <div className="desktop-materials-layout" data-testid="desktop-materials-layout">
         <section className="desktop-material-list" data-testid="desktop-material-list" aria-label="素材列表">
-          {isLoading ? <PageLoading /> : list.length === 0 ? (
+          {error ? <div data-testid="desktop-materials-error"><PageState loading={false} error={error} onRetry={() => void refetch()} /></div> : isLoading ? <PageLoading /> : list.length === 0 ? (
             <Empty className="desktop-material-empty" icon={<Library className="size-5" />} title={q || kind || usage || tag !== null ? '没有符合条件的素材' : '素材库还是空的'}
               desc="把你的经历、观点、案例和数据存进来。"
               action={!(q || kind || usage || tag !== null) && canWrite && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button>} />

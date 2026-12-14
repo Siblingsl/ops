@@ -47,3 +47,26 @@ test('P06 素材库生产主路径与长文提炼入口', async ({ page }) => {
   await drawer.getByRole('button', { name: '存入', exact: true }).click()
   await expect(drawer.getByText('已存入', { exact: true })).toBeVisible()
 })
+
+// DV2-67：列表查询失败时必须显示错误卡与重试，不能把 500 伪装成「素材库还是空的」。
+test('P06 列表请求失败显示错误卡与重试', async ({ page }) => {
+  const account = await registerAccount(page)
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
+  await page.route('**/api/v1/materials?*', async (route) => {
+    await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: { message: '500 Internal Server Error' } }) })
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`/a/${account.id}/materials`)
+  const errorCard = page.getByTestId('desktop-materials-error')
+  await expect(errorCard).toBeVisible({ timeout: 30_000 })
+  await expect(errorCard).toContainText('加载失败')
+  await expect(errorCard).toContainText('500')
+  await expect(page.getByTestId('desktop-material-list')).not.toContainText('素材库还是空的')
+
+  await page.unroute('**/api/v1/materials?*')
+  await errorCard.getByRole('button', { name: '重试' }).click()
+  await expect(page.getByTestId('desktop-material-list')).toContainText('素材库还是空的')
+})
