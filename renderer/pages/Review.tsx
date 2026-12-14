@@ -601,10 +601,11 @@ function ReportCard({ report, accountId, canWrite, onAdopted, onUseExperiment }:
           <div>
             <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-mist-700"><Brain className="size-4" />写作层面的结论</div>
             <ul className="space-y-1.5">
-              {insights.map((t, i) => ignored.includes(i) ? null : (
-                <li key={i} className={cn('flex items-start gap-2 rounded-lg border p-2.5 text-[13.5px]', remembered.includes(i) ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
+              {insights.map((t, i) => (
+                <li key={i} className={cn('flex items-start gap-2 rounded-lg border p-2.5 text-[13.5px]',
+                  ignored.includes(i) ? 'border-dashed border-mist-200 opacity-60' : remembered.includes(i) ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
                   <span className="flex-1 leading-relaxed text-mist-700">{t}</span>
-                  {remembered.includes(i) ? <Badge tone="ink"><Check className="size-3" />已记住</Badge> : canWrite ? (
+                  {ignored.includes(i) ? <Badge>已忽略</Badge> : remembered.includes(i) ? <Badge tone="ink"><Check className="size-3" />已记住</Badge> : canWrite ? (
                     <>
                       <Button size="sm" variant="outline" loading={remembering === i} onClick={() => remember(i)}>记住</Button>
                       <Button size="sm" variant="ghost" onClick={() => ignore(i)}>忽略</Button>

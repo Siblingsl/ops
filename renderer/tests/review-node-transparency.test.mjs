@@ -39,8 +39,14 @@ test('桌面看板节点标注样式：仅非第 7 天行预留右侧按钮空�
   assert.match(css, /\.desktop-review-board-heading-mixed \{ white-space: nowrap; \}/);
 });
 
-test('指标导入：带格式错误且被强行选作品的行不得提交，预览展示采集时间', async () => {
+test('P09 已忽略结论保留淡态标签，不再直接消失', async () => {
   const review = await readSource('pages/Review.tsx');
+  assert.ok(review.includes('ignored.includes(i) ? <Badge>已忽略</Badge>'));
+  assert.ok(review.includes('ignored.includes(i) ? \'border-dashed border-mist-200 opacity-60\''));
+  assert.doesNotMatch(review, /ignored\.includes\(i\) \? null :/)
+})
+
+test('指标导入：带格式错误且被强行选作品的行不得提交，预览展示采集时间', async () => {  const review = await readSource('pages/Review.tsx');
   assert.match(review, /if \(rows\.some\(\(r\) => r\.work_id && r\.error\)\) \{/);
   assert.match(review, /toast\.error\('存在格式错误的行，请先修正或跳过后再导入'\)/);
   // 匹配结论必须是独立文本节点，CSV/复盘 E2E 仍按「已精确匹配」精确文本定位；
