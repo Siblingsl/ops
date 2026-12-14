@@ -642,6 +642,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-global" data-card="global" data-testid="admin-card-global" className="scroll-mt-[46px]">
         <CardHeader
           title="全局开关"
+          titleClassName="text-[18px]"
           action={(
             <div className="flex flex-wrap items-center justify-end gap-1.5">
               <MetaPill tone="accent">即时生效</MetaPill>
@@ -713,6 +714,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-desktop" data-card="desktop" data-testid="admin-card-desktop" className="scroll-mt-[46px]">
         <CardHeader
           title="桌面能力"
+          titleClassName="text-[18px]"
           desc="默认关闭。日常由超管开启；部署环境变量显式为 0/false 时紧急全关且不可在此顶开。"
           action={<MetaPill>默认关闭</MetaPill>}
         />
@@ -769,6 +771,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-agent" data-card="agent" data-testid="admin-card-agent" className="scroll-mt-[46px]">
         <CardHeader
           title="智能体工作台特性"
+          titleClassName="text-[18px]"
           desc={settings.data?.agent_features_env_blocked
             ? '部署已将 OPS_AGENT_WORKBENCH_FEATURES 设为紧急全关，下列开关只读。'
             : '逐项开启；目标/例行任务仍受服务端依赖降级约束。不提供一键全开。'}
@@ -820,6 +823,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-platform" data-card="platform" data-testid="admin-card-platform" className="scroll-mt-[46px]">
         <CardHeader
           title="平台同步能力"
+          titleClassName="text-[18px]"
           desc="按平台逐项开启「账号同步」与「指标刷新」。关闭总开关或平台未通过真实账号验收前，保持默认关闭；开关不代替验收。"
           action={<MetaPill>2 能力 × 2 平台</MetaPill>}
         />
@@ -872,6 +876,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-users" data-card="users" data-testid="admin-card-users" className="scroll-mt-[46px]">
         <CardHeader
           title="用户"
+          titleClassName="text-[18px]"
           desc={`共 ${users.data?.length ?? 0} 人`}
           action={(
             <div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -915,6 +920,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-workspaces" data-card="workspaces" data-testid="admin-card-workspaces" className="scroll-mt-[46px]">
         <CardHeader
           title="工作区"
+          titleClassName="text-[18px]"
           desc={`共 ${workspaces.data?.length ?? 0} 个`}
           action={(
             <div className="flex flex-wrap items-center justify-end gap-1.5">
@@ -948,6 +954,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-breakers" data-card="breakers" data-testid="admin-card-breakers" className="scroll-mt-[46px]">
         <CardHeader
           title="平台采集适配器熔断"
+          titleClassName="text-[18px]"
           desc="页面结构变化时按平台+适配器版本全局熔断，熔断期间不派发任务。恢复必须已发布更高 mapping_version 并重新实测。"
           action={<MetaPill tone={openBreakerCount > 0 ? 'danger' : 'success'}>{openBreakerCount} 熔断中</MetaPill>}
         />
@@ -987,6 +994,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-usage" data-card="usage" data-testid="admin-card-usage" className="scroll-mt-[46px]">
         <CardHeader
           title="全站 AI 用量"
+          titleClassName="text-[18px]"
           action={(
             <div className="flex items-center gap-2">
               <MetaPill>近 30 天</MetaPill>
@@ -1034,6 +1042,7 @@ export default function SettingsAdmin() {
       <Card id="admin-card-logs" data-card="logs" data-testid="admin-card-logs" className="scroll-mt-[46px]">
         <CardHeader
           title="全站操作日志"
+          titleClassName="text-[18px]"
           action={(
             <div className="flex flex-wrap items-center justify-end gap-1.5">
               <MetaPill>最近 40 条</MetaPill>

@@ -233,11 +233,11 @@ export function Card({ className, children, ...rest }: React.HTMLAttributes<HTML
   )
 }
 
-export function CardHeader({ title, desc, action, className }: { title: React.ReactNode; desc?: React.ReactNode; action?: React.ReactNode; className?: string }) {
+export function CardHeader({ title, desc, action, className, titleClassName }: { title: React.ReactNode; desc?: React.ReactNode; action?: React.ReactNode; className?: string; titleClassName?: string }) {
   return (
     <div className={cn('flex items-start justify-between gap-4 border-b border-mist-100 px-5 py-4', className)}>
       <div className="min-w-0">
-        <h3 className="text-[15px] font-semibold text-mist-900">{title}</h3>
+        <h3 className={cn('font-semibold text-mist-900', titleClassName ?? 'text-[15px]')}>{title}</h3>
         {desc && <p className="mt-0.5 text-[13px] text-mist-500">{desc}</p>}
       </div>
       {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}

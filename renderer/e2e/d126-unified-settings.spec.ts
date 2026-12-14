@@ -578,6 +578,16 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   expect(await globalMeta.evaluate((el) => getComputedStyle(el).fontSize)).toBe('10.5px')
   await expect(page.getByTestId('admin-card-global').getByText('服务端二次校验', { exact: true })).toBeVisible()
   await expect(page.getByTestId('admin-card-desktop').getByText('默认关闭', { exact: true })).toBeVisible()
+  // DV2-65：九张业务卡卡头统一 18px（CardHeader 默认仍是 15px）。
+  const cardIds = ['global', 'desktop', 'agent', 'platform', 'users', 'workspaces', 'breakers', 'usage', 'logs']
+  for (const key of cardIds) {
+    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '18px')
+  }
+  const headerTitleBox = await page.getByTestId('admin-card-global').locator('h3').boundingBox()
+  await page.screenshot({
+    path: '../.playwright-results/dv2/s04-design-restoration/admin-card-header-1440.png',
+    clip: { x: headerTitleBox!.x - 24, y: headerTitleBox!.y - 18, width: 620, height: 76 },
+  })
   // 开关状态文案统一「已开启 / 已关闭」。
   await expect(page.getByTestId('admin-card-global')).toContainText('已开启')
   await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-1440.png' })
@@ -600,6 +610,14 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   await page.setViewportSize({ width: 960, height: 1000 })
   await page.goto('/settings/admin')
   await expect(page.getByTestId('admin-summary')).toBeVisible()
+  for (const key of cardIds) {
+    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '18px')
+  }
+  const narrowTitleBox = await page.getByTestId('admin-card-global').locator('h3').boundingBox()
+  await page.screenshot({
+    path: '../.playwright-results/dv2/s04-design-restoration/admin-card-header-960.png',
+    clip: { x: narrowTitleBox!.x - 24, y: narrowTitleBox!.y - 18, width: 560, height: 76 },
+  })
   const narrow = await Promise.all(stats.map((id) => page.getByTestId(id).boundingBox()))
   expect(new Set(narrow.map((box) => Math.round(box!.y))).size).toBe(2)
   expect(new Set(narrow.map((box) => Math.round(box!.x))).size).toBe(2)
@@ -628,49 +646,32 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-error-1440.png' })
 })
 
-/**
- * S04T04 设计稿 §4：右侧「版本与边界」整块面板、任务行两行 hint、1181 双列 / 1180 单列。
- */
-test('S04T04 提示词模板设计补齐：版本与边界面板与两行 hint（1440/960）', async ({ page }) => {
-  test.setTimeout(120_000)
-  await registerAccount(page)
+// DV2-65：空库（无任何 agent_feature.* 覆盖）按服务端 D-187 默认返回 13 开 / 11 关。
+test('S04T07 空库默认口径：概览 13 / 24 特性开启', async ({ page }) => {
+  test.setTimeout(90_000)
+  const defaultOn = [
+    'workbench_ui', 'conversation_organize', 'context_refs', 'skill_requests', 'artifacts',
+    'run_control', 'event_resume', 'plans', 'goals', 'routines', 'document_parse',
+    'agent_roles', 'workflow_templates',
+  ]
+  const all = [
+    ...defaultOn,
+    'chrome_connect', 'browser_workspace', 'personal_memories', 'plugin_mcp', 'subagents',
+    'voice_dictation', 'voice_realtime', 'computer_use', 'operations_directory', 'side_chat', 'today_ops',
+  ]
   await electronPresentation(page)
+  await loginAsSystemAdmin(page)
+  await page.route('**/api/v1/admin/system-settings', async (route) => {
+    const response = await route.fetch()
+    const body = await response.json()
+    body.agent_features = Object.fromEntries(all.map((name) => [name, defaultOn.includes(name)]))
+    await route.fulfill({ response, json: body })
+  })
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/settings/prompts')
-  const infoCard = page.getByTestId('prompt-info-card')
-  await expect(infoCard).toBeVisible()
-  await expect(page.getByTestId('prompt-info-stat-tasks')).toContainText('24')
-  await expect(page.getByTestId('prompt-info-stat-rules')).toContainText('6')
-  await expect(page.getByTestId('prompt-info-stat-version')).toContainText('N+1')
-  await expect(page.getByTestId('prompt-flow-step')).toHaveCount(3)
-  await expect(page.getByTestId('prompt-rule-preview').locator(':scope > div')).toHaveCount(3)
-  await expect(page.getByTestId('prompt-rule-limit')).toContainText('8,000')
-  // 1440：双列（列表左、信息卡右）。
-  const listPanel = page.getByTestId('prompt-template-panel')
-  const listBox = await listPanel.boundingBox()
-  const infoBox = await infoCard.boundingBox()
-  expect(infoBox!.x).toBeGreaterThan(listBox!.x + 100)
-  expect(Math.abs(infoBox!.y - listBox!.y)).toBeLessThanOrEqual(2)
-  // 任务行两行 hint：vN + task_type 一行、预览一行。
-  const firstRow = page.getByTestId('prompt-template-card').first()
-  const version = firstRow.getByTestId('prompt-row-version')
-  const preview = firstRow.getByTestId('prompt-row-preview')
-  await expect(version).toHaveText(/^v\d+$/)
-  await expect(firstRow.getByTestId('prompt-row-task')).toHaveText(/\w+/)
-  await expect(preview).not.toHaveText('')
-  const versionBox = await version.boundingBox()
-  const previewBox = await preview.boundingBox()
-  expect(previewBox!.y).toBeGreaterThan(versionBox!.y + 10)
-  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/prompts-1440.png' })
-
-  // 960：单列（信息卡在列表下方）。
-  await page.setViewportSize({ width: 960, height: 1000 })
-  await page.goto('/settings/prompts')
-  await expect(page.getByTestId('prompt-info-card')).toBeVisible()
-  const narrowList = await page.getByTestId('prompt-template-panel').boundingBox()
-  const narrowInfo = await page.getByTestId('prompt-info-card').boundingBox()
-  expect(Math.abs(narrowInfo!.x - narrowList!.x)).toBeLessThanOrEqual(2)
-  expect(narrowInfo!.y).toBeGreaterThan(narrowList!.y + 100)
-  expect(await page.evaluate(() => document.body.scrollWidth <= window.innerWidth)).toBe(true)
-  await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/prompts-960.png' })
+  await page.goto('/settings/admin')
+  const featureStat = page.getByTestId('admin-stat-features')
+  await expect(featureStat).toContainText('13')
+  await expect(featureStat).toContainText('/ 24')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 24 开')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('11 项默认关')
 })

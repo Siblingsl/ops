@@ -39,7 +39,36 @@ func TestAW01BootstrapFeatureSwitchesDefaultTiering(t *testing.T) {
 	if onCount != 13 {
 		t.Errorf("default-enabled features = %d, want A 档 13（REF41 D-209 增 agent_roles/workflow_templates）", onCount)
 	}
-
+	// DV2-65：空库（无 agent_feature.* 覆盖）超管概览必须拿到同一份 13 / 24 口径。
+	// 接口要求超管身份，测试内临时提升，结束后恢复。
+	ctx := context.Background()
+	var uid string
+	if err := env.srv.db.QueryRow(ctx, `SELECT id::text FROM app_user WHERE username=$1`,
+		env.me(t).Username).Scan(&uid); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.srv.db.Exec(ctx, `UPDATE app_user SET is_system_admin=true WHERE id=$1`, uid); err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		_, _ = env.srv.db.Exec(ctx, `UPDATE app_user SET is_system_admin=false WHERE id=$1`, uid)
+	}()
+	var adminSettings struct {
+		AgentFeatures map[string]bool `json:"agent_features"`
+	}
+	env.mustJSON(t, http.MethodGet, "/api/v1/admin/system-settings", nil, &adminSettings)
+	if len(adminSettings.AgentFeatures) != len(want) {
+		t.Fatalf("admin agent_features = %d, want %d", len(adminSettings.AgentFeatures), len(want))
+	}
+	adminOn := 0
+	for _, name := range want {
+		if adminSettings.AgentFeatures[name] {
+			adminOn++
+		}
+	}
+	if adminOn != 13 {
+		t.Errorf("admin default-enabled features = %d, want 13 / 24", adminOn)
+	}
 	t.Setenv("OPS_AGENT_WORKBENCH_FEATURES", "workbench_ui, conversation_organize, unknown_feature")
 	env.mustJSON(t, http.MethodGet, "/api/v1/agent/bootstrap", nil, &body)
 	if len(body.Features) != len(want) || !body.Features["workbench_ui"] || !body.Features["conversation_organize"] {

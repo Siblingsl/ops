@@ -58,6 +58,11 @@ test('S04T07 管理页设计结构：概览四卡、九锚点页内定位、失�
   // 整页错误不再提前返回 PageState，改为概览 — + 区块内重试。
   assert.doesNotMatch(src, /if \(coreError\) return <PageState/)
   assert.match(src, /<SectionError title="系统设置读取失败"/)
+  // DV2-65：九张卡卡头显式 18px，共享 CardHeader 默认仍 15px，其他设置页不受影响。
+  assert.equal((src.match(/titleClassName="text-\[18px\]"/g) ?? []).length, 9)
+  const ui = read('../components/ui.tsx')
+  assert.match(ui, /titleClassName\?: string/)
+  assert.match(ui, /titleClassName \?\? 'text-\[15px\]'/)
 })
 
 test('S04T06 回收站恢复/彻底删除在请求中禁用，避免双击重复提交', () => {

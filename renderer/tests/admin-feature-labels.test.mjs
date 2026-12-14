@@ -14,6 +14,13 @@ function serverFeatureNames() {
   return [...block[1].matchAll(/"([a-z_]+)"/g)].map((m) => m[1])
 }
 
+function serverDefaultOnNames() {
+  const src = read('../../server/internal/app/agent_workbench.go')
+  const block = src.match(/var agentFeatureDefaultOn = map\[string\]bool\{([\s\S]*?)\n\}/)
+  assert.ok(block, '未找到 agentFeatureDefaultOn 声明（服务端默认值格式变化，请同步本守卫）')
+  return [...block[1].matchAll(/"([a-z_]+)": true/g)].map((m) => m[1])
+}
+
 function typeFeatureNames() {
   // 6.3 批2：类型定义下沉到仓库根 shared/types.ts，两端 lib/types.ts 仅 re-export。
   const src = read('../../shared/types.ts')
@@ -54,4 +61,13 @@ test('AI27: 特性开关保持逐项开启，不提供一键全开', () => {
   // 逐项提交的调用点在文件后段（渲染区），需对整份源码检查。
   assert.ok(!/enableAll|enable_all|toggleAll|setAllFeatures|bulkEnable/.test(src), '不得新增批量开启入口（D-117）')
   assert.match(src, /saveAgentFeature\(item\.name, v\)/, '每项开关应逐项提交 name/enabled')
+})
+
+test('DV2-65: 空库默认口径固定为 13 开 / 11 关（概览 13 / 24）', () => {
+  const all = serverFeatureNames()
+  const on = serverDefaultOnNames()
+  assert.equal(all.length, 24, `工作台特性总数应为 24，当前 ${all.length}`)
+  assert.equal(on.length, 13, `默认开启应为 13，当前 ${on.length}`)
+  assert.equal(new Set(on).size, on.length, '默认开启名单存在重复项')
+  assert.deepEqual(on.filter((name) => !all.includes(name)), [], '默认开启名单含未登记特性')
 })
