@@ -72,6 +72,8 @@ const desktopOnly = [
   'cx13-account-timezone-desktop.spec.ts',
   'cx13-standards.spec.ts',
   'p10-profile-tab-states.spec.ts',
+  's02-ai-models.spec.ts',
+  's03-writing-style.spec.ts',
   's04-usage-report.spec.ts',
   's04-data-export.spec.ts',
   's04-hot-sources.spec.ts',
