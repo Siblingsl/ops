@@ -119,6 +119,8 @@ const desktopOnly = [
   // DV2-46 主窗线 P06/P07/P09/P11 生产状态与字段闭环。
   'p06-materials-production.spec.ts',
   'p07-p11-p09-production-states.spec.ts',
+  // DV2-81：AUDIT 附录 D 四页专项（W03 / W05 / W06 / P12）。
+  'w03-w05-w06-p12-work-surfaces.spec.ts',
 ]
 
 const sharedScenarios = [
