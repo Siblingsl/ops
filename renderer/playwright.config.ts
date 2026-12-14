@@ -101,6 +101,7 @@ const desktopOnly = [
   'platform-sync-echo.spec.ts',
   'd126-unified-settings.spec.ts',
   'd126-settings-electron.spec.ts',
+  's04-tool-catalog.spec.ts',
   'g8-system-electron.spec.ts',
   'd131-platform-login-entry.spec.ts',
   'd132-current-account-settings.spec.ts',

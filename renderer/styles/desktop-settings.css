@@ -148,7 +148,8 @@
 .desktop-settings-heading .desktop-settings-tools-entry svg { width: 13px; height: 13px; }
 .desktop-tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* S04 §4：工具目录按 3 列网格；1440 下 8 卡全部可见，窄视口降 2/1 列。 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   align-items: stretch;
 }
@@ -187,7 +188,10 @@
 }
 .desktop-retained-card:hover { border-color: var(--ops-accent); background: var(--ops-surface); }
 .desktop-retained-card:focus-visible { outline: 2px solid var(--ops-accent); outline-offset: 2px; }
-@container desktop-settings (max-width: 640px) {
+@media (max-width: 1180px) {
+  .desktop-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
   .desktop-tool-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
