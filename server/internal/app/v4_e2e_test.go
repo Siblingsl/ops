@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 type strategyView struct {
@@ -210,10 +212,18 @@ func TestE2E17OutlinePlan(t *testing.T) {
 	if !plan.HasStrategy || len(plan.Slots) < 21 || len(plan.Slots) > 28 {
 		t.Fatalf("daily cadence should give one slot per remaining day: %d", len(plan.Slots))
 	}
+	// D-232 §4.6：槽位按 cadence.format 首选 + 偏好 + 平台 available 形态轮转，允许多形态混合。
+	mixed := false
 	for _, sl := range plan.Slots {
-		if sl.Date < plan.Today || sl.Status != "empty" || sl.Pillar == "" || sl.Format != "image_note" {
+		if sl.Date < plan.Today || sl.Status != "empty" || sl.Pillar == "" || !platformfmt.Valid("xhs", sl.Format) {
 			t.Fatalf("slot: %+v", sl)
 		}
+		if sl.Format != "image_note" {
+			mixed = true
+		}
+	}
+	if !mixed {
+		t.Fatal("D-232 槽位应按平台 available 形态轮转混合，实际全部为 image_note")
 	}
 	var topicsBefore []Topic
 	env.mustJSON(t, "GET", acc+"/topics", nil, &topicsBefore)

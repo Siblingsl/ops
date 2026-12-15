@@ -66,7 +66,12 @@ func TestToutiaoAccountRolesIsolationAndDisableRestore(t *testing.T) {
 			t.Fatal("work type PATCH accepted")
 		}
 	}
-	env.expectErr(t, "PATCH", path, map[string]string{"platform": "xhs"}, "validation_failed")
+	// D-232 §4.3：PATCH 传 platform 被忽略（不支持跨平台迁移），账号平台保持不变。
+	var same Account
+	env.mustJSON(t, "PATCH", path, map[string]string{"platform": "xhs"}, &same)
+	if same.Platform != "toutiao" {
+		t.Fatalf("PATCH platform should be ignored, got %s", same.Platform)
+	}
 }
 
 func TestToutiaoCreationFallbackAndExistingSourceSnapshots(t *testing.T) {

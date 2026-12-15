@@ -388,13 +388,11 @@ func TestToutiaoDefaultFormatChangeOnlyAffectsNewWorks(t *testing.T) {
 	if first.ContentFormat != "long_article" {
 		t.Fatalf("first work format = %s, want long_article", first.ContentFormat)
 	}
-	env.expectErr(t, "PATCH", accountPath, map[string]string{"content_format": "micro_post"}, "confirm_required")
-	var changed struct {
-		Account Account `json:"account"`
-	}
+	// D-232 §4.3：修改默认形态无确认门，响应为裸 Account（旧 confirm_type_change 字段接受并忽略）。
+	var changed Account
 	env.mustJSON(t, "PATCH", accountPath, map[string]any{"content_format": "micro_post", "confirm_type_change": true}, &changed)
-	if changed.Account.ContentFormat != "micro_post" {
-		t.Fatalf("new account default = %s, want micro_post", changed.Account.ContentFormat)
+	if changed.ContentFormat != "micro_post" {
+		t.Fatalf("new account default = %s, want micro_post", changed.ContentFormat)
 	}
 
 	var old Work

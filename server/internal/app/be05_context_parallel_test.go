@@ -67,10 +67,20 @@ func TestBE05BuildContextGoldenBytes(t *testing.T) {
 	if !containsAll(pack1.System, "BE-05 黄金偏好") {
 		t.Fatal("黄金夹具未包含已确认写作偏好——夹具失效")
 	}
-	// 槽序锁定：rules → profile → strategy（若查到）→ memories → …。
+	// 槽序锁定（D-232 §4.9 七段）：rules → platform（平台与形态）→ profile → … → work_brief（当前作品/适用场景）。
 	order := slotOrderOf(pack1)
-	if len(order) < 2 || order[0] != "rules" || order[1] != "profile" {
+	if len(order) < 4 || order[0] != "rules" || order[1] != "platform" || order[2] != "profile" {
 		t.Fatalf("黄金槽序异常：%v", order)
+	}
+	workBriefIdx := -1
+	for i, name := range order {
+		if name == "work_brief" {
+			workBriefIdx = i
+			break
+		}
+	}
+	if workBriefIdx <= 2 {
+		t.Fatalf("work_brief 应位于 profile 之后：%v", order)
 	}
 	t.Logf("BE-05 黄金快照：system %d 字节，槽序 %v", len(pack1.System), order)
 }
