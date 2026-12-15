@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { Badge, Button, Card, CardHeader, cn, Empty, Field, PageHeader, PageLoading, PageState, Tabs, Textarea } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
-import { errorMessage, get, put } from '@/lib/api'
+import { ApiError, errorMessage, get, put } from '@/lib/api'
 import { runeLen } from '@/lib/format'
 import { PromptEval } from './Quality'
 
@@ -111,16 +111,25 @@ export default function Prompts() {
     setEditing(t)
     setText(t.content)
   }
+  // 保存带 base_version 走服务端 CAS（DV2-93）：版本已被他人推进时返回 409，
+  // 刷新列表但保留正在编辑的正文，用户可确认后再保存。
   const save = async () => {
     if (!editing) return
     setBusy(true)
     try {
-      await put(`/prompt-templates/${editing.task_type}`, { content: text })
+      await put(`/prompt-templates/${editing.task_type}`, { content: text, base_version: editing.version })
       toast.success('已保存新版本（系统规则不可改）')
       setEditing(null)
       refetch()
     } catch (e) {
-      toast.error(errorMessage(e))
+      if (e instanceof ApiError && e.code === 'version_conflict') {
+        toast.error('模板已被他人更新，请刷新后重试')
+        const fresh = await refetch()
+        const latest = fresh.data?.find((t) => t.task_type === editing.task_type)
+        if (latest) setEditing(latest)
+      } else {
+        toast.error(errorMessage(e))
+      }
     } finally {
       setBusy(false)
     }

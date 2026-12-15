@@ -489,6 +489,9 @@ func (s *Server) putPromptTemplate(w http.ResponseWriter, r *http.Request) error
 	}
 	var in struct {
 		Content string `json:"content"`
+		// BaseVersion 是客户端打开编辑器时看到的版本；提供时按 CAS 追加，
+		// 不提供则保持旧调用方的追加语义（DV2-93）。
+		BaseVersion *int `json:"base_version"`
 	}
 	if err := decode(r, &in); err != nil {
 		return err
@@ -501,17 +504,45 @@ func (s *Server) putPromptTemplate(w http.ResponseWriter, r *http.Request) error
 		return validation("只能编辑任务指令部分，且不超过 8000 字")
 	}
 	ws := ident(r.Context()).WorkspaceID
-	var ver int
-	_ = s.db.QueryRow(r.Context(), `SELECT coalesce(max(version),0)+1 FROM prompt_template WHERE workspace_id=$1 AND task_type=$2`, ws, task).Scan(&ver)
+	var cur int
+	if err := s.db.QueryRow(r.Context(), `SELECT coalesce(max(version),0) FROM prompt_template WHERE workspace_id=$1 AND task_type=$2`, ws, task).Scan(&cur); err != nil {
+		return err
+	}
+	ver := cur + 1
+	if in.BaseVersion != nil {
+		base := *in.BaseVersion
+		if base < 1 {
+			return validation("base_version 无效")
+		}
+		// 未落库时列表可能展示内置默认 v1，也可能展示历史全局模板 vN；
+		// base=1 仍写 v1（沿用历史首次保存语义），base>1 写 base+1，避免版本号回落。
+		if cur == 0 {
+			if base == 1 {
+				ver = 1
+			} else {
+				ver = base + 1
+			}
+		} else {
+			if base != cur {
+				return apiErr(http.StatusConflict, "version_conflict", "模板已被他人更新，请刷新后重试")
+			}
+			ver = cur + 1
+		}
+	}
 	if ver < 1 {
 		ver = 1
 	}
-	_, err := s.db.Exec(r.Context(), `INSERT INTO prompt_template (workspace_id, task_type, version, content, active, label, updated_at)
-		VALUES ($1,$2,$3,$4,true,$5,now())`, ws, task, ver, in.Content, def.Label)
+	tag, err := s.db.Exec(r.Context(), `INSERT INTO prompt_template (workspace_id, task_type, version, content, active, label, updated_at)
+		VALUES ($1,$2,$3,$4,true,$5,now()) ON CONFLICT DO NOTHING`, ws, task, ver, in.Content, def.Label)
 	if err != nil {
 		return err
 	}
-	s.audit(r.Context(), "prompt_template_update", "prompt_template", task, "ok", map[string]any{"version": ver})
+	if tag.RowsAffected() == 0 {
+		// 唯一索引 (workspace_id, task_type, version) 兜住并发追加：两个请求同时拿到同一 base，
+		// 后写入者不覆盖已有版本，直接按版本冲突返回。
+		return apiErr(http.StatusConflict, "version_conflict", "模板已被他人更新，请刷新后重试")
+	}
+	s.audit(r.Context(), "prompt_template_update", "prompt_template", task, "ok", map[string]any{"version": ver, "base_version": in.BaseVersion})
 	return ok(w, PromptTemplate{TaskType: task, Label: def.Label, Version: ver, Content: in.Content, Active: true, UpdatedAt: s.now()})
 }
 
