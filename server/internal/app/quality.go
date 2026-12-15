@@ -435,11 +435,15 @@ func (s *Server) listEvalRuns(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *Server) patchEvalRun(w http.ResponseWriter, r *http.Request) error {
+	ctx := r.Context()
+	// DV2-91：结论保存与同页保存/删除用例一致，仅工作区所有者可写。
+	if err := s.requireOwner(ctx); err != nil {
+		return err
+	}
 	id, err := pathID(r, "id")
 	if err != nil {
 		return err
 	}
-	ctx := r.Context()
 	var in struct {
 		Verdict string `json:"verdict"`
 	}

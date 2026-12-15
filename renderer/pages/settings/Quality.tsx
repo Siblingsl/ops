@@ -308,6 +308,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
     }
   }
   const verdict = async (r: EvalRun, v: NonNullable<EvalRun['verdict']>) => {
+    if (!owner) return
     await patch(`/prompt-eval/runs/${r.id}`, { verdict: v }).catch((e) => toast.error(errorMessage(e)))
     void runs.refetch()
   }
@@ -370,7 +371,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
               </Field>
               <div className="mt-3 flex justify-end"><Button variant="primary" icon={<FlaskConical className="size-4" />} loading={busy} disabled={!tplB.trim()} onClick={run}>新旧各跑一次</Button></div>
             </Card>
-          ) : <p className="text-[12.5px] text-mist-500">新旧对比跑批由所有者执行；你仍可查看历史对比结果。</p>}
+          ) : <p data-testid="quality-verdict-readonly" className="text-[12.5px] text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：新旧对比跑批与结论标记由所有者执行；你仍可查看历史对比结果。</p>}
           {runs.isPending ? <p className="py-4 text-center text-[12.5px] text-mist-400">正在读取历史对比…</p>
             : runs.isError ? <div role="alert" data-testid="prompt-eval-runs-error" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-100 bg-red-50/60 px-3 py-2 text-[12.5px] text-red-600">
                 <span>{errorMessage(runs.error)}</span>
@@ -381,11 +382,13 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             <Card key={r.id} className="min-w-0 p-4">
               <div className="mb-2 flex items-center justify-between text-[12px] text-mist-500">
                 <span>{relTime(r.created_at)} · A=v{r.template_version_a}，B=候选</span>
-                <div className="flex gap-1">
-                  {([['a_better', 'A 更好'], ['same', '差不多'], ['b_better', 'B 更好']] as const).map(([v, l]) => (
-                    <Button key={v} size="sm" variant={r.verdict === v ? 'primary' : 'ghost'} onClick={() => verdict(r, v)}>{l}</Button>
-                  ))}
-                </div>
+                {owner && (
+                  <div data-testid="quality-verdict-actions" className="flex gap-1">
+                    {([['a_better', 'A 更好'], ['same', '差不多'], ['b_better', 'B 更好']] as const).map(([v, l]) => (
+                      <Button key={v} size="sm" variant={r.verdict === v ? 'primary' : 'ghost'} onClick={() => verdict(r, v)}>{l}</Button>
+                    ))}
+                  </div>
+                )}
               </div>
               <div className="grid gap-3 lg:grid-cols-2">
                 {[['A（当前）', r.output_a], ['B（候选）', r.output_b]].map(([t, o]) => (

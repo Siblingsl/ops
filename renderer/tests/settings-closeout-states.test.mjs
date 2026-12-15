@@ -138,3 +138,12 @@ test('S04T04 模板页错误/空态可恢复，保存用例有 in-flight 锁', (
   assert.match(quality, /prompt-eval-cases-loading/)
   assert.match(quality, /prompt-eval-cases-empty/)
 })
+
+test('DV2-91 S04T02 verdict 入口仅 owner，非 owner 显示只读说明', () => {
+  const src = read('../pages/settings/Quality.tsx')
+  // 保存函数本身也挡住非 owner，避免只藏按钮仍可被事件调用。
+  assert.match(src, /if \(!owner\) return/)
+  assert.match(src, /\{owner && \(\s*<div data-testid="quality-verdict-actions"/)
+  assert.match(src, /data-testid="quality-verdict-readonly"/)
+  assert.match(src, /新旧对比跑批与结论标记由所有者执行/)
+})
