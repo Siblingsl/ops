@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm, Dialog, Drawer } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, cn, Empty, Field, HumanGate, IconButton, Input, PageHeader, PageLoading, PageState, Select, StatusBadge, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, HumanGate, IconButton, Input, PageHeader, PageLoading, PageState, platformFormatDefs, platformFormatLabel, Select, StatusBadge, Textarea } from '@/components/ui'
 import { aiError } from '@/lib/ai-error'
 import { del, errorMessage, get, patch, post, rawRequest } from '@/lib/api'
 import { waitJob } from '@/lib/v3'
@@ -92,7 +92,6 @@ const metricDisplay = (metric: Metric | null | undefined, key: MetricKey) => key
   ? (metric?.impressions_exact ? formatInt64(metric.impressions_exact) : num(metric?.impressions))
   : num(metric?.[key])
 
-const contentFormatName = (format: string) => format === 'micro_post' ? '微头条' : format === 'long_article' ? '文章' : format
 type BoardSortKey = MetricKey | 'ctr'
 
 // 口径提示（20 文档 §9.1）：单位未知的读数不能与人数/次数相加，界面必须说明而不是当成 0。
@@ -202,14 +201,14 @@ function ImportMetrics({ accountId, platform, works, onDone }: { accountId: stri
                   <div className="text-xs text-mist-400">
                     {r.error ? <span className="text-danger">{r.error}</span> : <span>{r.match_type === 'exact' ? '已精确匹配'
                       : r.match_type === 'fuzzy' ? `模糊匹配 ${Math.round((r.similarity ?? 0) * 100)}%，请确认` : '未匹配，请选择作品或跳过'}</span>}
-                    {r.content_format && <span>{` · ${contentFormatName(r.content_format)}`}</span>}
+                    {r.content_format && <span>{` · ${platformFormatLabel(platform, r.content_format)}`}</span>}
                     {r.published_at && <span>{` · ${r.published_at}`}</span>}
                     {!r.error && r.captured_at && <span>{` · 采集 ${r.captured_at}`}</span>}
                   </div>
                 </div>
                 <Select value={r.work_id ?? ''} onChange={(e) => setRows((list) => list.map((x, j) => j === i ? { ...x, work_id: e.target.value || null, matched: !!e.target.value } : x))}>
                   <option value="">跳过此行</option>
-                  {works.map((w) => <option key={w.id} value={w.id}>{w.title || '未命名'}{platform === 'toutiao' ? ` · ${contentFormatName(w.content_format)}` : ''} · {w.published_at ? fmtTime(w.published_at) : '发布时间未知'} · {w.id.slice(0, 8)}</option>)}
+                  {works.map((w) => <option key={w.id} value={w.id}>{w.title || '未命名'}{w.content_format ? ` · ${platformFormatLabel(platform, w.content_format)}` : ''} · {w.published_at ? fmtTime(w.published_at) : '发布时间未知'} · {w.id.slice(0, 8)}</option>)}
                 </Select>
               </div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-mist-500">
@@ -468,7 +467,7 @@ function UnmatchedCard({ accountId, works, onDone }: { accountId: string; works:
 
 type ReviewExperimentProposal = NonNullable<ReviewReport['content']['analysis_v2']>['experiments'][number]
 
-function ReportCard({ report, accountId, canWrite, onAdopted, onUseExperiment }: { report: ReviewReport; accountId: string; canWrite: boolean; onAdopted: () => void; onUseExperiment: (proposal: ReviewExperimentProposal) => void }) {
+function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExperiment }: { report: ReviewReport; accountId: string; platform: Platform; canWrite: boolean; onAdopted: () => void; onUseExperiment: (proposal: ReviewExperimentProposal) => void }) {
   const [busy, setBusy] = useState<number | null>(null)
   const [remembering, setRemembering] = useState<number | null>(null)
   const [remembered, setRemembered] = useState<number[]>(report.remembered ?? [])
@@ -527,7 +526,7 @@ function ReportCard({ report, accountId, canWrite, onAdopted, onUseExperiment }:
   }
   return (
     <Card data-testid={`cx-review-report-${report.id}`}>
-      <CardHeader title={`${report.origin === 'weekly_draft' ? '每周复盘草稿' : '复盘报告'}${report.content.content_format ? ` · ${contentFormatName(report.content.content_format)}` : ''} · ${fmtTime(report.created_at)}`}
+      <CardHeader title={`${report.origin === 'weekly_draft' ? '每周复盘草稿' : '复盘报告'}${report.content.content_format ? ` · ${platformFormatLabel(platform, report.content.content_format)}` : ''} · ${fmtTime(report.created_at)}`}
         desc={report.origin === 'weekly_draft'
           ? `后台按第 7 天数据自动生成，覆盖 ${report.work_ids.length} 篇作品；建议要你逐条采纳，不采纳不影响任何东西`
           : `覆盖 ${report.work_ids.length} 篇作品`}
@@ -651,7 +650,7 @@ export default function Review() {
   const acc = useCurrentAccount()
   const canWrite = useCanWrite()
   const [params, setParams] = useSearchParams()
-  const [toutiaoFormat, setToutiaoFormat] = useState('long_article')
+  const [boardFormat, setBoardFormat] = useState('')
   const [selected, setSelected] = useState<string[]>([])
   const [boardSort, setBoardSort] = useState<BoardSortKey | ''>('')
   const [boardSortOrder, setBoardSortOrder] = useState<'asc' | 'desc'>('desc')
@@ -662,10 +661,6 @@ export default function Review() {
   const [analysisV2, setAnalysisV2] = useState(true)
   const [experimentProposal, setExperimentProposal] = useState<ReviewExperimentProposal | null>(null)
   const inv = useInvalidate()
-  useEffect(() => {
-    if (acc?.platform === 'toutiao') setToutiaoFormat(acc.content_format)
-  }, [acc?.id])
-  const boardFormat = acc?.platform === 'toutiao' ? toutiaoFormat : ''
   const board = useQuery({ queryKey: ['board', acc?.id, boardFormat, boardSort, boardSortOrder], queryFn: () => {
     const query = new URLSearchParams()
     if (boardFormat) query.set('content_format', boardFormat)
@@ -733,7 +728,7 @@ export default function Review() {
   const runReview = async () => {
     setRunning(true)
     try {
-      const { job_id } = await post<{ job_id: string }>(`/accounts/${acc.id}/reviews`, { ...(selected.length ? { work_ids: selected } : { recent: Number(recent) }), ...(acc.platform === 'toutiao' ? { content_format: toutiaoFormat } : {}), ...(analysisV2 ? { analysis_version: 2 } : {}), background: true })
+      const { job_id } = await post<{ job_id: string }>(`/accounts/${acc.id}/reviews`, { ...(selected.length ? { work_ids: selected } : { recent: Number(recent) }), ...(boardFormat ? { content_format: boardFormat } : {}), ...(analysisV2 ? { analysis_version: 2 } : {}), background: true })
       toast.message('AI 正在复盘，可以先去做别的，完成后会通知你')
       await waitJob(job_id)
       void reports.refetch()
@@ -813,10 +808,10 @@ export default function Review() {
           <ScreenshotImport accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']); inv(['data-preferences', acc.id]) }} />
           {canWrite && <ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} />}
         </>} />}
-        {acc.platform === 'toutiao' && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
-          <div><div className="text-[13px] font-medium text-mist-700">复盘形态</div><div className="text-xs text-mist-400">文章与微头条分开比较和取样</div></div>
-          <Select aria-label="复盘内容形态" className="w-40" value={toutiaoFormat} onChange={(e) => { setToutiaoFormat(e.target.value); setSelected([]) }}>
-            <option value="long_article">文章</option><option value="micro_post">微头条</option>
+        {platformFormatDefs(acc.platform).length > 1 && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
+          <div><div className="text-[13px] font-medium text-mist-700">复盘形态</div><div className="text-xs text-mist-400">按形态分开比较和取样</div></div>
+          <Select aria-label="复盘内容形态" className="w-40" value={boardFormat} onChange={(e) => { setBoardFormat(e.target.value); setSelected([]) }}>
+            <option value="">全部形态</option>{platformFormatDefs(acc.platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(acc.platform, f.key)}</option>)}
           </Select>
         </div>}
         {rows.length === 0 ? (
@@ -906,7 +901,7 @@ export default function Review() {
         </Card>
       </div>}
       <div className="mt-6 [&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px]"><ConversionCard accountId={acc.id} /></div>
-      <ReviewCX21 accountId={acc.id} platform={acc.platform} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : acc.content_format} works={rows}
+      <ReviewCX21 accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} works={rows}
         proposal={experimentProposal} onProposalUsed={() => setExperimentProposal(null)} />
 
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-advanced" className="grid gap-6 lg:grid-cols-[340px_1fr] 2xl:grid-cols-[380px_1fr] scroll-mt-24">
@@ -928,17 +923,17 @@ export default function Review() {
           {desktopPresentation && canWrite && <div className="desktop-review-import-actions"><ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} /></div>}
         </Card>
         <div id="desktop-review-report-list" className="space-y-4 scroll-mt-24">
-          {reports.data?.length ? reports.data.map((r) => <ReportCard key={r.id} report={r} accountId={acc.id} canWrite={canWrite} onAdopted={() => { reports.refetch(); inv(['topics', acc.id]) }} onUseExperiment={setExperimentProposal} />)
+          {reports.data?.length ? reports.data.map((r) => <ReportCard key={r.id} report={r} accountId={acc.id} platform={acc.platform} canWrite={canWrite} onAdopted={() => { reports.refetch(); inv(['topics', acc.id]) }} onUseExperiment={setExperimentProposal} />)
             : <Card><Empty icon={<Lightbulb className="size-5" />} title="还没有复盘报告" desc="录入几篇作品的数据后，生成第一份复盘报告。"
               action={<Button variant="primary" icon={<Sparkles className="size-4" />} loading={running} onClick={runReview}>生成复盘报告</Button>} /></Card>}
         </div>
       </div>}
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-followers" className="mt-6 space-y-6 scroll-mt-24">
         <FollowersCard accountId={acc.id} platform={acc.platform} canManage={canWrite} />
-        <div className="[&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px] [&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-[9.5px] [&_th]:p-[6px] [&_td]:p-[6px]"><DailyStatsCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} /></div>
-        <div id="desktop-review-insights" className="scroll-mt-24"><AttributionCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} /></div>
+        <div className="[&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px] [&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-[9.5px] [&_th]:p-[6px] [&_td]:p-[6px]"><DailyStatsCard accountId={acc.id} contentFormat={boardFormat || undefined} /></div>
+        <div id="desktop-review-insights" className="scroll-mt-24"><AttributionCard accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} /></div>
         <div className="grid gap-[13px] min-[1101px]:grid-cols-2">
-          <TopWorksCard accountId={acc.id} contentFormat={acc.platform === 'toutiao' ? toutiaoFormat : undefined} />
+          <TopWorksCard accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} />
           <div id="digests" className={cn('rounded-xl transition', params.get('tab') === 'digest' && 'ring-2 ring-ink-300')}>
             <DigestsCard accountId={acc.id} />
           </div>

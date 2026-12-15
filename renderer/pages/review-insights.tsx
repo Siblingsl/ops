@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
 import { AIFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
-import { Badge, Button, Card, CardHeader, Empty, Field, Input, Notice, Skeleton } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, Field, Input, Notice, platformFormatLabel, Skeleton } from '@/components/ui'
 import { errorMessage, get, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
 
@@ -43,7 +43,7 @@ const preferenceApplicability: Record<DataPreferenceView['applicability'], { lab
 }
 
 /** Attribution groups the account's own data by simple features (EX-J-02); no prediction numbers. */
-export function AttributionCard({ accountId, contentFormat }: { accountId: string; contentFormat?: string }) {
+export function AttributionCard({ accountId, platform, contentFormat }: { accountId: string; platform: string; contentFormat?: string }) {
   const [data, setData] = useState<AttrResp | null>(null)
   const [busy, setBusy] = useState(false)
   const preferences = useQuery({
@@ -65,7 +65,7 @@ export function AttributionCard({ accountId, contentFormat }: { accountId: strin
   }
   return (
     <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
-      <CardHeader title="什么在起作用" desc={contentFormat ? `仅分析${contentFormat === 'micro_post' ? '微头条' : '文章'}，按标题特征、发布时间、正文长度和话题分组` : '按标题特征、发布时间、正文长度和话题分组，对比本账号作品的平均阅读和互动'}
+      <CardHeader title="什么在起作用" desc={contentFormat ? `仅分析${platformFormatLabel(platform, contentFormat)}，按标题特征、发布时间、正文长度和话题分组` : '按标题特征、发布时间、正文长度和话题分组，对比本账号作品的平均阅读和互动'}
         action={<Button size="sm" variant="secondary" loading={busy} icon={<TrendingUp className="size-3.5" />} onClick={run}>{data ? '重新分析' : '开始分析'}</Button>} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
       <div className="p-[16px_18px]">
         <section className="mb-5 border-b border-mist-100 pb-5">
@@ -159,7 +159,7 @@ interface Breakdown {
 interface OutlineTemplate { id: string; name: string; structure: string; builtin: boolean }
 
 /** TopWorksCard lists the account's own best performers; only these can be broken down (EX-J-04). */
-export function TopWorksCard({ accountId, contentFormat }: { accountId: string; contentFormat?: string }) {
+export function TopWorksCard({ accountId, platform, contentFormat }: { accountId: string; platform: string; contentFormat?: string }) {
   const top = useQuery({ queryKey: ['top-works', accountId, contentFormat], queryFn: () => get<TopWork[]>(`/accounts/${accountId}/top-works${contentFormat ? `?content_format=${contentFormat}` : ''}`) })
   const [busy, setBusy] = useState<string | null>(null)
   const [result, setResult] = useState<{ work: TopWork; bd: Breakdown; callId: string } | null>(null)
@@ -176,7 +176,7 @@ export function TopWorksCard({ accountId, contentFormat }: { accountId: string; 
   }
   return (
     <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
-      <CardHeader title="表现最好的作品" desc={contentFormat ? `${contentFormat === 'micro_post' ? '微头条' : '文章'}中阅读和互动排名前 10% 的作品` : '本账号阅读和互动排名前 10% 的作品，可以拆解它为什么有效'} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
+      <CardHeader title="表现最好的作品" desc={contentFormat ? `${platformFormatLabel(platform, contentFormat)}中阅读和互动排名前 10% 的作品` : '本账号阅读和互动排名前 10% 的作品，可以拆解它为什么有效'} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
       <div className="p-[16px_18px]">
         {top.isLoading ? (
           <div className="space-y-2" data-testid="top-works-loading" aria-busy="true" aria-label="表现最好的作品加载中">

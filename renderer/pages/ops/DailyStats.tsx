@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { Badge, Card, CardHeader, Notice, platformFormatLabel, Select } from '@/components/ui'
+import { useState } from 'react'
+import { Badge, Card, CardHeader, Notice, platformFormatDefs, platformFormatLabel, Select } from '@/components/ui'
 import { errorMessage, get } from '@/lib/api'
 import { useCurrentAccount } from '@/lib/session'
 import type { DailyStatsResult } from '@/lib/types'
@@ -9,10 +9,9 @@ const labels: Record<string, string> = { slot: '大纲', pillar: '支柱', hot: 
 
 export function DailyStatsCard({ accountId, warningsOnly = false, contentFormat }: { accountId: string; warningsOnly?: boolean; contentFormat?: string }) {
   const account = useCurrentAccount()
-  const toutiao = account?.id === accountId && account.platform === 'toutiao'
-  const [format, setFormat] = useState(account?.content_format ?? 'long_article')
-  useEffect(() => setFormat(account?.content_format ?? 'long_article'), [account?.id, account?.content_format])
-  const selectedFormat = toutiao ? contentFormat ?? format : ''
+  const platform = account?.id === accountId ? account.platform : ''
+  const [format, setFormat] = useState('')
+  const selectedFormat = contentFormat ?? format
   const q = useQuery({
     queryKey: ['daily-stats', accountId, selectedFormat],
     queryFn: () => get<DailyStatsResult>(`/accounts/${accountId}/daily/stats${selectedFormat ? `?content_format=${selectedFormat}` : ''}`),
@@ -24,10 +23,10 @@ export function DailyStatsCard({ accountId, warningsOnly = false, contentFormat 
   return (
     <Card>
       <CardHeader title="近 30 天推荐采用情况" desc="采用率按逐条操作计算；阅读与点赞仅比较已回填为发布的作品，不作因果判断。" />
-      {toutiao && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
+      {platformFormatDefs(platform).length > 1 && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
         <p className="min-w-0 text-[13px] text-mist-500">推荐与采用数量按账号统计；已发布数量、平均阅读与点赞仅统计当前形态。</p>
-        {contentFormat ? <Badge tone="ink">{platformFormatLabel('toutiao', contentFormat)}</Badge> : <Select aria-label="推荐表现内容形态" className="w-36" value={format} onChange={e => setFormat(e.target.value as typeof format)}>
-          <option value="long_article">文章</option><option value="micro_post">微头条</option>
+        {contentFormat ? <Badge tone="ink">{platformFormatLabel(platform, contentFormat)}</Badge> : <Select aria-label="推荐表现内容形态" className="w-36" value={format} onChange={e => setFormat(e.target.value)}>
+          <option value="">全部形态</option>{platformFormatDefs(platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(platform, f.key)}</option>)}
         </Select>}
       </div>}
       <div className="space-y-4 p-5">

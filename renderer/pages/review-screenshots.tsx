@@ -304,13 +304,13 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                     <div className="min-w-0">
                       <div className="truncate text-[11px] font-medium text-[var(--ops-text)]">{r.title || '（截图里没有标题）'}</div>
                       <div className="text-xs text-mist-400">
-                        {platform === 'toutiao' && r.content_format && `${platformFormatLabel(platform, r.content_format)} · `}
+                        {r.content_format && `${platformFormatLabel(platform, r.content_format)} · `}
                         {matchText(r)}{r.day_hint && ` · ${r.day_hint}`}{r.published_hint && ` · 发布于 ${r.published_hint}`}
                       </div>
                     </div>
                     <Select value={d.work_id} disabled={d.done} onChange={(e) => edit(i, { work_id: e.target.value })}>
                       <option value="">选择作品</option>
-                      {works.map((w) => <option key={w.id} value={w.id}>{w.title || '未命名'}{platform === 'toutiao' && w.content_format ? ` · ${platformFormatLabel(platform, w.content_format)}` : ''}</option>)}
+                      {works.map((w) => <option key={w.id} value={w.id}>{w.title || '未命名'}{w.content_format ? ` · ${platformFormatLabel(platform, w.content_format)}` : ''}</option>)}
                     </Select>
                   </div>
                   {platform === 'toutiao' && r.interval_hint && (

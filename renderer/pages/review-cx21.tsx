@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Activity, FlaskConical, RefreshCw } from 'lucide-react'
-import { Badge, Button, Card, CardHeader, Field, Input, Select, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Field, Input, platformFormatDefs, platformFormatLabel, Select, Textarea } from '@/components/ui'
 import { errorMessage, get, post } from '@/lib/api'
 import { fmtTime } from '@/lib/format'
 import type { BoardRow, CXReviewAnalysisV2, CXReviewWindow, Platform } from '@/lib/types'
@@ -155,7 +155,7 @@ function ExperimentCard({ item, refresh }: { item: Experiment; refresh: () => vo
 }
 
 export function ReviewCX21({ accountId, platform, contentFormat, works, proposal, onProposalUsed }: {
-  accountId: string; platform: Platform; contentFormat: string; works: BoardRow[]; proposal?: ExperimentProposal | null; onProposalUsed?: () => void
+  accountId: string; platform: Platform; contentFormat?: string; works: BoardRow[]; proposal?: ExperimentProposal | null; onProposalUsed?: () => void
 }) {
   const queryClient = useQueryClient()
   const publishedWorks = useMemo(() => works.filter((work) => work.status === 'published' && !!work.published_at), [works])
@@ -168,7 +168,7 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
   const [saving, setSaving] = useState(false)
   const [draft, setDraft] = useState(() => ({
     hypothesis: '', variable: 'title', metric_key: 'favorite_rate' as MetricKey, window: 'T7',
-    content_format: contentFormat, baseline_content_format: contentFormat, result_content_format: contentFormat,
+    content_format: contentFormat ?? '', baseline_content_format: contentFormat ?? '', result_content_format: contentFormat ?? '',
     read_unit: 'users', share_unit: 'times', timezone: 'Asia/Shanghai',
     baseline_from: offsetDate(-27), baseline_to: offsetDate(-14), result_from: offsetDate(-13), result_to: offsetDate(0),
   }))
@@ -178,15 +178,19 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
   useEffect(() => {
     if (!proposal) return
     setDraft((current) => ({ ...current, hypothesis: proposal.hypothesis, variable: proposal.variable, metric_key: proposal.metric_key, window: proposal.window,
-      content_format: contentFormat, baseline_content_format: contentFormat, result_content_format: contentFormat }))
+      content_format: contentFormat ?? '', baseline_content_format: contentFormat ?? '', result_content_format: contentFormat ?? '' }))
     setCreateOpen(true)
     onProposalUsed?.()
   }, [proposal, contentFormat, onProposalUsed])
   const windows = useQuery({ queryKey: ['cx-review-windows', workId], queryFn: () => get<WindowResponse>(`/works/${workId}/metrics/windows`), enabled: !!workId })
   const compare = useInfiniteQuery({
     queryKey: ['cx-review-compare', accountId, windowKey, contentFormat], initialPageParam: '' as string,
-    queryFn: ({ pageParam }) => get<{ items: CompareItem[]; next_cursor: string | null; sampling: string }>(
-      `/accounts/${accountId}/metrics/compare?window=${windowKey}&content_format=${encodeURIComponent(contentFormat)}${pageParam ? `&cursor=${encodeURIComponent(pageParam)}` : ''}`),
+    queryFn: ({ pageParam }) => {
+      const query = new URLSearchParams({ window: windowKey })
+      if (contentFormat) query.set('content_format', contentFormat)
+      if (pageParam) query.set('cursor', pageParam)
+      return get<{ items: CompareItem[]; next_cursor: string | null; sampling: string }>(`/accounts/${accountId}/metrics/compare?${query.toString()}`)
+    },
     getNextPageParam: (lastPage) => lastPage.next_cursor ?? undefined, enabled: !!accountId,
   })
   const experiments = useInfiniteQuery({
@@ -195,7 +199,7 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
     getNextPageParam: (lastPage) => lastPage.next_cursor ?? undefined, enabled: !!accountId,
   })
   const refreshExperiments = () => { void queryClient.invalidateQueries({ queryKey: ['cx-review-experiments', accountId] }) }
-  const formats = platform === 'toutiao' ? ['long_article', 'micro_post'] : platform === 'xhs' ? ['image_note', 'list_note', 'card_post', 'script', 'comic'] : ['long_article', 'qa_article', 'briefing', 'card_post', 'script', 'comic']
+  const formats = platformFormatDefs(platform).map((f) => f.key)
   const createExperiment = async (event: FormEvent) => {
     event.preventDefault()
     setSaving(true)
@@ -283,9 +287,9 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
         <Field label="窗口"><Select value={draft.window} onChange={(event) => setDraft({ ...draft, window: event.target.value })}>{['T1', 'T3', 'T7', 'T30'].map((key) => <option key={key} value={key}>{windowNames[key]}</option>)}</Select></Field>
         <Field label="时区"><Input required value={draft.timezone} onChange={(event) => setDraft({ ...draft, timezone: event.target.value })} /></Field>
         {draft.variable === 'format' ? <>
-          <Field label="基线形态"><Select value={draft.baseline_content_format} onChange={(event) => setDraft({ ...draft, baseline_content_format: event.target.value })}>{formats.map((format) => <option key={format}>{format}</option>)}</Select></Field>
-          <Field label="结果形态"><Select value={draft.result_content_format} onChange={(event) => setDraft({ ...draft, result_content_format: event.target.value })}>{formats.map((format) => <option key={format}>{format}</option>)}</Select></Field>
-        </> : <Field label="内容形态"><Select value={draft.content_format} onChange={(event) => setDraft({ ...draft, content_format: event.target.value })}>{formats.map((format) => <option key={format}>{format}</option>)}</Select></Field>}
+          <Field label="基线形态"><Select value={draft.baseline_content_format} onChange={(event) => setDraft({ ...draft, baseline_content_format: event.target.value })}>{formats.map((format) => <option key={format} value={format}>{platformFormatLabel(platform, format)}</option>)}</Select></Field>
+          <Field label="结果形态"><Select value={draft.result_content_format} onChange={(event) => setDraft({ ...draft, result_content_format: event.target.value })}>{formats.map((format) => <option key={format} value={format}>{platformFormatLabel(platform, format)}</option>)}</Select></Field>
+        </> : <Field label="内容形态"><Select value={draft.content_format} onChange={(event) => setDraft({ ...draft, content_format: event.target.value })}>{formats.map((format) => <option key={format} value={format}>{platformFormatLabel(platform, format)}</option>)}</Select></Field>}
         <Field label="阅读单位"><Select value={draft.read_unit} onChange={(event) => setDraft({ ...draft, read_unit: event.target.value })}><option value="users">阅读人数</option><option value="times">阅读次数</option><option value="count">计数</option></Select></Field>
         <Field label="分享单位"><Select value={draft.share_unit} onChange={(event) => setDraft({ ...draft, share_unit: event.target.value })}><option value="times">次数</option><option value="count">计数</option><option value="unknown">未知</option></Select></Field>
         <Field label="基线开始"><Input type="date" required value={draft.baseline_from} onChange={(event) => setDraft({ ...draft, baseline_from: event.target.value })} /></Field>
