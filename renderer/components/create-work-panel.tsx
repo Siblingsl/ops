@@ -8,13 +8,14 @@ import { Button, cn, Field, Input, Select } from '@/components/ui'
 import { api, errorMessage, get } from '@/lib/api'
 import { isEnterWithoutComposition } from '@/lib/keyboard'
 import { currentWorkQueryKey, useCurrentAccount, useMe } from '@/lib/session'
-import type { ContentFormat, CreationTemplate, Topic, Work } from '@/lib/types'
+import type { ContentFormat, CreationTemplate, Platform, Topic, Work } from '@/lib/types'
 import { platformFormatLabel } from '@/components/ui'
 
 // NW-A1/A4/A5/A6：所有"新建作品"入口都打开同一个面板；创建只有一个前端实现、一个 HTTP 契约。
 export interface CreateWorkIntent {
   accountId?: string
-  platform?: 'wechat_mp' | 'xhs' | 'toutiao'
+  // D-232：平台类型改由 shared Platform（注册表派生），不再写死三平台字面量（主窗口 Wave 1 门禁最小修正，T15 接管整文件）。
+  platform?: Platform
   format?: ContentFormat
   title?: string
   topicId?: string
