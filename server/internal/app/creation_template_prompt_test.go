@@ -8,7 +8,8 @@ import (
 // CF-TPL-03（18 §3.5、T-101-4..6 / T-101-8）：模板提示词注入与段落数软提示。
 func TestCreationTemplatePromptInjection(t *testing.T) {
 	tpl := CreationTemplate{
-		Name: "观点文",
+		Platform: "",
+		Name:     "观点文",
 		Structure: []TemplateStep{
 			{Heading: "提出观点"},
 			{Heading: "论据一"},
@@ -55,19 +56,20 @@ func TestTemplateSectionHint(t *testing.T) {
 }
 
 // T-101-7：作品记录 template_id；编辑器切换模板只改后续生成依据，不动已写段落。
+// D-232：创建模板须带 platform；跨平台/跨形态模板切换仍被拒绝。
 func TestCreationTemplateSwitchKeepsSections(t *testing.T) {
 	f := env.accounts(t)
-	mk := func(name string, format string) CreationTemplate {
+	mk := func(name string, platform string, format string) CreationTemplate {
 		var tpl CreationTemplate
 		env.mustJSON(t, "POST", "/api/v1/creation-templates", map[string]any{
-			"content_format": format, "name": name,
+			"platform": platform, "content_format": format, "name": name,
 			"structure":   []map[string]any{{"heading": name + "结构一"}, {"heading": name + "结构二"}},
 			"section_min": 2, "section_max": 4, "tone": "平实",
 		}, &tpl)
 		return tpl
 	}
-	a, b := mk("模板甲", "long_article"), mk("模板乙", "long_article")
-	other := mk("图文模板", "image_note")
+	a, b := mk("模板甲", "wechat_mp", "long_article"), mk("模板乙", "wechat_mp", "long_article")
+	other := mk("图文模板", "xhs", "image_note")
 
 	var wk Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+f.wechat.ID.String()+"/works", map[string]any{
@@ -96,10 +98,13 @@ func TestCreationTemplateSwitchKeepsSections(t *testing.T) {
 
 	env.expectErr(t, "PATCH", "/api/v1/works/"+wk.ID.String(), map[string]any{"template_id": other.ID}, "validation_failed")
 }
+
+// D-232：模板创建带所属平台；大纲软提示行为保持不变。
 func TestCreationTemplateOutlineSoftHint(t *testing.T) {
 	f := env.accounts(t)
 	var tpl CreationTemplate
 	env.mustJSON(t, "POST", "/api/v1/creation-templates", map[string]any{
+		"platform":       "wechat_mp",
 		"content_format": "long_article",
 		"name":           "软提示模板",
 		"structure":      []map[string]any{{"heading": "开头"}, {"heading": "收尾"}},

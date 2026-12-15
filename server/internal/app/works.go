@@ -68,6 +68,7 @@ type Work struct {
 	SourceUpdated      bool            `json:"source_updated"`
 	Derived            []WorkRef       `json:"derived"`
 	ContentFormat      string          `json:"content_format"`
+	FormatFamily       string          `json:"format_family"`
 	Status             string          `json:"status"`
 	Title              string          `json:"title"`
 	Summary            string          `json:"summary"`
@@ -209,7 +210,7 @@ func (s *Server) loadWork(ctx context.Context, id uuid.UUID) (*Work, error) {
 	var topicAngle *string
 	var wechatMsgID, xhsNoteID *string
 	err := s.db.QueryRow(ctx, `SELECT w.id, w.account_id, a.platform, a.name, w.topic_id, t.angle, w.source_work_id, w.source_revision,
-		w.content_format, w.status, w.title, w.summary, w.viewpoint, w.outline, w.outline_confirmed_at, w.theme, w.cover_asset_id,
+		w.content_format, w.format_family, w.status, w.title, w.summary, w.viewpoint, w.outline, w.outline_confirmed_at, w.theme, w.cover_asset_id,
 		w.cover_crops, w.wechat_fields, w.topics, w.tags, w.wechat_draft_media_id, w.published_url, w.published_at, w.publish_revision, w.locked, w.revision,
 		coalesce(w.draft_maybe_published,false), coalesce(t.audience,''), coalesce(t.hook,''), to_char(w.planned_date,'YYYY-MM-DD'), w.target_chars,
 		w.post_push_todos, w.title_favorites, w.assignee_id, w.created_by, w.reviewer_id, w.review_required, w.review_round, w.reviewed_by, w.reviewed_at, w.created_at, w.updated_at,
@@ -224,7 +225,7 @@ func (s *Server) loadWork(ctx context.Context, id uuid.UUID) (*Work, error) {
 		LEFT JOIN work source ON source.id=w.source_work_id LEFT JOIN platform_account sa ON sa.id=source.account_id
 		WHERE w.id=$1 AND a.workspace_id=$2 AND w.deleted_at IS NULL`, id, ident(ctx).WorkspaceID).Scan(
 		&w.ID, &w.AccountID, &w.Platform, &w.AccountName, &w.TopicID, &topicAngle, &sourceID, &sourceRevision,
-		&w.ContentFormat, &w.Status, &w.Title, &w.Summary, &w.Viewpoint, &outline, &w.OutlineConfirmedAt, &w.Theme, &w.CoverAssetID,
+		&w.ContentFormat, &w.FormatFamily, &w.Status, &w.Title, &w.Summary, &w.Viewpoint, &outline, &w.OutlineConfirmedAt, &w.Theme, &w.CoverAssetID,
 		&w.CoverCrops, &wf, &w.Topics, &w.Tags, &w.WechatDraftMediaID, &w.PublishedURL, &w.PublishedAt, &w.PublishRevision, &w.Locked, &w.Revision,
 		&w.DraftMaybePublished, &w.TopicAudience, &w.TopicHook, &w.PlannedDate, &w.TargetChars,
 		&w.PostPushTodos, &w.TitleFavorites, &w.AssigneeID, &w.CreatedBy, &w.ReviewerID, &w.ReviewRequired, &w.ReviewRound, &w.ReviewedBy, &w.ReviewedAt, &w.CreatedAt, &w.UpdatedAt,
@@ -301,22 +302,32 @@ func (s *Server) writeWork(w http.ResponseWriter, r *http.Request, id uuid.UUID)
 
 // insertWork creates one work and is the single write path for "new work" (NW-A4/E1).
 // source records where the work came from (blank/topic/import/duplicate/derive/daily/comic/agent).
-func (s *Server) insertWork(ctx context.Context, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID string) (uuid.UUID, error) {
-	return s.insertWorkFrom(ctx, a, topicID, title, requestedFormat, sourceFormat, clientRequestID, "blank")
+func (s *Server) insertWork(ctx context.Context, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID string, tpl *CreationTemplate) (uuid.UUID, error) {
+	return s.insertWorkFrom(ctx, a, topicID, title, requestedFormat, sourceFormat, clientRequestID, "blank", tpl)
 }
 
-func (s *Server) insertWorkFrom(ctx context.Context, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID, source string) (uuid.UUID, error) {
-	return s.insertWorkTx(ctx, s.db, a, topicID, title, requestedFormat, sourceFormat, clientRequestID, source)
+func (s *Server) insertWorkFrom(ctx context.Context, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID, source string, tpl *CreationTemplate) (uuid.UUID, error) {
+	return s.insertWorkTx(ctx, s.db, a, topicID, title, requestedFormat, sourceFormat, clientRequestID, source, tpl)
 }
 
 // insertWorkTx is insertWork with an explicit querier so callers can include it in a transaction.
-func (s *Server) insertWorkTx(ctx context.Context, q dbtx, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID, source string) (uuid.UUID, error) {
+func (s *Server) insertWorkTx(ctx context.Context, q dbtx, a *Account, topicID *uuid.UUID, title, requestedFormat, sourceFormat, clientRequestID, source string, tpl *CreationTemplate) (uuid.UUID, error) {
 	if a.Status != "active" {
 		return uuid.Nil, stateInvalid("账号已停用，不能新建作品")
 	}
-	format, err := resolveCreationFormat(a, requestedFormat, sourceFormat)
+	format, family, err := resolveCreationFormat(creationFormatInput{
+		Account:          a,
+		Requested:        requestedFormat,
+		SourceFormat:     sourceFormat,
+		TemplatePlatform: tplPlatform(tpl),
+		TemplateFormat:   tplFormat(tpl),
+	})
 	if err != nil {
 		return uuid.Nil, err
+	}
+	var templateID any
+	if tpl != nil {
+		templateID = tpl.ID
 	}
 	p, err := s.loadProfile(ctx, a.ID)
 	if err != nil {
@@ -350,9 +361,9 @@ func (s *Server) insertWorkTx(ctx context.Context, q dbtx, a *Account, topicID *
 	if runeLen(title) > 64 {
 		return uuid.Nil, validationFields("作品标题最多64字，超出部分请删减", map[string]string{"title": "最多64字"})
 	}
-	err = q.QueryRow(ctx, `INSERT INTO work (account_id, topic_id, content_format, title, theme, wechat_fields, client_request_id, assignee_id, created_by)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING RETURNING id`,
-		a.ID, topicID, format, title, p.DefaultTheme, wf, key, assignee, assignee).Scan(&id)
+	err = q.QueryRow(ctx, `INSERT INTO work (account_id, topic_id, content_format, format_family, title, theme, wechat_fields, client_request_id, assignee_id, created_by, template_id)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT DO NOTHING RETURNING id`,
+		a.ID, topicID, format, family, title, p.DefaultTheme, wf, key, assignee, assignee, templateID).Scan(&id)
 	if errors.Is(err, pgx.ErrNoRows) && clientRequestID != "" {
 		// 并发请求先插入了同一个键：返回那一篇，不重复创建。
 		err = q.QueryRow(ctx, `SELECT id FROM work WHERE account_id=$1 AND client_request_id=$2 AND deleted_at IS NULL`,
@@ -361,7 +372,7 @@ func (s *Server) insertWorkTx(ctx context.Context, q dbtx, a *Account, topicID *
 	if err == nil {
 		// NW-E2：审计记录来源、形态与标题长度，能区分空白/选题/导入等。
 		s.audit(ctx, "work_create", "work", id.String(), "ok", map[string]any{
-			"source": source, "content_format": format, "title_len": runeLen(title), "topic_id": topicID,
+			"source": source, "content_format": format, "format_family": family, "title_len": runeLen(title), "topic_id": topicID,
 		})
 	}
 	return id, err
@@ -389,33 +400,25 @@ func (s *Server) createWork(w http.ResponseWriter, r *http.Request) error {
 	if err := decode(r, &in); err != nil {
 		return err
 	}
+	var tpl *CreationTemplate
 	if in.TemplateID != nil {
-		tpl, err := s.findCreationTemplate(r.Context(), *in.TemplateID)
+		tpl, err = s.findCreationTemplate(r.Context(), *in.TemplateID)
 		if err != nil {
 			return err
-		}
-		// D-124：用户只做一次决策（选模板），形态由模板隐含；请求显式给了形态时以请求为准（服务端仍校验一致性）。
-		if strings.TrimSpace(in.ContentFormat) == "" {
-			in.ContentFormat = tpl.ContentFormat
 		}
 	}
 	// NW-A7：从选题开始时，"采纳选题 + 建作品"必须同一事务；重复开始返回已有作品。
 	if in.TopicID != nil {
-		return s.createWorkFromTopic(w, r, a, *in.TopicID, in.Title, in.ContentFormat, in.TemplateID)
+		return s.createWorkFromTopic(w, r, a, *in.TopicID, in.Title, in.ContentFormat, tpl)
 	}
-	id, err := s.insertWork(r.Context(), a, nil, in.Title, in.ContentFormat, "", r.Header.Get("Idempotency-Key"))
+	id, err := s.insertWork(r.Context(), a, nil, in.Title, in.ContentFormat, "", r.Header.Get("Idempotency-Key"), tpl)
 	if err != nil {
 		return err
-	}
-	if in.TemplateID != nil {
-		if _, err := s.db.Exec(r.Context(), `UPDATE work SET template_id=$2 WHERE id=$1`, id, *in.TemplateID); err != nil {
-			return err
-		}
 	}
 	return s.writeWork(w, r, id)
 }
 
-func (s *Server) createWorkFromTopic(w http.ResponseWriter, r *http.Request, a *Account, topicID uuid.UUID, title, requestedFormat string, templateID *uuid.UUID) error {
+func (s *Server) createWorkFromTopic(w http.ResponseWriter, r *http.Request, a *Account, topicID uuid.UUID, title, requestedFormat string, tpl *CreationTemplate) error {
 	ctx := r.Context()
 	var workID uuid.UUID
 	err := s.withTx(ctx, func(tx pgx.Tx) error {
@@ -442,14 +445,9 @@ func (s *Server) createWorkFromTopic(w http.ResponseWriter, r *http.Request, a *
 		if strings.TrimSpace(title) == "" {
 			title = topicTitle
 		}
-		id, err := s.insertWorkTx(ctx, tx, a, &topicID, title, requestedFormat, tformat, r.Header.Get("Idempotency-Key"), "topic")
+		id, err := s.insertWorkTx(ctx, tx, a, &topicID, title, requestedFormat, tformat, r.Header.Get("Idempotency-Key"), "topic", tpl)
 		if err != nil {
 			return err
-		}
-		if templateID != nil {
-			if _, err := tx.Exec(ctx, `UPDATE work SET template_id=$2 WHERE id=$1`, id, *templateID); err != nil {
-				return err
-			}
 		}
 		if err := markTopicStockUsed(ctx, tx, topicID); err != nil {
 			return err
@@ -472,6 +470,7 @@ type WorkListItem struct {
 	Tags          []string   `json:"tags"`
 	Status        string     `json:"status"`
 	ContentFormat string     `json:"content_format"`
+	FormatFamily  string     `json:"format_family"`
 	SourceWorkID  *uuid.UUID `json:"source_work_id"`
 	SourceTitle   *string    `json:"source_title"`
 	DerivedCount  int        `json:"derived_count"`
@@ -532,7 +531,7 @@ func (s *Server) listWorks(w http.ResponseWriter, r *http.Request) error {
 	if err := s.db.QueryRow(r.Context(), `SELECT count(*) FROM work w`+where, args...).Scan(&total); err != nil {
 		return err
 	}
-	sql := `SELECT w.id, w.title, w.tags, w.status, w.content_format, w.source_work_id, sw.title,
+	sql := `SELECT w.id, w.title, w.tags, w.status, w.content_format, w.format_family, w.source_work_id, sw.title,
 		w.cover_asset_id, w.published_at, w.updated_at, to_char(w.planned_date,'YYYY-MM-DD'), w.assignee_id, w.target_chars,
 		coalesce((SELECT count(*) FILTER (WHERE coalesce((e->>'done')::boolean,false)) FROM jsonb_array_elements(w.post_push_todos) e),0),
 		coalesce(jsonb_array_length(w.post_push_todos),0)
@@ -559,7 +558,7 @@ func (s *Server) listWorks(w http.ResponseWriter, r *http.Request) error {
 	list := []WorkListItem{}
 	for rows.Next() {
 		var x WorkListItem
-		if err := rows.Scan(&x.ID, &x.Title, &x.Tags, &x.Status, &x.ContentFormat, &x.SourceWorkID, &x.SourceTitle,
+		if err := rows.Scan(&x.ID, &x.Title, &x.Tags, &x.Status, &x.ContentFormat, &x.FormatFamily, &x.SourceWorkID, &x.SourceTitle,
 			&x.CoverAssetID, &x.PublishedAt, &x.UpdatedAt, &x.PlannedDate, &x.AssigneeID, &x.TargetChars, &x.TodosDone, &x.TodosTotal); err != nil {
 			return err
 		}
@@ -779,8 +778,9 @@ func (s *Server) updateWork(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return err
 		}
-		if tpl.ContentFormat != m.ContentFormat {
-			return validationFields("模板类型与作品形态不一致", map[string]string{"template_id": "请选择同形态的模板"})
+		// D-232：切换模板须同时匹配作品所属平台与作品形态（形态创建后不可改）。
+		if !templateMatchesPlatform(tpl, m.Account.Platform) || tpl.ContentFormat != m.ContentFormat {
+			return validationFields("模板与平台/形态不匹配", map[string]string{"template_id": "模板与平台/形态不匹配"})
 		}
 		if _, err := tx.Exec(ctx, `UPDATE work SET template_id=$2 WHERE id=$1`, m.ID, *in.TemplateID); err != nil {
 			return err

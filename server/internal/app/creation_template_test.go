@@ -9,9 +9,13 @@ import (
 )
 
 // CF-TPL-05（18 §3.6）：内置模板清单每类 ≤2，列表内置在前且 builtin=true。
+// D-232：现有 5 个内置模板保持 Platform==""（legacy 通用）与原 ID 公式不变。
 func TestBuiltinCreationTemplatesPerFormat(t *testing.T) {
 	byFormat := map[string][]CreationTemplate{}
 	for _, tpl := range builtinCreationTemplates() {
+		if tpl.Platform != "" {
+			t.Fatalf("内置模板 %s 应保持 Platform 为空（legacy 通用）：%q", tpl.Name, tpl.Platform)
+		}
 		byFormat[tpl.ContentFormat] = append(byFormat[tpl.ContentFormat], tpl)
 	}
 	for format, list := range byFormat {
@@ -38,6 +42,8 @@ func TestBuiltinCreationTemplatesPerFormat(t *testing.T) {
 		t.Fatalf("内置模板清单应为 5 个（18 §3.6 首版）：%d", len(builtinCreationTemplates()))
 	}
 }
+
+// D-232：工作区模板创建需指定所属平台；CRUD 与工作区隔离行为保持不变。
 func TestCreationTemplateCRUDAndWorkspaceIsolation(t *testing.T) {
 	_, ws, _ := env.agentSession(t)
 	// 同一测试进程内的其他模板用例会复用 workspace，先清掉工作区模板，保证“内置 2 个在前”可判定。
@@ -61,6 +67,7 @@ func TestCreationTemplateCRUDAndWorkspaceIsolation(t *testing.T) {
 
 	var created CreationTemplate
 	env.mustJSON(t, "POST", "/api/v1/creation-templates", map[string]any{
+		"platform":       "wechat_mp",
 		"content_format": "long_article",
 		"name":           "工作区观点文",
 		"structure":      []map[string]any{{"heading": "开头"}, {"heading": "论证"}, {"heading": "收尾"}},
@@ -69,7 +76,7 @@ func TestCreationTemplateCRUDAndWorkspaceIsolation(t *testing.T) {
 		"section_max":    5,
 		"tone":           "平实",
 	}, &created)
-	if created.Builtin || created.Name != "工作区观点文" || len(created.Structure) != 3 {
+	if created.Builtin || created.Name != "工作区观点文" || len(created.Structure) != 3 || created.Platform != "wechat_mp" {
 		t.Fatalf("创建工作区模板异常：%+v", created)
 	}
 
@@ -92,6 +99,7 @@ func TestCreationTemplateCRUDAndWorkspaceIsolation(t *testing.T) {
 	}
 	var saved CreationTemplate
 	env.mustJSON(t, "POST", "/api/v1/creation-templates", map[string]any{
+		"platform":       "wechat_mp",
 		"content_format": builtin.ContentFormat,
 		"name":           builtin.Name + "副本",
 		"structure":      structure,
