@@ -1,76 +1,65 @@
-import { ChevronDown, Info, Pencil, Plus, Power, RefreshCw, Search, Trash2, Users } from 'lucide-react'
+import { ChevronDown, Info, Pencil, Plus, Power, RefreshCw, Search, Sparkles, Trash2, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AccountCreateForm, credTone, CredentialPanel } from '@/components/account-forms'
 import { confirm, Dialog } from '@/components/dialog'
 import { useEnterDemoWorkspace } from '@/components/demo-onboarding'
+import { FormatPicker, PreferredFormatsField } from '@/components/format-picker'
 import { PlatformConnectionCard } from '@/components/platform-connection'
 import { WechatDraftPanel } from '@/components/wechat-drafts'
-import { Badge, Button, Card, CardHeader, cn, Empty, Field, Input, Notice, PageHeader, PageLoading, PlatformMark, platformFormatLabel, platformLabel, platformFormats, roleReadOnlyHint, Select, Switch, Textarea } from '@/components/ui'
-import { ApiError, del, errorMessage, get, patch, post } from '@/lib/api'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, Input, Notice, PageHeader, PageLoading, PlatformMark, platformFormatDefs, platformFormatLabel, platformLabelOf, roleReadOnlyHint, Select, Switch, Textarea } from '@/components/ui'
+import { ApiError, del, errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtTime } from '@/lib/format'
 import { isElectronDesktop } from '@/lib/desktop-presentation.js'
 import { forgetAccount, useAccounts, useCurrentAccountSelection, useInvalidate, useMe } from '@/lib/session'
-import type { Account, ContentFormat, Platform } from '@/lib/types'
+import type { Account, Platform, Profile } from '@/lib/types'
 import { requestDesktopAccountSwitcher, requestDesktopLeaveGuard, useSettingsDraft } from '@/lib/desktop-settings'
 
 type Filter = 'all' | 'active' | 'disabled'
 
-/** 账号类型迁移弹窗（D-123 / DEV-415）：同平台内改类型，已有作品保持原类型。 */
+/** D-232：POST /accounts/{id}/profile-suggest 的响应（只返回建议，不落库）。 */
+type ProfileSuggestion = {
+  positioning_tags: string[]
+  preferred_formats: string[]
+  style_summary: string
+  persona_tone: string
+  degraded?: boolean
+}
+/** D-232：AI 建议应用到本地表单后的画像草稿（只含建议给出的非空字段，保存时合并进完整 Profile 再 PUT）。 */
+type ProfileDraft = {
+  positioning_tags?: string[]
+  style_summary?: string
+  persona_tone?: string
+}
+
+const formatOrUnset = (platform: string, format: string) => format ? platformFormatLabel(platform, format) : '未设置（按平台默认）'
+
+/** D-232：修改账号默认形态（原 D-123 类型迁移）。只影响之后新建作品的默认选择；已有作品保持原形态，不会被改写。 */
 function ChangeTypeDialog({ account, open, onClose, onChanged }: {
   account: Account
   open: boolean
   onClose: () => void
-  onChanged: (a: Account, summary: Record<string, unknown>) => void
+  onChanged: (a: Account) => void
 }) {
-  const options = platformFormats[account.platform].filter((f) => f !== account.content_format)
-  const [format, setFormat] = useState<ContentFormat>(options[0])
+  const [format, setFormat] = useState<string>(account.content_format || platformFormatDefs(account.platform)[0]?.key || '')
   const [busy, setBusy] = useState(false)
-  const [impact, setImpact] = useState<{ works: number; cards: number } | null>(null)
-  const [impactError, setImpactError] = useState('')
-  const [impactAttempt, setImpactAttempt] = useState(0)
   useSettingsDraft(false, busy)
 
   useEffect(() => {
     if (!open) return
-    setFormat(options[0])
-    setImpact(null)
-    setImpactError('')
-    let alive = true
-    void (async () => {
-      try {
-        const cardRequest = get<{ id: string }[]>(`/accounts/${account.id}/characters`).catch((e) => {
-          if (e instanceof ApiError && e.status === 422 && account.content_format !== 'comic') return [] as { id: string }[]
-          throw e
-        })
-        const [works, cards] = await Promise.all([
-          get<{ id: string }[]>(`/accounts/${account.id}/works`),
-          cardRequest,
-        ])
-        if (alive) setImpact({ works: works.length, cards: cards.length })
-      } catch (e) {
-        if (alive) setImpactError(errorMessage(e))
-      }
-    })()
-    return () => { alive = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, account.id, impactAttempt])
+    setFormat(account.content_format || platformFormatDefs(account.platform)[0]?.key || '')
+  }, [open, account.id, account.content_format, account.platform])
 
   const submit = async () => {
+    if (!format || busy) return
     setBusy(true)
     try {
-      // 服务端只在类型确实变化时返回 {account, type_change}；竞态下（例如他人已改为同类型）
-      // 返回裸账号对象，这里两种形态都接受，避免把正常响应误判为失败。
-      type ChangeTypeRes = Account & { account?: Account; type_change?: Record<string, unknown> }
-      const res = await patch<ChangeTypeRes>(`/accounts/${account.id}`, {
-        content_format: format,
-        confirm_type_change: true,
-      })
-      const updated = res.account ?? res
+      // D-232：PATCH content_format 无确认门（旧 confirm_type_change 由后端接受并忽略），响应为裸 Account。
+      const updated = await patch<Account>(`/accounts/${account.id}`, { content_format: format })
       if (!updated?.id) throw new Error('服务端未返回更新后的账号，请刷新后重试。')
-      toast.success(`${account.platform === 'toutiao' ? '默认创作形态' : '账号类型'}已改为「${platformFormatLabel(account.platform, format)}」`)
-      onChanged(updated, res.type_change ?? {})
+      toast.success(`默认形态已改为「${platformFormatLabel(account.platform, format)}」`)
+      onChanged(updated)
       onClose()
     } catch (e) {
       toast.error(errorMessage(e))
@@ -83,50 +72,26 @@ function ChangeTypeDialog({ account, open, onClose, onChanged }: {
     <Dialog
       open={open}
       onClose={onClose}
-      title={account.platform === 'toutiao' ? '修改默认创作形态' : '修改账号类型'}
-      desc={account.platform === 'toutiao' ? '只改变后续创作的默认选项；每篇仍可选择文章或微头条，已有作品、选题和计划保持原形态。' : '同平台内可以更换类型；已有作品不受影响，新作品使用新类型。'}
+      title="修改默认形态"
+      desc="只影响之后新建作品的默认选择；已有作品保持原形态，不会被改写。"
       footer={(
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose} disabled={busy}>取消</Button>
-          <Button variant="primary" onClick={submit} disabled={busy || !impact || !options.length}>
+          <Button variant="primary" onClick={submit} disabled={busy || !format}>
             {busy ? '提交中…' : '确认修改'}
           </Button>
         </div>
       )}
     >
-      <div className="space-y-4">
-        {impactError && <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/30 bg-danger/5 p-3 text-[12.5px] text-danger" role="alert">
-          <span>读取修改影响失败：{impactError}。请重试读取后再确认。</span>
-          <Button size="sm" variant="secondary" onClick={() => setImpactAttempt((attempt) => attempt + 1)}>重新读取修改影响</Button>
-        </div>}
-        <fieldset className="space-y-2">
-          <legend className="mb-2 text-[12.5px] font-medium text-mist-600">{account.platform === 'toutiao' ? '选择新的默认创作形态' : '选择新的账号类型'}</legend>
-          {options.map((f) => (
-            <label key={f} className={cn(
-              'flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 text-[13px] transition-colors',
-              format === f ? 'border-ink-600 bg-ink-50' : 'border-mist-200 hover:border-mist-300',
-            )}>
-              <input type="radio" name="change-type" className="mt-0.5 accent-ink-600" checked={format === f} onChange={() => setFormat(f)} />
-              <span>
-                <span className="font-medium text-ink-800">{platformFormatLabel(account.platform, f)}</span>
-                {f === 'comic' && <span className="ml-2 text-[12px] text-mist-500">角色卡 + 分镜脚本 + 逐格文案</span>}
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        <div className="rounded-lg bg-mist-50 p-3 text-[12.5px] leading-relaxed text-mist-700">
-          <p className="mb-1.5 font-medium text-ink-800">这次修改会带来什么</p>
-          <ul className="list-disc space-y-1 pl-4">
-            <li>已有 {impact?.works ?? (impactError ? '未知' : '…')} 篇作品保持原类型，检查、推送与打包行为完全不变。</li>
-            <li>之后新建的作品将使用「{platformFormatLabel(account.platform, format)}」。</li>
-            <li>
-              {format === 'comic'
-                ? '转为漫画后角色卡立刻可用。'
-                : `转出漫画后角色卡会保留${impact?.cards ? `（${impact.cards} 张）` : ''}，只要账号里还有漫画作品就仍可管理。`}
-            </li>
-          </ul>
-        </div>
-      </div>
+      <FormatPicker
+        platform={account.platform}
+        mode="single"
+        value={format}
+        onChange={setFormat}
+        disabled={busy}
+        columns={1}
+        testId="change-default-format"
+      />
     </Dialog>
   )
 }
@@ -144,10 +109,18 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
   const [name, setName] = useState(account.name)
   const [limit, setLimit] = useState(String(account.daily_push_limit))
   const [typeNote, setTypeNote] = useState(account.type_note ?? '')
+  const [preferred, setPreferred] = useState<string[]>(account.preferred_formats ?? [])
+  const [preferredError, setPreferredError] = useState('')
   const [formError, setFormError] = useState('')
   const [typeOpen, setTypeOpen] = useState(false)
   const [saving, setSaving] = useState(false)
-  const dirty = name !== account.name || typeNote !== (account.type_note ?? '') || (account.platform === 'wechat_mp' && limit !== String(account.daily_push_limit))
+  // D-232：AI 账号风格识别。结果只写本地表单状态，不自动保存；保存基本信息时再合并完整画像 PUT。
+  const [suggestBusy, setSuggestBusy] = useState(false)
+  const [suggestion, setSuggestion] = useState<ProfileSuggestion | null>(null)
+  const [profileDraft, setProfileDraft] = useState<ProfileDraft | null>(null)
+  const [appliedSuggestion, setAppliedSuggestion] = useState<ProfileSuggestion | null>(null)
+  const accountPreferred = (account.preferred_formats ?? []).join('\u0001')
+  const dirty = name !== account.name || typeNote !== (account.type_note ?? '') || preferred.join('\u0001') !== accountPreferred || !!profileDraft || (account.platform === 'wechat_mp' && limit !== String(account.daily_push_limit))
   const dirtyRef = useRef(false)
   const lastAccountId = useRef(account.id)
   dirtyRef.current = dirty
@@ -159,9 +132,14 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
     setName(account.name)
     setLimit(String(account.daily_push_limit))
     setTypeNote(account.type_note ?? '')
+    setPreferred(account.preferred_formats ?? [])
+    setPreferredError('')
+    setProfileDraft(null)
+    setSuggestion(null)
+    setAppliedSuggestion(null)
     setTypeOpen(false)
     setFormError('')
-  }, [account.id, account.name, account.daily_push_limit, account.type_note])
+  }, [account.id, account.name, account.daily_push_limit, account.type_note, accountPreferred])
 
   const save = async (body: Record<string, unknown>) => {
     setSaving(true)
@@ -178,29 +156,102 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
     const cleanName = name.trim()
     const dailyLimit = Number(limit)
     if (!cleanName) { setFormError('账号名称不能为空。'); return }
-    if (typeNote.length > 200) { setFormError('类型补充说明最多 200 字。'); return }
+    if (typeNote.length > 200) { setFormError('账号补充说明最多 200 字。'); return }
     if (account.platform === 'wechat_mp' && (!Number.isInteger(dailyLimit) || dailyLimit < 1 || dailyLimit > 20)) {
       setFormError('每日写入草稿上限必须是 1–20 的整数。')
       return
     }
     setFormError('')
+    setPreferredError('')
     setSaving(true)
     try {
-      const body: Record<string, unknown> = { name: cleanName, type_note: typeNote }
+      // D-232 两步保存：先 PATCH platform_account 字段（名称/补充说明/常用形态偏好/每日上限）。
+      const body: Record<string, unknown> = { name: cleanName, type_note: typeNote, preferred_formats: preferred }
       if (account.platform === 'wechat_mp') body.daily_push_limit = dailyLimit
-      await patch(`/accounts/${account.id}`, body)
+      try {
+        await patch(`/accounts/${account.id}`, body)
+      } catch (e) {
+        if (e instanceof ApiError && e.fields?.preferred_formats) setPreferredError(e.fields.preferred_formats)
+        toast.error(errorMessage(e))
+        return
+      }
       setName(cleanName)
+      setTypeNote(typeNote)
+      setPreferred(preferred)
+      if (profileDraft) {
+        try {
+          // PUT 是整档案覆盖语义：先 GET 完整画像再合并改动，保留 target_audience/banned_words/default_theme/wechat_defaults/timezone 等。
+          // topic_stock_policy 仅 owner 可写；这里不改库存水位，不传该字段（服务端保留已有列值）。
+          const current = await get<Profile>(`/accounts/${account.id}/profile`)
+          const { topic_stock_policy: _stockPolicy, ...profileFields } = current
+          await put<Profile>(`/accounts/${account.id}/profile`, {
+            ...profileFields,
+            ...(profileDraft.positioning_tags ? { positioning_tags: profileDraft.positioning_tags } : {}),
+            ...(profileDraft.style_summary ? { style_summary: profileDraft.style_summary } : {}),
+            ...(profileDraft.persona_tone ? { persona_tone: profileDraft.persona_tone } : {}),
+          })
+          setProfileDraft(null)
+          setAppliedSuggestion(null)
+        } catch (e) {
+          // 第一步已成功：不把整体误报为未保存；保留画像草稿为脏态，可再次点击保存重试。
+          await inv(['accounts'])
+          toast.error('基本信息已保存，画像保存失败，请重试', { description: errorMessage(e) })
+          return
+        }
+      }
       await inv(['accounts'])
       toast.success('账号信息已保存')
+    } finally { setSaving(false) }
+  }
+
+  const requestSuggest = async () => {
+    if (suggestBusy) return
+    setSuggestBusy(true)
+    try {
+      const res = await post<ProfileSuggestion>(`/accounts/${account.id}/profile-suggest`, {})
+      const next: ProfileSuggestion = {
+        positioning_tags: res?.positioning_tags ?? [],
+        preferred_formats: res?.preferred_formats ?? [],
+        style_summary: res?.style_summary ?? '',
+        persona_tone: res?.persona_tone ?? '',
+        degraded: res?.degraded,
+      }
+      if (next.degraded && next.positioning_tags.length === 0 && next.preferred_formats.length === 0 && !next.style_summary && !next.persona_tone) {
+        toast.info('AI 识别暂未返回可用建议，请稍后重试或手动补充。')
+        return
+      }
+      setAppliedSuggestion(null)
+      setSuggestion(next)
     } catch (e) {
       toast.error(errorMessage(e))
-    } finally { setSaving(false) }
+    } finally {
+      setSuggestBusy(false)
+    }
+  }
+
+  const applySuggestion = () => {
+    if (!suggestion) return
+    // 只写本地状态：定位标签/人设/风格摘要走画像草稿（只取非空字段，避免空建议覆盖已有画像）；
+    // 建议偏好写入常用形态偏好本地字段，保存基本信息时统一提交。
+    const draft: ProfileDraft = {}
+    if (suggestion.positioning_tags.length > 0) draft.positioning_tags = suggestion.positioning_tags
+    if (suggestion.style_summary) draft.style_summary = suggestion.style_summary
+    if (suggestion.persona_tone) draft.persona_tone = suggestion.persona_tone
+    setProfileDraft(Object.keys(draft).length > 0 ? draft : null)
+    if (suggestion.preferred_formats.length > 0) setPreferred(suggestion.preferred_formats)
+    setAppliedSuggestion(suggestion)
+    setSuggestion(null)
   }
 
   const cancelInformation = () => {
     setName(account.name)
     setLimit(String(account.daily_push_limit))
     setTypeNote(account.type_note ?? '')
+    setPreferred(account.preferred_formats ?? [])
+    setPreferredError('')
+    setProfileDraft(null)
+    setSuggestion(null)
+    setAppliedSuggestion(null)
     setFormError('')
   }
 
@@ -217,7 +268,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         previewText = '影响清单读取失败；停用不影响数据保留，可随时重新启用。'
       }
       if (!(await confirm({
-      title: `停用「${platformLabel[account.platform]} · ${account.name}」？`,
+      title: `停用「${platformLabelOf(account.platform)} · ${account.name}」？`,
         desc: `${previewText}停用后不会出现在账号列表中，也不能写入草稿。作品、档案和素材会保留，可随时重新启用。若要永久清除请用「删除」。`,
         confirmText: '停用',
         danger: true,
@@ -235,7 +286,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
 
   const remove = async () => {
     if (!(await confirm({
-      title: `删除「${platformLabel[account.platform]} · ${account.name}」？`,
+      title: `删除「${platformLabelOf(account.platform)} · ${account.name}」？`,
       desc: '将永久删除该平台账号及其作品、选题、档案、凭证等，无法恢复。工作区共享素材会保留并解除与该账号的关联。',
       confirmText: '确认删除',
       danger: true,
@@ -259,7 +310,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
     <Card className={desktop ? 'desktop-basic-information @container' : undefined}>
       <CardHeader
         title="基本信息"
-        desc={!canManage ? '编辑者可查看账号，修改由所有者操作。' : account.status === 'disabled' ? '该账号已停用，启用后可继续使用。' : '账号名称、类型与每日写入上限；保存后立即用于新任务。'}
+        desc={!canManage ? '编辑者可查看账号，修改由所有者操作。' : account.status === 'disabled' ? '该账号已停用，启用后可继续使用。' : '账号名称、默认形态、常用形态偏好与每日写入上限；保存后立即用于新任务。'}
         className={desktop ? 'desktop-basic-information-header py-3.5' : undefined}
         action={canManage && !desktop ? (
           <div className="flex gap-2">
@@ -279,26 +330,91 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         <Field label="账号名称">
           <Input value={name} disabled={!canManage || saving} disabledHint={roleReadOnlyHint.owner} onChange={(e) => { setName(e.target.value); setFormError('') }} onBlur={() => !desktop && canManage && name.trim() && name !== account.name && save({ name: name.trim() })} />
         </Field>
-        <Field label={account.platform === 'toutiao' ? '默认创作形态' : '账号类型'} hint={account.platform === 'toutiao' ? '每篇可选文章或微头条；修改默认值不影响已有内容' : '同平台内可以更换类型；跨平台请新建账号'} plain>
+        <Field label="默认形态" hint="只影响之后新建作品的默认选择；已有作品保持原形态。" plain>
           {/* 窄列（如 1024 视口下详情卡只有约 370px、字段列 157px）时徽标＋按钮合计 162px 会撑破字段列，
               因此允许换行并用 min-h 兜住基准行高；宽屏下与原来的单行 h-9 完全一致。 */}
           <div className="flex min-h-9 flex-wrap items-center gap-2 text-[13.5px] text-mist-700">
-            <Badge tone="ink">{platformFormatLabel(account.platform, account.content_format)}</Badge>
+            <Badge tone="ink">{formatOrUnset(account.platform, account.content_format)}</Badge>
             {canManage && (
               <Button size="sm" variant="ghost" icon={<RefreshCw className="size-3.5" />} onClick={() => {
-                if (desktop && dirty) { toast.info('请先保存或取消基本信息修改，再更改账号类型。'); return }
+                if (desktop && dirty) { toast.info('请先保存或取消基本信息修改，再更改默认形态。'); return }
                 setTypeOpen(true)
               }}>
-                {account.platform === 'toutiao' ? '修改默认形态' : '修改类型'}
+                修改默认形态
               </Button>
             )}
           </div>
         </Field>
-        <Field className={desktop ? '@[720px]:col-span-2' : undefined} label="类型补充说明" hint="只帮助 AI 理解定位，不改变创作流程；最多 200 字">
+        <div className={desktop ? '@[720px]:col-span-2' : 'sm:col-span-2'}>
+          <PreferredFormatsField
+            platform={account.platform}
+            value={preferred}
+            onChange={(next) => {
+              setPreferred(next)
+              setPreferredError('')
+              // 非桌面形态沿用既有「失焦即保存」语义：偏好是离散选择，直接提交保存。
+              if (!desktop && canManage && account.status !== 'disabled') void save({ preferred_formats: next })
+            }}
+            disabled={!canManage || account.status === 'disabled' || saving}
+            error={preferredError}
+          />
+        </div>
+        <Field className={desktop ? '@[720px]:col-span-2' : 'sm:col-span-2'} label="账号补充说明" hint="只帮助 AI 理解这个账号的定位与风格，不限制创作形态；最多 200 字。">
           <Textarea rows={2} value={typeNote} maxLength={200} disabled={!canManage || account.status === 'disabled'} disabledHint={roleReadOnlyHint.owner}
+            placeholder="例如：面向转型工程师，多写可复现的实操步骤"
             onChange={(e) => { setTypeNote(e.target.value); setFormError('') }}
             onBlur={() => !desktop && canManage && typeNote !== (account.type_note ?? '') && save({ type_note: typeNote })} />
         </Field>
+        <div className={cn('space-y-2', desktop ? '@[720px]:col-span-2' : 'sm:col-span-2')}>
+          {canManage && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="outline" size="sm" icon={<Sparkles className="size-3.5" />} loading={suggestBusy} disabled={saving || account.status === 'disabled'} onClick={() => void requestSuggest()}>
+                {suggestBusy ? '识别中…' : '让 AI 识别账号风格'}
+              </Button>
+              <span className="text-xs text-mist-400">只生成建议，不会自动保存。</span>
+            </div>
+          )}
+          {suggestion && (
+            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-medium">建议定位标签</span>
+                  {suggestion.positioning_tags.length > 0
+                    ? suggestion.positioning_tags.map((tag) => <Badge key={tag} tone="ink">{tag}</Badge>)
+                    : <span className="text-xs text-mist-500">无</span>}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-medium">建议常用形态</span>
+                  {suggestion.preferred_formats.length > 0
+                    ? suggestion.preferred_formats.map((f) => <Badge key={f} tone="gray">{platformFormatLabel(account.platform, f)}</Badge>)
+                    : <span className="text-xs text-mist-500">无</span>}
+                </div>
+                {suggestion.style_summary && <p className="text-xs text-ink-700/80">风格摘要：{suggestion.style_summary}</p>}
+                {suggestion.persona_tone && <p className="text-xs text-ink-700/80">人设与语气：{suggestion.persona_tone}</p>}
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="outline" size="sm" disabled={suggestion.positioning_tags.length === 0 && suggestion.preferred_formats.length === 0 && !suggestion.style_summary && !suggestion.persona_tone} onClick={applySuggestion}>应用建议</Button>
+                  <Button variant="ghost" size="sm" onClick={() => setSuggestion(null)}>忽略</Button>
+                </div>
+              </div>
+            </Notice>
+          )}
+          {appliedSuggestion && profileDraft && (
+            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+              <div className="space-y-1.5">
+                <p className="text-xs font-medium">已应用 AI 建议，点击「保存信息」后生效。</p>
+                {profileDraft.positioning_tags && profileDraft.positioning_tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-xs text-ink-700/80">定位标签</span>
+                    {profileDraft.positioning_tags.map((tag) => <Badge key={tag} tone="ink">{tag}</Badge>)}
+                  </div>
+                )}
+                {profileDraft.style_summary && <p className="text-xs text-ink-700/80">风格摘要：{profileDraft.style_summary}</p>}
+                {profileDraft.persona_tone && <p className="text-xs text-ink-700/80">人设与语气：{profileDraft.persona_tone}</p>}
+                <Button variant="ghost" size="sm" onClick={() => { setProfileDraft(null); setAppliedSuggestion(null) }}>撤销应用</Button>
+              </div>
+            </Notice>
+          )}
+        </div>
         {account.platform === 'wechat_mp' && (
           <Field label="每日写入草稿上限" hint="1–20 次，不能关闭。超过后仍可写入，但每次都需要二次确认。">
             <div className="flex min-w-0 items-center gap-2">
@@ -317,7 +433,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         {!desktop && <Field label="平台">
           <div className="flex h-9 items-center gap-2 text-[13.5px] text-mist-700">
             <PlatformMark platform={account.platform} size="sm" />
-            {platformLabel[account.platform]}
+            {platformLabelOf(account.platform)}
           </div>
         </Field>}
         {!desktop && account.platform === 'wechat_mp' && account.metrics_wechat_auto && (
@@ -357,17 +473,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         account={account}
         open={typeOpen}
         onClose={() => setTypeOpen(false)}
-        onChanged={(_a, summary) => {
-          inv(['accounts'])
-          const kept = summary?.works_kept
-          if (typeof kept === 'number' && kept > 0) {
-            toast.success(`已有 ${kept} 篇作品保持原类型`)
-          }
-          const stale = summary?.stale_plan_slots
-          if (typeof stale === 'number' && stale > 0) {
-            toast.warning(`有 ${stale} 个未采用的计划槽位仍是旧类型，请到运营方案页启用新方案后重建`)
-          }
-        }}
+        onChanged={() => { void inv(['accounts']) }}
       />
       {account.platform === 'wechat_mp' ? (
         canManage ? (
@@ -428,7 +534,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
             <ChevronDown className="size-4 shrink-0 text-mist-400 transition-transform group-open:rotate-180" />
           </summary>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/60 px-4 py-3.5 @[640px]:px-5 @[640px]:py-4">
-            <p className="text-[12.5px] leading-relaxed text-mist-500">操作对象：{platformLabel[account.platform]} · {account.name}</p>
+            <p className="text-[12.5px] leading-relaxed text-mist-500">操作对象：{platformLabelOf(account.platform)} · {account.name}</p>
             {canManage && <div className="flex gap-2">
               <Button size="sm" variant={account.status === 'disabled' ? 'primary' : 'ghost'} icon={<Power className="size-3.5" />} onClick={() => void toggle()}>{account.status === 'disabled' ? '重新启用' : '停用当前账号'}</Button>
               {account.status === 'active' && (
@@ -469,7 +575,7 @@ export default function SettingsAccounts() {
       if (filter === 'active' && a.status !== 'active') return false
       if (filter === 'disabled' && a.status !== 'disabled') return false
       if (!needle) return true
-      return a.name.toLowerCase().includes(needle) || platformLabel[a.platform].includes(needle)
+      return a.name.toLowerCase().includes(needle) || platformLabelOf(a.platform).toLowerCase().includes(needle)
     })
   }, [list, q, filter])
 
@@ -598,7 +704,8 @@ export default function SettingsAccounts() {
                 {current.is_demo && <Badge className="shrink-0" tone="gamboge">示例</Badge>}
               </div>
               <p className="mt-0.5 text-[12px] leading-relaxed text-mist-500">
-                {platformLabel[current.platform]} · {platformFormatLabel(current.platform, current.content_format)}
+                {platformLabelOf(current.platform)} · {current.content_format ? `默认${platformFormatLabel(current.platform, current.content_format)}` : '未设置（按平台默认）'}
+                {(current.preferred_formats?.length ?? 0) > 0 ? ` · 常用：${current.preferred_formats!.map((f) => platformFormatLabel(current.platform, f)).join('、')}` : ''}
                 {current.platform === 'toutiao' ? ' · 工作区共享账号，通过发布包人工发布' : ' · 工作区共享账号，仅读取本人账号数据'}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -707,7 +814,7 @@ export default function SettingsAccounts() {
                           {a.is_demo && <Badge tone="gamboge">示例</Badge>}
                           {selected === a.id && <Pencil className="size-3 shrink-0 text-ink-500" />}
                         </div>
-                        <div className="text-[11.5px] text-mist-500">{platformLabel[a.platform]} · {platformFormatLabel(a.platform, a.content_format)}</div>
+                        <div className="text-[11.5px] text-mist-500">{platformLabelOf(a.platform)} · {a.preferred_formats?.[0] ? platformFormatLabel(a.platform, a.preferred_formats[0]) : formatOrUnset(a.platform, a.content_format)}</div>
                       </div>
                       {a.status === 'disabled' ? <Badge>已停用</Badge> : a.platform === 'wechat_mp' && <Badge tone={t.tone}>{t.label}</Badge>}
                     </button>

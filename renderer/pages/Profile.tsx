@@ -6,7 +6,8 @@ import { toast } from 'sonner'
 import { confirm, Dialog } from '@/components/dialog'
 import { AIFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
-import { Badge, Button, Card, CardHeader, cn, Empty, Field, formatLabel, IconButton, Input, Notice, PageHeader, PageLoading, PageState, platformLabel, PlatformMark, Select, Switch, Tabs, Textarea } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, IconButton, Input, Notice, PageHeader, PageLoading, PageState, platformFormatLabel, platformLabelOf, PlatformMark, Select, Switch, Tabs, Textarea } from '@/components/ui'
+import { formatDef } from '../../shared/platform-registry'
 import { HealthRing } from '@/components/health-ring'
 import { del, errorMessage, get, patch, post, put, rawRequest, stream } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
@@ -29,6 +30,15 @@ import StandardsTab from './standards-tab'
 const splitList = (s: string) => s.split(/[,，、\s]+/).map((x) => x.trim()).filter(Boolean)
 // P10 定位档案：只压低 Field 内部标签/提示密度，不改变 Field 结构。
 const fieldDensity = '[&>div>span]:text-[12.5px] [&>p]:text-[12px] [&>p]:leading-[1.55]'
+
+/** D-232：POST /accounts/{id}/profile-suggest 的响应（只返回建议，不落库）。 */
+interface StyleSuggestion {
+  positioning_tags: string[]
+  preferred_formats: string[]
+  style_summary: string
+  persona_tone: string
+  degraded?: boolean
+}
 
 interface BootstrapDraft {
   positioning_tags: string[]
@@ -465,6 +475,7 @@ function CustomThemeCard({ account, profile, onSaved }: { account: Account; prof
 function PositioningTab({ account, profile, onSaved }: { account: Account; profile: Profile; onSaved: (p: Profile) => void }) {
   const inv = useInvalidate()
   const { data: me } = useMe()
+  const canWrite = useCanWrite()
   const [stockTarget, setStockTarget] = useState(String(profile.topic_stock_policy?.target_ready ?? 12))
   const [stockWarn, setStockWarn] = useState(String(profile.topic_stock_policy?.warn_ready ?? 6))
   const [stockEdited, setStockEdited] = useState(false)
@@ -488,6 +499,8 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
   useEffect(() => { setTimezone(profile.timezone ?? 'Asia/Shanghai') }, [profile.timezone])
   const [busy, setBusy] = useState(false)
   const [genBusy, setGenBusy] = useState(false)
+  const [suggestBusy, setSuggestBusy] = useState(false)
+  const [suggestion, setSuggestion] = useState<StyleSuggestion | null>(null)
   const abort = useRef<AbortController | null>(null)
   const save = async () => {
     setBusy(true)
@@ -526,6 +539,38 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
     } finally {
       setGenBusy(false)
     }
+  }
+  const requestSuggest = async () => {
+    if (suggestBusy) return
+    setSuggestBusy(true)
+    try {
+      const res = await post<StyleSuggestion>(`/accounts/${account.id}/profile-suggest`, {})
+      const next: StyleSuggestion = {
+        positioning_tags: res?.positioning_tags ?? [],
+        preferred_formats: res?.preferred_formats ?? [],
+        style_summary: res?.style_summary ?? '',
+        persona_tone: res?.persona_tone ?? '',
+        degraded: res?.degraded,
+      }
+      if (next.degraded && !next.positioning_tags.length && !next.preferred_formats.length && !next.style_summary && !next.persona_tone) {
+        toast.info('AI 识别暂未返回可用建议，请稍后重试或手动补充。')
+        return
+      }
+      setSuggestion(next)
+    } catch (e) {
+      toast.error(errorMessage(e))
+    } finally {
+      setSuggestBusy(false)
+    }
+  }
+  const applySuggestion = () => {
+    if (!suggestion) return
+    // D-232：只写本页草稿，不自动保存；用户点击「保存档案」后按整档案覆盖语义 PUT 完整画像。
+    if (suggestion.positioning_tags.length) setTags(suggestion.positioning_tags.join(' '))
+    if (suggestion.style_summary) setSummary(suggestion.style_summary)
+    if (suggestion.persona_tone) setTone(suggestion.persona_tone)
+    setSuggestion(null)
+    toast.success('已应用到定位档案草稿，请检查后保存档案')
   }
   const [params, setParams] = useSearchParams()
   const [wizard, setWizard] = useState(params.get('wizard') === '1')
@@ -575,8 +620,8 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
       {wizard && <BootstrapWizard account={account} onClose={closeWizard} onApply={apply} />}
       <NextStepAfterProfile account={account} />
       <div className="grid grid-cols-1 gap-[14px_18px] p-[8px_20px_20px] min-[1041px]:grid-cols-2">
-        <Field label="账号类型" hint="如需更换请到设置 → 账号的「修改类型」；已有作品保持原类型。业务定位（标签、读者、人设等）可随时调整" plain className={fieldDensity}>
-          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-[12.5px] text-mist-700"><PlatformMark platform={account.platform} size="sm" />{formatLabel[account.content_format]}</div>
+        <Field label="默认形态" hint="可在设置 → 账号修改默认形态；只影响之后新建作品的默认选择；已有作品保持原形态。业务定位（标签、读者、人设等）可随时调整" plain className={fieldDensity}>
+          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-[12.5px] text-mist-700"><PlatformMark platform={account.platform} size="sm" />{account.content_format ? platformFormatLabel(account.platform, account.content_format) : '未设置（按平台默认）'}</div>
         </Field>
         {me?.role === 'owner' && <>
           <Field label="目标库存" hint="可排期选题目标，1–100 条" className={fieldDensity}><Input aria-label="目标库存" className="text-[12.5px]" type="number" min={1} max={100} step={1} value={stockTarget} onChange={(e) => { setStockTarget(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
@@ -601,6 +646,40 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
           </div>
         </Field>
       </div>
+      {canWrite && (
+        <div className="space-y-2 px-5 pb-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" variant="outline" icon={<Sparkles className="size-3.5" />} loading={suggestBusy} disabled={genBusy} onClick={() => void requestSuggest()}>
+              {suggestBusy ? '识别中…' : '让 AI 识别账号风格'}
+            </Button>
+            <span className="text-xs text-mist-400">只生成建议，不会自动保存；点击「应用建议」写入本页草稿后再保存档案。</span>
+          </div>
+          {suggestion && (
+            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-medium">建议定位标签</span>
+                  {suggestion.positioning_tags.length > 0
+                    ? suggestion.positioning_tags.map((tag) => <Badge key={tag} tone="ink">{tag}</Badge>)
+                    : <span className="text-xs text-mist-500">无</span>}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-medium">建议常用形态（到设置 → 账号调整）</span>
+                  {suggestion.preferred_formats.length > 0
+                    ? suggestion.preferred_formats.map((f) => <Badge key={f} tone="gray">{platformFormatLabel(account.platform, f)}</Badge>)
+                    : <span className="text-xs text-mist-500">无</span>}
+                </div>
+                {suggestion.style_summary && <p className="text-xs text-ink-700/80">风格摘要：{suggestion.style_summary}</p>}
+                {suggestion.persona_tone && <p className="text-xs text-ink-700/80">人设与语气：{suggestion.persona_tone}</p>}
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="outline" size="sm" disabled={suggestion.positioning_tags.length === 0 && !suggestion.style_summary && !suggestion.persona_tone} onClick={applySuggestion}>应用建议</Button>
+                  <Button variant="ghost" size="sm" onClick={() => setSuggestion(null)}>忽略</Button>
+                </div>
+              </div>
+            </Notice>
+          )}
+        </div>
+      )}
       <div className="flex justify-end border-t border-mist-100 bg-[color-mix(in_srgb,var(--ops-subtle)_52%,var(--ops-surface))] p-[12px_20px]"><Button variant="primary" loading={busy} onClick={save} disabled={genBusy || (me?.role === 'owner' && !stockValid)}>保存档案</Button></div>
     </Card>
   )
@@ -874,7 +953,8 @@ export default function ProfilePage() {
   const roleLabel = me?.role === 'owner' ? '工作区所有者' : me?.role === 'editor' ? '编辑者' : '观察者 · 只读'
   const accountActive = acc.status === 'active'
   const wx = acc.platform === 'wechat_mp'
-  const comic = acc.content_format === 'comic'
+  // D-232：角色卡按平台是否支持 comic 形态显示（wechat_mp/xhs 常显、toutiao 隐藏），不再看账号默认形态。
+  const hasComic = !!formatDef(acc.platform, 'comic')
   const items = [
     { value: 'positioning' as const, label: '定位' },
     { value: 'samples' as const, label: '风格样本' },
@@ -886,13 +966,13 @@ export default function ProfilePage() {
     { value: 'comments' as const, label: '评论台账' },
     { value: 'standards' as const, label: '回复标准' },
     { value: 'skills' as const, label: '写作技能' },
-    ...(comic ? [{ value: 'characters' as const, label: '角色卡' }] : []),
+    ...(hasComic ? [{ value: 'characters' as const, label: '角色卡' }] : []),
     ...(wx ? [{ value: 'layout' as const, label: '排版' }] : []),
   ]
   return (
     <div className="mx-auto max-w-[1540px] animate-fade-in [&>div:first-child]:mb-[18px] [&>div:first-child]:gap-[18px] [&>div:first-child_h1]:text-[28px] [&>div:first-child_h1]:leading-[1.25] [&>div:first-child_h1]:tracking-[-.035em] [&>div:first-child_p]:mt-[7px] [&>div:first-child_p]:text-[12.5px] [&>div:first-child_p]:leading-[1.6] [&>div:first-child>div:first-child>div:first-child]:mb-[5px] [&>div:first-child>div:first-child>div:first-child]:text-[12.5px]">
       <PageHeader
-        eyebrow={`${acc.name} / ${platformLabel[acc.platform]} · ${formatLabel[acc.content_format]}`}
+        eyebrow={`${acc.name} / ${platformLabelOf(acc.platform)} · ${acc.content_format ? platformFormatLabel(acc.platform, acc.content_format) : '未设置（按平台默认）'}`}
         title="账号档案"
         desc="定位、风格和默认设置。每个账号单独维护。"
         action={
@@ -923,7 +1003,7 @@ export default function ProfilePage() {
       {tab === 'analysis' && <AccountAnalysisTab key={acc.id} accountId={acc.id} />}
       {tab === 'profile-check' && <ProfileCheckTab key={acc.id} accountId={acc.id} />}
       {tab === 'skills' && <SkillsTab key={acc.id} accountId={acc.id} />}
-      {tab === 'characters' && comic && <CharactersTab account={acc} />}
+      {tab === 'characters' && hasComic && <CharactersTab account={acc} />}
       {tab === 'layout' && wx && <LayoutTab key={acc.id} account={acc} profile={profile} onSaved={(p) => { setProfile(p); refetch() }} />}
       {tab === 'visual-dna' && <VisualDNATab key={acc.id} account={acc} />}
       {tab === 'benchmarks' && <BenchmarkTab key={acc.id} account={acc} />}

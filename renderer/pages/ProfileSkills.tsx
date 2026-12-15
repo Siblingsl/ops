@@ -78,7 +78,7 @@ function AccountSkills({ accountId }: { accountId: string }) {
           <Field label="预览任务"><Select aria-label="预览任务" value={task} onChange={e => setTask(e.target.value)}>{skillTasks.map(t => <option key={t} value={t}>{t}</option>)}</Select></Field>
           <Field label="预览作品"><Select aria-label="预览作品" value={workId} onChange={e => { setWorkId(e.target.value); setFormat('') }}><option value="">账号默认形态</option>{rows.map(w => <option key={w.id} value={w.id}>{w.title}</option>)}</Select></Field>
           <Field label="目标形态"><Select aria-label="目标形态" value={workId ? rows.find(w => w.id === workId)?.content_format ?? '' : format} disabled={!!workId} onChange={e => setFormat(e.target.value)}>
-            <option value="">账号默认形态</option>{skillFormats.filter(f => !account || platformFormats[account.platform].some(value => value === f.value)).map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
+            <option value="">账号默认形态</option>{skillFormats.filter(f => !account || (platformFormats[account.platform] ?? []).some(value => value === f.value)).map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
           </Select></Field>
         </div>
         {works.error && <Notice tone="gamboge">作品列表读取失败。<Button onClick={() => void works.refetch()}>重试作品列表</Button></Notice>}

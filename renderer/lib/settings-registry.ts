@@ -36,7 +36,7 @@ export const settingsEntries: SettingsEntry[] = [
   // 保留冻结深链，但宿主必须是主窗口工具页（F01）；tool 让桌面设置宿主让出主窗。
   { path: '/settings/plugins', label: '插件与工具', group: '工作区设置', scope: '个人', icon: Plug, keywords: '插件 MCP 连接 工具 stdio 启用', frozenHidden: true, tool: true },
   { path: '/settings/security', label: '登录与安全', group: '工作区设置', scope: '个人', icon: KeyRound, keywords: '密码 登录' },
-  { path: '/settings/accounts', label: '平台账号与凭证', group: '工作区设置', scope: '当前账号', icon: Users, keywords: '公众号 微信公众号 小红书 今日头条 登录 凭证 回填 账号类型' },
+  { path: '/settings/accounts', label: '平台账号与凭证', group: '工作区设置', scope: '当前账号', icon: Users, keywords: '公众号 微信公众号 小红书 今日头条 登录 凭证 回填 账号类型 默认形态 常用形态' },
   { path: '/settings/members', label: '成员与邀请', group: '工作区设置', scope: '工作区', icon: Users, keywords: '协作 邀请码 工作区名称' },
   { path: '/settings/models', label: '模型配置', desktopLabel: '服务器模型', group: '工作区设置', scope: '工作区', icon: Cpu, keywords: '供应商 API 路由 采样' },
   // D-227：解冻桌面 AI 策略（保留 webHidden），归入「AI 模型」并紧跟「服务器模型」，打通服务器模型与本机客户端 AI 执行位置切换。

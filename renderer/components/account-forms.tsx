@@ -1,39 +1,23 @@
 import { CheckCircle2, ChevronRight, CircleAlert, Copy, Globe2, ShieldCheck } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Badge, Button, cn, Field, Input, Notice, PlatformMark, platformLabel, Textarea } from '@/components/ui'
+import { PreferredFormatsField } from '@/components/format-picker'
+import { Badge, Button, cn, Field, Input, Notice, PlatformMark, platformLabelOf, Textarea } from '@/components/ui'
 import { ApiError, errorMessage, post, put } from '@/lib/api'
 import { copyText, fmtTime } from '@/lib/format'
 import { useSystemInfo } from '@/lib/session'
-import type { Account, ContentFormat, CredState, Platform } from '@/lib/types'
+import type { Account, CredState, Platform } from '@/lib/types'
 import { useSettingsDraft } from '@/lib/desktop-settings'
-
-// D-048 首批预设类型（与 ui.tsx platformFormats、后端 formatMatrix 一致）。每个类型都有真实工作流。
-const matrix: Record<Platform, { value: ContentFormat; label: string; desc: string }[]> = {
-  wechat_mp: [
-    { value: 'long_article', label: '长图文', desc: '图文并茂的文章，写入公众号草稿箱' },
-    { value: 'qa_article', label: '问答体长图文', desc: '以问题与回答组织全文的深度文章，写入公众号草稿箱' },
-    { value: 'briefing', label: '资讯简报', desc: '导语加条目的短篇汇总，篇幅更紧凑，写入公众号草稿箱' },
-    { value: 'card_post', label: '图文卡片', desc: '逐卡文案配 AI 生成图片，写入公众号图片消息草稿' },
-    { value: 'script', label: '口播脚本', desc: '镜头化脚本文档（镜号/口播/画面），脚本辅助，不含视频制作' },
-    { value: 'comic', label: '漫画', desc: '角色卡 + 分镜脚本 + 逐格文案与回传图片' },
-  ],
-  xhs: [
-    { value: 'image_note', label: '图文笔记', desc: '多图 + 短文，生成发布包手动发布' },
-    { value: 'list_note', label: '清单合集笔记', desc: '以编号清单组织要点与合集，生成发布包手动发布' },
-    { value: 'card_post', label: '图文卡片', desc: '逐卡文案配 AI 生成图片，打包进发布包' },
-    { value: 'script', label: '口播脚本', desc: '镜头化脚本文档（镜号/口播/画面），脚本辅助，不含视频制作' },
-    { value: 'comic', label: '漫画', desc: '角色卡 + 分镜脚本 + 逐格文案与回传图片' },
-  ],
-  toutiao: [
-    { value: 'long_article', label: '文章', desc: '头条文章，生成发布包后手动发布' },
-    { value: 'micro_post', label: '微头条', desc: '短内容，可不配图，生成发布包后手动发布' },
-  ],
-}
+import { availablePlatforms } from '../../shared/platform-registry'
 
 // OPT-S04：新建账号默认只突出两个核心平台；今日头条降权为「更多实验平台」，暂缓维护。
-// matrix 仍保留 toutiao 完整定义，历史头条账号的类型切换与只读展示不受影响。
 const PRIMARY_PLATFORMS: Platform[] = ['wechat_mp', 'xhs']
+// D-232：平台清单读平台注册表。primary 为主推网格；experimental 收进「更多实验平台（暂缓维护）」；
+// 其余 available 且非 primary/experimental 的新平台自动排在主推网格之后。形态不再在这里手抄，见 PreferredFormatsField。
+const REGISTRY_AVAILABLE = availablePlatforms()
+const EXTRA_PLATFORMS = REGISTRY_AVAILABLE.filter((p) => !PRIMARY_PLATFORMS.includes(p.key) && !p.experimental)
+const EXPERIMENTAL_PLATFORMS = REGISTRY_AVAILABLE.filter((p) => p.experimental)
+const isExperimentalPlatform = (p: Platform) => EXPERIMENTAL_PLATFORMS.some((d) => d.key === p)
 
 export function AccountCreateForm({
   onCreated,
@@ -54,17 +38,18 @@ export function AccountCreateForm({
 }) {
   const [platform, setPlatform] = useState<Platform>(defaultPlatform)
   const [showExperimental, setShowExperimental] = useState(defaultPlatform === 'toutiao')
-  const [format, setFormat] = useState<ContentFormat>(matrix[defaultPlatform][0].value)
+  const [preferred, setPreferred] = useState<string[]>([])
   const [name, setName] = useState('')
   const [typeNote, setTypeNote] = useState('')
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; platform?: string; content_format?: string }>({})
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; platform?: string; preferred_formats?: string }>({})
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
-  const clearDraft = useSettingsDraft(!!(name || typeNote) || platform !== defaultPlatform || format !== matrix[defaultPlatform][0].value, busy)
+  const dirty = !!(name || typeNote || preferred.length) || platform !== defaultPlatform
+  const clearDraft = useSettingsDraft(dirty, busy)
   const pick = (p: Platform) => {
     setPlatform(p)
-    setFormat(matrix[p][0].value)
-    setFieldErrors((current) => ({ ...current, platform: undefined, content_format: undefined }))
+    setPreferred([])
+    setFieldErrors((current) => ({ ...current, platform: undefined, preferred_formats: undefined }))
   }
   const submit = async () => {
     if (busyRef.current) return
@@ -73,13 +58,16 @@ export function AccountCreateForm({
     onBusyChange?.(true)
     try {
       if (beforeSubmit && !(await beforeSubmit())) return
-      const a = await post<Account>('/accounts', { platform, name, content_format: format, type_note: typeNote.trim() })
+      // D-232：不再提交 content_format；后端按平台注册表落默认形态。空偏好不传。
+      const payload: Record<string, unknown> = { platform, name, type_note: typeNote.trim() }
+      if (preferred.length > 0) payload.preferred_formats = preferred
+      const a = await post<Account>('/accounts', payload)
       onSubmitFinished?.(true)
       clearDraft()
       setName('')
       setTypeNote('')
+      setPreferred([])
       setPlatform(defaultPlatform)
-      setFormat(matrix[defaultPlatform][0].value)
       setBusy(false)
       onBusyChange?.(false)
       onCreated(a)
@@ -93,6 +81,10 @@ export function AccountCreateForm({
       onBusyChange?.(false)
     }
   }
+  const namePlaceholder = platform === 'wechat_mp' ? '例如：周末读书会'
+    : platform === 'xhs' ? '例如：小周的生活笔记'
+      : platform === 'toutiao' ? '例如：小周的阅读笔记'
+        : '例如：我的内容账号'
   return (
     <div className="space-y-5">
       <div>
@@ -101,8 +93,8 @@ export function AccountCreateForm({
           <div className="flex items-center gap-3 rounded-xl border border-mist-200 bg-mist-50/60 p-3.5">
             <PlatformMark platform={platform} size="lg" />
             <div>
-              <div className="text-sm font-semibold text-mist-900">{platformLabel[platform]}</div>
-              <div className="text-xs text-mist-500">{platform === 'toutiao' ? '仅支持发布包与手动导入（当前主推微信公众号与小红书，暂缓维护）' : '账号将添加到当前工作区'}</div>
+              <div className="text-sm font-semibold text-mist-900">{platformLabelOf(platform)}</div>
+              <div className="text-xs text-mist-500">{isExperimentalPlatform(platform) ? '仅支持发布包与手动导入（当前主推微信公众号与小红书，暂缓维护）' : '账号将添加到当前工作区'}</div>
             </div>
           </div>
         ) : (
@@ -114,71 +106,74 @@ export function AccountCreateForm({
                     platform === p ? 'border-ink-400 bg-ink-50/60 ring-3 ring-ink-100' : 'border-mist-200 hover:border-mist-300')}>
                   <PlatformMark platform={p} size="lg" />
                   <div>
-                    <div className="text-sm font-semibold text-mist-900">{platformLabel[p]}</div>
+                    <div className="text-sm font-semibold text-mist-900">{platformLabelOf(p)}</div>
                     <div className="text-xs text-mist-500">{p === 'wechat_mp' ? '官方接口写入草稿箱' : '人工发布，无需接口凭证'}</div>
                   </div>
                 </button>
               ))}
-            </div>
-            <button
-              type="button"
-              data-testid="toggle-experimental-platforms"
-              aria-expanded={showExperimental}
-              onClick={() => {
-                if (showExperimental) {
-                  setShowExperimental(false)
-                  if (platform === 'toutiao') pick('wechat_mp')
-                } else {
-                  setShowExperimental(true)
-                }
-              }}
-              className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-1 py-1 text-left text-[12px] text-mist-400 transition hover:text-mist-600"
-            >
-              <ChevronRight className={cn('size-3.5 shrink-0 transition-transform', showExperimental && 'rotate-90')} />
-              {showExperimental ? '收起更多实验平台' : '显示更多实验平台（暂缓维护）'}
-            </button>
-            {showExperimental && (
-              <div className="space-y-2 rounded-xl border border-mist-200 bg-mist-50/50 p-3">
-                <p className="text-[12px] leading-relaxed text-mist-500">当前主推微信公众号与小红书；以下实验平台暂缓维护，仅支持发布包与手动导入。</p>
-                <button type="button" onClick={() => pick('toutiao')}
-                  className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition',
-                    platform === 'toutiao' ? 'border-ink-400 bg-white ring-3 ring-ink-100' : 'border-mist-200 bg-white hover:border-mist-300')}>
-                  <PlatformMark platform="toutiao" size="lg" />
+              {EXTRA_PLATFORMS.map((p) => (
+                <button key={p.key} type="button" onClick={() => pick(p.key)}
+                  className={cn('flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition',
+                    platform === p.key ? 'border-ink-400 bg-ink-50/60 ring-3 ring-ink-100' : 'border-mist-200 hover:border-mist-300')}>
+                  <PlatformMark platform={p.key} size="lg" />
                   <div>
-                    <div className="text-sm font-semibold text-mist-900">{platformLabel.toutiao}</div>
-                    <div className="text-xs text-mist-500">仅支持发布包与手动导入（暂缓维护）</div>
+                    <div className="text-sm font-semibold text-mist-900">{p.label}</div>
+                    <div className="text-xs text-mist-500">账号将添加到当前工作区</div>
                   </div>
                 </button>
-              </div>
-            )}
+              ))}
+            </div>
+            {EXPERIMENTAL_PLATFORMS.length > 0 && <>
+              <button
+                type="button"
+                data-testid="toggle-experimental-platforms"
+                aria-expanded={showExperimental}
+                onClick={() => {
+                  if (showExperimental) {
+                    setShowExperimental(false)
+                    if (platform === 'toutiao') pick('wechat_mp')
+                  } else {
+                    setShowExperimental(true)
+                  }
+                }}
+                className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-1 py-1 text-left text-[12px] text-mist-400 transition hover:text-mist-600"
+              >
+                <ChevronRight className={cn('size-3.5 shrink-0 transition-transform', showExperimental && 'rotate-90')} />
+                {showExperimental ? '收起更多实验平台' : '显示更多实验平台（暂缓维护）'}
+              </button>
+              {showExperimental && (
+                <div className="space-y-2 rounded-xl border border-mist-200 bg-mist-50/50 p-3">
+                  <p className="text-[12px] leading-relaxed text-mist-500">当前主推微信公众号与小红书；以下实验平台暂缓维护，仅支持发布包与手动导入。</p>
+                  {EXPERIMENTAL_PLATFORMS.map((p) => (
+                    <button key={p.key} type="button" onClick={() => pick(p.key)}
+                      className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition',
+                        platform === p.key ? 'border-ink-400 bg-white ring-3 ring-ink-100' : 'border-mist-200 bg-white hover:border-mist-300')}>
+                      <PlatformMark platform={p.key} size="lg" />
+                      <div>
+                        <div className="text-sm font-semibold text-mist-900">{p.label}</div>
+                        <div className="text-xs text-mist-500">仅支持发布包与手动导入（暂缓维护）</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>}
           </div>
         )}
         {fieldErrors.platform && <p role="alert" className="mt-1.5 text-xs text-danger">{fieldErrors.platform}</p>}
       </div>
       <Field label="账号名称" hint="只用于区分账号，可以和平台上的名称不同" error={fieldErrors.name}>
-        <Input value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((current) => ({ ...current, name: undefined })) }} placeholder={platform === 'wechat_mp' ? '例如：周末读书会' : platform === 'toutiao' ? '例如：小周的阅读笔记' : '例如：小周的生活笔记'} />
+        <Input value={name} onChange={(e) => { setName(e.target.value); setFieldErrors((current) => ({ ...current, name: undefined })) }} placeholder={namePlaceholder} />
       </Field>
-      <div>
-        <div className="mb-2 text-[13px] font-medium text-mist-700">账号类型</div>
-        <div className="space-y-2">
-          {matrix[platform].map((f) => (
-            <label key={f.value} className={cn('flex cursor-pointer items-center gap-3 rounded-lg border px-3.5 py-2.5 transition',
-              format === f.value ? 'border-ink-400 bg-ink-50/50' : 'border-mist-200 hover:border-mist-300')}>
-              <input type="radio" className="accent-ink-600" checked={format === f.value} onChange={() => { setFormat(f.value); setFieldErrors((current) => ({ ...current, content_format: undefined })) }} />
-              <span className="flex-1">
-                <span className="text-sm font-medium text-mist-800">{f.label}</span>
-                <span className="ml-2 text-xs text-mist-500">{f.desc}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-        {fieldErrors.content_format && <p role="alert" className="mt-1.5 text-xs text-danger">{fieldErrors.content_format}</p>}
-        <p className="mt-2 text-xs text-mist-400">类型决定这个账号的编辑器、检查和输出方式；创建后可在设置页同平台内更换，已有作品保持原类型。</p>
-      </div>
-      <Field label="类型补充说明（可选）" hint="最多 200 字。只帮助 AI 理解定位，不改变创作流程。">
+      <Field label="账号补充说明（可选）" hint="只帮助 AI 理解这个账号的定位与风格，不限制创作形态；最多 200 字。">
         <Textarea rows={2} value={typeNote} maxLength={200} onChange={(e) => setTypeNote(e.target.value)}
-          placeholder={format === 'comic' ? '例如：四格职场日常，主角是入职三年的产品助理' : '例如：面向转型工程师，多写可复现的实操步骤'} />
+          placeholder="例如：面向转型工程师，多写可复现的实操步骤" />
       </Field>
+      <div className="space-y-2">
+        <PreferredFormatsField platform={platform} value={preferred} onChange={setPreferred} disabled={busy} error={fieldErrors.preferred_formats} />
+        {preferred.length === 0 && <p className="text-xs text-mist-400">不选也可以创建；之后在新建作品时选择形态，AI 会按账号画像给出建议。</p>}
+      </div>
+      <p className="text-xs text-mist-400">创建后可在账号设置里让 AI 识别风格、补充定位标签。</p>
       <Button variant="primary" onClick={submit} loading={busy} disabled={busy} className="w-full">{submitText}</Button>
     </div>
   )

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, Empty, Input, Notice, PageHeader, PageState, Tabs } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, FormatBadge, Input, Notice, PageHeader, PageState, platformLabelOf, Tabs } from '@/components/ui'
 import { api, errorMessage, get, rawRequest } from '@/lib/api'
 import { emptySkillForm, skillFields, skillScopeLabel, type SkillDefinition, type SkillForm, type SkillImpact, type SkillList } from '@/lib/skills'
 import { useAccounts, useMe } from '@/lib/session'
@@ -146,7 +146,17 @@ function SkillDefinitionDialog({ id, mode, onClose, onCopy, onSaved }: {
       </section>
       <section className="rounded-xl border border-mist-100 bg-white p-4">
         <h3 className="text-[13px] font-semibold text-ink-800">适用配置</h3>
-        <p className="mt-1 leading-relaxed text-mist-600">平台：{def.platforms.join('、') || '全部'}；形态：{def.content_formats.join('、') || '全部'}；任务：{def.task_types.join('、') || '默认创作集合'}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5 leading-relaxed text-mist-600">
+          <span>平台：</span>
+          {def.platforms.length > 0
+            ? def.platforms.map(p => <Badge key={p} tone="gray">{platformLabelOf(p)}</Badge>)
+            : <span>全部</span>}
+          <span className="ml-2">形态：</span>
+          {def.content_formats.length > 0
+            ? def.content_formats.map(f => <FormatBadge key={f} platform={def.platforms.length === 1 ? def.platforms[0] : ''} format={f} />)
+            : <span>全部</span>}
+          <span className="ml-2">任务：{def.task_types.join('、') || '默认创作集合'}</span>
+        </div>
       </section>
       <section className="rounded-xl border border-mist-100 bg-white p-4">
         <h3 className="text-[13px] font-semibold text-ink-800">完整指令（只读）</h3>
