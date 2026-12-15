@@ -508,6 +508,10 @@ func (s *Server) purgeTrash(w http.ResponseWriter, r *http.Request) error {
 	if r.URL.Query().Get("confirm") != "true" {
 		return apiErr(409, "confirm_required", "彻底删除后无法恢复，请确认。")
 	}
+	// DV2-92：彻底删除不可逆，要求 5 分钟内的密码再验证；未验证返回 reauth_required。
+	if err := s.requireReauth(r.Context()); err != nil {
+		return err
+	}
 	if err := s.purge(r.Context(), typ, id); err != nil {
 		return err
 	}

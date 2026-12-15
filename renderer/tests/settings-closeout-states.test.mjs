@@ -147,3 +147,12 @@ test('DV2-91 S04T02 verdict 入口仅 owner，非 owner 显示只读说明', () 
   assert.match(src, /data-testid="quality-verdict-readonly"/)
   assert.match(src, /新旧对比跑批与结论标记由所有者执行/)
 })
+
+test('DV2-92 S04T06 彻底删除要求密码再验证，reauth_required 有重试提示', () => {
+  const src = read('../pages/settings/Trash.tsx')
+  assert.match(src, /data-testid="trash-purge-dialog"/)
+  assert.match(src, /type="password"/)
+  assert.match(src, /post\('\/auth\/reauth', \{ password \}\)/)
+  assert.match(src, /reauth_required/)
+  assert.match(src, /请重新输入当前密码后再试/)
+})

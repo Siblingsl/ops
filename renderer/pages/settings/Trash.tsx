@@ -3,17 +3,72 @@ import { AlertTriangle, Info, RotateCcw, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { confirm } from '@/components/dialog'
-import { Badge, Button, Card, cn, Empty, Notice, PageHeader, PageState, Tabs, platformLabel, platformFormatLabel } from '@/components/ui'
+import { Dialog } from '@/components/dialog'
+import { Badge, Button, Card, cn, Empty, Input, Notice, PageHeader, PageState, Tabs, platformLabel, platformFormatLabel } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import type { Platform, ContentFormat } from '@/lib/types'
-import { del, errorMessage, get, post } from '@/lib/api'
+import { ApiError, del, errorMessage, get, post } from '@/lib/api'
 import { fmtTime } from '@/lib/format'
 import { useCanWrite, useInvalidate } from '@/lib/session'
 
 interface Item { type: 'work' | 'topic' | 'material' | 'style_sample' | 'character_card' | 'reference' | 'sensitive_word'; id: string; title: string; account_name: string | null; account_id: string | null; platform: Platform | null; content_format: ContentFormat | null; deleted_at: string; days_left: number }
 
 const typeLabel: Record<Item['type'], string> = { work: '作品', topic: '选题', material: '素材', style_sample: '风格样本', character_card: '角色卡', reference: '对标参考', sensitive_word: '敏感词' }
+
+/**
+ * DV2-92：彻底删除不可逆，确认框内要求输入当前密码并先调 `/auth/reauth`；
+ * 服务端仍会二次校验 reauth 窗口（reauth_required），这里只做入口体验，不放宽服务端。
+ */
+function PurgeDialog({ item, onClose, onDeleted }: { item: Item; onClose: () => void; onDeleted: () => void }) {
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async () => {
+    if (busy || !password) return
+    setBusy(true)
+    setError('')
+    try {
+      await post('/auth/reauth', { password })
+      await del(`/trash/${item.type}/${item.id}?confirm=true`)
+      onDeleted()
+    } catch (e) {
+      setError(e instanceof ApiError && e.code === 'reauth_required'
+        ? '登录验证已过期，请重新输入当前密码后再试。'
+        : errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog
+      open
+      onClose={busy ? () => {} : onClose}
+      title="彻底删除？"
+      width="max-w-md"
+      footer={<>
+        <Button variant="ghost" disabled={busy} onClick={onClose}>取消</Button>
+        <Button variant="danger" loading={busy} disabled={!password || busy} onClick={() => void submit()}>彻底删除</Button>
+      </>}
+    >
+      <div data-testid="trash-purge-dialog" className="space-y-3">
+        <p className="text-[13px] leading-relaxed text-mist-700">
+          「{item.title}」将被永久删除{item.type === 'work' ? '，包括图片文件和版本历史' : ''}，无法恢复。
+        </p>
+        <p className="text-[12px] leading-relaxed text-mist-500">为确认是你本人操作，请输入当前登录密码；验证 5 分钟内有效。</p>
+        <Input
+          type="password"
+          autoFocus
+          value={password}
+          placeholder="当前登录密码"
+          data-testid="trash-purge-password"
+          onChange={(e) => setPassword(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') void submit() }}
+        />
+        {error && <p role="alert" data-testid="trash-purge-error" className="text-[12px] text-danger">{error}</p>}
+      </div>
+    </Dialog>
+  )
+}
 
 export default function Trash() {
   const { data, isLoading, isError, error, failureReason, isFetching, refetch } = useQuery({ queryKey: ['trash'], queryFn: () => get<Item[]>('/trash') })
@@ -22,6 +77,7 @@ export default function Trash() {
   const canWrite = useCanWrite()
   const navigate = useNavigate()
   const [busyKey, setBusyKey] = useState('')
+  const [purgeTarget, setPurgeTarget] = useState<Item | null>(null)
   const busyRef = useRef(false)
   if (isLoading || (isError && !data)) return <PageState loading={isLoading} error={error ?? failureReason} retrying={isFetching} onRetry={() => void refetch()} />
   const all = data ?? []
@@ -44,20 +100,9 @@ export default function Trash() {
       setBusyKey('')
     }
   }
-  const purge = async (i: Item) => {
-    if (!(await confirm({ title: '彻底删除？', desc: `「${i.title}」将被永久删除${i.type === 'work' ? '，包括图片文件和版本历史' : ''}，无法恢复。`, confirmText: '彻底删除', danger: true }))) return
+  const purge = (i: Item) => {
     if (busyRef.current) return
-    busyRef.current = true
-    setBusyKey(`purge:${i.type}:${i.id}`)
-    try {
-      await del(`/trash/${i.type}/${i.id}?confirm=true`)
-      refetch()
-    } catch (e) {
-      toast.error(errorMessage(e))
-    } finally {
-      busyRef.current = false
-      setBusyKey('')
-    }
+    setPurgeTarget(i)
   }
   const count = (t: Item['type']) => all.filter((i) => i.type === t).length
   const urgent = list.filter((i) => i.days_left <= 3).length
@@ -116,7 +161,7 @@ export default function Trash() {
                     <div className="flex items-center justify-end gap-0.5">
                       {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-[7px] px-2 text-[11.5px] font-semibold" icon={<RotateCcw className="size-3.5" />} loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i)}>恢复</Button>}
                       {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-[7px] px-2 text-[11.5px] font-semibold" loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i, true)}>恢复并查看</Button>}
-                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" loading={busyKey === `purge:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => purge(i)}>彻底删除</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" disabled={!!busyKey} onClick={() => purge(i)}>彻底删除</Button>}
                     </div>
                   </li>
                 ))}
@@ -129,6 +174,13 @@ export default function Trash() {
           </>
         )}
       </Card>
+      {purgeTarget && (
+        <PurgeDialog
+          item={purgeTarget}
+          onClose={() => setPurgeTarget(null)}
+          onDeleted={() => { setPurgeTarget(null); refetch() }}
+        />
+      )}
     </div>
   )
 }
