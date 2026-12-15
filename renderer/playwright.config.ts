@@ -128,6 +128,8 @@ const desktopOnly = [
   'p07-p11-p09-production-states.spec.ts',
   // DV2-81：AUDIT 附录 D 四页专项（W03 / W05 / W06 / P12）。
   'w03-w05-w06-p12-work-surfaces.spec.ts',
+  // DV2-89：W04 发布前检查专项（优先级汇总 / 通过项分段 / 失败重试 / 重新检查）。
+  'w04-pre-publish-check.spec.ts',
 ]
 
 const sharedScenarios = [
