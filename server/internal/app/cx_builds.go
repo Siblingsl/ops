@@ -176,6 +176,8 @@ func decodeCXBuildOptions(raw json.RawMessage, targets []string) (map[string]any
 	return value, cardsOptions, coverOptions, nil
 }
 
+// cxTargetAllowed 是 D-232 §4.8 规定的逐项等价矩阵：保持现网 13 形态行为不变，
+// 不得按 Workflow/Family 粗粒度重写（card_post/comic 允许 cover_images/pptx/docx、script 全拒、xhs comic 不走 xhs_cards）。
 func cxTargetAllowed(platform, contentFormat, target string) bool {
 	switch target {
 	case "wechat_html", "stable_html", "long_image":
@@ -445,7 +447,7 @@ func cxBuildSourceSnapshot(ctx context.Context, tx pgx.Tx, workspaceID, workID u
 		themeID    string
 		templateID *uuid.UUID
 	)
-	query := `SELECT w.account_id,a.platform,w.content_format,w.revision,w.title,w.summary,w.viewpoint,w.topics,
+	query := `SELECT w.account_id,a.platform,coalesce(w.content_format,''),w.revision,w.title,w.summary,w.viewpoint,w.topics,
 		w.wechat_fields,w.cover_asset_id,w.cover_crops,w.theme,w.template_id
 		FROM work w JOIN platform_account a ON a.id=w.account_id
 		WHERE w.id=$1 AND a.workspace_id=$2 AND w.deleted_at IS NULL`

@@ -19,6 +19,8 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 const previewLinkTTL = 24 * time.Hour
@@ -54,6 +56,7 @@ type previewImage struct {
 type publicPreviewData struct {
 	Platform      string
 	ContentFormat string
+	FormatFamily  string
 	Title         string
 	AccountName   string
 	Theme         string
@@ -175,17 +178,21 @@ func (s *Server) getPublicPreview(w http.ResponseWriter, r *http.Request) error 
 	if err != nil {
 		return err
 	}
+	family := preferenceFormatFamily(data.Platform, data.ContentFormat)
 	if data.Platform == "toutiao" {
 		images := make([]map[string]any, 0, len(data.Images))
 		for _, image := range data.Images {
 			images = append(images, map[string]any{"url": image.URL, "alt_text": image.AltText, "ai_generated": image.AIGenerated})
 		}
 		return ok(w, map[string]any{
-			"platform": "toutiao", "content_format": data.ContentFormat, "title": data.Title, "account_name": data.AccountName,
+			"platform": data.Platform, "content_format": data.ContentFormat, "format_family": family,
+			"title": data.Title, "account_name": data.AccountName,
 			"body_text": data.BodyText, "article_html": data.ArticleHTML, "topics": data.Topics, "images": images,
 		})
 	}
+	// D-232：预览响应统一携带 platform + content_format + format_family，既有字段保持不变。
 	return ok(w, map[string]any{
+		"platform": data.Platform, "content_format": data.ContentFormat, "format_family": family,
 		"title": data.Title, "account_name": data.AccountName, "theme": data.Theme,
 		"custom_theme": data.CustomTheme, "sections": data.Sections, "assets": data.Assets,
 	})
@@ -248,19 +255,20 @@ func (s *Server) getPublicPreviewAsset(w http.ResponseWriter, r *http.Request) e
 // loadPublicPreview 读取公开预览所需的元数据与正文；JSON 接口与 HTML 页面共用同一套查询。
 // 头条分支复用 toutiaoPreviewPack 的既有校验与快照，不新增 SQL。
 func (s *Server) loadPublicPreview(ctx context.Context, token string, claims previewClaims) (*publicPreviewData, error) {
-	var title, accountName, theme, platform string
+	var title, accountName, theme, platform, contentFormat string
 	var accountID uuid.UUID
-	err := s.db.QueryRow(ctx, `SELECT w.title, a.name, w.theme, a.id, a.platform
+	err := s.db.QueryRow(ctx, `SELECT w.title, a.name, w.theme, a.id, a.platform, coalesce(w.content_format,'')
 		FROM work w JOIN platform_account a ON a.id=w.account_id
 		WHERE w.id=$1 AND a.workspace_id=$2 AND a.platform IN ('wechat_mp','toutiao') AND w.deleted_at IS NULL`,
-		claims.WorkID, claims.WorkspaceID).Scan(&title, &accountName, &theme, &accountID, &platform)
+		claims.WorkID, claims.WorkspaceID).Scan(&title, &accountName, &theme, &accountID, &platform, &contentFormat)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, errNotFound
 	}
 	if err != nil {
 		return nil, err
 	}
-	data := &publicPreviewData{Platform: platform, Title: title, AccountName: accountName, Theme: theme}
+	data := &publicPreviewData{Platform: platform, ContentFormat: contentFormat, FormatFamily: preferenceFormatFamily(platform, contentFormat),
+		Title: title, AccountName: accountName, Theme: theme}
 	if platform == "toutiao" {
 		return s.loadToutiaoPublicPreview(ctx, token, claims, data)
 	}
@@ -371,6 +379,7 @@ type previewPageSection struct {
 type previewPageView struct {
 	IsToutiao   bool
 	IsMicroPost bool
+	FormatLabel string
 	Title       string
 	AccountName string
 	Sections    []previewPageSection
@@ -397,6 +406,14 @@ func buildPublicPreviewPageView(data *publicPreviewData, token string) previewPa
 	}
 	if view.IsToutiao {
 		view.IsMicroPost = data.ContentFormat == "micro_post"
+		view.FormatLabel = platformfmt.FormatLabel(data.Platform, data.ContentFormat)
+		if view.FormatLabel == "" {
+			if view.IsMicroPost {
+				view.FormatLabel = "微头条"
+			} else {
+				view.FormatLabel = "文章"
+			}
+		}
 		view.Paragraphs = previewTextParagraphs(data.BodyText)
 		view.Images = data.Images
 		for _, topic := range data.Topics {
@@ -586,7 +603,7 @@ figcaption { margin-top: 6px; color: #7a828a; font-size: 12px; text-align: cente
 <body>
 <div class="notice">内部审阅预览 · 禁止直接当作已发表</div>
 <main class="page">
-{{if .IsToutiao}}<p class="kicker">今日头条 · {{if .IsMicroPost}}微头条{{else}}文章{{end}}</p>
+{{if .IsToutiao}}<p class="kicker">今日头条 · {{.FormatLabel}}</p>
 <h1>{{.Title}}</h1>
 <p class="account">{{.AccountName}}</p>
 {{range .Paragraphs}}<p class="body">{{.}}</p>

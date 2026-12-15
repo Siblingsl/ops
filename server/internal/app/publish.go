@@ -17,6 +17,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/microcosm-cc/bluemonday"
 
+	"ops/internal/platformfmt"
 	"ops/internal/secure"
 	"ops/internal/wechat"
 )
@@ -40,7 +41,9 @@ func (s *Server) pushPreview(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if m.Account.Platform != "wechat_mp" {
+	// D-232：发布通道由注册表 Def.PublishChannel 决定，不再按平台名硬编码分支。
+	previewChannel, found := platformfmt.PublishChannel(m.Account.Platform, m.ContentFormat)
+	if !found || (previewChannel != platformfmt.ChannelWechatNewsDraft && previewChannel != platformfmt.ChannelWechatNewspicDraft) {
 		return validation("只有公众号作品可以写入草稿")
 	}
 	ctx := r.Context()
@@ -163,7 +166,9 @@ func (s *Server) pushWechat(w http.ResponseWriter, r *http.Request) error {
 	if m.Account.IsDemo {
 		return demoAccountWriteError()
 	}
-	if m.Account.Platform != "wechat_mp" {
+	// D-232：按 Def.PublishChannel 分派发布处理器；planned/未注册形态不可达。
+	channel, ok := platformfmt.PublishChannel(m.Account.Platform, m.ContentFormat)
+	if !ok || (channel != platformfmt.ChannelWechatNewsDraft && channel != platformfmt.ChannelWechatNewspicDraft) {
 		return validation("只有公众号作品可以写入草稿")
 	}
 	var in pushInput
@@ -187,7 +192,8 @@ func (s *Server) pushWechat(w http.ResponseWriter, r *http.Request) error {
 	if m.Account.Credential == nil || m.Account.Credential.State == "not_configured" {
 		return apiErr(409, "wechat_error", "公众号凭证未配置，请到「设置 → 平台账号」填写 AppID 和 AppSecret")
 	}
-	if wk.ContentFormat == "comic" || wk.ContentFormat == "card_post" {
+	if channel == platformfmt.ChannelWechatNewspicDraft {
+		// 图片消息草稿：公众号 card_post / comic（保留 pushNewspic 语义）。
 		return s.pushNewspic(w, r, m, wk, in)
 	}
 	if wk.CoverAssetID == nil || len(wk.CoverCrops) == 0 {
@@ -841,7 +847,8 @@ func (s *Server) createPack(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if m.Account.Platform != "xhs" {
+	// D-232：发布通道由注册表 Def.PublishChannel 决定，仅 xhs_pack 可生成小红书发布包。
+	if channel, ok := platformfmt.PublishChannel(m.Account.Platform, m.ContentFormat); !ok || channel != platformfmt.ChannelXhsPack {
 		return validation("只有小红书作品生成发布包")
 	}
 	if in.BasisRevision != nil && *in.BasisRevision < 1 {

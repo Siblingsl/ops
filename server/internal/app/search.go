@@ -23,6 +23,7 @@ type SearchHit struct {
 	AccountName   string     `json:"account_name"`
 	Platform      string     `json:"platform,omitempty"`
 	ContentFormat string     `json:"content_format,omitempty"`
+	FormatFamily  string     `json:"format_family,omitempty"`
 	Status        string     `json:"status,omitempty"`
 	Link          string     `json:"link"`
 	Score         float64    `json:"score"`
@@ -173,13 +174,17 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request) error {
 		if (status != "" && h.Status != status) || (!since.IsZero() && h.UpdatedAt.Before(since)) {
 			return
 		}
+		// D-232：命中结果携带形态族，供跨平台汇总/展示。
+		if h.Platform != "" {
+			h.FormatFamily = preferenceFormatFamily(h.Platform, h.ContentFormat)
+		}
 		c := &cand{hit: h, body: body}
 		c.terms = terms(h.Title + " " + body)
 		cands = append(cands, c)
 	}
 	if types["work"] {
 		rows, err := s.db.Query(ctx, `SELECT w.id, w.title, w.status, a.id, a.name, w.updated_at,
-			coalesce((SELECT string_agg(s.heading || ' ' || s.content_md, ' ' ORDER BY s.position) FROM work_section s WHERE s.work_id=w.id AND s.deleted_at IS NULL), '') || ' ' || array_to_string(w.tags, ' '), a.platform,w.content_format
+			coalesce((SELECT string_agg(s.heading || ' ' || s.content_md, ' ' ORDER BY s.position) FROM work_section s WHERE s.work_id=w.id AND s.deleted_at IS NULL), '') || ' ' || array_to_string(w.tags, ' '), a.platform,coalesce(w.content_format,'')
 			FROM work w JOIN platform_account a ON a.id=w.account_id
 			WHERE a.workspace_id=$1 AND w.deleted_at IS NULL AND ($3::uuid IS NULL OR a.id=$3)
 			AND (w.title ILIKE ANY($2) OR w.viewpoint ILIKE ANY($2) OR array_to_string(w.tags, ' ') ILIKE ANY($2) OR EXISTS (SELECT 1 FROM work_section s WHERE s.work_id=w.id AND s.deleted_at IS NULL AND s.content_md ILIKE ANY($2)))
@@ -200,7 +205,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request) error {
 		rows.Close()
 	}
 	if types["topic"] {
-		rows, err := s.db.Query(ctx, `SELECT t.id, t.title, t.status, a.id, a.name, t.updated_at, t.angle || ' ' || t.hook || ' ' || t.audience,a.platform,t.format
+		rows, err := s.db.Query(ctx, `SELECT t.id, t.title, t.status, a.id, a.name, t.updated_at, t.angle || ' ' || t.hook || ' ' || t.audience,a.platform,coalesce(t.format,'')
 			FROM topic t JOIN platform_account a ON a.id=t.account_id
 			WHERE a.workspace_id=$1 AND t.deleted_at IS NULL AND ($3::uuid IS NULL OR a.id=$3)
 			AND (t.title ILIKE ANY($2) OR t.angle ILIKE ANY($2) OR t.hook ILIKE ANY($2)) ORDER BY t.updated_at DESC LIMIT 300`, ws, pats, accountID)

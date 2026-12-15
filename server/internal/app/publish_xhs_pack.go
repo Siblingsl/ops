@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
+	"ops/internal/platformfmt"
 	"ops/internal/secure"
 )
 
@@ -56,7 +57,8 @@ func (s *Server) packZip(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if platform != "xhs" {
+	// D-232：下载发布包按注册表 Def.PublishChannel 校验，仅 xhs_pack 可下载。
+	if channel, ok := platformfmt.PublishChannel(platform, contentFormat); !ok || channel != platformfmt.ChannelXhsPack {
 		return validation("只有小红书作品可以下载发布包")
 	}
 	if status != "packed" && status != "published" {

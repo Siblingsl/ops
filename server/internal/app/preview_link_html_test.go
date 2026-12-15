@@ -156,8 +156,21 @@ func TestPublicPreviewJSONContractUnchanged(t *testing.T) {
 			t.Fatalf("JSON 契约缺少字段 %s：%s", key, body)
 		}
 	}
-	if _, ok := payload["platform"]; ok {
-		t.Fatalf("公众号 JSON 不应出现 platform 字段：%s", body)
+	// D-232：公开预览 JSON 契约统一携带 platform + content_format + format_family。
+	for _, key := range []string{"platform", "content_format", "format_family"} {
+		if _, ok := payload[key]; !ok {
+			t.Fatalf("JSON 契约缺少字段 %s：%s", key, body)
+		}
+	}
+	var platform, contentFormat, formatFamily string
+	if err := json.Unmarshal(payload["platform"], &platform); err != nil || platform != "wechat_mp" {
+		t.Fatalf("platform = %q（err=%v），want wechat_mp", platform, err)
+	}
+	if err := json.Unmarshal(payload["content_format"], &contentFormat); err != nil || contentFormat != "long_article" {
+		t.Fatalf("content_format = %q（err=%v），want long_article", contentFormat, err)
+	}
+	if err := json.Unmarshal(payload["format_family"], &formatFamily); err != nil || formatFamily != "article" {
+		t.Fatalf("format_family = %q（err=%v），want article", formatFamily, err)
 	}
 	var title string
 	if err := json.Unmarshal(payload["title"], &title); err != nil || title != work.Title {

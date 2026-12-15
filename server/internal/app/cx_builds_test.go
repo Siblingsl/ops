@@ -978,3 +978,62 @@ func TestCX02BuildVersusConcurrentPatchSerializesAsConflict(t *testing.T) {
 		}
 	}
 }
+
+// D-232：cxTargetAllowed 是 §4.8 规定的逐项等价矩阵（不得按 Workflow/Family 粗粒度重写）。
+// 13 形态 × 构建目标全量比对固定期望表，并覆盖任务卡点名的边界：
+// card_post/comic 允许 cover_images/pptx/docx、script 全拒、xhs comic 不走 xhs_cards。
+func TestD232CXTargetAllowedMatrixEquivalence(t *testing.T) {
+	pairs := [][2]string{
+		{"wechat_mp", "long_article"}, {"wechat_mp", "qa_article"}, {"wechat_mp", "briefing"},
+		{"wechat_mp", "card_post"}, {"wechat_mp", "script"}, {"wechat_mp", "comic"},
+		{"xhs", "image_note"}, {"xhs", "list_note"}, {"xhs", "card_post"}, {"xhs", "script"}, {"xhs", "comic"},
+		{"toutiao", "long_article"}, {"toutiao", "micro_post"},
+	}
+	if len(pairs) != 13 {
+		t.Fatalf("D-232 available 形态应为 13 个，got %d", len(pairs))
+	}
+	targets := []string{"wechat_html", "stable_html", "long_image", "xhs_cards", "cover_images", "pptx", "docx"}
+	want := func(platform, format, target string) bool {
+		switch target {
+		case "wechat_html", "stable_html", "long_image":
+			return platform == "wechat_mp" && (format == "long_article" || format == "qa_article" || format == "briefing")
+		case "xhs_cards":
+			return platform == "xhs" && (format == "image_note" || format == "list_note" || format == "card_post")
+		case "cover_images", "pptx", "docx":
+			return (platform == "wechat_mp" || platform == "xhs") && format != "script" && format != "micro_post"
+		}
+		return false
+	}
+	for _, p := range pairs {
+		for _, target := range targets {
+			got := cxTargetAllowed(p[0], p[1], target)
+			if exp := want(p[0], p[1], target); got != exp {
+				t.Fatalf("cxTargetAllowed(%s, %s, %s) = %v, want %v", p[0], p[1], target, got, exp)
+			}
+		}
+		if cxTargetAllowed(p[0], p[1], "unknown_target") {
+			t.Fatalf("未知构建目标 %s/%s 不应允许", p[0], p[1])
+		}
+	}
+	// 任务卡点名边界逐条复核。
+	for _, p := range [][2]string{{"wechat_mp", "card_post"}, {"wechat_mp", "comic"}, {"xhs", "card_post"}, {"xhs", "comic"}} {
+		for _, target := range []string{"cover_images", "pptx", "docx"} {
+			if !cxTargetAllowed(p[0], p[1], target) {
+				t.Fatalf("%s/%s 应允许 %s", p[0], p[1], target)
+			}
+		}
+	}
+	for _, p := range [][2]string{{"wechat_mp", "script"}, {"xhs", "script"}} {
+		for _, target := range targets {
+			if cxTargetAllowed(p[0], p[1], target) {
+				t.Fatalf("%s/%s 不应允许任何构建目标 %s", p[0], p[1], target)
+			}
+		}
+	}
+	if cxTargetAllowed("xhs", "comic", "xhs_cards") {
+		t.Fatal("xhs comic 不应走 xhs_cards")
+	}
+	if !cxTargetAllowed("xhs", "card_post", "xhs_cards") {
+		t.Fatal("xhs card_post 应走 xhs_cards")
+	}
+}

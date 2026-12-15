@@ -196,6 +196,7 @@ type CalendarItem struct {
 	AccountName   string     `json:"account_name"`
 	Platform      string     `json:"platform"`
 	ContentFormat string     `json:"content_format"`
+	FormatFamily  string     `json:"format_family,omitempty"`
 	Title         string     `json:"title"`
 	Status        string     `json:"status"`
 	Date          string     `json:"date"`
@@ -232,7 +233,7 @@ func (s *Server) calendar(w http.ResponseWriter, r *http.Request) error {
 	list := []CalendarItem{}
 	rows, err := s.db.Query(ctx, `SELECT w.id, a.id, a.name, a.platform, w.title, w.status,
 		CASE WHEN w.published_at IS NOT NULL THEN to_char(w.published_at AT TIME ZONE 'Asia/Shanghai','YYYY-MM-DD') ELSE to_char(w.planned_date,'YYYY-MM-DD') END,
-		CASE WHEN w.published_at IS NOT NULL THEN 'published' ELSE 'planned' END,w.content_format
+		CASE WHEN w.published_at IS NOT NULL THEN 'published' ELSE 'planned' END,coalesce(w.content_format,'')
 		FROM work w JOIN platform_account a ON a.id=w.account_id
 		WHERE a.workspace_id=$1 AND w.deleted_at IS NULL`+accFilter+`
 		AND ((w.published_at IS NOT NULL AND (w.published_at AT TIME ZONE 'Asia/Shanghai')::date BETWEEN $2::date AND $3::date)
@@ -248,10 +249,11 @@ func (s *Server) calendar(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 		x.Kind = "work"
+		x.FormatFamily = preferenceFormatFamily(x.Platform, x.ContentFormat)
 		list = append(list, x)
 	}
 	rows.Close()
-	trows, err := s.db.Query(ctx, `SELECT t.id, a.id, a.name, a.platform, t.title, t.status, to_char(t.planned_date,'YYYY-MM-DD'),t.format
+	trows, err := s.db.Query(ctx, `SELECT t.id, a.id, a.name, a.platform, t.title, t.status, to_char(t.planned_date,'YYYY-MM-DD'),coalesce(t.format,'')
 		FROM topic t JOIN platform_account a ON a.id=t.account_id
 		WHERE a.workspace_id=$1 AND t.deleted_at IS NULL AND t.status<>'dropped' AND t.planned_date BETWEEN $2::date AND $3::date`+accFilter+`
 		AND NOT EXISTS (SELECT 1 FROM work w WHERE w.topic_id=t.id AND w.deleted_at IS NULL) ORDER BY t.planned_date`, args...)
@@ -265,6 +267,7 @@ func (s *Server) calendar(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 		x.Kind, x.DateKind = "topic", "planned"
+		x.FormatFamily = preferenceFormatFamily(x.Platform, x.ContentFormat)
 		list = append(list, x)
 	}
 	trows.Close()

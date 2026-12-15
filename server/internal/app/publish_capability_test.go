@@ -6,6 +6,7 @@ package app
 import (
 	"context"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -13,6 +14,84 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )
+
+// D-232：发布能力矩阵只把 Platform 维度改由注册表 available 平台派生；
+// legacy 三平台 9 行（Requires/Why/DefaultOn/Supported）逐项保持等价，通道枚举不变。
+func TestD232PublishCapabilityLegacyMatrixUnchanged(t *testing.T) {
+	if got := publishCapabilityPlatforms; got != "wechat_mp,xhs,toutiao" {
+		t.Fatalf("legacy 平台列表 = %q，want wechat_mp,xhs,toutiao", got)
+	}
+	if got := publishCapabilityChannels; got != "api,desktop,manual" {
+		t.Fatalf("通道枚举 = %q，want api,desktop,manual", got)
+	}
+	type row struct {
+		platform, channel    string
+		requires             []string
+		why                  string
+		defaultOn, supported bool
+	}
+	want := []row{
+		{"wechat_mp", "api", []string{"app_id_secret"}, "仅加草稿，不群发", true, true},
+		{"wechat_mp", "desktop", []string{}, "公众号桌面通道尚未开放", false, false},
+		{"wechat_mp", "manual", []string{}, "人工复制发布包", true, true},
+		{"xhs", "api", []string{}, "网页无官方发布接口，仅桌面填写", false, false},
+		{"xhs", "desktop", []string{"desktop_online", "account_login", "adapter_calibrated"}, "网页无官方发布接口，只填不点", true, true},
+		{"xhs", "manual", []string{}, "人工复制发布包", true, true},
+		{"toutiao", "api", []string{}, "网页无官方发布接口，仅桌面填写", false, false},
+		{"toutiao", "desktop", []string{"desktop_online", "account_login", "adapter_calibrated"}, "网页无官方发布接口，只填不点", true, true},
+		{"toutiao", "manual", []string{}, "人工复制发布包", true, true},
+	}
+	for _, w := range want {
+		spec, ok := publishCapabilitySpecFor(w.platform, w.channel)
+		if !ok {
+			t.Fatalf("legacy 能力表缺少 %s/%s", w.platform, w.channel)
+		}
+		if spec.Requires == nil || !reflect.DeepEqual(spec.Requires, w.requires) ||
+			spec.Why != w.why || spec.DefaultOn != w.defaultOn || spec.Supported != w.supported {
+			t.Fatalf("%s/%s 能力行与 legacy 不等价: got %#v, want %#v", w.platform, w.channel, spec, w)
+		}
+	}
+	for _, platform := range []string{"wechat_mp", "xhs", "toutiao"} {
+		specs := publishCapabilitySpecsFor(platform)
+		if len(specs) != 3 {
+			t.Fatalf("%s 应生成 3 行，got %d", platform, len(specs))
+		}
+		for i, ch := range []string{"api", "desktop", "manual"} {
+			if specs[i].Platform != platform || specs[i].Channel != ch {
+				t.Fatalf("%s 第 %d 行 = %s/%s，want %s/%s", platform, i, specs[i].Platform, specs[i].Channel, platform, ch)
+			}
+		}
+	}
+}
+
+// D-232：新 available 平台未在静态表登记时默认生成 api/desktop/manual 三行 Supported:false；
+// planned / 未知平台不进入能力矩阵。
+func TestD232PublishCapabilityNewAvailablePlatformDefaultsUnsupported(t *testing.T) {
+	platforms := append(publishCapabilityPlatformKeys(), "wechat_channels")
+	specs := publishCapabilitySpecsForPlatforms("wechat_channels", platforms)
+	if len(specs) != 3 {
+		t.Fatalf("新 available 平台应默认生成 3 行，got %d", len(specs))
+	}
+	for i, ch := range []string{"api", "desktop", "manual"} {
+		spec := specs[i]
+		if spec.Platform != "wechat_channels" || spec.Channel != ch {
+			t.Fatalf("第 %d 行 = %s/%s，want wechat_channels/%s", i, spec.Platform, spec.Channel, ch)
+		}
+		if spec.Supported || spec.DefaultOn {
+			t.Fatalf("新平台默认行 %s/%s 不得为可用/默认开启: %#v", spec.Platform, spec.Channel, spec)
+		}
+		if spec.Requires == nil || len(spec.Requires) != 0 || strings.TrimSpace(spec.Why) == "" {
+			t.Fatalf("新平台默认行 %s/%s 字段不完整: %#v", spec.Platform, spec.Channel, spec)
+		}
+	}
+	// planned 平台（注册表存在但非 available）不生成能力行。
+	if got := publishCapabilitySpecsForPlatforms("bilibili", publishCapabilityPlatformKeys()); len(got) != 0 {
+		t.Fatalf("planned 平台不应生成能力行: %#v", got)
+	}
+	if _, ok := publishCapabilitySpecForPlatforms("unknown_platform", "api", platforms); ok {
+		t.Fatal("未知平台不应生成能力行")
+	}
+}
 
 func TestP4CapabilityTableCoversThreePlatformsThreeChannels(t *testing.T) {
 	if len(publishCapabilitySpecs) != 9 {

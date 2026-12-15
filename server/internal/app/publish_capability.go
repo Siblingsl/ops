@@ -14,6 +14,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 type publishCapabilitySpec struct {
@@ -49,10 +51,24 @@ var publishCapabilitySpecs = []publishCapabilitySpec{
 		Why: "人工复制发布包", DefaultOn: true, Supported: true},
 }
 
-const (
-	publishCapabilityPlatforms = "wechat_mp,xhs,toutiao"
-	publishCapabilityChannels  = "api,desktop,manual"
-)
+const publishCapabilityChannels = "api,desktop,manual"
+
+// publishCapabilityChannelList 是发布方式通道枚举（api/desktop/manual），
+// 与注册表 Def.PublishChannel（写入目标：wechat_news_draft 等）是不同概念，不得混用。
+var publishCapabilityChannelList = []string{"api", "desktop", "manual"}
+
+// publishCapabilityPlatforms 由平台形态注册表的 available 平台派生（D-232）；
+// legacy 三平台（wechat_mp/xhs/toutiao）顺序与输出保持不变。
+var publishCapabilityPlatforms = strings.Join(publishCapabilityPlatformKeys(), ",")
+
+func publishCapabilityPlatformKeys() []string {
+	descriptors := platformfmt.AvailablePlatforms()
+	out := make([]string, 0, len(descriptors))
+	for _, d := range descriptors {
+		out = append(out, d.Key)
+	}
+	return out
+}
 
 // PublishStateLabels 是四态文案唯一来源；前端不得自行拼“已发布”。
 var PublishStateLabels = map[string]string{
@@ -94,12 +110,57 @@ type publishCapabilitySignals struct {
 }
 
 func publishCapabilitySpecFor(platform, channel string) (publishCapabilitySpec, bool) {
+	return publishCapabilitySpecForPlatforms(platform, channel, publishCapabilityPlatformKeys())
+}
+
+// publishCapabilitySpecForPlatforms 是 publishCapabilitySpecFor 的可注入版本（平台列表由调用方给出）：
+// 已登记平台直接命中静态表；未在静态表登记的新 available 平台默认生成三通道未支持行。
+// 测试用它验证新平台默认 Supported:false，不依赖注册表当前是否已有新 available 平台。
+func publishCapabilitySpecForPlatforms(platform, channel string, platforms []string) (publishCapabilitySpec, bool) {
 	for _, spec := range publishCapabilitySpecs {
 		if spec.Platform == platform && spec.Channel == channel {
 			return spec, true
 		}
 	}
+	// D-232：新 available 平台未在静态表显式登记时，默认生成三通道未支持行；
+	// 不把 Def.PublishChannel 混入能力矩阵的 Channel 维度。
+	available := false
+	for _, key := range platforms {
+		if key == platform {
+			available = true
+			break
+		}
+	}
+	if available {
+		for _, ch := range publishCapabilityChannelList {
+			if ch == channel {
+				return publishCapabilitySpec{
+					Platform:  platform,
+					Channel:   channel,
+					Requires:  []string{},
+					Why:       "该平台发布通道尚未开放",
+					DefaultOn: false,
+					Supported: false,
+				}, true
+			}
+		}
+	}
 	return publishCapabilitySpec{}, false
+}
+
+// publishCapabilitySpecsFor 返回某平台按 api/desktop/manual 顺序的能力行。
+func publishCapabilitySpecsFor(platform string) []publishCapabilitySpec {
+	return publishCapabilitySpecsForPlatforms(platform, publishCapabilityPlatformKeys())
+}
+
+func publishCapabilitySpecsForPlatforms(platform string, platforms []string) []publishCapabilitySpec {
+	out := make([]publishCapabilitySpec, 0, len(publishCapabilityChannelList))
+	for _, ch := range publishCapabilityChannelList {
+		if spec, ok := publishCapabilitySpecForPlatforms(platform, ch, platforms); ok {
+			out = append(out, spec)
+		}
+	}
+	return out
 }
 
 func publishCurrentAdapterVersion(platform, channel string) string {
@@ -323,11 +384,12 @@ func (s *Server) publishCapabilities(w http.ResponseWriter, r *http.Request) err
 		}
 	}
 
-	platforms := []string{"wechat_mp", "xhs", "toutiao"}
+	// D-232：平台维度由注册表 available 平台派生，不再硬编码 legacy 三平台。
+	platforms := publishCapabilityPlatformKeys()
 	out := make([]PublishCapabilityPlatform, 0, len(platforms))
 	for _, platform := range platforms {
-		channels := make([]PublishCapabilityChannel, 0, 3)
-		for _, channel := range []string{"api", "desktop", "manual"} {
+		channels := make([]PublishCapabilityChannel, 0, len(publishCapabilityChannelList))
+		for _, channel := range publishCapabilityChannelList {
 			spec, ok := publishCapabilitySpecFor(platform, channel)
 			if !ok {
 				continue

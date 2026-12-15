@@ -15,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"ops/internal/domain/compliance"
+	"ops/internal/platformfmt"
 )
 
 type CheckItem struct {
@@ -122,35 +123,79 @@ func (s *Server) buildRuleItems(ctx context.Context, w *Work, htmlChars, htmlByt
 	add := func(it CheckItem) { items = append(items, it) }
 	title := runeLen(w.Title)
 	comic := w.ContentFormat == "comic"
-	// D-048：图文卡片与漫画一样走图片消息，不需要摘要/封面等图文消息专属检查项。
-	imageMsg := comic || w.ContentFormat == "card_post"
-	if w.Platform == "wechat_mp" {
-		add(formatItem("title", title > 0 && title <= 32, fmt.Sprintf("标题 %d / 32 字", title), "公众号标题不能为空且不超过 32 字", map[string]any{"field": "title"}))
-		if !imageMsg {
-			add(formatItem("summary", runeLen(w.Summary) <= 120, fmt.Sprintf("摘要 %d / 120 字", runeLen(w.Summary)), "摘要不超过 120 字；留空时微信会抓取正文前 54 字", map[string]any{"field": "summary"}))
-			add(formatItem("author", runeLen(w.WechatFields.Author) <= 16, fmt.Sprintf("作者 %d / 16 字", runeLen(w.WechatFields.Author)), "", nil))
-			add(formatItem("source_url", len(w.WechatFields.SourceURL) <= 1024, "阅读原文链接长度", "不超过 1KB", nil))
-			add(formatItem("cover", w.CoverAssetID != nil && len(w.CoverCrops) > 0, "封面与裁剪区域", "需要设置封面，并确认 2.35:1 和 1:1 两个裁剪区域", map[string]any{"field": "cover"}))
-			if htmlChars > 0 {
-				add(formatItem("html", htmlChars < 20000 && htmlBytes < 1<<20, fmt.Sprintf("排版后 HTML %d / 20000 字符，%.0f KB / 1024 KB", htmlChars, float64(htmlBytes)/1024),
-					"超出时请删减内容或减少样式", nil))
-			}
+	// D-232：按注册表 Def.Checks 分派检查规则集（§4.8），不再按平台/形态硬编码分支；
+	// 规则内容与 legacy 13 形态保持逐项等价。
+	checks := platformfmt.Checks(w.Platform, w.ContentFormat)
+	if len(checks) == 0 {
+		if platformfmt.ValidPlatform(w.Platform) {
+			return nil, fmt.Errorf("不支持的作品形态：%s/%s", w.Platform, w.ContentFormat)
 		}
-	} else if w.Platform == "xhs" {
-		add(formatItem("title", title > 0, fmt.Sprintf("标题 %d 字", title), "标题不能为空；字数上限待核实（V-012）", map[string]any{"field": "title"}))
-		if !comic {
-			n := len(w.Assets)
-			add(formatItem("images", n >= 1 && n <= 18, fmt.Sprintf("图片 %d 张（需要 1–18 张）", n), "小红书图文笔记至少 1 张图片", map[string]any{"field": "images"}))
-		}
-	} else if w.Platform == "toutiao" {
-		label, detail := "发布标题", "标题不能为空；平台字数上限待实测（V-025）"
-		if w.ContentFormat == "micro_post" {
-			label, detail = "内部名称", "仅系统内识别和检索，不会作为微头条发布标题导出"
-		}
-		add(formatItem("title", title > 0, fmt.Sprintf("%s %d 字", label, title), detail, map[string]any{"field": "title"}))
-		add(formatItem("images", true, fmt.Sprintf("配图 %d 张（可选）", len(w.Assets)), "头条图片数量上限待实测（V-025）；无图不阻止创作", map[string]any{"field": "images"}))
-	} else {
 		return nil, fmt.Errorf("不支持的作品平台：%s", w.Platform)
+	}
+	wechatTextItems := func() {
+		add(formatItem("title", title > 0 && title <= 32, fmt.Sprintf("标题 %d / 32 字", title), "公众号标题不能为空且不超过 32 字", map[string]any{"field": "title"}))
+		add(formatItem("summary", runeLen(w.Summary) <= 120, fmt.Sprintf("摘要 %d / 120 字", runeLen(w.Summary)), "摘要不超过 120 字；留空时微信会抓取正文前 54 字", map[string]any{"field": "summary"}))
+		add(formatItem("author", runeLen(w.WechatFields.Author) <= 16, fmt.Sprintf("作者 %d / 16 字", runeLen(w.WechatFields.Author)), "", nil))
+		add(formatItem("source_url", len(w.WechatFields.SourceURL) <= 1024, "阅读原文链接长度", "不超过 1KB", nil))
+		add(formatItem("cover", w.CoverAssetID != nil && len(w.CoverCrops) > 0, "封面与裁剪区域", "需要设置封面，并确认 2.35:1 和 1:1 两个裁剪区域", map[string]any{"field": "cover"}))
+		if htmlChars > 0 {
+			add(formatItem("html", htmlChars < 20000 && htmlBytes < 1<<20, fmt.Sprintf("排版后 HTML %d / 20000 字符，%.0f KB / 1024 KB", htmlChars, float64(htmlBytes)/1024),
+				"超出时请删减内容或减少样式", nil))
+		}
+	}
+	xhsTitleItem := func() {
+		add(formatItem("title", title > 0, fmt.Sprintf("标题 %d 字", title), "标题不能为空；字数上限待核实（V-012）", map[string]any{"field": "title"}))
+	}
+	xhsImagesItem := func() {
+		n := len(w.Assets)
+		add(formatItem("images", n >= 1 && n <= 18, fmt.Sprintf("图片 %d 张（需要 1–18 张）", n), "小红书图文笔记至少 1 张图片", map[string]any{"field": "images"}))
+	}
+	for _, key := range checks {
+		switch key {
+		case "wechat_article":
+			// wechat_mp: long_article / qa_article / briefing → 公众号文字作品检查。
+			wechatTextItems()
+		case "card_post":
+			// wechat_mp:card_post、xhs:card_post → 图文卡片检查（图片消息/组图口径不变）。
+			switch w.Platform {
+			case "wechat_mp":
+				add(formatItem("title", title > 0 && title <= 32, fmt.Sprintf("标题 %d / 32 字", title), "公众号标题不能为空且不超过 32 字", map[string]any{"field": "title"}))
+			case "xhs":
+				xhsTitleItem()
+				xhsImagesItem()
+			}
+		case "comic":
+			// wechat_mp:comic、xhs:comic → 漫画检查（分镜/逐格图片在下方统一追加）。
+			switch w.Platform {
+			case "wechat_mp":
+				add(formatItem("title", title > 0 && title <= 32, fmt.Sprintf("标题 %d / 32 字", title), "公众号标题不能为空且不超过 32 字", map[string]any{"field": "title"}))
+			case "xhs":
+				xhsTitleItem()
+			}
+		case "script":
+			// wechat_mp:script、xhs:script → 文字作品检查（按文字类处理，不生成视频）。
+			switch w.Platform {
+			case "wechat_mp":
+				wechatTextItems()
+			case "xhs":
+				xhsTitleItem()
+				xhsImagesItem()
+			}
+		case "xhs_note":
+			// xhs: image_note / list_note → 小红书笔记检查。
+			xhsTitleItem()
+			xhsImagesItem()
+		case "toutiao_article":
+			// toutiao:long_article → 头条长文检查。
+			add(formatItem("title", title > 0, fmt.Sprintf("发布标题 %d 字", title), "标题不能为空；平台字数上限待实测（V-025）", map[string]any{"field": "title"}))
+			add(formatItem("images", true, fmt.Sprintf("配图 %d 张（可选）", len(w.Assets)), "头条图片数量上限待实测（V-025）；无图不阻止创作", map[string]any{"field": "images"}))
+		case "toutiao_micro":
+			// toutiao:micro_post → 微头条检查。
+			add(formatItem("title", title > 0, fmt.Sprintf("内部名称 %d 字", title), "仅系统内识别和检索，不会作为微头条发布标题导出", map[string]any{"field": "title"}))
+			add(formatItem("images", true, fmt.Sprintf("配图 %d 张（可选）", len(w.Assets)), "头条图片数量上限待实测（V-025）；无图不阻止创作", map[string]any{"field": "images"}))
+		default:
+			return nil, fmt.Errorf("当前作品形态的检查规则尚未实现：%s", key)
+		}
 	}
 	oversize := 0
 	for _, a := range w.Assets {

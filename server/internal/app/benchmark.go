@@ -14,6 +14,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 // DEV-CX12 / FR-CX-18：对标账号库与笔记拆解库。
@@ -26,7 +28,15 @@ const (
 	benchmarkNoteLimit   = 30
 )
 
-var benchmarkPlatforms = map[string]bool{"wechat_mp": true, "xhs": true, "toutiao": true}
+// benchmarkPlatformLabels 由注册表 available 平台的中文标签生成（D-232）。
+func benchmarkPlatformLabels() string {
+	descriptors := platformfmt.AvailablePlatforms()
+	labels := make([]string, 0, len(descriptors))
+	for _, d := range descriptors {
+		labels = append(labels, platformfmt.PlatformLabel(d.Key))
+	}
+	return strings.Join(labels, "/")
+}
 
 var benchmarkAnswerKeys = []string{"sustainable", "beyond_single", "audience_match", "material_support"}
 
@@ -273,8 +283,8 @@ func (s *Server) createBenchmark(w http.ResponseWriter, r *http.Request) error {
 	if err := decode(r, &in); err != nil {
 		return err
 	}
-	if !benchmarkPlatforms[in.Platform] {
-		return validation("platform 只接受 wechat_mp/xhs/toutiao")
+	if !platformfmt.ValidPlatform(in.Platform) {
+		return validation("platform 只接受 " + benchmarkPlatformLabels())
 	}
 	name := strings.TrimSpace(in.Name)
 	if name == "" || len([]rune(name)) > 100 {
