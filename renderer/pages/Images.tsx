@@ -14,6 +14,7 @@ import './images/images-p07.css'
 
 const WORK_OPTION_PAGE_SIZE = 300
 const WORK_OPTION_PAGES = 4
+const WORK_OPTION_LIMIT = WORK_OPTION_PAGE_SIZE * WORK_OPTION_PAGES
 
 /** 图片库（EX-G-04）：工作区内所有作品的图片；复用在编辑器"从图片库选择"里完成，不重复上传。 */
 export default function ImagesPage() {
@@ -51,6 +52,7 @@ export default function ImagesPage() {
     retry: false,
     queryFn: async () => {
       const out: Array<{ id: string; title: string }> = []
+      let truncated = false
       for (const accountId of workAccountIds) {
         let cursor = ''
         for (let page = 0; page < WORK_OPTION_PAGES; page += 1) {
@@ -58,17 +60,23 @@ export default function ImagesPage() {
           const response = await rawRequest('GET', `/accounts/${accountId}/works?${query}`)
           const rows = await response.json() as WorkListItem[]
           out.push(...rows.map((row) => ({ id: row.id, title: row.title || '未命名' })))
+          if (out.length >= WORK_OPTION_LIMIT) {
+            // DV2-96：用户拍板保留 1200 上限；取满后不再请求下一页，并在选项末尾明示截断。
+            truncated = true
+            break
+          }
           const next = response.headers.get('X-Next-Cursor')
           if (!next) break
           cursor = next
         }
+        if (out.length >= WORK_OPTION_LIMIT) break
       }
-      return out
+      return { items: out.slice(0, WORK_OPTION_LIMIT), truncated }
     },
   })
   const works = useMemo(() => {
     const m = new Map<string, string>()
-    for (const w of worksQ.data ?? []) m.set(w.id, w.title)
+    for (const w of worksQ.data?.items ?? []) m.set(w.id, w.title)
     // 作品列表加载失败或尚未返回时，至少保住当前列表里出现过的作品（含 ?work= 深链）。
     for (const a of q.data ?? []) if (!m.has(a.work_id)) m.set(a.work_id, a.work_title || '未命名')
     return m
@@ -121,6 +129,7 @@ export default function ImagesPage() {
         <Select className={cn('h-8 w-48 text-[12.5px]', desktopPresentation && 'desktop-image-work-select')} value={workId} onChange={(e) => set('work', e.target.value)} aria-label="按作品筛选">
           <option value="">全部作品</option>
           {[...works.entries()].map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+          {worksQ.data?.truncated && <option value="" disabled data-testid="work-options-truncated">仅显示前 1200 篇，更多作品请用搜索</option>}
         </Select>
         {!desktopPresentation && <Select className="h-8 w-36 text-[12.5px]" value={ai} onChange={(e) => set('ai', e.target.value)} aria-label="按来源筛选">
           <option value="">全部图片</option>

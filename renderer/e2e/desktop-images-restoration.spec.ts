@@ -413,3 +413,46 @@ test('P07 target_work 标题口径统一，指向当前作品时不再提示可�
   await reuse.click()
   await expect(page.locator('[data-sonner-toast]').filter({ hasText: '已加入《窗边的写作时间》的图片' })).toBeVisible()
 })
+
+test('P07 作品下拉取满 1200 篇后明示截断，不再请求第 5 页', async ({ page }) => {
+  const account = await registerAccount(page)
+  let workPageCalls = 0
+  await page.route((url) => url.pathname === `/api/v1/accounts/${account.id}/works`, async (route) => {
+    const cursor = new URL(route.request().url()).searchParams.get('cursor')
+    const pageNo = cursor ? Number(cursor) : 0
+    workPageCalls += 1
+    const rows = Array.from({ length: 300 }, (_, index) => ({
+      id: `truncated-work-${pageNo}-${index}`,
+      title: `截断作品 ${pageNo}-${index + 1}`,
+    }))
+    await route.fulfill({
+      json: rows,
+      headers: pageNo < 3 ? { 'X-Next-Cursor': String(pageNo + 1) } : {},
+    })
+  })
+
+  await page.goto('/images')
+  const select = page.getByLabel('按作品筛选')
+  const hint = page.getByTestId('work-options-truncated')
+  await expect(hint).toHaveText('仅显示前 1200 篇，更多作品请用搜索')
+  await expect(hint).toBeDisabled()
+  await expect(select.locator('option')).toHaveCount(1202)
+  expect(workPageCalls).toBe(4)
+})
+
+test('P07 作品下拉不足 1200 篇时不显示截断提示', async ({ page }) => {
+  const account = await registerAccount(page)
+  await page.route((url) => url.pathname === `/api/v1/accounts/${account.id}/works`, (route) => route.fulfill({
+    json: [
+      { id: 'single-work-1', title: '单页作品一' },
+      { id: 'single-work-2', title: '单页作品二' },
+      { id: 'single-work-3', title: '单页作品三' },
+    ],
+  }))
+
+  await page.goto('/images')
+  const select = page.getByLabel('按作品筛选')
+  await expect(select.locator('option', { hasText: '单页作品三' })).toHaveCount(1)
+  await expect(page.getByTestId('work-options-truncated')).toHaveCount(0)
+  await expect(select.locator('option')).toHaveCount(4)
+})
