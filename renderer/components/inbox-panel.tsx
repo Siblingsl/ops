@@ -49,7 +49,7 @@ function ConvertDialog({ item, accountId, suggestion, work, onLinked, onClose }:
       toast.success(to === 'topic' ? '已转为选题' : linkWork && work ? '已存入素材库并关联当前作品' : '已存入素材库', {
         // TP-02：整理完成要有出口——直接去刚生成的选题/素材，不用自己再找。
         action: to === 'topic'
-          ? { label: '去选题池', onClick: () => { onClose(); nav(`/a/${accountId}/topics?adopted=1`) } }
+          ? { label: '去选题池', onClick: () => { onClose(); nav(`/a/${accountId}/topics?tab=adopted`) } }
           : { label: '去素材库', onClick: () => { onClose(); nav(`/a/${accountId}/materials`) } },
       })
       onClose()

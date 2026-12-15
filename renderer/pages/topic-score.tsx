@@ -77,7 +77,7 @@ export function TopicScoreBars({ topicId }: { topicId: string }) {
   if (!query.data) return null
   const result = query.data.result
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-mist-500" data-testid="topic-score-bars">
+    <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-mist-500" data-testid="topic-score-bars">
       <span className="font-medium text-mist-700">六维总分 {result.rule_score}/{result.rule_max}</span>
       <div className="flex items-end gap-1" aria-label="六维选题评分柱">
         {dimensionOrder.map((key) => {
@@ -127,7 +127,7 @@ export function TopicScorePanel({ topic, canWrite }: { topic: Topic; canWrite: b
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-mist-800">六维选题评分</h3>
-          <p className="mt-0.5 text-[11px] text-mist-500">规则分 {result?.rule_score ?? '—'}/{result?.rule_max ?? 120}，阈值 {result?.threshold ?? 60}；不改变选题状态，也不替你做采纳决定。</p>
+          <p className="mt-0.5 text-[12px] text-mist-500">规则分 {result?.rule_score ?? '—'}/{result?.rule_max ?? 120}，阈值 {result?.threshold ?? 60}；不改变选题状态，也不替你做采纳决定。</p>
         </div>
         <div className="flex items-center gap-1.5">
           {result && <Badge tone={result.ai_skipped ? 'gamboge' : result.ai_status === 'complete' ? 'green' : 'gray'}>
@@ -165,7 +165,7 @@ export function TopicScorePanel({ topic, canWrite }: { topic: Topic; canWrite: b
           })}
         </div>
 
-        <p className="mt-2 text-[10px] leading-relaxed text-mist-400">规则分为主，AI 只复核差异化与时效性并做解释；六维总分不替代既有契合度/素材/新颖度评分。</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-mist-400">规则分为主，AI 只复核差异化与时效性并做解释；六维总分不替代既有契合度/素材/新颖度评分。</p>
       </>}
     </section>
   )

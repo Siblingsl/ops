@@ -349,7 +349,7 @@ function StockWaterline({ accountId }: { accountId: string }) {
 function ScoreBar({ label, value, tip }: { label: string; value: number | null | undefined; tip?: string }) {
   if (value == null) return null
   return (
-    <div className="flex items-center gap-1.5 text-[11px] text-mist-500" title={tip}>
+    <div className="flex items-center gap-1.5 text-[12px] text-mist-500" title={tip}>
       <span className="w-12 shrink-0">{label}</span>
       <div className="h-1 w-14 overflow-hidden rounded-full bg-mist-100"><div className={cn('h-full rounded-full', value >= 70 ? 'bg-success' : value >= 40 ? 'bg-ink-400' : 'bg-gamboge-400')} style={{ width: `${value}%` }} /></div>
       <span className="tabular-nums">{value}</span>
@@ -509,7 +509,7 @@ function TopicCard({ t, accountId, accountFormat, accountPlatform, series, focus
             <ScoreBar label="契合度" value={t.score_fit} tip={t.score_reason} />
             <ScoreBar label="素材充足" value={t.score_material} tip="素材库里能支撑这个选题的素材多少" />
             <ScoreBar label="新颖度" value={t.score_novelty} tip="与本账号写过的标题越不像，分越高" />
-            {t.score_reason && <p className="pt-0.5 text-[11px] leading-snug text-mist-400">{t.score_reason}</p>}
+            {t.score_reason && <p className="pt-0.5 text-[12px] leading-snug text-mist-400">{t.score_reason}</p>}
           </div>
         )}
         <div className={cn('mt-3 flex items-center gap-2', desktop && 'desktop-topic-row-footer')}>
@@ -576,7 +576,7 @@ function SeriesPanel({ accountId, platform, series, topics }: { accountId: strin
                 {canWrite && <IconButton label="删除系列" onClick={() => remove(s)}><Trash2 className="size-3.5" /></IconButton>}
               </div>
               <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-[13px] text-mist-700">
-                {topics.filter((t) => t.series_id === s.id).map((t) => <li key={t.id}>{t.title} <span className="text-[11px] text-mist-400">{t.status === 'adopted' ? '已采用' : t.status === 'dropped' ? '已放弃' : ''}</span></li>)}
+                {topics.filter((t) => t.series_id === s.id).map((t) => <li key={t.id}>{t.title} <span className="text-[12px] text-mist-400">{t.status === 'adopted' ? '已采用' : t.status === 'dropped' ? '已放弃' : ''}</span></li>)}
               </ol>
               {canWrite && <Button size="sm" variant="ghost" className="mt-2" icon={<Sparkles className="size-3.5" />} onClick={() => setSuggestFor(s)}>补全系列选题</Button>}
             </Card>
@@ -780,6 +780,7 @@ export default function Topics() {
       <PageHeader title="选题池" desc={desktopPresentation ? '先存下想法，再决定哪一条值得开始。' : '先把想法存下来，采用后再开始创作。'}
         action={canWrite ? <>
           {desktopPresentation ? <>
+            <Button icon={<Sparkles className="size-4" />} onClick={() => setHotSuggest(true)}>热点选题</Button>
             <Button icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button>
             <Button variant="primary" icon={<Plus className="size-4" />} onClick={openAddTopic}>添加选题</Button>
           </> : <>
@@ -806,7 +807,7 @@ export default function Topics() {
       {desktopPresentation && tab !== 'inbox' && tab !== 'series' && <div className="desktop-topic-filterbar">
         <label className="desktop-topic-search"><Search aria-hidden="true" /><Input aria-label="搜索选题" value={topicSearch} onChange={(e) => { setTopicSearch(e.target.value); updateDesktopFilter('q', e.target.value) }} placeholder="搜索全部选题" /></label>
         <Select aria-label="选题来源" value={sourceFilter} onChange={(e) => { setSourceFilter(e.target.value); updateDesktopFilter('source', e.target.value) }}>
-          <option value="all">全部来源</option><option value="manual">手动</option><option value="ai">AI 建议</option><option value="hot">热点</option><option value="review">复盘</option><option value="daily">每日推荐</option>
+          <option value="all">全部来源</option><option value="manual">手动</option><option value="ai">AI 建议</option><option value="hot">热点</option><option value="review">复盘</option><option value="daily">每日推荐</option><option value="inbox">收件箱</option><option value="plan">运营大纲</option>
         </Select>
         {tab === 'pending' && <div className="desktop-topic-scorectl">
           <label className="flex items-center gap-2 text-[12.5px] text-mist-600"><Switch label="按评分排序" checked={byScore} onChange={setByScore} />按评分排序</label>

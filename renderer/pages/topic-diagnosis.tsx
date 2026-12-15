@@ -112,7 +112,7 @@ export function TopicDiagnosisPanel({ topic, canWrite, onAdoptAngle }: {
       <div className="flex items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold text-mist-800">选题体检</h3>
-          <p className="mt-0.5 text-[11px] text-mist-500">单条诊断，不影响原有契合度、素材、新颖度评分和排序。</p>
+          <p className="mt-0.5 text-[12px] text-mist-500">单条诊断，不影响原有契合度、素材、新颖度评分和排序。</p>
         </div>
         {canWrite && <Button size="sm" variant="outline" loading={busy} disabled={busy} onClick={() => void diagnose()}>体检选题</Button>}
       </div>
@@ -126,7 +126,7 @@ export function TopicDiagnosisPanel({ topic, canWrite, onAdoptAngle }: {
           {reports.map((report) => <button
             key={report.diagnosis_id}
             type="button"
-            className={cn('rounded-full border px-2 py-1 text-[10px] transition', selected?.diagnosis_id === report.diagnosis_id ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-500 hover:bg-mist-50')}
+            className={cn('rounded-full border px-2 py-1 text-[12px] transition', selected?.diagnosis_id === report.diagnosis_id ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-500 hover:bg-mist-50')}
             aria-pressed={selected?.diagnosis_id === report.diagnosis_id}
             onClick={() => setSelectedID(report.diagnosis_id)}
           >
@@ -141,7 +141,7 @@ export function TopicDiagnosisPanel({ topic, canWrite, onAdoptAngle }: {
             <p className="font-medium text-mist-700">本次诊断输入</p>
             <p className="mt-1 text-mist-600">选题：{selected.result.title}</p>
             <p className="mt-0.5 text-mist-600">切入角度：{selected.result.angle || '未填写'}</p>
-            <p className="mt-0.5 text-[10px] text-mist-400">选题更新时间 {new Date(selected.result.sources.topic_updated_at).toLocaleString()}</p>
+            <p className="mt-0.5 text-[12px] text-mist-400">选题更新时间 {new Date(selected.result.sources.topic_updated_at).toLocaleString()}</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <Badge tone={selected.result.coverage.rules === 'complete' ? 'green' : 'gamboge'}>规则 {selected.result.rule_score}/55{selected.result.coverage.rules !== 'complete' ? ` · 部分覆盖，可用上限 ${selected.result.rule_max}` : ''}</Badge>
@@ -159,7 +159,7 @@ export function TopicDiagnosisPanel({ topic, canWrite, onAdoptAngle }: {
           </dl>
 
           {selected.result.ai_dimensions.length > 0 ? <div className="space-y-2 border-t border-mist-100 pt-2">
-            <p className="text-[11px] font-medium text-mist-600">AI 语义维度（模型判断；好奇心为模拟读者反应）</p>
+            <p className="text-[12px] font-medium text-mist-600">AI 语义维度（模型判断；好奇心为模拟读者反应）</p>
             {selected.result.ai_dimensions.map((dimension) => <div key={dimension.key} className="rounded-lg bg-mist-50 p-2.5 text-xs">
               <div className="flex justify-between gap-2 font-medium text-mist-700"><span>{aiLabels[dimension.key] ?? dimension.key}</span><span>{dimension.score}/{dimension.key === 'specificity' ? 25 : 20}</span></div>
               <p className="mt-1 text-mist-500">依据：{dimension.evidence}</p>
@@ -168,14 +168,14 @@ export function TopicDiagnosisPanel({ topic, canWrite, onAdoptAngle }: {
           </div> : <p className="rounded-lg bg-mist-50 px-2.5 py-2 text-xs text-mist-600">{missingAIReasons[selected.result.ai_error_code ?? ''] ?? 'AI 语义体检未完成，规则层结果仍可查看。'}</p>}
 
           {selected.result.alternatives.length > 0 && <div className="space-y-2 border-t border-mist-100 pt-2">
-            <p className="text-[11px] text-mist-500">备选角度只会放入编辑框，不会直接修改或保存选题。</p>
+            <p className="text-[12px] text-mist-500">备选角度只会放入编辑框，不会直接修改或保存选题。</p>
             {selected.result.alternatives.map((alternative) => <div key={alternative.key} className="flex items-start justify-between gap-2 rounded-lg border border-mist-100 p-2.5">
-              <div className="min-w-0"><p className="text-[10px] text-mist-400">{alternative.key === 'question' ? '问题角度' : '结果角度'}</p><p className="mt-0.5 text-xs text-mist-700">{alternative.angle}</p></div>
+              <div className="min-w-0"><p className="text-[12px] text-mist-400">{alternative.key === 'question' ? '问题角度' : '结果角度'}</p><p className="mt-0.5 text-xs text-mist-700">{alternative.angle}</p></div>
               {canWrite && <Button size="sm" variant="ghost" onClick={() => onAdoptAngle(alternative.angle)}>放入切入角度：{alternative.angle}</Button>}
             </div>)}
           </div>}
 
-          <div className="border-t border-mist-100 pt-2 text-[10px] leading-relaxed text-mist-400">
+          <div className="border-t border-mist-100 pt-2 text-[12px] leading-relaxed text-mist-400">
             <p>依据：账号定位更新时间 {selected.result.sources.positioning_updated_at ? new Date(selected.result.sources.positioning_updated_at).toLocaleString() : '缺失'}；同账号可比较历史 {selected.result.sources.history_count} 条。</p>
             {selected.result.sources.history_candidates.length > 0 && <p>本次比较：{selected.result.sources.history_candidates.map((item) => item.title).join('、')}</p>}
             <p>组装于 {new Date(selected.result.sources.assembled_at).toLocaleString()} · 规则 {selected.result.rules_version} · 模型 {selected.model || '未调用'} · 提示词 {selected.prompt_version || '未记录'}</p>
