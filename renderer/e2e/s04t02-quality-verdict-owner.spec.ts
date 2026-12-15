@@ -76,10 +76,10 @@ test('DV2-91 editor 看不到 verdict 按钮，只读说明可见且直接 PATCH
     await stubEval(editor, state)
 
     await editor.goto('/settings/quality?tab=eval')
+    await editor.getByRole('button', { name: /E2E 结论用例/ }).click()
     const readonly = editor.getByTestId('quality-verdict-readonly')
     await expect(readonly).toBeVisible()
     await expect(readonly).toContainText('结论标记由所有者执行')
-    await editor.getByRole('button', { name: /E2E 结论用例/ }).click()
     await expect(editor.getByText('新版提示词的输出。', { exact: true })).toBeVisible()
     await expect(editor.getByTestId('quality-verdict-actions')).toHaveCount(0)
 
