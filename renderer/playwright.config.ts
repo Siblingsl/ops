@@ -130,6 +130,8 @@ const desktopOnly = [
   'w03-w05-w06-p12-work-surfaces.spec.ts',
   // DV2-89：W04 发布前检查专项（优先级汇总 / 通过项分段 / 失败重试 / 重新检查）。
   'w04-pre-publish-check.spec.ts',
+  // DV2-90：N01–N04 原生页交互（离线重试 / 侧边栏两态 / 配对弹窗 / 桥诊断）。
+  'n01-n04-native-pages.spec.ts',
 ]
 
 const sharedScenarios = [
