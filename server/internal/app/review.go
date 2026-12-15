@@ -12,6 +12,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 type Metric struct {
@@ -90,6 +92,7 @@ type BoardRow struct {
 	ID            uuid.UUID  `json:"id"`
 	Title         string     `json:"title"`
 	ContentFormat string     `json:"content_format"`
+	FormatFamily  string     `json:"format_family,omitempty"`
 	Status        string     `json:"status"`
 	PublishedAt   *time.Time `json:"published_at"`
 	D7            *Metric    `json:"d7"`
@@ -103,11 +106,9 @@ func (s *Server) board(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	ctx := r.Context()
+	// D-232：空=全部形态，非空须为当前平台合法形态，否则 422。
 	format := strings.TrimSpace(r.URL.Query().Get("content_format"))
-	if a.Platform == "toutiao" && format != "" && format != "long_article" && format != "micro_post" {
-		return validation("头条数据看板形态无效")
-	}
-	if a.Platform != "toutiao" && format != "" && format != a.ContentFormat {
+	if format != "" && !platformfmt.Valid(a.Platform, format) {
 		return validation("该账号不支持所选数据形态")
 	}
 	sortBy := strings.TrimSpace(r.URL.Query().Get("sort"))
@@ -156,6 +157,7 @@ func (s *Server) board(w http.ResponseWriter, r *http.Request) error {
 			rows.Close()
 			return err
 		}
+		b.FormatFamily = preferenceFormatFamily(a.Platform, b.ContentFormat)
 		list = append(list, b)
 	}
 	rows.Close()
@@ -476,7 +478,9 @@ func (s *Server) deleteMetric(w http.ResponseWriter, r *http.Request) error {
 }
 
 type ReviewContent struct {
+	Platform         string                  `json:"platform,omitempty"`
 	ContentFormat    string                  `json:"content_format,omitempty"`
+	FormatFamily     string                  `json:"format_family,omitempty"`
 	Conclusions      []string                `json:"conclusions"`
 	TopicSuggestions []ReviewTopicSuggestion `json:"topic_suggestions"`
 	WritingInsights  []string                `json:"writing_insights"`
@@ -492,6 +496,9 @@ type ReviewTopicSuggestion struct {
 
 type ReviewReport struct {
 	ID              uuid.UUID     `json:"id"`
+	Platform        string        `json:"platform,omitempty"`
+	ContentFormat   string        `json:"content_format,omitempty"`
+	FormatFamily    string        `json:"format_family,omitempty"`
 	WorkIDs         []uuid.UUID   `json:"work_ids"`
 	Content         ReviewContent `json:"content"`
 	ContentRevision string        `json:"content_revision"`
@@ -519,10 +526,9 @@ func (s *Server) createReview(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	ctx := r.Context()
-	if a.Platform == "toutiao" && in.ContentFormat != "long_article" && in.ContentFormat != "micro_post" {
-		return validation("请选择文章或微头条后再生成复盘")
-	}
-	if a.Platform != "toutiao" && in.ContentFormat != "" && in.ContentFormat != a.ContentFormat {
+	// D-232：空=全部形态；非空须为当前平台合法形态，不再要求等于账号默认形态。
+	in.ContentFormat = strings.TrimSpace(in.ContentFormat)
+	if in.ContentFormat != "" && !platformfmt.Valid(a.Platform, in.ContentFormat) {
 		return validation("该账号不支持所选复盘形态")
 	}
 	if in.AnalysisVersion != 0 && in.AnalysisVersion != 2 {
@@ -565,14 +571,9 @@ func (s *Server) buildReviewAs(ctx context.Context, a *Account, workIDs []uuid.U
 }
 
 func (s *Server) buildReviewAsFormat(ctx context.Context, a *Account, workIDs []uuid.UUID, recent int, contentFormat, origin, tier string) (*ReviewReport, error) {
-	if a.Platform == "toutiao" {
-		if contentFormat == "" {
-			contentFormat = a.ContentFormat
-		}
-		if contentFormat != "long_article" && contentFormat != "micro_post" {
-			return nil, validation("请选择文章或微头条后再生成复盘")
-		}
-	} else if contentFormat != "" && contentFormat != a.ContentFormat {
+	// D-232：空=全部形态；非空须为当前平台合法形态。
+	contentFormat = strings.TrimSpace(contentFormat)
+	if contentFormat != "" && !platformfmt.Valid(a.Platform, contentFormat) {
 		return nil, validation("该账号不支持所选复盘形态")
 	}
 	ids := workIDs
@@ -607,12 +608,12 @@ func (s *Server) buildReviewAsFormat(ctx context.Context, a *Account, workIDs []
 			continue
 		}
 		if contentFormat != "" && format != contentFormat {
-			return nil, validation("所选作品中包含其他形态，请按文章或微头条分开复盘")
+			return nil, validation("所选作品中包含其他形态，请按形态分开复盘")
 		}
 		used = append(used, id)
 		fmt.Fprintf(&b, "### 《%s》", title)
-		if a.Platform == "toutiao" {
-			fmt.Fprintf(&b, "（%s）", map[string]string{"long_article": "文章", "micro_post": "微头条"}[format])
+		if format != "" {
+			fmt.Fprintf(&b, "（%s）", platformfmt.FormatLabel(a.Platform, format))
 		}
 		if publishedAt != nil {
 			fmt.Fprintf(&b, "（发布于 %s）", publishedAt.In(s.loc).Format("2006-01-02 15:04"))
@@ -642,9 +643,9 @@ func (s *Server) buildReviewAsFormat(ctx context.Context, a *Account, workIDs []
 只输出 JSON：{"conclusions":["结论"],"topic_suggestions":[{"title":"选题标题","angle":"切入角度","reason":"依据"}],"writing_insights":["写作层面的规律"]}`
 	var out ReviewContent
 	account := *a
-	if a.Platform == "toutiao" {
+	if contentFormat != "" {
+		// 指定形态复盘时让 AI 上下文按该形态理解；空表示跨形态复盘，保留账号默认形态上下文。
 		account.ContentFormat = contentFormat
-		out.ContentFormat = contentFormat
 	}
 	res, err := s.runAIJSON(ctx, aiTask{Type: "review_analysis", Account: &account, User: user, SkipStyle: true, Tier: tier, Refs: map[string]any{"works": len(used), "origin": origin, "content_format": contentFormat}}, &out, func() error {
 		if len(out.TopicSuggestions) < 3 {
@@ -654,6 +655,12 @@ func (s *Server) buildReviewAsFormat(ctx context.Context, a *Account, workIDs []
 	})
 	if err != nil {
 		return nil, err
+	}
+	// runAIJSON 会清空输出结构后按模型 JSON 解码，服务端确定的形态元信息在解码后补回。
+	out.Platform = a.Platform
+	if contentFormat != "" {
+		out.ContentFormat = contentFormat
+		out.FormatFamily = preferenceFormatFamily(a.Platform, contentFormat)
 	}
 	content, _ := json.Marshal(out)
 	var rep ReviewReport
@@ -672,6 +679,7 @@ func (s *Server) buildReviewAsFormat(ctx context.Context, a *Account, workIDs []
 		out.WritingInsights = []string{}
 	}
 	rep.WorkIDs, rep.Content, rep.Adopted, rep.Remembered, rep.Ignored = used, out, []int32{}, []int32{}, []int32{}
+	rep.Platform, rep.ContentFormat, rep.FormatFamily = a.Platform, out.ContentFormat, out.FormatFamily
 	rep.ContentRevision = cxReviewContentRevision(rep.Content)
 	return &rep, nil
 }
@@ -811,6 +819,9 @@ func (s *Server) listReviews(w http.ResponseWriter, r *http.Request) error {
 		if rep.Content.WritingInsights == nil {
 			rep.Content.WritingInsights = []string{}
 		}
+		rep.Platform = a.Platform
+		rep.ContentFormat = rep.Content.ContentFormat
+		rep.FormatFamily = preferenceFormatFamily(a.Platform, rep.Content.ContentFormat)
 		rep.ContentRevision = cxReviewContentRevision(rep.Content)
 		list = append(list, rep)
 	}

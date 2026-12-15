@@ -28,7 +28,9 @@ type DailyPerformance struct {
 	AvgLikes    *float64 `json:"avg_likes"`
 }
 type DailyStats struct {
+	Platform      string             `json:"platform,omitempty"`
 	ContentFormat string             `json:"content_format,omitempty"`
+	FormatFamily  string             `json:"format_family,omitempty"`
 	Total         int                `json:"total"`
 	Adopted       int                `json:"adopted"`
 	Rate          float64            `json:"rate"`
@@ -65,15 +67,10 @@ func (s *Server) getDailyStats(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
-	format := ""
-	if a.Platform == "toutiao" {
-		format = strings.TrimSpace(r.URL.Query().Get("content_format"))
-		if format == "" {
-			format = a.ContentFormat
-		}
-		if !validFormat(a.Platform, format) {
-			return validation("请选择文章或微头条分别查看推荐表现")
-		}
+	// D-232：空=全部形态；非空须为平台合法形态，否则 422。
+	format := strings.TrimSpace(r.URL.Query().Get("content_format"))
+	if format != "" && !validFormat(a.Platform, format) {
+		return validation("该账号不支持所选数据形态")
 	}
 	ctx := r.Context()
 	sources, e := s.dailySourceStats(ctx, a.ID)
@@ -129,7 +126,7 @@ func (s *Server) getDailyStats(w http.ResponseWriter, r *http.Request) error {
 			return e
 		}
 	}
-	out := DailyStats{ContentFormat: format, Sources: sources, Performance: []DailyPerformance{}}
+	out := DailyStats{Platform: a.Platform, ContentFormat: format, FormatFamily: preferenceFormatFamily(a.Platform, format), Sources: sources, Performance: []DailyPerformance{}}
 	e = s.db.QueryRow(ctx, `SELECT coalesce(sum(jsonb_array_length(items)),0)::int,(SELECT count(DISTINCT (act.recommendation_id,act.item_index)) FROM daily_recommendation_action act JOIN daily_recommendation d ON d.id=act.recommendation_id WHERE d.account_id=$1 AND d.date>=$2::date-29 AND act.action IN ('adopted','started')) FROM daily_recommendation WHERE account_id=$1 AND date>=$2::date-29`, a.ID, s.today()).Scan(&out.Total, &out.Adopted)
 	if e != nil {
 		return e

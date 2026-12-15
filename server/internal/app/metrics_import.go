@@ -43,9 +43,11 @@ var metricColumnAliases = []struct {
 var metricSep = regexp.MustCompile(`\t+|\s{2,}|\|+`)
 
 type metricPreviewRow struct {
+	Platform         string     `json:"platform,omitempty"`
 	Title            string     `json:"title"`
 	URL              string     `json:"url,omitempty"`
 	ContentFormat    string     `json:"content_format,omitempty"`
+	FormatFamily     string     `json:"format_family,omitempty"`
 	PublishedAt      string     `json:"published_at,omitempty"`
 	CapturedAt       string     `json:"captured_at,omitempty"`
 	WorkID           *uuid.UUID `json:"work_id"`
@@ -122,8 +124,10 @@ func parseCount64(cell string) (int64, bool, error) {
 }
 
 // matchWork resolves a pasted title to a work of the account: exact first, then trgm fuzzy ≥ 0.4.
-func (s *Server) matchWork(ctx context.Context, accountID uuid.UUID, title string, conservative bool) (*uuid.UUID, string, float64) {
-	rows, err := s.db.Query(ctx, `SELECT id FROM work WHERE account_id=$1 AND deleted_at IS NULL AND title=$2 ORDER BY updated_at DESC LIMIT 2`, accountID, title)
+// matchWork 按标题匹配本账号作品；D-232：format 非空时只在该形态内匹配（空值不限制形态）。
+func (s *Server) matchWork(ctx context.Context, accountID uuid.UUID, title string, conservative bool, format string) (*uuid.UUID, string, float64) {
+	format = strings.TrimSpace(format)
+	rows, err := s.db.Query(ctx, `SELECT id FROM work WHERE account_id=$1 AND deleted_at IS NULL AND title=$2 AND ($3='' OR content_format=$3) ORDER BY updated_at DESC LIMIT 2`, accountID, title, format)
 	if err == nil {
 		ids := []uuid.UUID{}
 		for rows.Next() {
@@ -146,7 +150,7 @@ func (s *Server) matchWork(ctx context.Context, accountID uuid.UUID, title strin
 		}
 	}
 	fuzzy, err := s.db.Query(ctx, `SELECT id, similarity(title,$2) FROM work WHERE account_id=$1 AND deleted_at IS NULL
-		AND similarity(title,$2) >= 0.4 ORDER BY similarity(title,$2) DESC, updated_at DESC LIMIT 2`, accountID, title)
+		AND ($3='' OR content_format=$3) AND similarity(title,$2) >= 0.4 ORDER BY similarity(title,$2) DESC, updated_at DESC LIMIT 2`, accountID, title, format)
 	if err != nil {
 		return nil, "none", 0
 	}
@@ -242,6 +246,10 @@ func (s *Server) matchWorkPublishedAt(ctx context.Context, accountID uuid.UUID, 
 }
 
 func (s *Server) matchMetricImportRow(ctx context.Context, accountID uuid.UUID, platform string, cells []string, colByKey map[string]int, row *metricPreviewRow) {
+	row.Platform = platform
+	if row.ContentFormat != "" {
+		row.FormatFamily = preferenceFormatFamily(platform, row.ContentFormat)
+	}
 	if row.Error != "" {
 		return
 	}
@@ -271,10 +279,11 @@ func (s *Server) matchMetricImportRow(ctx context.Context, accountID uuid.UUID, 
 		}
 	}
 	if row.WorkID == nil && row.Error == "" && row.Title != "" {
-		id, kind, similarity := s.matchWork(ctx, accountID, row.Title, true)
+		id, kind, similarity := s.matchWork(ctx, accountID, row.Title, true, row.ContentFormat)
 		row.WorkID, row.MatchType, row.Similarity, row.Matched = id, kind, similarity, id != nil
 	}
-	if platform == "toutiao" && row.WorkID != nil && row.ContentFormat != "" {
+	// D-232：所有平台统一——行内带形态时与匹配到的作品实际形态比对，空值不拒绝。
+	if row.WorkID != nil && row.ContentFormat != "" {
 		var actualFormat string
 		if err := s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL`, *row.WorkID, accountID).Scan(&actualFormat); err != nil || actualFormat != row.ContentFormat {
 			row.WorkID, row.Matched, row.MatchType = nil, false, "none"
@@ -376,7 +385,8 @@ func (s *Server) parseMetricText(ctx context.Context, accountID uuid.UUID, platf
 		for _, c := range cells {
 			for _, def := range metricColumnAliases {
 				for _, name := range def.Names {
-					if strings.EqualFold(c, name) && (def.Key == "title" || platform == "toutiao") {
+					// D-232：所有平台统一——任一表头别名命中即视为表头行。
+					if strings.EqualFold(c, name) {
 						hasHeader = true
 					}
 				}
@@ -420,7 +430,7 @@ func (s *Server) parseMetricText(ctx context.Context, accountID uuid.UUID, platf
 		fillMetricRow(cells, colByKey, &row)
 		validateMetricPreviewDates(&row)
 		s.matchMetricImportRow(ctx, accountID, platform, cells, colByKey, &row)
-		if title == "" && platform != "toutiao" {
+		if title == "" && metricCell(cells, colByKey, "work_id") == "" && row.URL == "" && row.Error == "" {
 			row.Error = "缺少标题列"
 		}
 		out = append(out, row)
@@ -467,7 +477,7 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 		if in.Text != "" {
-			return ok(w, map[string]any{"preview": s.parseMetricText(r.Context(), a.ID, a.Platform, in.Text),
+			return ok(w, map[string]any{"platform": a.Platform, "preview": s.parseMetricText(r.Context(), a.ID, a.Platform, in.Text),
 				"message": "请人工确认匹配后，以 JSON 提交 rows 完成导入"})
 		}
 		source := "paste"
@@ -482,7 +492,7 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 					return validation(fmt.Sprintf("第 %d 行的作品 ID 格式无效", i+1))
 				}
 				if strings.TrimSpace(row.WorkID) == "" && strings.TrimSpace(row.Title) != "" {
-					matched, kind, _ := s.matchWork(r.Context(), a.ID, strings.TrimSpace(row.Title), true)
+					matched, kind, _ := s.matchWork(r.Context(), a.ID, strings.TrimSpace(row.Title), true, strings.TrimSpace(row.ContentFormat))
 					if matched != nil && kind == "exact" {
 						id, err = *matched, nil
 					}
@@ -569,18 +579,13 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 			}
 		}
 	}
-	if _, hasTitle := colByKey["title"]; !hasTitle && a.Platform != "toutiao" {
-		return validation("CSV 需要「标题」列以便匹配作品")
-	}
+	// D-232：不再平台特判标题列要求；缺标题的行仍可凭 work_id/url/发布时间匹配，否则留待人工指定作品。
 	preview := make([]metricPreviewRow, 0, len(records)-1)
 	for _, rec := range records[1:] {
 		title := metricCell(rec, colByKey, "title")
 		row := metricPreviewRow{Title: title, Raw: rec, URL: metricCell(rec, colByKey, "url"),
 			ContentFormat: metricCell(rec, colByKey, "content_format"), PublishedAt: metricCell(rec, colByKey, "published_at"), CapturedAt: metricCell(rec, colByKey, "captured_at")}
 		fillMetricRow(rec, colByKey, &row)
-		if title == "" && a.Platform != "toutiao" {
-			continue
-		}
 		validateMetricPreviewDates(&row)
 		s.matchMetricImportRow(r.Context(), a.ID, a.Platform, rec, colByKey, &row)
 		if row.Error == "" && row.WorkID == nil && title == "" {
@@ -588,5 +593,5 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 		}
 		preview = append(preview, row)
 	}
-	return ok(w, map[string]any{"preview": preview, "message": "请人工确认匹配后，以 JSON 提交 rows 完成导入"})
+	return ok(w, map[string]any{"platform": a.Platform, "preview": preview, "message": "请人工确认匹配后，以 JSON 提交 rows 完成导入"})
 }

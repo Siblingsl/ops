@@ -129,7 +129,8 @@ func validateCXReviewExperimentInput(account *Account, in cxReviewExperimentInpu
 		}
 	} else {
 		if contentFormat == "" {
-			contentFormat = account.ContentFormat
+			// D-232：空值按偏好链回退（preferred_formats[0] → 默认形态 → 平台默认）。
+			contentFormat = accountPreferredFormat(account)
 		}
 		if !validFormat(account.Platform, contentFormat) {
 			return selection, dates, nil, validation("实验作品形态与账号平台不匹配")

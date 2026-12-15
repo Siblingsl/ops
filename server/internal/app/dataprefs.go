@@ -8,10 +8,13 @@ import (
 	"fmt"
 	"net/http"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 // DEV-A102（13 文档）：账号级"读者数据偏好"。归因分析的分组统计是确定性数据，把其中
@@ -31,6 +34,7 @@ type DataPreference struct {
 type dataPreferenceBasis struct {
 	Version       int       `json:"version"`
 	ContentFormat string    `json:"content_format,omitempty"`
+	FormatFamily  string    `json:"format_family,omitempty"`
 	InputRevision int64     `json:"input_revision"`
 	SampleCount   int       `json:"sample_count"`
 	SampleSHA256  string    `json:"sample_sha256"`
@@ -41,10 +45,24 @@ type dataPreferenceBasis struct {
 
 type DataPreferenceView struct {
 	DataPreference
+	Platform         string     `json:"platform,omitempty"`
+	ContentFormat    string     `json:"content_format,omitempty"`
+	FormatFamily     string     `json:"format_family,omitempty"`
 	Applicable       bool       `json:"applicable"`
 	Applicability    string     `json:"applicability"`
 	BasisSampleCount int        `json:"basis_sample_count"`
 	ComputedAt       *time.Time `json:"computed_at"`
+}
+
+// preferenceFormatFamily 按 D-232 注册表返回形态族；未知或空形态回落空串。
+func preferenceFormatFamily(platform, format string) string {
+	if format == "" {
+		return ""
+	}
+	if family, ok := platformfmt.Family(platform, format); ok {
+		return family
+	}
+	return ""
 }
 
 type dataPreferenceSampleBasis struct {
@@ -86,6 +104,10 @@ func dataPreferenceBasisJSON(revision int64, samples []perfSample, computedAt ti
 }
 
 func dataPreferenceBasisJSONForFormat(revision int64, samples []perfSample, computedAt time.Time, applicable bool, contentFormat string) ([]byte, error) {
+	return dataPreferenceBasisJSONForFormatFamily(revision, samples, computedAt, applicable, contentFormat, "")
+}
+
+func dataPreferenceBasisJSONForFormatFamily(revision int64, samples []perfSample, computedAt time.Time, applicable bool, contentFormat, formatFamily string) ([]byte, error) {
 	canonical := make([]dataPreferenceSampleBasis, 0, len(samples))
 	for _, sample := range samples {
 		canonical = append(canonical, dataPreferenceSampleBasis{
@@ -103,7 +125,7 @@ func dataPreferenceBasisJSONForFormat(revision int64, samples []perfSample, comp
 	basis := dataPreferenceBasis{
 		Version: 1, InputRevision: revision, SampleCount: len(samples),
 		SampleSHA256: hex.EncodeToString(sampleHash[:]),
-		ComputedAt:   computedAt.UTC(), Applicable: applicable, ContentFormat: contentFormat,
+		ComputedAt:   computedAt.UTC(), Applicable: applicable, ContentFormat: contentFormat, FormatFamily: formatFamily,
 	}
 	if !applicable {
 		basis.Reason = "insufficient_samples"
@@ -111,9 +133,10 @@ func dataPreferenceBasisJSONForFormat(revision int64, samples []perfSample, comp
 	return json.Marshal(basis)
 }
 
-// persistToutiaoDataPreferences evaluates both Toutiao shapes from the same bounded 500-work
-// input and commits both namespaces before advancing the account input revision.
-func (s *Server) persistToutiaoDataPreferences(ctx context.Context, accountID uuid.UUID, revision int64, allSamples []perfSample, onlyIfDirty bool) (bool, error) {
+// persistPlatformDataPreferences 按 D-232 遍历平台全部可用形态（并纳入样本中实际出现的形态），
+// 以 (platform, format) 分桶计算偏好，并在同一事务内提交全部命名空间后才推进账号输入修订号。
+// 单一实际形态沿用无前缀的旧命名空间以兼容历史数据；出现多个形态时使用「format:feature」前缀隔离。
+func (s *Server) persistPlatformDataPreferences(ctx context.Context, accountID uuid.UUID, platform string, revision int64, allSamples []perfSample, onlyIfDirty bool) (bool, bool, error) {
 	type shapeResult struct {
 		format     string
 		samples    []perfSample
@@ -121,27 +144,57 @@ func (s *Server) persistToutiaoDataPreferences(ctx context.Context, accountID uu
 		basis      []byte
 		applicable bool
 	}
-	results := make([]shapeResult, 0, 2)
-	for _, format := range []string{"long_article", "micro_post"} {
+	formats := make([]string, 0, len(allSamples))
+	seenFormat := map[string]bool{}
+	for _, def := range platformfmt.Formats(platform, false) {
+		if !seenFormat[def.Key] {
+			seenFormat[def.Key] = true
+			formats = append(formats, def.Key)
+		}
+	}
+	for _, sample := range allSamples {
+		if sample.ContentFormat != "" && !seenFormat[sample.ContentFormat] {
+			seenFormat[sample.ContentFormat] = true
+			formats = append(formats, sample.ContentFormat)
+		}
+	}
+	results := make([]shapeResult, 0, len(formats))
+	present := 0
+	for _, format := range formats {
 		result := shapeResult{format: format, samples: []perfSample{}}
 		for _, sample := range allSamples {
 			if sample.ContentFormat == format {
 				result.samples = append(result.samples, sample)
 			}
 		}
+		if len(result.samples) > 0 {
+			present++
+		}
 		result.applicable = len(result.samples) >= minAttributionSamples
 		if result.applicable {
 			result.prefs = deriveDataPreferences(attributionStats(result.samples, s.loc))
-			for i := range result.prefs {
-				result.prefs[i].Feature = format + ":" + result.prefs[i].Feature
-			}
 		}
 		var err error
-		result.basis, err = dataPreferenceBasisJSONForFormat(revision, result.samples, s.now(), result.applicable, format)
+		result.basis, err = dataPreferenceBasisJSONForFormatFamily(revision, result.samples, s.now(), result.applicable,
+			format, preferenceFormatFamily(platform, format))
 		if err != nil {
-			return false, err
+			return false, false, err
 		}
 		results = append(results, result)
+	}
+	legacyNamespace := present <= 1
+	if !legacyNamespace {
+		for i := range results {
+			for j := range results[i].prefs {
+				results[i].prefs[j].Feature = results[i].format + ":" + results[i].prefs[j].Feature
+			}
+		}
+	}
+	anyApplicable := false
+	for _, result := range results {
+		if result.applicable {
+			anyApplicable = true
+		}
 	}
 	applied := false
 	err := s.withTx(ctx, func(tx pgx.Tx) error {
@@ -153,16 +206,74 @@ func (s *Server) persistToutiaoDataPreferences(ctx context.Context, accountID uu
 		if current != revision || (onlyIfDirty && processed != nil && *processed == revision) {
 			return nil
 		}
-		for _, result := range results {
-			prefix := result.format + ":%"
-			if _, err := tx.Exec(ctx, `DELETE FROM account_data_preference WHERE account_id=$1 AND feature LIKE $2`, accountID, prefix); err != nil {
-				return err
+		if legacyNamespace {
+			var single *shapeResult
+			for i := range results {
+				if len(results[i].samples) > 0 {
+					single = &results[i]
+					break
+				}
 			}
-			for _, pref := range result.prefs {
-				if _, err := tx.Exec(ctx, `INSERT INTO account_data_preference(account_id,feature,conclusion,basis,sample_size,basis_meta)
-					VALUES($1,$2,$3,$4,$5,$6)`, accountID, pref.Feature, pref.Conclusion, pref.Basis, pref.SampleSize, result.basis); err != nil {
+			switch {
+			case single == nil:
+				basis, err := dataPreferenceBasisJSONForFormatFamily(revision, []perfSample{}, s.now(), false, "", "")
+				if err != nil {
 					return err
 				}
+				if _, err := tx.Exec(ctx, `UPDATE account_data_preference SET basis_meta=$2 WHERE account_id=$1`, accountID, basis); err != nil {
+					return err
+				}
+			case single.applicable:
+				for _, pref := range single.prefs {
+					if _, err := tx.Exec(ctx, `INSERT INTO account_data_preference(account_id,feature,conclusion,basis,sample_size,basis_meta)
+						VALUES($1,$2,$3,$4,$5,$6)
+						ON CONFLICT (account_id, feature) DO UPDATE SET conclusion=excluded.conclusion, basis=excluded.basis,
+						sample_size=excluded.sample_size, basis_meta=excluded.basis_meta, updated_at=now()`,
+						accountID, pref.Feature, pref.Conclusion, pref.Basis, pref.SampleSize, single.basis); err != nil {
+						return err
+					}
+				}
+				kept := make([]string, len(single.prefs))
+				for i, pref := range single.prefs {
+					kept[i] = pref.Feature
+				}
+				if len(kept) == 0 {
+					if _, err := tx.Exec(ctx, `DELETE FROM account_data_preference WHERE account_id=$1`, accountID); err != nil {
+						return err
+					}
+				} else if _, err := tx.Exec(ctx, `DELETE FROM account_data_preference WHERE account_id=$1 AND feature <> ALL($2)`, accountID, kept); err != nil {
+					return err
+				}
+			default:
+				if _, err := tx.Exec(ctx, `UPDATE account_data_preference SET basis_meta=$2 WHERE account_id=$1`, accountID, single.basis); err != nil {
+					return err
+				}
+			}
+		} else {
+			prefixes := make([]string, 0, len(results))
+			for _, result := range results {
+				prefixes = append(prefixes, result.format+":%")
+				if result.applicable {
+					if _, err := tx.Exec(ctx, `DELETE FROM account_data_preference WHERE account_id=$1 AND feature LIKE $2`, accountID, result.format+":%"); err != nil {
+						return err
+					}
+					for _, pref := range result.prefs {
+						if _, err := tx.Exec(ctx, `INSERT INTO account_data_preference(account_id,feature,conclusion,basis,sample_size,basis_meta)
+							VALUES($1,$2,$3,$4,$5,$6)`, accountID, pref.Feature, pref.Conclusion, pref.Basis, pref.SampleSize, result.basis); err != nil {
+							return err
+						}
+					}
+					continue
+				}
+				if _, err := tx.Exec(ctx, `UPDATE account_data_preference SET basis_meta=$2
+					WHERE account_id=$1 AND (feature LIKE $3 OR basis_meta->>'content_format'=$4)`,
+					accountID, result.basis, result.format+":%", result.format); err != nil {
+					return err
+				}
+			}
+			if _, err := tx.Exec(ctx, `DELETE FROM account_data_preference
+				WHERE account_id=$1 AND NOT (feature LIKE ANY($2::text[])) AND basis_meta ? 'content_format'`, accountID, prefixes); err != nil {
+				return err
 			}
 		}
 		if _, err := tx.Exec(ctx, `UPDATE platform_account SET pref_processed_revision=$2 WHERE id=$1`, accountID, revision); err != nil {
@@ -174,6 +285,16 @@ func (s *Server) persistToutiaoDataPreferences(ctx context.Context, accountID uu
 	if applied {
 		s.invalidateContextPackCache(ctx, accountID)
 	}
+	return applied, anyApplicable, err
+}
+
+// persistToutiaoDataPreferences 保留旧入口名以兼容既有调用方，内部走按平台全部形态分桶的通用实现。
+func (s *Server) persistToutiaoDataPreferences(ctx context.Context, accountID uuid.UUID, revision int64, allSamples []perfSample, onlyIfDirty bool) (bool, error) {
+	var platform string
+	if err := s.db.QueryRow(ctx, `SELECT platform FROM platform_account WHERE id=$1`, accountID).Scan(&platform); err != nil {
+		return false, err
+	}
+	applied, _, err := s.persistPlatformDataPreferences(ctx, accountID, platform, revision, allSamples, onlyIfDirty)
 	return applied, err
 }
 
@@ -248,7 +369,7 @@ func (s *Server) loadDataPreferences(ctx context.Context, accountID uuid.UUID, c
 		FROM account_data_preference p JOIN platform_account a ON a.id=p.account_id
 		WHERE p.account_id=$1 AND a.pref_processed_revision=a.pref_input_revision
 			AND p.basis_meta->>'applicable'='true' AND p.basis_meta->>'input_revision'=a.pref_input_revision::text
-			AND ($2='' OR (p.feature LIKE $2||':%' AND p.basis_meta->>'content_format'=$2))
+			AND ($2='' OR p.basis_meta->>'content_format'=$2)
 		ORDER BY p.updated_at DESC LIMIT 5`, accountID, format)
 	if err != nil {
 		return nil, err
@@ -270,12 +391,12 @@ func (s *Server) listDataPreferences(w http.ResponseWriter, r *http.Request) err
 	if err != nil {
 		return err
 	}
-	format := r.URL.Query().Get("content_format")
-	if a.Platform == "toutiao" && format != "" && format != "long_article" && format != "micro_post" {
+	format := strings.TrimSpace(r.URL.Query().Get("content_format"))
+	if format != "" && !validFormat(a.Platform, format) {
 		return validation("偏好内容形态无效")
 	}
 	rows, err := s.db.Query(r.Context(), `SELECT p.id, p.feature, p.conclusion, p.basis, p.sample_size, p.created_at, p.updated_at,
-		p.basis_meta, a.pref_input_revision, a.pref_processed_revision
+		p.basis_meta, a.pref_input_revision, a.pref_processed_revision, a.platform
 		FROM account_data_preference p JOIN platform_account a ON a.id=p.account_id
 		WHERE a.id=$1 AND ($2='' OR p.basis_meta->>'content_format'=$2) ORDER BY p.updated_at DESC, p.feature`, a.ID, format)
 	if err != nil {
@@ -288,14 +409,21 @@ func (s *Server) listDataPreferences(w http.ResponseWriter, r *http.Request) err
 		var raw []byte
 		var inputRevision int64
 		var processedRevision *int64
+		var platform string
 		if err := rows.Scan(&p.ID, &p.Feature, &p.Conclusion, &p.Basis, &p.SampleSize, &p.CreatedAt, &p.UpdatedAt,
-			&raw, &inputRevision, &processedRevision); err != nil {
+			&raw, &inputRevision, &processedRevision, &platform); err != nil {
 			return err
 		}
+		p.Platform = platform
 		var basis dataPreferenceBasis
 		if len(raw) == 0 || json.Unmarshal(raw, &basis) != nil || basis.Version != 1 {
 			p.Applicability = "unverified"
 		} else {
+			p.ContentFormat = basis.ContentFormat
+			p.FormatFamily = basis.FormatFamily
+			if p.FormatFamily == "" {
+				p.FormatFamily = preferenceFormatFamily(platform, basis.ContentFormat)
+			}
 			p.BasisSampleCount = basis.SampleCount
 			p.ComputedAt = &basis.ComputedAt
 			switch {

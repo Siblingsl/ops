@@ -15,6 +15,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"ops/internal/platformfmt"
 )
 
 const cxProfileCheckTask = "cx_profile_simulate"
@@ -396,8 +398,18 @@ func readCXProfileCheckBasis(ctx context.Context, q cxBasisQueryer, workspaceID,
 		return nil, err
 	}
 	basis := &cxProfileCheckBasis{AccountID: accountID}
-	if err := q.QueryRow(ctx, `SELECT platform,content_format,status FROM platform_account WHERE id=$1 AND workspace_id=$2`, accountID, workspaceID).Scan(&basis.Platform, &basis.ContentFormat, &basis.AccountStatus); err != nil {
+	var preferredFormats []string
+	if err := q.QueryRow(ctx, `SELECT platform,COALESCE(content_format,''),status,preferred_formats FROM platform_account WHERE id=$1 AND workspace_id=$2`,
+		accountID, workspaceID).Scan(&basis.Platform, &basis.ContentFormat, &basis.AccountStatus, &preferredFormats); err != nil {
 		return nil, err
+	}
+	// D-232：默认形态为空（ALLOW_NULL 遗留空值）时按偏好链回退，保证账号类型标识稳定且可读。
+	if basis.ContentFormat == "" {
+		if len(preferredFormats) > 0 && validFormat(basis.Platform, preferredFormats[0]) {
+			basis.ContentFormat = preferredFormats[0]
+		} else if def, ok := platformfmt.DefaultFormat(basis.Platform); ok {
+			basis.ContentFormat = def
+		}
 	}
 	profileQuery := `SELECT positioning_tags,target_audience,persona_tone,style_summary,profile_check FROM account_profile WHERE account_id=$1`
 	if lock {

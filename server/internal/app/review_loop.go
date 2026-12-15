@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 // ---------- 分析闭环（DEV-DR08，14 文档 4.6） ----------
@@ -50,26 +52,9 @@ func (s *Server) refreshDataPreferences(ctx context.Context, accountID uuid.UUID
 	if err := s.db.QueryRow(ctx, `SELECT platform FROM platform_account WHERE id=$1`, accountID).Scan(&platform); err != nil {
 		return false, err
 	}
-	if platform == "toutiao" {
-		articleN, microN := 0, 0
-		for _, sample := range samples {
-			switch sample.ContentFormat {
-			case "long_article":
-				articleN++
-			case "micro_post":
-				microN++
-			}
-		}
-		applied, err := s.persistToutiaoDataPreferences(ctx, accountID, revision, samples, true)
-		return applied && (articleN >= minAttributionSamples || microN >= minAttributionSamples), err
-	}
-	applicable := len(samples) >= minAttributionSamples
-	var prefs []DataPreference
-	if applicable {
-		prefs = deriveDataPreferences(attributionStats(samples, s.loc))
-	}
-	applied, err := s.persistDataPreferences(ctx, accountID, revision, samples, prefs, applicable, true)
-	return applicable && applied, err
+	// D-232：按平台全部可用形态分桶计算偏好，不再写死头条两形态或特判平台。
+	applied, applicable, err := s.persistPlatformDataPreferences(ctx, accountID, platform, revision, samples, true)
+	return applied && applicable, err
 }
 
 // weeklyReviewDraftJob: with review.weekly_draft on, every Monday each account gets one review draft
@@ -123,69 +108,69 @@ func (s *Server) weeklyReviewDraftAt(ctx context.Context, accountID uuid.UUID, w
 	}
 	since := asOf.AddDate(0, 0, -30)
 	link := "/a/" + a.ID.String() + "/review"
-	if a.Platform == "toutiao" {
-		created := 0
-		for _, format := range []string{"long_article", "micro_post"} {
-			rows, err := s.db.Query(ctx, `SELECT w.id FROM work w
-				JOIN LATERAL metric_node_d7_public(w.id) d ON true
-				WHERE w.account_id=$1 AND w.deleted_at IS NULL AND w.content_format=$4 AND d.reads IS NOT NULL
-				AND w.published_at > $2 AND w.published_at < $3 ORDER BY w.published_at DESC LIMIT 10`, a.ID, since, asOf, format)
-			if err != nil {
-				return err
-			}
-			var ids []uuid.UUID
-			for rows.Next() {
-				var id uuid.UUID
-				if rows.Scan(&id) == nil {
-					ids = append(ids, id)
-				}
-			}
-			rows.Close()
-			if len(ids) < minWeeklyDraftWorks {
-				continue
-			}
-			if _, err := s.buildReviewAsFormat(ctx, a, ids, 0, format, "weekly_draft", "economy"); err != nil {
-				return err
-			}
-			created++
-		}
-		if created > 0 {
-			s.notifyWorkspace(ctx, ident(ctx).WorkspaceID, []string{"owner", "editor"}, "review", "上周复盘草稿已生成",
-				fmt.Sprintf("%s：按文章与微头条分别生成 %d 份第 7 天复盘草稿，建议需要你逐条采纳。", a.Name, created), link, "review-draft:"+a.ID.String()+":"+week)
-		}
-		return nil
-	}
-	rows, err := s.db.Query(ctx, `SELECT w.id FROM work w
-		JOIN LATERAL metric_node_d7_public(w.id) d ON true
-		WHERE w.account_id=$1 AND w.deleted_at IS NULL AND d.reads IS NOT NULL AND w.published_at > $2 AND w.published_at < $3
-		ORDER BY w.published_at DESC LIMIT 10`, a.ID, since, asOf)
-	if err != nil {
-		return err
-	}
-	var ids []uuid.UUID
-	for rows.Next() {
-		var id uuid.UUID
-		if rows.Scan(&id) == nil {
-			ids = append(ids, id)
-		}
-	}
-	rows.Close()
 	ws := ident(ctx).WorkspaceID
-	if len(ids) < minWeeklyDraftWorks {
-		var published int
-		_ = s.db.QueryRow(ctx, `SELECT count(*) FROM work WHERE account_id=$1 AND deleted_at IS NULL AND published_at > $2 AND published_at < $3`, a.ID, since, asOf).Scan(&published)
-		if published > 0 {
-			s.notifyWorkspace(ctx, ws, []string{"owner", "editor"}, "review", "本周复盘草稿没有生成：先补数据",
-				fmt.Sprintf("%s近 30 天只有 %d 篇作品有第 7 天数据，至少 %d 篇才生成复盘草稿。", a.Name, len(ids), minWeeklyDraftWorks),
-				link, "review-draft-skip:"+a.ID.String()+":"+week)
+	// D-232：遍历平台全部可用形态，并纳入窗口内实际出现过的形态（历史数据兼容）。
+	formats := []string{}
+	seenFormat := map[string]bool{}
+	for _, def := range platformfmt.Formats(a.Platform, false) {
+		if !seenFormat[def.Key] {
+			seenFormat[def.Key] = true
+			formats = append(formats, def.Key)
 		}
-		return nil
 	}
-	rep, err := s.buildReviewAs(ctx, a, ids, 0, "weekly_draft", "economy")
+	formatRows, err := s.db.Query(ctx, `SELECT DISTINCT content_format FROM work
+		WHERE account_id=$1 AND deleted_at IS NULL AND content_format<>'' AND published_at > $2 AND published_at < $3
+		ORDER BY content_format`, a.ID, since, asOf)
 	if err != nil {
 		return err
 	}
-	s.notifyWorkspace(ctx, ws, []string{"owner", "editor"}, "review", "上周复盘草稿已生成",
-		fmt.Sprintf("%s：基于 %d 篇作品的第 7 天数据，建议需要你逐条采纳。", a.Name, len(rep.WorkIDs)), link, "review-draft:"+a.ID.String()+":"+week)
+	for formatRows.Next() {
+		var format string
+		if formatRows.Scan(&format) == nil && !seenFormat[format] {
+			seenFormat[format] = true
+			formats = append(formats, format)
+		}
+	}
+	formatRows.Close()
+	created := 0
+	for _, format := range formats {
+		rows, err := s.db.Query(ctx, `SELECT w.id FROM work w
+			JOIN LATERAL metric_node_d7_public(w.id) d ON true
+			WHERE w.account_id=$1 AND w.deleted_at IS NULL AND w.content_format=$4 AND d.reads IS NOT NULL
+			AND w.published_at > $2 AND w.published_at < $3 ORDER BY w.published_at DESC LIMIT 10`, a.ID, since, asOf, format)
+		if err != nil {
+			return err
+		}
+		var ids []uuid.UUID
+		for rows.Next() {
+			var id uuid.UUID
+			if rows.Scan(&id) == nil {
+				ids = append(ids, id)
+			}
+		}
+		rows.Close()
+		if len(ids) < minWeeklyDraftWorks {
+			continue
+		}
+		if _, err := s.buildReviewAsFormat(ctx, a, ids, 0, format, "weekly_draft", "economy"); err != nil {
+			return err
+		}
+		created++
+	}
+	if created > 0 {
+		s.notifyWorkspace(ctx, ws, []string{"owner", "editor"}, "review", "上周复盘草稿已生成",
+			fmt.Sprintf("%s：按形态分别生成 %d 份第 7 天复盘草稿，建议需要你逐条采纳。", a.Name, created), link, "review-draft:"+a.ID.String()+":"+week)
+		return nil
+	}
+	var published int
+	_ = s.db.QueryRow(ctx, `SELECT count(*) FROM work WHERE account_id=$1 AND deleted_at IS NULL AND published_at > $2 AND published_at < $3`, a.ID, since, asOf).Scan(&published)
+	if published > 0 {
+		var withData int
+		_ = s.db.QueryRow(ctx, `SELECT count(*) FROM work w JOIN LATERAL metric_node_d7_public(w.id) d ON true
+			WHERE w.account_id=$1 AND w.deleted_at IS NULL AND d.reads IS NOT NULL AND w.published_at > $2 AND w.published_at < $3`, a.ID, since, asOf).Scan(&withData)
+		s.notifyWorkspace(ctx, ws, []string{"owner", "editor"}, "review", "本周复盘草稿没有生成：先补数据",
+			fmt.Sprintf("%s近 30 天只有 %d 篇作品有第 7 天数据，至少 %d 篇才生成复盘草稿。", a.Name, withData, minWeeklyDraftWorks),
+			link, "review-draft-skip:"+a.ID.String()+":"+week)
+	}
 	return nil
 }

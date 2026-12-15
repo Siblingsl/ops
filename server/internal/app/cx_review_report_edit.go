@@ -51,17 +51,19 @@ func (s *Server) editCXReviewReport(w http.ResponseWriter, r *http.Request) erro
 	defer tx.Rollback(r.Context())
 	var currentRaw []byte
 	var report ReviewReport
-	if err := tx.QueryRow(r.Context(), `SELECT rr.content,rr.work_ids,rr.adopted,rr.remembered,rr.ignored,rr.origin,rr.created_at
+	if err := tx.QueryRow(r.Context(), `SELECT rr.content,rr.work_ids,rr.adopted,rr.remembered,rr.ignored,rr.origin,rr.created_at,a.platform
 		FROM review_report rr JOIN platform_account a ON a.id=rr.account_id
 		WHERE rr.id=$1 AND rr.account_id=$2 AND a.workspace_id=$3 FOR UPDATE`,
 		id, accountID, ident(r.Context()).WorkspaceID).
-		Scan(&currentRaw, &report.WorkIDs, &report.Adopted, &report.Remembered, &report.Ignored, &report.Origin, &report.CreatedAt); err != nil {
+		Scan(&currentRaw, &report.WorkIDs, &report.Adopted, &report.Remembered, &report.Ignored, &report.Origin, &report.CreatedAt, &report.Platform); err != nil {
 		return err
 	}
 	if err := json.Unmarshal(currentRaw, &report.Content); err != nil {
 		return err
 	}
 	normalizeCXReviewContent(&report.Content)
+	report.ContentFormat = report.Content.ContentFormat
+	report.FormatFamily = preferenceFormatFamily(report.Platform, report.Content.ContentFormat)
 	report.ContentRevision = cxReviewContentRevision(report.Content)
 	if report.ContentRevision != in.BaseRevision {
 		return apiErr(http.StatusConflict, "version_conflict", "复盘报告已变化，请刷新后重试")
@@ -89,6 +91,8 @@ func (s *Server) editCXReviewReport(w http.ResponseWriter, r *http.Request) erro
 		return err
 	}
 	report.ID, report.Content = id, in.Content
+	report.ContentFormat = report.Content.ContentFormat
+	report.FormatFamily = preferenceFormatFamily(report.Platform, report.Content.ContentFormat)
 	report.ContentRevision = cxReviewContentRevision(report.Content)
 	s.audit(r.Context(), "review_edit", "review_report", id.String(), "ok", map[string]any{"content_revision": report.ContentRevision})
 	return ok(w, report)

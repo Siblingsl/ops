@@ -14,6 +14,8 @@ import (
 	"unicode"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 // 复盘 v2（10 文档模块 J）：归因、拆解、周报、录入提醒。统计全部基于本账号已有数据，不预测爆款。
@@ -201,8 +203,10 @@ func (s *Server) attribution(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
-	if a.Platform == "toutiao" && in.ContentFormat != "long_article" && in.ContentFormat != "micro_post" {
-		return validation("请选择文章或微头条后再进行复盘")
+	// D-232：空=全部形态，非空须为当前平台合法形态，否则 422。
+	in.ContentFormat = strings.TrimSpace(in.ContentFormat)
+	if in.ContentFormat != "" && !validFormat(a.Platform, in.ContentFormat) {
+		return validation("该账号不支持所选归因形态")
 	}
 	inputRevision, err := s.preferenceInputRevision(ctx, a.ID)
 	if err != nil {
@@ -212,14 +216,15 @@ func (s *Server) attribution(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if a.Platform == "toutiao" {
-		applied, err := s.persistToutiaoDataPreferences(ctx, a.ID, inputRevision, samples, false)
-		if err != nil {
-			return err
-		}
-		if !applied {
-			return stateInvalid("作品数据已变化，请刷新后重新生成归因分析")
-		}
+	// 数据偏好按 (platform, format) 分桶覆盖该平台全部可用形态，不因本次归因指定形态而收窄。
+	applied, _, err := s.persistPlatformDataPreferences(ctx, a.ID, a.Platform, inputRevision, samples, false)
+	if err != nil {
+		return err
+	}
+	if !applied {
+		return stateInvalid("作品数据已变化，请刷新后重新生成归因分析")
+	}
+	if in.ContentFormat != "" {
 		filtered := make([]perfSample, 0, len(samples))
 		for _, sample := range samples {
 			if sample.ContentFormat == in.ContentFormat {
@@ -233,16 +238,6 @@ func (s *Server) attribution(w http.ResponseWriter, r *http.Request) error {
 			"message": fmt.Sprintf("数据还不够：已有 %d 篇作品录入了数据，至少需要 %d 篇", len(samples), minAttributionSamples), "features": []AttrFeature{}})
 	}
 	feats := attributionStats(samples, s.loc)
-	// DEV-A102：把样本量达标的分组对比沉淀为"读者数据偏好"，供生成端注入（DEV-A103）。
-	if a.Platform != "toutiao" {
-		applied, err := s.persistDataPreferences(ctx, a.ID, inputRevision, samples, deriveDataPreferences(feats), true, false)
-		if err != nil {
-			return err
-		}
-		if !applied {
-			return stateInvalid("作品数据已变化，请刷新后重新生成归因分析")
-		}
-	}
 	var b strings.Builder
 	for _, f := range feats {
 		fmt.Fprintf(&b, "### %s\n", f.Label)
@@ -252,9 +247,9 @@ func (s *Server) attribution(w http.ResponseWriter, r *http.Request) error {
 	}
 	shape := ""
 	account := *a
-	if a.Platform == "toutiao" {
+	if in.ContentFormat != "" {
 		account.ContentFormat = in.ContentFormat
-		shape = "\n作品形态：" + map[string]string{"long_article": "今日头条文章", "micro_post": "今日头条微头条"}[in.ContentFormat]
+		shape = "\n作品形态：" + platformfmt.FormatLabel(a.Platform, in.ContentFormat)
 	}
 	user := fmt.Sprintf(`## 本账号作品分组统计（共 %d 篇）%s
 %s
@@ -289,7 +284,8 @@ func (s *Server) attribution(w http.ResponseWriter, r *http.Request) error {
 	if len(out.Conclusions) > 5 {
 		out.Conclusions = out.Conclusions[:5]
 	}
-	return ok(w, map[string]any{"enough": true, "samples": len(samples), "content_format": in.ContentFormat, "features": feats, "conclusions": out.Conclusions, "ai_call_id": res.CallID})
+	return ok(w, map[string]any{"enough": true, "platform": a.Platform, "samples": len(samples), "content_format": in.ContentFormat,
+		"format_family": preferenceFormatFamily(a.Platform, in.ContentFormat), "features": feats, "conclusions": out.Conclusions, "ai_call_id": res.CallID})
 }
 
 // topWorks returns the account's own best performers (top 10%, at least one) that may be broken down.
@@ -298,9 +294,10 @@ func (s *Server) topWorks(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	// D-232：空=全部形态，非空须为当前平台合法形态。
 	format := strings.TrimSpace(r.URL.Query().Get("content_format"))
-	if a.Platform == "toutiao" && format != "long_article" && format != "micro_post" {
-		return validation("请选择文章或微头条后查看高表现作品")
+	if format != "" && !validFormat(a.Platform, format) {
+		return validation("该账号不支持所选作品形态")
 	}
 	samples, err := s.topSamplesForFormat(r.Context(), a.ID, format)
 	if err != nil {

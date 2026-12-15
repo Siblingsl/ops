@@ -67,10 +67,15 @@ func TestToutiaoDistributionStatsAndTagHistoryStayWithinWorkShape(t *testing.T) 
 			}
 		})
 	}
+	// D-232：省略形态=全部形态，跨形态汇总而不是回落到账号默认形态。
 	var defaultStats DailyStats
 	env.mustJSON(t, "GET", path+"/daily/stats", nil, &defaultStats)
-	if defaultStats.ContentFormat != "long_article" || len(defaultStats.Performance) != 1 || defaultStats.Performance[0].AvgReads == nil || *defaultStats.Performance[0].AvgReads != 100 {
-		t.Fatalf("省略形态应按账号默认形态统计：%+v", defaultStats)
+	if defaultStats.Platform != "toutiao" || defaultStats.ContentFormat != "" || len(defaultStats.Performance) != 1 || defaultStats.Performance[0].Works != 2 ||
+		defaultStats.Performance[0].AvgReads == nil || *defaultStats.Performance[0].AvgReads != 500 {
+		t.Fatalf("省略形态应统计全部形态：%+v", defaultStats)
+	}
+	if len(defaultStats.Sources) != 1 || defaultStats.Sources[0].Published != 2 || defaultStats.Sources[0].AvgReads == nil || *defaultStats.Sources[0].AvgReads != 500 {
+		t.Fatalf("来源表现应跨形态汇总：%+v", defaultStats.Sources)
 	}
 	env.expectErr(t, "GET", path+"/daily/stats?content_format=comic", nil, "validation_failed")
 }

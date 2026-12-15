@@ -199,15 +199,9 @@ func (s *Server) listCXReviewMetricCompare(w http.ResponseWriter, r *http.Reques
 	if _, _, _, ok := cxReviewWindowRange(s.now(), window); !ok {
 		return validation("时间窗口必须是 T1、T3、T7 或 T30")
 	}
+	// D-232：空=全部形态；非空须为账号平台合法形态，不再要求等于账号默认形态。
 	contentFormat := strings.TrimSpace(r.URL.Query().Get("content_format"))
-	if a.Platform == "toutiao" {
-		if contentFormat == "" {
-			contentFormat = a.ContentFormat
-		}
-		if contentFormat != "long_article" && contentFormat != "micro_post" {
-			return validation("请选择文章或微头条后比较")
-		}
-	} else if contentFormat != "" && contentFormat != a.ContentFormat {
+	if contentFormat != "" && !validFormat(a.Platform, contentFormat) {
 		return validation("该账号不支持所选比较形态")
 	}
 	cursor, err := parseListCursor(r)

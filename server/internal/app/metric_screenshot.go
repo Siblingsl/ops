@@ -18,6 +18,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 // ---------- 数据截图识别（DEV-DR05，14 文档 4.4） ----------
@@ -54,8 +56,10 @@ var metricShotLabels = map[string]string{
 
 type metricShotRow struct {
 	Index               int        `json:"index"`
+	Platform            string     `json:"platform,omitempty"`
 	Title               string     `json:"title"`
 	ContentFormat       string     `json:"content_format,omitempty"`
+	FormatFamily        string     `json:"format_family,omitempty"`
 	PublishedHint       string     `json:"published_hint"`
 	DayHint             string     `json:"day_hint"`
 	IntervalHint        bool       `json:"interval_hint"`
@@ -224,7 +228,11 @@ func metricShotPrompt(platform string, works []recentWork) string {
 		b.WriteString("（暂无）\n")
 	}
 	for _, w := range works {
-		fmt.Fprintf(&b, "- 《%s》 work_id=%s，形态=%s", w.Title, w.ID, w.ContentFormat)
+		formatLabel := w.ContentFormat
+		if label := platformfmt.FormatLabel(platform, w.ContentFormat); label != "" && label != w.ContentFormat {
+			formatLabel = w.ContentFormat + "（" + label + "）"
+		}
+		fmt.Fprintf(&b, "- 《%s》 work_id=%s，形态=%s", w.Title, w.ID, formatLabel)
 		if w.PublishedAt != nil {
 			fmt.Fprintf(&b, " 发布于 %s", w.PublishedAt.Format("2006-01-02"))
 		}
@@ -236,17 +244,21 @@ func metricShotPrompt(platform string, works []recentWork) string {
 	} else if platform == "toutiao" {
 		fields = "impressions=展现量，reads=阅读，likes=点赞，favorites=收藏，comments=评论，shares=转发，follows_gained=单篇新增关注"
 	}
+	formatOptions := make([]string, 0, 4)
+	for _, def := range platformfmt.Formats(platform, false) {
+		formatOptions = append(formatOptions, def.Key+"="+def.Label)
+	}
 	fmt.Fprintf(&b, `
 ## 任务说明
 识别%s数据截图中的作品数据。截图可能是单篇数据页、作品列表页或内容分析页，一张截图可以有多篇作品，每篇输出一行。
 只识别这些数据字段：%s。私信、收益、粉丝画像等其他信息一律忽略。
 数字按截图原样输出字符串（如 "1.2万"、"10万+"、"1,234"），不要换算单位、不要估算；看不清或截图里没有的字段不要输出。
-title 填截图里的作品标题，看不到填空字符串；work_id 仅当标题与候选作品明确对应时，从上方候选列表原样选择，否则填空字符串；不得编造 ID。content_format 仅在头条账号填写 long_article 或 micro_post，并与候选作品形态一致；不能判断时填空。published_at 填截图上的发布日期，没有填空；day_hint 填截图上的统计时间说明（如"截至今日"、"发布后 7 天"、"近 7 天"），没有填空。
+title 填截图里的作品标题，看不到填空字符串；work_id 仅当标题与候选作品明确对应时，从上方候选列表原样选择，否则填空字符串；不得编造 ID。content_format 仅在能判断形态时填写该平台可用形态（%s），并与候选作品形态一致；不能判断时填空。published_at 填截图上的发布日期，没有填空；day_hint 填截图上的统计时间说明（如"截至今日"、"发布后 7 天"、"近 7 天"），没有填空。
 raw_text 逐字抄录截图中与这一行有关的文字和数字，用于核对。
 近 N 天／昨日／本周等区间统计不是累计值，必须原样反映在 day_hint 或 raw_text；不要把它改写成"截至今日"。
 
 ## 输出格式
-只输出 JSON：{"rows":[{"title":"","work_id":"","content_format":"long_article","published_at":"","day_hint":"","metrics":{"reads":"1.2万","likes":"30"},"raw_text":"截图中的原始文字"}]}`, platformNames[platform], fields)
+只输出 JSON：{"rows":[{"title":"","work_id":"","content_format":"","published_at":"","day_hint":"","metrics":{"reads":"1.2万","likes":"30"},"raw_text":"截图中的原始文字"}]}`, platformfmt.PlatformLabel(platform), fields, strings.Join(formatOptions, "、"))
 	return b.String()
 }
 
@@ -370,12 +382,14 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 	}
 	rows := make([]metricShotRow, 0, len(out.Rows))
 	for _, m := range out.Rows {
-		row := metricShotRow{Index: len(rows), Title: strings.TrimSpace(m.Title), PublishedHint: strings.TrimSpace(m.PublishedAt),
+		row := metricShotRow{Index: len(rows), Platform: a.Platform, Title: strings.TrimSpace(m.Title), PublishedHint: strings.TrimSpace(m.PublishedAt),
 			DayHint: strings.TrimSpace(m.DayHint), RawText: strings.TrimSpace(m.RawText), Status: "pending", Dropped: []string{}, MatchType: "none"}
 		row.IntervalHint = hasMetricIntervalHint(row.DayHint, row.RawText)
 		row.AccountFollowerHint = a.Platform == "toutiao" && accountFollowerMetricRe.MatchString(row.RawText)
-		if a.Platform == "toutiao" && validFormat(a.Platform, strings.TrimSpace(m.ContentFormat)) {
-			row.ContentFormat = strings.TrimSpace(m.ContentFormat)
+		// D-232：所有平台统一——模型给出的形态须为该平台合法形态才采纳，空值表示未判断，不参与过滤。
+		if candidateFormat := strings.TrimSpace(m.ContentFormat); candidateFormat != "" && validFormat(a.Platform, candidateFormat) {
+			row.ContentFormat = candidateFormat
+			row.FormatFamily = preferenceFormatFamily(a.Platform, candidateFormat)
 		}
 		seen := rawNumbers(row.RawText)
 		seen64 := rawNumbers64(row.RawText)
@@ -426,26 +440,25 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 			var owned uuid.UUID
 			var format string
 			if s.db.QueryRow(ctx, `SELECT id,content_format FROM work WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL AND status IN ('pushed','packed','published')`, candidate, a.ID).Scan(&owned, &format) == nil &&
-				(a.Platform != "toutiao" || (row.ContentFormat != "" && row.ContentFormat == format)) {
+				(row.ContentFormat == "" || row.ContentFormat == format) {
 				row.WorkID, row.MatchType = &owned, "exact"
 			}
 		}
-		if row.WorkID == nil && row.Title != "" && (a.Platform != "toutiao" || row.ContentFormat != "") {
-			wid, mt, sim := s.matchWork(ctx, a.ID, row.Title, a.Platform == "toutiao")
-			if wid != nil && a.Platform == "toutiao" {
-				var format string
-				if s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL`, *wid, a.ID).Scan(&format) != nil || format != row.ContentFormat {
-					wid, mt = nil, "none"
-				}
-			}
+		if row.WorkID == nil && row.Title != "" {
+			// D-232：所有平台统一按 (platform, format) 过滤候选；行内带形态时才限制，空值不拒绝。
+			wid, mt, sim := s.matchWork(ctx, a.ID, row.Title, row.ContentFormat != "", row.ContentFormat)
 			row.WorkID, row.MatchType, row.Similarity = wid, mt, sim
+		}
+		if row.FormatFamily == "" && row.ContentFormat != "" {
+			row.FormatFamily = preferenceFormatFamily(a.Platform, row.ContentFormat)
 		}
 		rows = append(rows, row)
 	}
 	if hint != nil && len(rows) == 1 && rows[0].WorkID == nil && rows[0].Title == "" {
 		rows[0].WorkID, rows[0].MatchType = hint, "hint"
-		if a.Platform == "toutiao" {
-			_ = s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL`, *hint, a.ID).Scan(&rows[0].ContentFormat)
+		_ = s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL`, *hint, a.ID).Scan(&rows[0].ContentFormat)
+		if rows[0].ContentFormat != "" {
+			rows[0].FormatFamily = preferenceFormatFamily(a.Platform, rows[0].ContentFormat)
 		}
 	}
 	filesJSON, _ := json.Marshal(saved)
@@ -456,7 +469,7 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 		return err
 	}
 	s.audit(ctx, "metrics_screenshot", "account", a.ID.String(), "ok", map[string]any{"images": len(saved), "rows": len(rows)})
-	return ok(w, map[string]any{"id": id, "rows": rows, "images": len(saved), "ai_call_id": res.CallID,
+	return ok(w, map[string]any{"id": id, "platform": a.Platform, "rows": rows, "images": len(saved), "ai_call_id": res.CallID,
 		"expires_at": s.now().AddDate(0, 0, metricUploadDays)})
 }
 
@@ -525,7 +538,8 @@ func (s *Server) confirmMetricScreenshotRow(w http.ResponseWriter, r *http.Reque
 			hintedDate.Format("2006-01-02") != publishedAt.In(s.loc).Format("2006-01-02") {
 			return validation("截图中的发布日期与所选作品不一致，请核对作品后再导入")
 		}
-		if account.Platform == "toutiao" && rows[idx].ContentFormat != "" && rows[idx].ContentFormat != contentFormat {
+		// D-232：所有平台统一——行内带形态时与作品实际形态比对，空值不拒绝。
+		if rows[idx].ContentFormat != "" && rows[idx].ContentFormat != contentFormat {
 			return validation("所选作品形态与截图识别结果不一致，请核对后再导入")
 		}
 		at := s.now()

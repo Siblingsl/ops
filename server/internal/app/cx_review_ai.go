@@ -125,7 +125,8 @@ type cxReviewAIBasis struct {
 	ContextHash           string                `json:"context_hash"`
 	Sampling              string                `json:"sampling"`
 	Platform              string                `json:"platform"`
-	ContentFormat         string                `json:"content_format"`
+	ContentFormat         string                `json:"content_format,omitempty"`
+	FormatFamily          string                `json:"format_family,omitempty"`
 	Selection             map[string]any        `json:"selection"`
 	WorkIDs               []uuid.UUID           `json:"work_ids"`
 	Works                 []cxReviewAIWorkBasis `json:"works"`
@@ -225,17 +226,10 @@ func cxReviewLimitationCode(value string) bool {
 }
 
 func (s *Server) buildReviewV2(ctx context.Context, account *Account, requested []uuid.UUID, recent int, contentFormat, origin, tier string) (*ReviewReport, error) {
-	if account.Platform == "toutiao" {
-		if contentFormat != "long_article" && contentFormat != "micro_post" {
-			return nil, validation("请选择文章或微头条后再生成复盘")
-		}
-	} else {
-		if contentFormat == "" {
-			contentFormat = account.ContentFormat
-		}
-		if contentFormat != account.ContentFormat {
-			return nil, validation("该账号不支持所选复盘形态")
-		}
+	// D-232：空=全部形态（跨形态复盘）；非空须为账号平台合法形态，不再要求等于账号默认形态。
+	contentFormat = strings.TrimSpace(contentFormat)
+	if contentFormat != "" && !validFormat(account.Platform, contentFormat) {
+		return nil, validation("该账号不支持所选复盘形态")
 	}
 	if len(requested) > 30 {
 		return nil, validation("一次复盘最多选择 30 篇作品")
@@ -294,7 +288,8 @@ analysis_v2.observations 只写可由引用支持的事实。analysis_v2.hypothe
 	if err != nil {
 		return nil, err
 	}
-	content := ReviewContent{ContentFormat: contentFormat, Conclusions: output.Conclusions, TopicSuggestions: output.TopicSuggestions,
+	content := ReviewContent{Platform: account.Platform, ContentFormat: contentFormat, FormatFamily: preferenceFormatFamily(account.Platform, contentFormat),
+		Conclusions: output.Conclusions, TopicSuggestions: output.TopicSuggestions,
 		WritingInsights: output.WritingInsights, CXBasis: basisJSON, AnalysisV2: output.AnalysisV2}
 	contentJSON, err := json.Marshal(content)
 	if err != nil {
@@ -307,6 +302,7 @@ analysis_v2.observations 只写可由引用支持的事实。analysis_v2.hypothe
 		return nil, err
 	}
 	report.Origin, report.WorkIDs, report.Content = origin, workIDs, content
+	report.Platform, report.ContentFormat, report.FormatFamily = account.Platform, content.ContentFormat, content.FormatFamily
 	report.Adopted, report.Remembered, report.Ignored = []int32{}, []int32{}, []int32{}
 	report.ContentRevision = cxReviewContentRevision(report.Content)
 	return &report, nil
@@ -361,7 +357,8 @@ func (s *Server) cxReviewV2SelectedWorks(ctx context.Context, account *Account, 
 func (s *Server) cxReviewBuildAIBasis(ctx context.Context, account *Account, works []cxReviewWorkSnapshot, contentFormat string) (cxReviewAIBasis, map[string]bool, error) {
 	basis := cxReviewAIBasis{SchemaVersion: 1, AnalysisVersion: 2, PromptVersion: cxReviewAnalysisV2PromptVersion,
 		TaskType: "review_analysis", AssembledAt: s.now().UTC(), Sampling: "retained_snapshots", Platform: account.Platform,
-		ContentFormat: contentFormat, Selection: map[string]any{"work_scope": "explicit_or_recent_published", "metric_quality": "approved",
+		ContentFormat: contentFormat, FormatFamily: preferenceFormatFamily(account.Platform, contentFormat),
+		Selection: map[string]any{"work_scope": "explicit_or_recent_published", "metric_quality": "approved",
 			"metric_source": "metric_source_supported", "window_rule": "nearest_target_then_earlier_then_metric_source_order_then_id",
 			"ratio_precision": "unrounded", "baseline_limit": 10, "baseline_minimum_per_ratio": 5, "content_scope": "title_summary_viewpoint_topics_metadata_only"},
 		WorkIDs: []uuid.UUID{}, Works: []cxReviewAIWorkBasis{}, SourceRefs: []string{}, Sources: []cxReviewSourceFact{}, Missing: []cxReviewLimitation{}}
