@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 
 	"ops/internal/ai"
+	"ops/internal/platformfmt"
 )
 
 // ---------- EX-Q-01 账号运营方案（11 文档第 4 节） ----------
@@ -169,13 +170,11 @@ func (f *StrategyFields) normalize(a *Account) error {
 	}
 	f.Cadence.Days = days
 	f.Cadence.PerWeek = len(days)
-	// D-048 第 5.6 节 / D-123：方案的作品形态必须与账号**当前**类型一致；
-	// 空值按账号类型补齐，不一致的保存/启用/恢复请求明确拒绝
-	//（类型迁移后的旧版本方案形态是旧类型，需重新生成后才能启用）。
-	if f.Cadence.Format == "" {
-		f.Cadence.Format = a.ContentFormat
-	} else if f.Cadence.Format != a.ContentFormat {
-		return validation(fmt.Sprintf("方案的作品形态（%s）与账号当前类型（%s）不一致。该方案是类型变更前创建的，不能直接启用或恢复；请重新生成方案（新方案会按当前类型创建）。", formatNames[f.Cadence.Format], formatNames[a.ContentFormat]))
+	// D-232：cadence.format 语义降级为「默认/主推形态提示」；空串表示不限（允许混合），
+	// 非空必须是该平台 available 形态（不再强制等于账号默认形态）。
+	f.Cadence.Format = strings.TrimSpace(f.Cadence.Format)
+	if f.Cadence.Format != "" && !platformfmt.Valid(a.Platform, f.Cadence.Format) {
+		return validation("方案的主推形态不受当前平台支持")
 	}
 	if f.Stage == "" {
 		f.Stage = "cold_start"
@@ -515,12 +514,17 @@ func (s *Server) strategyOptions(w http.ResponseWriter, r *http.Request) error {
 	if in.Experiences == "" {
 		return validation("请写下你有哪些真实经历或资源，AI 会据此找差异化，不会替你编造")
 	}
-	// D-048 第 5.6 节：起号问卷不再另选形态；请求与账号类型不一致时明确拒绝。
-	format := in.Format
+	// D-232：起号问卷 format 可选；空按偏好链（preferred_formats[0] → content_format → 平台默认）解析，
+	// 非空须为平台 available 形态，不再锁定账号默认形态。
+	format := strings.TrimSpace(in.Format)
 	if format == "" {
-		format = a.ContentFormat
-	} else if format != a.ContentFormat {
-		return validation(fmt.Sprintf("这个账号的类型是%s，起号问卷不能再选择其他类型", formatNames[a.ContentFormat]))
+		format = accountPreferredFormat(a)
+	}
+	if format != "" && !platformfmt.Valid(a.Platform, format) {
+		return validation("该平台不支持这种内容形态")
+	}
+	if format == "" {
+		return validation("请选择作品形态")
 	}
 	var samples strings.Builder
 	n, total := 0, 0
@@ -537,13 +541,19 @@ func (s *Server) strategyOptions(w http.ResponseWriter, r *http.Request) error {
 	if n == 0 {
 		samples.WriteString("（未提供）\n")
 	}
+	profile := s.accountProfileBrief(r.Context(), a)
 	user := fmt.Sprintf(`## 问卷
 领域：%s
 真实经历与资源：%s
 想吸引的读者：%s
 每周可投入：%s
-平台：%s；账号类型：%s（当前类型，所有新方案的 cadence.format 都必须是它）
+平台：%s（%s）
+可用形态：%s
+默认推荐形态：%s（仅作首选建议，cadence.format 可留空表示不限/混合，也可填任一可用形态）
 目标：%s
+
+## 账号画像
+%s
 
 ## 过往作品（可为空）
 %s
@@ -551,15 +561,15 @@ func (s *Server) strategyOptions(w http.ResponseWriter, r *http.Request) error {
 给出 2–3 个可选的账号定位方案，方案之间要有实质区别（不同读者、不同切入点或不同内容支柱）。
 1. 差异化（differentiation）必须引用问卷中写到的真实经历或资源原话，不得编造身份、头衔、经历或数据。
 2. 每个方案 3–5 个内容支柱，占比（ratio）合计 100，每个支柱给 2–3 个示例选题。
-3. 发布节奏结合每周可投入时间；days 用 1–7 表示周一到周日；format 只能是 %s。
+3. 发布节奏结合每周可投入时间；days 用 1–7 表示周一到周日；cadence.format 可以留空（不限/混合）或填一个可用形态（如 %s）。
 4. keywords 是用于匹配热点的追踪关键词（5–10 个）；taboo 是建议不碰的话题。
 5. fit_reason 说明为什么适合这个人；risks 列出主要风险。
 
 ## 输出格式
 只输出 JSON：{"options":[{"niche":"赛道","audience":"目标读者","differentiation":"差异化","persona":"人设与语气","pillars":[{"name":"支柱","desc":"说明","ratio":30,"examples":["示例选题"]}],"cadence":{"per_week":3,"days":[1,3,5],"format":"%s"},"keywords":["关键词"],"taboo":["禁区"],"fit_reason":"适合理由","risks":["风险"]}]}`,
 		in.Domain, in.Experiences, nz(strings.TrimSpace(in.Audience), "未填"), weeklyHours(in.WeeklyHours),
-		platformNames[a.Platform], formatNames[format], nz(strings.TrimSpace(in.Goal), "未填"), samples.String(),
-		a.ContentFormat, a.ContentFormat)
+		platformfmt.PlatformLabel(a.Platform), a.Platform, availableFormatList(a.Platform), format, nz(strings.TrimSpace(in.Goal), "未填"),
+		profile, samples.String(), format, format)
 	t := aiTask{Type: "account_positioning", Account: a, User: user, JSON: true, SkipStyle: true, Refs: map[string]any{"samples": n}}
 	if s.loadCrawl(r.Context()).Limits.Enabled {
 		hot, err := s.positioningHot(r.Context(), in.Domain)
@@ -745,7 +755,15 @@ func (s *Server) reviseStrategy(w http.ResponseWriter, r *http.Request) error {
 		fields = append(fields, k+"（"+v+"）")
 	}
 	sort.Strings(fields)
+	profile := s.accountProfileBrief(ctx, a)
 	user := fmt.Sprintf(`## 当前运营方案（第 %d 版）
+%s
+
+## 平台与形态
+平台：%s（%s）
+可用形态：%s（cadence.format 可留空表示不限/混合，或为上述可用形态之一）
+
+## 账号画像
 %s
 
 ## 近 30 天作品与数据
@@ -755,12 +773,13 @@ func (s *Server) reviseStrategy(w http.ResponseWriter, r *http.Request) error {
 
 ## 任务说明
 根据作品表现给出方案的修改建议，每条只改一个字段，并说明理由；没有把握的不要改。
-可修改的字段：%s。pillars 需给出完整的支柱列表（3–5 个，占比合计 100）；cadence 需给出完整的节奏对象；keywords、taboo、goals 给出完整的新列表。
+可修改的字段：%s。pillars 需给出完整的支柱列表（3–5 个，占比合计 100）；cadence 需给出完整的节奏对象（format 可留空或为可用形态之一）；keywords、taboo、goals 给出完整的新列表。
 不得编造作品或数据；数据不足时只建议补充数据，不要硬改。
 
 ## 输出格式
 只输出 JSON：{"changes":[{"field":"字段名","from":"原值","to":"新值","reason":"理由"}]}`,
-		cur.Version, current, works.String(), nz(truncateRunes(strings.TrimSpace(in.Note), 500), "无"), strings.Join(fields, "、"))
+		cur.Version, current, platformfmt.PlatformLabel(a.Platform), a.Platform, availableFormatList(a.Platform), profile,
+		works.String(), nz(truncateRunes(strings.TrimSpace(in.Note), 500), "无"), strings.Join(fields, "、"))
 	var out struct {
 		Changes []StrategyChange `json:"changes"`
 	}

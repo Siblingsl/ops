@@ -16,6 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"ops/internal/platformfmt"
 )
 
 type Topic struct {
@@ -69,11 +71,15 @@ func scanTopic(row interface{ Scan(...any) error }) (Topic, error) {
 	return t, err
 }
 
-// Existing platforms remain tied to the account default. Toutiao topics may choose either supported shape.
+// D-232：选题形态按平台注册表校验——空允许（表示按偏好回退），非空必须是该平台 available 形态。
 func validateTopicFormat(a *Account, f *topicFields) error {
-	if f.Format != nil && *f.Format != "" {
-		_, err := resolveCreationFormat(a, *f.Format, "")
-		return err
+	if f.Format == nil {
+		return nil
+	}
+	v := strings.TrimSpace(*f.Format)
+	*f.Format = v
+	if v != "" && !platformfmt.Valid(a.Platform, v) {
+		return validationFields("请选择有效的作品形态", map[string]string{"format": "该平台不支持这种内容形态"})
 	}
 	return nil
 }
@@ -539,8 +545,9 @@ func topicSuggestOutput(format string, hot bool) string {
 	return fmt.Sprintf(`只输出 JSON：{"topics":[{"title":"选题标题","angle":"一句话切入角度","reason":"推荐理由","audience":"目标读者","hook":"开头抓人的点","needed_materials":["需要的素材"],"format":"%s"}]}`, format)
 }
 
-func normalizeTopicFormat(got, want string) string {
-	if got == "" || got == formatNames[want] {
+func normalizeTopicFormat(platform, got, want string) string {
+	got = strings.TrimSpace(got)
+	if got == "" || got == want || got == platformfmt.FormatLabel(platform, want) {
 		return want
 	}
 	if (want == "image_post" || want == "image_note") && (got == "图文" || got == "小红书图文") {
@@ -578,9 +585,9 @@ type hotTopicSuggestion struct {
 	Format          string          `json:"format"`
 }
 
-func normalizeSuggestions(list []topicSuggestion, format string) {
+func normalizeSuggestions(list []topicSuggestion, platform, format string) {
 	for i := range list {
-		list[i].Format = normalizeTopicFormat(list[i].Format, format)
+		list[i].Format = normalizeTopicFormat(platform, list[i].Format, format)
 		if list[i].NeededMaterials == nil {
 			list[i].NeededMaterials = []string{}
 		}
@@ -613,10 +620,10 @@ func resolveHotItemID(raw json.RawMessage, known map[uuid.UUID]HotItem) (*uuid.U
 	return &id, nil
 }
 
-func normalizeHotTopicSuggestion(item hotTopicSuggestion, known map[uuid.UUID]HotItem, format string) (topicSuggestion, error) {
-	item.Format = normalizeTopicFormat(item.Format, format)
-	if item.Format != format {
-		return topicSuggestion{}, fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, item.Format)
+func normalizeHotTopicSuggestion(item hotTopicSuggestion, known map[uuid.UUID]HotItem, platform, format string) (topicSuggestion, error) {
+	item.Format = normalizeTopicFormat(platform, item.Format, format)
+	if !platformfmt.Valid(platform, item.Format) {
+		return topicSuggestion{}, fmt.Errorf("选题的预计形态必须是该平台支持的形态，模型返回了 %s", item.Format)
 	}
 	id, err := resolveHotItemID(item.HotItemID, known)
 	if err != nil {
@@ -661,7 +668,7 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 		ContentFormat string `json:"content_format"`
 	}
 	_ = decodeOptional(r, &in)
-	format, err := resolveCreationFormat(a, in.ContentFormat, "")
+	format, _, err := resolveCreationFormat(creationFormatInput{Account: a, Requested: in.ContentFormat})
 	if err != nil {
 		return err
 	}
@@ -669,7 +676,7 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 	promptAccount.ContentFormat = format
 	user := fmt.Sprintf(`## 选题需求
 方向关键词：%s
-本次作品形态：%s（每个选题必须适合这种形态的表达方式）
+本次作品形态：%s（默认推荐；可用形态：%s）
 最近的选题和作品标题（避免重复）：
 %s
 
@@ -677,7 +684,7 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 为这个账号提出不少于 6 个选题建议。每个选题给出标题、切入角度、推荐理由、目标读者、钩子、需要的素材和预计形态。选题要贴合账号定位和目标读者，与最近的选题不重复；不要追逐无法核实的热点。
 
 ## 输出格式
-%s`, strings.TrimSpace(in.Direction), formatNames[format], "- "+strings.Join(s.recentTitles(r.Context(), a.ID), "\n- "), topicSuggestOutput(format, false))
+%s`, strings.TrimSpace(in.Direction), platformfmt.FormatLabel(a.Platform, format), availableFormatList(a.Platform), "- "+strings.Join(s.recentTitles(r.Context(), a.ID), "\n- "), topicSuggestOutput(format, false))
 	samples, err := s.feedbackSamples(r.Context(), a.ID, "topic_suggest")
 	if err != nil {
 		return err
@@ -692,9 +699,9 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 		}
 		for i := range out.Topics {
 			got := out.Topics[i].Format
-			normalized := normalizeTopicFormat(got, format)
-			if normalized != format {
-				return fmt.Errorf("选题的预计形态必须为 %s，模型返回了 %s", format, got)
+			normalized := normalizeTopicFormat(a.Platform, got, format)
+			if !platformfmt.Valid(a.Platform, normalized) {
+				return fmt.Errorf("选题的预计形态必须是该平台支持的形态，模型返回了 %s", got)
 			}
 			out.Topics[i].Format = normalized
 		}
@@ -703,7 +710,7 @@ func (s *Server) suggestTopics(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	normalizeSuggestions(out.Topics, format)
+	normalizeSuggestions(out.Topics, a.Platform, format)
 	return ok(w, map[string]any{"suggestions": out.Topics, "refs": res.Refs, "ai_call_id": res.CallID})
 }
 
@@ -723,7 +730,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 	if err := decodeOptional(r, &in); err != nil {
 		return err
 	}
-	format, err := resolveCreationFormat(a, in.ContentFormat, "")
+	format, _, err := resolveCreationFormat(creationFormatInput{Account: a, Requested: in.ContentFormat})
 	if err != nil {
 		return err
 	}
@@ -763,7 +770,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 	}
 	user := fmt.Sprintf(`## 热点选题需求（合规来源）
 方向关键词：%s
-本次作品形态：%s（每个选题必须适合这种形态的表达方式）
+本次作品形态：%s（默认推荐；可用形态：%s）
 用户粘贴的公开资讯摘要（可为空）：
 %s
 
@@ -779,7 +786,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 
 ## 输出格式
 %s`,
-		strings.TrimSpace(in.Direction), formatNames[format], ctxText, "- "+strings.Join(s.recentTitles(r.Context(), a.ID), "\n- "), topicSuggestOutput(format, true))
+		strings.TrimSpace(in.Direction), platformfmt.FormatLabel(a.Platform, format), availableFormatList(a.Platform), ctxText, "- "+strings.Join(s.recentTitles(r.Context(), a.ID), "\n- "), topicSuggestOutput(format, true))
 	var out struct {
 		Topics []hotTopicSuggestion `json:"topics"`
 	}
@@ -790,7 +797,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 		}
 		suggestions = make([]topicSuggestion, 0, len(out.Topics))
 		for _, item := range out.Topics {
-			suggestion, err := normalizeHotTopicSuggestion(item, known, format)
+			suggestion, err := normalizeHotTopicSuggestion(item, known, a.Platform, format)
 			if err != nil {
 				return err
 			}
@@ -801,7 +808,7 @@ func (s *Server) suggestHotTopics(w http.ResponseWriter, r *http.Request) error 
 	if err != nil {
 		return err
 	}
-	normalizeSuggestions(suggestions, format)
+	normalizeSuggestions(suggestions, a.Platform, format)
 	return ok(w, map[string]any{"suggestions": suggestions, "refs": res.Refs, "ai_call_id": res.CallID})
 }
 
@@ -842,16 +849,8 @@ func (s *Server) updateTopic(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if a.Platform == "toutiao" {
-		if err := validateTopicFormat(a, &in.topicFields); err != nil {
-			return err
-		}
-	} else if in.Format != nil && *in.Format != "" && *in.Format != a.ContentFormat {
-		var cur string
-		_ = s.db.QueryRow(ctx, `SELECT coalesce(format,'') FROM topic WHERE id=$1`, id).Scan(&cur)
-		if *in.Format != cur {
-			return validation(fmt.Sprintf("这个账号的类型是%s，选题预计形态只能是账号类型或留空", formatNames[a.ContentFormat]))
-		}
+	if err := validateTopicFormat(a, &in.topicFields); err != nil {
+		return err
 	}
 	reason := ""
 	if in.StockReason != nil {
@@ -968,14 +967,6 @@ func (s *Server) startWorkFromTopic(w http.ResponseWriter, r *http.Request) erro
 	if err := decodeOptional(r, &in); err != nil {
 		return err
 	}
-	var tformat string
-	if err := s.db.QueryRow(ctx, `SELECT coalesce(format,'') FROM topic WHERE id=$1`, id).Scan(&tformat); err != nil {
-		return err
-	}
-	format, err := resolveCreationFormat(a, in.ContentFormat, tformat)
-	if err != nil {
-		return err
-	}
 	var title, angle string
 	var needed []string
 	var planned *string
@@ -983,8 +974,9 @@ func (s *Server) startWorkFromTopic(w http.ResponseWriter, r *http.Request) erro
 	// NW-A7：采纳选题与建作品同一事务；已建过则直接返回那一篇，不再重复创建。
 	var workID uuid.UUID
 	err = s.withTx(ctx, func(tx pgx.Tx) error {
-		if err := tx.QueryRow(ctx, `SELECT title, angle, needed_materials, to_char(planned_date,'YYYY-MM-DD'), stock_status
-			FROM topic WHERE id=$1 AND deleted_at IS NULL FOR UPDATE`, id).Scan(&title, &angle, &needed, &planned, &stockStatus); err != nil {
+		var tformat string
+		if err := tx.QueryRow(ctx, `SELECT title, angle, needed_materials, to_char(planned_date,'YYYY-MM-DD'), stock_status, coalesce(format,'')
+			FROM topic WHERE id=$1 AND deleted_at IS NULL FOR UPDATE`, id).Scan(&title, &angle, &needed, &planned, &stockStatus, &tformat); err != nil {
 			return err
 		}
 		var existing *uuid.UUID
@@ -1000,7 +992,8 @@ func (s *Server) startWorkFromTopic(w http.ResponseWriter, r *http.Request) erro
 		if stockStatus == topicStockDropped {
 			return validation("已放弃的选题需要先恢复为想法，再从它建作品")
 		}
-		id2, err := s.insertWorkTx(ctx, tx, a, &id, title, format, tformat, "", "topic")
+		// D-232：只在 insertWorkTx 内按 §4.4 解析一次；Requested 只放请求形态，SourceFormat 只放选题形态。
+		id2, err := s.insertWorkTx(ctx, tx, a, &id, title, in.ContentFormat, tformat, "", "topic", nil)
 		if err != nil {
 			return err
 		}

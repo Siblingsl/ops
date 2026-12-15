@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 // ---------- EX-Q-02 内容大纲（11 文档第 4 节）：槽位由节奏规则生成，AI 只填建议，逐槽采用 ----------
@@ -98,6 +100,31 @@ func (s *Server) planWindow() (time.Time, time.Time) {
 	return from, from.AddDate(0, 0, planWeeks*7-1)
 }
 
+// D-232：槽位形态候选顺序：cadence.format（合法时首选）→ 账号偏好 → 默认形态 → 其余 available 形态；
+// 同账号槽位允许多形态混合，不再强制全部等于账号默认形态。
+func slotFormatCycle(a *Account, st *Strategy) []string {
+	out := []string{}
+	seen := map[string]bool{}
+	add := func(format string) {
+		format = strings.TrimSpace(format)
+		if format != "" && !seen[format] && platformfmt.Valid(a.Platform, format) {
+			seen[format] = true
+			out = append(out, format)
+		}
+	}
+	if st != nil {
+		add(st.Cadence.Format)
+	}
+	for _, format := range a.PreferredFormats {
+		add(format)
+	}
+	add(a.ContentFormat)
+	for _, def := range platformfmt.Formats(a.Platform, false) {
+		add(def.Key)
+	}
+	return out
+}
+
 // ensureSlots fills the cadence days from today to the end of the window. reset drops future
 // slots that are not adopted, used when a new strategy version is enabled.
 func (s *Server) ensureSlots(ctx context.Context, a *Account, st *Strategy, reset bool) error {
@@ -122,9 +149,13 @@ func (s *Server) ensureSlots(ctx context.Context, a *Account, st *Strategy, rese
 			dates = append(dates, d.Format("2006-01-02"))
 		}
 	}
-	// D-048：槽位形态一律按账号类型生成；遗留方案版本的 cadence.format 不一致时以账号类型为准。
-	format := a.ContentFormat
+	// D-232：槽位按 cadence.format（首选）+ 偏好 + available 形态轮转生成，允许多形态混合。
+	formats := slotFormatCycle(a, st)
+	if len(formats) == 0 {
+		formats = []string{a.ContentFormat}
+	}
 	for i, pillar := range assignPillars(st.Pillars, len(dates)) {
+		format := formats[i%len(formats)]
 		if _, err := s.db.Exec(ctx, `INSERT INTO account_plan_slot (account_id, date, seq, pillar, format) VALUES ($1,$2::date,0,$3,$4)
 			ON CONFLICT (account_id, date, seq) DO NOTHING`, a.ID, dates[i], pillar, format); err != nil {
 			return err
@@ -240,8 +271,14 @@ type outlineSlot struct {
 func (s *Server) outlineSuggest(ctx context.Context, a *Account, st *Strategy, slots []*PlanSlot, avoid []string) (map[string]SlotSuggestion, error) {
 	var lines strings.Builder
 	want := map[string]string{}
+	preferred := accountPreferredFormat(a)
 	for _, sl := range slots {
-		fmt.Fprintf(&lines, "- 槽位 date=%s 支柱=%s\n", sl.Date, sl.Pillar)
+		slotFormat := strings.TrimSpace(sl.Format)
+		if slotFormat == "" || !platformfmt.Valid(a.Platform, slotFormat) {
+			slotFormat = preferred
+		}
+		// mock 解析依赖首行「槽位 date=… 支柱=…」格式，形态放在次行，避免污染支柱字段。
+		fmt.Fprintf(&lines, "- 槽位 date=%s 支柱=%s\n  建议形态：%s（%s）\n", sl.Date, sl.Pillar, platformfmt.FormatLabel(a.Platform, slotFormat), slotFormat)
 		want[sl.Date] = sl.Pillar
 	}
 	hot := []HotMatch{}
@@ -261,7 +298,13 @@ func (s *Server) outlineSuggest(ctx context.Context, a *Account, st *Strategy, s
 	hotJSON := externalBlock("热点", "plan", hot)
 	recent := s.recentTitles(ctx, a.ID)
 	pending := s.pendingTopicTitles(ctx, a.ID)
+	profile := s.accountProfileBrief(ctx, a)
 	user := fmt.Sprintf(`## 运营方案
+%s
+## 平台与形态
+平台：%s
+可用形态：%s
+## 账号画像
 %s
 ## 需要填写的槽位
 %s
@@ -272,14 +315,15 @@ func (s *Server) outlineSuggest(ctx context.Context, a *Account, st *Strategy, s
 %s
 
 ## 任务说明
-为每个槽位建议一个选题方向：标题、切入角度、推荐理由。选题必须属于槽位指定的支柱，贴合目标读者，避开禁区。
+为每个槽位建议一个选题方向：标题、切入角度、推荐理由。选题必须属于槽位指定的支柱，尽量适合该槽位建议形态的表达方式（平台可用形态之一），贴合目标读者，避开禁区。
 不要编造热点、数据或经历；hot_item_id 只能引用以下输入中的 id，没有适合的热点时填 null。
 真实热点：%s
 %s
 
 ## 输出格式
 只输出 JSON：{"slots":[{"date":"YYYY-MM-DD","pillar":"支柱","title":"标题","angle":"切入角度","reason":"理由","hot_item_id":null}]}`,
-		strategyBrief(st), lines.String(), bullets(pending), bullets(recent), hotJSON, avoidLine(avoid))
+		strategyBrief(st), platformfmt.PlatformLabel(a.Platform), availableFormatList(a.Platform), profile,
+		lines.String(), bullets(pending), bullets(recent), hotJSON, avoidLine(avoid))
 	var out struct {
 		Slots []outlineSlot `json:"slots"`
 	}
@@ -470,7 +514,13 @@ func (s *Server) adoptSlot(w http.ResponseWriter, r *http.Request) error {
 		return validation("请填写选题标题")
 	}
 	ctx := r.Context()
-	format, err := resolveCreationFormat(a, in.ContentFormat, sl.Format)
+	// D-232：历史非法槽位形态明确 422（不静默替换）；空槽位形态走偏好回退。
+	if slotFormat := strings.TrimSpace(sl.Format); slotFormat != "" && !platformfmt.Valid(a.Platform, slotFormat) {
+		msg := "该槽位形态已不受平台支持，请重新生成方案"
+		return validationFields(msg, map[string]string{"content_format": msg})
+	}
+	// 槽位采用按 §4.4 字段映射：Requested 只放请求形态，SourceFormat 只放槽位形态（冲突 422）。
+	format, _, err := resolveCreationFormat(creationFormatInput{Account: a, Requested: in.ContentFormat, SourceFormat: sl.Format})
 	if err != nil {
 		return err
 	}

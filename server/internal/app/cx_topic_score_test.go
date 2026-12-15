@@ -369,3 +369,28 @@ func i4ReplyForRule(rule cxTopicScoreRuleResult, differentiation, timeliness int
 	raw, _ := json.Marshal(cxTopicScoreAIOutput{Dimensions: dimensions})
 	return string(raw)
 }
+
+// D-232：选题评分可交付性维度改查注册表 platformfmt.Valid——wechat_mp/xhs 的 comic 可交付（20 分），
+// toutiao 不支持 card_post（5 分），替代原手抄白名单（缺 comic、toutiao 误放 card_post）。
+func TestCXTopicScoreDeliverabilityUsesRegistry(t *testing.T) {
+	now := time.Date(2026, 12, 15, 12, 0, 0, 0, time.UTC)
+	cases := []struct {
+		platform string
+		format   string
+		want     int
+	}{
+		{"wechat_mp", "comic", 20},
+		{"xhs", "comic", 20},
+		{"xhs", "image_note", 20},
+		{"wechat_mp", "micro_post", 5},
+		{"toutiao", "card_post", 5},
+		{"toutiao", "micro_post", 20},
+	}
+	for _, tc := range cases {
+		got := scoreCXTopicSixRules(cxTopicScoreRuleInput{Platform: tc.platform, Format: tc.format, Title: "标题", Angle: "角度", Now: now})
+		dimension := got.Dimensions["deliverability"]
+		if dimension.Score == nil || *dimension.Score != tc.want {
+			t.Fatalf("deliverability(%s:%s) = %+v, want %d", tc.platform, tc.format, dimension, tc.want)
+		}
+	}
+}

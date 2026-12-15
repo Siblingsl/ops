@@ -11,6 +11,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"ops/internal/platformfmt"
 )
 
 type DailyItem struct {
@@ -29,6 +31,67 @@ type Daily struct {
 	AICallID    uuid.UUID   `json:"ai_call_id"`
 	GeneratedAt time.Time   `json:"generated_at"`
 	Trigger     string      `json:"trigger"`
+}
+
+// D-232：平台 available 形态清单文本，供提示词列出可选形态（如「long_article 长图文｜…」）。
+func availableFormatList(platform string) string {
+	defs := platformfmt.Formats(platform, false)
+	parts := make([]string, 0, len(defs))
+	for _, f := range defs {
+		parts = append(parts, f.Key+" "+f.Label)
+	}
+	return strings.Join(parts, "｜")
+}
+
+// D-232：形态回退链 preferred_formats[0] → content_format → 平台默认形态。
+func accountPreferredFormat(a *Account) string {
+	if a == nil {
+		return ""
+	}
+	if len(a.PreferredFormats) > 0 {
+		first := strings.TrimSpace(a.PreferredFormats[0])
+		if first != "" && platformfmt.Valid(a.Platform, first) {
+			return first
+		}
+	}
+	if def := strings.TrimSpace(a.ContentFormat); def != "" && platformfmt.Valid(a.Platform, def) {
+		return def
+	}
+	if def, ok := platformfmt.DefaultFormat(a.Platform); ok {
+		return def
+	}
+	return ""
+}
+
+// D-232：账号画像摘要，供每日推荐/方案/起号提示词使用；无画像时明确标注「画像未完善」，不编造。
+func (s *Server) accountProfileBrief(ctx context.Context, a *Account) string {
+	p, err := s.loadProfile(ctx, a.ID)
+	if err != nil || p == nil {
+		return "画像未完善"
+	}
+	var lines []string
+	if len(p.PositioningTags) > 0 {
+		lines = append(lines, "定位标签："+strings.Join(p.PositioningTags, "、"))
+	}
+	if strings.TrimSpace(p.TargetAudience) != "" {
+		lines = append(lines, "目标读者："+strings.TrimSpace(p.TargetAudience))
+	}
+	if strings.TrimSpace(p.PersonaTone) != "" {
+		lines = append(lines, "人设与语气："+strings.TrimSpace(p.PersonaTone))
+	}
+	if strings.TrimSpace(p.StyleSummary) != "" {
+		lines = append(lines, "风格摘要："+truncateRunes(strings.TrimSpace(p.StyleSummary), 300))
+	}
+	if strings.TrimSpace(p.DefaultTheme) != "" {
+		lines = append(lines, "默认主题："+strings.TrimSpace(p.DefaultTheme))
+	}
+	if len(p.BannedWords) > 0 {
+		lines = append(lines, "禁用词："+strings.Join(p.BannedWords, "、"))
+	}
+	if len(lines) == 0 {
+		return "画像未完善"
+	}
+	return strings.Join(lines, "\n")
 }
 
 func dailyCounts(strategy *Strategy, today time.Time) (int, int) {
@@ -79,17 +142,30 @@ func (s *Server) dailyAI(ctx context.Context, a *Account, strategy *Strategy, co
 	var out struct {
 		Items []DailyItem `json:"items"`
 	}
+	// D-232：提示词注入平台 available 形态清单与账号画像，不再把账号默认形态当作唯一类型。
+	preferred := accountPreferredFormat(a)
+	if preferred == "" {
+		return nil, nil, validationFields("请选择作品形态", map[string]string{"content_format": "请选择作品形态"})
+	}
+	profile := s.accountProfileBrief(ctx, a)
 	user := fmt.Sprintf(`推荐数量：%d
 主推数量：%d
 作品类型：%s
+可用形态：%s
+平台：%s
+账号画像：
+%s
 日期：%s
 方案：%s
 规则候选：%s
 近期标题（不要重复）：%s
 放弃标题（换个角度）：%s
-每条推荐的 format 必须是上面的作品类型，内容必须适合这种类型的表达方式，并与账号的领域、受众、内容支柱相关。优先高权重；每条至少一个有效 basis，只能引用输入中的 type/id/name。不得编造用户经历、热点细节；输出 {items:[{title,angle,audience,hook,needed_materials:[],format,reason,basis:[{type,id,name}],primary}]}。`,
-		count, primary, a.ContentFormat, s.today().Format("2006-01-02"), sb, b, strings.Join(recent, "、"), strings.Join(avoid, "、"))
+每条推荐的 format 必须是可用形态之一（平台内 key），默认优先上面的作品类型；内容必须适合所选形态的表达方式，并与账号的领域、受众、内容支柱相关。优先高权重；每条至少一个有效 basis，只能引用输入中的 type/id/name。不得编造用户经历、热点细节；输出 {items:[{title,angle,audience,hook,needed_materials:[],format,reason,basis:[{type,id,name}],primary}]}。`,
+		count, primary, preferred, availableFormatList(a.Platform), platformfmt.PlatformLabel(a.Platform), profile,
+		s.today().Format("2006-01-02"), sb, b, strings.Join(recent, "、"), strings.Join(avoid, "、"))
+	validateCalls := 0
 	ai, e := s.runAIJSON(ctx, aiTask{Type: "daily_recommend", Account: a, Tier: "quality", SkipStyle: true, User: user, Refs: map[string]any{"candidate_count": len(candidates)}}, &out, func() error {
+		validateCalls++
 		if len(out.Items) != count {
 			return fmt.Errorf("推荐数量必须为 %d", count)
 		}
@@ -112,15 +188,17 @@ func (s *Server) dailyAI(ctx context.Context, a *Account, strategy *Strategy, co
 				}
 				x.Basis[j] = c.DailyBasis
 			}
-			// D-048 第 5.4 节：生成时推荐只能是账号类型；模型输出其他类型时明确失败，
-			// 不允许把 format 改成账号值伪装匹配。空值按账号类型补齐。
-			// D-123：账号迁移后，迁移前生成的旧类型推荐在采用/开写时会被明确拒绝
-			// （见下方 dailyAction）——迁移只保「已有作品」的原类型，新作品仍须与账号当前类型一致，
-			// 旧推荐需用「换一个」按当前类型重新生成。
+			// D-232：推荐形态不再锁定账号默认形态。空值回退偏好链（偏好首项→默认形态→平台默认）；
+			// 非空必须是平台 available 形态：首次校验发现非法形态时丢弃整批并触发重试一次，
+			// 重试后仍非法则降级为偏好首项/平台默认，不静默改写账号默认形态。
+			x.Format = strings.TrimSpace(x.Format)
 			if x.Format == "" {
-				x.Format = a.ContentFormat
-			} else if x.Format != a.ContentFormat {
-				return fmt.Errorf("推荐的作品类型必须为 %s（账号类型），模型返回了 %s", formatNames[a.ContentFormat], formatNames[x.Format])
+				x.Format = preferred
+			} else if !platformfmt.Valid(a.Platform, x.Format) {
+				if validateCalls == 1 {
+					return fmt.Errorf("推荐的作品形态不受平台支持，模型返回了 %s", x.Format)
+				}
+				x.Format = preferred
 			}
 			x.NeededMaterials = limitList(x.NeededMaterials, 10, 100)
 			x.Primary = i < primary
@@ -416,7 +494,9 @@ func (s *Server) dailyAction(w http.ResponseWriter, r *http.Request) error {
 				return e
 			}
 		}
-		format, err := resolveCreationFormat(a, in.ContentFormat, item.Format)
+		// D-232：采用按 §4.4 字段映射——Requested 只放请求形态，SourceFormat 只放推荐项形态（空则回退偏好链）；
+		// 两者均非空且不同由 resolveCreationFormat 第 3 步返回 422（fields.content_format）。
+		format, _, err := resolveCreationFormat(creationFormatInput{Account: a, Requested: in.ContentFormat, SourceFormat: item.Format})
 		if err != nil {
 			return err
 		}
@@ -470,7 +550,8 @@ func (s *Server) dailyAction(w http.ResponseWriter, r *http.Request) error {
 				return validation("已放弃的选题需要先恢复为想法，再从它建作品")
 			}
 			// NW-E1：日推建作品也走 insertWorkTx——停用账号被拒、审计与负责人一致。
-			work, e := s.insertWorkTx(ctx, tx, a, tid, item.Title, item.Format, item.Format, "", "daily")
+			// D-232：Requested 放已解析的合法形态，SourceFormat 留空，由 insertWorkTx 一次解析落库。
+			work, e := s.insertWorkTx(ctx, tx, a, tid, item.Title, item.Format, "", "", "daily", nil)
 			if e != nil {
 				return e
 			}

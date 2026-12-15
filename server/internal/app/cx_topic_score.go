@@ -10,6 +10,8 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"ops/internal/platformfmt"
 )
 
 // REF41 I4：六维选题评分。规则层与 AI 复核层分离，AI 只复核差异化/时效性，
@@ -231,22 +233,13 @@ func scoreCXTopicSixRules(input cxTopicScoreRuleInput) cxTopicScoreRuleResult {
 		set(cxTopicScoreDimensionMissing("deliverability", "选题没有关联平台", "缺少平台信息无法判断交付能力"))
 	} else if strings.TrimSpace(input.Format) == "" {
 		set(cxTopicScoreDimensionAvailable("deliverability", 10, "未指定格式，按平台默认能力估算", "指定具体格式后可判断是否能直接交付"))
-	} else if cxTopicPlatformSupportsFormat(input.Platform, input.Format) {
+	} else if platformfmt.Valid(input.Platform, input.Format) {
 		set(cxTopicScoreDimensionAvailable("deliverability", 20, fmt.Sprintf("平台 %s 支持格式 %s", input.Platform, input.Format), "当前格式可直接交付；更高分需要模板/技能也已就绪"))
 	} else {
 		set(cxTopicScoreDimensionAvailable("deliverability", 5, fmt.Sprintf("平台 %s 未支持格式 %s", input.Platform, input.Format), "当前平台缺少该格式能力；换成支持格式后才可能提高"))
 	}
 
 	return result
-}
-
-func cxTopicPlatformSupportsFormat(platform, format string) bool {
-	formats := map[string]map[string]bool{
-		"wechat_mp": {"long_article": true, "qa_article": true, "briefing": true, "card_post": true, "script": true},
-		"xhs":       {"image_note": true, "list_note": true, "card_post": true, "script": true},
-		"toutiao":   {"micro_post": true, "long_article": true, "card_post": true},
-	}
-	return formats[platform][format]
 }
 
 type cxTopicScoreAIOutput struct {
