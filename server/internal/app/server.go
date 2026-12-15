@@ -278,6 +278,9 @@ func (s *Server) buildRouter() http.Handler {
 
 			r.Get("/accounts/{accountId}/profile", s.h(s.getProfile))
 			r.Put("/accounts/{accountId}/profile", s.h(s.putProfile))
+			// D-232 §4.9：AI 形态建议与账号风格识别（只返回建议、不落业务库）。
+			r.Post("/accounts/{accountId}/format-suggest", s.h(s.formatSuggest))
+			r.Post("/accounts/{accountId}/profile-suggest", s.h(s.profileSuggest))
 			r.Get("/accounts/{accountId}/profile-check", s.h(s.getAccountProfileCheck))
 			r.Post("/accounts/{accountId}/profile-check", s.h(s.saveAccountProfileCheck))
 			r.Get("/accounts/{accountId}/style-samples", s.h(s.listStyleSamples))

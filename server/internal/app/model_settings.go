@@ -659,6 +659,9 @@ var taskTypes = []struct{ Type, Label string }{
 	{"tts", "TTS 语音合成"},
 	// DEV-AI27-16 第六批（A2）：realtime 双向音频路由（27 §11.4.5 / V08）。
 	{"realtime", "实时语音（双向音频）"},
+	// D-232 §4.9：AI 形态建议与账号风格识别。
+	{"format_suggest", "形态建议"},
+	{"profile_suggest", "账号风格识别"},
 }
 
 func taskLabel(taskType string) string {
