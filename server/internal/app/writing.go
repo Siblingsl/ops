@@ -11,6 +11,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 func (s *Server) sectionMeta(ctx context.Context, id uuid.UUID) (*Section, *workMeta, error) {
@@ -586,10 +588,10 @@ func (s *Server) generateTitles(w http.ResponseWriter, r *http.Request) error {
 	if internalName {
 		label = "系统内部名称候选"
 	}
-	task := fmt.Sprintf("平台：%s。给出不少于 5 个%s，每个%s，风格各不相同；不使用标题党和夸大表达。", platformNames[m.Account.Platform], label, limit)
+	task := fmt.Sprintf("平台：%s。给出不少于 5 个%s，每个%s，风格各不相同；不使用标题党和夸大表达。", platformfmt.PlatformLabel(m.Account.Platform), label, limit)
 	if base := strings.TrimSpace(in.Base); base != "" {
 		want = 3
-		task = fmt.Sprintf("平台：%s。在保留原意的前提下，把这个%s再改写出 3 个不同写法，每个%s：%s", platformNames[m.Account.Platform], label, limit, truncate(base, 64))
+		task = fmt.Sprintf("平台：%s。在保留原意的前提下，把这个%s再改写出 3 个不同写法，每个%s：%s", platformfmt.PlatformLabel(m.Account.Platform), label, limit, truncate(base, 64))
 	}
 	user := fmt.Sprintf(`## 作品
 核心观点：%s

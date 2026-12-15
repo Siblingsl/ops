@@ -15,6 +15,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
+	"ops/internal/platformfmt"
 	"ops/internal/wechat"
 )
 
@@ -630,7 +631,7 @@ func (s *Server) exportData(w http.ResponseWriter, r *http.Request) error {
 				if url != nil {
 					u = *url
 				}
-				_ = cw.Write([]string{name, title, status, format, viewpoint, u, at.Format(time.RFC3339), string(metrics), platformNames[platform]})
+				_ = cw.Write([]string{name, title, status, format, viewpoint, u, at.Format(time.RFC3339), string(metrics), platformfmt.PlatformLabel(platform)})
 			}
 		}
 		cw.Flush()

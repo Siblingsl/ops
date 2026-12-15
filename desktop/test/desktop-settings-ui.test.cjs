@@ -74,12 +74,14 @@ test('离线页保留重试、设置和登录入口', () => {
   }
 });
 
+// D-232：账号类型锁已解除，设置页口径改为「默认形态」与常用形态偏好；原
+// 「默认创作形态/账号类型」「同平台内可以更换类型」断言按新文案等价更新（规格 §5.6）。
 test('D-123/DC12：账号内容类型只在统一的当前账号设置中呈现', () => {
   assert.doesNotMatch(settingsHtml, /account-type-target|account-type-choice|apply-account-type/);
   assert.doesNotMatch(settingsScript, /changeAccountType|getBusinessAccounts/);
   const accountSettings = fs.readFileSync(path.join(__dirname, '..', '..', 'renderer', 'pages', 'settings', 'Accounts.tsx'), 'utf8');
-  assert.match(accountSettings, /默认创作形态|账号类型/);
-  assert.match(accountSettings, /同平台内可以更换类型/);
+  assert.match(accountSettings, /默认形态/);
+  assert.match(accountSettings, /只影响之后新建作品的默认选择；已有作品保持原形态。/);
   assert.doesNotMatch(settingsScript, /confirm_type_change/);
 });
 

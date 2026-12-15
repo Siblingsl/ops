@@ -2,6 +2,12 @@ package app
 
 // 附录 A.11 review 数据与复盘。
 
+// metricsImportRowSchema 返回 metrics__import 行对象 schema；content_format 枚举由
+// platformfmt 注册表 available 形态并集派生（D-232 §4.10），禁止手抄形态 key 列表。
+func metricsImportRowSchema() string {
+	return `{"type":"object","properties":{"title":{"type":"string"},"work_id":{"type":"string"},"content_format":` + enumOf(availableFormatKeys()...) + `,"published_at":{"type":"string","format":"date-time"},"captured_at":{"type":"string","format":"date-time"},"url":{"type":"string"},"reads":{"type":"integer","minimum":0},"impressions":{"type":"integer","minimum":0},"likes":{"type":"integer","minimum":0},"wows":{"type":"integer","minimum":0},"favorites":{"type":"integer","minimum":0},"comments":{"type":"integer","minimum":0},"shares":{"type":"integer","minimum":0},"follows_gained":{"type":"integer","minimum":0}}}`
+}
+
 var agentToolsReview = []AgentTool{
 	{
 		Name: "review__dashboard", Domain: "review", Kind: toolR, Method: "GET", Path: "/accounts/{accountId}/dashboard",
@@ -122,7 +128,7 @@ var agentToolsReview = []AgentTool{
 		Description: "把用户确认过的数据行逐行写入对应作品，数字来自用户提供的表格文本。",
 		Params: []ToolParam{
 			pPath("accountId"),
-			pBody("rows", arrOf(`{"type":"object","properties":{"title":{"type":"string"},"work_id":{"type":"string"},"content_format":{"type":"string","enum":["long_article","micro_post"]},"published_at":{"type":"string","format":"date-time"},"captured_at":{"type":"string","format":"date-time"},"url":{"type":"string"},"reads":{"type":"integer","minimum":0},"impressions":{"type":"integer","minimum":0},"likes":{"type":"integer","minimum":0},"wows":{"type":"integer","minimum":0},"favorites":{"type":"integer","minimum":0},"comments":{"type":"integer","minimum":0},"shares":{"type":"integer","minimum":0},"follows_gained":{"type":"integer","minimum":0}}}`, 1, 0), true, "U"),
+			pBody("rows", arrOf(metricsImportRowSchema(), 1, 0), true, "U"),
 		},
 		MinRole: roleEditor,
 		Target:  target("account", "accountId"),

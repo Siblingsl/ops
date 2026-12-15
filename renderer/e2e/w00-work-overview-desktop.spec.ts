@@ -60,7 +60,8 @@ test('W00 作品流程概览：内容进度 + 文章预览 + 继续写作', asyn
   await expect(page.getByTestId('work-overview')).toBeVisible()
   await expect(page.getByTestId('work-overview-doc')).toContainText(title)
   await expect(page.getByText('核心观点 · 用户亲写')).toBeVisible()
-  await expect(page.getByText('公众号长文', { exact: true })).toBeVisible()
+  // D-232：概览 kicker 取注册表形态 label（长图文），旧组合文案「公众号长文」已停用。
+  await expect(page.getByText('长图文', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '继续写作' })).toBeVisible()
   await expect(page.getByRole('button', { name: '去检查' })).toBeVisible()
 

@@ -37,7 +37,9 @@ test('NW-A1 桌面新建作品：取消不建、空标题可创建、选题带�
   await page.goto(`/a/${account.id}/works`)
   const panel = await openCreatePanel(page)
   await expect(panel.getByPlaceholder('未命名作品')).toHaveValue('')
-  await expect(panel.getByRole('radio', { name: '文章', exact: true })).toBeChecked()
+  // D-232：FormatPicker 为卡片式 radio（aria-checked），默认形态取账号默认 long_article；
+  // 按 data-format-key 定位，不再依赖旧单选可访问名精确匹配。
+  await expect(panel.locator('[data-format-key="long_article"]')).toHaveAttribute('aria-checked', 'true')
   await panel.getByRole('button', { name: '取消', exact: true }).click()
   await expect(panel).toHaveCount(0)
   // listWorks 直接返回 JSON 数组（分页元数据在响应头），不是 { items }。

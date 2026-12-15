@@ -26,7 +26,9 @@ test('推荐统计按形态切换，复盘联动且三个窗口双主题无关�
   await page.getByRole('tab', { name: '推荐统计', exact: true }).click()
   const formatSelect = page.getByRole('combobox', { name: '推荐表现内容形态', exact: true })
   const performance = page.getByText(/^非推荐作品：/)
-  await expect(formatSelect).toHaveValue('long_article')
+  // D-232 §5.4.5：形态筛选默认「全部形态」（空值），不再预选账号默认形态；按形态筛选需显式选择。
+  await expect(formatSelect).toHaveValue('')
+  await formatSelect.selectOption('long_article')
   await expect(performance).toHaveText('非推荐作品：1 篇 · 平均阅读 100 · 平均点赞 10')
   await formatSelect.selectOption('micro_post')
   await expect(performance).toHaveText('非推荐作品：1 篇 · 平均阅读 900 · 平均点赞 90')
@@ -45,8 +47,11 @@ test('推荐统计按形态切换，复盘联动且三个窗口双主题无关�
   await page.goto(`/a/${account.id}/review`)
   await page.getByRole('button', { name: '查看趋势', exact: true }).click()
   const stats = page.locator('#desktop-review-followers').getByText(/^非推荐作品：/)
+  const reviewFormat = page.getByRole('combobox', { name: '复盘内容形态', exact: true })
+  // D-232：复盘看板形态默认「全部形态」，按形态筛选需显式选择（与统计页口径一致）。
+  await reviewFormat.selectOption('long_article')
   await expect(stats).toContainText('平均阅读 100')
-  await page.getByRole('combobox', { name: '复盘内容形态', exact: true }).selectOption('micro_post')
+  await reviewFormat.selectOption('micro_post')
   await expect(stats).toContainText('平均阅读 900')
   await expect(stats).not.toContainText('平均阅读 100')
 })

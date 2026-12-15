@@ -257,7 +257,7 @@ var agentToolsWorks = []AgentTool{
 	},
 	{
 		Name: "works__preview_link", Domain: "works", Kind: toolW, Method: "POST", Path: "/works/{id}/preview-link",
-		Description: "生成 24 小时匿名分享预览链接；支持公众号与已准备发布包的头条作品，头条链接绑定卡片确认的修订。持有链接即可查看发布内容，链接只展示一次。",
+		Description: "生成 24 小时匿名分享预览链接；支持公众号与已准备发布包的作品，链接绑定卡片确认的修订。持有链接即可查看发布内容，链接只展示一次。",
 		Params: []ToolParam{
 			pPath("id"),
 			pBodyFixed("basis_revision", `{"type":"integer","minimum":1}`, false),
