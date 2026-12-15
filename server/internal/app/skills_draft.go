@@ -10,6 +10,7 @@ import (
 	"github.com/google/uuid"
 
 	"ops/internal/ai"
+	"ops/internal/skills"
 )
 
 // DEV-SK3 / docs/23 第 4.3、11.4 节：AI 辅助起草（skill_draft）。
@@ -130,6 +131,8 @@ func (s *Server) draftSkill(w http.ResponseWriter, r *http.Request) error {
 	}
 	sse.send("done", map[string]any{
 		"draft": draft, "ai_call_id": res.CallID, "usage": res.Usage, "fallback_used": res.FallbackUsed,
+		// D-232 §4.5：草拟条件部分平台不支持某形态时返回软告警，不阻断草拟。
+		"warnings": skills.ComboWarnings(conds.Platforms, conds.ContentFormats),
 	})
 	return nil
 }

@@ -130,6 +130,9 @@ func (o *skillDistillAIOutput) validate() error {
 	if o.Confidence < 0 || o.Confidence > 1 {
 		return validationFields("confidence 需要 0–1", map[string]string{"confidence": "invalid"})
 	}
+	// D-232 §4.5：蒸馏输出的平台/形态统一走注册表过滤，未知平台与全平台不支持的形态丢弃。
+	o.Platforms = skills.FilterRegistryPlatforms(o.Platforms)
+	o.ContentFormats = skills.FilterRegistryFormats(o.Platforms, o.ContentFormats)
 	return nil
 }
 

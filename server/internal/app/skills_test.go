@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+
+	"ops/internal/skills"
 )
 
 func ownerUserID(t *testing.T) string {
@@ -937,4 +939,96 @@ func editorUserID(t *testing.T, m *guestClient) string {
 	var me meInfo
 	gMustJSON(t, m, "GET", "/api/v1/auth/me", nil, &me)
 	return me.UserID
+}
+
+// ---------- D-232 §4.5：技能平台 × 形态组合校验新口径 ----------
+
+// D-232 §4.5：每项形态至少在一个所选平台合法；部分平台不支持只返回软告警（不拒绝）；
+// 全不支持 422；platforms=[] 运行时按当前平台校验；content_formats=[] 不限。
+func TestSkillComboValidationD232(t *testing.T) {
+	if err := validateSkillCombos([]string{"wechat_mp", "xhs"}, []string{"long_article", "image_note"}); err != nil {
+		t.Fatalf("部分平台不支持不应拒绝保存: %v", err)
+	}
+	if err := validateSkillCombos([]string{"xhs"}, nil); err != nil {
+		t.Fatalf("content_formats=[] 表示不限: %v", err)
+	}
+	if err := validateSkillCombos(nil, []string{"micro_post"}); err != nil {
+		t.Fatalf("platforms=[] 应按全部 available 平台判断: %v", err)
+	}
+	// 全部所选平台都不支持 → 422，指向 content_formats。
+	fields := skillBaseFields("组合全不支持")
+	fields["scope"] = "personal"
+	fields["platforms"] = []string{"xhs"}
+	fields["content_formats"] = []string{"long_article"}
+	status, body := env.do("POST", "/api/v1/skills", fields)
+	if status != 422 || !strings.Contains(string(body), "所选平台不支持这些内容形态") {
+		t.Fatalf("全不支持应 422 并提示 content_formats: status=%d body=%s", status, body)
+	}
+
+	// 部分支持 → 保存成功并返回 warnings（{platform, format, message}），平台与形态原样保留。
+	fields = skillBaseFields("组合部分支持告警")
+	fields["scope"] = "personal"
+	fields["platforms"] = []string{"wechat_mp", "xhs"}
+	fields["content_formats"] = []string{"long_article", "image_note"}
+	var out struct {
+		Skill struct {
+			ID             string   `json:"id"`
+			Platforms      []string `json:"platforms"`
+			ContentFormats []string `json:"content_formats"`
+		} `json:"skill"`
+		Warnings []skills.ComboWarning `json:"warnings"`
+	}
+	env.mustJSON(t, "POST", "/api/v1/skills", fields, &out)
+	t.Cleanup(func() {
+		if id, err := uuid.Parse(out.Skill.ID); err == nil {
+			_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM skill WHERE id=$1`, id)
+		}
+	})
+	if len(out.Warnings) != 2 {
+		t.Fatalf("部分支持应返回 2 条 warnings: %+v", out.Warnings)
+	}
+	warn := map[string]string{}
+	for _, w := range out.Warnings {
+		if strings.TrimSpace(w.Message) == "" {
+			t.Fatalf("warning 缺少 message: %+v", w)
+		}
+		warn[w.Platform+"/"+w.Format] = w.Message
+	}
+	for _, key := range []string{"xhs/long_article", "wechat_mp/image_note"} {
+		if _, ok := warn[key]; !ok {
+			t.Fatalf("缺少告警 %s: %+v", key, out.Warnings)
+		}
+	}
+	if len(out.Skill.Platforms) != 2 || len(out.Skill.ContentFormats) != 2 {
+		t.Fatalf("保存时应原样保留平台与形态: %+v", out.Skill)
+	}
+
+	// 运行时按「平台 ∈ platforms && Valid(平台, 形态)」匹配：非法组合不命中。
+	f := SkillFields{Platforms: []string{"wechat_mp", "xhs"}, ContentFormats: []string{"long_article", "image_note"}}
+	if skillMatchesTarget(f, "xhs", "long_article") || skillMatchesTarget(f, "wechat_mp", "image_note") {
+		t.Fatal("非法平台×形态组合在运行时应不命中")
+	}
+	if !skillMatchesTarget(f, "wechat_mp", "long_article") || !skillMatchesTarget(f, "xhs", "image_note") {
+		t.Fatal("合法组合应命中")
+	}
+	// platforms=[]：运行时仍要求当前平台支持该形态（micro_post 只在 toutiao 合法）。
+	if skillMatchesTarget(SkillFields{ContentFormats: []string{"micro_post"}}, "xhs", "micro_post") {
+		t.Fatal("platforms=[] 仍须按当前平台合法（xhs 不支持 micro_post）")
+	}
+	if !skillMatchesTarget(SkillFields{ContentFormats: []string{"micro_post"}}, "toutiao", "micro_post") {
+		t.Fatal("platforms=[] 在 toutiao 微头条应命中")
+	}
+}
+
+// D-232 §4.5：ComboWarnings 纯函数边界（全支持 / 空条件不产生告警）。
+func TestSkillComboWarningsPureD232(t *testing.T) {
+	if ws := skills.ComboWarnings([]string{"wechat_mp"}, []string{"long_article", "card_post"}); len(ws) != 0 {
+		t.Fatalf("全支持不应有告警: %+v", ws)
+	}
+	if ws := skills.ComboWarnings(nil, []string{"micro_post"}); len(ws) != 0 {
+		t.Fatalf("platforms=[] 不应有告警: %+v", ws)
+	}
+	if ws := skills.ComboWarnings([]string{"xhs"}, nil); len(ws) != 0 {
+		t.Fatalf("content_formats=[] 不应有告警: %+v", ws)
+	}
 }

@@ -281,14 +281,16 @@ func TestContextPackBudgets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// 槽位顺序与 buildContext 的 p.add 调用顺序一致（OPT-A03）：
-	// rules → profile → style → strategy → memory → skills → data_prefs → performance →
-	// references → history → materials → work → task_instruction → user_instruction。
+	// 槽位顺序与 buildContext 的 p.add 调用顺序一致（OPT-A03 + D-232 §4.9）：
+	// rules → platform → profile → style → strategy → memory → skills → data_prefs → performance →
+	// work_brief → references → history → materials → work → task_instruction → user_instruction。
+	// D-232 在 rules 后新增 platform（平台与形态能力，§4.9 第 1 段）、在 performance 后新增 work_brief
+	//（当前作品/可用形态适用场景，§4.9 第 5 段），其余槽位顺序不变。
 	// 包含只在特定数据条件下出现的槽位，避免共享测试账号累积数据后（如 performance）误判。
 	order := map[string]int{
-		"rules": 0, "profile": 1, "style": 2, "strategy": 3, "memory": 4, "skills": 5,
-		"data_prefs": 6, "performance": 7, "references": 8, "history": 9, "materials": 10,
-		"work": 11, "task_instruction": 12, "user_instruction": 13,
+		"rules": 0, "platform": 1, "profile": 2, "style": 3, "strategy": 4, "memory": 5, "skills": 6,
+		"data_prefs": 7, "performance": 8, "work_brief": 9, "references": 10, "history": 11, "materials": 12,
+		"work": 13, "task_instruction": 14, "user_instruction": 15,
 	}
 	// 未知槽位不得按 0 序静默通过：新增槽位必须同步更新上面的 order。
 	assertOrder := func(t *testing.T, p *ContextPack) map[string]Slot {

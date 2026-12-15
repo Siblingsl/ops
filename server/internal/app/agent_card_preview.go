@@ -13,6 +13,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 // agentHookRead 是钩子按指定路径经分发器读取当前状态。
@@ -372,10 +374,8 @@ func previewToutiaoPack(ctx context.Context, s *Server, st *agentRunState, t *Ag
 		return nil, nil, apiErr(422, "validation_failed", "该作品无法准备头条发布包")
 	}
 	args["basis_revision"] = revision
-	formatLabel := "头条文章"
-	if format == "micro_post" {
-		formatLabel = "微头条"
-	}
+	// D-232：形态标签统一走注册表 FormatLabel（分支逻辑保留：不同形态显示各自中文名）。
+	formatLabel := platformfmt.FormatLabel(platform, format)
 	return []agentChange{
 		{Field: "content_format", Label: "内容形态", Before: formatLabel, After: formatLabel},
 		{Field: "basis_revision", Label: "依据修订", Before: "当前版本", After: agentItoa(revision)},

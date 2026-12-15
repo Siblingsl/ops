@@ -149,11 +149,11 @@ func (s *Server) agentEnvPayload(ctx context.Context, st *agentRunState) (agentE
 		return p, err
 	}
 
-	accountQuery := `SELECT id, name, platform, content_format, status FROM platform_account
+	accountQuery := `SELECT id, name, platform, coalesce(content_format,''), status FROM platform_account
 		WHERE workspace_id=$1 ORDER BY created_at LIMIT 20`
 	accountArgs := []any{id.WorkspaceID}
 	if st.ExecutionOrigin == "routine" {
-		accountQuery = `SELECT id, name, platform, content_format, status FROM platform_account
+		accountQuery = `SELECT id, name, platform, coalesce(content_format,''), status FROM platform_account
 			WHERE workspace_id=$1 AND id=$2 ORDER BY created_at LIMIT 1`
 		accountArgs = append(accountArgs, st.AccountID)
 	}
@@ -226,7 +226,8 @@ func (s *Server) agentEnvPayload(ctx context.Context, st *agentRunState) (agentE
 	// 无账号时不提供目录。已加载上下文进入环境块摘要。
 	if st.AccountID != nil {
 		if acc, err := s.account(ctx, *st.AccountID); err == nil && acc.Status == "active" {
-			c, err := s.agentSkillEnsureContext(ctx, st, acc, nil, acc.ContentFormat)
+			// D-232：无当前作品时按 preferred_formats[0] → content_format → 平台默认 回退，不直接读账号默认形态。
+			c, err := s.agentSkillEnsureContext(ctx, st, acc, nil, accountPreferredFormat(acc))
 			if err != nil {
 				return p, err
 			}

@@ -19,8 +19,9 @@ func TestPerfContextInjectsTopSamples(t *testing.T) {
 	for i := 0; i < 3; i++ {
 		var wid uuid.UUID
 		title := fmt.Sprintf("高表现样本标题%d", i+1)
+		// D-232：高表现样本按当前形态加载（xhs 账号默认/偏好形态 image_note），测试样本必须用合法形态。
 		if err := env.srv.db.QueryRow(ctx, `INSERT INTO work (account_id, title, content_format, status, published_at)
-			VALUES ($1,$2,'long_article','published',now()) RETURNING id`, f.xhs.ID, title).Scan(&wid); err != nil {
+			VALUES ($1,$2,'image_note','published',now()) RETURNING id`, f.xhs.ID, title).Scan(&wid); err != nil {
 			t.Fatal(err)
 		}
 		if _, err := env.srv.db.Exec(ctx, `INSERT INTO work_section (work_id, position, heading, content_md)

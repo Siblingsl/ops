@@ -305,7 +305,9 @@ func (s *Server) skillResolveTargetFormat(ctx context.Context, account *Account,
 		}
 		return explicit, nil
 	}
-	return account.ContentFormat, nil
+	// D-232：无作品且未显式指定时走 preferred_formats[0] → content_format → DefaultFormat 回退链，
+	// 不再直接读账号默认形态。
+	return accountPreferredFormat(account), nil
 }
 
 // skillSlotItem 是装配后的逐项留痕（7.2 节 Slot 语义的技能扩展）。

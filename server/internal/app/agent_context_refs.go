@@ -401,7 +401,8 @@ func (s *Server) agentValidateSkillRequests(ctx context.Context, accountID *uuid
 			return validation("技能编号无效")
 		}
 		key := request.SkillID.String() + ":"
-		format := account.ContentFormat
+		// D-232：无作品时走偏好回退链，不直接读账号默认形态。
+		format := accountPreferredFormat(account)
 		if request.WorkID != nil {
 			key += request.WorkID.String()
 			if err := s.db.QueryRow(ctx, `SELECT content_format FROM work
@@ -651,7 +652,8 @@ func (s *Server) agentPreviewSkillRequests(ctx context.Context, accountID *uuid.
 	}
 	items := make([]agentResolvedContext, 0, len(requests))
 	for _, request := range requests {
-		format := account.ContentFormat
+		// D-232：无作品时走偏好回退链，不直接读账号默认形态。
+		format := accountPreferredFormat(account)
 		if request.WorkID != nil {
 			if err := s.db.QueryRow(ctx, `SELECT content_format FROM work
 				WHERE id=$1 AND account_id=$2 AND deleted_at IS NULL`, *request.WorkID, account.ID).Scan(&format); err != nil {

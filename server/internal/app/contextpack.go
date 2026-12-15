@@ -10,19 +10,22 @@ import (
 	"golang.org/x/sync/errgroup"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
-// Slot budgets in characters for context assembler v2 (10 文档第 3.1 节).
+// Slot budgets in characters for context assembler v2 (10 文档第 3.1 节)。
+// D-232 §4.9 七段上下文预算：平台能力 500、画像 900、风格样本 1500、历史表现 600、当前作品 500（无作品时适用场景 ≤600）；其余按现有。
 var slotBudgets = map[string]int{
-	"profile": 800, "memory": 1200, "task_instruction": 1500, "style": 4000,
+	"platform": 500, "profile": 900, "memory": 1200, "task_instruction": 1500, "style": 1500,
 	"history": 2000, "work": 3000, "user_instruction": 300,
-	"strategy": 1200, "data_prefs": 500, "performance": 700,
+	"strategy": 1200, "data_prefs": 500, "performance": 600, "work_brief": 500,
 }
 
 var slotLabels = map[string]string{
-	"rules": "系统规则", "profile": "定位档案", "memory": "AI 记忆", "task_instruction": "工作区提示词",
+	"rules": "系统规则", "platform": "平台与形态", "profile": "定位档案", "memory": "AI 记忆", "task_instruction": "工作区提示词",
 	"style": "风格参考", "references": "对标方法", "materials": "素材", "history": "历史作品写法", "work": "作品内容", "user_instruction": "临时指令",
-	"strategy": "运营方案", "performance": "本号高表现样本",
+	"strategy": "运营方案", "performance": "本号高表现样本", "work_brief": "当前作品",
 }
 
 type SlotItem struct {
@@ -91,36 +94,108 @@ func (p *ContextPack) refs() map[string]any {
 	return out
 }
 
+// profileText 生成 §4.9 第 2 段「账号画像」的档案文本。
+// D-232：生成类任务带 WorkID 时以作品级形态为准（work.content_format + work.format_family）；
+// 无当前作品时走 preferred_formats[0] → content_format → DefaultFormat 回退链，不直接读账号默认形态。
+// 画像全空时明确输出「画像未完善」，不编造。
 func (s *Server) profileText(ctx context.Context, a *Account, p *Profile, workID *uuid.UUID) string {
 	var b strings.Builder
-	// D-123：账号类型迁移后，同一账号下会存在不同类型的历史作品。
-	// 生成类任务带 WorkID 时以作品级类型为准，标签同步写「本作品类型」——
-	// 否则迁移后会把旧作品的类型误标成账号类型，误导模型。
-	format := a.ContentFormat
-	typeLabel := "账号类型"
+	format := accountPreferredFormat(a)
+	family := ""
+	typeLabel := "默认形态"
 	if workID != nil {
-		var wf string
-		if err := s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND deleted_at IS NULL`, *workID).Scan(&wf); err == nil && wf != "" {
-			format = wf
+		var wf, ff string
+		if err := s.db.QueryRow(ctx, `SELECT coalesce(content_format,''), coalesce(format_family,'') FROM work WHERE id=$1 AND deleted_at IS NULL`, *workID).Scan(&wf, &ff); err == nil && wf != "" {
+			format, family = wf, ff
 			typeLabel = "本作品类型"
 		}
 	}
-	fmt.Fprintf(&b, "平台：%s；%s：%s；账号名：%s\n", platformNames[a.Platform], typeLabel, formatNames[format], a.Name)
+	if family == "" {
+		if f, ok := platformfmt.Family(a.Platform, format); ok {
+			family = f
+		}
+	}
+	fmt.Fprintf(&b, "平台：%s；%s：%s；账号名：%s\n", platformfmt.PlatformLabel(a.Platform), typeLabel, platformfmt.FormatLabel(a.Platform, format), a.Name)
+	if family != "" {
+		fmt.Fprintf(&b, "形态族：%s\n", family)
+	}
 	// D-048 第 9 节：类型补充说明只影响提示词与定位文案，不扩展能力。
 	if strings.TrimSpace(a.TypeNote) != "" {
 		fmt.Fprintf(&b, "类型补充说明（只影响表达方式，不改创作流程）：%s\n", strings.TrimSpace(a.TypeNote))
 	}
+	profileEmpty := len(p.PositioningTags) == 0 && strings.TrimSpace(p.TargetAudience) == "" &&
+		strings.TrimSpace(p.PersonaTone) == "" && len(p.BannedWords) == 0 && strings.TrimSpace(p.StyleSummary) == ""
+	if profileEmpty {
+		b.WriteString("画像未完善\n")
+		return b.String()
+	}
 	if len(p.PositioningTags) > 0 {
 		fmt.Fprintf(&b, "定位标签：%s\n", strings.Join(p.PositioningTags, "、"))
+	}
+	// D-232 §4.9：画像预算 900 裁剪时「保标签与人设」，人设/语气排在长文本受众之前。
+	if p.PersonaTone != "" {
+		fmt.Fprintf(&b, "人设与语气：%s\n", p.PersonaTone)
 	}
 	if p.TargetAudience != "" {
 		fmt.Fprintf(&b, "目标读者：%s\n", p.TargetAudience)
 	}
-	if p.PersonaTone != "" {
-		fmt.Fprintf(&b, "人设与语气：%s\n", p.PersonaTone)
-	}
 	if len(p.BannedWords) > 0 {
 		fmt.Fprintf(&b, "禁用词（不得出现）：%s\n", strings.Join(p.BannedWords, "、"))
+	}
+	if strings.TrimSpace(p.StyleSummary) != "" {
+		fmt.Fprintf(&b, "风格摘要：%s\n", strings.TrimSpace(p.StyleSummary))
+	}
+	return b.String()
+}
+
+// fitBudget 按字符预算裁剪文本并返回是否发生截断（D-232 §4.9）。
+func fitBudget(text string, budget int) (string, bool) {
+	if budget <= 0 || runeLen(text) <= budget {
+		return text, false
+	}
+	return truncateRunes(text, budget), true
+}
+
+// platformCapabilityText 生成 §4.9 第 1 段「平台与形态」：
+// 平台 Label + available 形态列表（key 名称）+ 当前作品形态与 Def.AIBrief 结构约定（有当前作品时）。
+func platformCapabilityText(platform, workFormat string, hasWork bool) string {
+	var b strings.Builder
+	b.WriteString("## 平台与形态\n")
+	fmt.Fprintf(&b, "当前平台：%s（%s）\n", platformfmt.PlatformLabel(platform), platform)
+	parts := make([]string, 0, 8)
+	for _, f := range platformfmt.Formats(platform, false) {
+		parts = append(parts, f.Key+" "+f.Label)
+	}
+	if len(parts) > 0 {
+		fmt.Fprintf(&b, "可用形态：%s\n", strings.Join(parts, "｜"))
+	}
+	if hasWork && workFormat != "" {
+		fmt.Fprintf(&b, "当前作品形态：%s %s\n", workFormat, platformfmt.FormatLabel(platform, workFormat))
+		if brief := platformfmt.AIBrief(platform, workFormat); brief != "" {
+			fmt.Fprintf(&b, "结构约定：%s\n", brief)
+		}
+	}
+	return b.String()
+}
+
+// firstSentence 取一段说明的首句（按中文句号/分号/叹号/问号切分），用于无作品时的形态适用场景。
+func firstSentence(s string) string {
+	runes := []rune(strings.TrimSpace(s))
+	for i, r := range runes {
+		if r == '。' || r == '；' || r == '！' || r == '？' {
+			return string(runes[:i+1])
+		}
+	}
+	return string(runes)
+}
+
+// platformFormatScenarios 生成 §4.9 第 5 段在「无当前作品」时的替代内容：
+// 平台可用形态 + 各形态一句话适用场景（每形态 Label + AIBrief 首句），总长由调用处按 600 预算裁剪。
+func platformFormatScenarios(platform string) string {
+	var b strings.Builder
+	b.WriteString("## 平台可用形态与适用场景\n")
+	for _, f := range platformfmt.Formats(platform, false) {
+		fmt.Fprintf(&b, "- %s（%s）：%s\n", f.Label, f.Key, firstSentence(f.AIBrief))
 	}
 	return b.String()
 }
@@ -142,10 +217,23 @@ func (s *Server) buildContext(ctx context.Context, t aiTask) (*ContextPack, erro
 	p.add(Slot{Name: "rules", Chars: runeLen(rules)})
 
 	if t.Account != nil && !t.Bare {
-		targetFormat := t.Account.ContentFormat
-		if t.Account.Platform == "toutiao" && t.WorkID != nil {
-			if err := s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1 AND deleted_at IS NULL`, *t.WorkID).Scan(&targetFormat); err != nil {
-				return nil, err
+		// D-232 §4.9：有当前作品时用 work.content_format + work.format_family（并取模板 prompt_addon）；
+		// 无当前作品时走 preferred_formats[0] → content_format → DefaultFormat 回退链。
+		targetFormat := accountPreferredFormat(t.Account)
+		hasWork := false
+		var targetFamily, templateAddon string
+		if t.WorkID != nil {
+			var wf, ff string
+			err := s.db.QueryRow(ctx, `SELECT coalesce(w.content_format,''), coalesce(w.format_family,''),
+				coalesce((SELECT ct.prompt_addon FROM creation_template ct WHERE ct.id=w.template_id),'')
+				FROM work w WHERE w.id=$1 AND w.deleted_at IS NULL`, *t.WorkID).Scan(&wf, &ff, &templateAddon)
+			if err == nil && wf != "" {
+				targetFormat, targetFamily, hasWork = wf, ff, true
+			}
+		}
+		if targetFamily == "" {
+			if f, ok := platformfmt.Family(t.Account.Platform, targetFormat); ok {
+				targetFamily = f
 			}
 		}
 		// BE-05（docs/33 §3.5 / BE-05；≡DEV-P04）：互相独立的读并行化（errgroup）+ 短 TTL 片段缓存。
@@ -199,22 +287,15 @@ func (s *Server) buildContext(ctx context.Context, t aiTask) (*ContextPack, erro
 			if prefTasksOn {
 				g.Go(func() error {
 					var err error
-					if t.Account.Platform == "toutiao" {
-						prefs, err = s.loadDataPreferences(gctx, t.Account.ID, targetFormat)
-					} else {
-						prefs, err = s.loadDataPreferences(gctx, t.Account.ID)
-					}
+					// D-232：按当前作品形态（无作品时为偏好回退形态）加载数据偏好，不再按平台类型特判。
+					prefs, err = s.loadDataPreferences(gctx, t.Account.ID, targetFormat)
 					return err
 				})
 			}
 			if perfTasksOn {
 				g.Go(func() error {
 					var err error
-					if t.Account.Platform == "toutiao" {
-						samples, err = s.loadTopPerformance(gctx, t.Account.ID, t.WorkID, perfTopLimit, targetFormat)
-					} else {
-						samples, err = s.loadTopPerformance(gctx, t.Account.ID, t.WorkID, perfTopLimit)
-					}
+					samples, err = s.loadTopPerformance(gctx, t.Account.ID, t.WorkID, perfTopLimit, targetFormat)
 					return err
 				})
 			}
@@ -226,8 +307,14 @@ func (s *Server) buildContext(ctx context.Context, t aiTask) (*ContextPack, erro
 			}
 		}
 		prefetchMs = float64(s.now().Sub(prefetchStart)) / float64(time.Millisecond)
+		// D-232 §4.9 第 1 段：平台与形态能力（预算 500），排在账号画像之前。
+		platformText, platformCut := fitBudget(platformCapabilityText(t.Account.Platform, targetFormat, hasWork), slotBudgets["platform"])
+		sys.WriteString("\n\n" + platformText)
+		p.add(Slot{Name: "platform", Chars: runeLen(platformText), Truncated: platformCut,
+			Items: []SlotItem{{Label: "平台与形态", Chars: runeLen(platformText), Used: true}}})
 		pt := s.profileText(ctx, t.Account, prof, t.WorkID)
-		sys.WriteString("\n\n## 账号定位档案\n" + pt)
+		pt, profileCut := fitBudget(pt, slotBudgets["profile"])
+		sys.WriteString("\n## 账号定位档案\n" + pt)
 		profileItem := SlotItem{ID: t.Account.ID.String(), Label: "定位与表达档案", Chars: runeLen(pt), Used: true}
 		if includeCXBasis {
 			profileHash, err := cxJSONHash(struct {
@@ -243,7 +330,7 @@ func (s *Server) buildContext(ctx context.Context, t aiTask) (*ContextPack, erro
 			profileItem.ContentHash = profileHash
 			profileItem.SourceKind, profileItem.AsOfAt, profileItem.State, profileItem.Purpose = "profile", &prof.UpdatedAt, "unconfirmed", "创作定位"
 		}
-		p.add(Slot{Name: "profile", Chars: runeLen(pt), Items: []SlotItem{profileItem}})
+		p.add(Slot{Name: "profile", Chars: runeLen(pt), Truncated: profileCut, Items: []SlotItem{profileItem}})
 		p.Legacy["profile"] = true
 		// OPT-A03：旧作风格紧跟账号定位，先定“谁在写、像谁”，再给运营方案等辅助信息。
 		if !t.SkipStyle && (!t.StyleSummaryOnly || strings.TrimSpace(prof.StyleSummary) != "") {
@@ -347,15 +434,45 @@ func (s *Server) buildContext(ctx context.Context, t aiTask) (*ContextPack, erro
 		// 避免拿一两条数据把模型带偏。统计型结论另走 data_prefs。
 		if perfTasks[t.Type] {
 			if len(samples) >= perfTopLimit {
-				text := truncateRunes(performanceText(samples), perfSlotBudget)
+				// D-232 §4.9 第 4 段「历史表现」预算 600。
+				text, perfCut := fitBudget(performanceText(samples), slotBudgets["performance"])
 				sys.WriteString("\n## 本号表现较好的作品（只参考标题和开头的写法，不要复用其中的事实或原句）\n" + text)
 				items := make([]SlotItem, 0, len(samples))
 				for _, sample := range samples {
 					items = append(items, SlotItem{ID: sample.WorkID.String(), Label: "《" + sample.Title + "》", Chars: runeLen(sample.Opening), Used: true})
 				}
-				p.add(Slot{Name: "performance", Budget: perfSlotBudget, Chars: runeLen(text), Items: items})
+				p.add(Slot{Name: "performance", Budget: slotBudgets["performance"], Chars: runeLen(text), Truncated: perfCut, Items: items})
 			}
 		}
+		// D-232 §4.9 第 5 段：当前作品（Def.AIBrief 结构约定 + 模板 prompt_addon，预算 600）；
+		// 无当前作品时替换为「平台可用形态 + 各形态一句话适用场景」（总长 ≤600）。
+		var workBrief string
+		if hasWork {
+			var wb strings.Builder
+			wb.WriteString("## 当前作品\n")
+			fmt.Fprintf(&wb, "当前作品形态：%s（%s）\n", platformfmt.FormatLabel(t.Account.Platform, targetFormat), targetFormat)
+			if targetFamily != "" {
+				wb.WriteString("形态族：" + targetFamily + "\n")
+			}
+			if brief := platformfmt.AIBrief(t.Account.Platform, targetFormat); brief != "" {
+				wb.WriteString("结构约定：" + brief + "\n")
+			}
+			if strings.TrimSpace(templateAddon) != "" {
+				wb.WriteString("模板补充要求：" + strings.TrimSpace(templateAddon) + "\n")
+			}
+			workBrief = wb.String()
+		} else {
+			workBrief = platformFormatScenarios(t.Account.Platform)
+		}
+		// 当前作品预算 500；无当前作品时替换为适用场景，预算 600（§4.9 表 + 说明行）。
+		workBriefBudget := slotBudgets["work_brief"]
+		if !hasWork {
+			workBriefBudget = 600
+		}
+		workBrief, workBriefCut := fitBudget(workBrief, workBriefBudget)
+		sys.WriteString("\n" + workBrief)
+		p.add(Slot{Name: "work_brief", Budget: workBriefBudget, Chars: runeLen(workBrief), Truncated: workBriefCut,
+			Items: []SlotItem{{Label: "当前作品", Chars: runeLen(workBrief), Used: true}}})
 	}
 
 	if t.Account != nil && (strings.HasPrefix(t.Type, "section_") || t.Type == "outline") {

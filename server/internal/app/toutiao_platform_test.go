@@ -553,7 +553,8 @@ func TestToutiaoTopicSuggestionUsesRequestedFormat(t *testing.T) {
 		}
 	}
 	requests := strings.Join(env.llm.Requests(), "\n")
-	if !strings.Contains(requests, "本次作品形态：微头条") || !strings.Contains(requests, "平台：今日头条；账号类型：微头条") {
+	// D-232：上下文画像段无作品时以「默认形态」+ 偏好回退链展示，平台/形态标签走注册表。
+	if !strings.Contains(requests, "本次作品形态：微头条") || !strings.Contains(requests, "平台：今日头条；默认形态：微头条") {
 		t.Fatalf("model request did not carry the requested Toutiao shape: %s", requests)
 	}
 }

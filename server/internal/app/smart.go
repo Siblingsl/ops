@@ -15,6 +15,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"ops/internal/ai"
+	"ops/internal/platformfmt"
 )
 
 // ---------- EX-A-01 智能建档（SSE，草稿不落库） ----------
@@ -76,7 +77,7 @@ func (s *Server) profileBootstrap(w http.ResponseWriter, r *http.Request) error 
 
 ## 输出格式
 只输出 JSON：{"positioning_tags":["标签"],"target_audience":"目标读者","persona_tone":"人设与语气","banned_words_suggest":["建议禁用词"],"style_summary":"风格摘要","evidence":{"字段名":"依据"}}`,
-		platformNames[a.Platform], formatNames[a.ContentFormat], b.String())
+		platformfmt.PlatformLabel(a.Platform), platformfmt.FormatLabel(a.Platform, accountPreferredFormat(a)), b.String())
 	t := aiTask{Type: "profile_bootstrap", User: user, JSON: true, Refs: map[string]any{"samples": n}}
 	return s.streamAIEphemeral(w, r, t,
 		func(text string, _ *aiResult) (any, error) {
@@ -812,7 +813,7 @@ func (s *Server) workTagSuggest(w http.ResponseWriter, r *http.Request) error {
 根据正文建议不超过 10 个%s话题标签（以 # 开头），每个给一句理由。不要声称任何热度或流量数据。
 
 ## 输出格式
-只输出 JSON：{"tags":[{"text":"#话题","reason":"理由"}]}`, platformNames[m.Account.Platform])
+只输出 JSON：{"tags":[{"text":"#话题","reason":"理由"}]}`, platformfmt.PlatformLabel(m.Account.Platform))
 	var out struct {
 		Tags []tagSug `json:"tags"`
 	}

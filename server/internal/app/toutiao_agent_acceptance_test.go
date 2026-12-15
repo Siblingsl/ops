@@ -25,7 +25,8 @@ func TestToutiaoAgentFrozenPackBasisAndStaleExecution(t *testing.T) {
 			if basis, ok := params["basis_revision"].(float64); !ok || int(basis) != work.Revision {
 				t.Fatalf("model forged basis was trusted: %+v", params)
 			}
-			label := "头条文章"
+			// D-232：卡片内容形态标签统一由注册表 FormatLabel 生成（toutiao long_article → 文章）。
+			label := "文章"
 			if format == "micro_post" {
 				label = "微头条"
 			}

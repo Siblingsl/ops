@@ -218,22 +218,22 @@ func ValidateFields(f *SkillFields) error {
 	return nil
 }
 
+// ComboWarning 是技能「平台 × 形态」软告警（D-232 §4.5）：
+// 某些所选平台不支持某个所选形态时仅告警、不拒绝保存；运行时该组合不命中。
+type ComboWarning struct {
+	Platform string `json:"platform"`
+	Format   string `json:"format"`
+	Message  string `json:"message"`
+}
+
+// ValidateCombos 运行 D-232 §4.5 的组合校验（硬规则）：
+//   - content_formats 为空表示不限形态，通过；
+//   - 每项 format 必须至少在一个所选 available 平台合法（platforms 为空时按全部 available 平台判断）；
+//   - 全部平台都不支持时返回 422（fields.content_formats = "所选平台不支持这些内容形态"）；
+//   - 部分平台不支持不报错，软告警由 ComboWarnings 返回；platforms 为空视为不限平台，运行时按当前平台校验。
 func ValidateCombos(platforms, formats []string) error {
-	for _, p := range platforms {
-		ok := false
-		if len(formats) == 0 {
-			ok = len(platformfmt.Formats(p, false)) > 0
-		} else {
-			for _, fm := range formats {
-				if platformfmt.Valid(p, fm) {
-					ok = true
-					break
-				}
-			}
-		}
-		if !ok {
-			return validationFieldsErr("所选平台与作品形态没有有效组合", map[string]string{"platforms": "invalid", "content_formats": "invalid"})
-		}
+	if len(formats) == 0 {
+		return nil
 	}
 	for _, fm := range formats {
 		ok := false
@@ -253,10 +253,43 @@ func ValidateCombos(platforms, formats []string) error {
 			}
 		}
 		if !ok {
-			return validationFieldsErr("所选作品形态与平台没有有效组合", map[string]string{"platforms": "invalid", "content_formats": "invalid"})
+			return validationFieldsErr("所选平台不支持这些内容形态", map[string]string{"content_formats": "invalid"})
 		}
 	}
 	return nil
+}
+
+// ComboWarnings 返回部分平台不支持某些形态的软告警（D-232 §4.5）：
+// 每个「platform ∈ platforms 且 format ∈ formats 但 Valid(platform, format)=false，
+// 且该 format 至少被另一个所选平台支持」生成一条；platforms 为空时不产生告警。
+func ComboWarnings(platforms, formats []string) []ComboWarning {
+	out := []ComboWarning{}
+	if len(platforms) == 0 || len(formats) == 0 {
+		return out
+	}
+	for _, p := range platforms {
+		for _, fm := range formats {
+			if platformfmt.Valid(p, fm) {
+				continue
+			}
+			supportedElsewhere := false
+			for _, other := range platforms {
+				if platformfmt.Valid(other, fm) {
+					supportedElsewhere = true
+					break
+				}
+			}
+			if !supportedElsewhere {
+				continue
+			}
+			out = append(out, ComboWarning{
+				Platform: p,
+				Format:   fm,
+				Message:  fmt.Sprintf("%s不支持形态「%s」，该组合在运行时不会命中", platformfmt.PlatformLabel(p), platformfmt.FormatLabel(p, fm)),
+			})
+		}
+	}
+	return out
 }
 
 func MatchesTarget(f SkillFields, platform, format string) bool {
@@ -279,6 +312,45 @@ func strIn(arr []string, v string) bool {
 		}
 	}
 	return false
+}
+
+// FilterRegistryPlatforms 按注册表过滤平台：只保留 available 平台（D-232），未知/planned 项丢弃。
+func FilterRegistryPlatforms(platforms []string) []string {
+	out := make([]string, 0, len(platforms))
+	for _, p := range NormalizeEnumArray(platforms) {
+		if platformfmt.ValidPlatform(p) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// FilterRegistryFormats 按注册表过滤形态（D-232）：保留在 platforms 中至少一个平台合法
+// （platforms 为空时至少在一个 available 平台合法）的形态；未知/全平台不支持项丢弃。
+func FilterRegistryFormats(platforms, formats []string) []string {
+	out := make([]string, 0, len(formats))
+	for _, fm := range NormalizeEnumArray(formats) {
+		ok := false
+		if len(platforms) == 0 {
+			for _, p := range platformfmt.AvailablePlatforms() {
+				if platformfmt.Valid(p.Key, fm) {
+					ok = true
+					break
+				}
+			}
+		} else {
+			for _, p := range platforms {
+				if platformfmt.Valid(p, fm) {
+					ok = true
+					break
+				}
+			}
+		}
+		if ok {
+			out = append(out, fm)
+		}
+	}
+	return out
 }
 
 // 测试与 builtin 兼容的旧名。

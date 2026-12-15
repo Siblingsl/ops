@@ -16,6 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+
+	"ops/internal/skills"
 )
 
 // DEV-SK1 / docs/23 第 11 节：技能定义接口。
@@ -731,7 +733,12 @@ func (s *Server) putSkill(w http.ResponseWriter, r *http.Request) error {
 		nd := *cur.Def
 		nd.Fields = fields
 		nd.Revision = newRev
-		return ok(w, map[string]any{"skill": skillDTOOf(&nd, sr.CreatedBy, sr.CreatedAt, sr.UpdatedAt), "affected_bindings": affectedCount})
+		// D-232 §4.5：部分平台不支持某形态时返回软告警，不拒绝保存；原 platforms/content_formats 原样保留。
+		return ok(w, map[string]any{
+			"skill":             skillDTOOf(&nd, sr.CreatedBy, sr.CreatedAt, sr.UpdatedAt),
+			"affected_bindings": affectedCount,
+			"warnings":          skills.ComboWarnings(fields.Platforms, fields.ContentFormats),
+		})
 	})
 	return err
 }
@@ -1359,7 +1366,11 @@ func (s *Server) createSkill(w http.ResponseWriter, r *http.Request) error {
 		if importWarnings == nil {
 			importWarnings = []Warning{}
 		}
-		return ok(w, map[string]any{"skill": out, "binding": bindingOut, "import_warnings": importWarnings})
+		// D-232 §4.5：部分平台不支持某形态时返回软告警（{platform, format, message}），保存仍成功。
+		return ok(w, map[string]any{
+			"skill": out, "binding": bindingOut, "import_warnings": importWarnings,
+			"warnings": skills.ComboWarnings(fields.Platforms, fields.ContentFormats),
+		})
 	})
 	return err
 }

@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 // D-123 / DEV-415 / D-232：账号默认形态可在同平台内修改（D-232 起无确认门、不再返回
@@ -176,8 +178,9 @@ func TestD123TypeChangeForbiddenForViewer(t *testing.T) {
 	}
 }
 
-// T-123-10：迁移前生成的槽位采用被拒且说明原因；启用新版本方案后，未采用的槽位
-// 按账号当前类型重建，采用后的选题形态 = 新类型（D-048 第 5.6 节）。
+// T-123-10 / D-232 §4.6：槽位可混合多形态（不再全部锁账号默认形态）；修改账号默认形态后，
+// 旧槽位采用不再因形态与账号默认不同被拒，而是按槽位自身形态建选题；启用新版本方案后
+// 未采用的槽位按新偏好链（content_format 优先）+ 平台 available 形态重建。
 func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 	a, path := v4Account(t, "槽位迁移")
 	opts, call := positioningOptions(t, path)
@@ -198,23 +201,40 @@ func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 	if len(plan.Slots) == 0 {
 		t.Fatal("no slots")
 	}
+	mixed := false
 	for _, s := range plan.Slots {
-		if s.Format != "image_note" {
-			t.Fatalf("pre-migrate slot format: %s", s.Format)
+		if !platformfmt.Valid(a.Platform, s.Format) {
+			t.Fatalf("pre-migrate slot format invalid for %s: %s", a.Platform, s.Format)
+		}
+		if s.Format != a.ContentFormat {
+			mixed = true
 		}
 	}
-	old := plan.Slots[0]
+	if !mixed {
+		t.Fatalf("D-232 槽位应按平台 available 形态轮转混合，实际全部为 %s", a.ContentFormat)
+	}
+	// 取最后一个槽位采用，避免占用首个 cadence 日，便于校验重建后的首个新槽位为首选形态。
+	old := plan.Slots[len(plan.Slots)-1]
 
 	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic"}, nil)
 
-	// 迁移前的旧类型槽位采用被拒绝，并给出可执行出路。
-	ae := env.expectErr(t, "POST", "/api/v1/plan-slots/"+old.ID.String()+"/adopt",
-		map[string]string{"title": "迁移前的旧槽位"}, "state_invalid")
-	if !strings.Contains(ae.Error.Message, "形态") {
-		t.Fatalf("adopt should explain the format mismatch: %s", ae.Error.Message)
+	// D-232：迁移前的旧槽位可直接采用（无跨类型 409），按槽位自身形态建选题。
+	var adoptedOld struct {
+		TopicID string `json:"topic_id"`
+	}
+	env.mustJSON(t, "POST", "/api/v1/plan-slots/"+old.ID.String()+"/adopt",
+		map[string]string{"title": "迁移前的旧槽位"}, &adoptedOld)
+	var oldFormat string
+	if e := env.srv.db.QueryRow(context.Background(), `SELECT coalesce(format,'') FROM topic WHERE id=$1`, adoptedOld.TopicID).Scan(&oldFormat); e != nil || oldFormat != old.Format {
+		t.Fatalf("adopted old slot topic format: %q want %q (%v)", oldFormat, old.Format, e)
+	}
+	var acc Account
+	env.mustJSON(t, "GET", path, nil, &acc)
+	if acc.ContentFormat != "comic" {
+		t.Fatalf("migrate failed: %s", acc.ContentFormat)
 	}
 
-	// 启用新版本方案：今天起未采用的槽位按账号当前类型重建。
+	// 启用新版本方案：今天起未采用的槽位按账号当前默认形态（comic）+ available 形态重建。
 	env.mustJSON(t, "POST", path+"/strategy", strategyBody(ok.Niche+"（迁移后）"), nil)
 	plan.Slots = nil
 	env.mustJSON(t, "GET", path+"/plan", nil, &plan)
@@ -222,17 +242,31 @@ func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 		t.Fatal("slots not rebuilt")
 	}
 	var target *PlanSlot
+	adoptedOldSeen := false
 	for i := range plan.Slots {
 		s := &plan.Slots[i]
+		if s.ID == old.ID {
+			if s.Status != "adopted" || s.Format != old.Format {
+				t.Fatalf("adopted slot changed after rebuild: %+v", s)
+			}
+			adoptedOldSeen = true
+			continue
+		}
 		if s.Status == "adopted" {
-			t.Fatalf("nothing was adopted, got adopted slot %s", s.ID)
+			t.Fatalf("nothing else was adopted, got adopted slot %s", s.ID)
 		}
-		if s.Format != "comic" {
-			t.Fatalf("rebuilt slot format: %s", s.Format)
+		if !platformfmt.Valid(a.Platform, s.Format) {
+			t.Fatalf("rebuilt slot format invalid for %s: %s", a.Platform, s.Format)
 		}
-		if target == nil {
+		if target == nil && s.Format == "comic" {
 			target = s
 		}
+	}
+	if !adoptedOldSeen {
+		t.Fatal("adopted slot missing after rebuild")
+	}
+	if target == nil {
+		t.Fatalf("rebuilt slots should include migrated default format comic: %+v", plan.Slots)
 	}
 	var adopted struct {
 		TopicID string `json:"topic_id"`
@@ -245,8 +279,9 @@ func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 	}
 	var stale int
 	if e := env.srv.db.QueryRow(context.Background(),
-		`SELECT count(*) FROM account_plan_slot WHERE account_id=$1 AND status<>'adopted' AND format<>'comic'`, a.ID).Scan(&stale); e != nil || stale != 0 {
-		t.Fatalf("stale slots remain: %d %v", stale, e)
+		`SELECT count(*) FROM account_plan_slot WHERE account_id=$1 AND status<>'adopted'
+		 AND format NOT IN ('image_note','list_note','card_post','script','comic')`, a.ID).Scan(&stale); e != nil || stale != 0 {
+		t.Fatalf("stale invalid slots remain: %d %v", stale, e)
 	}
 }
 
@@ -308,44 +343,73 @@ func TestD123DashboardTodosCarryWorkFormat(t *testing.T) {
 	}
 }
 
-// T-123-9：迁移后，迁移前生成的跨类型推荐采用被拒绝并说明原因，不创建跨类型作品。
-// D-123 只让已有作品保持原类型，不放宽「新建作品须与账号当前类型一致」的 D-048 约束。
+// T-123-9 / D-232 §4.6：账号默认形态变更后，迁移前生成的推荐若形态仍受平台支持，
+// 可直接采用并按推荐项自身形态建选题/作品（删除跨类型 409，不改写账号默认形态）；
+// 仅当推荐项形态不受该平台支持时返回 422。
 func TestD123AdoptDailyRecommendationAfterMigrate(t *testing.T) {
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "xhs", "name": "推荐迁移号", "content_format": "image_note"}, &a)
 
-	rows := []map[string]any{{
-		"title":            "迁移后需要重新生成的推荐",
-		"angle":            "从真实实践切入",
-		"format":           "long_article",
-		"hook":             "一个具体问题",
-		"needed_materials": []string{"个人经历"},
-	}}
+	rows := []map[string]any{
+		{"title": "迁移前的图文笔记推荐", "angle": "从真实实践切入", "format": "image_note",
+			"hook": "一个具体问题", "needed_materials": []string{"个人经历"}},
+		{"title": "迁移前的清单形态推荐", "angle": "给出可执行清单", "format": "list_note",
+			"hook": "一张清单", "needed_materials": []string{"个人经历"}},
+		{"title": "平台不支持的形态推荐", "angle": "非法形态", "format": "long_article",
+			"hook": "无", "needed_materials": []string{}},
+	}
 	b, _ := json.Marshal(rows)
-	var itemID uuid.UUID
+	var recID uuid.UUID
 	day := env.srv.today().Format("2006-01-02")
 	if err := env.srv.db.QueryRow(context.Background(),
 		`INSERT INTO daily_recommendation (account_id, date, items, trigger) VALUES ($1,$2,$3,'manual') RETURNING id`,
-		a.ID, day, b).Scan(&itemID); err != nil {
+		a.ID, day, b).Scan(&recID); err != nil {
 		t.Fatal(err)
 	}
 
-	// 迁移账号到 comic，再尝试采用这条长图文推荐
+	// 迁移账号默认形态到 comic，再采用形态仍合法的跨类型推荐项（list_note）。
 	env.mustJSON(t, "PATCH", "/api/v1/accounts/"+a.ID.String(), map[string]any{
 		"content_format": "comic"}, nil)
 
-	ae := env.expectErr(t, "POST", "/api/v1/daily/"+itemID.String()+"/items/0/adopt", map[string]any{}, "state_invalid")
-	// 断言"说清了不匹配"，不锁死具体措辞：D-123 之后统一叫"内容形态"，早期文案叫"类型"。
-	if !strings.Contains(ae.Error.Message, "内容形态") && !strings.Contains(ae.Error.Message, "类型") {
-		t.Fatalf("adopt should explain the type mismatch: %s", ae.Error.Message)
+	var adopted struct {
+		TopicID string  `json:"topic_id"`
+		WorkID  *string `json:"work_id"`
 	}
-	env.expectErr(t, "POST", "/api/v1/daily/"+itemID.String()+"/items/0/start", nil, "state_invalid")
+	env.mustJSON(t, "POST", "/api/v1/daily/"+recID.String()+"/items/1/adopt", map[string]any{}, &adopted)
+	var topicFormat string
+	if e := env.srv.db.QueryRow(context.Background(), `SELECT coalesce(format,'') FROM topic WHERE id=$1`, adopted.TopicID).Scan(&topicFormat); e != nil || topicFormat != "list_note" {
+		t.Fatalf("adopted topic format: %q want list_note (%v)", topicFormat, e)
+	}
+	var started struct {
+		WorkID *string `json:"work_id"`
+	}
+	env.mustJSON(t, "POST", "/api/v1/daily/"+recID.String()+"/items/1/start", map[string]any{}, &started)
+	if started.WorkID == nil {
+		t.Fatalf("start should create work, got %+v", started)
+	}
+	var wf, wfam string
+	if e := env.srv.db.QueryRow(context.Background(),
+		`SELECT coalesce(content_format,''), coalesce(format_family,'') FROM work WHERE id=$1`, *started.WorkID).Scan(&wf, &wfam); e != nil || wf != "list_note" || wfam != "note" {
+		t.Fatalf("work format=%q family=%q err=%v", wf, wfam, e)
+	}
+	var acc Account
+	env.mustJSON(t, "GET", "/api/v1/accounts/"+a.ID.String(), nil, &acc)
+	if acc.ContentFormat != "comic" {
+		t.Fatalf("account default format should stay comic: %s", acc.ContentFormat)
+	}
+
+	// 形态不受平台支持的推荐项：采用/开写均 422，不静默降级也不建作品。
+	ae := env.expectErr(t, "POST", "/api/v1/daily/"+recID.String()+"/items/2/adopt", map[string]any{}, "validation_failed")
+	if !strings.Contains(ae.Error.Message, "不受该平台支持") {
+		t.Fatalf("adopt should explain unsupported format: %s", ae.Error.Message)
+	}
+	env.expectErr(t, "POST", "/api/v1/daily/"+recID.String()+"/items/2/start", nil, "validation_failed")
 	var n int
 	if err := env.srv.db.QueryRow(context.Background(),
 		`SELECT count(*) FROM work WHERE account_id=$1`, a.ID).Scan(&n); err != nil {
 		t.Fatal(err)
 	}
-	if n != 0 {
-		t.Fatalf("migrated account should not gain cross-type works: %d", n)
+	if n != 1 {
+		t.Fatalf("only the valid recommendation should create a work: %d", n)
 	}
 }
