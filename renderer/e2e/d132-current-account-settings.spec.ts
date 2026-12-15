@@ -86,7 +86,8 @@ test('D-132 基本信息校验阻止空名称与越界公众号上限提交', as
   const settings = page.getByTestId('desktop-settings-window')
   const name = settings.getByRole('textbox', { name: '账号名称', exact: true })
   const limit = settings.getByRole('spinbutton', { name: /每日写入草稿上限/ })
-  const typeNote = settings.getByRole('textbox', { name: /类型补充说明/ })
+  // D-232：字段口径由「类型补充说明」改为「账号补充说明」（§5.6）。
+  const typeNote = settings.getByRole('textbox', { name: /账号补充说明/ })
   let patchCount = 0
   page.on('request', (request) => {
     if (request.method() === 'PATCH' && request.url().endsWith(`/api/v1/accounts/${current.id}`)) patchCount++
@@ -105,93 +106,58 @@ test('D-132 基本信息校验阻止空名称与越界公众号上限提交', as
   await expect(typeNote).toHaveAttribute('maxlength', '200')
 })
 
-test('D-132 类型迁移影响读取失败可重试，迁移前作品仍保留原类型', async ({ page }) => {
+// D-232：旧 D-123 类型迁移闸门（影响读取失败告警 / 重新读取修改影响 / 已有 N 篇保持原类型摘要 / type_change 响应体）
+// 已随 ChangeTypeDialog 一并移除；现弹窗为「修改默认形态」单选 + 固定提示，PATCH 返回裸 Account。
+// 本用例断言新语义：切换默认形态后已有作品快照不变、之后新建作品按新默认形态创建、账号最终形态正确。
+test('D-132 默认形态切换只影响之后新建作品，已有作品快照保持原形态', async ({ page }) => {
   const account = await registerAccount(page)
   const workId = await createOutline(page)
+  const oldWork = (await api(page, 'GET', `/works/${workId}`)) as { id: string; content_format: string }
+  expect(oldWork.content_format).toBe('image_note')
   await desktopMode(page)
   await openCurrentSettings(page, account.id, account.name)
   const settings = page.getByTestId('desktop-settings-window')
-  let worksReads = 0
-  await page.route(`**/api/v1/accounts/${account.id}/works`, async (route) => {
-    if (route.request().method() !== 'GET') { await route.continue(); return }
-    worksReads++
-    if (worksReads === 1) {
-      await route.fulfill({ status: 500, json: { error: { code: 'internal', message: '测试作品列表读取失败' } } })
-      return
-    }
-    await route.continue()
-  })
 
-  await settings.getByRole('button', { name: '修改类型', exact: true }).click()
-  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-  await expect(migration.getByRole('alert')).toContainText('读取修改影响失败')
-  await expect(migration.getByRole('button', { name: '确认修改', exact: true })).toBeDisabled()
-  await expect(migration.getByText(/已有 0 篇作品保持原类型/)).toHaveCount(0)
-  await expect(migration.getByRole('button', { name: '重新读取修改影响', exact: true })).toBeVisible()
-  await page.setViewportSize({ width: 740, height: 640 })
-  const dialogBounds = await migration.boundingBox()
-  expect(dialogBounds).toBeTruthy()
-  expect(dialogBounds!.x).toBeGreaterThanOrEqual(0)
-  expect(dialogBounds!.x + dialogBounds!.width).toBeLessThanOrEqual(740)
-  const dialogBody = await migration.locator('.desktop-dialog-body').evaluate((element) => ({ width: element.clientWidth, scroll: element.scrollWidth }))
-  expect(dialogBody.scroll).toBeLessThanOrEqual(dialogBody.width + 1)
-  const alertBounds = await migration.getByRole('alert').boundingBox()
-  const footerBounds = await migration.locator(':scope > div').last().boundingBox()
-  expect(alertBounds).toBeTruthy()
-  expect(footerBounds).toBeTruthy()
-  expect(alertBounds!.y + alertBounds!.height).toBeLessThanOrEqual(footerBounds!.y)
-  await page.screenshot({ path: '../output/playwright/d132-migration-impact-error-narrow.png', animations: 'disabled' })
-
-  await migration.getByRole('button', { name: '重新读取修改影响', exact: true }).click()
-  await expect(migration.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
-  await migration.getByRole('radio', { name: /漫画/ }).check()
+  await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
+  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+  await expect(migration).toContainText('已有作品保持原形态')
+  await expect(migration.getByRole('button', { name: '确认修改', exact: true })).toBeEnabled()
+  await migration.locator('[data-format-key="comic"]').click()
   await migration.getByRole('button', { name: '确认修改', exact: true }).click()
-  await expect(settings.getByText('漫画', { exact: true }).first()).toBeVisible()
-  expect((await api(page, 'GET', `/accounts/${account.id}/works`)).find((work: { id: string }) => work.id === workId).content_format).toBe('image_note')
-  expect((await api(page, 'GET', '/accounts')).find((item: { id: string }) => item.id === account.id).content_format).toBe('comic')
-  await expect(settings.locator('.desktop-settings-heading')).toContainText(account.name)
 
-  await settings.getByRole('button', { name: '修改类型', exact: true }).click()
-  const reverse = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-  await expect(reverse.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
-  await reverse.getByRole('radio', { name: /图文笔记/ }).check()
+  expect((await api(page, 'GET', '/accounts')).find((item: { id: string }) => item.id === account.id).content_format).toBe('comic')
+  expect((await api(page, 'GET', `/works/${workId}`)).content_format).toBe('image_note')
+  const switchedWork = await api(page, 'POST', `/accounts/${account.id}/works`, { title: '切换后新建作品 ' + Date.now() }) as { id: string; content_format: string }
+  expect(switchedWork.content_format).toBe('comic')
+
+  await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
+  const reverse = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+  await reverse.locator('[data-format-key="image_note"]').click()
   await reverse.getByRole('button', { name: '确认修改', exact: true }).click()
-  expect((await api(page, 'GET', `/accounts/${account.id}/works`)).find((work: { id: string }) => work.id === workId).content_format).toBe('image_note')
   expect((await api(page, 'GET', '/accounts')).find((item: { id: string }) => item.id === account.id).content_format).toBe('image_note')
+  expect((await api(page, 'GET', `/works/${workId}`)).content_format).toBe('image_note')
+  expect((await api(page, 'GET', `/works/${switchedWork.id}`)).content_format).toBe('comic')
 })
 
-test('D-132 角色卡影响读取失败时禁止类型迁移并可重试', async ({ page }) => {
+// D-232：角色卡影响读取失败阻断迁移、「角色卡会保留（1 张）」摘要同属旧类型迁移闸门，新弹窗不再读取角色卡影响；
+// 现断言新语义：角色卡数据不随默认形态切换而改写，切换后角色卡仍存在且可读。
+test('D-132 角色卡不受默认形态切换影响，切换后仍存在且可读', async ({ page }) => {
   const account = await registerAccount(page, '漫画', 'xhs')
-  await api(page, 'POST', `/accounts/${account.id}/characters`, {
+  const character = await api(page, 'POST', `/accounts/${account.id}/characters`, {
     name: '迁移验收角色', appearance: '短发', personality: '谨慎', catchphrase: '先核对影响',
-  })
+  }) as { id: string }
   await desktopMode(page)
   await openCurrentSettings(page, account.id, account.name)
   const settings = page.getByTestId('desktop-settings-window')
-  let reads = 0
-  await page.route(`**/api/v1/accounts/${account.id}/characters`, async (route) => {
-    if (route.request().method() !== 'GET') { await route.continue(); return }
-    reads++
-    if (reads === 1) {
-      await route.fulfill({ status: 500, json: { error: { code: 'internal', message: '测试角色卡列表读取失败' } } })
-      return
-    }
-    await route.continue()
-  })
 
-  await settings.getByRole('button', { name: '修改类型', exact: true }).click()
-  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-  await expect(migration.getByRole('alert')).toContainText('读取修改影响失败')
-  await expect(migration.getByRole('alert')).toContainText('测试角色卡列表读取失败')
-  await expect(migration.getByRole('button', { name: '确认修改', exact: true })).toBeDisabled()
-  await expect(migration.getByText(/已有 0 篇作品保持原类型/)).toHaveCount(0)
-  await migration.getByRole('button', { name: '重新读取修改影响', exact: true }).click()
-  await expect(migration.getByText(/已有 0 篇作品保持原类型/)).toBeVisible()
-  await expect(migration.getByText(/角色卡会保留（1 张）/)).toBeVisible()
-  await migration.getByRole('radio', { name: /图文笔记/ }).check()
+  await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
+  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+  await migration.locator('[data-format-key="image_note"]').click()
   await migration.getByRole('button', { name: '确认修改', exact: true }).click()
-  await expect(settings.getByText('图文笔记', { exact: true }).first()).toBeVisible()
   expect((await api(page, 'GET', '/accounts')).find((item: { id: string }) => item.id === account.id).content_format).toBe('image_note')
+
+  const chars = await api(page, 'GET', `/accounts/${account.id}/characters`) as Array<{ id: string }>
+  expect(chars.some((entry) => entry.id === character.id)).toBe(true)
 })
 
 test('D-132 头条默认形态切换只影响新作品且当前账号不变', async ({ page }) => {
@@ -203,9 +169,10 @@ test('D-132 头条默认形态切换只影响新作品且当前账号不变', as
   const settings = page.getByTestId('desktop-settings-window')
 
   await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
-  let migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认创作形态', exact: true }) })
-  await expect(migration.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
-  await migration.getByRole('radio', { name: /微头条/ }).check()
+  let migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+  // D-232：旧「已有 N 篇作品保持原类型」计数摘要已移除，弹窗改为固定提示「已有作品保持原形态」。
+  await expect(migration).toContainText('已有作品保持原形态')
+  await migration.locator('[data-format-key="micro_post"]').click()
   await migration.getByRole('button', { name: '确认修改', exact: true }).click()
   await expect(settings.getByText('微头条', { exact: true }).first()).toBeVisible()
   await expect(settings.locator('.desktop-settings-heading')).toContainText(account.name)
@@ -215,9 +182,9 @@ test('D-132 头条默认形态切换只影响新作品且当前账号不变', as
   expect((await api(page, 'GET', `/works/${oldWork.id}`)).content_format).toBe('long_article')
 
   await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
-  migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认创作形态', exact: true }) })
-  await expect(migration.getByText(/已有 2 篇作品保持原类型/)).toBeVisible()
-  await migration.getByRole('radio', { name: /^文章/ }).check()
+  migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+  await expect(migration).toContainText('已有作品保持原形态')
+  await migration.locator('[data-format-key="long_article"]').click()
   await migration.getByRole('button', { name: '确认修改', exact: true }).click()
   expect((await api(page, 'GET', `/works/${oldWork.id}`)).content_format).toBe('long_article')
   expect((await api(page, 'GET', `/works/${newWork.id}`)).content_format).toBe('micro_post')
@@ -924,7 +891,7 @@ test('D-132 编辑者的账号设置只读且账号写接口拒绝直接调用',
     const settings = member.getByTestId('desktop-settings-window')
     await expect(settings.getByRole('textbox', { name: '账号名称', exact: true })).toBeDisabled()
     await expect(settings.getByRole('button', { name: '保存信息', exact: true })).toHaveCount(0)
-    await expect(settings.getByRole('button', { name: '修改类型', exact: true })).toHaveCount(0)
+    await expect(settings.getByRole('button', { name: '修改默认形态', exact: true })).toHaveCount(0)
     await settings.locator('.desktop-account-actions details > summary').click()
     await expect(settings.getByRole('button', { name: '停用当前账号', exact: true })).toHaveCount(0)
     await expect(settings.getByRole('button', { name: '删除当前账号', exact: true })).toHaveCount(0)

@@ -25,9 +25,11 @@ test('快写模式：空稿首屏双模式切换复用既有 organize-notes 合�
   assert.match(editor, /!focus && !readOnly && isBlankStart && desktopPresentation &&/);
   assert.match(editor, /data-testid="editor-writing-mode"/);
   assert.match(editor, /data-testid=\{m === 'quick' \? 'writing-mode-quick' : 'writing-mode-structured'\}/);
-  // 平台/体裁默认选中：小红书与短图文默认快写，其余默认结构化深写。
-  assert.match(editor, /if \(work\.platform === 'xhs'\) return 'quick'/);
-  assert.match(editor, /work\.content_format === 'micro_post' \|\| work\.content_format === 'briefing' \? 'quick' : 'structured'/);
+  // D-232（T16）：默认模式由平台注册表派生——非 full 编辑器（小红书 / 微头条 / 简报等）默认快写；
+  // 未命中注册表时回落小红书快写、其余结构化深写；briefing 仍强制快写。
+  assert.match(editor, /const d = formatDef\(work\.platform, work\.content_format\)/);
+  assert.match(editor, /if \(!d\) return work\.platform === 'xhs' \? 'quick' : 'structured'/);
+  assert.match(editor, /return d\.editor !== 'full' \|\| work\.content_format === 'briefing' \? 'quick' : 'structured'/);
   // 复用现有合法端点：流式预览 + 一步写入，不新增任何路由。
   assert.ok(editor.includes('`/works/${work.id}/organize-notes`'));
   assert.ok(editor.includes('`/works/${work.id}/organize-notes/apply`'));

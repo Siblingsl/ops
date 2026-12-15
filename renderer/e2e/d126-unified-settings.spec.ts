@@ -452,14 +452,18 @@ test('D-126 各类配置实际保存、顶部账号子窗保存保护与原下�
   const added = (await api(page, 'GET', '/accounts')).find((account: { name: string }) => account.name === 'D126新增号')
   await page.goto(`/settings/accounts?id=${added.id}`)
   await expect(settings.getByRole('textbox', { name: '账号名称', exact: true })).toHaveValue('D126新增号')
-  await settings.getByRole('button', { name: '修改类型', exact: true }).click()
-  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改账号类型', exact: true }) })
+  // D-232：原「修改类型 / 修改账号类型」类型迁移弹窗已改为「修改默认形态」注册表形态选择，无确认门。
+  await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
+  const migration = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '修改默认形态', exact: true }) })
   await expect(migration).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(migration).toHaveCount(0)
   await expect(settings).toBeVisible()
-  await settings.getByRole('button', { name: '修改类型', exact: true }).click()
-  await migration.getByRole('radio').first().check()
+  await settings.getByRole('button', { name: '修改默认形态', exact: true }).click()
+  // D-232：注册表形态列表首项即平台默认形态（image_note），不能再用 radio.first() 验证“已变更”；
+  // 显式选一个非默认形态（card_post 图文卡片），断言账号默认形态确实被改写，原始账号保持不变。
+  // 形态按钮可访问名附带简介文本，按 data-format-key 定位最稳。
+  await migration.locator('[data-format-key="card_post"]').click()
   await migration.getByRole('button', { name: '确认修改', exact: true }).click()
   await expect(migration).toHaveCount(0)
   expect((await api(page, 'GET', '/accounts')).find((account: { id: string }) => account.id === added.id).content_format).not.toBe(added.content_format)

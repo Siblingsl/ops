@@ -66,14 +66,17 @@ test('账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头�
   assert.match(source, /if \(!hasToutiaoAccount && platform === 'toutiao'\) setPlatform\('wechat_mp'\)/);
 });
 
-test('已有头条账号的详情卡、类型与历史只读能力保持原样', async () => {
+test('已有头条账号的详情卡、默认形态与历史只读能力保持原样', async () => {
   const source = await readSource('pages/settings/Accounts.tsx');
   // 既有头条账号的连接卡/详情入口不得被降权改动波及。
   assert.match(source, /\['wechat_mp', 'xhs', 'toutiao'\] as string\[\]\)\.includes\(account\.platform\)/);
   assert.match(source, /const platformConnectionCard = /);
-  // 头条账号的默认创作形态与「已有作品保持原形态」说明仍在。
-  assert.match(source, /account\.platform === 'toutiao' \? '默认创作形态' : '账号类型'/);
-  assert.match(source, /每篇可选文章或微头条；修改默认值不影响已有内容/);
+  // D-232（T14）：旧「账号类型 / 默认创作形态」双口径已统一为「默认形态」，
+  // 形态标签由平台注册表 platformFormatLabel 派生；未设置时回落「未设置（按平台默认）」。
+  assert.match(source, /<Field label="默认形态" hint="只影响之后新建作品的默认选择；已有作品保持原形态。" plain>/);
+  assert.match(source, /formatOrUnset\(account\.platform, account\.content_format\)/);
+  assert.match(source, /platformFormatLabel\(account\.platform, format\)/);
+  assert.match(source, /'未设置（按平台默认）'/);
   // 深链创建仍支持携带 toutiao，不做后端/入口删除。
   assert.match(source, /\['wechat_mp', 'xhs', 'toutiao'\] as Platform\[\]\)\.find\(/);
 });

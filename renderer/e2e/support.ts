@@ -2,6 +2,14 @@ import { test, expect, type Page } from '@playwright/test'
 import type { ElectronApplication } from '@playwright/test'
 import { desktopSettingsLabel, settingsEntries, settingsGroupOf } from '../lib/settings-registry'
 
+// D-232：fixture 形态标签 → content_format key 的本地映射（与 shared 平台注册表标签保持一致；
+// e2e 边界守卫禁止上溯两级到 shared，故不能在 helper 里直接导入注册表）。仅用于历史用例播种默认形态。
+const FIXTURE_FORMAT_BY_LABEL: Record<'xhs' | 'wechat_mp' | 'toutiao', Record<string, string>> = {
+  xhs: { 图文笔记: 'image_note', 图文卡片: 'card_post', 漫画: 'comic' },
+  wechat_mp: { 长图文: 'long_article', 图文卡片: 'card_post', 漫画: 'comic' },
+  toutiao: { 文章: 'long_article', 微头条: 'micro_post' },
+}
+
 export async function openDesktopAccountSwitcher(page: Page) {
   await page.getByRole('button', { name: /用户菜单/ }).click()
   await page.getByRole('menuitem', { name: '切换工作区与账号' }).click()
@@ -103,6 +111,9 @@ export async function selectDesktopSetting(page: Page, name: string) {
   await item.click()
 }
 
+// D-232：创建表单已取消账号类型单选（默认形态由平台注册表落定，常用形态为多选偏好），不再通过界面选择。
+// 历史调用方传入的形态标签按上方本地映射转成 key 后，经 PATCH 播种账号默认 content_format，与旧单选同平台合法形态对齐；
+// 标签映射不到时保持平台默认形态，不阻断 fixture。
 export async function registerAccount(page: Page, type = '图文笔记', platform: 'xhs' | 'wechat_mp' | 'toutiao' = 'xhs', username = `e2e-${Date.now()}-${test.info().workerIndex}`, origin = '') {
   await page.goto(`${origin}/register`)
   await page.getByLabel('用户名', { exact: true }).fill(username)
@@ -116,10 +127,13 @@ export async function registerAccount(page: Page, type = '图文笔记', platfor
   }
   await dialog.getByRole('button', { name: platform === 'xhs' ? /小红书/ : platform === 'toutiao' ? /今日头条/ : /公众号/ }).click()
   await dialog.getByLabel('账号名称').fill('浏览器验收号')
-  await dialog.getByRole('radio', { name: new RegExp('^' + type) }).check()
   const created = page.waitForResponse(r => r.url().endsWith('/api/v1/accounts') && r.request().method() === 'POST')
   await dialog.getByRole('button', { name: '添加账号', exact: true }).click()
-  const account = await (await created).json()
+  let account = await (await created).json()
+  const seedFormat = FIXTURE_FORMAT_BY_LABEL[platform][type]
+  if (seedFormat) {
+    account = await api(page, 'PATCH', `/accounts/${account.id}`, { content_format: seedFormat })
+  }
   await page.goto(`${origin}/a/${account.id}`)
   const heading = page.getByRole('heading', { name: /今天写点什么/ })
   try {

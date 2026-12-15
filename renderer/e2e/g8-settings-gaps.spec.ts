@@ -1413,12 +1413,15 @@ test('DEV-QA26 G2-13 真实 Electron viewer 全类型回收站写权限矩阵', 
   }
 })
 
-test('DEV-QA26 G2-02 真实 Electron 账号编辑、迁移、停用与恢复', async ({ page, baseURL }) => {
+// D-232：旧闸门（作品读取失败告警 / 重新读取修改影响 / 已有 N 篇保持原类型摘要 / type_change 响应体）已移除；
+// 后端 PATCH content_format 返回裸 Account（无 type_change 包裹），新弹窗为「修改默认形态」单选 + 固定提示。
+// 本用例断言新语义：切换后账号默认形态为新值、旧作快照不变、新作按新默认形态创建；停用/恢复/删除等既有流程断言保留。
+test('DEV-QA26 G2-02 真实 Electron 账号编辑、默认形态切换、停用与恢复', async ({ page, baseURL }) => {
   test.skip(process.platform !== 'win32', '需要 Windows Electron')
   test.setTimeout(180_000)
   const owner = await openOwner(page, baseURL!, 'account-management')
   const oldWork = await api(page, 'POST', '/accounts/' + owner.account.id + '/works', {
-    title: '迁移前作品 ' + Date.now(),
+    title: '切换前作品 ' + Date.now(),
   }) as { id: string; content_format: string }
   expect(oldWork.content_format).toBe('image_note')
   const dialogSamples: number[] = []
@@ -1426,54 +1429,38 @@ test('DEV-QA26 G2-02 真实 Electron 账号编辑、迁移、停用与恢复', a
   try {
     await selectDesktopSetting(owner.page, '平台账号与凭证')
     const settings = owner.page.getByTestId('desktop-settings-window')
-    const changeType = settings.getByRole('button', { name: '修改类型', exact: true })
+    const changeType = settings.getByRole('button', { name: '修改默认形态', exact: true })
 
-    let failedReadInjected = false
-    await owner.page.route('**/api/v1/accounts/' + owner.account.id + '/works', async (route) => {
-      if (route.request().method() === 'GET' && !failedReadInjected) {
-        failedReadInjected = true
-        await route.fulfill({ status: 500, json: { error: { code: 'internal', message: 'QA26 注入作品读取失败' } } })
-        return
-      }
-      await route.continue()
-    })
     await changeType.click()
-    let migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-    await expect(migration.getByRole('alert')).toContainText('读取修改影响失败')
-    await expect(migration.getByRole('button', { name: '确认修改', exact: true })).toBeDisabled()
-    await migration.getByRole('button', { name: '重新读取修改影响', exact: true }).click()
-    await expect(migration.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
-    await owner.page.unroute('**/api/v1/accounts/' + owner.account.id + '/works')
+    let migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+    await expect(migration).toContainText('已有作品保持原形态')
     await migration.getByRole('button', { name: '取消', exact: true }).click()
     expect((await api(page, 'GET', '/accounts/' + owner.account.id)).content_format).toBe('image_note')
 
     for (let index = 0; index < 20; index += 1) {
       const started = performance.now()
       await changeType.click()
-      migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-      await expect(migration.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
+      migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+      await expect(migration).toContainText('已有作品保持原形态')
       dialogSamples.push(performance.now() - started)
       await migration.getByRole('button', { name: '取消', exact: true }).click()
       await expect(migration).toHaveCount(0)
     }
 
     await changeType.click()
-    migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改账号类型', exact: true }) })
-    await expect(migration.getByText(/已有 1 篇作品保持原类型/)).toBeVisible()
-    await migration.getByRole('radio', { name: /漫画/ }).check()
+    migration = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '修改默认形态', exact: true }) })
+    await expect(migration).toContainText('已有作品保持原形态')
+    await migration.locator('[data-format-key="comic"]').click()
     const migratedResponse = owner.page.waitForResponse((response) =>
       response.url().endsWith('/api/v1/accounts/' + owner.account.id) && response.request().method() === 'PATCH')
     await migration.getByRole('button', { name: '确认修改', exact: true }).click()
     const migrated = await migratedResponse
     expect(migrated.status()).toBe(200)
-    const migrationBody = await migrated.json() as {
-      account: { content_format: string }
-      type_change: { from: string; to: string; works_kept: number; character_cards_kept: number; stale_plan_slots: number }
-    }
-    expect(migrationBody.account.content_format).toBe('comic')
-    expect(migrationBody.type_change).toMatchObject({ from: 'image_note', to: 'comic', works_kept: 1, character_cards_kept: 0, stale_plan_slots: 0 })
+    // D-232：PATCH 返回裸 Account（无 type_change 包裹），直接读顶层 content_format。
+    const migrationBody = await migrated.json() as { content_format: string }
+    expect(migrationBody.content_format).toBe('comic')
     expect((await api(page, 'GET', '/works/' + oldWork.id)).content_format).toBe('image_note')
-    const newWork = await api(page, 'POST', '/accounts/' + owner.account.id + '/works', { title: '迁移后新作品 ' + Date.now() }) as { id: string; content_format: string }
+    const newWork = await api(page, 'POST', '/accounts/' + owner.account.id + '/works', { title: '切换后新作品 ' + Date.now() }) as { id: string; content_format: string }
     expect(newWork.content_format).toBe('comic')
 
     const savedName = 'QA26 账号保存 ' + Date.now()
@@ -1534,7 +1521,7 @@ test('DEV-QA26 G2-02 真实 Electron 账号编辑、迁移、停用与恢复', a
     await expect(reloadedSettings.getByRole('textbox', { name: '账号名称', exact: true })).toHaveValue(savedName)
     await expect(reloadedSettings.getByText('漫画', { exact: true }).first()).toBeVisible()
     const sorted = [...dialogSamples].sort((a, b) => a - b)
-    console.log('DEV-QA26 G2-02 Electron modify-type dialog n=20 p50=' +
+    console.log('DEV-QA26 G2-02 Electron default-format dialog n=20 p50=' +
       ((sorted[9] + sorted[10]) / 2).toFixed(2) + 'ms p95=' + sorted[18].toFixed(2) +
       'ms failures=0; journey_ms=' + (performance.now() - journeyStarted).toFixed(2) + ' environment=Windows Electron')
   } finally {
@@ -1588,7 +1575,7 @@ test('DEV-QA26 G2-02 真实 Electron 编辑者只能查看平台账号', async (
     const editorSettings = editorPage.getByTestId('desktop-settings-window')
     await expect(editorSettings.getByText('编辑者可查看账号，修改由所有者操作。', { exact: true })).toBeVisible()
     await expect(editorSettings.getByRole('textbox', { name: '账号名称', exact: true })).toBeDisabled()
-    await expect(editorSettings.getByRole('button', { name: '修改类型', exact: true })).toHaveCount(0)
+    await expect(editorSettings.getByRole('button', { name: '修改默认形态', exact: true })).toHaveCount(0)
     await expect(editorSettings.getByRole('button', { name: '停用当前账号', exact: true })).toHaveCount(0)
     await expect(editorSettings.getByRole('button', { name: '删除当前账号', exact: true })).toHaveCount(0)
     const denied = await editorPage.evaluate(async (accountId) => {
