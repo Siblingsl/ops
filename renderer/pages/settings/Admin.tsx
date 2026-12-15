@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { confirm, Dialog } from '@/components/dialog'
 import { Badge, Button, Card, CardHeader, Empty, Field, Input, PageHeader, PageLoading, Select, Switch, cn } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
-import { errorMessage, get, patch, post, put } from '@/lib/api'
+import { ApiError, errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtNum, fmtTime } from '@/lib/format'
 import { setPageStatus } from '@/lib/page-status'
 import { useInvalidate, useMe } from '@/lib/session'
@@ -140,6 +140,81 @@ function BreakerResolveDialog({ breaker, onClose, onSubmit }: {
           <Input value={note} onChange={(event) => setNote(event.target.value)} />
         </Field>
         <p className="rounded-lg bg-mist-50 px-3 py-2 text-[12px] text-mist-500">被本次熔断停掉的自动采集不会自动重开，需用户重新确认。</p>
+      </div>
+    </Dialog>
+  )
+}
+
+// DV2-94：成员权限变更（授/撤超管、禁用/启用）先二次确认并输入当前密码，
+// 请求带列表里的 updated_at 做乐观锁；409 时提示刷新，不静默覆盖他人改动。
+type AdminUserAction = {
+  id: string
+  username: string
+  body: { disabled?: boolean; is_system_admin?: boolean }
+  updatedAt: string | null
+  title: string
+  desc: string
+  confirmText: string
+  danger: boolean
+}
+
+function AdminUserActionDialog({ action, onClose, onDone, onConflict }: {
+  action: AdminUserAction
+  onClose: () => void
+  onDone: () => void
+  onConflict: () => Promise<void>
+}) {
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async () => {
+    if (busy || !password) return
+    setBusy(true)
+    setError('')
+    try {
+      await post('/auth/reauth', { password })
+      await patch(`/admin/users/${action.id}`, {
+        ...action.body,
+        ...(action.updatedAt ? { updated_at: action.updatedAt } : {}),
+      })
+      onDone()
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'version_conflict') {
+        setError('该成员状态已被他人修改，请刷新后重试')
+        await onConflict()
+      } else if (e instanceof ApiError && e.code === 'reauth_required') {
+        setError('登录验证已过期，请重新输入当前密码后再试。')
+      } else {
+        setError(errorMessage(e))
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog
+      open
+      onClose={busy ? () => {} : onClose}
+      title={action.title}
+      width="max-w-md"
+      footer={<>
+        <Button variant="ghost" disabled={busy} onClick={onClose}>取消</Button>
+        <Button variant={action.danger ? 'danger' : 'primary'} loading={busy} disabled={!password || busy} onClick={() => void submit()}>{action.confirmText}</Button>
+      </>}
+    >
+      <div data-testid="admin-user-action-dialog" className="space-y-3">
+        <p className="text-[13px] leading-relaxed text-mist-700">{action.desc}</p>
+        <p className="text-[12px] leading-relaxed text-mist-500">为确认是你本人操作，请输入当前登录密码；验证 5 分钟内有效。</p>
+        <Input
+          type="password"
+          autoFocus
+          value={password}
+          placeholder="当前登录密码"
+          data-testid="admin-user-action-password"
+          onChange={(e) => setPassword(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') void submit() }}
+        />
+        {error && <p role="alert" data-testid="admin-user-action-error" className="text-[12px] text-danger">{error}</p>}
       </div>
     </Dialog>
   )
@@ -282,6 +357,7 @@ export default function SettingsAdmin() {
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [busyUserId, setBusyUserId] = useState<string | null>(null)
+  const [userAction, setUserAction] = useState<AdminUserAction | null>(null)
   const userActionBusy = useRef(false)
   const [usageGroup, setUsageGroup] = useState('day')
   // 生产/长期 E2E 库可能有数千用户与工作区；默认只渲染最近一批，避免整页 DOM 卡死。
@@ -413,46 +489,81 @@ export default function SettingsAdmin() {
     }
   }
 
-  const patchUser = async (id: string, body: { disabled?: boolean; is_system_admin?: boolean }) => {
+  const patchUser = (id: string, body: { disabled?: boolean; is_system_admin?: boolean }) => {
     if (userActionBusy.current) {
       toast.error('另一项用户操作正在处理，请稍后重试')
       return
     }
     const target = users.data?.find((user) => user.id === id)
-    if (body.disabled === true) {
-      if (!(await confirm({
-        title: `禁用账号 ${target?.username ?? ''}？`,
-        desc: '将删除该账号的全部会话、暂停其例行任务并取消运行中的任务；账号之后可以重新启用。',
-        danger: true,
-        confirmText: '禁用',
-      }))) return
-    }
-    if (body.is_system_admin === false) {
-      if (!(await confirm({
-        title: `撤销 ${target?.username ?? ''} 的超级管理员？`,
-        desc: '撤销后该账号将失去系统管理入口；若撤销的是当前登录账号，会立即失去本页访问。',
-        danger: true,
-        confirmText: '撤超管',
-      }))) return
-    }
+    if (!target) return
+    const common = { id, username: target.username, body, updatedAt: target.updated_at }
+    const action: AdminUserAction = body.disabled === true
+      ? {
+          ...common,
+          title: `禁用账号 ${target.username}？`,
+          desc: '将删除该账号的全部会话、暂停其例行任务并取消运行中的任务；账号之后可以重新启用。',
+          confirmText: '禁用',
+          danger: true,
+        }
+      : body.disabled === false
+        ? {
+            ...common,
+            title: `启用账号 ${target.username}？`,
+            desc: '启用后该账号可以重新登录；已删除的会话和已暂停的例行任务不会自动恢复。',
+            confirmText: '启用',
+            danger: false,
+          }
+        : body.is_system_admin === false
+          ? {
+              ...common,
+              title: `撤销 ${target.username} 的超级管理员？`,
+              desc: '撤销后该账号将失去系统管理入口；若撤销的是当前登录账号，会立即失去本页访问。',
+              confirmText: '撤超管',
+              danger: true,
+            }
+          : {
+              ...common,
+              title: `授予 ${target.username} 超级管理员？`,
+              desc: '授予后该账号可进入系统管理页，管理全部用户、工作区与平台开关。',
+              confirmText: '授超管',
+              danger: false,
+            }
     userActionBusy.current = true
     setBusyUserId(id)
-    try {
-      await patch(`/admin/users/${id}`, body)
-      const update: Partial<AdminUser> = {}
-      if (body.disabled !== undefined) {
-        update.disabled_at = body.disabled ? new Date().toISOString() : null
-        if (body.disabled) update.session_count = 0
-      }
-      if (body.is_system_admin !== undefined) update.is_system_admin = body.is_system_admin
-      updateUserCache(id, update)
-      toast.success('已更新')
-    } catch (e) {
-      toast.error(errorMessage(e))
-    } finally {
-      userActionBusy.current = false
-      setBusyUserId(null)
+    setUserAction(action)
+  }
+
+  const completeUserAction = () => {
+    const action = userAction
+    if (!action) return
+    const update: Partial<AdminUser> = {}
+    if (action.body.disabled !== undefined) {
+      update.disabled_at = action.body.disabled ? new Date().toISOString() : null
+      if (action.body.disabled) update.session_count = 0
     }
+    if (action.body.is_system_admin !== undefined) update.is_system_admin = action.body.is_system_admin
+    updateUserCache(action.id, update)
+    toast.success('已更新')
+    setUserAction(null)
+    setBusyUserId(null)
+    userActionBusy.current = false
+    // 重新拉取列表以拿到新的 updated_at，避免下一次操作继续用旧版本标记。
+    void users.refetch()
+  }
+
+  const closeUserAction = () => {
+    setUserAction(null)
+    setBusyUserId(null)
+    userActionBusy.current = false
+  }
+
+  // 409 后刷新列表，并把弹层里的版本标记换成最新值，用户可直接重试而不丢已输入内容。
+  const refreshUserAction = async () => {
+    const current = userAction
+    if (!current) return
+    const fresh = await users.refetch()
+    const latest = fresh.data?.find((user) => user.id === current.id)
+    if (latest) setUserAction((previous) => previous ? { ...previous, updatedAt: latest.updated_at } : previous)
   }
 
   const resetPassword = async (u: AdminUser) => {
@@ -1081,6 +1192,14 @@ export default function SettingsAdmin() {
       </Card>
       </div>
       {breakerTarget && <BreakerResolveDialog breaker={breakerTarget} onClose={() => setBreakerTarget(null)} onSubmit={submitBreakerResolve} />}
+      {userAction && (
+        <AdminUserActionDialog
+          action={userAction}
+          onClose={closeUserAction}
+          onDone={completeUserAction}
+          onConflict={refreshUserAction}
+        />
+      )}
     </div>
   )
 }

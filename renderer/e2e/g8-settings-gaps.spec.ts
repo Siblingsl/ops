@@ -1907,10 +1907,14 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
     const row = userCard.locator('li').filter({ hasText: username })
     await expect(row).toBeVisible({ timeout: 60_000 })
 
-    // 授超管保持即时，不弹确认。
+    // 授超管同样先确认并输入当前管理员密码（DV2-94）。
     const grantResponse = admin.page.waitForResponse((response) =>
       new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await row.getByRole('button', { name: '授超管', exact: true }).click()
+    const grantDialog = admin.page.getByRole('dialog').filter({ has: admin.page.getByRole('heading', { name: `授予 ${username} 超级管理员？`, exact: true }) })
+    await expect(grantDialog).toBeVisible()
+    await grantDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
+    await grantDialog.getByRole('button', { name: '授超管', exact: true }).click()
     expect((await grantResponse).status()).toBe(200)
     const revokeButton = row.getByRole('button', { name: '撤超管', exact: true })
     await expect(revokeButton).toBeVisible()
@@ -1926,6 +1930,7 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
       new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await revokeButton.click()
     await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
     await revokeDialog.getByRole('button', { name: '撤超管', exact: true }).click()
     expect((await revokeResponse).status()).toBe(200)
     await expect(row.getByRole('button', { name: '授超管', exact: true })).toBeVisible({ timeout: 60_000 })
@@ -1943,6 +1948,7 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
       new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await disableButton.click()
     await expect(disableDialog).toBeVisible()
+    await disableDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
     await disableDialog.getByRole('button', { name: '禁用', exact: true }).click()
     expect((await disableResponse).status()).toBe(200)
     await expect(row.getByText('已禁用', { exact: true })).toBeVisible({ timeout: 60_000 })

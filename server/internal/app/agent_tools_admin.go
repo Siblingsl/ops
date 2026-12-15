@@ -70,6 +70,7 @@ var agentToolsAdmin = []AgentTool{
 			pPath("id"),
 			pBodyF("disabled", schemaBool, false),
 			pBodyF("is_system_admin", schemaBool, false),
+			pBodyF("updated_at", schemaStr, false),
 		},
 		MinRole:       roleSystemAdmin,
 		SecondConfirm: secondConfirmUsername(),

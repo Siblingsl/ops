@@ -80,6 +80,7 @@ const desktopOnly = [
   's04t02-quality-verdict-owner.spec.ts',
   's04t06-trash-purge-reauth.spec.ts',
   's04t04-prompt-template-cas.spec.ts',
+  's04t07-admin-user-patch-guard.spec.ts',
   'cx12-skeleton-reference.spec.ts',
   'cx18-benchmark.spec.ts',
   'cx11-writing-basis.spec.ts',

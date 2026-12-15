@@ -927,11 +927,11 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
       const responsePromise = adminPage.waitForResponse((response) =>
         new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
       await button.click()
-      if (disable) {
-        const dialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
-        await expect(dialog).toBeVisible()
-        await dialog.getByRole('button', { name: '禁用', exact: true }).click()
-      }
+      // DV2-94：禁用/启用都先进入密码确认弹层，输入当前管理员密码后才发 PATCH。
+      const dialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `${disable ? '禁用账号' : '启用账号'} ${username}？`, exact: true }) })
+      await expect(dialog).toBeVisible()
+      await dialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
+      await dialog.getByRole('button', { name: disable ? '禁用' : '启用', exact: true }).click()
       const response = await responsePromise
       expect(response.status()).toBe(200)
       try {
@@ -952,10 +952,14 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
       console.log(`DEV-QA26_ADMIN_USER_STATUS_SAMPLE_ELECTRON ${JSON.stringify({ sample: statusSamples.length, disable, duration_ms: durationMs })}`)
       return { status: response.status(), duration_ms: durationMs }
     }
-    // S04T07：授超管即时；撤超管先取消再确认；禁用先取消再确认。
+    // S04T07：授超管/撤超管/禁用/启用都先取消/确认；确认需输入当前管理员密码（DV2-94）。
     const grantResponse = adminPage.waitForResponse((response) =>
       new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await userRow.getByRole('button', { name: '授超管', exact: true }).click()
+    const grantDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `授予 ${username} 超级管理员？`, exact: true }) })
+    await expect(grantDialog).toBeVisible()
+    await grantDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
+    await grantDialog.getByRole('button', { name: '授超管', exact: true }).click()
     expect((await grantResponse).status()).toBe(200)
     const revokeButton = userRow.getByRole('button', { name: '撤超管', exact: true })
     await expect(revokeButton).toBeVisible()
@@ -969,6 +973,7 @@ test('DEV-QA26 Windows Electron系统用户停用后暂停例行任务并逐项�
       new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await revokeButton.click()
     await expect(revokeDialog).toBeVisible()
+    await revokeDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
     await revokeDialog.getByRole('button', { name: '撤超管', exact: true }).click()
     expect((await revokeResponse).status()).toBe(200)
     await expect(userRow.getByRole('button', { name: '授超管', exact: true })).toBeVisible()
@@ -1145,6 +1150,7 @@ test('DEV-QA26 Windows Electron系统用户停用在途例行任务后保留中�
     await disableButton.click()
     const stopDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `禁用账号 ${username}？`, exact: true }) })
     await expect(stopDialog).toBeVisible()
+    await stopDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
     await stopDialog.getByRole('button', { name: '禁用', exact: true }).click()
     expect((await disabledResponse).status()).toBe(200)
     await proxy.waitUntilAborted()
@@ -1153,6 +1159,10 @@ test('DEV-QA26 Windows Electron系统用户停用在途例行任务后保留中�
     const enableUser = userRow.getByRole('button', { name: '启用', exact: true })
     const enabledResponse = adminPage.waitForResponse((response) => new URL(response.url()).pathname.startsWith('/api/v1/admin/users/') && response.request().method() === 'PATCH')
     await enableUser.click()
+    const enableDialog = adminPage.getByRole('dialog').filter({ has: adminPage.getByRole('heading', { name: `启用账号 ${username}？`, exact: true }) })
+    await expect(enableDialog).toBeVisible()
+    await enableDialog.getByTestId('admin-user-action-password').fill('local-e2e-admin-pass-456')
+    await enableDialog.getByRole('button', { name: '启用', exact: true }).click()
     expect((await enabledResponse).status()).toBe(200)
     await userPage.goto(`${baseURL}/login`)
     await userPage.getByLabel('用户名', { exact: true }).fill(username)

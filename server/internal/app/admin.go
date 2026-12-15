@@ -144,7 +144,7 @@ func (s *Server) adminListUsers(w http.ResponseWriter, r *http.Request) error {
 	// 大数据量下不能对每个用户做两条相关子查询；先按 user_id 聚合再 LEFT JOIN。
 	// 新注册用户排在最前，系统管理页默认展示最近用户，避免被历史测试/生产数据淹没。
 	rows, err := s.db.Query(r.Context(), `
-		SELECT u.id, u.username, u.is_system_admin, u.disabled_at, u.last_login_at, u.created_at,
+		SELECT u.id, u.username, u.is_system_admin, u.disabled_at, u.last_login_at, u.created_at, u.updated_at,
 		       COALESCE(wm.active_workspaces, 0),
 		       COALESCE(s.active_sessions, 0)
 		FROM app_user u
@@ -172,13 +172,14 @@ func (s *Server) adminListUsers(w http.ResponseWriter, r *http.Request) error {
 		DisabledAt    *time.Time `json:"disabled_at"`
 		LastLoginAt   *time.Time `json:"last_login_at"`
 		CreatedAt     time.Time  `json:"created_at"`
+		UpdatedAt     time.Time  `json:"updated_at"`
 		Workspaces    int        `json:"workspace_count"`
 		Sessions      int        `json:"session_count"`
 	}
 	list := []row{}
 	for rows.Next() {
 		var x row
-		if err := rows.Scan(&x.ID, &x.Username, &x.IsSystemAdmin, &x.DisabledAt, &x.LastLoginAt, &x.CreatedAt, &x.Workspaces, &x.Sessions); err != nil {
+		if err := rows.Scan(&x.ID, &x.Username, &x.IsSystemAdmin, &x.DisabledAt, &x.LastLoginAt, &x.CreatedAt, &x.UpdatedAt, &x.Workspaces, &x.Sessions); err != nil {
 			return err
 		}
 		list = append(list, x)
@@ -190,6 +191,10 @@ func (s *Server) adminPatchUser(w http.ResponseWriter, r *http.Request) error {
 	if err := s.requireSystemAdmin(r.Context()); err != nil {
 		return err
 	}
+	// DV2-94：成员权限变更属于敏感操作，先要求近期密码再验证（复用 /auth/reauth）。
+	if err := s.requireReauth(r.Context()); err != nil {
+		return err
+	}
 	targetID, err := pathID(r, "id")
 	if err != nil {
 		return err
@@ -197,6 +202,9 @@ func (s *Server) adminPatchUser(w http.ResponseWriter, r *http.Request) error {
 	var in struct {
 		Disabled      *bool `json:"disabled"`
 		IsSystemAdmin *bool `json:"is_system_admin"`
+		// UpdatedAt 是管理员列表里该成员的版本标记；提供时做乐观锁，
+		// 冲突返回 409。不提供时沿用旧调用方的直接覆盖语义（兼容）。
+		UpdatedAt *time.Time `json:"updated_at"`
 	}
 	if err := decode(r, &in); err != nil {
 		return err
@@ -206,47 +214,52 @@ func (s *Server) adminPatchUser(w http.ResponseWriter, r *http.Request) error {
 	}
 	var (
 		username string
-		isAdmin  bool
-		disabled *time.Time
+		paused   []agentRoutinePause
+		stopRuns []uuid.UUID
 	)
-	err = s.db.QueryRow(r.Context(), `SELECT username, is_system_admin, disabled_at FROM app_user WHERE id=$1`, targetID).
-		Scan(&username, &isAdmin, &disabled)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return errNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if in.IsSystemAdmin != nil {
-		if !*in.IsSystemAdmin && s.isPermanentAdminUsername(username) {
-			return validation(fmt.Sprintf("账号 %s 是永久超级管理员，不能撤销", s.permanentAdminUsername()))
+	err = s.withTx(r.Context(), func(tx pgx.Tx) error {
+		var (
+			isAdmin   bool
+			disabled  *time.Time
+			updatedAt time.Time
+		)
+		err := tx.QueryRow(r.Context(), `SELECT username, is_system_admin, disabled_at, updated_at FROM app_user WHERE id=$1 FOR UPDATE`, targetID).
+			Scan(&username, &isAdmin, &disabled, &updatedAt)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return errNotFound
 		}
-		if !*in.IsSystemAdmin && isAdmin {
-			var n int
-			if err := s.db.QueryRow(r.Context(), `SELECT count(*) FROM app_user WHERE is_system_admin AND id<>$1`, targetID).Scan(&n); err != nil {
-				return err
-			}
-			if n == 0 {
-				return validation("至少保留一名系统超级管理员")
-			}
-		}
-		if _, err := s.db.Exec(r.Context(), `UPDATE app_user SET is_system_admin=$2, updated_at=now() WHERE id=$1`,
-			targetID, *in.IsSystemAdmin); err != nil {
+		if err != nil {
 			return err
 		}
-		isAdmin = *in.IsSystemAdmin
-	}
-	if in.Disabled != nil {
-		if *in.Disabled {
-			if s.isPermanentAdminUsername(username) {
-				return validation(fmt.Sprintf("账号 %s 是永久超级管理员，不能禁用", s.permanentAdminUsername()))
+		if in.UpdatedAt != nil && !in.UpdatedAt.Equal(updatedAt) {
+			return apiErr(409, "version_conflict", "该成员状态已被他人修改，请刷新后重试")
+		}
+		if in.IsSystemAdmin != nil {
+			if !*in.IsSystemAdmin && s.isPermanentAdminUsername(username) {
+				return validation(fmt.Sprintf("账号 %s 是永久超级管理员，不能撤销", s.permanentAdminUsername()))
 			}
-			if targetID == ident(r.Context()).UserID {
-				return validation("不能禁用当前登录的超级管理员账号")
+			if !*in.IsSystemAdmin && isAdmin {
+				var n int
+				if err := tx.QueryRow(r.Context(), `SELECT count(*) FROM app_user WHERE is_system_admin AND id<>$1`, targetID).Scan(&n); err != nil {
+					return err
+				}
+				if n == 0 {
+					return validation("至少保留一名系统超级管理员")
+				}
 			}
-			var paused []agentRoutinePause
-			var stopRuns []uuid.UUID
-			if err := s.withTx(r.Context(), func(tx pgx.Tx) error {
+			if _, err := tx.Exec(r.Context(), `UPDATE app_user SET is_system_admin=$2, updated_at=now() WHERE id=$1`,
+				targetID, *in.IsSystemAdmin); err != nil {
+				return err
+			}
+		}
+		if in.Disabled != nil {
+			if *in.Disabled {
+				if s.isPermanentAdminUsername(username) {
+					return validation(fmt.Sprintf("账号 %s 是永久超级管理员，不能禁用", s.permanentAdminUsername()))
+				}
+				if targetID == ident(r.Context()).UserID {
+					return validation("不能禁用当前登录的超级管理员账号")
+				}
 				if _, err := tx.Exec(r.Context(), `UPDATE app_user SET disabled_at=now(), updated_at=now() WHERE id=$1`, targetID); err != nil {
 					return err
 				}
@@ -256,23 +269,25 @@ func (s *Server) adminPatchUser(w http.ResponseWriter, r *http.Request) error {
 				var err error
 				paused, stopRuns, err = s.pauseAgentRoutinesForUserTx(r.Context(), tx, targetID)
 				return err
-			}); err != nil {
-				return err
 			}
-			for _, runID := range stopRuns {
-				s.agentCancelRun(runID)
-			}
-			s.notifyAgentRoutineUserPauses(r.Context(), paused, "system_user_disabled")
-		} else {
-			if _, err := s.db.Exec(r.Context(), `UPDATE app_user SET disabled_at=NULL, updated_at=now() WHERE id=$1`, targetID); err != nil {
+			if _, err := tx.Exec(r.Context(), `UPDATE app_user SET disabled_at=NULL, updated_at=now() WHERE id=$1`, targetID); err != nil {
 				return err
 			}
 		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	for _, runID := range stopRuns {
+		s.agentCancelRun(runID)
+	}
+	if in.Disabled != nil && *in.Disabled {
+		s.notifyAgentRoutineUserPauses(r.Context(), paused, "system_user_disabled")
 	}
 	s.audit(r.Context(), "admin_user_update", "user", targetID.String(), "ok", map[string]any{
-		"username": username, "disabled": in.Disabled, "is_system_admin": in.IsSystemAdmin,
+		"username": username, "disabled": in.Disabled, "is_system_admin": in.IsSystemAdmin, "updated_at": in.UpdatedAt,
 	})
-	_ = isAdmin
 	return ok(w, map[string]any{"ok": true})
 }
 

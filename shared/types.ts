@@ -947,6 +947,7 @@ export interface AdminUser {
   disabled_at: string | null
   last_login_at: string | null
   created_at: string
+  updated_at: string
   workspace_count: number
   session_count: number
 }
