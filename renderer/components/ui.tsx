@@ -2,7 +2,8 @@ import clsx from 'clsx'
 import { Loader2 } from 'lucide-react'
 import React, { forwardRef } from 'react'
 import { createPortal } from 'react-dom'
-import type { ContentFormat, Platform, WorkStatus } from '@/lib/types'
+import type { Platform, WorkStatus } from '@/lib/types'
+import { availablePlatforms, formatDef, platformDescriptor, platformFormats as registryPlatformFormats, type FormatDef } from '../../shared/platform-registry'
 import { errorMessage } from '@/lib/api'
 import { useEmbeddedSettings } from '@/lib/desktop-settings'
 
@@ -289,37 +290,71 @@ export function StatusBadge({ status }: { status: WorkStatus }) {
   )
 }
 
+// D-232：以下全局 map 仅作兼容包装，内部读平台注册表；新代码请用 platformLabelOf / platformFormatDefs / platformFormatLabel。
 export const platformLabel: Record<Platform, string> = { wechat_mp: '公众号', xhs: '小红书', toutiao: '今日头条' }
-export const formatLabel: Record<string, string> = {
-  long_article: '长图文', image_note: '图文笔记', comic: '漫画',
-  qa_article: '问答体长图文', briefing: '资讯简报', list_note: '清单合集笔记',
-  card_post: '图文卡片', script: '口播脚本', micro_post: '微头条',
+export function platformLabelOf(key: string): string {
+  return platformLabel[key] ?? platformDescriptor(key)?.label ?? key
 }
-export function platformFormatLabel(platform: Platform, format: string) {
-  if (platform === 'toutiao' && format === 'long_article') return '文章'
-  return formatLabel[format] ?? format
+export const formatLabel: Record<string, string> = (() => {
+  const out: Record<string, string> = {}
+  for (const p of availablePlatforms()) {
+    for (const f of p.formats) {
+      if (f.status !== 'available' || f.key in out) continue
+      out[f.key] = f.label
+    }
+  }
+  return out
+})()
+export function platformFormatLabel(platform: string, format: string) {
+  return formatDef(platform, format)?.label ?? formatLabel[format] ?? format
 }
-// 每平台可选的账号类型（D-048）。与后端 formatMatrix 保持一致；创建后可在同平台内迁移（D-123）。
-export const platformFormats: Record<Platform, ContentFormat[]> = {
-  wechat_mp: ['long_article', 'qa_article', 'briefing', 'card_post', 'script', 'comic'],
-  xhs: ['image_note', 'list_note', 'card_post', 'script', 'comic'],
-  toutiao: ['long_article', 'micro_post'],
+// 每平台可选的账号形态（D-232）：由注册表 available 平台/形态生成；新代码用 platformFormatDefs。
+export const platformFormats: Record<string, string[]> = Object.fromEntries(
+  availablePlatforms().map((p) => [p.key, registryPlatformFormats(p.key).map((f) => f.key)]),
+)
+export function platformFormatDefs(platform: string, includePlanned = false): FormatDef[] {
+  return registryPlatformFormats(platform, includePlanned)
 }
-// 文字类新类型在大纲/起草时的结构约定提示（与后端 formatBriefs 一致）。
-export const formatBriefHint: Record<string, string> = {
-  qa_article: '问答体：按「核心问题 → 追问 → 直接回答 → 论据 → 小结」组织段落，小标题可以是读者会问的问题。',
-  briefing: '资讯简报：一句话导语＋并列条目（小标题＋要点）＋来源与核实提示，篇幅比长图文短。',
-  list_note: '清单/合集：钩子导语＋编号清单项（每项一句结论加一句理由）＋收尾行动建议。',
-  script: '口播脚本：每段一个镜头，小标题用「镜1：场景」；先写口播词，再用【画面】标注画面提示。仅脚本文档，不生成视频。',
+// 文字类形态在大纲/起草时的结构约定提示（兼容对象，由注册表 available 形态 ai_brief 派生）。
+export const formatBriefHint: Record<string, string> = (() => {
+  const out: Record<string, string> = {}
+  for (const p of availablePlatforms()) {
+    for (const f of p.formats) {
+      if (f.status !== 'available' || f.key in out) continue
+      out[f.key] = f.ai_brief
+    }
+  }
+  return out
+})()
+
+// 注册表 Tone → 现有语义 Token 类（§2.8）；旧三平台保持像素等价。
+const platformToneClass: Record<string, string> = {
+  success: 'bg-emerald-600',
+  danger: 'bg-xhs',
+  ink: 'bg-ink-700',
+  accent: 'bg-ink-600',
+  confirm: 'bg-gamboge-500',
+}
+const legacyPlatformToneClass: Record<string, string> = {
+  wechat_mp: 'bg-wechat',
+  xhs: 'bg-xhs',
+  toutiao: 'bg-ink-700',
 }
 
 export function PlatformMark({ platform, size = 'md' }: { platform: Platform; size?: 'sm' | 'md' | 'lg' }) {
   const s = size === 'sm' ? 'size-5 text-[10px] rounded' : size === 'lg' ? 'size-10 text-sm rounded-xl' : 'size-7 text-[11px] rounded-lg'
+  const desc = platformDescriptor(platform)
+  const toneClass = legacyPlatformToneClass[platform] ?? platformToneClass[desc?.tone ?? ''] ?? 'bg-ink-700'
+  const label = desc?.short_label || (platform ? platform.charAt(0).toUpperCase() : '?')
   return (
-    <span className={cn('inline-flex shrink-0 items-center justify-center font-bold text-white', s, platform === 'wechat_mp' ? 'bg-wechat' : platform === 'xhs' ? 'bg-xhs' : 'bg-ink-700')}>
-      {platform === 'wechat_mp' ? '公' : platform === 'xhs' ? '红' : '头'}
+    <span className={cn('inline-flex shrink-0 items-center justify-center font-bold text-white', s, toneClass)}>
+      {label}
     </span>
   )
+}
+
+export function FormatBadge({ platform, format, className }: { platform: string; format: string; family?: string; className?: string }) {
+  return <Badge tone="gray" className={className}>{platformFormatLabel(platform, format)}</Badge>
 }
 
 export function Spinner({ className }: { className?: string }) {

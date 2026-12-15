@@ -1,6 +1,9 @@
-export type Platform = 'wechat_mp' | 'xhs' | 'toutiao'
-// D-048 首批账号类型（90 文档第 9 节）：预设类型决定真实工作流；账号类型可在同平台内迁移（D-123）。
-export type ContentFormat = 'long_article' | 'image_note' | 'comic' | 'qa_article' | 'briefing' | 'list_note' | 'card_post' | 'script' | 'micro_post'
+import type { FormatFamily } from './platform-registry'
+
+// D-232：平台 key 以注册表为准；保留旧三平台自动补全，同时允许新平台字符串。
+export type Platform = 'wechat_mp' | 'xhs' | 'toutiao' | (string & {})
+/** @deprecated 使用平台内 format key；保留类型别名供过渡 */
+export type ContentFormat = string
 export type WorkStatus = 'drafting' | 'checking' | 'reviewing' | 'ready' | 'pushed' | 'packed' | 'published'
 
 export interface CredState {
@@ -16,6 +19,8 @@ export interface Account {
   platform: Platform
   name: string
   content_format: ContentFormat
+  /** D-232：常用形态偏好（有序去重，可空）；旧后端缺省时按 [] 处理。 */
+  preferred_formats?: string[]
   type_note: string
   status: 'active' | 'disabled'
   daily_push_limit: number
@@ -585,6 +590,8 @@ export interface Work {
   source_updated: boolean
   derived: WorkRef[]
   content_format: ContentFormat
+  /** D-232：形态所属家族；旧后端缺省时前端按 formatFamilyOf 推导展示。 */
+  format_family?: FormatFamily | ''
   status: WorkStatus
   title: string
   summary: string

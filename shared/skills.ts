@@ -1,4 +1,5 @@
 import type { DefinitionFields } from './skill-canon'
+import { availablePlatforms } from './platform-registry'
 
 export type SkillDef = DefinitionFields
 export interface SkillDefinition extends SkillDef {
@@ -68,16 +69,20 @@ export interface SkillDiff {
   prompt_affecting: boolean
   affected_task_types: string[]
 }
-export const skillPlatforms = [
-  { value: 'wechat_mp', label: '公众号' }, { value: 'xhs', label: '小红书' }, { value: 'toutiao', label: '今日头条' },
-]
-export const skillFormats = [
-  { value: 'long_article', label: '长图文' }, { value: 'image_note', label: '图文笔记' },
-  { value: 'comic', label: '漫画' }, { value: 'qa_article', label: '问答体' },
-  { value: 'briefing', label: '资讯简报' }, { value: 'list_note', label: '清单合集' },
-  { value: 'card_post', label: '图文卡片' }, { value: 'script', label: '口播脚本' },
-  { value: 'micro_post', label: '微头条' },
-]
+// D-232：技能适用平台/形态由平台注册表派生，禁止手抄清单。
+export const skillPlatforms = availablePlatforms().map((p) => ({ value: p.key, label: p.label }))
+export const skillFormats = (() => {
+  const seen = new Set<string>()
+  const out: { value: string; label: string }[] = []
+  for (const p of availablePlatforms()) {
+    for (const f of p.formats) {
+      if (f.status !== 'available' || seen.has(f.key)) continue
+      seen.add(f.key)
+      out.push({ value: f.key, label: f.label })
+    }
+  }
+  return out
+})()
 export const skillTasks = [
   'outline', 'section_draft', 'section_edit', 'title', 'summary', 'rewrite_plan',
   'section_rewrite', 'comic_storyboard', 'comic_panel_text', 'comic_rewrite',
