@@ -2,7 +2,6 @@ package app
 
 import (
 	"context"
-	"strings"
 	"testing"
 
 	"github.com/google/uuid"
@@ -10,33 +9,33 @@ import (
 	"ops/internal/platformfmt"
 )
 
-// D-123（取代 D-048 第 5.2 节的类型锁定）：账号类型改为「同平台内可迁移，但必须显式确认」。
-// 未确认时不得静默修改；矩阵外类型仍然拒绝；重复传同值是兼容行为，业务资料可继续修改。
+// D-232（取代 D-048/D-123 的账号类型锁定与确认门）：content_format 语义降级为「默认形态」，
+// 修改默认形态无需 confirm_type_change（旧字段接受并忽略）；非法/跨平台形态 422；
+// 旧客户端带 confirm_type_change 的合法修改直接生效且响应为裸 Account。
 func TestD048AccountTypeLocked(t *testing.T) {
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "wechat_mp", "name": "类型锁定号", "content_format": "comic"}, &a)
 	p := "/api/v1/accounts/" + a.ID.String()
 
-	// 未带 confirm_type_change → 409 confirm_required
-	ae := env.expectErr(t, "PATCH", p, map[string]string{"content_format": "long_article"}, "confirm_required")
-	if !strings.Contains(ae.Error.Message, "确认") {
-		t.Fatalf("message should require confirmation: %s", ae.Error.Message)
+	// 无确认门：旧 payload 带 confirm_type_change 直接改默认形态生效，响应为裸 Account（无 type_change）。
+	var changed Account
+	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "long_article", "confirm_type_change": true}, &changed)
+	if changed.ContentFormat != "long_article" || changed.ID != a.ID {
+		t.Fatalf("default format change: %+v", changed)
 	}
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "long_article", "confirm": true}, "confirm_required")
-	// 矩阵外类型（带确认）→ validation_failed
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "nonsense", "confirm_type_change": true}, "validation_failed")
-	// 跨平台（xhs 专属类型）→ validation_failed
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "image_note", "confirm_type_change": true}, "validation_failed")
+	// 非法 / 跨平台形态 → 422 validation_failed 且字段落在 content_format。
+	expectAccountFieldError(t, "PATCH", p, map[string]any{"content_format": "nonsense"}, "content_format", "该平台不支持这种内容形态")
+	expectAccountFieldError(t, "PATCH", p, map[string]any{"content_format": "image_note", "confirm_type_change": true}, "content_format", "该平台不支持这种内容形态")
 
 	var a2 Account
-	env.mustJSON(t, "PATCH", p, map[string]any{"name": "改名不改类型", "content_format": "comic"}, &a2)
-	if a2.ContentFormat != "comic" || a2.Name != "改名不改类型" {
+	env.mustJSON(t, "PATCH", p, map[string]any{"name": "改名不改类型", "content_format": "long_article"}, &a2)
+	if a2.ContentFormat != "long_article" || a2.Name != "改名不改类型" {
 		t.Fatalf("same-value update must keep type and apply name: %+v", a2)
 	}
 
 	var a3 Account
 	env.mustJSON(t, "PATCH", p, map[string]any{"type_note": "面向转型工程师的实战复盘"}, &a3)
-	if a3.TypeNote != "面向转型工程师的实战复盘" || a3.ContentFormat != "comic" {
+	if a3.TypeNote != "面向转型工程师的实战复盘" || a3.ContentFormat != "long_article" {
 		t.Fatalf("type_note update: %+v", a3)
 	}
 }

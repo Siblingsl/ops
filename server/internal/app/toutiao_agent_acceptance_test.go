@@ -85,21 +85,39 @@ func TestToutiaoAgentHumanDeclarationsCannotBeModelPrefilled(t *testing.T) {
 	}
 }
 
+// D-232 §4.6：每日推荐不再锁账号默认形态——模型给出的形态必须是平台 available 形态；
+// 非法形态（toutiao 不支持 comic）丢弃重试后降级到偏好链（默认 long_article），
+// 平台合法的非默认形态（micro_post）不再被拒。
 func TestToutiaoDailyInvalidModelFormatIsRejected(t *testing.T) {
 	account := drAccount(t, "toutiao", "模型形态拒绝验收")
 	path := "/api/v1/accounts/" + account.ID.String()
+	env.mustJSON(t, "PATCH", path, map[string]any{"daily_push_limit": 20}, nil)
 	options, call := positioningOptions(t, path)
 	fields := options[0].StrategyFields
 	fields.DailySettings = map[string]any{"generate": "off"}
 	env.mustJSON(t, "POST", path+"/strategy", map[string]any{"niche": fields.Niche, "audience": fields.Audience, "differentiation": fields.Differentiation, "persona": fields.Persona, "pillars": fields.Pillars, "cadence": fields.Cadence, "stage": "cold_start", "keywords": fields.Keywords, "daily_settings": fields.DailySettings, "ai_call_id": call}, nil)
 	old := env.llm.ForceDailyFormat
 	t.Cleanup(func() { env.llm.ForceDailyFormat = old })
-	for _, invalid := range []string{"micro_post", "comic"} {
-		env.llm.ForceDailyFormat = invalid
-		env.expectErr(t, "POST", path+"/daily/regenerate", nil, "ai_output_invalid")
+
+	// 非法形态（comic 不属于 toutiao）：重试后降级为账号默认 long_article，不再 502。
+	env.llm.ForceDailyFormat = "comic"
+	var degraded Daily
+	env.mustJSON(t, "POST", path+"/daily/regenerate", nil, &degraded)
+	if len(degraded.Items) == 0 {
+		t.Fatal("degraded daily items empty")
 	}
-	var count int
-	if err := env.srv.db.QueryRow(context.Background(), `SELECT count(*) FROM daily_recommendation WHERE account_id=$1`, account.ID).Scan(&count); err != nil || count != 0 {
-		t.Fatalf("invalid model shapes persisted: %d %v", count, err)
+	for _, item := range degraded.Items {
+		if item.Format != "long_article" {
+			t.Fatalf("invalid format degraded to %s, want long_article", item.Format)
+		}
+	}
+	// 合法非默认形态（micro_post）：按模型输出保留，不再被账号默认形态拒绝。
+	env.llm.ForceDailyFormat = "micro_post"
+	var valid Daily
+	env.mustJSON(t, "POST", path+"/daily/regenerate", nil, &valid)
+	for _, item := range valid.Items {
+		if item.Format != "micro_post" {
+			t.Fatalf("legal non-default format = %s, want micro_post", item.Format)
+		}
 	}
 }
