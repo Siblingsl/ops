@@ -16,7 +16,8 @@ test('DV2-92 彻底删除需密码再验证，取消保留、确认后移除', a
 
   // 取消：打开二次确认与密码输入，取消后内容仍在。
   await row.getByRole('button', { name: '彻底删除', exact: true }).click()
-  const dialog = page.getByTestId('trash-purge-dialog')
+  // footer 的“取消/彻底删除”与 data-testid 内容容器是兄弟节点，弹层范围必须取 role=dialog。
+  const dialog = page.getByRole('dialog').filter({ has: page.getByTestId('trash-purge-dialog') })
   await expect(dialog).toBeVisible()
   await expect(dialog).toContainText('将被永久删除')
   await expect(dialog).toContainText('无法恢复')
@@ -27,7 +28,7 @@ test('DV2-92 彻底删除需密码再验证，取消保留、确认后移除', a
 
   // 确认：先 POST /auth/reauth，再 DELETE confirm=true，成功后行消失。
   await row.getByRole('button', { name: '彻底删除', exact: true }).click()
-  const again = page.getByTestId('trash-purge-dialog')
+  const again = page.getByRole('dialog').filter({ has: page.getByTestId('trash-purge-dialog') })
   await expect(again).toBeVisible()
   await again.getByTestId('trash-purge-password').fill('local-e2e-password-123')
 

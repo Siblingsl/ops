@@ -15,11 +15,13 @@ async function loginAsSystemAdmin(page: Page) {
 test('DV2-94 成员禁用需密码确认，409 后刷新重试成功', async ({ page }) => {
   test.setTimeout(120_000)
   const username = `dv294-target-${Date.now()}`
-  await loginAsSystemAdmin(page)
+  // 先注册再登录管理员：/auth/register 会 startSession 切换当前会话，
+  // 若放在管理员登录之后会把系统管理页重定向到普通账号页，成员行永远不出现。
   const registered = await page.request.post('/api/v1/auth/register', {
     data: { username, password: 'local-e2e-password-123' },
   })
   expect(registered.ok()).toBeTruthy()
+  await loginAsSystemAdmin(page)
 
   // 本地库用户量大，只裁剪展示列表；PATCH 仍走真实服务端。
   await page.route('**/api/v1/admin/users', async (route) => {
