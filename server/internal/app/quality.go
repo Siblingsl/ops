@@ -651,8 +651,8 @@ func (s *Server) importDemo(w http.ResponseWriter, r *http.Request) error {
 			{"heading": "从今天开始的小动作", "key_point": "散会前 2 分钟确认下一步"},
 		})
 		var wechatWorkID uuid.UUID
-		if err := q.QueryRow(ctx, `INSERT INTO work (account_id, content_format, title, viewpoint, outline, outline_confirmed_at, theme, status)
-			VALUES ($1,'long_article','开会前，先想好散会时要带走什么','会议的价值在于散会后每个人都知道自己的下一步',$2,now(),'ink','drafting') RETURNING id`,
+		if err := q.QueryRow(ctx, `INSERT INTO work (account_id, content_format, format_family, title, viewpoint, outline, outline_confirmed_at, theme, status)
+			VALUES ($1,'long_article','article','开会前，先想好散会时要带走什么','会议的价值在于散会后每个人都知道自己的下一步',$2,now(),'ink','drafting') RETURNING id`,
 			wechatAccountID, wechatOutline).Scan(&wechatWorkID); err != nil {
 			return err
 		}
@@ -699,8 +699,8 @@ func (s *Server) importDemo(w http.ResponseWriter, r *http.Request) error {
 			{"heading": "给明天留一张便签", "key_point": "便签只写明天第一件事"},
 		})
 		var xhsWorkID uuid.UUID
-		if err := q.QueryRow(ctx, `INSERT INTO work (account_id, content_format, title, viewpoint, outline, outline_confirmed_at, topics, theme, status)
-			VALUES ($1,'image_note','3 个让早晨更顺手的桌面小习惯','把常用的东西固定放在同一个位置，比买新的收纳工具更有效。',$2,now(),$3,'ink','drafting') RETURNING id`,
+		if err := q.QueryRow(ctx, `INSERT INTO work (account_id, content_format, format_family, title, viewpoint, outline, outline_confirmed_at, topics, theme, status)
+			VALUES ($1,'image_note','note','3 个让早晨更顺手的桌面小习惯','把常用的东西固定放在同一个位置，比买新的收纳工具更有效。',$2,now(),$3,'ink','drafting') RETURNING id`,
 			xhsAccountID, xhsOutline, []string{"效率工具", "桌面整理", "打工人日常"}).Scan(&xhsWorkID); err != nil {
 			return err
 		}

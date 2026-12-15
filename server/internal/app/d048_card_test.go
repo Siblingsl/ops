@@ -9,14 +9,22 @@ import (
 	"testing"
 )
 
-// D-048：图文卡片（card_post）工作流——大纲即卡片清单，逐卡 AI 配图，
+// D-048 / D-232：图文卡片（card_post）工作流——大纲即卡片清单，逐卡 AI 配图，
 // 公众号写入图片消息草稿，小红书发布包含卡片图与文案。
+// 账号默认形态取平台默认（非 card_post），显式以 card_post 开写，验证卡片分派不依赖账号默认形态。
 func buildCardWork(t *testing.T, platform string) (Account, Work) {
 	t.Helper()
+	defaultFormat := "long_article"
+	if platform == "xhs" {
+		defaultFormat = "image_note"
+	}
 	var a Account
-	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": platform, "name": "卡片号-" + platform, "content_format": "card_post"}, &a)
+	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": platform, "name": "卡片号-" + platform, "content_format": defaultFormat}, &a)
 	var wk Work
-	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "效率工具卡片"}, &wk)
+	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "效率工具卡片", "content_format": "card_post"}, &wk)
+	if wk.ContentFormat != "card_post" {
+		t.Fatalf("card work format = %s, want card_post", wk.ContentFormat)
+	}
 	wid := wk.ID.String()
 	env.mustJSON(t, "PATCH", "/api/v1/works/"+wid, map[string]string{"viewpoint": "少而精的工具才用得久"}, nil)
 	var outline struct {

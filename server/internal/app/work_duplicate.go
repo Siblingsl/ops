@@ -9,6 +9,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 func (s *Server) duplicateWork(w http.ResponseWriter, r *http.Request) error {
@@ -23,6 +25,16 @@ func (s *Server) duplicateWork(w http.ResponseWriter, r *http.Request) error {
 	src, err := s.loadWork(ctx, m.ID)
 	if err != nil {
 		return err
+	}
+	// D-232：复制保留源作品的 content_format 与 format_family 快照，不按账号默认形态改写。
+	var srcFamily string
+	if err := s.db.QueryRow(ctx, `SELECT coalesce(format_family,'') FROM work WHERE id=$1 AND deleted_at IS NULL`, m.ID).Scan(&srcFamily); err != nil {
+		return err
+	}
+	if srcFamily == "" {
+		if family, ok := platformfmt.Family(src.Platform, src.ContentFormat); ok {
+			srcFamily = family
+		}
 	}
 	profile, err := s.loadProfile(ctx, m.Account.ID)
 	if err != nil {
@@ -95,8 +107,8 @@ func (s *Server) duplicateWork(w http.ResponseWriter, r *http.Request) error {
 		if revision != src.Revision {
 			return apiErr(409, "version_conflict", "原作品在复制期间被修改，请重试")
 		}
-		if _, err := tx.Exec(ctx, `INSERT INTO work(id,account_id,content_format,title,viewpoint,outline,theme,cover_asset_id,cover_crops,wechat_fields,review_required,reviewer_id,assignee_id,created_by)
-			VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$13)`, newID, src.AccountID, src.ContentFormat,
+		if _, err := tx.Exec(ctx, `INSERT INTO work(id,account_id,content_format,format_family,title,viewpoint,outline,theme,cover_asset_id,cover_crops,wechat_fields,review_required,reviewer_id,assignee_id,created_by)
+			VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$14)`, newID, src.AccountID, src.ContentFormat, srcFamily,
 			truncateRunes(src.Title, 60)+"（副本）", src.Viewpoint, outline, src.Theme, cover, src.CoverCrops, wf, src.ReviewRequired, src.ReviewerID, ident(ctx).UserID); err != nil {
 			return err
 		}

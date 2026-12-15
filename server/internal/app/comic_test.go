@@ -26,6 +26,56 @@ func TestMDToPlain(t *testing.T) {
 	}
 }
 
+// D-232：漫画角色卡与漫画工作流按平台能力放行（wechat_mp/xhs 具备 comic 形态），
+// 不要求账号默认形态为 comic；toutiao 无 comic 形态仍拒绝。
+func TestComicPlatformCapabilityByRegistry(t *testing.T) {
+	_ = env.accounts(t)
+	cases := []struct {
+		platform string
+		format   string
+		allowed  bool
+	}{
+		{"wechat_mp", "long_article", true},
+		{"xhs", "image_note", true},
+		{"toutiao", "long_article", false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.platform, func(t *testing.T) {
+			var account Account
+			env.mustJSON(t, "POST", "/api/v1/accounts", map[string]any{
+				"platform": tc.platform, "name": "平台能力漫画-" + tc.platform, "content_format": tc.format,
+			}, &account)
+			ap := "/api/v1/accounts/" + account.ID.String()
+			if !tc.allowed {
+				ae := env.expectErr(t, "POST", ap+"/characters", map[string]string{"name": "不该建成"}, "validation_failed")
+				if !strings.Contains(ae.Error.Message, "当前平台不支持漫画角色卡与漫画工作流") {
+					t.Fatalf("unexpected comic reject message: %s", ae.Error.Message)
+				}
+				env.expectErr(t, "POST", ap+"/works", map[string]string{"title": "不该建成的漫画", "content_format": "comic"}, "validation_failed")
+				return
+			}
+			var char CharacterCard
+			env.mustJSON(t, "POST", ap+"/characters", map[string]string{
+				"name": "小周", "appearance": "短发圆眼镜", "personality": "谨慎",
+			}, &char)
+			var list []CharacterCard
+			env.mustJSON(t, "GET", ap+"/characters", nil, &list)
+			if len(list) != 1 || list[0].ID != char.ID {
+				t.Fatalf("character list = %+v, want created character", list)
+			}
+			var wk Work
+			env.mustJSON(t, "POST", ap+"/works", map[string]string{"title": "默认非漫画账号的漫画", "content_format": "comic"}, &wk)
+			if wk.ContentFormat != "comic" {
+				t.Fatalf("comic work format = %s, want comic", wk.ContentFormat)
+			}
+			var family string
+			if err := env.srv.db.QueryRow(context.Background(), `SELECT format_family FROM work WHERE id=$1`, wk.ID).Scan(&family); err != nil || family != "comic" {
+				t.Fatalf("comic work format_family = %q err=%v, want comic", family, err)
+			}
+		})
+	}
+}
+
 func TestComicStoryboardHumanGates(t *testing.T) {
 	_ = env.accounts(t)
 	var comic Account

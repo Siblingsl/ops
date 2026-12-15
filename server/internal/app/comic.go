@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
+	"ops/internal/platformfmt"
 	"ops/internal/secure"
 )
 
@@ -49,11 +50,11 @@ type ComicPanel struct {
 	UpdatedAt    time.Time   `json:"updated_at"`
 }
 
-// requireComicAccount gates character-card management. D-048 第 5.8 节 / D-123：账号类型可经显式确认
-// 在同平台内迁移，迁移后账号可能仍有旧漫画作品——只要账号仍有漫画作品，角色卡仍可管理，
-// 否则旧分镜的逐格文案与生图会失去角色一致性来源。新建漫画工作流仍只对漫画类型开放（作品级闸门）。
+// requireComicAccount gates character-card management. D-232：按平台能力判定——
+// platformfmt.Valid(a.Platform, "comic") 放行（wechat_mp/xhs），或账号仍有历史漫画作品兜底；
+// 不再依赖账号默认形态。toutiao 无 comic 形态，不放行角色卡。
 func (s *Server) requireComicAccount(ctx context.Context, a *Account) error {
-	if a.ContentFormat == "comic" {
+	if platformfmt.Valid(a.Platform, "comic") {
 		return nil
 	}
 	var n int
@@ -63,7 +64,7 @@ func (s *Server) requireComicAccount(ctx context.Context, a *Account) error {
 	if n > 0 {
 		return nil
 	}
-	return validation("只有内容类型为「漫画」的账号可以使用角色设定卡和漫画工作流")
+	return validation("当前平台不支持漫画角色卡与漫画工作流")
 }
 
 func (s *Server) scanCharacter(row pgx.Row) (CharacterCard, error) {
@@ -788,6 +789,10 @@ func (s *Server) updatePanel(w http.ResponseWriter, r *http.Request) error {
 // deriveComicWork copies panels/assets and rewrites narration/dialogue for the target platform (04 §3.1 P1).
 func (s *Server) deriveComicWork(w http.ResponseWriter, r *http.Request, m *workMeta, dst *Account) error {
 	ctx := r.Context()
+	// D-232：目标平台必须具备 comic 形态能力。
+	if !platformfmt.Valid(dst.Platform, "comic") {
+		return validation("当前平台不支持漫画角色卡与漫画工作流")
+	}
 	panels, err := s.loadPanels(ctx, m.ID)
 	if err != nil {
 		return err
@@ -824,7 +829,7 @@ func (s *Server) deriveComicWork(w http.ResponseWriter, r *http.Request, m *work
 
 ## 输出格式
 只输出 JSON：{"title":"标题","panels":[{"source_panel_id":"id","narration":"旁白","dialogue":"对白"}]}`,
-		platformNames[m.Account.Platform], platformNames[dst.Platform], title, viewpoint, b.String(), direction, comicDialogueMax)
+		platformfmt.PlatformLabel(m.Account.Platform), platformfmt.PlatformLabel(dst.Platform), title, viewpoint, b.String(), direction, comicDialogueMax)
 	var plan struct {
 		Title  string `json:"title"`
 		Panels []struct {
@@ -868,7 +873,8 @@ func (s *Server) deriveComicWork(w http.ResponseWriter, r *http.Request, m *work
 			return err
 		}
 		// NW-E1：漫画派生复用统一创建路径，确保账号门禁、默认设置与来源审计一致。
-		newID, err = s.insertWorkTx(ctx, tx, dst, sourceTopic, newTitle, "comic", "", "", "comic")
+		// D-232：Requested="comic"、SourceFormat=""、tpl=nil。
+		newID, err = s.insertWorkTx(ctx, tx, dst, sourceTopic, newTitle, "comic", "", "", "comic", nil)
 		if err != nil {
 			return err
 		}

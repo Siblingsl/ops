@@ -10,45 +10,52 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
-type deriveRule struct {
-	SourcePlatform string
-	SourceFormat   string
-	TargetPlatform string
-	TargetFormats  []string
+// deriveTargetFormats 返回 DeriveTargets 中落在目标平台且形态合法的目标形态列表（D-232）。
+func deriveTargetFormats(dstPlatform, srcPlatform, srcFormat string) []string {
+	out := []string{}
+	for _, target := range platformfmt.DeriveTargets(srcPlatform, srcFormat) {
+		platform, format, ok := strings.Cut(target, ":")
+		if !ok || platform != dstPlatform {
+			continue
+		}
+		if platformfmt.Valid(dstPlatform, format) {
+			out = append(out, format)
+		}
+	}
+	return out
 }
 
-var deriveMatrix = []deriveRule{
-	{SourcePlatform: "wechat_mp", SourceFormat: "long_article", TargetPlatform: "xhs", TargetFormats: []string{"image_note"}},
-	{SourcePlatform: "xhs", SourceFormat: "image_note", TargetPlatform: "wechat_mp", TargetFormats: []string{"long_article"}},
-	{SourcePlatform: "wechat_mp", SourceFormat: "comic", TargetPlatform: "xhs", TargetFormats: []string{"comic"}},
-	{SourcePlatform: "xhs", SourceFormat: "comic", TargetPlatform: "wechat_mp", TargetFormats: []string{"comic"}},
-	{SourcePlatform: "wechat_mp", SourceFormat: "long_article", TargetPlatform: "toutiao", TargetFormats: []string{"long_article", "micro_post"}},
-	{SourcePlatform: "xhs", SourceFormat: "image_note", TargetPlatform: "toutiao", TargetFormats: []string{"long_article", "micro_post"}},
-	{SourcePlatform: "toutiao", SourceFormat: "long_article", TargetPlatform: "wechat_mp", TargetFormats: []string{"long_article"}},
-	{SourcePlatform: "toutiao", SourceFormat: "long_article", TargetPlatform: "xhs", TargetFormats: []string{"image_note"}},
-}
+const deriveUnsupportedMessage = "这两种平台与内容形态之间不支持派生；请检查源稿形态和目标平台形态"
 
+// deriveAllowed 保留给既有调用方的默认目标校验：目标形态取目标账号默认形态。
 func deriveAllowed(src, dst *Account, srcFormat string) error {
+	if src.Platform == dst.Platform {
+		return validation("派生只能在不同平台之间进行（同平台派生容易造成同质内容）")
+	}
+	if dst.ContentFormat == "" {
+		if len(deriveTargetFormats(dst.Platform, src.Platform, srcFormat)) > 0 {
+			return nil
+		}
+		return validation(deriveUnsupportedMessage)
+	}
 	return deriveAllowedForFormat(src, dst, srcFormat, dst.ContentFormat)
 }
 
+// deriveAllowedForFormat 按注册表 DeriveTargets 校验源平台/形态 → 目标平台/形态是否允许派生。
 func deriveAllowedForFormat(src, dst *Account, srcFormat, targetFormat string) error {
 	if src.Platform == dst.Platform {
 		return validation("派生只能在不同平台之间进行（同平台派生容易造成同质内容）")
 	}
-	for _, rule := range deriveMatrix {
-		if src.Platform != rule.SourcePlatform || srcFormat != rule.SourceFormat || dst.Platform != rule.TargetPlatform {
-			continue
-		}
-		for _, allowed := range rule.TargetFormats {
-			if targetFormat == allowed && validFormat(dst.Platform, targetFormat) {
-				return nil
-			}
+	for _, allowed := range deriveTargetFormats(dst.Platform, src.Platform, srcFormat) {
+		if targetFormat == allowed {
+			return nil
 		}
 	}
-	return validation("这两种平台与内容形态之间不支持派生；请检查源稿形态和目标账号类型")
+	return validation(deriveUnsupportedMessage)
 }
 
 func (s *Server) deriveWork(w http.ResponseWriter, r *http.Request) error {
@@ -75,22 +82,37 @@ func (s *Server) deriveWork(w http.ResponseWriter, r *http.Request) error {
 	if err := s.db.QueryRow(ctx, `SELECT content_format FROM work WHERE id=$1`, m.ID).Scan(&srcFormat); err != nil {
 		return err
 	}
-	targetFormat := dst.ContentFormat
-	if dst.Platform == "toutiao" {
-		if in.TargetContentFormat == nil {
-			return validation("派生到今日头条时必须选择文章或微头条")
+	// D-232：目标形态只来自注册表 DeriveTargets 允许列表，不依赖目标账号默认形态，不设头条特判。
+	if m.Account.Platform == dst.Platform {
+		return validation("派生只能在不同平台之间进行（同平台派生容易造成同质内容）")
+	}
+	allowed := deriveTargetFormats(dst.Platform, m.Account.Platform, srcFormat)
+	if len(allowed) == 0 {
+		return validationFields("这两种平台与内容形态之间不支持派生", map[string]string{"target_account_id": "这两种平台与内容形态之间不支持派生"})
+	}
+	targetFormat := allowed[0]
+	if in.TargetContentFormat != nil && strings.TrimSpace(*in.TargetContentFormat) != "" {
+		requested := strings.TrimSpace(*in.TargetContentFormat)
+		found := false
+		for _, candidate := range allowed {
+			if candidate == requested {
+				found = true
+				break
+			}
 		}
-		targetFormat = *in.TargetContentFormat
-	} else if in.TargetContentFormat != nil && *in.TargetContentFormat != dst.ContentFormat {
-		return validation("目标平台作品类型必须使用该账号当前默认类型")
+		if !found {
+			return validationFields("目标形态不在允许的派生目标中", map[string]string{"target_content_format": "目标形态不在允许的派生目标中"})
+		}
+		targetFormat = requested
+	}
+	if err := deriveAllowedForFormat(m.Account, dst, srcFormat, targetFormat); err != nil {
+		return err
 	}
 	dstForWork := *dst
 	dstForWork.ContentFormat = targetFormat
-	if err := deriveAllowedForFormat(m.Account, &dstForWork, srcFormat, targetFormat); err != nil {
-		return err
-	}
 	if srcFormat == "comic" {
-		return s.deriveComicWork(w, r, m, &dstForWork)
+		// D-232：传入原目标账号，保留 OPS_ACCOUNT_FORMAT_LOCK 总闸语义（Requested 已显式传 "comic"）。
+		return s.deriveComicWork(w, r, m, dst)
 	}
 	secs, err := s.loadSections(ctx, nil, m.ID)
 	if err != nil {
@@ -126,6 +148,8 @@ func (s *Server) deriveWork(w http.ResponseWriter, r *http.Request) error {
 	}
 	var viewpoint string
 	_ = s.db.QueryRow(ctx, `SELECT viewpoint FROM work WHERE id=$1`, m.ID).Scan(&viewpoint)
+	// D-232：保留 direction 对级文案，并在其后追加目标形态的 Def.AIBrief 结构约定。
+	brief := platformfmt.AIBrief(dst.Platform, targetFormat)
 	user := fmt.Sprintf(`## 源作品
 源平台：%s（%s）
 目标平台：%s（%s）
@@ -136,10 +160,13 @@ func (s *Server) deriveWork(w http.ResponseWriter, r *http.Request) error {
 ## 任务说明
  %s。规划目标作品的段落，并说明每个目标段落对应哪些源段落（source_section_ids 只能使用上面的 id）。%s%s。
 
+## 目标形态结构约定
+%s
+
 ## 输出格式
  只输出 JSON：{"title":"标题","sections":[{"source_section_ids":["id"],"key_point":"本段要点"}],"topics":["话题"]}`,
-		platformNames[m.Account.Platform], srcFormat, platformNames[dst.Platform], targetFormat, m.Title, viewpoint, b.String(), direction, titleInstruction,
-		map[bool]string{true: "；并提供用户可核对的话题建议", false: ""}[dst.Platform == "xhs" || dst.Platform == "toutiao"])
+		platformfmt.PlatformLabel(m.Account.Platform), srcFormat, platformfmt.PlatformLabel(dst.Platform), targetFormat, m.Title, viewpoint, b.String(), direction, titleInstruction,
+		map[bool]string{true: "；并提供用户可核对的话题建议", false: ""}[dst.Platform == "xhs" || dst.Platform == "toutiao"], brief)
 	var plan struct {
 		Title    string `json:"title"`
 		Sections []struct {
@@ -175,7 +202,8 @@ func (s *Server) deriveWork(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 		// NW-E1：派生作品复用统一创建路径，确保账号门禁、默认设置与来源审计一致。
-		newID, err = s.insertWorkTx(ctx, tx, &dstForWork, sourceTopic, plan.Title, targetFormat, "", "", "derive")
+		// D-232：Requested=targetFormat、SourceFormat=""、tpl=nil；传入原目标账号以保留回滚锁语义。
+		newID, err = s.insertWorkTx(ctx, tx, dst, sourceTopic, plan.Title, targetFormat, "", "", "derive", nil)
 		if err != nil {
 			return err
 		}
@@ -274,7 +302,7 @@ func (s *Server) rewriteSection(w http.ResponseWriter, r *http.Request) error {
 按目标账号的定位和风格，把上面的源段落改写为目标平台的一段内容。只保留源段落中的事实，不新增事实。
 
 ## 输出格式
-%s。直接输出正文。`, platformNames[srcPlatform], platformNames[m.Account.Platform], sec.KeyPoint, nz(b.String(), "（源段落已删除）\n"), format)
+%s。直接输出正文。`, platformfmt.PlatformLabel(srcPlatform), platformfmt.PlatformLabel(m.Account.Platform), sec.KeyPoint, nz(b.String(), "（源段落已删除）\n"), format)
 	return s.streamAIJob(w, r, aiTask{Type: "section_rewrite", Account: m.Account, WorkID: &m.ID, User: user, Refs: map[string]any{"section_id": sec.ID}},
 		jobMeta{SectionID: &sec.ID, Label: "改写「" + truncate(nz(sec.Heading, sec.KeyPoint), 16) + "」", Link: "/works/" + m.ID.String() + "/derive"},
 		func(text string, res *aiResult) (any, error) {

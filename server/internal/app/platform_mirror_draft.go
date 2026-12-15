@@ -8,6 +8,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 func (s *Server) createDraftFromPlatformMirror(w http.ResponseWriter, r *http.Request) error {
@@ -95,11 +97,19 @@ func (s *Server) createDraftFromPlatformMirror(w http.ResponseWriter, r *http.Re
 		default:
 			return apiErr(http.StatusUnprocessableEntity, "platform_content_not_convertible", "该平台作品体裁不支持无损创建本地草稿")
 		}
-		resolvedFormat, formatErr := resolveCreationFormat(account, format, "")
+		// D-232：映射规则与前端 platform-works.tsx 保持一致，不走 insertWorkTx，手工写 format_family。
+		resolvedFormat, resolvedFamily, formatErr := resolveCreationFormat(creationFormatInput{
+			Account:      account,
+			Requested:    format,
+			SourceFormat: "",
+		})
 		if formatErr != nil {
-			return apiErr(http.StatusUnprocessableEntity, "platform_content_not_convertible", "当前账号类型不支持该平台作品体裁")
+			return apiErr(http.StatusUnprocessableEntity, "platform_content_not_convertible", "当前账号不支持该平台作品体裁")
 		}
 		format = resolvedFormat
+		if resolvedFamily == "" {
+			resolvedFamily, _ = platformfmt.Family(account.Platform, format)
+		}
 		var workTheme string
 		if profile.DefaultTheme != "" {
 			workTheme = profile.DefaultTheme
@@ -107,9 +117,9 @@ func (s *Server) createDraftFromPlatformMirror(w http.ResponseWriter, r *http.Re
 			workTheme = "ink"
 		}
 		if err := tx.QueryRow(r.Context(), `INSERT INTO work
-			(account_id,content_format,title,theme,wechat_fields,platform_source_mirror_id,
+			(account_id,content_format,format_family,title,theme,wechat_fields,platform_source_mirror_id,
 			 platform_source_content_revision,platform_source_mirror_revision)
-			VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, account.ID, format,
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`, account.ID, format, resolvedFamily,
 			truncateRunes(strings.TrimSpace(title), 64), workTheme, wechatFields, mirrorID, contentRevision, mirrorRevision).Scan(&workID); err != nil {
 			return err
 		}

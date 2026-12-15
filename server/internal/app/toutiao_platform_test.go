@@ -15,6 +15,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 	"ops/internal/secure"
 )
 
@@ -42,53 +44,101 @@ func TestToutiaoAccountSupportsArticleAndMicroPostWithoutCredentials(t *testing.
 	}
 }
 
+// D-232：派生矩阵改由 platformfmt 注册表 DeriveTargets 派生；本用例保留原 8 条规则的等价断言，
+// 并验证目标形态只来自允许列表、缺省取第一个允许目标、非法目标在调用模型前被拒绝。
 func TestToutiaoDerivationMatrixIsExplicitAndRequiresSelectedTargetShape(t *testing.T) {
+	// 原 deriveMatrix 的 8 条规则按源 platform:format 归并后的等价目标集合。
+	wantRules := map[string][]string{
+		"wechat_mp:long_article": {"xhs:image_note", "toutiao:long_article", "toutiao:micro_post"},
+		"xhs:image_note":         {"wechat_mp:long_article", "toutiao:long_article", "toutiao:micro_post"},
+		"wechat_mp:comic":        {"xhs:comic"},
+		"xhs:comic":              {"wechat_mp:comic"},
+		"toutiao:long_article":   {"wechat_mp:long_article", "xhs:image_note"},
+	}
+	for _, platform := range []string{"wechat_mp", "xhs", "toutiao"} {
+		for _, def := range platformfmt.Formats(platform, false) {
+			key := platform + ":" + def.Key
+			got := platformfmt.DeriveTargets(platform, def.Key)
+			want, hasRule := wantRules[key]
+			if !hasRule {
+				if len(got) != 0 {
+					t.Fatalf("DeriveTargets(%s) = %v, want no derive targets", key, got)
+				}
+				continue
+			}
+			if len(got) != len(want) {
+				t.Fatalf("DeriveTargets(%s) = %v, want %v", key, got, want)
+			}
+			seen := map[string]bool{}
+			for _, target := range got {
+				seen[target] = true
+			}
+			for _, target := range want {
+				if !seen[target] {
+					t.Fatalf("DeriveTargets(%s) = %v, missing %s", key, got, target)
+				}
+			}
+		}
+	}
+
+	wechat := Account{Platform: "wechat_mp"}
+	xhs := Account{Platform: "xhs"}
+	toutiao := Account{Platform: "toutiao"}
+	unknown := Account{Platform: "unregistered_platform"}
 	cases := []struct {
-		name   string
-		source Account
-		format string
-		target Account
-		want   bool
+		name         string
+		source       Account
+		format       string
+		target       Account
+		targetFormat string
+		want         bool
 	}{
-		{"wechat_article_to_tt_article", Account{Platform: "wechat_mp"}, "long_article", Account{Platform: "toutiao"}, true},
-		{"wechat_article_to_tt_micro", Account{Platform: "wechat_mp"}, "long_article", Account{Platform: "toutiao"}, true},
-		{"xhs_note_to_tt_article", Account{Platform: "xhs"}, "image_note", Account{Platform: "toutiao"}, true},
-		{"xhs_note_to_tt_micro", Account{Platform: "xhs"}, "image_note", Account{Platform: "toutiao"}, true},
-		{"tt_article_to_wechat", Account{Platform: "toutiao"}, "long_article", Account{Platform: "wechat_mp", ContentFormat: "long_article"}, true},
-		{"tt_article_to_xhs", Account{Platform: "toutiao"}, "long_article", Account{Platform: "xhs", ContentFormat: "image_note"}, true},
-		{"tt_micro_to_xhs_rejected", Account{Platform: "toutiao"}, "micro_post", Account{Platform: "xhs", ContentFormat: "image_note"}, false},
-		{"tt_same_platform_rejected", Account{Platform: "toutiao"}, "long_article", Account{Platform: "toutiao"}, false},
-		{"unsupported_source_rejected", Account{Platform: "wechat_mp"}, "qa_article", Account{Platform: "toutiao"}, false},
-		{"unknown_platform_rejected", Account{Platform: "unregistered_platform"}, "long_article", Account{Platform: "toutiao"}, false},
+		{"wechat_article_to_tt_article", wechat, "long_article", toutiao, "long_article", true},
+		{"wechat_article_to_tt_micro", wechat, "long_article", toutiao, "micro_post", true},
+		{"xhs_note_to_tt_article", xhs, "image_note", toutiao, "long_article", true},
+		{"xhs_note_to_tt_micro", xhs, "image_note", toutiao, "micro_post", true},
+		{"tt_article_to_wechat", toutiao, "long_article", wechat, "long_article", true},
+		{"tt_article_to_xhs", toutiao, "long_article", xhs, "image_note", true},
+		{"wechat_comic_to_xhs", wechat, "comic", xhs, "comic", true},
+		{"xhs_comic_to_wechat", xhs, "comic", wechat, "comic", true},
+		{"tt_micro_to_xhs_rejected", toutiao, "micro_post", xhs, "image_note", false},
+		{"tt_same_platform_rejected", toutiao, "long_article", toutiao, "long_article", false},
+		{"unsupported_source_rejected", wechat, "qa_article", toutiao, "long_article", false},
+		{"target_not_in_allowed_rejected", wechat, "long_article", toutiao, "comic", false},
+		{"unknown_platform_rejected", unknown, "long_article", toutiao, "long_article", false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			format := tc.target.ContentFormat
-			if tc.target.Platform == "toutiao" {
-				format = "long_article"
-			}
-			err := deriveAllowedForFormat(&tc.source, &tc.target, tc.format, format)
+			err := deriveAllowedForFormat(&tc.source, &tc.target, tc.format, tc.targetFormat)
 			if (err == nil) != tc.want {
-				t.Fatalf("deriveAllowedForFormat(%s/%s -> %s/%s) error=%v, want allowed=%t", tc.source.Platform, tc.format, tc.target.Platform, format, err, tc.want)
-			}
-			if tc.target.Platform == "toutiao" && tc.want {
-				if err := deriveAllowedForFormat(&tc.source, &tc.target, tc.format, "micro_post"); err != nil {
-					t.Fatalf("documented Toutiao micro-post target rejected: %v", err)
-				}
+				t.Fatalf("deriveAllowedForFormat(%s/%s -> %s/%s) error=%v, want allowed=%t", tc.source.Platform, tc.format, tc.target.Platform, tc.targetFormat, err, tc.want)
 			}
 		})
 	}
 
 	var source Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "wechat_mp", "name": "派生入口来源", "content_format": "long_article"}, &source)
-	var work Work
-	env.mustJSON(t, "POST", "/api/v1/accounts/"+source.ID.String()+"/works", map[string]string{"title": "长文来源"}, &work)
+	work := env.readyWork(t, source, "先说明理由，再给出可执行步骤。")
 	var target Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "toutiao", "name": "派生入口目标", "content_format": "long_article"}, &target)
 	env.llm.ResetRequests()
-	env.expectErr(t, "POST", "/api/v1/works/"+work.ID.String()+"/derive", map[string]string{"target_account_id": target.ID.String()}, "validation_failed")
+	env.expectErr(t, "POST", "/api/v1/works/"+work.ID.String()+"/derive", map[string]string{
+		"target_account_id": target.ID.String(), "target_content_format": "image_note",
+	}, "validation_failed")
 	if len(env.llm.Requests()) != 0 {
-		t.Fatalf("missing target shape reached the model: %v", env.llm.Requests())
+		t.Fatalf("invalid target shape reached the model: %v", env.llm.Requests())
+	}
+	// 缺省 target_content_format 时取允许目标中第一个（DeriveTargets 中 toutiao 的首项 long_article）。
+	var derived Work
+	env.mustJSON(t, "POST", "/api/v1/works/"+work.ID.String()+"/derive", map[string]string{
+		"target_account_id": target.ID.String(),
+	}, &derived)
+	if derived.ContentFormat != "long_article" {
+		t.Fatalf("default derive target format = %s, want long_article", derived.ContentFormat)
+	}
+	var family string
+	if err := env.srv.db.QueryRow(context.Background(), `SELECT format_family FROM work WHERE id=$1`, derived.ID).Scan(&family); err != nil || family != "article" {
+		t.Fatalf("derived work format_family = %q err=%v, want article", family, err)
 	}
 }
 

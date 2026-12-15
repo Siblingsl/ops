@@ -9,6 +9,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
 
 // D-048 图文卡片（card_post）：卡片 = 作品段落（卡片标题与正文）+ 逐卡 AI 配图。
@@ -83,7 +85,9 @@ func (s *Server) generateCardImage(w http.ResponseWriter, r *http.Request) error
 	if err := m.editable(); err != nil {
 		return err
 	}
-	if m.ContentFormat != "card_post" {
+	// D-232：卡片分派按注册表 Workflow == card，不依赖账号默认形态。
+	def, defOK := platformfmt.Def(m.Account.Platform, m.ContentFormat)
+	if !defOK || def.Workflow != platformfmt.WorkflowCard {
 		return validation("只有图文卡片作品可以生成卡片图")
 	}
 	sectionID, err := pathID(r, "sectionId")

@@ -8,8 +8,9 @@ import (
 	"testing"
 )
 
-// D-048 复现：账号历史上被切成图文（直改库模拟遗留数据）后，旧漫画作品必须仍按
-// 自身快照执行分镜、逐格文案与打包；新作品按锁定后的账号类型创建。
+// D-048 / D-232：账号历史上被切成图文（直改库模拟遗留数据）后，旧漫画作品必须仍按
+// 自身快照执行分镜、逐格文案与打包；新作品按默认形态回退链创建（image_note）；
+// 在 xhs 平台显式以 comic 开写仍然合法（平台能力不受默认形态限制）。
 func TestD048HistoricalWorkSnapshot(t *testing.T) {
 	_ = env.accounts(t)
 	var comic Account
@@ -63,10 +64,31 @@ func TestD048HistoricalWorkSnapshot(t *testing.T) {
 		t.Fatalf("pack should contain only the two panel images, got %d files", len(zr.File))
 	}
 
-	// 切换后的账号只按锁定类型新建作品。
+	// 历史漫画作品保留创建时快照（content_format 与 format_family）。
+	var wkFamily string
+	if e := env.srv.db.QueryRow(context.Background(), `SELECT format_family FROM work WHERE id=$1`, wk.ID).Scan(&wkFamily); e != nil || wkFamily != "comic" {
+		t.Fatalf("historical work format_family = %q err=%v, want comic", wkFamily, e)
+	}
+
+	// D-232：切换后的账号默认形态为 image_note，未指定形态的新作品走默认回退链。
 	var wk2 Work
 	env.mustJSON(t, "POST", ap+"/works", map[string]string{"title": "切换后新作"}, &wk2)
 	if wk2.ContentFormat != "image_note" {
 		t.Fatalf("new work format: %s", wk2.ContentFormat)
+	}
+	var wk2Family string
+	if e := env.srv.db.QueryRow(context.Background(), `SELECT format_family FROM work WHERE id=$1`, wk2.ID).Scan(&wk2Family); e != nil || wk2Family != "note" {
+		t.Fatalf("new default work format_family = %q err=%v, want note", wk2Family, e)
+	}
+
+	// D-232：xhs 平台支持 comic，默认形态为 image_note 时仍可显式开写漫画。
+	var wk3 Work
+	env.mustJSON(t, "POST", ap+"/works", map[string]string{"title": "显式漫画新作", "content_format": "comic"}, &wk3)
+	if wk3.ContentFormat != "comic" {
+		t.Fatalf("explicit comic work format: %s", wk3.ContentFormat)
+	}
+	var wk3Family string
+	if e := env.srv.db.QueryRow(context.Background(), `SELECT format_family FROM work WHERE id=$1`, wk3.ID).Scan(&wk3Family); e != nil || wk3Family != "comic" {
+		t.Fatalf("explicit comic work format_family = %q err=%v, want comic", wk3Family, e)
 	}
 }

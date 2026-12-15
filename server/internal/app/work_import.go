@@ -7,15 +7,29 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/platformfmt"
 )
+
+// importFormatForPlatform 返回平台声明可导入（Def.Import）的 available 形态；无则返回空串。
+// D-232：旧文导入按平台能力放行，不再要求账号默认形态等于导入形态。
+func importFormatForPlatform(platform string) string {
+	for _, def := range platformfmt.Formats(platform, false) {
+		if def.Import {
+			return def.Key
+		}
+	}
+	return ""
+}
 
 func (s *Server) importPastedWork(w http.ResponseWriter, r *http.Request) error {
 	a, err := s.accountFromPath(r)
 	if err != nil {
 		return err
 	}
-	if a.Platform != "wechat_mp" || a.ContentFormat != "long_article" {
-		return validation("旧文导入仅支持公众号长图文账号")
+	importFormat := importFormatForPlatform(a.Platform)
+	if importFormat == "" {
+		return validation("该平台不支持旧文导入")
 	}
 	if a.Status != "active" {
 		return stateInvalid("账号已停用，不能导入作品")
@@ -63,7 +77,8 @@ func (s *Server) importPastedWork(w http.ResponseWriter, r *http.Request) error 
 	var id uuid.UUID
 	err = s.withTx(r.Context(), func(tx pgx.Tx) error {
 		// NW-E1：导入也走 insertWorkTx，统一停用账号校验、默认主题与创建审计。
-		created, err := s.insertWorkTx(r.Context(), tx, a, nil, in.Title, "long_article", "long_article", "", "import")
+		// D-232：固定导入形态，Requested 与 SourceFormat 同为平台 Import 形态，不受账号默认形态限制。
+		created, err := s.insertWorkTx(r.Context(), tx, a, nil, in.Title, importFormat, importFormat, "", "import", nil)
 		if err != nil {
 			return err
 		}
