@@ -36,7 +36,7 @@ export function FormOrchestrationDialog({
       <div className="space-y-3" data-testid="form-orchestration">
         <Notice>
           当前作品：{platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}。
-          选错账号不会自动改账号类型；漫画/卡片仍走专用编辑器。
+          选错账号不会自动改账号默认形态；漫画/卡片仍走专用编辑器。
         </Notice>
         <button type="button" data-testid="form-orch-cards" disabled={!cardsOk} onClick={openCards}
           className="flex w-full cursor-pointer items-start gap-3 rounded-xl border border-mist-200 p-3 text-left transition hover:border-ink-300 hover:bg-ink-50/40 disabled:cursor-not-allowed disabled:opacity-55">

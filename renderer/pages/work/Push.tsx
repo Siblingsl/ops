@@ -17,6 +17,7 @@ import { HTML_BYTE_LIMIT, HTML_CHAR_LIMIT } from '@/lib/render'
 import type { CredState, CropBox, WechatDefaults, Work } from '@/lib/types'
 import { useWechatHtml } from '@/lib/wechat-html'
 import { useWork, WorkHeaderAction } from './WorkLayout'
+import { formatDef } from '../../../shared/platform-registry'
 
 /*
  * W05 · 公众号发布
@@ -298,9 +299,11 @@ export default function Push() {
   const canWrite = useCanWrite()
   const { data: me } = useMe()
   const canManage = me?.role === 'owner' || me?.role === 'editor'
-  // D-048：图文卡片与漫画一样写入图片消息草稿。
-  const comic = work.content_format === 'comic' || work.content_format === 'card_post'
-  const pv = useQuery({ queryKey: ['push-preview', work.id, work.status, work.revision], queryFn: () => get<PushPreview>(`/works/${work.id}/wechat/push-preview`), enabled: work.platform === 'wechat_mp' && canWrite })
+  const def = formatDef(work.platform, work.content_format)
+  // D-048 / D-232：图文卡片与漫画一样写入图片消息草稿；是否写公众号草稿按发布通道判定。
+  const comic = def?.editor === 'comic' || def?.editor === 'card'
+  const wechatDraft = def ? (def.publish_channel === 'wechat_news_draft' || def.publish_channel === 'wechat_newspic_draft') : work.platform === 'wechat_mp'
+  const pv = useQuery({ queryKey: ['push-preview', work.id, work.status, work.revision], queryFn: () => get<PushPreview>(`/works/${work.id}/wechat/push-preview`), enabled: wechatDraft && canWrite })
   const { html, chars, bytes } = useWechatHtml(work)
   const htmlTooLarge = !comic && (chars >= HTML_CHAR_LIMIT || bytes >= HTML_BYTE_LIMIT)
   const [fields, setFields] = useState<WechatDefaults | null>(null)
@@ -312,8 +315,8 @@ export default function Push() {
   const [syncingDraft, setSyncingDraft] = useState(false)
   const [todos, setTodos] = useState<boolean[]>(backendTodos.map(() => false))
 
-  // 小红书作品没有公众号草稿接口：直接给出说明和出口，避免把 422 渲染成「加载失败」。
-  if (work.platform !== 'wechat_mp') {
+  // 小红书等无草稿接口的发布通道：直接给出说明和出口，避免把 422 渲染成「加载失败」。
+  if (!wechatDraft) {
     return (
       <PushPage>
         <WorkHeaderAction><Button size="sm" variant="primary" onClick={() => nav(`/works/${work.id}/pack`)}>去发布包</Button></WorkHeaderAction>

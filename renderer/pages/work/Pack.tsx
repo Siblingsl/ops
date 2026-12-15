@@ -15,6 +15,7 @@ import type { Work } from '@/lib/types'
 import { useMe } from '@/lib/session'
 import { useWork, WorkHeaderAction } from './WorkLayout'
 import { ToutiaoPack } from './ToutiaoPack'
+import { formatDef } from '../../../shared/platform-registry'
 
 const PK_CSS = `
 .pk-page { max-width: 1240px; margin: 0 auto; padding: 2px 0 30px; color: var(--ops-text); }
@@ -265,10 +266,11 @@ export default function Pack() {
     <XhsCardMaker workId={work.id} pages={pages} open={cards} onClose={() => setCards(false)} onAdded={() => void refresh()}
       warn={work.status === 'packed' ? '加入新图片会修改作品内容，需要重新检查后再生成发布包。' : undefined} />
   )
-  if (work.platform === 'toutiao') return <ToutiaoPack work={work} setWork={setWork} refresh={refresh} />
+  const def = formatDef(work.platform, work.content_format)
+  if (def?.publish_channel === 'toutiao_pack') return <ToutiaoPack work={work} setWork={setWork} refresh={refresh} />
   const packed = work.status === 'packed' || work.status === 'published'
   const ready = work.status === 'ready'
-  const comic = work.content_format === 'comic'
+  const comic = def?.editor === 'comic'
   const body = comic
     ? work.panels.map((p) => [p.narration, p.dialogue].filter(Boolean).join('\n')).filter(Boolean).join('\n\n')
     : work.sections.map((s) => s.content_md.trim()).filter(Boolean).join('\n\n')

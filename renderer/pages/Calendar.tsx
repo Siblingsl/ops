@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, StatusBadge, Tabs, platformLabel, platformFormatLabel } from '@/components/ui'
+import { Button, Card, cn, FormatBadge, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, StatusBadge, Tabs, platformLabelOf, platformFormatLabel } from '@/components/ui'
 import { errorMessage, get, patch } from '@/lib/api'
 import { useAccounts, useCanWrite, useCurrentAccount, useMe } from '@/lib/session'
 import type { CalendarItem, TopicPage, WorkListItem, WorkStatus } from '@/lib/types'
@@ -257,7 +257,7 @@ export default function CalendarPage() {
                           ? nextWorkAction(it)
                           : { to: `/a/${it.account_id}/topics?focus=${it.id}`, label: '查看选题' }
                         const phase = phaseOf(it)
-                        const itemTitle = `${platformLabel[it.platform]} · ${it.content_format ? platformFormatLabel(it.platform,it.content_format) : '选题'} · ${it.account_name} · ${it.title || '未命名'}${it.date_kind === 'published' ? '（已发布）' : '（计划）'} · 下一步：${action.label}`
+                        const itemTitle = `${platformLabelOf(it.platform)} · ${it.content_format ? platformFormatLabel(it.platform,it.content_format) : '选题'} · ${it.account_name} · ${it.title || '未命名'}${it.date_kind === 'published' ? '（已发布）' : '（计划）'} · 下一步：${action.label}`
                         return <div key={it.kind + it.id} className="calendar-event-row flex min-w-0 items-center gap-0.5">
                           <Link to={action.to} draggable={canWrite && it.date_kind === 'planned'} onDragStart={dragStart(it.kind, it.id)}
                             title={itemTitle} aria-label={`${it.title || '未命名'}；下一步：${action.label}`}
@@ -268,7 +268,8 @@ export default function CalendarPage() {
                             <span className="calendar-event-title flex min-w-0 items-center gap-1">
                               {scope === 'all' && <span className="calendar-platform"><PlatformMark platform={it.platform} size="sm" /></span>}
                               {it.kind === 'topic' && <Lightbulb className="calendar-topic-icon size-3 shrink-0" />}
-                              <span className={cn('title-text', view === 'week' ? 'min-w-0 line-clamp-2' : 'min-w-0 truncate')}>{it.platform === 'toutiao' && it.content_format ? `今日头条 · ${platformFormatLabel(it.platform,it.content_format)} · ` : ''}{it.title || '未命名'}</span>
+                              {it.content_format && <span className="shrink-0"><FormatBadge platform={it.platform} format={it.content_format} /></span>}
+                              <span className={cn('title-text', view === 'week' ? 'min-w-0 line-clamp-2' : 'min-w-0 truncate')}>{it.title || '未命名'}</span>
                             </span>
                             <span className="calendar-event-next truncate pl-1 text-[10px] opacity-75">下一步：{action.label}</span>
                           </Link>

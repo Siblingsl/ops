@@ -5,6 +5,7 @@ import { Button } from './ui'
 import { errorMessage as readError, get, rawRequest } from '@/lib/api'
 import { copyText } from '@/lib/format'
 import { hasDesktopBridgeMethod, openXhsManualImageFolder } from '@/lib/platform-bridge'
+import { formatDef } from '../../shared/platform-registry'
 
 // OPT-U03（docs/43 §4）：小红书填草稿失败「一键人工接管兜底包」。
 // 只提供「复制标题 / 复制正文（含内联 #话题）/ 打开有序图片文件夹」三件事；
@@ -95,6 +96,7 @@ type XhsWorkLike = {
   title?: string
   tags?: string[]
   topics?: string[]
+  platform?: string
   content_format?: string
   cover_asset_id?: string | null
   sections?: Array<{ content_md?: string }>
@@ -111,7 +113,7 @@ export type XhsManualFallbackData = {
 
 function workBody(work: XhsWorkLike | null | undefined): string {
   if (!work) return ''
-  if (work.content_format === 'comic') {
+  if (formatDef(work.platform ?? 'xhs', work.content_format ?? '')?.editor === 'comic') {
     return (work.panels ?? [])
       .map((panel) => [panel.narration, panel.dialogue].filter(Boolean).join('\n').trim())
       .filter(Boolean)

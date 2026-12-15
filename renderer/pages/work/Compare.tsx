@@ -7,7 +7,8 @@ import { toast } from 'sonner'
 import { confirm, Dialog } from '@/components/dialog'
 import { RefsNote } from '@/components/refs'
 import { type EditorHandle, PlainEditor, RichEditor } from '@/components/section-editor'
-import { Button, cn, platformFormatLabel, platformLabel } from '@/components/ui'
+import { Button, cn, FormatBadge, platformFormatLabel, platformLabelOf } from '@/components/ui'
+import { formatDef } from '../../../shared/platform-registry'
 import { aiError } from '@/lib/ai-error'
 import { ApiError, errorMessage, get, patch, post, stream } from '@/lib/api'
 import { assetHtml } from '@/lib/api-base'
@@ -310,7 +311,7 @@ export default function Compare() {
   const [liveBodies, setLiveBodies] = useState<Record<string, string>>({})
   const [diffOpen, setDiffOpen] = useState(false)
   const src = useQuery({ queryKey: ['work', work.source?.id], queryFn: () => get<Work>(`/works/${work.source!.id}`), enabled: !!work.source && !work.source.deleted, retry: false })
-  const diff = useQuery({ queryKey: ['source-diff', work.id], queryFn: () => get<SourceDiffItem[]>(`/works/${work.id}/source-diff`), enabled: !!work.source && !work.source.deleted && work.content_format !== 'comic', retry: false })
+  const diff = useQuery({ queryKey: ['source-diff', work.id], queryFn: () => get<SourceDiffItem[]>(`/works/${work.id}/source-diff`), enabled: !!work.source && !work.source.deleted && formatDef(work.platform, work.content_format)?.editor !== 'comic', retry: false })
   const diffBy = new Map((diff.data ?? []).map((d) => [d.section_id, d]))
   const [topics, setTopics] = useState(work.topics.map((t) => '#' + t).join(' '))
   const [title, setTitle] = useState(work.title)
@@ -336,7 +337,7 @@ export default function Compare() {
         actions={<><Button size="sm" variant="primary" onClick={() => nav(`/works/${work.id}`)}>返回创作</Button><Button size="sm" variant="secondary" onClick={() => nav(`/a/${work.account_id}/works`)}>去作品列表</Button></>} />
     </div>
   )
-  if (work.content_format === 'comic') return (
+  if (formatDef(work.platform, work.content_format)?.editor === 'comic') return (
     <div className="cmp-page" data-testid="cmp-page">
       <EmptyStateCard testId="cmp-comic" icon={<LayoutPanelLeft className="size-5" />} title="漫画派生作品不使用段落对照"
         desc="漫画在漫画编辑器中核对旁白、对白与分镜；源稿更新时回到漫画编辑器处理，不在这里逐段改写。"
@@ -371,7 +372,7 @@ export default function Compare() {
   const activeSrc = new Set(work.sections.find((s) => s.id === active)?.source_section_ids ?? [])
   const xhs = work.platform === 'xhs'
   const toutiao = work.platform === 'toutiao'
-  const internalName = toutiao && work.content_format === 'micro_post'
+  const internalName = formatDef(work.platform, work.content_format)?.workflow === 'dynamic'
   const titleLabel = internalName ? '发布标题 · 微头条' : toutiao ? '发布标题' : '标题'
   const titleLimit = xhs ? 20 : toutiao ? 0 : 32
   const titleCount = titleLimit ? `${runeLen(title)} / ${titleLimit}` : `${runeLen(title)} 字`
@@ -385,7 +386,7 @@ export default function Compare() {
   const syncTone = changedCount || sourceUpdated ? 'warn' : 'green'
   const sourceTitle = sourceMissing ? '源作品已删除' : srcWork?.title || sourceRef.title || '未命名源稿'
   const sourceAccount = srcWork?.account_name || sourceRef.account_name || '源账号不可读取'
-  const sourceFormat = srcWork ? `${platformLabel[srcWork.platform]} · ${platformFormatLabel(srcWork.platform, srcWork.content_format)}` : platformLabel[sourceRef.platform]
+  const sourceFormat = srcWork ? `${platformLabelOf(srcWork.platform)} · ${platformFormatLabel(srcWork.platform, srcWork.content_format)}` : platformLabelOf(sourceRef.platform)
   const sourceRevision = srcWork ? `源稿第 ${srcWork.revision} 版` : '源稿不可读取'
   const sourceSections = srcWork?.sections.length ?? work.sections.length
   latestWork.current = work
@@ -488,7 +489,7 @@ export default function Compare() {
           </div>
           {internalName && <div className="cmp-internal"><Info className="size-3" /> 内部名称：{work.title || '未命名作品'} · 只用于识别作品，不写入微头条正文</div>}
           {toutiao && !internalName && <div className="cmp-internal"><Info className="size-3" /> 发布标题上限待真实账号实测（V-025）；内部名称不进入正文</div>}
-          <div className="cmp-src-meta"><span>{work.account_name} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</span><span>第 {work.revision} 版</span><span>{work.sections.length} 段</span></div>
+          <div className="cmp-src-meta"><span>{work.account_name} · {platformLabelOf(work.platform)} · <FormatBadge platform={work.platform} format={work.content_format} /></span><span>第 {work.revision} 版</span><span>{work.sections.length} 段</span></div>
           <div className="cmp-side-foot">
             <span className={cn('cmp-chip', syncTone)}>{syncText}</span>
             {changedCount > 0 && <button type="button" className="cmp-link" onClick={() => setDiffOpen((value) => !value)}>{diffOpen ? '收起差异' : '查看差异'}</button>}

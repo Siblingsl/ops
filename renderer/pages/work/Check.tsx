@@ -7,7 +7,8 @@ import { toast } from 'sonner'
 import { sendFeedback } from '@/components/refs'
 import { Dialog } from '@/components/dialog'
 import { aiError } from '@/lib/ai-error'
-import { Badge, Button, Card, cn, HumanGate, Notice, PageLoading, platformLabel, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, HumanGate, Notice, PageLoading, platformFormatLabel, platformLabelOf, Textarea } from '@/components/ui'
+import { formatDef } from '../../../shared/platform-registry'
 import { ApiError, errorMessage, get, patch, post } from '@/lib/api'
 import { assetHtml } from '@/lib/api-base'
 import { htmlStats, renderWechat } from '@/lib/render'
@@ -675,7 +676,7 @@ export default function Check() {
   // CK-06：只有检查中、且还能写的人才需要「退出检查」；审阅中应走退回。
   const canExitCheck = work.status === 'checking' && editable
   const wx = work.platform === 'wechat_mp'
-  const comic = work.content_format === 'comic'
+  const comic = formatDef(work.platform, work.content_format)?.editor === 'comic'
   // OPT-U02 / Q-14：桌面形态的 .desktop-work-layout 是固定高度 + overflow: clip，
   // 检查页正文必须自己成为滚动出口（与 pack/preview/push 的 desktop-work-tab-outlet 一致），
   // 否则整页被裁在 820px，右列深处的勾选项永远不可能进入视口。
@@ -712,7 +713,7 @@ export default function Check() {
           <div className="ck-head-title">
             <div className="ck-kicker">发布前检查 · CHECK</div>
             <h1>发布前检查</h1>
-            <p className="ck-target">目标：{platformLabel[work.platform]} · {work.account_name}</p>
+            <p className="ck-target">目标：{platformLabelOf(work.platform)} · {work.account_name}</p>
           </div>
           <Link to={`/works/${work.id}`} className="ck-back">
             <ArrowLeft className="size-3.5" />返回创作
@@ -778,7 +779,7 @@ export default function Check() {
       {run && (
         <div className="ck-grid grid items-start gap-6 lg:grid-cols-[1fr_420px]">
           <Card className="ck-doc min-w-0">
-            <div className="ck-doc-kicker">{platformLabel[work.platform]} · {comic ? '漫画图片消息' : '长图文'} · 第 {work.revision} 版</div>
+            <div className="ck-doc-kicker">{platformLabelOf(work.platform)} · {platformFormatLabel(work.platform, work.content_format)} · 第 {work.revision} 版</div>
             <h2>{work.title || '（未填写标题）'}</h2>
             {work.summary && <p className="ck-summary">{work.summary}</p>}
             <div className="ck-sections">

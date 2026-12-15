@@ -14,6 +14,7 @@ import { scoreTitleRules, type TitleRuleResult } from './editor-title-diagnosis'
 import { TagSuggest } from './editor-tools'
 import { WorkConflictDialog } from './section-save-dialogs'
 import { useRegisterFlush, type WorkSaveCoordinator } from './work-save'
+import { formatDef } from '../../../shared/platform-registry'
 
 interface TitleCand { text: string; style: string; chars: number; over_limit: boolean; features: string[]; strong_hits: string[]; call?: string; idx?: number }
 interface TitleResp { titles: TitleCand[]; refs: AIRefs; ai_call_id: string; max_chars: number; strong_features: string[] }
@@ -52,7 +53,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
   const [conflict, setConflict] = useState<{ server: Work; body: Record<string, unknown> } | null>(null)
   const wx = work.platform === 'wechat_mp'
   const toutiao = work.platform === 'toutiao'
-  const internalName = toutiao && work.content_format === 'micro_post'
+  const internalName = formatDef(work.platform, work.content_format)?.workflow === 'dynamic'
   const titleMax = wx ? 32 : toutiao ? 0 : 20
   const [title, setTitle] = useState(work.title)
   const [summary, setSummary] = useState(work.summary)

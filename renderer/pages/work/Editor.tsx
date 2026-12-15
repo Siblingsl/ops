@@ -5,7 +5,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { confirm, Dialog, Drawer } from '@/components/dialog'
 import { InboxPanel } from '@/components/inbox-panel'
-import { Badge, Button, Card, cn, Field, HumanGate, Input, Notice, platformFormatLabel, platformLabel, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, Field, HumanGate, Input, Notice, platformFormatLabel, platformLabelOf, Textarea } from '@/components/ui'
+import { formatDef } from '../../../shared/platform-registry'
 import { aiError } from '@/lib/ai-error'
 import { ApiError, del, errorMessage, get, patch, post, put, rawRequest, stream } from '@/lib/api'
 import { runeLen } from '@/lib/format'
@@ -514,10 +515,11 @@ function OrganizeNotesCard({ work, setWork, readOnly, desktopPresentation = fals
 
 type WritingMode = 'quick' | 'structured'
 
-/** OPT-U02：小红书与短图文（微头条 / 简报）默认快写；公众号长图文默认结构化深写。只影响空稿首屏引导。 */
+/** OPT-U02（D-232）：非深写编辑器（小红书 / 微头条 / 简报等）默认快写；公众号长图文默认结构化深写。只影响空稿首屏引导。 */
 function defaultWritingMode(work: Work): WritingMode {
-  if (work.platform === 'xhs') return 'quick'
-  return work.content_format === 'micro_post' || work.content_format === 'briefing' ? 'quick' : 'structured'
+  const d = formatDef(work.platform, work.content_format)
+  if (!d) return work.platform === 'xhs' ? 'quick' : 'structured'
+  return d.editor !== 'full' || work.content_format === 'briefing' ? 'quick' : 'structured'
 }
 
 /** OPT-U02：快写写入正文后仍没有观点时，用用户要点的首句兜底（清理空白、最多 120 字符）。 */
@@ -711,7 +713,7 @@ function CardPostEditor({ work, setWork, coordinator }: { work: Work; setWork: (
       <div className="desktop-editor-content">
         <article className="desktop-editor-paper desktop-card-editor-paper space-y-5">
           <div className="desktop-editor-document-meta">
-            <span className="desktop-paper-format">{platformLabel[work.platform]}·{platformFormatLabel(work.platform, work.content_format)}</span>
+            <span className="desktop-paper-format">{platformLabelOf(work.platform)}·{platformFormatLabel(work.platform, work.content_format)}</span>
             <span>{work.sections.length} 张卡片<span className="desktop-paper-sep">·</span>{totalChars} 字</span>
             {work.outline_confirmed_at && <Badge tone="green" className="desktop-paper-ai">H-03 已确认</Badge>}
           </div>
@@ -728,8 +730,9 @@ function CardPostEditor({ work, setWork, coordinator }: { work: Work; setWork: (
 export default function Editor() {
   const { work, setWork } = useWork()
   const saveCoordinator = useSaveCoordinator()
-  if (work.content_format === 'comic') return <ComicEditor />
-  if (work.content_format === 'card_post') return <WorkSaveProvider value={saveCoordinator}><CardPostEditor work={work} setWork={setWork} coordinator={saveCoordinator} /></WorkSaveProvider>
+  const editor = formatDef(work.platform, work.content_format)?.editor
+  if (editor === 'comic') return <ComicEditor />
+  if (editor === 'card') return <WorkSaveProvider value={saveCoordinator}><CardPostEditor work={work} setWork={setWork} coordinator={saveCoordinator} /></WorkSaveProvider>
   return <ArticleEditor key={work.id} coordinator={saveCoordinator} />
 }
 
@@ -975,7 +978,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
   const target = work.target_chars ?? 0
   const pendingAll = usePendingSections(work.sections)
   const toutiao = work.platform === 'toutiao'
-  const internalNameOnly = toutiao && work.content_format === 'micro_post'
+  const internalNameOnly = formatDef(work.platform, work.content_format)?.workflow === 'dynamic'
   // NW-B4：微头条不发布标题，内部名称不应成为第 4 步的完成条件。
   const titleDone = internalNameOnly || !!work.title.trim()
   const imagesDone = work.platform === 'wechat_mp' ? !!work.cover_asset_id : toutiao || work.assets.length > 0
@@ -1258,7 +1261,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           </div>
         )}
         {!focus && desktopPresentation && !isBlankStart && <div className="desktop-editor-document-meta">
-          <span className="desktop-paper-format">{platformLabel[work.platform]}·{platformFormatLabel(work.platform, work.content_format)}</span>
+          <span className="desktop-paper-format">{platformLabelOf(work.platform)}·{platformFormatLabel(work.platform, work.content_format)}</span>
           <span>第 {work.revision} 版<span className="desktop-paper-sep">·</span>约 {Math.max(1, Math.ceil(totalChars / 400))} 分钟阅读</span>
           {!readOnly && <Badge tone="green" className="desktop-paper-ai">AI 初稿 · 可编辑</Badge>}
         </div>}

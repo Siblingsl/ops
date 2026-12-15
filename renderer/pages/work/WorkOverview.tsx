@@ -1,8 +1,9 @@
 import { ArrowRight, Check, FileText, Image as ImageIcon, LayoutList, PenLine } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui'
+import { Button, platformFormatLabel } from '@/components/ui'
 import { assetUrl } from '@/lib/api-base'
 import { fmtTime } from '@/lib/format'
+import { formatDef } from '../../../shared/platform-registry'
 import { activeCreationStep, creationSteps } from './work-progress'
 import { useWork } from './WorkLayout'
 
@@ -27,15 +28,17 @@ function charCount(markdown: string) {
 export default function WorkOverview() {
   const { work } = useWork()
   const nav = useNavigate()
-  const internalNameOnly = work.platform === 'toutiao' && work.content_format === 'micro_post'
+  const def = formatDef(work.platform, work.content_format)
+  const internalNameOnly = def?.workflow === 'dynamic'
   const steps = creationSteps(work, internalNameOnly)
   const active = activeCreationStep(steps)
   const drafted = work.sections.filter((section) => section.content_md.trim()).length
   const chars = work.sections.reduce((sum, section) => sum + charCount(section.content_md), 0)
   const minutes = Math.max(1, Math.ceil(chars / 400))
-  const imageMsg = work.content_format === 'comic' || work.content_format === 'card_post'
+  const isComic = def?.editor === 'comic'
+  const imageMsg = isComic || def?.editor === 'card'
   const editingPath = `/works/${work.id}`
-  const formatKicker = work.platform === 'wechat_mp' ? '公众号长文' : work.platform === 'toutiao' ? '今日头条文章' : '小红书笔记'
+  const formatKicker = platformFormatLabel(work.platform, work.content_format)
 
   const scrollToSection = (sectionId: string) => {
     document.getElementById(`w00-doc-${sectionId}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
@@ -87,7 +90,7 @@ export default function WorkOverview() {
           </div>
         )}
 
-        {imageMsg && work.content_format === 'comic' ? (
+        {imageMsg && isComic ? (
           <div className="w00-overview-grid">
             {work.panels.length ? work.panels.map((panel, index) => (
               <div key={panel.id} className="w00-overview-card">

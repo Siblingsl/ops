@@ -7,7 +7,8 @@ import { toast } from 'sonner'
 import { DeriveDialog } from '@/components/derive'
 import { PublishManifestPanel } from '@/components/publish-manifest'
 import { confirm, Dialog, Drawer } from '@/components/dialog'
-import { Badge, Button, cn, Field, Input, MoreMenu, Notice, PageLoading, platformFormatLabel, platformLabel, PlatformMark, Select, StatusBadge, Switch } from '@/components/ui'
+import { Badge, Button, cn, Field, Input, MoreMenu, Notice, PageLoading, platformFormatLabel, platformLabelOf, PlatformMark, Select, StatusBadge, Switch } from '@/components/ui'
+import { formatDef } from '../../../shared/platform-registry'
 import { FormOrchestrationDialog } from './FormOrchestration'
 import { ApiError, del, errorMessage, get, patch, post } from '@/lib/api'
 import { apiBase } from '@/lib/api-base'
@@ -51,7 +52,7 @@ export function nextStepFor(status: Work['status'], wechat: boolean): { to: stri
 function markdownForWork(work: Work, origin: string) {
   const blocks = [`# ${work.title.trim() || '未命名作品'}`]
   if (work.platform === 'toutiao') {
-    blocks.push(`> ${platformLabel[work.platform]} · ${platformFormatLabel(work.platform, work.content_format)}${work.content_format === 'micro_post' ? '；系统存档，内部名称与段落标题不作为发布正文' : ''}`)
+    blocks.push(`> ${platformLabelOf(work.platform)} · ${platformFormatLabel(work.platform, work.content_format)}${formatDef(work.platform, work.content_format)?.workflow === 'dynamic' ? '；系统存档，内部名称与段落标题不作为发布正文' : ''}`)
   }
   for (const section of work.sections) {
     if (section.heading.trim()) blocks.push(`## ${section.heading.trim()}`)
@@ -333,8 +334,8 @@ function PlanPopover({ work, onSaved }: { work: Work; onSaved: (w: Work) => void
 function TemplateSwitch({ work, onSaved }: { work: Work; onSaved: (w: Work) => void }) {
   const canWrite = useCanWrite()
   const templates = useQuery({
-    queryKey: ['creation-templates', work.content_format],
-    queryFn: () => get<CreationTemplate[]>(`/creation-templates?content_format=${work.content_format}`),
+    queryKey: ['creation-templates', work.platform, work.content_format],
+    queryFn: () => get<CreationTemplate[]>(`/creation-templates?platform=${work.platform}&content_format=${work.content_format}`),
     staleTime: 60_000,
   })
   const list = templates.data ?? []
@@ -765,7 +766,8 @@ export default function WorkLayout() {
     }
   }
   const reached = (s: string) => order.indexOf(work.status) >= order.indexOf(s)
-  const comic = work.content_format === 'comic'
+  const formatInfo = formatDef(work.platform, work.content_format)
+  const comic = formatInfo?.editor === 'comic'
   const platformSourceChanged = !!platformSource.data && work.platform_source_content_revision != null
     && platformSource.data.content_revision > work.platform_source_content_revision
   const platformSourceLocalBody = work.sections.map((section) => section.content_md).filter(Boolean).join('\n\n')
@@ -773,9 +775,9 @@ export default function WorkLayout() {
     ? changedMiddle(platformSource.data.body_text, platformSourceLocalBody)
     : null
   // D-048：图文卡片与漫画同为图片消息流程，不提供对照改写与排版预览。
-  const imageMsg = comic || work.content_format === 'card_post'
+  const imageMsg = comic || formatInfo?.editor === 'card'
   // ED-05：流程条第一项的完成条件与编辑器左栏「创作步骤」同一判定，两套进度不矛盾。
-  const creationReady = contentReady(creationSteps(work, work.platform === 'toutiao' && work.content_format === 'micro_post'))
+  const creationReady = contentReady(creationSteps(work, formatInfo?.workflow === 'dynamic'))
   const overviewPath = location.pathname.endsWith('/overview')
   // W01 v1.4：编辑器页只保留「发布进度」条，发布分区面板属于 W00 概览/检查页；编辑器不再常驻占 218px。
   const editorPath = /^\/works\/[^/]+$/.test(location.pathname)
@@ -800,7 +802,7 @@ export default function WorkLayout() {
       } else toast.error(errorMessage(e))
     }
   }
-  const subtitle = `${work.account_name} · ${platformLabel[work.platform]} · ${platformFormatLabel(work.platform, work.content_format)}`
+  const subtitle = `${work.account_name} · ${platformLabelOf(work.platform)} · ${platformFormatLabel(work.platform, work.content_format)}`
   const revisionSubtitle = `第 ${work.revision} 版 · ${work.sections.length} 个段落 · 上次保存 ${fmtTime(work.updated_at)}`
   const titleControl = renaming ? (
     <input autoFocus value={titleDraft} maxLength={64} aria-label="作品标题"
@@ -885,7 +887,7 @@ export default function WorkLayout() {
                 <span className="w00-eyebrow-dot" />
                 <span className="truncate">{work.account_name}</span>
                 <span className="w00-eyebrow-sep">/</span>
-                <span className="w00-eyebrow-format truncate">{platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</span>
+                <span className="w00-eyebrow-format truncate">{platformLabelOf(work.platform)} · {platformFormatLabel(work.platform, work.content_format)}</span>
               </div>
               <div className="w00-title-row">
                 <div className="desktop-work-title w00-title">
@@ -997,7 +999,7 @@ export default function WorkLayout() {
           : <PublishManifestPanel work={work} />)}
         <div key={location.pathname} className={cn('min-h-0 flex-1 animate-fade-in', desktopPresentation && 'w00-outlet', desktopPresentation && location.pathname.endsWith('/overview') && 'w00-outlet-overview', desktopPresentation && ['pack', 'preview', 'push'].some((tab) => location.pathname.endsWith('/' + tab)) && 'desktop-work-tab-outlet')}>
           {/* 作品页没有可见 h1（标题在可编辑控件里），补一个只给读屏用的页面标题。 */}
-          <h1 className="sr-only">{work.title || '未命名作品'} · {platformLabel[work.platform]} · {platformFormatLabel(work.platform, work.content_format)}</h1>
+          <h1 className="sr-only">{work.title || '未命名作品'} · {platformLabelOf(work.platform)} · {platformFormatLabel(work.platform, work.content_format)}</h1>
           <Outlet context={ctx} />
         </div>
       </div>

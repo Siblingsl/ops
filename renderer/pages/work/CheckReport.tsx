@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, Printer } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import { Button, PageLoading, platformFormatLabel, platformLabel } from '@/components/ui'
+import { Button, PageLoading, platformFormatLabel, platformLabelOf } from '@/components/ui'
 import { get } from '@/lib/api'
 
 interface ReportItem { category: string; passed: boolean; message: string; matched_text: string; resolution: string; resolved_at: string | null; resolved_by: string }
@@ -60,7 +60,7 @@ export default function CheckReport() {
   )
   const failed = data.items.filter((i) => !i.passed)
   const passed = data.items.filter((i) => i.passed)
-  const targetPlatform = `${platformLabel[data.run.platform as keyof typeof platformLabel] ?? data.run.platform} · ${platformFormatLabel(data.run.platform as keyof typeof platformLabel, data.run.content_format)}`
+  const targetPlatform = `${platformLabelOf(data.run.platform)} · ${platformFormatLabel(data.run.platform, data.run.content_format)}`
   const reviewer = data.reviewer ? `${data.reviewer}（${fmt(data.reviewed_at)}）` : '未设置审阅'
   return (
     <div className="ck-report-page">
