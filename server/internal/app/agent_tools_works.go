@@ -101,11 +101,25 @@ var agentToolsWorks = []AgentTool{
 	},
 	{
 		Name: "works__create", Domain: "works", Kind: toolW, Method: "POST", Path: "/accounts/{accountId}/works",
-		Description: "在一个平台账号下新建作品。标题可留空（显示为未命名作品）；头条账号可按用户要求选择文章或微头条。创建后进入编辑，观点与大纲仍由用户自己写。",
+		Description: "在一个平台账号下新建作品。标题可留空（显示为未命名作品）；可指定作品形态，或选择创作模板，二者同时传入时必须一致，由后端校验。创建后进入编辑，观点与大纲仍由用户自己写。",
 		Params: []ToolParam{
 			pPath("accountId"),
 			pBody("title", strMax(64), false, "G"),
-			pBodyF("content_format", enumOf("long_article", "qa_article", "briefing", "card_post", "script", "comic", "image_note", "list_note", "micro_post"), false),
+			pBodyF("content_format", enumOf(availableFormatKeys()...), false),
+			pBodyF("template_id", schemaUUID, false),
+		},
+		MinRole: roleEditor,
+		Target:  target("account", "accountId"),
+	},
+	// D-232 §4.10：形态建议只返回建议，不创建作品。
+	{
+		Name: "works__suggest_format", Domain: "works", Kind: toolG, Method: "POST", Path: "/accounts/{accountId}/format-suggest",
+		Description: "根据主题、标题或来源作品建议合适的作品形态，只返回建议，不创建作品。",
+		Params: []ToolParam{
+			pPath("accountId"),
+			pBodyF("topic", strMax(300), false),
+			pBodyF("title", strMax(120), false),
+			pBodyF("source_work_id", schemaUUID, false),
 		},
 		MinRole: roleEditor,
 		Target:  target("account", "accountId"),
@@ -197,11 +211,11 @@ var agentToolsWorks = []AgentTool{
 	},
 	{
 		Name: "works__derive", Domain: "works", Kind: toolW, Method: "POST", Path: "/works/{id}/derive",
-		Description: "把作品派生到另一个平台的账号，调用 AI 规划目标段落。头条目标必须指定文章或微头条；服务端按已确认的跨平台矩阵校验。",
+		Description: "把作品派生到另一个平台的账号，调用 AI 规划目标段落。按派生目标选择目标形态；服务端按已确认的跨平台矩阵校验。",
 		Params: []ToolParam{
 			pPath("id"),
 			pBodyF("target_account_id", schemaUUID, true),
-			pBodyF("target_content_format", enumOf("long_article", "micro_post"), false),
+			pBodyF("target_content_format", enumOf(availableFormatKeys()...), false),
 		},
 		MinRole:     roleEditor,
 		Target:      target("work", "id"),

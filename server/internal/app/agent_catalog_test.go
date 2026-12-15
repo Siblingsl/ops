@@ -667,8 +667,10 @@ func TestAG04CatalogShape(t *testing.T) {
 	// DEV-CU P4-3 又加 6 条：computer_view/focus/scroll/select/click/type_target。
 	// CF-TPL-06 又加 2 条：templates__list / templates__save（18 §3.7）。
 	// REF41 A3 又加 1 条：report_capability_gap（能力缺口记录元工具，A3 证据登记）。
-	if len(agentCatalog()) != 323 {
-		t.Fatalf("目录条目数 %d，期望 323（附录 A 287 条 + 元工具 11 条 + DEV-AI27 16 条 + DEV-CU 6 条 + CF-TPL-06 2 条 + REF41-A3 1 条）", len(agentCatalog()))
+	// D-232 §4.10：新增 profile__suggest、works__suggest_format 两条只建议不保存的工具，
+	// 目录条目数 323 → 325（工具只增不减，无批量/全部执行入口）。
+	if len(agentCatalog()) != 325 {
+		t.Fatalf("目录条目数 %d，期望 325（附录 A 287 条 + 元工具 11 条 + DEV-AI27 16 条 + DEV-CU 6 条 + CF-TPL-06 2 条 + REF41-A3 1 条 + D-232 2 条）", len(agentCatalog()))
 	}
 	for _, d := range agentDomains {
 		if counts[d.Name] == 0 {

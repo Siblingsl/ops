@@ -14,10 +14,10 @@ var agentToolsReview = []AgentTool{
 	},
 	{
 		Name: "review__top_works", Domain: "review", Kind: toolR, Method: "GET", Path: "/accounts/{accountId}/top-works",
-		Description: "查看账号表现靠前的作品及其阅读、展现与互动数据；头条账号需按文章或微头条筛选。",
+		Description: "查看账号表现靠前的作品及其阅读、展现与互动数据；可按形态筛选，省略=全部形态。",
 		Params: []ToolParam{
 			pPath("accountId"),
-			pQueryF("content_format", enumOf("long_article", "micro_post"), false),
+			pQueryF("content_format", enumOf(availableFormatKeys()...), false),
 		},
 		MinRole: roleViewer,
 		Target:  target("account", "accountId"),
@@ -202,12 +202,12 @@ var agentToolsReview = []AgentTool{
 	},
 	{
 		Name: "reviews__create", Domain: "review", Kind: toolW, Method: "POST", Path: "/accounts/{accountId}/reviews",
-		Description: "调用 AI 生成复盘报告并写入账号的复盘记录，报告只给结论与选题建议，不会写入选题池。",
+		Description: "调用 AI 生成复盘报告并写入账号的复盘记录，报告只给结论与选题建议，不会写入选题池；可按形态筛选，省略=全部形态。",
 		Params: []ToolParam{
 			pPath("accountId"),
 			pBodyF("work_ids", arrOf(schemaUUID, 0, 30), false),
 			pBodyF("recent", intRange(1, 30), false),
-			pBodyF("content_format", enumOf("long_article", "micro_post"), false),
+			pBodyF("content_format", enumOf(availableFormatKeys()...), false),
 			pBodyF("background", schemaBool, false),
 		},
 		MinRole:     roleEditor,

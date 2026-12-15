@@ -21,7 +21,7 @@ var agentToolsOps = []AgentTool{
 			pBodyF("experiences", strMax(2000), true),
 			pBodyF("audience", strMax(300), false),
 			pBodyF("weekly_hours", intRange(0, 168), false),
-			pBodyF("format", enumOf("long_article", "qa_article", "briefing", "card_post", "script", "comic", "image_note", "list_note"), false),
+			pBodyF("format", enumOf(availableFormatKeys()...), false),
 			pBodyF("goal", strMax(200), false),
 			pBodyF("samples", arrOf(`{"type":"object","properties":{"title":{"type":"string"},"content":{"type":"string"}}}`, 0, 5), false),
 		},
@@ -151,10 +151,10 @@ var agentToolsOps = []AgentTool{
 	},
 	{
 		Name: "daily__stats", Domain: "ops", Kind: toolR, Method: "GET", Path: "/accounts/{accountId}/daily/stats",
-		Description: "查看每日推荐的账号采用率与各来源效果；头条按 content_format 分别查看文章或微头条表现，省略时取账号默认形态。",
+		Description: "查看每日推荐的账号采用率与各来源效果；可按形态筛选，省略=全部形态。",
 		Params: []ToolParam{
 			pPath("accountId"),
-			pQueryF("content_format", enumOf("long_article", "micro_post"), false),
+			pQueryF("content_format", enumOf(availableFormatKeys()...), false),
 		},
 		MinRole: roleViewer,
 		Target:  target("account", "accountId"),

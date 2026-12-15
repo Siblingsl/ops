@@ -12,6 +12,16 @@ var agentToolsProfile = []AgentTool{
 		MinRole: roleViewer,
 		Target:  target("account", "accountId"),
 	},
+	// D-232 §4.10：画像识别建议只返回建议不落库；画像读取复用 profile__get，不新增 accounts__profile_get。
+	{
+		Name: "profile__suggest", Domain: "profile", Kind: toolG, Method: "POST", Path: "/accounts/{accountId}/profile-suggest",
+		Description: "根据账号档案、风格样本与近期作品建议定位标签、读者与人设语气；只建议不保存，结果供用户确认后再写入档案。",
+		Params: []ToolParam{
+			pPath("accountId"),
+		},
+		MinRole: roleEditor,
+		Target:  target("account", "accountId"),
+	},
 	{
 		Name: "profile__update", Domain: "profile", Kind: toolW, Method: "PUT", Path: "/accounts/{accountId}/profile",
 		Description: "修改账号档案的定位、读者、人设、禁用词或风格摘要。只提交需要修改的字段，其余保持原值。",

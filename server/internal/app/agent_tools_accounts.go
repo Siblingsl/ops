@@ -1,6 +1,34 @@
 package app
 
+import "ops/internal/platformfmt"
+
 // 附录 A.2 accounts 平台账号与工作台。
+
+// D-232 §4.10：智能体工具的平台/形态枚举统一由注册表 available 并集派生，
+// 禁止在工具层手写 key 列表；静态 Schema 用全部 available 形态并集，
+// 运行时由对应接口按账号平台 Valid 校验并 422。
+func availablePlatformKeys() []string {
+	descs := platformfmt.AvailablePlatforms()
+	out := make([]string, 0, len(descs))
+	for _, p := range descs {
+		out = append(out, p.Key)
+	}
+	return out
+}
+
+func availableFormatKeys() []string {
+	out := []string{}
+	seen := map[string]bool{}
+	for _, p := range platformfmt.AvailablePlatforms() {
+		for _, f := range platformfmt.Formats(p.Key, false) {
+			if !seen[f.Key] {
+				seen[f.Key] = true
+				out = append(out, f.Key)
+			}
+		}
+	}
+	return out
+}
 
 var agentToolsAccounts = []AgentTool{
 	{
@@ -67,11 +95,12 @@ var agentToolsAccounts = []AgentTool{
 	},
 	{
 		Name: "accounts__create", Domain: "accounts", Kind: toolW, Method: "POST", Path: "/accounts",
-		Description: "新建一个平台账号。账号类型创建后不能修改，请与用户确认后再执行。",
+		Description: "创建平台账号；默认形态与常用形态偏好用于默认推荐，之后可随时修改。",
 		Params: []ToolParam{
-			pBodyF("platform", enumOf("wechat_mp", "xhs", "toutiao"), true),
+			pBodyF("platform", enumOf(availablePlatformKeys()...), true),
 			pBodyF("name", strMinMax(1, 60), true),
-			pBodyF("content_format", enumOf("long_article", "qa_article", "briefing", "card_post", "script", "comic", "image_note", "list_note", "micro_post"), true),
+			pBodyF("content_format", enumOf(availableFormatKeys()...), false),
+			pBodyF("preferred_formats", arrOf(schemaStr, 0, 20), false),
 			pBodyF("type_note", strMax(200), false),
 		},
 		MinRole: roleOwner,
@@ -79,11 +108,13 @@ var agentToolsAccounts = []AgentTool{
 	},
 	{
 		Name: "accounts__update", Domain: "accounts", Kind: toolW, Method: "PATCH", Path: "/accounts/{accountId}",
-		Description: "修改账号名称、类型说明、每日推送上限或公众号数据自动同步开关。账号类型不可修改。",
+		Description: "可修改名称、补充说明、默认形态与常用形态偏好。",
 		Params: []ToolParam{
 			pPath("accountId"),
 			pBodyF("name", strMinMax(1, 60), false),
 			pBodyF("type_note", strMax(200), false),
+			pBodyF("content_format", enumOf(availableFormatKeys()...), false),
+			pBodyF("preferred_formats", arrOf(schemaStr, 0, 20), false),
 			pBodyF("daily_push_limit", intRange(1, 20), false),
 			pBodyF("metrics_wechat_auto", schemaBool, false),
 		},
