@@ -9,26 +9,20 @@ import (
 	"github.com/google/uuid"
 )
 
-// D-123 / DEV-415：账号类型同平台内可迁移。已有作品按作品级快照保持原类型，
-// 迁移不动历史数据；但 D-048「新建作品必须与账号当前类型一致」不变——
-// 迁移前生成的推荐/槽位仍是旧类型，采用会被明确拒绝，需重新生成（文档 §2.6-A）。
+// D-123 / DEV-415 / D-232：账号默认形态可在同平台内修改（D-232 起无确认门、不再返回
+// type_change 结构）。已有作品按作品级快照保持原类型，修改默认形态不动历史数据；
+// 新建作品按账号当前默认形态创建（D-232 §7.4）。
 
-// T-123-1 / T-123-7：迁移成功、返回影响摘要、落库。
+// T-123-1 / T-123-7：修改默认形态成功、落库，响应为裸 Account（D-232 无 type_change）。
 func TestD123AccountTypeMigrate(t *testing.T) {
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "wechat_mp", "name": "迁移号", "content_format": "long_article"}, &a)
 	p := "/api/v1/accounts/" + a.ID.String()
 
-	var out struct {
-		Account    Account        `json:"account"`
-		TypeChange map[string]any `json:"type_change"`
-	}
-	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic", "confirm_type_change": true}, &out)
-	if out.Account.ContentFormat != "comic" {
-		t.Fatalf("type not migrated: %+v", out.Account)
-	}
-	if out.TypeChange["works_kept"] == nil || out.TypeChange["character_cards_kept"] == nil {
-		t.Fatalf("type_change summary missing: %+v", out.TypeChange)
+	var out Account
+	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic"}, &out)
+	if out.ContentFormat != "comic" {
+		t.Fatalf("type not migrated: %+v", out)
 	}
 	var got Account
 	env.mustJSON(t, "GET", p, nil, &got)
@@ -50,7 +44,7 @@ func TestD123ExistingWorkKeepsOwnFormat(t *testing.T) {
 	env.mustJSON(t, "PUT", "/api/v1/accounts/"+a.ID.String()+"/wechat-credential",
 		map[string]string{"app_id": "wx-d100-appid", "app_secret": "d100-app-secret-abcdef"}, nil)
 
-	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic", "confirm_type_change": true}, nil)
+	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic"}, nil)
 	var got Account
 	env.mustJSON(t, "GET", p, nil, &got)
 	if got.ContentFormat != "comic" {
@@ -84,7 +78,7 @@ func TestD123NewWorkUsesNewFormat(t *testing.T) {
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "wechat_mp", "name": "新作品类型", "content_format": "long_article"}, &a)
 	p := "/api/v1/accounts/" + a.ID.String()
-	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic", "confirm_type_change": true}, nil)
+	env.mustJSON(t, "PATCH", p, map[string]any{"content_format": "comic"}, nil)
 	var wk Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "迁移后的新作品"}, &wk)
 	if wk.ContentFormat != "comic" {
@@ -92,18 +86,20 @@ func TestD123NewWorkUsesNewFormat(t *testing.T) {
 	}
 }
 
-// T-123-4：无显式确认不执行迁移。
-func TestD123TypeChangeRequiresExplicitConfirm(t *testing.T) {
+// T-123-4 / D-232：修改默认形态无确认门，直接生效（旧 confirm_type_change 字段忽略）。
+func TestD123DefaultFormatChangeNoConfirm(t *testing.T) {
 	var a Account
-	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "xhs", "name": "确认门", "content_format": "image_note"}, &a)
+	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "xhs", "name": "无确认门", "content_format": "image_note"}, &a)
 	p := "/api/v1/accounts/" + a.ID.String()
-	env.expectErr(t, "PATCH", p, map[string]string{"content_format": "comic"}, "confirm_required")
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "comic", "confirm": true}, "confirm_required")
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "comic", "confirm_type_change": false}, "confirm_required")
+	var changed Account
+	env.mustJSON(t, "PATCH", p, map[string]string{"content_format": "comic"}, &changed)
+	if changed.ContentFormat != "comic" {
+		t.Fatalf("default format not changed: %s", changed.ContentFormat)
+	}
 	var got Account
 	env.mustJSON(t, "GET", p, nil, &got)
-	if got.ContentFormat != "image_note" {
-		t.Fatalf("type changed without explicit confirm: %s", got.ContentFormat)
+	if got.ContentFormat != "comic" {
+		t.Fatalf("persisted default format: %s", got.ContentFormat)
 	}
 }
 
@@ -112,8 +108,8 @@ func TestD123TypeChangeRejectsCrossPlatform(t *testing.T) {
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "wechat_mp", "name": "跨平台门", "content_format": "comic"}, &a)
 	p := "/api/v1/accounts/" + a.ID.String()
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "image_note", "confirm_type_change": true}, "validation_failed")
-	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "nonsense", "confirm_type_change": true}, "validation_failed")
+	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "image_note"}, "validation_failed")
+	env.expectErr(t, "PATCH", p, map[string]any{"content_format": "nonsense"}, "validation_failed")
 	var got Account
 	env.mustJSON(t, "GET", p, nil, &got)
 	if got.ContentFormat != "comic" {
@@ -136,7 +132,7 @@ func TestD123CharacterCardsAfterLeavingComic(t *testing.T) {
 	}, nil)
 
 	env.mustJSON(t, "PATCH", "/api/v1/accounts/"+a.ID.String(), map[string]any{
-		"content_format": "long_article", "confirm_type_change": true}, nil)
+		"content_format": "long_article"}, nil)
 
 	st, body := env.do("POST", "/api/v1/accounts/"+a.ID.String()+"/characters", map[string]any{
 		"name": "小砚", "appearance": "黑发", "personality": "冷静", "catchphrase": "先看证据"})
@@ -171,7 +167,7 @@ func TestD123TypeChangeForbiddenForViewer(t *testing.T) {
 	guest.mustJSON(t, "GET", "/api/v1/auth/me", nil, &me)
 	guest.csrf = me.CSRF
 	guest.expectErr(t, "PATCH", "/api/v1/accounts/"+a.ID.String(), map[string]any{
-		"content_format": "comic", "confirm_type_change": true}, "forbidden")
+		"content_format": "comic"}, "forbidden")
 	guest.restore(env)
 	var got Account
 	env.mustJSON(t, "GET", "/api/v1/accounts/"+a.ID.String(), nil, &got)
@@ -209,7 +205,7 @@ func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 	}
 	old := plan.Slots[0]
 
-	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic", "confirm_type_change": true}, nil)
+	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic"}, nil)
 
 	// 迁移前的旧类型槽位采用被拒绝，并给出可执行出路。
 	ae := env.expectErr(t, "POST", "/api/v1/plan-slots/"+old.ID.String()+"/adopt",
@@ -254,13 +250,13 @@ func TestD123PlanSlotsRebuiltAfterMigrate(t *testing.T) {
 	}
 }
 
-// T-123-11：生成任务带作品上下文时，提示词档案用作品级类型并标「本作品类型」，
-// 不能把迁移前的旧作品类型误标成账号类型。
+// T-123-11 / D-232：生成任务带作品上下文时，提示词档案用作品级类型并标「本作品类型」，
+// 不能把迁移前的旧作品类型误标成账号默认形态（§4.9 新文案「默认形态」）。
 func TestD123ProfileTextUsesWorkFormat(t *testing.T) {
 	a, path := v4Account(t, "提示词类型")
 	var wk Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "迁移前的图文笔记"}, &wk)
-	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic", "confirm_type_change": true}, nil)
+	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic"}, nil)
 	var acc Account
 	env.mustJSON(t, "GET", path, nil, &acc)
 	if acc.ContentFormat != "comic" {
@@ -275,12 +271,12 @@ func TestD123ProfileTextUsesWorkFormat(t *testing.T) {
 	if !strings.Contains(withWork, "本作品类型：图文笔记") {
 		t.Fatalf("work context should label the work format: %s", withWork)
 	}
-	if strings.Contains(withWork, "账号类型：") {
-		t.Fatalf("work context must not label the old format as the account type: %s", withWork)
+	if strings.Contains(withWork, "默认形态：") {
+		t.Fatalf("work context must not label the old format as the account default format: %s", withWork)
 	}
 	without := env.srv.profileText(ctx, &acc, prof, nil)
-	if !strings.Contains(without, "账号类型：漫画") {
-		t.Fatalf("account context should use the account format: %s", without)
+	if !strings.Contains(without, "默认形态：漫画") {
+		t.Fatalf("account context should use the account default format: %s", without)
 	}
 }
 
@@ -289,7 +285,7 @@ func TestD123DashboardTodosCarryWorkFormat(t *testing.T) {
 	a, path := v4Account(t, "看板类型")
 	var older Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "迁移前的作品"}, &older)
-	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic", "confirm_type_change": true}, nil)
+	env.mustJSON(t, "PATCH", path, map[string]any{"content_format": "comic"}, nil)
 	var newer Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+a.ID.String()+"/works", map[string]string{"title": "迁移后的作品"}, &newer)
 
@@ -336,7 +332,7 @@ func TestD123AdoptDailyRecommendationAfterMigrate(t *testing.T) {
 
 	// 迁移账号到 comic，再尝试采用这条长图文推荐
 	env.mustJSON(t, "PATCH", "/api/v1/accounts/"+a.ID.String(), map[string]any{
-		"content_format": "comic", "confirm_type_change": true}, nil)
+		"content_format": "comic"}, nil)
 
 	ae := env.expectErr(t, "POST", "/api/v1/daily/"+itemID.String()+"/items/0/adopt", map[string]any{}, "state_invalid")
 	// 断言"说清了不匹配"，不锁死具体措辞：D-123 之后统一叫"内容形态"，早期文案叫"类型"。

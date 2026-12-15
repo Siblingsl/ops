@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"image"
 	"image/color"
@@ -23,18 +24,19 @@ import (
 )
 
 type Account struct {
-	ID             uuid.UUID   `json:"id"`
-	Platform       string      `json:"platform"`
-	Name           string      `json:"name"`
-	ContentFormat  string      `json:"content_format"`
-	TypeNote       string      `json:"type_note"`
-	Status         string      `json:"status"`
-	DailyPushLimit int         `json:"daily_push_limit"`
-	CreatedAt      time.Time   `json:"created_at"`
-	IsDemo         bool        `json:"is_demo"`
-	Credential     *CredState  `json:"credential,omitempty"`
-	DatacubeState  string      `json:"datacube_state,omitempty"` // 公众号数据接口：ok | no_permission | unknown
-	WechatAuto     *WechatAuto `json:"metrics_wechat_auto,omitempty"`
+	ID               uuid.UUID   `json:"id"`
+	Platform         string      `json:"platform"`
+	Name             string      `json:"name"`
+	ContentFormat    string      `json:"content_format"`
+	PreferredFormats []string    `json:"preferred_formats"`
+	TypeNote         string      `json:"type_note"`
+	Status           string      `json:"status"`
+	DailyPushLimit   int         `json:"daily_push_limit"`
+	CreatedAt        time.Time   `json:"created_at"`
+	IsDemo           bool        `json:"is_demo"`
+	Credential       *CredState  `json:"credential,omitempty"`
+	DatacubeState    string      `json:"datacube_state,omitempty"` // 公众号数据接口：ok | no_permission | unknown
+	WechatAuto       *WechatAuto `json:"metrics_wechat_auto,omitempty"`
 }
 
 // WechatAuto is the daily read-only datacube sync switch of a WeChat account (DEV-DR06).
@@ -56,9 +58,11 @@ type CredState struct {
 // formatMatrix / validFormat：权威清单在 platformfmt（D-176 Phase1，与 skills 共用）。
 func validFormat(platform, format string) bool { return platformfmt.Valid(platform, format) }
 
-const accountCols = `a.id, a.platform, a.name, a.content_format, a.type_note, a.status, a.daily_push_limit, a.created_at, a.is_demo,
+// D-232：content_format 可为 NULL（OPS_ACCOUNT_FORMAT_ALLOW_NULL=1），统一 COALESCE 为字符串扫描；
+// preferred_formats 始终以数组返回（空数组序列化为 []，绝不返回 null）。
+const accountCols = `a.id, a.platform, a.name, COALESCE(a.content_format,''), a.type_note, a.status, a.daily_push_limit, a.created_at, a.is_demo,
 	c.app_id, c.app_secret_enc, c.last_check_at, c.last_check_ok, c.last_check_result, a.datacube_state,
-	a.metrics_wechat_auto, a.metrics_wechat_fails, a.metrics_wechat_last_at, a.metrics_wechat_note`
+	a.metrics_wechat_auto, a.metrics_wechat_fails, a.metrics_wechat_last_at, a.metrics_wechat_note, a.preferred_formats`
 
 func (s *Server) scanAccount(row pgx.Row) (*Account, error) {
 	var a Account
@@ -70,8 +74,11 @@ func (s *Server) scanAccount(row pgx.Row) (*Account, error) {
 	var auto WechatAuto
 	if err := row.Scan(&a.ID, &a.Platform, &a.Name, &a.ContentFormat, &a.TypeNote, &a.Status, &a.DailyPushLimit, &a.CreatedAt, &a.IsDemo,
 		&appID, &secretEnc, &checkAt, &checkOK, &checkResult, &a.DatacubeState,
-		&auto.Enabled, &auto.Fails, &auto.LastAt, &auto.Note); err != nil {
+		&auto.Enabled, &auto.Fails, &auto.LastAt, &auto.Note, &a.PreferredFormats); err != nil {
 		return nil, err
+	}
+	if a.PreferredFormats == nil {
+		a.PreferredFormats = []string{}
 	}
 	if a.Platform != "wechat_mp" {
 		a.DatacubeState = ""
@@ -134,29 +141,130 @@ func (s *Server) listAccounts(w http.ResponseWriter, r *http.Request) error {
 	return ok(w, list)
 }
 
+// accountNullableString 区分请求字段「未传 / 显式 null / 显式字符串」三种状态（D-232）。
+// PATCH content_format 依赖该区分：未传=不改，null=清空（仅 OPS_ACCOUNT_FORMAT_ALLOW_NULL=1 允许），
+// "" 与 null 同口径。非字符串值不直接让整个 JSON 解码失败，交由字段校验返回精确 422。
+type accountNullableString struct {
+	Set     bool
+	Null    bool
+	Invalid bool
+	Value   string
+}
+
+func (n *accountNullableString) UnmarshalJSON(b []byte) error {
+	n.Set = true
+	if string(b) == "null" {
+		n.Null = true
+		return nil
+	}
+	if err := json.Unmarshal(b, &n.Value); err != nil {
+		n.Invalid = true
+	}
+	return nil
+}
+
+// accountFormatAllowNull 读取兼容回滚开关：仅显式 content_format: null 落库 NULL 受其控制。
+func accountFormatAllowNull() bool {
+	return strings.TrimSpace(os.Getenv("OPS_ACCOUNT_FORMAT_ALLOW_NULL")) == "1"
+}
+
+// decodeAccountPayload 保留通用 decode 的重复键检查，并对 preferred_formats 非数组/非字符串元素
+// 返回字段级 422（D-232 §4.3）。
+func decodeAccountPayload(r *http.Request, v any) error {
+	var raw json.RawMessage
+	if err := decode(r, &raw); err != nil {
+		return err
+	}
+	if err := json.Unmarshal(raw, v); err != nil {
+		var probe struct {
+			PreferredFormats json.RawMessage `json:"preferred_formats"`
+		}
+		if json.Unmarshal(raw, &probe) == nil && len(probe.PreferredFormats) > 0 && string(probe.PreferredFormats) != "null" {
+			var list []string
+			if json.Unmarshal(probe.PreferredFormats, &list) != nil {
+				return validationFields("请完善账号信息", map[string]string{"preferred_formats": "该平台不支持所选常用形态"})
+			}
+		}
+		return requestFormatError(r.Context(), err)
+	}
+	return nil
+}
+
+// normalizePreferredFormats 按 D-232 §4.3 校验常用形态偏好：长度 ≤8、每项为该平台 available 形态、
+// 自动去重并保留首次出现顺序。返回值始终为非 nil 切片。
+func normalizePreferredFormats(platform string, raw []string) ([]string, bool) {
+	if len(raw) > 8 {
+		return nil, false
+	}
+	out := make([]string, 0, len(raw))
+	seen := map[string]bool{}
+	for _, v := range raw {
+		v = strings.TrimSpace(v)
+		if !validFormat(platform, v) {
+			return nil, false
+		}
+		if seen[v] {
+			continue
+		}
+		seen[v] = true
+		out = append(out, v)
+	}
+	return out, true
+}
+
 func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) error {
 	if err := s.requireOwner(r.Context()); err != nil {
 		return err
 	}
 	var in struct {
-		Platform       string `json:"platform"`
-		Name           string `json:"name"`
-		ContentFormat  string `json:"content_format"`
-		TypeNote       string `json:"type_note"`
-		DailyPushLimit *int   `json:"daily_push_limit"`
+		Platform         accountNullableString `json:"platform"`
+		Name             string                `json:"name"`
+		ContentFormat    accountNullableString `json:"content_format"`
+		PreferredFormats *[]string             `json:"preferred_formats"`
+		TypeNote         string                `json:"type_note"`
+		DailyPushLimit   *int                  `json:"daily_push_limit"`
 	}
-	if err := decode(r, &in); err != nil {
+	if err := decodeAccountPayload(r, &in); err != nil {
 		return err
+	}
+	// D-232 §4.3 校验顺序：platform → name → preferred_formats → content_format → type_note。
+	platform := ""
+	if in.Platform.Set && !in.Platform.Null && !in.Platform.Invalid {
+		platform = strings.TrimSpace(in.Platform.Value)
+	}
+	if platform == "" || !platformfmt.ValidPlatform(platform) {
+		return validationFields("请完善账号信息", map[string]string{"platform": "请选择有效的平台"})
 	}
 	in.Name = strings.TrimSpace(in.Name)
 	if in.Name == "" {
 		return validationFields("请完善账号信息", map[string]string{"name": "请填写账号名称"})
 	}
-	if !platformfmt.ValidPlatform(in.Platform) {
-		return validationFields("请完善账号信息", map[string]string{"platform": "请选择有效平台"})
+	if runeLen(in.Name) > 60 {
+		return validationFields("请完善账号信息", map[string]string{"name": "账号名称不能超过 60 个字"})
 	}
-	if !validFormat(in.Platform, in.ContentFormat) {
+	preferred := []string{}
+	if in.PreferredFormats != nil {
+		var ok bool
+		preferred, ok = normalizePreferredFormats(platform, *in.PreferredFormats)
+		if !ok {
+			return validationFields("请完善账号信息", map[string]string{"preferred_formats": "该平台不支持所选常用形态"})
+		}
+	}
+	contentFormat := ""
+	if in.ContentFormat.Invalid {
 		return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容形态"})
+	}
+	if in.ContentFormat.Set && !in.ContentFormat.Null {
+		contentFormat = strings.TrimSpace(in.ContentFormat.Value)
+	}
+	if contentFormat != "" {
+		if !validFormat(platform, contentFormat) {
+			return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容形态"})
+		}
+	} else if len(preferred) > 0 {
+		contentFormat = preferred[0]
+	} else if def, ok := platformfmt.DefaultFormat(platform); ok {
+		contentFormat = def
 	}
 	// Q-21（docs/41）：创建时即可设置每日推送上限，复用 PATCH 侧 1..20 校验；
 	// 未传时落 DB 默认值，行为不变。
@@ -175,10 +283,10 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) error {
 	}
 	defer tx.Rollback(ctx)
 	// VALUES 子句不能引用目标表列，未传时走不带该列的 INSERT 落 DB 默认值。
-	insertSQL := `INSERT INTO platform_account (workspace_id, platform, name, content_format, type_note) VALUES ($1,$2,$3,$4,$5) RETURNING id`
-	args := []any{ident(ctx).WorkspaceID, in.Platform, in.Name, in.ContentFormat, in.TypeNote}
+	insertSQL := `INSERT INTO platform_account (workspace_id, platform, name, content_format, type_note, preferred_formats) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`
+	args := []any{ident(ctx).WorkspaceID, platform, in.Name, contentFormat, in.TypeNote, preferred}
 	if dailyPushLimit > 0 {
-		insertSQL = `INSERT INTO platform_account (workspace_id, platform, name, content_format, type_note, daily_push_limit) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`
+		insertSQL = `INSERT INTO platform_account (workspace_id, platform, name, content_format, type_note, preferred_formats, daily_push_limit) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`
 		args = append(args, dailyPushLimit)
 	}
 	var id uuid.UUID
@@ -191,7 +299,9 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) error {
 	if err := tx.Commit(ctx); err != nil {
 		return err
 	}
-	s.audit(ctx, "account_create", "platform_account", id.String(), "ok", map[string]any{"platform": in.Platform, "name": in.Name})
+	s.audit(ctx, "account_create", "platform_account", id.String(), "ok", map[string]any{
+		"platform": platform, "name": in.Name, "content_format": contentFormat, "preferred_formats": preferred,
+	})
 	a, err := s.account(ctx, id)
 	if err != nil {
 		return err
@@ -216,19 +326,17 @@ func (s *Server) updateAccount(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	var in struct {
-		Name              *string `json:"name"`
-		Platform          *string `json:"platform"`
-		ContentFormat     *string `json:"content_format"`
-		TypeNote          *string `json:"type_note"`
-		DailyPushLimit    *int    `json:"daily_push_limit"`
-		WechatAuto        *bool   `json:"metrics_wechat_auto"`
-		ConfirmTypeChange bool    `json:"confirm_type_change"`
+		Name              *string               `json:"name"`
+		Platform          accountNullableString `json:"platform"` // D-232：platform 不可修改，传了忽略
+		ContentFormat     accountNullableString `json:"content_format"`
+		PreferredFormats  *[]string             `json:"preferred_formats"`
+		TypeNote          *string               `json:"type_note"`
+		DailyPushLimit    *int                  `json:"daily_push_limit"`
+		WechatAuto        *bool                 `json:"metrics_wechat_auto"`
+		ConfirmTypeChange bool                  `json:"confirm_type_change"` // 旧客户端兼容字段，接受并忽略
 	}
-	if err := decode(r, &in); err != nil {
+	if err := decodeAccountPayload(r, &in); err != nil {
 		return err
-	}
-	if in.Platform != nil && strings.TrimSpace(*in.Platform) != a.Platform {
-		return validation("账号不能跨平台修改，请新建对应平台账号")
 	}
 	if in.WechatAuto != nil {
 		if a.Platform != "wechat_mp" {
@@ -239,84 +347,87 @@ func (s *Server) updateAccount(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	name := a.Name
 	if in.Name != nil {
-		a.Name = strings.TrimSpace(*in.Name)
-		if a.Name == "" {
+		name = strings.TrimSpace(*in.Name)
+		if name == "" {
 			return validation("请填写账号名称")
 		}
-	}
-	// D-123：同平台内允许迁移账号类型。必须显式确认；已有作品按作品级快照保持原类型
-	// （works.go 建作品时快照 content_format，检查/推送/打包/编辑器全读作品级），
-	// 因此迁移不动任何历史作品数据。跨平台不开放：凭证、封面比例、推送链路不同。
-	// 比较前先 TrimSpace：带空格的同值请求按未变化处理，不触发确认门也不误记审计。
-	typeChange := false
-	from, to := "", ""
-	if in.ContentFormat != nil {
-		target := strings.TrimSpace(*in.ContentFormat)
-		if target != a.ContentFormat {
-			if !in.ConfirmTypeChange {
-				return apiErr(409, "confirm_required",
-					"修改账号类型会影响后续新建作品，请确认后重试；已有作品保持原类型不变。")
-			}
-			if !validFormat(a.Platform, target) {
-				return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容类型（见账号类型说明）"})
-			}
-			from, to = a.ContentFormat, target
-			a.ContentFormat = target
-			typeChange = true
+		if runeLen(name) > 60 {
+			return validation("账号名称不能超过 60 个字")
 		}
 	}
-	if in.TypeNote != nil {
-		a.TypeNote = truncateRunes(strings.TrimSpace(*in.TypeNote), 200)
+	// D-232：preferred_formats 全量替换（空数组=清空；null 按未传处理）。
+	preferred := a.PreferredFormats
+	if preferred == nil {
+		preferred = []string{}
 	}
+	if in.PreferredFormats != nil {
+		p, ok := normalizePreferredFormats(a.Platform, *in.PreferredFormats)
+		if !ok {
+			return validationFields("请完善账号信息", map[string]string{"preferred_formats": "该平台不支持所选常用形态"})
+		}
+		preferred = p
+	}
+	// D-232 §4.3 默认形态与偏好一致性规则：
+	// - 只改偏好不改写现有非空默认形态；清空偏好也不影响默认形态。
+	// - 显式 content_format 不必在偏好中，也不自动加入偏好。
+	// - 现有默认形态为空（ALLOW_NULL 遗留 NULL）且未显式传 content_format 时，按 preferred[0] → DefaultFormat 回填。
+	// - ALLOW_NULL=1 下显式 null 直接落 NULL、不回退偏好；否则 422「默认形态不能为空」。
+	// - 修改默认形态不再需要 confirm_type_change，不返回 type_change。
+	contentFormatNull := false
+	contentFormat := a.ContentFormat
+	if in.ContentFormat.Set {
+		if in.ContentFormat.Invalid {
+			return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容形态"})
+		}
+		if in.ContentFormat.Null || strings.TrimSpace(in.ContentFormat.Value) == "" {
+			if !accountFormatAllowNull() {
+				return validationFields("请完善账号信息", map[string]string{"content_format": "默认形态不能为空"})
+			}
+			contentFormatNull = true
+			contentFormat = ""
+		} else {
+			target := strings.TrimSpace(in.ContentFormat.Value)
+			if !validFormat(a.Platform, target) {
+				return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容形态"})
+			}
+			contentFormat = target
+		}
+	} else if contentFormat == "" {
+		if len(preferred) > 0 {
+			contentFormat = preferred[0]
+		} else if def, ok := platformfmt.DefaultFormat(a.Platform); ok {
+			contentFormat = def
+		}
+	}
+	typeNote := a.TypeNote
+	if in.TypeNote != nil {
+		typeNote = truncateRunes(strings.TrimSpace(*in.TypeNote), 200)
+	}
+	dailyPushLimit := a.DailyPushLimit
 	if in.DailyPushLimit != nil {
 		if *in.DailyPushLimit < 1 || *in.DailyPushLimit > 20 {
 			return validation("每日推送上限需在 1 到 20 之间，不能关闭")
 		}
-		a.DailyPushLimit = *in.DailyPushLimit
+		dailyPushLimit = *in.DailyPushLimit
 	}
-	if _, err := s.db.Exec(r.Context(), `UPDATE platform_account SET name=$2, content_format=$3, type_note=$4, daily_push_limit=$5, updated_at=now() WHERE id=$1`,
-		a.ID, a.Name, a.ContentFormat, a.TypeNote, a.DailyPushLimit); err != nil {
+	var contentFormatArg any = contentFormat
+	if contentFormatNull {
+		contentFormatArg = nil
+	}
+	if _, err := s.db.Exec(r.Context(), `UPDATE platform_account SET name=$2, content_format=$3, type_note=$4, daily_push_limit=$5, preferred_formats=$6, updated_at=now() WHERE id=$1`,
+		a.ID, name, contentFormatArg, typeNote, dailyPushLimit, preferred); err != nil {
 		return err
 	}
-	var summary map[string]any
-	if typeChange {
-		summary, err = s.typeChangeSummary(r.Context(), a.ID, from, to)
-		if err != nil {
-			return err
-		}
-		s.audit(r.Context(), "account_type_change", "platform_account", a.ID.String(), "ok", summary)
-	} else {
-		s.audit(r.Context(), "account_update", "platform_account", a.ID.String(), "ok", nil)
-	}
+	s.audit(r.Context(), "account_update", "platform_account", a.ID.String(), "ok", map[string]any{
+		"content_format": contentFormat, "preferred_formats": preferred,
+	})
 	a, err = s.account(r.Context(), a.ID)
 	if err != nil {
 		return err
 	}
-	if typeChange {
-		return ok(w, map[string]any{"account": a, "type_change": summary})
-	}
 	return ok(w, a)
-}
-
-// typeChangeSummary 汇总类型迁移的影响面：多少篇作品保持原类型、多少张角色卡保留、
-// 多少个未采用的计划槽位仍是旧类型（这些槽位不能用，需重新启用方案后按新类型重建）。
-func (s *Server) typeChangeSummary(ctx context.Context, accountID uuid.UUID, from, to string) (map[string]any, error) {
-	var works int
-	if err := s.db.QueryRow(ctx, `SELECT count(*) FROM work WHERE account_id=$1 AND deleted_at IS NULL`, accountID).Scan(&works); err != nil {
-		return nil, err
-	}
-	var cards int
-	if err := s.db.QueryRow(ctx, `SELECT count(*) FROM character_card WHERE account_id=$1`, accountID).Scan(&cards); err != nil {
-		return nil, err
-	}
-	var staleSlots int
-	if err := s.db.QueryRow(ctx, `SELECT count(*) FROM account_plan_slot
-		WHERE account_id=$1 AND date >= $2::date AND status <> 'adopted' AND coalesce(format,'') <> '' AND format <> $3`,
-		accountID, s.today().Format("2006-01-02"), to).Scan(&staleSlots); err != nil {
-		return nil, err
-	}
-	return map[string]any{"from": from, "to": to, "works_kept": works, "character_cards_kept": cards, "stale_plan_slots": staleSlots}, nil
 }
 
 func (s *Server) setAccountStatus(status string) handlerFunc {

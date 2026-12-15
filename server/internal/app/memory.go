@@ -84,6 +84,10 @@ func (s *Server) getProfile(w http.ResponseWriter, r *http.Request) error {
 }
 
 func (s *Server) putProfile(w http.ResponseWriter, r *http.Request) error {
+	// D-232：画像写入与 profile__update 的 MinRole=roleEditor 对齐，viewer 只读不可写。
+	if err := s.requireEditor(r.Context()); err != nil {
+		return err
+	}
 	a, err := s.accountFromPath(r)
 	if err != nil {
 		return err
