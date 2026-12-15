@@ -199,13 +199,15 @@ const MAX_EXPORT_FILES = 18
 const MAX_EXPORT_BYTES = 100 * 1024 * 1024
 
 /** 小红书发布任务失败 / 掉线时的人工接管工具栏：三个按钮 30 秒内完成手动发文。 */
-export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state }: {
+export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state, onRegister }: {
   workId: string
   errorCode?: string
   errorMessage?: string
   state?: string
+  onRegister?: () => void
 }) {
   const [busy, setBusy] = useState<'title' | 'body' | 'images' | ''>('')
+  const [copied, setCopied] = useState(false)
   const reason = formatXhsFallbackReason(errorCode, errorMessage, state)
 
   const ensureData = async (): Promise<XhsManualFallbackData | null> => {
@@ -224,6 +226,7 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state }:
       if (!data) return
       if (!data.title) { toast.info('该作品暂无标题，请先到作品页补充'); return }
       await copyText(data.title)
+      setCopied(true)
       toast.success('标题已复制，可直接粘贴到小红书')
     } catch (e: unknown) {
       toast.error(readError(e))
@@ -240,6 +243,7 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state }:
       const text = formatXhsBodyWithTags(data.body, data.tags)
       if (!text) { toast.info('该作品暂无正文，请先到作品页补充'); return }
       await copyText(text)
+      setCopied(true)
       toast.success('正文已复制（含内联 #话题），可直接粘贴到小红书')
     } catch (e: unknown) {
       toast.error(readError(e))
@@ -305,6 +309,9 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state }:
           icon={<Copy className="size-3.5" />} onClick={() => void copyBody()}>复制正文（含内联 #话题）</Button>
         <Button size="sm" variant="ghost" loading={busy === 'images'} data-testid="xhs-fallback-open-images"
           icon={<FolderOpen className="size-3.5" />} onClick={() => void openImages()}>打开有序图片文件夹</Button>
+        {copied && onRegister && (
+          <Button size="sm" variant="ghost" data-testid="xhs-fallback-register" onClick={onRegister}>去登记已发布</Button>
+        )}
       </div>
       <p className="mt-1 text-[10.5px] text-mist-500">不会代发：这里只把标题、正文与有序图片交给你，发布仍由你在小红书里完成。</p>
     </div>

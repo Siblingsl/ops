@@ -43,6 +43,15 @@ import HotPanel from './ops/Hot'
 import './ops/ops-p08.css'
 
 const stages = { cold_start: '起号', growth: '成长', stable: '稳定' }
+
+/** P08 §11.1-2：对标代表作链接前端硬上限，逐行去空后只保留前 5 条。 */
+export function normalizeBenchmarkLinks(input: string): string[] {
+  return input
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 5)
+}
 const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 const labels = {
   niche: '赛道',
@@ -342,10 +351,13 @@ function StrategyEditor({
                     onChange={(e) =>
                       set(
                         'benchmarks',
-                        value.benchmarks.map((x, j) => (j === i ? { ...x, links: e.target.value.split('\n') } : x)),
+                        value.benchmarks.map((x, j) => (j === i ? { ...x, links: normalizeBenchmarkLinks(e.target.value) } : x)),
                       )
                     }
                   />
+                  {(b.links ?? []).length >= 5 && (
+                    <p className="mt-1 text-[11.5px] text-gamboge-700" data-testid="benchmark-links-limit">已达 5 条上限，新增链接会被忽略。</p>
+                  )}
                 </Field>
                 <Button
                   size="sm"
@@ -441,6 +453,13 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
   useEffect(() => {
     if (desktopView) setHistory(desktopView === 'history')
   }, [desktopView])
+  // P08 §11.1-9：进入历史视图时默认选中 v1，避免右侧详情空白。
+  useEffect(() => {
+    if (!history || selectedVersion) return
+    const versions = query.data?.versions ?? []
+    if (versions.length === 0) return
+    setSelectedVersion(versions.find((version) => version.version === 1) ?? versions[versions.length - 1])
+  }, [history, query.data?.versions, selectedVersion])
   const active = query.data?.active
   const generate = async () => {
     setBusy(true)
@@ -612,15 +631,18 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
                     </Button>
                   ))}
                 </div>
+                {(query.data?.versions ?? []).length >= 30 && (
+                  <p className="text-[11.5px] text-mist-500" data-testid="strategy-version-limit">仅显示最近 30 个版本；更早版本需服务端分页。</p>
+                )}
                 {selectedVersion && (
-                  <>
+                  <div data-testid="strategy-version-summary">
                     <StrategySummary platform={account.platform} strategy={selectedVersion} />
                     {canWrite && selectedVersion.status !== 'active' && (
                       <Button variant="human" loading={busy} onClick={() => restore(selectedVersion)}>
                         恢复此版本
                       </Button>
                     )}
-                  </>
+                  </div>
                 )}
               </>
             ) : (
@@ -978,6 +1000,7 @@ function PlanPanel({ account }: { account: Account }) {
 export default function Ops() {
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
   const account = useCurrentAccount()
+  const canWrite = useCanWrite()
   const [searchParams, setSearchParams] = useSearchParams()
   const [desktopTab, setDesktopTab] = useState('strategy')
   const [desktopStrategyView, setDesktopStrategyView] = useState<'current' | 'history'>('current')
@@ -1017,7 +1040,7 @@ export default function Ops() {
         <Button variant="secondary" onClick={() => { selectDesktopTab('strategy'); setDesktopStrategyView('current') }}>起号问卷</Button>
         <Button variant="secondary" onClick={() => { selectDesktopTab('strategy'); setDesktopStrategyView('history') }}>版本历史</Button>
       </>} />
-      <PublishTaskBoard account={account} />
+      <PublishTaskBoard account={account} canWrite={canWrite} />
       {desktopPresentation ? <>
         <div className="desktop-ops-tabs" role="tablist" aria-label="账号运营功能">
           {desktopTabs.map(([value, label]) => <button key={value} type="button" role="tab" aria-selected={desktopTab === value}

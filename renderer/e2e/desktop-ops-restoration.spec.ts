@@ -147,9 +147,18 @@ test('Electron 账号运营按原型布局并逐项点击功能页签', async ({
     const narrowAside = await expectBox(aside, `创作节奏栏 ${width}px`)
     expectWithin(narrowLayout, narrowFrame, `运营双栏 ${width}px`)
     expect(narrowTabs.y + narrowTabs.height, `页签在双栏上方 ${width}px`).toBeLessThanOrEqual(narrowLayout.y + 1)
-    expect(narrowMain.x + narrowMain.width, `主栏与节奏栏不重叠 ${width}px`).toBeLessThanOrEqual(narrowAside.x + 1)
-    expect(narrowMain.width, `主栏应为主区 ${width}px`).toBeGreaterThan(narrowAside.width)
-    expectNoOverlap(narrowMain, narrowAside, `运营主栏/创作节奏栏 ${width}px`)
+    if (width <= 1050) {
+      // P08 §3.3 / §11.1-1：960 / 1024 单列，aside 下沉且最大 480px。
+      const columns = await layout.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length)
+      expect(columns, `运营双栏单列 ${width}px`).toBe(1)
+      expect(narrowAside.y, `节奏栏下沉 ${width}px`).toBeGreaterThanOrEqual(narrowMain.y + narrowMain.height - 1)
+      expect(narrowAside.width, `节奏栏最大 480px ${width}px`).toBeLessThanOrEqual(481)
+      expectWithin(narrowAside, narrowLayout, `创作节奏栏单列 ${width}px`)
+    } else {
+      expect(narrowMain.x + narrowMain.width, `主栏与节奏栏不重叠 ${width}px`).toBeLessThanOrEqual(narrowAside.x + 1)
+      expect(narrowMain.width, `主栏应为主区 ${width}px`).toBeGreaterThan(narrowAside.width)
+      expectNoOverlap(narrowMain, narrowAside, `运营主栏/创作节奏栏 ${width}px`)
+    }
     await expect(strategyCard).toBeVisible()
     await expect(rhythm).toBeVisible()
   }
@@ -178,6 +187,8 @@ test('Electron 账号运营按原型布局并逐项点击功能页签', async ({
   await expect(page.getByText(/v1 · 使用中/)).toBeVisible()
   await page.getByRole('button', { name: '版本历史' }).click()
   await expect(page.getByText(/v1 · 使用中/)).toBeVisible()
+  // P08 §11.1-9：历史视图默认选中 v1，右侧详情不应空白。
+  await expect(page.getByTestId('strategy-version-summary')).toBeVisible()
   await page.getByRole('button', { name: '起号问卷' }).click()
   for (const [label, expected] of [
     ['内容大纲', '未来四周'], ['热点参考', '热点采集未开启'], ['对标参考', '对标参考'],

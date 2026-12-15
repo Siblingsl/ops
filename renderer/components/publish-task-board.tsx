@@ -53,7 +53,7 @@ function badgeTone(state: string): 'gray' | 'green' | 'gamboge' | 'red' | 'ink' 
   return 'ink'
 }
 
-export function PublishTaskBoard({ account }: { account: { id: string } }) {
+export function PublishTaskBoard({ account, canWrite = true }: { account: { id: string }; canWrite?: boolean }) {
   const [rows, setRows] = useState<TaskRow[]>([])
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
@@ -124,7 +124,7 @@ export function PublishTaskBoard({ account }: { account: { id: string } }) {
 
   return (
     <Card data-testid="publish-task-board">
-      <CardHeader title="发布任务看板" desc="任务状态只读可见；重试、跳过都是逐条操作。" />
+      <CardHeader title="发布任务看板" desc={canWrite ? '任务状态只读可见；重试、跳过都是逐条操作。' : '当前为只读权限：仅查看任务状态与打开作品。'} />
       <Notice tone="gamboge">这里没有批量填写、批量提交或全部执行入口；已发布状态只由作品公开回填同步。</Notice>
       {error && <p className="px-4 pt-2 text-[12.5px] text-rose-600">任务读取失败：{error}</p>}
       {!loaded ? <p className="px-4 py-3 text-[12.5px] text-mist-500">正在同步任务队列…</p> : rows.length === 0 ? (
@@ -164,17 +164,18 @@ export function PublishTaskBoard({ account }: { account: { id: string } }) {
                         小红书任务不会由 OPS 点发布；请到小红书草稿箱确认并人工发布。
                       </p>
                     )}
-                    {(row.platform === 'xhs' && (row.state === 'failed' || row.state === 'not_logged_in')) && (
-                      <XhsManualFallbackBar workId={row.work_id} errorCode={row.last_error_code} errorMessage={row.last_error_message} state={row.state} />
+                    {canWrite && row.platform === 'xhs' && (row.state === 'failed' || row.state === 'not_logged_in') && (
+                      <XhsManualFallbackBar workId={row.work_id} errorCode={row.last_error_code} errorMessage={row.last_error_message} state={row.state}
+                        onRegister={() => setAdoptOpenId(row.id)} />
                     )}
-                    {(row.state === 'failed' || row.state === 'not_logged_in') && (
+                    {canWrite && (row.state === 'failed' || row.state === 'not_logged_in') && (
                       <div className="mt-2 flex gap-1">
                         <Button size="sm" variant="secondary" loading={pending === row.id + 'retry'} onClick={() => void change(row, 'retry')}>重试</Button>
                         <Button size="sm" variant="ghost" loading={pending === row.id + 'manual'} onClick={() => void change(row, 'manual')}>改为手动</Button>
                         <Button size="sm" variant="ghost" loading={pending === row.id + 'skip'} onClick={() => void change(row, 'skip')}>跳过</Button>
                       </div>
                     )}
-                    {['ready', 'queued', 'failed', 'not_logged_in', 'filled', 'awaiting_user'].includes(row.state) && (
+                    {canWrite && ['ready', 'queued', 'failed', 'not_logged_in', 'filled', 'awaiting_user'].includes(row.state) && (
                       adoptOpenId === row.id ? (
                         <div className="mt-1.5 space-y-1" data-testid={`publish-task-adopt-form-${row.id}`}>
                           <input data-testid={`publish-task-adopt-url-${row.id}`} defaultValue="" placeholder="平台链接（必填）"
