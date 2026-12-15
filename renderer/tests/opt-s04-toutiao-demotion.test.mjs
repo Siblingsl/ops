@@ -33,8 +33,16 @@ test('新建账号默认只突出公众号与小红书，头条折叠进更多�
   assert.match(source, /if \(platform === 'toutiao'\) pick\('wechat_mp'\)/);
   // 深链带 defaultPlatform="toutiao" 时自动展开，不失效。
   assert.match(source, /useState\(defaultPlatform === 'toutiao'\)/);
-  // matrix.toutiao 完整保留，历史头条账号的类型切换不受影响。
-  assert.match(source, /toutiao: \[[\s\S]*?long_article[\s\S]*?micro_post[\s\S]*?\]/);
+  // D-232：形态清单改由平台注册表提供，历史头条账号仍支持文章与微头条两种形态。
+  const golden = JSON.parse(await fs.readFile(
+    path.join(rendererRoot, '..', 'server', 'internal', 'platformfmt', 'testdata', 'registry.golden.json'),
+    'utf8',
+  ));
+  const toutiao = golden.find((p) => p.key === 'toutiao');
+  assert.ok(toutiao, '注册表缺少 toutiao 平台');
+  const toutiaoFormats = toutiao.formats.map((f) => f.key);
+  assert.ok(toutiaoFormats.includes('long_article') && toutiaoFormats.includes('micro_post'),
+    '注册表 toutiao 平台应包含 long_article 与 micro_post');
 });
 
 test('账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头条账号保持原全量 tab', async () => {

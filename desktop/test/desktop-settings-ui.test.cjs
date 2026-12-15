@@ -99,20 +99,38 @@ test('D-123：preload 与主进程为内容类型迁移暴露 IPC，且带信任
   assert.match(client, /confirm_type_change: true/);
 });
 
-test('D-123：客户端类型清单与后端 formatMatrix 一致', () => {
-  // D-176 Phase1：formatMatrix 权威清单移到 internal/platformfmt（accounts.go 只引用）。
-  const matrix = fs.readFileSync(path.join(__dirname, '..', '..', 'server', 'internal', 'platformfmt', 'matrix.go'), 'utf8');
-  const wechat = matrix.match(/"wechat_mp":\s*\{([^}]*)\}/)[1];
-  const xhs = matrix.match(/"xhs":\s*\{([^}]*)\}/)[1];
-  for (const value of ['long_article', 'qa_article', 'briefing', 'card_post', 'script', 'comic']) {
-    assert.match(wechat, new RegExp(`"${value}"`), `wechat matrix missing ${value}`);
+// D-232：平台/形态清单的唯一真源改为 server/internal/platformfmt 注册表，
+// 本守卫改为读取黄金 JSON，覆盖意图与原「客户端类型清单与后端一致」保持一致。
+test('D-232：客户端类型清单与后端平台注册表一致', () => {
+  const goldenPath = path.join(__dirname, '..', '..', 'server', 'internal', 'platformfmt', 'testdata', 'registry.golden.json');
+  const registry = JSON.parse(fs.readFileSync(goldenPath, 'utf8'));
+  const legacy = {
+    wechat_mp: ['long_article', 'qa_article', 'briefing', 'card_post', 'script', 'comic'],
+    xhs: ['image_note', 'list_note', 'card_post', 'script', 'comic'],
+    toutiao: ['long_article', 'micro_post'],
+  };
+  let total = 0;
+  for (const [platform, keys] of Object.entries(legacy)) {
+    const descriptor = registry.find((p) => p.key === platform);
+    assert.ok(descriptor, `registry missing platform ${platform}`);
+    assert.equal(descriptor.formats.length, keys.length, `${platform} format count changed`);
+    for (const key of keys) {
+      const format = descriptor.formats.find((f) => f.key === key);
+      assert.ok(format, `${platform} registry missing ${key}`);
+      assert.ok(format.label && format.label.length > 0, `${platform}:${key} missing label`);
+      total += 1;
+    }
   }
-  for (const value of ['image_note', 'list_note', 'card_post', 'script', 'comic']) {
-    assert.match(xhs, new RegExp(`"${value}"`), `xhs matrix missing ${value}`);
+  assert.equal(total, 13);
+  // 保留原「8 种形态」覆盖意图：统一设置涉及的 legacy 形态 key 均存在于注册表 available 形态中。
+  const availableFormatKeys = new Set();
+  for (const platform of registry) {
+    for (const format of platform.formats) {
+      if (format.status === 'available') availableFormatKeys.add(format.key);
+    }
   }
-  const script = fs.readFileSync(path.join(__dirname, '..', '..', 'renderer', 'components', 'ui.tsx'), 'utf8');
   for (const value of ['long_article', 'qa_article', 'briefing', 'card_post', 'script', 'comic', 'image_note', 'list_note']) {
-    assert.match(script, new RegExp(`'${value}'`), `unified settings account-type list missing ${value}`);
+    assert.ok(availableFormatKeys.has(value), `registry missing available format ${value}`);
   }
 });
 

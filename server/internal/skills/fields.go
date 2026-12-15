@@ -192,14 +192,14 @@ func ValidateFields(f *SkillFields) error {
 		return validationFieldsErr("生成与智能体入口不能同时关闭", map[string]string{"task_enabled": "invalid", "agent_enabled": "invalid"})
 	}
 	for _, p := range f.Platforms {
-		if _, ok := platformfmt.FormatMatrix[p]; !ok {
+		if !platformfmt.ValidPlatform(p) {
 			return validationFieldsErr("平台不在支持清单", map[string]string{"platforms": "invalid"})
 		}
 	}
 	formatSet := map[string]bool{}
-	for _, fs := range platformfmt.FormatMatrix {
-		for _, fm := range fs {
-			formatSet[fm] = true
+	for _, p := range platformfmt.AvailablePlatforms() {
+		for _, fm := range platformfmt.Formats(p.Key, false) {
+			formatSet[fm.Key] = true
 		}
 	}
 	for _, fm := range f.ContentFormats {
@@ -222,7 +222,7 @@ func ValidateCombos(platforms, formats []string) error {
 	for _, p := range platforms {
 		ok := false
 		if len(formats) == 0 {
-			ok = len(platformfmt.FormatMatrix[p]) > 0
+			ok = len(platformfmt.Formats(p, false)) > 0
 		} else {
 			for _, fm := range formats {
 				if platformfmt.Valid(p, fm) {
@@ -238,8 +238,8 @@ func ValidateCombos(platforms, formats []string) error {
 	for _, fm := range formats {
 		ok := false
 		if len(platforms) == 0 {
-			for p := range platformfmt.FormatMatrix {
-				if platformfmt.Valid(p, fm) {
+			for _, p := range platformfmt.AvailablePlatforms() {
+				if platformfmt.Valid(p.Key, fm) {
 					ok = true
 					break
 				}
@@ -282,10 +282,12 @@ func strIn(arr []string, v string) bool {
 }
 
 // 测试与 builtin 兼容的旧名。
-func normalizeEnumArray(a []string) []string             { return NormalizeEnumArray(a) }
-func validateSkillFields(f *SkillFields) error           { return ValidateFields(f) }
-func validateSkillCombos(platforms, formats []string) error { return ValidateCombos(platforms, formats) }
-func skillTaskAllowed(taskType string) bool              { return TaskAllowed(taskType) }
+func normalizeEnumArray(a []string) []string   { return NormalizeEnumArray(a) }
+func validateSkillFields(f *SkillFields) error { return ValidateFields(f) }
+func validateSkillCombos(platforms, formats []string) error {
+	return ValidateCombos(platforms, formats)
+}
+func skillTaskAllowed(taskType string) bool { return TaskAllowed(taskType) }
 func skillMatchesTarget(f SkillFields, platform, format string) bool {
 	return MatchesTarget(f, platform, format)
 }

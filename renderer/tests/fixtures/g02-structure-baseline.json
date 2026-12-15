@@ -1,7 +1,7 @@
 {
   "schema": "g02-structure-baseline@1",
   "baseline_commit": "3e8be0c1a6f9c5eaaddcc7532dedf7ab935b89fa",
-  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）",
+  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143",
   "scope": {
     "routes": "server/internal/app/agent.go 中以 /agent 开头的 method+path",
     "migrations": "server/internal/db/migrations/*.sql 全量清单",
@@ -1407,7 +1407,9 @@
       "00138_account_merge.sql",
       "00139_parser_learning.sql",
       "00140_browser_task_policy.sql",
-      "00141_parser_event_asset_fk.sql"
+      "00141_parser_event_asset_fk.sql",
+      "00142_account_format_unlock.sql",
+      "00143_creation_template_platform.sql"
     ],
     "shell": {
       "nav": [
@@ -1970,6 +1972,20 @@
       "decision": "D-224",
       "exception": false,
       "reason": "OPT-U04：AI 对话上移主导航第一组，桌面侧栏收敛为 AI 助手/创作/资产与复盘三组（运营入口保留）"
+    },
+    {
+      "category": "migration",
+      "id": "00142_account_format_unlock.sql",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "账号体系与平台形态重构：账号去锁 + preferred_formats + work.format_family"
+    },
+    {
+      "category": "migration",
+      "id": "00143_creation_template_platform.sql",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "账号体系与平台形态重构：creation_template.platform + 索引"
     }
   ],
   "exceptions": [

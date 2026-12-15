@@ -12,6 +12,8 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 type CreationTemplate struct {
@@ -240,11 +242,9 @@ func (s *Server) deleteCreationTemplate(w http.ResponseWriter, r *http.Request) 
 
 // formatKnown reports whether any platform supports this content format.
 func formatKnown(format string) bool {
-	for _, list := range formatMatrix {
-		for _, f := range list {
-			if f == format {
-				return true
-			}
+	for _, p := range platformfmt.AvailablePlatforms() {
+		if platformfmt.Valid(p.Key, format) {
+			return true
 		}
 	}
 	return false

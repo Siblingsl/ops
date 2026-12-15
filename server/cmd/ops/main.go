@@ -20,6 +20,7 @@ import (
 	"ops/internal/db"
 	"ops/internal/documentparse"
 	"ops/internal/mock"
+	"ops/internal/platformfmt"
 )
 
 func main() {
@@ -47,6 +48,8 @@ func main() {
 		err = verifyCommand()
 	case "export":
 		err = exportCommand()
+	case "registry":
+		err = registryCommand()
 	case "parse-service":
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		defer stop()
@@ -54,7 +57,7 @@ func main() {
 	case "__agent_document_parser":
 		err = documentparse.RunWorker()
 	default:
-		fmt.Fprintf(os.Stderr, "用法：ops [serve|migrate|reset-password <username>|grant-admin <username>|revoke-admin <username>|check-formats|verify|export|version]\n")
+		fmt.Fprintf(os.Stderr, "用法：ops [serve|migrate|reset-password <username>|grant-admin <username>|revoke-admin <username>|check-formats|verify|export|registry export|version]\n")
 		os.Exit(2)
 	}
 	if err != nil {
@@ -255,6 +258,15 @@ func setAdmin(grant bool) error {
 		fmt.Printf("用户 %s 已撤销系统超级管理员。\n", name)
 	}
 	return nil
+}
+
+// registryCommand 输出平台与形态注册表的确定性 JSON（D-232），供黄金文件与共享层生成使用。
+func registryCommand() error {
+	if len(os.Args) < 3 || os.Args[2] != "export" {
+		return errors.New("用法：ops registry export")
+	}
+	_, err := os.Stdout.Write(platformfmt.ExportJSON())
+	return err
 }
 
 // CI trigger smoke check on public repository; runtime behavior unchanged.

@@ -54,8 +54,6 @@ type CredState struct {
 }
 
 // formatMatrix / validFormat：权威清单在 platformfmt（D-176 Phase1，与 skills 共用）。
-var formatMatrix = platformfmt.FormatMatrix
-
 func validFormat(platform, format string) bool { return platformfmt.Valid(platform, format) }
 
 const accountCols = `a.id, a.platform, a.name, a.content_format, a.type_note, a.status, a.daily_push_limit, a.created_at, a.is_demo,
@@ -154,11 +152,11 @@ func (s *Server) createAccount(w http.ResponseWriter, r *http.Request) error {
 	if in.Name == "" {
 		return validationFields("请完善账号信息", map[string]string{"name": "请填写账号名称"})
 	}
-	if _, ok := formatMatrix[in.Platform]; !ok {
+	if !platformfmt.ValidPlatform(in.Platform) {
 		return validationFields("请完善账号信息", map[string]string{"platform": "请选择有效平台"})
 	}
 	if !validFormat(in.Platform, in.ContentFormat) {
-		return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容类型（见账号类型说明）"})
+		return validationFields("请完善账号信息", map[string]string{"content_format": "该平台不支持这种内容形态"})
 	}
 	// Q-21（docs/41）：创建时即可设置每日推送上限，复用 PATCH 侧 1..20 校验；
 	// 未传时落 DB 默认值，行为不变。

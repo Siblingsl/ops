@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+
+	"ops/internal/platformfmt"
 )
 
 // D-123（取代 D-048 第 5.2 节的类型锁定）：账号类型改为「同平台内可迁移，但必须显式确认」。
@@ -39,9 +41,40 @@ func TestD048AccountTypeLocked(t *testing.T) {
 	}
 }
 
-// D-048 迁移约束：代码类型矩阵与数据库 CHECK 必须一致——矩阵内组合可落库，平台不支持的组合被拒。
+// D-232：原 FormatMatrix 已由 platformfmt 注册表取代；本用例改为断言注册表约束，
+// 并保留「代码类型矩阵与数据库约束必须一致」的原覆盖意图。
 func TestD048FormatMatrixConstraints(t *testing.T) {
 	_ = env.accounts(t)
+	// legacy 三平台形态 key 集合与原矩阵等价，且 Valid 行为等价（D-232）。
+	legacy := map[string][]string{
+		"wechat_mp": {"long_article", "qa_article", "briefing", "card_post", "script", "comic"},
+		"xhs":       {"image_note", "list_note", "card_post", "script", "comic"},
+		"toutiao":   {"long_article", "micro_post"},
+	}
+	for platform, want := range legacy {
+		defs := platformfmt.Formats(platform, false)
+		got := make([]string, 0, len(defs))
+		for _, d := range defs {
+			got = append(got, d.Key)
+			if !platformfmt.Valid(platform, d.Key) {
+				t.Fatalf("Valid(%s,%s) should be true", platform, d.Key)
+			}
+		}
+		if len(got) != len(want) {
+			t.Fatalf("%s formats = %v, want %v", platform, got, want)
+		}
+		for i := range want {
+			if got[i] != want[i] {
+				t.Fatalf("%s formats = %v, want %v", platform, got, want)
+			}
+		}
+	}
+	for _, c := range [][2]string{{"wechat_mp", "image_note"}, {"xhs", "long_article"}, {"toutiao", "comic"}, {"wechat_mp", "bogus"}} {
+		if platformfmt.Valid(c[0], c[1]) {
+			t.Fatalf("Valid(%s,%s) should be false", c[0], c[1])
+		}
+	}
+
 	var a Account
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{"platform": "xhs", "name": "迁移约束测试", "content_format": "image_note"}, &a)
 	ctx := context.Background()
@@ -49,7 +82,7 @@ func TestD048FormatMatrixConstraints(t *testing.T) {
 	if e := env.srv.db.QueryRow(ctx, `SELECT workspace_id FROM platform_account WHERE id=$1`, a.ID).Scan(&ws); e != nil {
 		t.Fatal(e)
 	}
-	for platform, formats := range formatMatrix {
+	for platform, formats := range legacy {
 		for _, f := range formats {
 			var id uuid.UUID
 			e := env.srv.db.QueryRow(ctx, `INSERT INTO platform_account(workspace_id,platform,name,content_format) VALUES($1,$2,'约束组合',$3) RETURNING id`, ws, platform, f).Scan(&id)
@@ -59,9 +92,8 @@ func TestD048FormatMatrixConstraints(t *testing.T) {
 			_, _ = env.srv.db.Exec(ctx, `DELETE FROM platform_account WHERE id=$1`, id)
 		}
 	}
+	// D-232：00142 已删除数据库枚举 CHECK，非法组合由应用层注册表拒绝（原 DB 层断言迁移到接口层）。
 	for _, c := range [][2]string{{"wechat_mp", "image_note"}, {"wechat_mp", "list_note"}, {"xhs", "long_article"}, {"xhs", "qa_article"}, {"xhs", "briefing"}, {"wechat_mp", "bogus"}, {"toutiao", "comic"}, {"toutiao", "image_note"}} {
-		if _, e := env.srv.db.Exec(ctx, `INSERT INTO platform_account(workspace_id,platform,name,content_format) VALUES($1,$2,'非法组合',$3)`, ws, c[0], c[1]); e == nil {
-			t.Fatalf("invalid combo %s/%s accepted by database", c[0], c[1])
-		}
+		env.expectErr(t, "POST", "/api/v1/accounts", map[string]string{"platform": c[0], "name": "非法组合", "content_format": c[1]}, "validation_failed")
 	}
 }

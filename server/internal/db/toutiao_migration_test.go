@@ -21,6 +21,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/pressly/goose/v3"
+
+	"ops/internal/platformfmt"
 )
 
 // Run explicitly with a built pre-Toutiao binary; never point it at a user's database.
@@ -154,8 +156,16 @@ func TestToutiaoMigrationUpgradeAndDataPreservingRollback(t *testing.T) {
 	}
 	assertToutiaoAccountFormat(t, freshDB, "long_article")
 	assertToutiaoAccountFormat(t, freshDB, "micro_post")
-	if err := insertToutiaoAccount(freshDB, "image_note"); err == nil {
-		t.Fatal("fresh schema accepted an unsupported Toutiao format")
+	// D-232 后数据库层不再用 CHECK 拦截非法「平台+形态」组合（00142 已删除三个 CHECK），
+	// 校验迁移到应用层 platformfmt.Valid；此处断言 DB 层允许插入、注册表拒绝该组合。
+	if err := insertToutiaoAccount(freshDB, "image_note"); err != nil {
+		t.Fatalf("fresh schema rejected Toutiao image_note after 00142 dropped CHECK constraints: %v", err)
+	}
+	if platformfmt.Valid("toutiao", "image_note") {
+		t.Fatal("platformfmt registry accepted unsupported Toutiao format image_note")
+	}
+	if !platformfmt.Valid("toutiao", "long_article") || !platformfmt.Valid("toutiao", "micro_post") {
+		t.Fatal("platformfmt registry rejected a supported Toutiao format")
 	}
 
 	upgradeDB, upgradeURL := newToutiaoMigrationTestDB(t)
@@ -352,7 +362,8 @@ func insertToutiaoAccountWithID(t *testing.T, database *sql.DB, id, format strin
 	if _, err := database.Exec(`INSERT INTO workspace (id, name) VALUES ($1, '头条回退验收工作区')`, workspaceID); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := database.Exec(`INSERT INTO platform_account (id, workspace_id, platform, name, content_format) VALUES ($1, $2, 'toutiao', '回退保护账号', $3)`, id, workspaceID, format); err != nil {
+	// 兼容窗口内服务端始终写非空默认偏好（R-05），夹具与之一致，避免 00142 Down 守卫误判。
+	if _, err := database.Exec(`INSERT INTO platform_account (id, workspace_id, platform, name, content_format, preferred_formats) VALUES ($1, $2, 'toutiao', '回退保护账号', $3, ARRAY[$3])`, id, workspaceID, format); err != nil {
 		t.Fatal(err)
 	}
 	return id
