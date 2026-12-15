@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Empty, Input, PageLoading } from '@/components/ui'
+import { Button, Empty, Input, PageLoading, platformFormatLabel, platformLabelOf } from '@/components/ui'
 import { errorMessage, get, post, put } from '@/lib/api'
 import { relTime } from '@/lib/format'
 import { contentStateLabel, fieldNameLabel, fieldStateLabel, platformErrorCopy } from '@/lib/platform-errors'
@@ -41,18 +41,19 @@ function dateText(value: string | null | undefined) {
   return value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '平台未提供'
 }
 
-export function mirrorDraftBlockReason(mirror: PlatformWorkMirror, account: Account): string | null {
+export function mirrorTargetFormat(mirror: PlatformWorkMirror): string | null {
+  if (mirror.platform === 'wechat_mp' && mirror.remote_content_type === 'wechat_article') return 'long_article'
+  if (mirror.platform === 'xhs' && mirror.remote_content_type === 'image_note') return 'image_note'
+  return null
+}
+
+export function mirrorDraftBlockReason(mirror: PlatformWorkMirror): string | null {
   if (mirror.is_bound || mirror.bindings.length > 0) return '该平台作品已关联本地作品，请从关联作品继续查看或编辑。'
   if (mirror.remote_status !== 'published') return '平台作品不是已发布状态，暂不能从中创建草稿。'
   if (mirror.content_state !== 'complete' || !mirror.body_text.trim()) return '正文尚未完整同步，完成同步后才能创建草稿。'
   if (mirror.cover_ref || mirror.media_refs.length > 0) return '作品含封面或媒体引用，当前无法无损复制到本地草稿。'
   if (mirror.body_structure.some((block) => block.type !== 'paragraph')) return '作品包含当前编辑器不支持的排版，无法无损转换。'
-  if (mirror.platform === 'wechat_mp' && (mirror.remote_content_type !== 'wechat_article' || account.content_format !== 'long_article')) {
-    return '当前公众号账号类型不支持该作品体裁。'
-  }
-  if (mirror.platform === 'xhs' && (mirror.remote_content_type !== 'image_note' || account.content_format !== 'image_note')) {
-    return '当前小红书账号类型不支持该作品体裁。'
-  }
+  if (!mirrorTargetFormat(mirror)) return '当前账号不支持该作品体裁，无法无损转为本地草稿。'
   return null
 }
 
@@ -113,7 +114,7 @@ function PlatformMirrorLinkDialog({ account, mirror, onClose, onLinked }: {
     <Dialog open onClose={onClose} title="关联现有作品" desc="系统只按平台作品编号建立关联，不按标题或封面相似度自动匹配。" width="max-w-[720px]" className="desktop-works-link-dialog">
       <div className="space-y-4">
         <div className="rounded-lg bg-mist-50 p-3 text-[13px] text-mist-700">
-          <div><strong>当前账号：</strong>{account.name}（{account.platform === 'xhs' ? '小红书' : '公众号'}）</div>
+          <div><strong>当前账号：</strong>{account.name}（{platformLabelOf(account.platform)}）</div>
           <div className="mt-1 break-all"><strong>平台编号：</strong>{mirror.external_id}</div>
           <div className="mt-1"><strong>平台体裁 / 发布时间：</strong>{contentTypeName[mirror.remote_content_type] ?? mirror.remote_content_type} · {dateText(mirror.published_at)}</div>
         </div>
@@ -125,7 +126,7 @@ function PlatformMirrorLinkDialog({ account, mirror, onClose, onLinked }: {
             {(works.data ?? []).map((work) => (
               <button key={work.id} type="button" onClick={() => setSelectedID(work.id)}
                 className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-[13px] ${selectedID === work.id ? 'bg-ink-50 text-ink-800' : 'hover:bg-mist-50'}`}>
-                <span className="min-w-0"><strong className="block truncate">{work.title || '未命名作品'}</strong><small className="text-mist-500">{work.content_format} · {work.status}</small></span>
+                <span className="min-w-0"><strong className="block truncate">{work.title || '未命名作品'}</strong><small className="text-mist-500">{platformFormatLabel(account.platform, work.content_format)} · {work.status}</small></span>
                 <span className="shrink-0 text-xs text-mist-500">{selectedID === work.id ? '已选择' : '选择'}</span>
               </button>
             ))}
@@ -134,8 +135,8 @@ function PlatformMirrorLinkDialog({ account, mirror, onClose, onLinked }: {
         {selectedID && (selected.isLoading ? <p className="text-sm text-mist-400">正在核对所选作品…</p> : selected.data && (
           <div className="rounded-lg border border-gamboge-200 bg-gamboge-50 p-3 text-[13px] text-gamboge-900">
             <strong>请确认关联对象</strong>
-            <p className="mt-1">本地作品《{selected.data.title || '未命名作品'}》 · {selected.data.content_format} · {selected.data.status}</p>
-            {selected.data.content_format !== (mirror.platform === 'wechat_mp' ? 'long_article' : 'image_note') &&
+            <p className="mt-1">本地作品《{selected.data.title || '未命名作品'}》 · {platformFormatLabel(selected.data.platform, selected.data.content_format)} · {selected.data.status}</p>
+            {selected.data.content_format !== mirrorTargetFormat(mirror) &&
               <p className="mt-1">平台体裁与本地作品类型不同，请确认绑定的确是同一篇已发布作品。</p>}
             {selected.data.external_id && <p className="mt-1">该本地作品已有平台编号 {selected.data.external_id}，为避免覆盖，不能在此替换。</p>}
           </div>
@@ -183,7 +184,7 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
     }
   }, [metricOperation.data?.operation.status])
   const mirror = query.data
-  const draftBlockReason = mirror ? mirrorDraftBlockReason(mirror, account) : null
+  const draftBlockReason = mirror ? mirrorDraftBlockReason(mirror) : null
   const draftRepair = mirror && draftBlockReason ? mirrorDraftRepair(mirror) : null
   const latestMetric = mirror?.metric_observations[0]
   return (
@@ -199,7 +200,7 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
         </div>
         <dl className="desktop-works-mirror-meta grid gap-3 rounded-lg bg-mist-50 p-4 sm:grid-cols-2">
           {/* P04 §10.2 设计增强：源码 6 项 meta 之外补 4 项，全部来自真实 mirror 字段。 */}
-          <div><dt className="text-mist-500">当前账号</dt><dd className="mt-1">{account.name}（{account.platform === 'xhs' ? '小红书' : '公众号'}）</dd></div>
+          <div><dt className="text-mist-500">当前账号</dt><dd className="mt-1">{account.name}（{platformLabelOf(account.platform)}）</dd></div>
           <div><dt className="text-mist-500">平台体裁</dt><dd className="mt-1">{contentTypeName[mirror.remote_content_type] ?? mirror.remote_content_type}</dd></div>
           <div><dt className="text-mist-500">发布状态</dt><dd className="mt-1">{remoteStatusName[mirror.remote_status] ?? mirror.remote_status}</dd></div>
           <div><dt className="text-mist-500">正文完整性</dt><dd className="mt-1">{mirror.content_state === 'complete' ? (mirror.body_text.trim() ? '正文完整' : '正文为空') : '正文不完整'}</dd></div>

@@ -14,12 +14,13 @@ import {
   CardHeader,
   Empty,
   Field,
+  FormatBadge,
   platformFormatLabel,
   HumanGate,
   Input,
   Notice,
   PageHeader,
-  platformLabel,
+  platformLabelOf,
   Select,
   Spinner,
   Tabs,
@@ -282,7 +283,7 @@ function StrategyEditor({
         </div>
       </fieldset>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="作品形态" hint="方案按账号类型展开；账号类型变更后请重新生成方案" plain>
+        <Field label="作品形态" hint="方案可按平台多种形态展开，槽位可混合；重新生成后按新方案执行" plain>
           <div className="flex h-9 items-center rounded-lg bg-mist-50 px-3 text-sm text-mist-700">{platformFormatLabel(account.platform, value.cadence.format)}</div>
         </Field>
         <Field label="阶段">
@@ -762,7 +763,7 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
               </>
             ) : (
               <>
-                <Notice>平台：{platformLabel[account.platform]}。差异化依据你提供的真实经历；旧作品可不填。</Notice>
+                <Notice>平台：{platformLabelOf(account.platform)}。差异化依据你提供的真实经历；旧作品可不填。</Notice>
                 {(['domain', 'experiences', 'audience', 'goal'] as const).map((key) => (
                   <Field
                     key={key}
@@ -786,7 +787,7 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
                       onChange={(e) => setQuestion((q) => ({ ...q, weekly_hours: Number(e.target.value) }))}
                     />
                   </Field>
-                  <Field label="形态" hint="按账号类型固定；账号类型变更后请重新生成方案" plain>
+                  <Field label="形态" hint="方案可按平台多种形态展开，槽位可混合；重新生成后按新方案执行" plain>
                     <div className="flex h-9 items-center rounded-lg bg-mist-50 px-3 text-sm text-mist-700">{platformFormatLabel(account.platform, question.format)}</div>
                   </Field>
                 </div>
@@ -920,7 +921,7 @@ function PlanPanel({ account }: { account: Account }) {
                           {slots.map((s) => (
                             <div key={s.id} className="mb-3 space-y-2">
                               <Badge>{s.pillar}</Badge>
-                              <p className="text-xs text-mist-500">{platformFormatLabel(account.platform, s.format)}</p>
+                              <div><FormatBadge platform={account.platform} format={s.format} /></div>
                               {s.hot_alternative && <p className="text-xs text-ink-700">可替换为热点选题：{s.hot_alternative.hot_item.title}（见今日热点；由你逐条决定）</p>}
                               {s.status === 'adopted' ? (
                                 <>

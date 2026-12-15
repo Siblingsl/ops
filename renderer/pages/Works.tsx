@@ -5,7 +5,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { DeriveDialog } from '@/components/derive'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, Empty, IconButton, Input, MoreMenu, PageHeader, PageLoading, PageState, StatusBadge, Tabs } from '@/components/ui'
+import { Button, Card, cn, Empty, IconButton, Input, MoreMenu, PageHeader, PageLoading, PageState, platformFormatDefs, StatusBadge, Tabs } from '@/components/ui'
 import { del, errorMessage, get, getPage, patch, post } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { relTime } from '@/lib/format'
@@ -242,7 +242,7 @@ export default function Works() {
   return (
     <div className={cn('animate-fade-in', desktopPresentation && 'desktop-works-page')}>
       <PageHeader title="作品" desc={desktopPresentation ? '每一篇内容，都有自己的生长节奏。' : `${acc.name} 的全部作品`} action={sourceView === 'local' && canWrite ? <div className="flex gap-2">
-        {acc.platform === 'wechat_mp' && acc.content_format === 'long_article' && <Button variant="secondary" onClick={() => setImportOpen(true)}>导入旧文</Button>}
+        {platformFormatDefs(acc.platform).some((f) => f.import) && <Button variant="secondary" onClick={() => setImportOpen(true)}>导入旧文</Button>}
         <Button variant="primary" icon={<PenLine className="size-4" />} onClick={() => create()}>新建作品</Button>
       </div> : undefined} />
       <div className="desktop-works-source-row mb-5">

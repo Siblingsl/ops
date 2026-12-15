@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, BookOpenCheck, Bot, CalendarDays, CheckCircle2, ChevronDown, Circle, ClipboardCheck, Compass, Cpu, FilePen, HeartPulse, KeyRound, Lightbulb, PenLine, Send, Shield, Sparkles, TrendingUp, UploadCloud } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, Card, cn, platformFormatLabel, PageHeader, PageState, StatusBadge, statusMeta, Badge } from '@/components/ui'
+import { Button, Card, cn, platformFormatDefs, platformFormatLabel, PageHeader, PageState, StatusBadge, statusMeta, Badge } from '@/components/ui'
 import { get } from '@/lib/api'
 import { fmtNum, relTime } from '@/lib/format'
 import { useAgentBootstrap } from '@/lib/agent'
@@ -592,7 +592,9 @@ const P02_CSS = `
 
 function platformBadgeLabel(account: Account) {
   const names: Record<Account['platform'], string> = { wechat_mp: '公众号', xhs: '小红书', toutiao: '头条号' }
-  return `${names[account.platform] ?? account.platform} · ${platformFormatLabel(account.platform, account.content_format)}`
+  const def = account.content_format ? platformFormatLabel(account.platform, account.content_format) : '未设置'
+  const preferred = (account.preferred_formats ?? []).map((f) => platformFormatLabel(account.platform, f)).filter(Boolean)
+  return `${names[account.platform] ?? account.platform} · 默认形态：${def}${preferred.length ? ` · 常用形态：${preferred.join('、')}` : ''}`
 }
 
 function featureProgress(status?: WorkStatus) {
@@ -794,7 +796,7 @@ function DesktopDashboard({
           <section className="desktop-all-todos" aria-labelledby="desktop-all-todos-title"><h2 id="desktop-all-todos-title">全部作品待办</h2><div className="p02-todos-grid">{groups.map((group) => {
             const items = data.todos.filter((todo) => group.kinds.includes(todo.kind))
             const mixedFormat = new Set(items.map((todo) => todo.content_format).filter(Boolean)).size > 1
-            return <Card key={group.title} className="flex flex-col"><div className="flex items-center gap-2"><span className="text-mist-400">{group.icon}</span><h3>{group.title}</h3><span className="ml-auto text-xs tabular-nums text-mist-400">{items.length}</span></div>{items.length === 0 ? <p className="px-3 py-6 text-center text-[12px] text-mist-400">{group.empty}</p> : <ul className="divide-y divide-mist-100">{items.slice(0, 6).map((todo) => <li key={todo.work_id + todo.kind}><Link to={todoLink(todo, account.id, account.platform)} className="group flex items-center gap-2 transition hover:bg-mist-50"><div className="min-w-0 flex-1"><div className="todo-title font-medium text-mist-800 group-hover:text-ink-700">{todo.title || '未命名作品'}</div><div className="mt-0.5 flex items-center gap-1.5 overflow-hidden text-[11px] text-mist-500"><StatusBadge status={todo.status} />{(mixedFormat || account.platform === 'toutiao') && todo.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(account.platform, todo.content_format)}</span>}<span className="min-w-0 truncate">{todo.hint} · {relTime(todo.at)}</span></div></div><ArrowRight className="size-4 shrink-0 text-mist-300" /></Link></li>)}</ul>}
+            return <Card key={group.title} className="flex flex-col"><div className="flex items-center gap-2"><span className="text-mist-400">{group.icon}</span><h3>{group.title}</h3><span className="ml-auto text-xs tabular-nums text-mist-400">{items.length}</span></div>{items.length === 0 ? <p className="px-3 py-6 text-center text-[12px] text-mist-400">{group.empty}</p> : <ul className="divide-y divide-mist-100">{items.slice(0, 6).map((todo) => <li key={todo.work_id + todo.kind}><Link to={todoLink(todo, account.id, account.platform)} className="group flex items-center gap-2 transition hover:bg-mist-50"><div className="min-w-0 flex-1"><div className="todo-title font-medium text-mist-800 group-hover:text-ink-700">{todo.title || '未命名作品'}</div><div className="mt-0.5 flex items-center gap-1.5 overflow-hidden text-[11px] text-mist-500"><StatusBadge status={todo.status} />{(mixedFormat || platformFormatDefs(account.platform).length > 1) && todo.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(account.platform, todo.content_format)}</span>}<span className="min-w-0 truncate">{todo.hint} · {relTime(todo.at)}</span></div></div><ArrowRight className="size-4 shrink-0 text-mist-300" /></Link></li>)}</ul>}
               {/* DB-03：每列只显示 6 条，剩下的必须给"查看全部（N）"而不是静默截断。 */}
               {items.length > 6 && (
                 <Link to={`/a/${account.id}/works?status=${groupStatus(group.kinds)}`} className="mt-auto block border-t border-mist-100 px-3 py-2.5 text-center text-[12px] font-medium text-ink-700 transition hover:bg-mist-50">
@@ -898,7 +900,7 @@ export default function Dashboard() {
                       <Link to={todoLink(t, acc.id, acc.platform)} {...prefetch.hover(t.work_id)} className="group flex items-center gap-3 px-5 py-3 transition hover:bg-mist-50">
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[13.5px] font-medium text-mist-800 group-hover:text-ink-700">{t.title || '未命名作品'}</div>
-                          <div className="mt-0.5 flex items-center gap-2 text-xs text-mist-500"><StatusBadge status={t.status} />{(mixedFormat || acc.platform === 'toutiao') && t.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(acc.platform, t.content_format)}</span>} {t.hint} · {relTime(t.at)}</div>
+                          <div className="mt-0.5 flex items-center gap-2 text-xs text-mist-500"><StatusBadge status={t.status} />{(mixedFormat || platformFormatDefs(acc.platform).length > 1) && t.content_format && <span className="rounded bg-mist-100 px-1 py-px text-[10.5px]">{platformFormatLabel(acc.platform, t.content_format)}</span>} {t.hint} · {relTime(t.at)}</div>
                         </div>
                         <ArrowRight className="size-4 text-mist-300 transition group-hover:translate-x-0.5 group-hover:text-ink-500" />
                       </Link>

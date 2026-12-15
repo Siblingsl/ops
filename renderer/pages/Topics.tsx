@@ -9,7 +9,7 @@ import { toast } from 'sonner'
 import { Dialog, Drawer, confirm } from '@/components/dialog'
 import { AIFeedback, RefsNote, sendFeedback } from '@/components/refs'
 import { StarButton } from '@/components/star-button'
-import { Badge, Button, Card, cn, Empty, Field, platformFormatLabel, HumanGate, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, Switch, Tabs, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, Empty, Field, platformFormatDefs, platformFormatLabel, HumanGate, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, Switch, Tabs, Textarea } from '@/components/ui'
 import { InboxPanel } from '@/components/inbox-panel'
 import { TopicDiagnosisPanel } from './topic-diagnosis'
 import { TopicScoreBars, TopicScorePanel } from './topic-score'
@@ -20,8 +20,18 @@ import { isEnterWithoutComposition } from '@/lib/keyboard'
 import { type AIRefs, relTime, runeLen } from '@/lib/format'
 import { useCanWrite, useCurrentAccount, useInvalidate } from '@/lib/session'
 import { deleteWithUndo } from '@/lib/undo'
-import type { ContentFormat, InboxPage, Platform, Series, Topic, TopicPage, TopicStock, Work } from '@/lib/types'
+import type { Account, InboxPage, Platform, Series, Topic, TopicPage, TopicStock, Work } from '@/lib/types'
+import { defaultFormat, formatDef } from '../../shared/platform-registry'
 import './topics/topics-p03.css'
+
+// D-232：选题默认形态的偏好链——常用形态偏好首项 → 账号默认形态 → 平台默认形态。
+function preferredFormatFor(acc: Pick<Account, 'platform' | 'content_format' | 'preferred_formats'> | undefined): string {
+  if (!acc) return ''
+  const preferred = (acc.preferred_formats ?? []).find((f) => !!formatDef(acc.platform, f))
+  if (preferred) return preferred
+  if (acc.content_format && formatDef(acc.platform, acc.content_format)) return acc.content_format
+  return defaultFormat(acc.platform)
+}
 
 interface Suggestion {
 	hot_item_id?: string | null
@@ -120,19 +130,20 @@ function useAddSuggestion(accountId: string, source: string, callId: string | nu
   return { added, adding, add, topicIDs, ignored, ignore, reset: () => { setAdded({}); setTopicIDs({}); setIgnored({}) } }
 }
 
-function SuggestDrawer({ open, onClose, accountId, platform, accountFormat }: { open: boolean; onClose: () => void; accountId: string; platform: Platform; accountFormat: string }) {
+function SuggestDrawer({ open, onClose, accountId, platform, initialFormat }: { open: boolean; onClose: () => void; accountId: string; platform: Platform; initialFormat: string }) {
   const [direction, setDirection] = useState('')
-  const [contentFormat, setContentFormat] = useState(accountFormat)
+  const [contentFormat, setContentFormat] = useState(initialFormat)
   const [list, setList] = useState<Suggestion[]>([])
   const [refs, setRefs] = useState<AIRefs | null>(null)
   const [callId, setCallId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const s = useAddSuggestion(accountId, 'ai', callId)
-  useEffect(() => setContentFormat(accountFormat), [accountFormat])
+  const formats = platformFormatDefs(platform)
+  useEffect(() => setContentFormat(initialFormat), [initialFormat])
   const run = async () => {
     setBusy(true)
     try {
-      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id: string }>(`/accounts/${accountId}/topics/suggest`, { direction, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
+      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id: string }>(`/accounts/${accountId}/topics/suggest`, { direction, ...(contentFormat ? { content_format: contentFormat } : {}) })
       setList(r.suggestions)
       setRefs(r.refs)
       setCallId(r.ai_call_id)
@@ -145,7 +156,7 @@ function SuggestDrawer({ open, onClose, accountId, platform, accountFormat }: { 
   }
   return (
     <Drawer open={open} onClose={onClose} title="AI 选题建议" desc="建议不会自动进入选题池，需要你逐条挑选。" width="w-[560px]">
-      {platform === 'toutiao' && <Field className="mb-3" label="本批选题形态"><Select value={contentFormat} onChange={(e) => setContentFormat(e.target.value)}><option value="long_article">文章</option><option value="micro_post">微头条</option></Select></Field>}
+      {formats.length > 1 && <Field className="mb-3" label="本批选题形态"><Select value={contentFormat} onChange={(e) => setContentFormat(e.target.value)}>{formats.map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(platform, f.key)}</option>)}</Select></Field>}
       <div className="flex gap-2">
         <Input value={direction} onChange={(e) => setDirection(e.target.value)} placeholder="方向关键词（可选），例如：时间管理" onKeyDown={(e) => isEnterWithoutComposition(e.nativeEvent) && run()} />
         <Button variant="primary" onClick={run} loading={busy} icon={<Sparkles className="size-4" />}>生成</Button>
@@ -161,20 +172,21 @@ function SuggestDrawer({ open, onClose, accountId, platform, accountFormat }: { 
   )
 }
 
-function HotSuggestDrawer({ open, onClose, accountId, platform, accountFormat }: { open: boolean; onClose: () => void; accountId: string; platform: Platform; accountFormat: string }) {
+function HotSuggestDrawer({ open, onClose, accountId, platform, initialFormat }: { open: boolean; onClose: () => void; accountId: string; platform: Platform; initialFormat: string }) {
   const [direction, setDirection] = useState('')
-  const [contentFormat, setContentFormat] = useState(accountFormat)
+  const [contentFormat, setContentFormat] = useState(initialFormat)
   const [context, setContext] = useState('')
   const [list, setList] = useState<Suggestion[]>([])
   const [refs, setRefs] = useState<AIRefs | null>(null)
   const [callId, setCallId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const s = useAddSuggestion(accountId, 'hot', callId)
-  useEffect(() => setContentFormat(accountFormat), [accountFormat])
+  const formats = platformFormatDefs(platform)
+  useEffect(() => setContentFormat(initialFormat), [initialFormat])
   const run = async () => {
     setBusy(true)
     try {
-      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id?: string }>(`/accounts/${accountId}/topics/hot-suggest`, { direction, context, ...(platform === 'toutiao' ? { content_format: contentFormat } : {}) })
+      const r = await postLong<{ suggestions: Suggestion[]; refs: AIRefs; ai_call_id?: string }>(`/accounts/${accountId}/topics/hot-suggest`, { direction, context, ...(contentFormat ? { content_format: contentFormat } : {}) })
       setList(r.suggestions)
       setRefs(r.refs)
       setCallId(r.ai_call_id ?? null)
@@ -188,7 +200,7 @@ function HotSuggestDrawer({ open, onClose, accountId, platform, accountFormat }:
   return (
     <Drawer open={open} onClose={onClose} title="热点选题" desc="使用已匹配的受控来源热点，也可粘贴公开资讯摘要；建议逐条入库。" width="w-[560px]">
       <div className="space-y-3">
-        {platform === 'toutiao' && <Field label="本批选题形态"><Select value={contentFormat} onChange={(e) => setContentFormat(e.target.value)}><option value="long_article">文章</option><option value="micro_post">微头条</option></Select></Field>}
+        {formats.length > 1 && <Field label="本批选题形态"><Select value={contentFormat} onChange={(e) => setContentFormat(e.target.value)}>{formats.map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(platform, f.key)}</option>)}</Select></Field>}
         <Field label="方向（可选）">
           <Input value={direction} onChange={(e) => setDirection(e.target.value)} placeholder="例如：职场沟通、育儿" onKeyDown={(e) => isEnterWithoutComposition(e.nativeEvent) && run()} />
         </Field>
@@ -208,14 +220,14 @@ function HotSuggestDrawer({ open, onClose, accountId, platform, accountFormat }:
   )
 }
 
-function TopicEditDialog({ t, accountFormat, accountPlatform, series, initialAngle, onClose }: { t: Topic; accountFormat: string; accountPlatform: Platform; series: Series[]; initialAngle?: string; onClose: () => void }) {
+function TopicEditDialog({ t, accountPlatform, series, initialAngle, onClose }: { t: Topic; accountPlatform: Platform; series: Series[]; initialAngle?: string; onClose: () => void }) {
   const inv = useInvalidate()
   const [f, setF] = useState({
     title: t.title, angle: initialAngle ?? t.angle, audience: t.audience ?? '', hook: t.hook ?? '', needed: (t.needed_materials ?? []).join('、'),
     format: t.format ?? '', planned_date: t.planned_date ?? '', series_id: t.series_id ?? '',
   })
   const [busy, setBusy] = useState(false)
-  const formats = accountPlatform === 'toutiao' ? ['long_article', 'micro_post'] : accountFormat ? [accountFormat] : []
+  const formats = platformFormatDefs(accountPlatform).map((f) => f.key)
   const save = async () => {
     setBusy(true)
     try {
@@ -357,7 +369,7 @@ function ScoreBar({ label, value, tip }: { label: string; value: number | null |
   )
 }
 
-function TopicCard({ t, accountId, accountFormat, accountPlatform, series, focused, primed, desktop, selected, onSelect }: { t: Topic; accountId: string; accountFormat: string; accountPlatform: Platform; series: Series[]; focused: boolean; primed?: boolean; desktop?: boolean; selected?: boolean; onSelect?: () => void }) {
+function TopicCard({ t, accountId, accountPlatform, series, focused, primed, desktop, selected, onSelect }: { t: Topic; accountId: string; accountPlatform: Platform; series: Series[]; focused: boolean; primed?: boolean; desktop?: boolean; selected?: boolean; onSelect?: () => void }) {
   const inv = useInvalidate()
   const qc = useQueryClient()
   const canWrite = useCanWrite()
@@ -498,7 +510,7 @@ function TopicCard({ t, accountId, accountFormat, accountPlatform, series, focus
           <div className={cn('mt-2 flex flex-wrap gap-1', desktop && 'desktop-topic-row-tags')}>
             <StockBadge t={t} />
             {t.format && <Badge tone="ink">{platformFormatLabel(accountPlatform, t.format)}</Badge>}
-            {accountPlatform !== 'toutiao' && t.format && accountFormat && t.format !== accountFormat && <Badge tone="red">形态与账号类型不匹配</Badge>}
+            {t.format && !formatDef(accountPlatform, t.format) && <Badge tone="red">形态不受平台支持</Badge>}
             {t.planned_date && <Badge tone="gamboge"><CalendarDays className="size-3" />计划 {t.planned_date.slice(5)}</Badge>}
             {sr && <Badge><Layers className="size-3" />{sr.name}</Badge>}
             {t.needed_materials?.slice(0, 3).map((m) => <Badge key={m}>需要：{m}</Badge>)}
@@ -528,7 +540,7 @@ function TopicCard({ t, accountId, accountFormat, accountPlatform, series, focus
         </div>
         {primed && !t.work_id && canWrite && <p className="mt-2 text-[12px] text-ink-700">这是最早采用、还没开始写的选题，点「开始创作」进入编辑器。</p>}
       </Card>
-      {edit && <TopicEditDialog t={{ ...t, account_id: t.account_id ?? accountId }} accountFormat={accountFormat} accountPlatform={accountPlatform} series={series} onClose={() => setEdit(false)} />}
+      {edit && <TopicEditDialog t={{ ...t, account_id: t.account_id ?? accountId }} accountPlatform={accountPlatform} series={series} onClose={() => setEdit(false)} />}
       {stockAction && <StockActionDialog t={t} mode={stockAction} onClose={() => setStockAction(null)} />}
     </div>
   )
@@ -629,6 +641,7 @@ type Tab = Topic['status'] | 'inbox' | 'series'
 export default function Topics() {
   const acc = useCurrentAccount()
   const canWrite = useCanWrite()
+  const initialTopicFormat = preferredFormatFor(acc)
   const [params, setParams] = useSearchParams()
   const tab: Tab = ['pending', 'adopted', 'dropped', 'inbox', 'series'].includes(params.get('tab') ?? '') ? params.get('tab') as Tab : 'pending'
   const setTab = (value: Tab) => {
@@ -643,7 +656,7 @@ export default function Topics() {
   const [adding, setAdding] = useState(false)
   const [title, setTitle] = useState('')
   const [angle, setAngle] = useState('')
-  const [topicFormat, setTopicFormat] = useState(acc?.content_format ?? 'long_article')
+  const [topicFormat, setTopicFormat] = useState(initialTopicFormat)
   const [similar, setSimilar] = useState<string[]>([])
   const [byScore, setByScore] = useState(false)
   const [scoring, setScoring] = useState(false)
@@ -678,14 +691,14 @@ export default function Topics() {
       if (params.get('new')) {
         setSimilar([])
         setTitle(params.get('title') ?? '')
-        setTopicFormat(acc?.content_format ?? 'long_article')
+        setTopicFormat(initialTopicFormat)
         setAdding(true)
       }
       const n = new URLSearchParams(params)
       for (const k of ['suggest', 'new', 'title', 'hot']) n.delete(k)
       setParams(n, { replace: true })
     }
-  }, [params, setParams, acc?.content_format])
+  }, [params, setParams, initialTopicFormat])
   const data = topicQuery.data?.pages.flatMap((page) => page.items)
   useEffect(() => {
     setSourceFilter(params.get('source') ?? 'all')
@@ -722,7 +735,7 @@ export default function Topics() {
   }
   const save = async () => {
     try {
-      const r = await post<{ topic: Topic; similar: string[] }>(`/accounts/${acc.id}/topics`, { title, angle, ...(acc.platform === 'toutiao' ? { format: topicFormat } : {}) })
+      const r = await post<{ topic: Topic; similar: string[] }>(`/accounts/${acc.id}/topics`, { title, angle, ...(topicFormat ? { format: topicFormat } : {}) })
       inv(['topics', acc.id])
       setSimilar(r.similar)
       setTitle('')
@@ -737,7 +750,7 @@ export default function Topics() {
     setSimilar([])
     setTitle('')
     setAngle('')
-    setTopicFormat(acc.content_format)
+    setTopicFormat(initialTopicFormat)
     setAdding(true)
   }
   const score = async () => {
@@ -823,7 +836,7 @@ export default function Topics() {
               action={canWrite && tab === 'pending' ? <div className="flex flex-wrap justify-center gap-2"><Button variant="primary" icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button><Button icon={<Plus className="size-4" />} onClick={openAddTopic}>手动添加</Button></div> : undefined} />
           ) : <>
             {tab === 'pending' && byScore && <p className="desktop-topic-score-note"><BookOpen className="mr-1 inline size-3.5" />综合排序 = 契合度、素材充足度、新颖度的加权；只是参考，不预测阅读量。</p>}
-            {desktopShown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountFormat={acc.content_format} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} desktop selected={t.id === selectedTopic?.id} onSelect={() => setSelectedTopicId(t.id)} />)}
+            {desktopShown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} desktop selected={t.id === selectedTopic?.id} onSelect={() => setSelectedTopicId(t.id)} />)}
           </>}
           {tab !== 'inbox' && topicQuery.hasNextPage && <div className="desktop-topic-load-more"><Button variant="outline" loading={topicQuery.isFetchingNextPage} onClick={() => void topicQuery.fetchNextPage()}>加载更多选题</Button></div>}
         </section>
@@ -870,19 +883,19 @@ export default function Topics() {
       ) : (
         <>
           {tab === 'pending' && byScore && <p className="mb-3 text-[12px] text-mist-400"><BookOpen className="mr-1 inline size-3.5" />综合排序 = 契合度、素材充足度、新颖度的加权；只是参考，不预测阅读量。</p>}
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{shown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountFormat={acc.content_format} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} />)}</div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{shown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} />)}</div>
         </>
       )}
       {!desktopPresentation && tab !== 'inbox' && topicQuery.hasNextPage && <div className="mt-5 flex justify-center"><Button variant="outline" loading={topicQuery.isFetchingNextPage} onClick={() => void topicQuery.fetchNextPage()}>加载更多选题</Button></div>}
-      <SuggestDrawer open={suggest} onClose={() => setSuggest(false)} accountId={acc.id} platform={acc.platform} accountFormat={acc.content_format} />
-      <HotSuggestDrawer open={hotSuggest} onClose={() => setHotSuggest(false)} accountId={acc.id} platform={acc.platform} accountFormat={acc.content_format} />
-      {diagnosisEdit && <TopicEditDialog t={{ ...diagnosisEdit.topic, account_id: diagnosisEdit.topic.account_id ?? acc.id }} accountFormat={acc.content_format} accountPlatform={acc.platform} series={series.data ?? []} initialAngle={diagnosisEdit.angle} onClose={() => setDiagnosisEdit(null)} />}
+      <SuggestDrawer open={suggest} onClose={() => setSuggest(false)} accountId={acc.id} platform={acc.platform} initialFormat={initialTopicFormat} />
+      <HotSuggestDrawer open={hotSuggest} onClose={() => setHotSuggest(false)} accountId={acc.id} platform={acc.platform} initialFormat={initialTopicFormat} />
+      {diagnosisEdit && <TopicEditDialog t={{ ...diagnosisEdit.topic, account_id: diagnosisEdit.topic.account_id ?? acc.id }} accountPlatform={acc.platform} series={series.data ?? []} initialAngle={diagnosisEdit.angle} onClose={() => setDiagnosisEdit(null)} />}
       <Dialog open={adding} onClose={() => setAdding(false)} title="添加选题"
         footer={<><Button variant="ghost" onClick={() => setAdding(false)}>{similar.length ? '完成' : '取消'}</Button><Button variant="primary" onClick={save} disabled={!title.trim()}>加入选题池</Button></>}>
         <div className="space-y-4">
           <Field label={<span className="flex items-center justify-between">标题<VoiceButton onText={(t) => setTitle((v) => v + t)} /></span>} counter={{ value: runeLen(title), max: 80 }}><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => { if (isEnterWithoutComposition(e.nativeEvent) && title.trim()) { e.preventDefault(); void save() } }} /></Field>
           <Field label="切入角度（可选）"><Textarea rows={3} value={angle} onChange={(e) => setAngle(e.target.value)} /></Field>
-          {acc.platform === 'toutiao' && <Field label="预计形态"><Select value={topicFormat} onChange={(e) => setTopicFormat(e.target.value as ContentFormat)}><option value="long_article">文章</option><option value="micro_post">微头条</option></Select></Field>}
+          {platformFormatDefs(acc.platform).length > 1 && <Field label="预计形态"><Select value={topicFormat} onChange={(e) => setTopicFormat(e.target.value)}><option value="">不限</option>{platformFormatDefs(acc.platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(acc.platform, f.key)}</option>)}</Select></Field>}
           {similar.length > 0 && <Notice tone="gamboge">刚才入库的选题与「{similar.join('」「')}」相似，可以继续保留，也可以去删掉。</Notice>}
           <p className="text-[12px] text-mist-400">入库后可在卡片菜单里补充读者、钩子、需要的素材和计划发布日。</p>
         </div>
