@@ -161,7 +161,7 @@ type AdminUserAction = {
 function AdminUserActionDialog({ action, onClose, onDone, onConflict }: {
   action: AdminUserAction
   onClose: () => void
-  onDone: () => void
+  onDone: () => void | Promise<void>
   onConflict: () => Promise<void>
 }) {
   const [password, setPassword] = useState('')
@@ -177,7 +177,7 @@ function AdminUserActionDialog({ action, onClose, onDone, onConflict }: {
         ...action.body,
         ...(action.updatedAt ? { updated_at: action.updatedAt } : {}),
       })
-      onDone()
+      await onDone()
     } catch (e) {
       if (e instanceof ApiError && e.code === 'version_conflict') {
         setError('该成员状态已被他人修改，请刷新后重试')
@@ -533,7 +533,7 @@ export default function SettingsAdmin() {
     setUserAction(action)
   }
 
-  const completeUserAction = () => {
+  const completeUserAction = async () => {
     const action = userAction
     if (!action) return
     const update: Partial<AdminUser> = {}
@@ -544,11 +544,15 @@ export default function SettingsAdmin() {
     if (action.body.is_system_admin !== undefined) update.is_system_admin = action.body.is_system_admin
     updateUserCache(action.id, update)
     toast.success('已更新')
-    setUserAction(null)
-    setBusyUserId(null)
-    userActionBusy.current = false
-    // 重新拉取列表以拿到新的 updated_at，避免下一次操作继续用旧版本标记。
-    void users.refetch()
+    try {
+      // DV2-94 时序：先把服务端新的 updated_at 拉回列表，再释放 busy 并关闭弹层；
+      // 否则紧接着的下一次操作会复用旧版本标记，被乐观锁 409 拒绝。
+      await users.refetch()
+    } finally {
+      setUserAction(null)
+      setBusyUserId(null)
+      userActionBusy.current = false
+    }
   }
 
   const closeUserAction = () => {
