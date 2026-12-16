@@ -1000,11 +1000,17 @@ test('DEV-QA26 G8 真实 Electron 回收站彻底删除取消与确认', async (
 
     await trashRow.getByRole('button', { name: '彻底删除', exact: true }).click()
     const confirmDialog = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '彻底删除？', exact: true }) })
+    // DV2-92：彻底删除需二次确认并输入当前登录密码（先 POST /auth/reauth）；密码由本地 E2E 夹具 owner 固定为 local-e2e-password-123，
+    // 与 s04t06-trash-purge-reauth.spec.ts 对齐（T20 补齐既有用例缺口）。
+    await confirmDialog.getByTestId('trash-purge-password').fill('local-e2e-password-123')
+    const reauth = owner.page.waitForResponse((response) =>
+      new URL(response.url()).pathname === '/api/v1/auth/reauth' && response.request().method() === 'POST')
     const purge = owner.page.waitForResponse((response) =>
       new URL(response.url()).pathname.endsWith('/trash/sensitive_word/' + createdWord!.id)
       && new URL(response.url()).searchParams.get('confirm') === 'true'
       && response.request().method() === 'DELETE')
     await confirmDialog.getByRole('button', { name: '彻底删除', exact: true }).click()
+    expect((await reauth).status()).toBe(200)
     expect((await purge).ok()).toBe(true)
     await expect.poll(async () => (await api(page, 'GET', '/trash')).some((item: { id: string }) => item.id === createdWord!.id)).toBe(false)
     expect((await api(page, 'GET', '/sensitive-words')).some((item: { id: string }) => item.id === createdWord!.id)).toBe(false)
@@ -1222,11 +1228,16 @@ test('DEV-QA26 G2-13 真实 Electron 回收站逐项验收选题素材样本角�
 
     await row.getByRole('button', { name: '彻底删除', exact: true }).click()
     const confirmDialog = owner.page.getByRole('dialog').filter({ has: owner.page.getByRole('heading', { name: '彻底删除？', exact: true }) })
+    // DV2-92：确认前必须输入当前登录密码并先 POST /auth/reauth（与 s04t06-trash-purge-reauth.spec.ts 对齐；T20 补齐既有用例缺口）。
+    await confirmDialog.getByTestId('trash-purge-password').fill('local-e2e-password-123')
+    const reauth = owner.page.waitForResponse((response) =>
+      new URL(response.url()).pathname === '/api/v1/auth/reauth' && response.request().method() === 'POST')
     const purged = owner.page.waitForResponse((response) =>
       new URL(response.url()).pathname.endsWith(`/trash/${item.type}/${item.id}`)
       && new URL(response.url()).searchParams.get('confirm') === 'true'
       && response.request().method() === 'DELETE')
     await confirmDialog.getByRole('button', { name: '彻底删除', exact: true }).click()
+    expect((await reauth).status()).toBe(200)
     expect((await purged).ok()).toBe(true)
     await expect.poll(async () => (await getTrash()).some((entry) => entry.id === item.id)).toBe(false)
   }
@@ -1879,14 +1890,26 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
     })
     expect(joined.ok()).toBeTruthy()
     // 本地 E2E 库累积了数千条历史用户/工作区；只裁剪这两个展示列表，PATCH 仍走真实服务端。
+    // T20：route.fetch() 的 APIResponse 被 .json() 消费后 body 已释放，不能把同一个 response 再传给 fulfill（会抛
+    // "Response has been disposed"）；改为读一次 JSON 后以显式 status/headers/body 回填，content-length 由 Playwright 重算。
     await admin.page.route('**/api/v1/admin/users', async (route) => {
       const response = await route.fetch()
       const users = await response.json() as Array<{ username: string }>
-      await route.fulfill({ response, json: users.filter((user) => user.username === username || user.username === 'skyeder') })
+      const headers = { ...response.headers() }
+      delete headers['content-length']
+      delete headers['content-encoding']
+      await route.fulfill({
+        status: response.status(),
+        headers,
+        body: JSON.stringify(users.filter((user) => user.username === username || user.username === 'skyeder')),
+      })
     })
     await admin.page.route('**/api/v1/admin/workspaces', async (route) => {
       const response = await route.fetch()
-      await route.fulfill({ response, json: [] })
+      const headers = { ...response.headers() }
+      delete headers['content-length']
+      delete headers['content-encoding']
+      await route.fulfill({ status: response.status(), headers, body: JSON.stringify([]) })
     })
     await admin.page.goto(`${baseURL}/settings/admin`)
     await expect(admin.page.getByRole('heading', { name: '用户', exact: true })).toBeVisible()
