@@ -67,7 +67,8 @@ async function settle(page: Page) {
 
 /**
  * 页面里有些文案天然随时间变化：顶部“12 月 8 日，星期二”、“5 分钟前”、
- * “上次保存 今天 17:18”。视觉基线锁的是版式与色值，不锁这些时钟文案；
+ * “上次保存 今天 17:18”，以及 fmtTime 非当天/非昨天分支的“12月13日 16:46”
+ * “2026年12月13日 16:46”。视觉基线锁的是版式与色值，不锁这些时钟文案；
  * 统一替换成固定 token，避免第二天跑基线就红。
  */
 async function normalizeVolatile(page: Page) {
@@ -81,6 +82,8 @@ async function normalizeVolatile(page: Page) {
         .replace(/\d+ 分钟前|\d+ 小时前|\d+ 天前/g, '刚刚')
         .replace(/今天 \d{1,2}:\d{2}/g, '今天 09:00')
         .replace(/昨天 \d{1,2}:\d{2}/g, '昨天 09:00')
+        .replace(/\d{4}年\d{1,2}月\d{1,2}日 \d{2}:\d{2}/g, '2026年12月8日 09:00')
+        .replace(/\d{1,2}月\d{1,2}日 \d{2}:\d{2}/g, '12月8日 09:00')
         .replace(/第 \d+ 版/g, '第 1 版')
       if (next !== text) element.textContent = next
     }
