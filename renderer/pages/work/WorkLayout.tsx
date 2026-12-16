@@ -871,7 +871,7 @@ export default function WorkLayout() {
         ...(location.pathname === `/works/${work.id}` ? [{ label: '导出 Markdown', icon: <Download />, loading: exporting, onClick: () => void exportMarkdown() }] : []),
       ]} />}
       <Button className="desktop-work-focus" size="sm" variant="ghost" title="专注模式（F11）" icon={focus ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />} onClick={() => setFocus(!focus)} />
-      {location.pathname.endsWith('/overview') && <Button className="desktop-work-check" size="sm" onClick={() => nav(`/works/${work.id}/check`)}>去检查<ArrowRight className="ml-1 size-3.5" /></Button>}
+      {location.pathname.endsWith('/overview') && <Button className="desktop-work-check" size="sm" variant="primary" onClick={() => nav(`/works/${work.id}/check`)}>去检查<ArrowRight className="ml-1 size-3.5" /></Button>}
     </>
   )
   return (

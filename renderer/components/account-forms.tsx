@@ -171,9 +171,9 @@ export function AccountCreateForm({
       </Field>
       <div className="space-y-2">
         <PreferredFormatsField platform={platform} value={preferred} onChange={setPreferred} disabled={busy} error={fieldErrors.preferred_formats} />
-        {preferred.length === 0 && <p className="text-xs text-mist-400">不选也可以创建；之后在新建作品时选择形态，AI 会按账号画像给出建议。</p>}
+        {preferred.length === 0 && <p className="text-xs text-mist-600">不选也可以创建；之后在新建作品时选择形态，AI 会按账号画像给出建议。</p>}
       </div>
-      <p className="text-xs text-mist-400">创建后可在账号设置里让 AI 识别风格、补充定位标签。</p>
+      <p className="text-xs text-mist-600">创建后可在账号设置里让 AI 识别风格、补充定位标签。</p>
       <Button variant="primary" onClick={submit} loading={busy} disabled={busy} className="w-full">{submitText}</Button>
     </div>
   )
