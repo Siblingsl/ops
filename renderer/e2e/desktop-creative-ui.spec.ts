@@ -491,7 +491,12 @@ test('真实 Electron 业务窗按客户端主题与动效呈现', async () => {
     await expect(dialog).toBeVisible()
     await expect(dialog.getByText('小红书', { exact: true })).toBeVisible()
     await dialog.getByLabel('账号名称').fill('Electron 实际窗口验收号')
-    await dialog.getByRole('radio', { name: /^图文笔记/ }).check()
+    // D-232：账号表单已取消形态类型单选（FormatPicker 单 radio），常用形态改为多选偏好（multi，role=checkbox）；
+    // 小红书默认形态由平台注册表落定为 image_note（图文笔记）。这里按新交互勾选常用形态 checkbox，
+    // 定位沿用 d126/d132 经验：按 data-format-key 定位，不依赖附带简介文本的可访问名。
+    const imageNoteFormat = dialog.locator('[data-format-key="image_note"]')
+    await imageNoteFormat.click()
+    await expect(imageNoteFormat).toHaveAttribute('aria-checked', 'true')
     const created = business.waitForResponse((response) => response.url().endsWith('/api/v1/accounts') && response.request().method() === 'POST')
     await dialog.getByRole('button', { name: '添加账号', exact: true }).click()
     const account = await (await created).json() as { id: string }

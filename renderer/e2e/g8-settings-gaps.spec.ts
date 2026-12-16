@@ -1890,26 +1890,26 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
     })
     expect(joined.ok()).toBeTruthy()
     // 本地 E2E 库累积了数千条历史用户/工作区；只裁剪这两个展示列表，PATCH 仍走真实服务端。
-    // T20：route.fetch() 的 APIResponse 被 .json() 消费后 body 已释放，不能把同一个 response 再传给 fulfill（会抛
-    // "Response has been disposed"）；改为读一次 JSON 后以显式 status/headers/body 回填，content-length 由 Playwright 重算。
+    // T20/P2（D-232 收尾）：Electron 下 page.evaluate 在 route 回调内嵌套发起请求会让主进程退出，
+    // APIRequestContext 的 cookie 罐又与 Electron 会话隔离（401），route.fetch() 走会话自身网络栈、
+    // 携带登录会话；响应体只在 route.fetch() 后消费一次（body()），不再把 APIResponse 对象复用进 fulfill，
+    // 避免 "Response has been disposed"，也不冻结快照（PATCH 后 refetch 仍能拿到最新角色/禁用状态）。
     await admin.page.route('**/api/v1/admin/users', async (route) => {
+      if (route.request().method() !== 'GET') return route.continue()
       const response = await route.fetch()
-      const users = await response.json() as Array<{ username: string }>
-      const headers = { ...response.headers() }
-      delete headers['content-length']
-      delete headers['content-encoding']
+      const status = response.status()
+      const raw = await response.body()
+      const users = JSON.parse(raw.toString('utf8')) as Array<{ username: string }>
+      const filtered = users.filter((user) => user.username === username || user.username === 'skyeder')
       await route.fulfill({
-        status: response.status(),
-        headers,
-        body: JSON.stringify(users.filter((user) => user.username === username || user.username === 'skyeder')),
+        status,
+        contentType: 'application/json',
+        body: JSON.stringify(filtered),
       })
     })
     await admin.page.route('**/api/v1/admin/workspaces', async (route) => {
-      const response = await route.fetch()
-      const headers = { ...response.headers() }
-      delete headers['content-length']
-      delete headers['content-encoding']
-      await route.fulfill({ status: response.status(), headers, body: JSON.stringify([]) })
+      if (route.request().method() !== 'GET') return route.continue()
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) })
     })
     await admin.page.goto(`${baseURL}/settings/admin`)
     await expect(admin.page.getByRole('heading', { name: '用户', exact: true })).toBeVisible()
@@ -1963,6 +1963,7 @@ test('S04T07 系统管理撤超管与禁用逐项确认可取消', async ({ brow
     expect((await disableResponse).status()).toBe(200)
     await expect(row.getByText('已禁用', { exact: true })).toBeVisible({ timeout: 60_000 })
   } finally {
+    await admin.page.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => undefined)
     await targetContext.close()
     await closeElectron(admin.app, admin.profile, 's04t07-admin')
   }
