@@ -24,10 +24,11 @@ test('G-02：基线 manifest 可由基线 commit 复算，最终工作树全部�
   const result = runGuard()
   assert.equal(result.ok, true)
   assert.equal(result.baselineRoutes, 111)
-  assert.equal(result.checkpointRoutes, 121)
+  // D-232：T12 新增两条 AI 建议路由（server.go，非 /agent 前缀）已由最小扩展采集器追踪并登记，121 -> 123、50 -> 52。
+  assert.equal(result.checkpointRoutes, 123)
   assert.equal(result.baselineMigrations, 111)
   assert.equal(result.checkpointMigrations, 143)
-  assert.equal(result.deltas, 50)
+  assert.equal(result.deltas, 52)
   assert.equal(result.exceptions, 2)
 
   const computed = collectDeltas(BASE, CURRENT)
@@ -122,4 +123,44 @@ test('G-02：守卫 CLI 可在基线 commit 上运行', () => {
   })
   assert.equal(run.status, 0, run.stderr)
   assert.match(run.stdout, /BASELINE PASS 3e8be0c1a6f9/)
+})
+
+// D-232（§7.4 / §1.4-6）：T12 的 format-suggest / profile-suggest 注册在 server.go（非 /agent 前缀），
+// 采集器做最小范围精确追踪后必须真实纳入 CURRENT.routes，并和 /agent 路由一样受未登记守卫约束。
+test('G-02：D-232 两条 AI 建议路由（server.go）被最小采集器追踪并受未登记守卫约束', () => {
+  const tracked = [
+    { method: 'POST', path: '/accounts/{accountId}/format-suggest' },
+    { method: 'POST', path: '/accounts/{accountId}/profile-suggest' },
+  ]
+  for (const route of tracked) {
+    assert.ok(
+      CURRENT.routes.some((item) => item.method === route.method && item.path === route.path),
+      `CURRENT.routes 应包含 D-232 路由 ${route.method} ${route.path}`,
+    )
+    assert.ok(
+      !BASE.routes.some((item) => item.method === route.method && item.path === route.path),
+      `基线 3e8be0c1 不应包含 ${route.method} ${route.path}`,
+    )
+    const delta = MANIFEST.deltas.find((item) => item.category === 'route'
+      && item.id === `${route.method} ${route.path.replace(/\{[^{}]+\}/g, '{id}')}` && item.change === 'added')
+    assert.ok(delta, `manifest 应登记 ${route.method} ${route.path} 的 route:added`)
+    assert.equal(delta.decision, 'D-232')
+  }
+
+  // 同前缀的新增未登记 AI 建议路由仍会被判 UNREGISTERED_STRUCTURE。
+  assertUnregistered((checkpoint, manifest) => {
+    checkpoint.routes.push({ method: 'POST', path: '/accounts/{accountId}/unregistered-suggest' })
+    checkpoint.routes.sort((a, b) => (a.path === b.path ? a.method.localeCompare(b.method) : a.path.localeCompare(b.path)))
+    manifest.checkpoint.routes = structuredClone(checkpoint.routes)
+  })
+
+  // 若采集器漏掉其中一条（checkpoint 少一条），manifest 的 route:added 会变陈旧并报错——证明登记与采集真实绑定。
+  const checkpoint = structuredClone(CURRENT)
+  checkpoint.routes = checkpoint.routes.filter((item) => !(item.method === 'POST' && item.path === '/accounts/{accountId}/format-suggest'))
+  const manifest = structuredClone(MANIFEST)
+  manifest.checkpoint.routes = structuredClone(checkpoint.routes)
+  assert.throws(
+    () => evaluateGuard({ baseline: BASE, checkpoint, manifest, decisionsText: DECISIONS }),
+    (error) => error?.code === 'DELTA_STALE',
+  )
 })

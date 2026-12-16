@@ -1,9 +1,9 @@
 {
   "schema": "g02-structure-baseline@1",
   "baseline_commit": "3e8be0c1a6f9c5eaaddcc7532dedf7ab935b89fa",
-  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143",
+  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143 与 2 条 AI 建议路由（format-suggest / profile-suggest）",
   "scope": {
-    "routes": "server/internal/app/agent.go 中以 /agent 开头的 method+path",
+    "routes": "server/internal/app/agent.go 中以 /agent 开头的 method+path；另含 server/internal/app/server.go 中 D-232 精确追踪的 2 条 AI 建议路由（POST /accounts/{accountId}/format-suggest、POST /accounts/{accountId}/profile-suggest）",
     "migrations": "server/internal/db/migrations/*.sql 全量清单",
     "shell": "renderer/layout/Shell.tsx 的 nav/desktopNavGroups/mobileNav/mobileMoreGroups",
     "flags": "server/internal/app/agent_workbench.go 的 agentWorkbenchFeatureNames 与 agentFeatureDefaultOn"
@@ -781,6 +781,14 @@
   },
   "checkpoint": {
     "routes": [
+      {
+        "method": "POST",
+        "path": "/accounts/{accountId}/format-suggest"
+      },
+      {
+        "method": "POST",
+        "path": "/accounts/{accountId}/profile-suggest"
+      },
       {
         "method": "GET",
         "path": "/agent-capability-gaps"
@@ -1986,6 +1994,20 @@
       "change": "added",
       "decision": "D-232",
       "reason": "账号体系与平台形态重构：creation_template.platform + 索引"
+    },
+    {
+      "category": "route",
+      "id": "POST /accounts/{id}/format-suggest",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "T12 AI 形态建议接口（只建议不落库，roleEditor）；D-232 平台独立形态 §4.10/§7.4"
+    },
+    {
+      "category": "route",
+      "id": "POST /accounts/{id}/profile-suggest",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "T12 AI 账号画像识别建议接口（只建议不落库，roleEditor）；D-232 §4.10/§7.4"
     }
   ],
   "exceptions": [

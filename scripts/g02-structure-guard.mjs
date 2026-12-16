@@ -22,6 +22,15 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const BASELINE_COMMIT = '3e8be0c1a6f9c5eaaddcc7532dedf7ab935b89fa'
 export const DEFAULT_MANIFEST = path.join(ROOT, 'renderer', 'tests', 'fixtures', 'g02-structure-baseline.json')
 const AGENT_ROUTE_FILE = 'server/internal/app/agent.go'
+// D-232（docs/design/账号体系与平台形态重构任务拆分 §1.4-6、§7.4）：T12 新增的 AI 建议接口
+// 注册在 server.go，不在 /agent 前缀下。采集器只做最小范围扩展——精确追踪下面两条路径
+// （以 route:added + decision D-232 登记），不把 server.go 全量路由纳入基线；后续新增同类
+// 非 /agent 接口需显式加入本集合并同步 manifest 的 checkpoint/deltas，否则会被判 UNREGISTERED_STRUCTURE。
+const SERVER_ROUTE_FILE = 'server/internal/app/server.go'
+const D232_TRACKED_SERVER_ROUTES = new Set([
+  '/accounts/{accountId}/format-suggest',
+  '/accounts/{accountId}/profile-suggest',
+])
 const SHELL_FILE = 'renderer/layout/Shell.tsx'
 const WORKBENCH_FILE = 'server/internal/app/agent_workbench.go'
 const MIGRATION_DIR = 'server/internal/db/migrations'
@@ -64,18 +73,29 @@ function normalizeRoutePath(routePath) {
 
 function routeId(route) { return `${route.method} ${normalizeRoutePath(route.path)}` }
 
-function extractRoutes(text) {
+function extractRoutes(agentText, serverText) {
   const seen = new Map()
-  for (const match of text.matchAll(ROUTE_RE)) {
-    const method = match[1].toUpperCase()
+  const add = (method, routePath, file) => {
+    const id = `${method} ${normalizeRoutePath(routePath)}`
+    if (seen.has(id)) {
+      throw new GuardError('DUPLICATE_ROUTE', `Agent 路由重复注册：${id}（${seen.get(id).file} / ${file}）`)
+    }
+    seen.set(id, { method, path: routePath, file })
+  }
+  for (const match of agentText.matchAll(ROUTE_RE)) {
     const routePath = match[2]
     if (!routePath.startsWith('/agent')) continue
-    const id = `${method} ${normalizeRoutePath(routePath)}`
-    if (seen.has(id)) throw new GuardError('DUPLICATE_ROUTE', `Agent 路由重复注册：${id}`)
-    seen.set(id, { method, path: routePath })
+    add(match[1].toUpperCase(), routePath, AGENT_ROUTE_FILE)
+  }
+  for (const match of serverText.matchAll(ROUTE_RE)) {
+    const routePath = match[2]
+    if (!D232_TRACKED_SERVER_ROUTES.has(routePath)) continue
+    add(match[1].toUpperCase(), routePath, SERVER_ROUTE_FILE)
   }
   if (seen.size === 0) throw new GuardError('EMPTY_ROUTES', `${AGENT_ROUTE_FILE} 未提取到任何 Agent 路由`)
-  return [...seen.values()].sort((a, b) => (a.path === b.path ? a.method.localeCompare(b.method) : a.path.localeCompare(b.path)))
+  return [...seen.values()]
+    .map(({ method, path: routePath }) => ({ method, path: routePath }))
+    .sort((a, b) => (a.path === b.path ? a.method.localeCompare(b.method) : a.path.localeCompare(b.path)))
 }
 
 function extractFeatureFlags(text) {
@@ -187,7 +207,10 @@ function shellSnapshot(text) {
 export function buildSnapshot({ source = 'worktree', ref = '' } = {}) {
   const spec = ref || source
   return {
-    routes: extractRoutes(readSource(spec, AGENT_ROUTE_FILE)),
+    routes: extractRoutes(
+      readSource(spec, AGENT_ROUTE_FILE),
+      readSource(spec, SERVER_ROUTE_FILE),
+    ),
     migrations: listMigrations(spec),
     shell: shellSnapshot(readSource(spec, SHELL_FILE)),
     flags: extractFeatureFlags(readSource(spec, WORKBENCH_FILE)),
