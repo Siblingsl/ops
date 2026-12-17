@@ -1,0 +1,61 @@
+{
+  "note": "1006 关闭码为本脚本超时 terminate 清理所致，非服务端拒绝；请结合 open/messages/binaryFrames 判断握手是否被拒。",
+  "noOrigin": {
+    "open": true,
+    "closed": true,
+    "closeCode": 1006,
+    "messages": [
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+    ],
+    "binaryFrames": 23,
+    "error": null
+  },
+  "evilOrigin": {
+    "open": true,
+    "closed": true,
+    "closeCode": 1006,
+    "closeReason": "",
+    "messages": [
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+    ],
+    "binaryFrames": 35,
+    "error": null
+  },
+  "concurrent": [
+    {
+      "label": "c1",
+      "open": true,
+      "closed": true,
+      "closeCode": 1006,
+      "binaryFrames": 23,
+      "messages": [
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+      ]
+    },
+    {
+      "label": "c2",
+      "open": true,
+      "closed": false,
+      "closeCode": null,
+      "binaryFrames": 23,
+      "messages": [
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+      ]
+    },
+    {
+      "label": "c3",
+      "open": true,
+      "closed": false,
+      "closeCode": null,
+      "binaryFrames": 23,
+      "messages": [
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+        "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhoneBeam</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --bg:#0b0d10; --panel:#14181d; --line:#232a32; --text:#e6edf3; --muted:#8b98a5; --accent:#3b82f6; --ok:#22c55e; --bad:#ef4444; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .title { display:flex; align-items:center; gap:8px; min-width:0; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
+  .dot.ok { background:var(--ok); } .dot.bad { background:var(--bad); }
+  #device { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .muted { color:var(--muted); }
+  #stats { color:var(--muted); font-variant-numeric: tabular-nums; white-space:nowrap; }
+  main#stage { position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#000; }
+  canvas#screen { display:block; background:#000; touch-action:none; user-select:none; -webkit-user-select:none; cursor:default; }
+  .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); background:rgba(0,0,0,.55); pointer-events:none; white-space:pre-wrap; z-index:2; }
+  footer { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; background:var(--panel); border-top:1px solid var(--line); }
+  button { background:#1d242c; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:#3a4653; } button:active { background:#26303b; }
+  input#text, input#text2 { flex:1; min-width:120px; background:#0f1317; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; outline:none; }
+  input#text:focus, input#text2:focus { border-color:var(--accent); }
+  html.min header, html.min footer { display:none; }
+  html.min main#stage { position:fixed; inset:0; }
+  /* Embed mode (?embed=1): picture only — never any header/footer/side capsule, even if ?app=1 is also present. */
+  html.embed header, html.embed footer, html.embed #side { display:none !important; }
+  html.embed main#stage { position:fixed; inset:0; padding:0; background:#000; }
+  html.embed canvas#screen { border-radius:0; box-shadow:none; }
+  html.embed .overlay { top:0; left:0; right:0; bottom:0; border-radius:0; }
+
+  /* ---- standalone window (--window => ?app=1): framed picture + floating control capsule ---- */
+  #side { display:none; }
+  #side::-webkit-scrollbar { display:none; }
+  #side button.icon { width:34px; height:34px; padding:0; flex:none; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid transparent; border-radius:9px; color:#cfd8e3; }
+  #side button.icon:hover { background:#26303b; color:#fff; border-color:#3a4653; }
+  #side button.icon:active, #side button.icon.on { background:var(--accent); color:#fff; }
+  #side .sep { height:1px; margin:2px 4px; background:var(--line); flex:none; }
+  #side svg, .textbar svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+
+  html.app header, html.app footer { display:none; }
+  html.app main#stage { position:fixed; inset:0; padding:12px 62px 12px 12px; background:radial-gradient(120% 90% at 50% 0%, #171d25 0%, #0b0d10 62%); }
+  html.app canvas#screen { border-radius:14px; background:#000; box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 16px 40px rgba(0,0,0,.48); }
+  html.app .overlay { top:12px; left:12px; right:62px; bottom:12px; border-radius:14px; }
+  html.app .textbar { left:12px; right:62px; bottom:22px; width:auto; transform:none; }
+  html.app .modal { top:12px; left:12px; right:62px; bottom:12px; border-radius:14px; }
+  html.app .toast { left:calc((100% - 50px) / 2); }
+  html.app #side { position:absolute; right:10px; top:50%; transform:translateY(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; gap:2px; width:42px; padding:6px 4px; background:linear-gradient(180deg, rgba(30,36,44,.92), rgba(17,21,26,.92)); border:1px solid rgba(255,255,255,.09); border-radius:21px; box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); backdrop-filter:blur(14px); max-height:calc(100% - 24px); overflow-y:auto; scrollbar-width:none; }
+  html.app #side button.icon { width:32px; height:32px; border-radius:10px; color:#c7d2de; transition:background .15s, color .15s, border-color .15s; }
+  html.app #side button.icon:hover { background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.06); }
+  html.app #side button.icon:active, html.app #side button.icon.on { background:var(--accent); color:#fff; }
+  html.app #side .sep { width:18px; height:1px; margin:3px 0; background:rgba(255,255,255,.09); }
+  body[data-platform="ios"] .only-android { display:none !important; }
+  body[data-platform="android"] .only-ios { display:none !important; }
+
+  .textbar { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:6px; width:min(400px, calc(100% - 28px)); padding:7px; background:rgba(20,24,29,.94); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(8px); }
+  .modal { position:absolute; inset:0; z-index:8; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.62); }
+  .modal .card { width:min(440px, 100%); max-height:100%; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:0 18px 48px rgba(0,0,0,.5); }
+  .modal h3 { margin:0 0 8px; font-size:14px; display:flex; justify-content:space-between; align-items:center; }
+  .modal pre { margin:0; white-space:pre-wrap; word-break:break-all; font:12px/1.65 ui-monospace, "Cascadia Mono", Consolas, monospace; color:#c9d4df; user-select:text; }
+  .modal .close { padding:2px 8px; }
+  .toast { position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:9; padding:6px 12px; background:rgba(20,24,29,.94); border:1px solid var(--line); border-radius:999px; color:var(--text); font-size:12px; pointer-events:none; opacity:0; transition:opacity .2s; }
+  .toast.show { opacity:1; }
+</style>
+<script>
+  (() => {
+    const c = document.documentElement.classList;
+    const embed = /[?&]embed=/.test(location.search);
+    if (embed) { c.add('min', 'embed'); }
+    else if (/[?&]app=/.test(location.search)) { c.add('min', 'app'); }
+  })();
+</script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-recents" viewBox="0 0 24 24"><rect x="8" y="4" width="12" height="14" rx="2"/><rect x="4" y="7" width="12" height="14" rx="2"/></symbol>
+  <symbol id="i-vol-up" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 12h6M19 9v6"/></symbol>
+  <symbol id="i-vol-down" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 12h6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+  <symbol id="i-notif" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-toggles" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-wake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></symbol>
+  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+</svg>
+<header>
+  <div class="title">
+    <span id="dot" class="dot"></span>
+    <span id="device">PhoneBeam</span>
+    <span id="state" class="muted">连接中…</span>
+  </div>
+  <div id="stats">—</div>
+</header>
+<main id="stage">
+  <canvas id="screen" width="16" height="9"></canvas>
+  <aside id="side" aria-label="设备控制">
+    <button class="icon" data-key="home" title="主页"><svg><use href="#i-home"/></svg></button>
+    <button class="icon" data-key="back" title="返回 (Esc)"><svg><use href="#i-back"/></svg></button>
+    <button class="icon" data-key="recents" title="多任务"><svg><use href="#i-recents"/></svg></button>
+    <div class="sep"></div>
+    <button class="icon hold" data-key="volume_up" title="音量 +（长按连续）"><svg><use href="#i-vol-up"/></svg></button>
+    <button class="icon hold" data-key="volume_down" title="音量 −（长按连续）"><svg><use href="#i-vol-down"/></svg></button>
+    <button class="icon only-android" data-key="mute" title="静音"><svg><use href="#i-mute"/></svg></button>
+    <div class="sep"></div>
+    <button class="icon" data-key="power" title="电源键"><svg><use href="#i-power"/></svg></button>
+    <button class="icon only-android" data-key="rotate" title="旋转屏幕"><svg><use href="#i-rotate"/></svg></button>
+    <button class="icon only-android" data-key="notifications" title="下拉通知栏"><svg><use href="#i-notif"/></svg></button>
+    <button class="icon only-android" data-key="quick_settings" title="快捷设置"><svg><use href="#i-toggles"/></svg></button>
+    <button class="icon only-ios" data-key="keyboard" title="切换软键盘"><svg><use href="#i-keyboard"/></svg></button>
+    <button class="icon only-ios" data-key="wake" title="唤醒屏幕"><svg><use href="#i-wake"/></svg></button>
+    <button class="icon only-ios" data-key="paste" title="粘贴"><svg><use href="#i-paste"/></svg></button>
+    <div class="sep"></div>
+    <button class="icon" id="btn-text-toggle" title="输入文本"><svg><use href="#i-text"/></svg></button>
+    <button class="icon" id="btn-shot" title="截图保存 PNG"><svg><use href="#i-shot"/></svg></button>
+    <button class="icon" id="btn-full" title="全屏"><svg><use href="#i-full"/></svg></button>
+    <button class="icon" id="btn-keyframe2" title="强制关键帧 / 刷新画面"><svg><use href="#i-key"/></svg></button>
+    <button class="icon" id="btn-info" title="会话信息与快捷键"><svg><use href="#i-info"/></svg></button>
+  </aside>
+  <div id="overlay" class="overlay">等待画面…</div>
+  <div id="textbar" class="textbar" hidden>
+    <input id="text2" placeholder="输入文本，回车发送到设备" autocomplete="off" spellcheck="false">
+    <button id="btn-send2">发送</button>
+  </div>
+  <div id="info" class="modal" hidden>
+    <div class="card">
+      <h3>会话信息 <button class="close" id="btn-info-close">关闭</button></h3>
+      <pre id="info-body"></pre>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+</main>
+<footer>
+  <button data-key="back" title="Esc">返回</button>
+  <button data-key="home">主页</button>
+  <button data-key="recents">多任务</button>
+  <button data-key="power">电源</button>
+  <button data-key="volume_down">音量-</button>
+  <button data-key="volume_up">音量+</button>
+  <button data-key="mute" class="only-android">静音</button>
+  <button data-key="rotate" title="Android 旋转屏幕">旋转</button>
+  <button id="btn-keyframe">关键帧</button>
+  <input id="text" placeholder="输入文本，回车发送到设备" autocomplete="off" spellcheck="false">
+  <button id="btn-send">发送文本</button>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('screen');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const overlay = $('overlay');
+  const isApp = document.documentElement.classList.contains('app');
+
+  const state = {
+    ws: null,
+    decoder: null,
+    config: null,
+    rotation: 0,
+    state: 'connecting',
+    ready: false,
+    frames: 0,
+    decoded: 0,
+    fps: 0,
+    recvFps: 0,
+    idle: true,
+    error: null,
+    codec: null,
+    lastFrameAt: 0,
+  };
+  window.__phoneBeam = state;
+  window.__phoneBridge = state; // legacy alias
+
+  let needKey = true;
+  let lastTs = 0;
+  let decFpsFrames = 0;
+  let recvFpsFrames = 0;
+  let toastTimer = null;
+
+  function setState(s, detail) {
+    state.state = s;
+    $('state').textContent = detail || s;
+    const dot = $('dot');
+    dot.className = 'dot' + (s === 'streaming' || s === 'ready' ? ' ok' : (s === 'error' || s === 'ended' ? ' bad' : ''));
+  }
+
+  function showOverlay(text) {
+    if (text) { overlay.textContent = text; overlay.hidden = false; } else { overlay.hidden = true; }
+  }
+
+  function toast(text) {
+    const el = $('toast');
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+  }
+
+  function send(obj) {
+    if (state.ws && state.ws.readyState === WebSocket.OPEN) state.ws.send(JSON.stringify(obj));
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function configureDecoder(cfg) {
+    try {
+      const description = b64ToBytes(cfg.description);
+      const options = { codec: cfg.codec, description, optimizeForLatency: true };
+      if (cfg.width) options.codedWidth = cfg.width;
+      if (cfg.height) options.codedHeight = cfg.height;
+      if (state.decoder && state.decoder.state === 'configured') {
+        state.decoder.configure(options);
+      } else {
+        if (state.decoder) { try { state.decoder.close(); } catch (_) {} }
+        const dec = new VideoDecoder({
+          output: onVideoFrame,
+          error: (e) => {
+            state.error = 'decoder: ' + (e && e.message ? e.message : String(e));
+            setState('error', state.error);
+            showOverlay('解码错误：' + state.error);
+          },
+        });
+        dec.configure(options);
+        state.decoder = dec;
+      }
+      state.codec = cfg.codec;
+      needKey = true;
+      lastTs = 0;
+    } catch (e) {
+      state.error = 'configure: ' + (e && e.message ? e.message : String(e));
+      setState('error', state.error);
+      showOverlay('解码器配置失败：' + state.error + '\ncodec=' + cfg.codec);
+    }
+  }
+
+  function onVideoFrame(frame) {
+    try {
+      const w = frame.displayWidth || frame.codedWidth;
+      const h = frame.displayHeight || frame.codedHeight;
+      let resized = false;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        resized = true;
+      }
+      ctx.drawImage(frame, 0, 0);
+      state.decoded++;
+      decFpsFrames++;
+      state.lastFrameAt = performance.now();
+      if (!state.ready) { state.ready = true; showOverlay(''); }
+      if (resized) layout();
+    } finally {
+      frame.close();
+    }
+  }
+
+  function onBinary(buf) {
+    const dv = new DataView(buf);
+    if (dv.getUint8(0) !== 1) return;
+    const key = dv.getUint8(1) === 1;
+    const pts = Number(dv.getBigUint64(2, false));
+    const data = new Uint8Array(buf, 10);
+    state.frames++;
+    recvFpsFrames++;
+    if (!state.decoder || state.decoder.state !== 'configured') return;
+    if (needKey && !key) return;
+    if (key) needKey = false;
+    let ts = pts;
+    if (ts <= lastTs) ts = lastTs + 1;
+    lastTs = ts;
+    try {
+      state.decoder.decode(new EncodedVideoChunk({ type: key ? 'key' : 'delta', timestamp: ts, data }));
+    } catch (e) {
+      state.error = 'decode: ' + (e && e.message ? e.message : String(e));
+    }
+  }
+
+  function onMessage(ev) {
+    if (typeof ev.data === 'string') {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch (_) { return; }
+      switch (msg.type) {
+        case 'config':
+          state.config = msg;
+          state.rotation = ((msg.rotation || 0) % 360 + 360) % 360;
+          if (msg.platform) document.body.dataset.platform = msg.platform;
+          if (msg.device) { $('device').textContent = msg.device; document.title = msg.device + ' · PhoneBeam'; }
+          setState('streaming', '串流中');
+          configureDecoder(msg);
+          layout();
+          break;
+        case 'size':
+          if (state.config) { state.config.width = msg.width; state.config.height = msg.height; layout(); }
+          break;
+        case 'rotation':
+          state.rotation = ((msg.degrees || 0) % 360 + 360) % 360;
+          layout();
+          break;
+        case 'status':
+          if (msg.state) setState(msg.state, msg.detail || msg.state);
+          break;
+        case 'error':
+          state.error = msg.message;
+          setState('error', '错误');
+          if (!state.ready) showOverlay('错误：' + msg.message);
+          break;
+        case 'ended':
+          setState('ended', '已结束');
+          showOverlay('会话已结束' + (msg.reason ? '：' + msg.reason : ''));
+          // The standalone --window app closes itself when the terminal session stops.
+          if (isApp) setTimeout(() => { try { window.close(); } catch (_) {} }, 500);
+          break;
+      }
+    } else if (ev.data instanceof ArrayBuffer) {
+      onBinary(ev.data);
+    }
+  }
+
+  function connect() {
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const ws = new WebSocket(proto + '://' + location.host + '/ws');
+    ws.binaryType = 'arraybuffer';
+    state.ws = ws;
+    setState('connecting', '连接中…');
+    ws.onopen = () => {
+      if (!state.ready) setState('connected', '已连接，等待画面…');
+      // Ask for a fresh keyframe: the page may have joined in the middle of a GOP.
+      try { ws.send(JSON.stringify({ type: 'keyframe' })); } catch (_) {}
+    };
+    ws.onmessage = onMessage;
+    ws.onclose = () => {
+      if (state.state === 'ended') return;
+      setState('connecting', '连接断开，重连中…');
+      if (!state.ready) showOverlay('连接断开，正在重连…');
+      setTimeout(connect, 1000);
+    };
+    ws.onerror = () => {};
+  }
+
+  // Fit the canvas into the stage and keep the picture upright for `state.rotation`.
+  function layout() {
+    if (!canvas.width || !canvas.height) return;
+    const stage = $('stage');
+    const cs = getComputedStyle(stage);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const boxW = Math.max(1, stage.clientWidth - padX);
+    const boxH = Math.max(1, stage.clientHeight - padY);
+    const rot = state.rotation % 180 !== 0;
+    const dw = rot ? canvas.height : canvas.width;
+    const dh = rot ? canvas.width : canvas.height;
+    const scale = Math.min(boxW / dw, boxH / dh);
+    canvas.style.width = Math.max(1, Math.round(canvas.width * scale)) + 'px';
+    canvas.style.height = Math.max(1, Math.round(canvas.height * scale)) + 'px';
+    canvas.style.transform = 'rotate(' + state.rotation + 'deg)';
+    canvas.style.transformOrigin = 'center center';
+  }
+
+  // Pointer (as shown on screen) → normalised picture coordinates (frame orientation).
+  function toNorm(clientX, clientY) {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (clientY - r.top) / r.height));
+    switch (state.rotation % 360) {
+      case 90: return { x: y, y: 1 - x };
+      case 180: return { x: 1 - x, y: 1 - y };
+      case 270: return { x: 1 - y, y: x };
+      default: return { x, y };
+    }
+  }
+
+  let ptr = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!ptr || e.pointerId !== ptr.id) return;
+    const p0 = toNorm(ptr.x, ptr.y);
+    const p1 = toNorm(e.clientX, e.clientY);
+    const dt = Math.round(performance.now() - ptr.t);
+    const dist = Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y);
+    ptr = null;
+    if (dist < 8 && dt < 600) send({ type: 'tap', x: p1.x, y: p1.y });
+    else send({ type: 'swipe', x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y, duration_ms: Math.min(1500, Math.max(80, dt)) });
+  });
+  canvas.addEventListener('pointercancel', () => { ptr = null; });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = toNorm(e.clientX, e.clientY);
+    send({ type: 'scroll', x: p.x, y: p.y, dx: 0, dy: e.deltaY > 0 ? -1 : 1 });
+  }, { passive: false });
+  canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); send({ type: 'key', name: 'back' }); });
+
+  // One-shot buttons (footer + sidebar).
+  document.querySelectorAll('button[data-key]:not(.hold)').forEach((btn) => {
+    btn.addEventListener('click', () => send({ type: 'key', name: btn.dataset.key }));
+  });
+
+  // Press-and-hold repeat for volume buttons.
+  document.querySelectorAll('button.hold[data-key]').forEach((btn) => {
+    let t = null, iv = null;
+    const fire = () => send({ type: 'key', name: btn.dataset.key });
+    const stop = () => { if (t) { clearTimeout(t); t = null; } if (iv) { clearInterval(iv); iv = null; } };
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+      stop();
+      fire();
+      t = setTimeout(() => { iv = setInterval(fire, 130); }, 380);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => btn.addEventListener(ev, stop));
+  });
+
+  const keyframeBtn = $('btn-keyframe');
+  if (keyframeBtn) keyframeBtn.addEventListener('click', () => send({ type: 'keyframe' }));
+  $('btn-keyframe2').addEventListener('click', () => { send({ type: 'keyframe' }); toast('已请求关键帧'); });
+
+  // ---- text input (footer input + floating sidebar input) ----
+  const textInput = $('text');
+  const text2 = $('text2');
+  function sendTextFrom(input) {
+    const text = input.value;
+    if (!text) return;
+    send({ type: 'text', text });
+    input.value = '';
+  }
+  if ($('btn-send')) $('btn-send').addEventListener('click', () => sendTextFrom(textInput));
+  if (textInput) {
+    textInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); sendTextFrom(textInput); }
+      e.stopPropagation();
+    });
+  }
+  $('btn-send2').addEventListener('click', () => sendTextFrom(text2));
+  text2.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); sendTextFrom(text2); }
+    else if (e.key === 'Escape') { e.preventDefault(); toggleTextBar(false); }
+    e.stopPropagation();
+  });
+  function toggleTextBar(show) {
+    const bar = $('textbar');
+    const next = show === undefined ? bar.hidden : show;
+    bar.hidden = !next;
+    $('btn-text-toggle').classList.toggle('on', next);
+    if (next) setTimeout(() => text2.focus(), 0);
+  }
+  $('btn-text-toggle').addEventListener('click', () => toggleTextBar());
+
+  // ---- screenshot (respects current rotation) ----
+  $('btn-shot').addEventListener('click', () => {
+    if (!canvas.width || !canvas.height) return;
+    const rot = state.rotation % 360;
+    const portrait = rot % 180 !== 0;
+    const off = document.createElement('canvas');
+    off.width = portrait ? canvas.height : canvas.width;
+    off.height = portrait ? canvas.width : canvas.height;
+    const c = off.getContext('2d');
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, off.width, off.height);
+    c.save();
+    c.translate(off.width / 2, off.height / 2);
+    c.rotate(rot * Math.PI / 180);
+    c.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+    c.restore();
+    off.toBlob((blob) => {
+      if (!blob) { toast('截图失败'); return; }
+      const name = ((state.config && state.config.device) || 'screen').replace(/[^a-z0-9._-]+/gi, '_');
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'phonebeam-' + name + '-' + stamp + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('截图已保存');
+    }, 'image/png');
+  });
+
+  // ---- fullscreen ----
+  const fullBtn = $('btn-full');
+  function syncFullBtn() {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fullBtn.classList.toggle('on', on);
+    fullBtn.title = on ? '退出全屏' : '全屏';
+  }
+  fullBtn.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        await (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+      } else {
+        const el = document.documentElement;
+        await (el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen());
+      }
+    } catch (e) { toast('全屏不可用'); }
+    syncFullBtn();
+  });
+  document.addEventListener('fullscreenchange', syncFullBtn);
+
+  // ---- session info ----
+  function infoText() {
+    const cfg = state.config || {};
+    const fps = state.idle ? '静止' : state.fps + ' fps';
+    return [
+      '设备    ' + (cfg.device || '-') + '（' + (cfg.platform || '-') + '）',
+      '编码    ' + (cfg.codec || '-') + '  ' + (cfg.mime || '-'),
+      '画面    ' + canvas.width + '×' + canvas.height + '  旋转 ' + state.rotation + '°',
+      '帧率    ' + fps + '（收 ' + state.frames + ' / 解 ' + state.decoded + '）',
+      '服务    ' + location.origin + '/  ·  ws://' + location.host + '/ws',
+      '',
+      '内嵌到其他项目：',
+      '<script src="' + location.origin + '/embed.js"><\/script>',
+      '<phone-beam style="width:360px;height:760px"></phone-beam>',
+      '',
+      '快捷键：Esc 返回 · Enter 回车 · Backspace 删除',
+      '鼠标：左键点击/拖拽滑动 · 滚轮滚动 · 右键返回',
+    ].join('\n');
+  }
+  $('btn-info').addEventListener('click', () => {
+    $('info-body').textContent = infoText();
+    $('info').hidden = false;
+  });
+  $('btn-info-close').addEventListener('click', () => { $('info').hidden = true; });
+  $('info').addEventListener('click', (e) => { if (e.target === $('info')) $('info').hidden = true; });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target === textInput || e.target === text2) return;
+    if (e.key === 'Escape') {
+      if (!$('info').hidden) { $('info').hidden = true; }
+      else if (!$('textbar').hidden) { toggleTextBar(false); }
+      else { send({ type: 'key', name: 'back' }); }
+      e.preventDefault();
+    } else if (e.key === 'Backspace') { send({ type: 'key', name: 'delete' }); e.preventDefault(); }
+    else if (e.key === 'Enter') { send({ type: 'key', name: 'enter' }); e.preventDefault(); }
+  });
+
+  window.addEventListener('resize', layout);
+  setInterval(() => {
+    // Decoded frames per second. A static screen yields no new frames on Android
+    // (Android encodes on change) and only an idle ~20 fps cadence on iOS, so a low
+    // rate means "picture is still", not a slow pipeline.
+    state.fps = decFpsFrames;
+    state.recvFps = recvFpsFrames;
+    state.idle = state.fps < 28;
+    decFpsFrames = 0;
+    recvFpsFrames = 0;
+    const cfg = state.config;
+    const size = canvas.width + '×' + canvas.height + (state.rotation ? ' ↻' + state.rotation + '°' : '');
+    const rate = state.idle ? '静止' : state.fps + ' fps';
+    const stats = (cfg ? cfg.codec + '  ' : '') + size + '  ' + rate + '  收 ' + state.frames + '  解 ' + state.decoded;
+    $('stats').textContent = stats;
+    if (!$('info').hidden) $('info-body').textContent = infoText();
+  }, 1000);
+
+  connect();
+})();
+</script>
+</body>
+</html>

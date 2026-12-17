@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/embed.js",
+    "http": 404,
+    "bytes": 9,
+    "head": "not found"
+  },
+  {
+    "path": "/component.js",
+    "http": 404,
+    "bytes": 9,
+    "head": "not found"
+  },
+  {
+    "path": "/phonebeam.js",
+    "http": 404,
+    "bytes": 9,
+    "head": "not found"
+  },
+  {
+    "path": "/index.html",
+    "http": 404,
+    "bytes": 9,
+    "head": "not found"
+  },
+  {
+    "path": "/demo.html",
+    "http": 404,
+    "bytes": 9,
+    "head": "not found"
+  }
+]

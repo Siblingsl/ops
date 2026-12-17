@@ -1,0 +1,2 @@
+GET http://127.0.0.1:50069/?embed=1
+HTTP 200；bytes=30269

@@ -1,0 +1,9 @@
+{
+  "platform": "android",
+  "id": "6d70…ef",
+  "port": 50069,
+  "url": "http://127.0.0.1:50069/",
+  "embed": "http://127.0.0.1:50069/?embed=1",
+  "ws": "ws://127.0.0.1:50069/ws",
+  "health": "http://127.0.0.1:50069/health"
+}

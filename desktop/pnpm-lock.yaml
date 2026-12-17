@@ -19,6 +19,9 @@ importers:
       electron-squirrel-startup:
         specifier: 1.0.1
         version: 1.0.1
+      phonebeam:
+        specifier: 0.1.2
+        version: 0.1.2
       pngjs:
         specifier: 7.0.0
         version: 7.0.0
@@ -476,6 +479,11 @@ packages:
   pe-library@1.0.1:
     resolution: {integrity: sha512-nh39Mo1eGWmZS7y+mK/dQIqg7S1lp38DpRxkyoHf0ZcUs/HDc+yyTjuOtTvSMZHmfSLuSQaX945u05Y2Q6UWZg==}
     engines: {node: '>=14', npm: '>=7'}
+
+  phonebeam@0.1.2:
+    resolution: {integrity: sha512-XiQIxsL8dT0KN5ArVC/BtFml3U7LumAL6FAh1mg791wsUc7yh596q4LzZGfBQkXnGf1LMqd7I/RjFzmG2TIOdQ==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
@@ -1208,6 +1216,8 @@ snapshots:
       minipass: 7.1.3
 
   pe-library@1.0.1: {}
+
+  phonebeam@0.1.2: {}
 
   picomatch@4.0.7: {}
 

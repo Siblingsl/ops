@@ -1,0 +1,6 @@
+recv {"type":"config","platform":"android","device":"ONEPLUS A6000","codec":"avc1.64002A","mime":"video/avc","width":756,"height":1600,"description":"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=","rotation":0}
+sent {"type":"tap","x":0.5,"y":0.5}
+recv {"type":"config","platform":"android","device":"ONEPLUS A6000","codec":"avc1.64002A","mime":"video/avc","width":756,"height":1600,"description":"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=","rotation":0}
+sent {"type":"scroll","x":0.5,"y":0.5,"dx":0,"dy":-1}
+sent {"type":"key","name":"home"}
+sent {"type":"text","text":"你好 phonebeam"}

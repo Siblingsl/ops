@@ -1,0 +1,2 @@
+session.stop() 后子进程已退出：false（exitCode=null）
+/health 断连后状态：不可达

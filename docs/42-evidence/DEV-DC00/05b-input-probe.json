@@ -1,0 +1,35 @@
+{
+  "android": {
+    "platform": "android",
+    "port": 49678,
+    "open": true,
+    "baselineFrames": 15,
+    "afterFrames": 24,
+    "messages": [
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+    ],
+    "errors": [],
+    "ended": null,
+    "afterStarted": true,
+    "closeCode": 1006,
+    "adbFocus": {
+      "focus": "t25}}}\r\n",
+      "currentFocus": "StatusBar"
+    }
+  },
+  "ios": {
+    "platform": "ios",
+    "port": 63231,
+    "open": true,
+    "baselineFrames": 47,
+    "afterFrames": 196,
+    "messages": [
+      "{\"type\":\"config\",\"platform\":\"ios\",\"device\":\"iPhone (iOS 27.0)\",\"codec\":\"hvc1.1.C0000006.L0.00.B0.00.00.03\",\"mime\":\"video/hevc\",\"width\":1170,\"height\":2532,\"description\":\"AQFgAAADALAAAAMAAPAA/P34+AAADwOgAAEAGEABHAH//wFgAAADALAAAAMAAAMAlgzAkKEAAQA/QgERAWAAAAMAsAAAAwAAAwCWSACUIAKEWIDO5FIYufxPwv6G/UP+qCP"
+    ],
+    "errors": [],
+    "ended": null,
+    "afterStarted": true,
+    "closeCode": 1006
+  }
+}

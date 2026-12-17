@@ -1,0 +1,55 @@
+# DEV-DC00 命令与结果（Windows / PowerShell 7.6.4，Node v22.23.2，pnpm 10.33.2）
+# 工作目录：F:\code\project\OPS\desktop（除注明外）
+
+## 依赖安装
+$ pnpm add phonebeam@0.1.2 --save-exact
+→ 退出码 0；package.json: "phonebeam": "0.1.2"；pnpm-lock.yaml 含 integrity sha512-XiQIxsL8dT0KN5ArVC/BtFml3U7LumAL6FAh1mg791wsUc7yh596q4LzZGfBQkXnGf1LMqd7I/RjFzmG2TIOdQ==
+→ renderer/node_modules 未安装 phonebeam（已核对 Test-Path = False）
+
+## 类型检查
+$ pnpm typecheck
+→ 退出码 0（tsc --noEmit --project tsconfig.json，无诊断）
+
+## 打包
+$ pnpm package
+→ 退出码 0（build:renderer → build → electron-forge package --arch=x64）
+→ 产物：out/OPS Desktop-win32-x64/resources/app.asar.unpacked/node_modules/phonebeam/
+
+## 打包自检
+$ node scripts/verify-package.cjs
+→ 退出码 0
+  phonebeam.exe 大小：2931200 字节
+  phonebeam.exe SHA-256（随包）：544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2
+  phonebeam.exe SHA-256（开发态）：544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2
+  LICENSE 大小：35825 字节
+  全部通过：phonebeam 0.1.2 运行时已随包解包，exe 哈希一致，LICENSE 随包。
+
+## 设备基线（脱敏）
+$ adb devices -l
+→ 6d70…ef  device product:OnePlus6 model:ONEPLUS_A6000 device:OnePlus6 transport_id:3
+$ sc query "Apple Mobile Device Service"
+→ STATE : 4 RUNNING
+$ node -e "require('phonebeam').listPhoneDevices().then(console.log)"
+→ android: ONEPLUS A6000 / state=device；ios: USB 附着 / state=usb（id 截断 0000…801E）
+
+## P0 实测脚本
+$ node ..\docs\42-evidence\DEV-DC00\measure.cjs
+→ 退出码 0（输出 01/02/03/04/05/06/07/08 各证据文件）
+$ node ..\docs\42-evidence\DEV-DC00\probe-input.cjs
+→ 退出码 0（输出 05b-input-probe.json）
+$ node -e "…长文本 228 字符注入探针…"
+→ 退出码 0；longTextLen=228，无 error 类型回执，操作后 22 帧
+
+## 打包过程问题与处置（如实记录）
+1. 首次 `pnpm package`：@electron/packager 默认暂存目录在 C: 系统 temp，跨盘 rename 到 F: 产物目录时 Node 返回 EPERM（非 EXDEV，不触发 copy+delete 回退）。
+   处置：packagerConfig.tmpdir 指向同盘 `out/packager-tmp`（desktop/out/ 已被 gitignore 整目录忽略）。
+2. 暂存目录名初版用 `.packager-tmp`（前导点）：@electron/asar 的 unpack minimatch 未开 dot:true，路径中的点目录导致 phonebeam 不匹配、未解包（文件留在 app.asar 内）。
+   处置：目录名去掉前导点（`packager-tmp`）；unpack 通配符使用 `**/node_modules/phonebeam/**`（不带前导 **/ 的形式在 Windows 绝对路径上不匹配）。
+3. 处置后重跑打包，verify-package 退出 0。
+
+## 未执行 / 未验证
+- 未启动打包后的 OPS Desktop 做真机会话（P0-11 第二段，待 R1）。
+- 未在 Electron 业务窗内验证 WebCodecs 解码、capturePage、组件事件/方法、脚本加载与 CSP。
+- 未做断网外联抓包审计；未测息屏/锁屏采集与剪贴板/paste。
+- 本机无关进程 F:\code\project\CTS\phonebeam\target\release\phonebeam.exe（PID 22568）未纳入审计，未终止。
+- 全程未执行 git add / commit / push / reset / branch。

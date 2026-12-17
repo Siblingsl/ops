@@ -1,8 +1,22 @@
+const path = require('node:path');
 const { MakerSquirrel } = require('@electron-forge/maker-squirrel');
 
 module.exports = {
   packagerConfig: {
-    asar: true,
+    // DEV-DC00（docs/45 §7.10 / §2.5）：phonebeam 原生 exe 需被主进程 spawn，
+    // 必须解包到 resources/app.asar.unpacked/，否则 asar 内二进制不可执行。
+    // 现有 ignore 白名单保持不变，且不排除 node_modules/phonebeam。
+    // 实测（@electron/asar 4.3.4 + Windows）：unpack 通配对绝对路径（反斜杠）做
+    // minimatch，不带前导 **/ 的 'node_modules/phonebeam/**' 不匹配；必须写
+    // '**/node_modules/phonebeam/**' 才能解包到 app.asar.unpacked/。
+    asar: { unpack: '**/node_modules/phonebeam/**' },
+    // 本机实测：@electron/packager 默认把暂存目录放系统 temp（C:），最后跨盘
+    // rename 到 F: 产物目录时 Node 在该 Windows/Node 组合返回 EPERM（非 EXDEV，
+    // 不触发其 copy+delete 回退）。把暂存基目录放到与 out/ 同盘的 gitignore 目录，
+    // 避免跨盘 rename；不改变打包白名单与产物结构。
+    // 注意：暂存目录名不能带前导点（如 .packager-tmp）——@electron/asar 的 unpack
+    // minimatch 未开 dot:true，路径中的点目录会导致 phonebeam 匹配失败、无法解包。
+    tmpdir: path.join(__dirname, 'out', 'packager-tmp'),
     executableName: 'OPS Desktop',
     extraResource: ['renderer'],
     // renderer 是 extraResource（desktop/renderer 的构建产物），不打进 asar 本体。
