@@ -1,7 +1,7 @@
 {
   "schema": "g02-structure-baseline@1",
   "baseline_commit": "3e8be0c1a6f9c5eaaddcc7532dedf7ab935b89fa",
-  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143 与 2 条 AI 建议路由（format-suggest / profile-suggest）",
+  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143 与 2 条 AI 建议路由（format-suggest / profile-suggest）；2026-12-17 D-233 追加 00144 与 device_connector flag 及 17 条设备路由（checkpoint 同步 140 路由/144 迁移/25 特性）",
   "scope": {
     "routes": "server/internal/app/agent.go 中以 /agent 开头的 method+path；另含 server/internal/app/server.go 中 D-232 精确追踪的 2 条 AI 建议路由（POST /accounts/{accountId}/format-suggest、POST /accounts/{accountId}/profile-suggest）",
     "migrations": "server/internal/db/migrations/*.sql 全量清单",
@@ -978,6 +978,14 @@
         "path": "/agent/conversations"
       },
       {
+        "method": "GET",
+        "path": "/agent/conversations/{conversationId}/delegation-groups"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/conversations/{conversationId}/delegation-groups"
+      },
+      {
         "method": "DELETE",
         "path": "/agent/conversations/{id}"
       },
@@ -1027,11 +1035,15 @@
       },
       {
         "method": "GET",
-        "path": "/agent/conversations/{id}/delegation-groups"
+        "path": "/agent/conversations/{id}/device-grants"
       },
       {
         "method": "POST",
-        "path": "/agent/conversations/{id}/delegation-groups"
+        "path": "/agent/conversations/{id}/device-grants"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/conversations/{id}/device-target-requests"
       },
       {
         "method": "GET",
@@ -1112,6 +1124,62 @@
       {
         "method": "POST",
         "path": "/agent/delegations/{id}/result"
+      },
+      {
+        "method": "DELETE",
+        "path": "/agent/device-grants/{id}"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device-grants/{id}/device-ack"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device-grants/{id}/handoff"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/device-grants/pending"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device-target-requests/{id}/dismiss"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/device/capabilities"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device/cards/{card_id}/cancel"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/device/commands"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device/commands"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device/commands/{id}/dispatch"
+      },
+      {
+        "method": "POST",
+        "path": "/agent/device/commands/{id}/receipt"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/device/commands/pending"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/device/snapshots/{id}"
+      },
+      {
+        "method": "GET",
+        "path": "/agent/devices"
       },
       {
         "method": "POST",
@@ -1417,7 +1485,8 @@
       "00140_browser_task_policy.sql",
       "00141_parser_event_asset_fk.sql",
       "00142_account_format_unlock.sql",
-      "00143_creation_template_platform.sql"
+      "00143_creation_template_platform.sql",
+      "00144_agent_device_connector.sql"
     ],
     "shell": {
       "nav": [
@@ -1606,6 +1675,7 @@
         "computer_use",
         "context_refs",
         "conversation_organize",
+        "device_connector",
         "document_parse",
         "event_resume",
         "goals",
@@ -2008,6 +2078,139 @@
       "change": "added",
       "decision": "D-232",
       "reason": "T12 AI 账号画像识别建议接口（只建议不落库，roleEditor）；D-232 §4.10/§7.4"
+    },
+    {
+      "category": "flag",
+      "id": "device_connector",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：device_connector 手机设备连接器开关（默认关）"
+    },
+    {
+      "category": "migration",
+      "id": "00144_agent_device_connector.sql",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC03-S1：安卓/iOS 设备连接器 5 表与索引"
+    },
+    {
+      "category": "route",
+      "id": "DELETE /agent/device-grants/{id}",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/conversations/{id}/device-grants",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/conversations/{id}/device-target-requests",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/device-grants/pending",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/device/capabilities",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/device/commands",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/device/commands/pending",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/device/snapshots/{id}",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/devices",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/conversations/{id}/device-grants",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device-grants/{id}/device-ack",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device-grants/{id}/handoff",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device-target-requests/{id}/dismiss",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device/cards/{id}/cancel",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device/commands",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device/commands/{id}/dispatch",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/device/commands/{id}/receipt",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
     }
   ],
   "exceptions": [

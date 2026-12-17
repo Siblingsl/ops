@@ -25,10 +25,11 @@ test('G-02：基线 manifest 可由基线 commit 复算，最终工作树全部�
   assert.equal(result.ok, true)
   assert.equal(result.baselineRoutes, 111)
   // D-232：T12 新增两条 AI 建议路由（server.go，非 /agent 前缀）已由最小扩展采集器追踪并登记，121 -> 123、50 -> 52。
-  assert.equal(result.checkpointRoutes, 123)
+  // D-233（docs/45）：设备连接器新增 17 条 /agent 路由与迁移 00144、flag device_connector，123 -> 140、143 -> 144、52 -> 71。
+  assert.equal(result.checkpointRoutes, 140)
   assert.equal(result.baselineMigrations, 111)
-  assert.equal(result.checkpointMigrations, 143)
-  assert.equal(result.deltas, 52)
+  assert.equal(result.checkpointMigrations, 144)
+  assert.equal(result.deltas, 71)
   assert.equal(result.exceptions, 2)
 
   const computed = collectDeltas(BASE, CURRENT)

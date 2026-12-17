@@ -994,6 +994,8 @@ export type AgentWorkbenchFeatureName =
   | 'voice_realtime'
   // DEV-AI27-17：Windows 电脑控制开关。
   | 'computer_use'
+  // DEV-DC03-S5（docs/45 §3.5）：安卓/iOS 真实手机连接器开关（默认关闭）。
+  | 'device_connector'
   // D-190：38 §16.3 P2 项，默认关闭。
   | 'operations_directory'
   | 'side_chat'
