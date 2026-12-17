@@ -3,10 +3,14 @@ package app
 import (
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -24,6 +28,8 @@ type deviceGrantSeed struct {
 	desktopID   uuid.UUID
 	deviceID    uuid.UUID
 	identity    *identity
+	privateKey  ed25519.PrivateKey
+	publicKey   ed25519.PublicKey
 }
 
 // seedDeviceGrantTest 建隔离的工作区/用户/桌面设备/手机设备；online 与 ai_consent 可控。
@@ -34,13 +40,21 @@ func seedDeviceGrantTest(t *testing.T, externalID string, online bool, consent b
 	if err := env.srv.db.QueryRow(ctx, `INSERT INTO workspace(name) VALUES('dc-grant') RETURNING id`).Scan(&ws); err != nil {
 		t.Fatal(err)
 	}
+	// 桌面设备证明走 AI 作用域：测试显式打开桌面 AI 开关与工作区策略，让真实验签链路可执行。
+	if err := env.srv.putSystemBool(ctx, desktopAIEnabledKey, true); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.srv.db.Exec(ctx, `INSERT INTO desktop_ai_policy(workspace_id, enabled, allow_member_endpoints)
+		VALUES($1, true, true) ON CONFLICT (workspace_id) DO UPDATE SET enabled=true, allow_member_endpoints=true`, ws); err != nil {
+		t.Fatal(err)
+	}
 	var user uuid.UUID
 	username := "dc-grant-" + uuid.NewString()[:8]
 	if err := env.srv.db.QueryRow(ctx, `INSERT INTO app_user(username,password_hash) VALUES($1,'x') RETURNING id`, username).Scan(&user); err != nil {
 		t.Fatal(err)
 	}
-	pub := make([]byte, 32)
-	if _, err := rand.Read(pub); err != nil {
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
 		t.Fatal(err)
 	}
 	var desktop uuid.UUID
@@ -71,6 +85,7 @@ func seedDeviceGrantTest(t *testing.T, externalID string, online bool, consent b
 	return deviceGrantSeed{
 		workspaceID: ws, userID: user, desktopID: desktop, deviceID: device,
 		identity: &identity{UserID: user, WorkspaceID: ws, Role: "owner"},
+		privateKey: priv, publicKey: pub,
 	}
 }
 
@@ -129,8 +144,27 @@ func newDeviceDesktopRequest(seed deviceGrantSeed, method, path string, body any
 	}
 	req := httptest.NewRequest(method, path, bytes.NewReader(buf))
 	ctx := context.WithValue(req.Context(), ctxMember, seed.identity)
-	ctx = withDesktopVerifiedDevice(ctx, seed.desktopID)
 	req = req.WithContext(ctx)
+	// 真实走桌面证明信封：挑战记录写入服务端内存表，测试用种子桌面私钥签名。
+	// 这样 handler 必须真正校验 operation/method/path/body 哈希与签名，而不是依赖测试注入上下文。
+	operation := deviceOpGrantsPending
+	if strings.HasSuffix(path, "/device-ack") {
+		operation = deviceOpGrantAck
+	}
+	nonce := make([]byte, 16)
+	_, _ = rand.Read(nonce)
+	challenge := desktopChallenge{
+		ID: uuid.New(), Nonce: nonce, UserID: seed.userID, SessionID: seed.identity.SessionID,
+		WorkspaceID: seed.workspaceID, DeviceID: seed.desktopID, Operation: operation,
+		Method: method, Path: path, BodyHash: sha256.Sum256(buf), PublicKey: seed.publicKey,
+		ExpiresAt: time.Now().Add(5 * time.Minute),
+	}
+	env.srv.desktop.mu.Lock()
+	env.srv.desktop.challenges[challenge.ID] = challenge
+	env.srv.desktop.mu.Unlock()
+	sig := ed25519.Sign(seed.privateKey, desktopSignaturePayload(challenge))
+	req.Header.Set("X-OPS-Desktop-Challenge", challenge.ID.String())
+	req.Header.Set("X-OPS-Desktop-Signature", base64.StdEncoding.EncodeToString(sig))
 	return httptest.NewRecorder(), req
 }
 

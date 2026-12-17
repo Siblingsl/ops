@@ -1159,7 +1159,21 @@ func (s *Server) deviceObserveSuccessBody(ctx context.Context, row *deviceComman
 
 // desktopDeviceVerified 读取验签通过的桌面设备 ID；未通过证明返回 403。
 func (s *Server) desktopDeviceVerified(r *http.Request) (uuid.UUID, error) {
-	_, _, err := s.desktopReadAndVerifyProof(r, "device.command."+r.Method+"."+strings.TrimPrefix(r.URL.Path, "/"))
+	// 桌面证明挑战里签的是 desktop_proof.go 登记的操作名（与 desktop/src/client/device.ts 一致），
+	// 不能按方法+路径临时拼名，否则服务端 challenge.Operation 永不匹配。
+	op := ""
+	switch {
+	case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/agent/device/commands/pending"):
+		op = "device.commands.pending"
+	case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/dispatch"):
+		op = "device.commands.dispatch"
+	case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/receipt"):
+		op = "device.commands.receipt"
+	}
+	if op == "" {
+		return uuid.Nil, apiErr(403, "desktop_device_proof_invalid", "设备证明缺失或已过期，请重试")
+	}
+	_, _, err := s.desktopReadAndVerifyProof(r, op)
 	if err != nil {
 		return uuid.Nil, err
 	}

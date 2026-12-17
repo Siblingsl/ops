@@ -656,6 +656,9 @@ func (s *Server) dismissDeviceTargetRequest(ctx context.Context, id *identity, t
 // handleDesktopDeviceGrantsPending GET /agent/device-grants/pending（桌面证明）。
 // grants：本桌面设备名下 pending/revoking；active_grants：当前 active（读时到期置 expired 后返回）。
 func (s *Server) handleDesktopDeviceGrantsPending(w http.ResponseWriter, r *http.Request) error {
+	if _, _, err := s.desktopReadAndVerifyProof(r, deviceOpGrantsPending); err != nil {
+		return err
+	}
 	id := ident(r.Context())
 	if id == nil {
 		return errUnauthenticated
@@ -724,6 +727,9 @@ type deviceGrantAckBody struct {
 // handleDesktopDeviceGrantAck 桌面确认：ack=active 仅 pending 且 generation 匹配 → active；
 // ack=revoked：revoking（或 pending）→ revoked；generation 不匹配 409 device_approval_conflict。
 func (s *Server) handleDesktopDeviceGrantAck(w http.ResponseWriter, r *http.Request) error {
+	if _, _, err := s.desktopReadAndVerifyProof(r, deviceOpGrantAck); err != nil {
+		return err
+	}
 	id := ident(r.Context())
 	if id == nil {
 		return errUnauthenticated

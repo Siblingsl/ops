@@ -16,7 +16,7 @@ import (
 // deviceConnectorSyncProofOp 是 sync 端点的桌面证明操作名；
 // 注册进 desktopOperations 由 S5 路由接线完成
 // （路径 /api/v1/desktop/device-connectors/sync，AI scope，Limit 复用 desktopMaxModelRequest）。
-const deviceConnectorSyncProofOp = "device_connector.sync"
+const deviceConnectorSyncProofOp = "device.connector.sync"
 
 const deviceSyncMaxDevices = 20
 
