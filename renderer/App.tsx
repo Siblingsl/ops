@@ -487,6 +487,7 @@ const SearchPage = lazy(() => import('./pages/Search'))
 const SharePage = lazy(() => import('./pages/Share'))
 const ImagesPage = lazy(() => import('./pages/Images'))
 const Agent = lazy(() => import('./pages/Agent'))
+const Devices = lazy(() => import('./pages/agent/Devices'))
 const SettingsAccounts = lazy(() => import('./pages/settings/Accounts'))
 const AgentSettings = lazy(() => import('./pages/settings/Agent'))
 const CapabilitiesSettings = lazy(() => import('./pages/settings/Capabilities'))
@@ -645,6 +646,7 @@ function Authed() {
         <Route path="share" element={<S><SharePage /></S>} />
         <Route path="images" element={<S><ImagesPage /></S>} />
         <Route path="agent" element={<S><Agent /></S>} />
+        <Route path="agent/devices" element={<S><Devices /></S>} />
         <Route path="agent/c/:conversationId" element={<S><Agent /></S>} />
         <Route path="works/:workId" element={<S><WorkLayout /></S>}>
           <Route index element={<S><Editor /></S>} />

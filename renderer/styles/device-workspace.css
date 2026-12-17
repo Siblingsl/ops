@@ -1,0 +1,546 @@
+/* DEV-DC02-R2（docs/45 §8.3.B / §8.4 / §8.5 / §8.7 / §8.8）：设备工作台样式。
+ * 全部消费 Studio v7 Token；唯一品牌字面量 #3DDC84 为 Android 圆点（§8.4 登记例外）；
+ * 设备黑 #0B0F17 由 R1 DeviceScreen 宿主容器持有，本文件不重复定义。 */
+
+.devices-page {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) 300px;
+  gap: 16px;
+  height: 100%;
+  min-width: 0;
+  padding: 16px 24px;
+  background: var(--ops-canvas);
+  color: var(--ops-text);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 左栏：设备列表                                                              */
+/* -------------------------------------------------------------------------- */
+
+.devices-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--ops-border);
+  border-radius: 16px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.devices-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+}
+
+.devices-list-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.devices-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  cursor: pointer;
+}
+
+.devices-refresh:hover {
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+}
+
+.devices-list-empty {
+  margin: 0;
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.devices-list-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.device-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--ops-surface);
+  color: var(--ops-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-row:hover {
+  background: var(--ops-subtle);
+}
+
+.device-row--active {
+  background: var(--ops-accent-soft);
+  border-left-color: var(--ops-accent);
+}
+
+.device-row-icon {
+  flex: 0 0 auto;
+  color: var(--ops-muted);
+}
+
+.device-row-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.device-row-name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-row-sub {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ops-muted);
+}
+
+.device-dot--success { background: var(--ops-success); }
+.device-dot--confirm { background: var(--ops-confirm); }
+.device-dot--danger { background: var(--ops-danger); }
+.device-dot--muted { background: var(--ops-muted); }
+
+.device-row-state {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.devices-list-foot {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--ops-border);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 中栏：画面舞台                                                              */
+/* -------------------------------------------------------------------------- */
+
+.device-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--ops-subtle);
+  overflow: hidden;
+}
+
+.device-stage-caption {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ops-muted);
+  text-align: center;
+}
+
+.device-stage-screen {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+/* 控制条：舞台底部居中，距底 16px；胶囊 surface + shadow-pop。 */
+.device-control-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.device-control-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.device-control-detail {
+  color: var(--ops-muted);
+}
+
+.device-control-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 999px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.device-control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.device-control-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--ops-border);
+}
+
+.device-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ops-surface);
+  color: var(--ops-text);
+  cursor: pointer;
+}
+
+.device-control-btn:hover:not(:disabled) {
+  background: var(--ops-subtle);
+}
+
+.device-control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 右栏：会话信息                                                              */
+/* -------------------------------------------------------------------------- */
+
+.devices-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid var(--ops-border);
+  border-radius: 16px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+}
+
+.devices-info-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.device-platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+  font-size: 12px;
+}
+
+.device-platform-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ops-text);
+}
+
+/* Android 品牌绿（§8.4 登记例外）；iOS 圆点走 --ops-text。 */
+.device-platform-badge[data-platform='android']::before {
+  background: #3DDC84;
+}
+
+.devices-info-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devices-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.devices-info-row dt {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.devices-info-row dd {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ops-text);
+}
+
+.devices-shortcuts {
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-subtle);
+}
+
+.devices-shortcuts-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.devices-shortcuts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.devices-shortcuts li {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.devices-info-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devices-info-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ops-danger);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 按钮变体（Studio v7 token）                                                  */
+/* -------------------------------------------------------------------------- */
+
+.device-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.device-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.device-btn--primary {
+  border: 1px solid var(--ops-primary);
+  background: var(--ops-primary);
+  color: var(--ops-primary-fg);
+}
+
+.device-btn--primary:hover:not(:disabled) {
+  background: var(--ops-primary-hover, var(--ops-primary));
+}
+
+.device-btn--secondary {
+  border: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+  color: var(--ops-text);
+}
+
+.device-btn--secondary:hover:not(:disabled) {
+  background: var(--ops-subtle);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 空态 / 异常                                                                */
+/* -------------------------------------------------------------------------- */
+
+.devices-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.device-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ops-border);
+  border-radius: 14px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+}
+
+.device-empty-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.device-empty-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.devices-empty-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.devices-empty-guide {
+  padding: 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-surface);
+  text-align: left;
+}
+
+.devices-empty-guide-platform {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.devices-empty-guide ol {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.devices-empty-guide li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ops-muted);
+}
+
+.devices-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 响应式（§8.7）：≥1320 三栏；1000–1319 左 220 + 中栏，右栏折叠；960–999 顶部 chips */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1319px) {
+  .devices-page {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .devices-info {
+    display: none;
+  }
+}
+
+@media (max-width: 999px) {
+  .devices-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 16px;
+  }
+
+  .devices-list {
+    max-height: none;
+  }
+
+  .devices-list-body {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .device-row {
+    flex: 0 0 auto;
+    min-width: 180px;
+  }
+
+  .devices-empty-guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-control-btn,
+  .device-btn {
+    transition: none;
+  }
+}
