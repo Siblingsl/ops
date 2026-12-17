@@ -1,0 +1,402 @@
+/* DEV-DC05-R5（docs/45 §8.3.D / §8.3.E / §8.4 / §8.8）：手机操作确认卡 + 设备选择弹窗。
+   颜色只走 Studio v7 --ops-* token；例外仅 Android 品牌绿 #3DDC84（§8.4 明示）。 */
+
+/* ---------------------------------------------------------------------------
+ * D. 手机操作确认卡 DeviceActionCard
+ * ------------------------------------------------------------------------- */
+
+.device-action-card {
+  border: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+  box-shadow: var(--ops-shadow-card);
+  border-radius: 16px;
+  padding: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-action-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.device-action-card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.device-action-card-state {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.device-action-card-state[data-state='pending'] {
+  background: var(--ops-confirm-soft);
+  color: var(--ops-confirm);
+}
+
+.device-action-card-state[data-state='executing'] {
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent);
+}
+
+.device-action-card-state[data-state='succeeded'] {
+  background: var(--ops-success-soft);
+  color: var(--ops-success);
+}
+
+.device-action-card-state[data-state='failed'] {
+  background: var(--ops-danger-soft);
+  color: var(--ops-danger);
+}
+
+.device-action-card-state[data-state='cancelled'],
+.device-action-card-state[data-state='expired'],
+.device-action-card-state[data-state='unknown'] {
+  background: var(--ops-subtle);
+  color: var(--ops-muted);
+}
+
+.device-action-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-action-card-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+  font-size: 12px;
+}
+
+.device-action-card-platform-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ops-text);
+}
+
+/* Android 品牌绿（§8.4 明示唯一允许的彩色圆点）。 */
+.device-action-card-platform-dot[data-platform='android'] {
+  background: #3DDC84;
+}
+
+.device-action-card-summary {
+  font-size: 13px;
+  color: var(--ops-text);
+  white-space: pre-wrap;
+}
+
+.device-action-card-reason {
+  font-size: 12px;
+  color: var(--ops-muted);
+  white-space: pre-wrap;
+}
+
+.device-action-card-media {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-action-card-thumb {
+  width: 56px;
+  height: 112px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-subtle);
+  cursor: zoom-in;
+  flex: 0 0 auto;
+}
+
+.device-action-card-thumb-large {
+  width: 220px;
+  height: 440px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-subtle);
+}
+
+.device-action-card-thumb-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-action-card-post {
+  width: 56px;
+  height: 112px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-subtle);
+}
+
+.device-action-card-result {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-action-card-error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ops-danger);
+}
+
+.device-action-card-error-hint {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-action-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.device-action-card-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 34px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.device-action-card-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.device-action-card-btn-secondary {
+  background: var(--ops-surface);
+  border-color: var(--ops-border);
+  color: var(--ops-text);
+}
+
+.device-action-card-btn-secondary:not(:disabled):hover {
+  background: var(--ops-subtle);
+}
+
+.device-action-card-btn-primary {
+  background: var(--ops-primary);
+  color: var(--ops-primary-fg);
+}
+
+.device-action-card-btn-primary:not(:disabled):hover {
+  background: var(--ops-primary-hover);
+}
+
+.device-action-card-foot-spacer {
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * E. 设备选择弹窗 DevicePicker
+ * ------------------------------------------------------------------------- */
+
+.device-picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 38, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 60;
+}
+
+.device-picker-panel {
+  width: 480px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--ops-surface);
+  border: 1px solid var(--ops-border);
+  border-radius: 20px;
+  box-shadow: var(--ops-shadow-pop);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.device-picker-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.device-picker-desc {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  color: var(--ops-text);
+}
+
+.device-picker-row[aria-checked='true'] {
+  border-color: var(--ops-accent);
+  background: var(--ops-accent-soft);
+}
+
+.device-picker-row-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.device-picker-row-meta {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-picker-row-status {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ops-success);
+}
+
+.device-picker-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-picker-scope-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ops-muted);
+}
+
+.device-picker-scope-options {
+  display: flex;
+  gap: 8px;
+}
+
+.device-picker-scope-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  color: var(--ops-text);
+}
+
+.device-picker-scope-option[aria-pressed='true'] {
+  border-color: var(--ops-accent);
+  background: var(--ops-accent-soft);
+}
+
+.device-picker-scope-hint {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-picker-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ops-muted);
+  cursor: pointer;
+}
+
+.device-picker-consent input {
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.device-picker-error {
+  font-size: 12px;
+  color: var(--ops-danger);
+}
+
+.device-picker-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--ops-muted);
+}
+
+.device-picker-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.device-picker-foot-spacer {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-action-card-btn,
+  .device-picker-row,
+  .device-picker-scope-option {
+    transition: none;
+  }
+}

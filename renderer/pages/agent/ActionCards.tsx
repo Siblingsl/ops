@@ -9,6 +9,7 @@ import { trackAgentEvent } from '@/lib/agent-telemetry-client'
 import { shouldPromptDraftSwitch } from '@/lib/agent-ui'
 import { errorMessage, post, stream } from '@/lib/api'
 import { agentWechatPayload } from '@/lib/wechat-html'
+import { DeviceActionCard, type DeviceActionCardView } from './DeviceActionCard'
 
 export interface AgentActionCardsProps {
   actions: AgentAction[]
@@ -95,6 +96,32 @@ function object(value: unknown): Record<string, unknown> {
 function message(value: unknown) {
   const data = object(value)
   return typeof data.message === 'string' ? data.message : typeof value === 'string' ? value : ''
+}
+
+/** 把服务端 device_command 卡片视图收敛成确认卡 props（approval_hash 只进确认请求体，不进 DOM）。 */
+function deviceCardView(action: AgentAction): DeviceActionCardView {
+  const exec = object((action as unknown as Record<string, unknown>).device_execution)
+  const change = (field: string) => action.changes.find((c) => c.field === field)?.after ?? ''
+  const str = (value: unknown, fallback: unknown) => (typeof value === 'string' && value ? value : typeof fallback === 'string' ? fallback : '')
+  const snapshot = (value: unknown): string | null => (typeof value === 'string' && value ? value : null)
+  const err = object(action.error)
+  const lastErr = object(action.last_error)
+  const errorCode = str(exec.error_code, str(err.code, lastErr.code))
+  const errorMsg = str(exec.error_message, str(err.message, lastErr.message))
+  return {
+    card_id: action.id,
+    summary: str(exec.summary, change('summary') || action.result_summary),
+    device_name: str(exec.device_name, change('device_name') || action.target.name),
+    platform: str(exec.platform, change('platform')),
+    short_id: str(exec.short_id, change('short_id')),
+    reason: str(exec.reason, change('reason')),
+    preview_snapshot_id: snapshot(exec.preview_snapshot_id) ?? snapshot(change('preview_snapshot_id')),
+    state: action.status,
+    error_code: errorCode || null,
+    error_message: errorMsg || null,
+    post_snapshot_id: snapshot(exec.post_snapshot_id) ?? snapshot(change('post_snapshot_id')),
+    approval_hash: str(exec.approval_hash, ''),
+  }
 }
 
 function changeValue(action: AgentAction, field: string) {
@@ -251,6 +278,14 @@ export function AgentActionCards({ actions, running, onRefresh, onContinue, onEx
     {error && <Notice tone="red">{error}</Notice>}
     {actions.map((original) => {
       const action = resolved(original)
+      if (action.tool_name === 'device_command') {
+        return <DeviceActionCard
+          key={action.id}
+          view={deviceCardView(action)}
+          runId={action.run_id}
+          onRefresh={onRefresh}
+        />
+      }
       if (desktopPresentation && onOpenReview) {
         return <ActionSummaryCard key={action.id} action={action} onReview={() => requestReview(action.id)} />
       }
