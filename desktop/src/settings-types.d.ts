@@ -109,6 +109,28 @@ interface DesktopPlatformBrowserStatus {
   checkedAt: string;
 }
 
+// 设备连接器本地设置视图（docs/45 §7.7 / §7.8；DEV-DC01-D2）。
+// 主进程持久化与白名单校验归 desktop/src/device-connector/settings-store.ts；
+// 此处仅声明设置页 IPC 读取/更新与许可视图的形状。
+interface DeviceConnectorSettingsView {
+  enabled: boolean;
+  exePath: string;
+  quality: 'smooth' | 'balanced' | 'sharp';
+  aiConsent: boolean;
+  pollWhileIdle: boolean;
+  embedMode: 'component' | 'iframe';
+}
+
+interface DeviceConnectorLicenseView {
+  name: string;
+  version: string;
+  license: string;
+  sourceUrl: string;
+  text: string;
+  modified: boolean;
+  found: boolean;
+}
+
 interface Window {
   opsDesktopSettings: {
     getInfo(): Promise<DesktopSettingsInfo>;

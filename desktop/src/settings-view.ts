@@ -171,3 +171,52 @@ export function createLocalSettingsViewController({ registry, createView }: Loca
     get webContents() { return view?.webContents ?? null; }
   };
 }
+
+// ---------------------------------------------------------------------------
+// 设备连接器本地设置视图类型（docs/45 §7.7 / §7.8；DEV-DC01-D2）。
+// 持久化、白名单与枚举校验实现归 device-connector/settings-store.ts；
+// 本文件只做设置页 IPC 读取/更新的视图类型收口，供主进程 handler 与设置页共用。
+// ---------------------------------------------------------------------------
+
+export {
+  DeviceSettingsStore,
+  SETTINGS_SCHEMA_VERSION,
+  defaultSettings,
+  normalizeSettings,
+  parseSettingsPatch,
+  qualityParams,
+} from './device-connector/settings-store';
+export type {
+  DeviceSettingsKey,
+  DeviceSettingsPatch,
+  QualityParams,
+  SettingsPatchResult,
+} from './device-connector/settings-store';
+
+import type { DeviceSettings } from './device-connector/types';
+
+/** §7.8 `deviceGetSettings` 返回体。 */
+export type DeviceGetSettingsResult =
+  | { ok: true; settings: DeviceSettings }
+  | { ok: false; code: string; message: string };
+
+/** §7.8 `deviceSetSettings` 返回体。 */
+export type DeviceSetSettingsResult =
+  | { ok: true; settings: DeviceSettings }
+  | { ok: false; code: string; message: string };
+
+/** §7.8 `deviceGetLicense` 许可视图（不含本机完整路径）。 */
+export interface DeviceLicenseView {
+  name: string;
+  version: string;
+  license: string;
+  sourceUrl: string;
+  text: string;
+  /** OPS 未修改 PhoneBeam（§7.10 声明）。 */
+  modified: boolean;
+  found: boolean;
+}
+
+export type DeviceGetLicenseResult =
+  | { ok: true; license: DeviceLicenseView }
+  | { ok: false; code: string; message: string };
