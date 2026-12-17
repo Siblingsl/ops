@@ -61,7 +61,8 @@ type delegationUsageView struct {
 func delegationAllowedTools(explicit []string) ([]string, error) {
 	safe := map[string]bool{}
 	for _, t := range agentCatalog() {
-		if t.Kind == toolR && t.Domain != "subagent" {
+		// v1：设备工具一律不进子任务白名单（避免绕过逐张确认；§6.7）。
+		if t.Kind == toolR && t.Domain != "subagent" && t.Domain != "device" {
 			safe[t.Name] = true
 		}
 	}

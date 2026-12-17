@@ -48,6 +48,7 @@ var agentDomains = []agentDomain{
 	{"browser", "受控浏览器：连接与标签摘要、Observe、导航、点击、输入、截图、正文提取"},
 	{"subagent", "子智能体委派与停止（子任务只提案，不执行业务写入）"},
 	{"computer", "本机电脑控制：前台租约状态与人工接管请求"},
+	{"device", "真实手机连接器：设备列表、目标选择、观察与逐张确认的点按/滑动/滚动/输入/按键"},
 	{"mcp", "MCP 连接与动态工具／资源／提示模板目录"},
 }
 
@@ -210,6 +211,7 @@ func buildAgentCatalog() []AgentTool {
 	out = append(out, ai27BrowserTools()...)
 	out = append(out, ai27DelegationTools()...)
 	out = append(out, ai27ComputerTools()...)
+	out = append(out, deviceConnectorTools()...)
 	out = append(out, ai27MCPTools()...)
 	// DEV-AI27-14（深化 5/5）：MCP 动态目录骨架（每连接的 mcp__<conn>__<tool> 由
 	// agentMCPDynamicToolsForWorkspace 在 dispatch 时按 enabled 连接填充；骨架项注册

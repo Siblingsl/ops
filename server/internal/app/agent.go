@@ -2210,6 +2210,30 @@ func (s *Server) agentRoutes(r chi.Router) {
 		// DEV-CU P4-8（docs/36 §4.11）：命令查询（归属校验）与能力快照（不泄漏应用清单）。
 		r.Get("/agent/computer/commands", s.h(s.listComputerCommands))
 		r.Get("/agent/computer/capabilities", s.h(s.computerCapabilities))
+		// DEV-DC03-S5（docs/45 §5.1）：安卓/iOS 真实手机连接器路由。
+		// 桌面端持证端点在 handler 内做设备证明；工具门端点由工具目录与租约闸门约束。
+		r.Post("/desktop/device-connectors/sync", s.h(s.handleDesktopDeviceConnectorSync))
+		r.Get("/agent/devices", s.h(s.handleListAgentDevices))
+		r.Get("/agent/device/capabilities", s.h(s.handleDeviceCapabilities))
+		r.Post("/agent/conversations/{id}/device-grants", s.h(s.handleCreateDeviceGrant))
+		r.Get("/agent/conversations/{id}/device-grants", s.h(s.handleListDeviceGrants))
+		r.Get("/agent/conversations/{id}/device-target-requests", s.h(s.handleListDeviceTargetRequests))
+		r.Post("/agent/device-target-requests/{id}/dismiss", s.h(s.handleDismissDeviceTargetRequest))
+		r.Delete("/agent/device-grants/{id}", s.h(s.handleRevokeDeviceGrant))
+		r.Post("/agent/device-grants/{id}/handoff", s.h(s.handleHandoffDeviceGrant))
+		r.Get("/agent/device-grants/pending", s.h(s.handleDesktopDeviceGrantsPending))
+		r.Post("/agent/device-grants/{id}/device-ack", s.h(s.handleDesktopDeviceGrantAck))
+		r.Post("/tools/device/devices", s.h(s.handleToolDeviceList))
+		r.Post("/tools/device/target-requests", s.h(s.handleToolDeviceTargetRequestsCreate))
+		r.Post("/tools/device/handoff", s.h(s.handleToolDeviceHandoff))
+		r.Post("/tools/device/commands", s.h(s.handleToolDeviceCommand))
+		r.Post("/agent/device/commands", s.h(s.confirmDeviceCommand))
+		r.Post("/agent/device/cards/{card_id}/cancel", s.h(s.cancelDeviceCard))
+		r.Get("/agent/device/commands/pending", s.h(s.pendingDeviceCommands))
+		r.Post("/agent/device/commands/{id}/dispatch", s.h(s.dispatchDeviceCommand))
+		r.Post("/agent/device/commands/{id}/receipt", s.h(s.receiptDeviceCommand))
+		r.Get("/agent/device/commands", s.h(s.listDeviceCommands))
+		r.Get("/agent/device/snapshots/{id}", s.h(s.getDeviceSnapshot))
 	})
 	// 只减权清理路由（27 §13.4）：不挂 agentGate——智能体/浏览器开关关闭后仍可解绑与撤权；
 	// 仍要求登录、CSRF 与真实资源归属（T-AI27-25A）。

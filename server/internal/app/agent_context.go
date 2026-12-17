@@ -63,6 +63,10 @@ func (s *Server) agentBuildMessages(ctx context.Context, st *agentRunState, id *
 		return nil, err
 	}
 	out = append(out, ai.Message{Role: "system", Content: env})
+	// §6.5：设备工具对模型可见时追加真实手机操作规则。
+	if agentDomainFeatureAllowed(st, "device") {
+		out = append(out, ai.Message{Role: "system", Content: agentDeviceRules})
+	}
 	// OPT-A03：账号定位与旧作风格紧跟在环境块之后。它们比摘要、固定引用更靠近
 	// 系统规则，模型先建立“谁在写、写成什么样”，再处理素材与当前请求。
 	if st.AccountID != nil && st.ExecutionOrigin != "routine" {
@@ -293,10 +297,24 @@ func (s *Server) agentMessageForModel(ctx context.Context, st *agentRunState, id
 		}
 		return &msg, nil
 	case "tool":
-		return &ai.Message{
+		msg := &ai.Message{
 			Role: "tool", Content: truncate(m.Content, agentProjectionChars),
 			ToolCallID: m.ToolCallID, Name: m.ToolName,
-		}, nil
+		}
+		// §6.8：device_observe 快照截图随工具结果消息挂载；own run + st.Vision + 每消息 ≤4 图。
+		if m.ToolName == "device_observe" && st.Vision && len(m.Attachments) > 0 {
+			for _, snapshotID := range m.Attachments {
+				if len(msg.Images) >= agentMaxImagesToModel {
+					break
+				}
+				mime, data, err := s.readDeviceSnapshot(ctx, snapshotID, st.WorkspaceID, st.UserID)
+				if err != nil {
+					continue
+				}
+				msg.Images = append(msg.Images, "data:"+mime+";base64,"+base64.StdEncoding.EncodeToString(data))
+			}
+		}
+		return msg, nil
 	case "action_result":
 		// 第 6.2 节第 2 项：以用户角色发送，开头声明这是系统生成的处理结果。
 		return &ai.Message{Role: "user", Content: agentActionResultHead + "\n" + agentDataBlock("操作结果", m.Content)}, nil
@@ -403,6 +421,47 @@ func (s *Server) agentAppendResolvedContext(ctx context.Context, st *agentRunSta
 		msg.Content += agentDataBlock("引用资料", strings.Join(blocks, "\n\n"))
 	}
 	return nil
+}
+
+// agentDeviceRules 是 §6.5 规则区增量：仅当设备工具对模型可见时注入（约 220 字）。
+const agentDeviceRules = `【真实手机操作规则】
+1) 只能操作已由用户明确选择并授权的手机；没有租约时先调用 device_request_target 请用户选择，不得猜测设备。
+2) 每次操作前先 device_observe 查看当前画面；执行后再 device_observe 确认结果。优先据截图判断，不要凭空假设页面。
+3) 点按/滑动/输入/按键都是写类动作：工具只生成确认卡，由用户逐张确认；一次只提交一个动作，等待结果，不要重复提交同一个动作。
+4) 永远不要尝试：支付/转账/输入银行卡与密码/验证码/锁屏解锁/系统授权弹窗（USB 调试、信任此电脑、描述文件）/退出或删除账号/恢复出厂/修改系统设置/最终发布、群发、发送评论或私信。遇到这些界面立即停止并请用户人工接管（device_request_handoff）。
+5) 用户随时可能人工接管；收到 handoff 或授权撤销后停止全部设备工具调用。`
+
+// agentEnvDeviceSummary 组装 §6.5 环境块设备增量：连接数、当前租约、最近一次目标请求状态。
+func (s *Server) agentEnvDeviceSummary(ctx context.Context, st *agentRunState) map[string]any {
+	out := map[string]any{"enabled": true, "vision": st.Vision}
+	var online int
+	if err := s.db.QueryRow(ctx, `SELECT count(*) FROM agent_device
+		WHERE workspace_id=$1 AND user_id=$2 AND online=true`, st.WorkspaceID, st.UserID).Scan(&online); err == nil {
+		out["connected"] = online
+	}
+	var deviceName, platform string
+	if err := s.db.QueryRow(ctx, `SELECT name, platform FROM agent_device
+		WHERE workspace_id=$1 AND user_id=$2 AND online=true
+		ORDER BY last_seen_at DESC NULLS LAST LIMIT 1`, st.WorkspaceID, st.UserID).Scan(&deviceName, &platform); err == nil {
+		out["device"] = deviceName + "·" + platform
+	}
+	var grantState string
+	var grantGeneration int64
+	var grantExpires string
+	if err := s.db.QueryRow(ctx, `SELECT state, generation,
+		COALESCE(to_char(expires_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),'')
+		FROM agent_device_grant
+		WHERE conversation_id=$1 AND state='active' AND (expires_at IS NULL OR expires_at>now())
+		ORDER BY created_at DESC LIMIT 1`, st.ConversationID).Scan(&grantState, &grantGeneration, &grantExpires); err == nil {
+		out["grant"] = map[string]any{"state": grantState, "generation": grantGeneration, "expires_at": grantExpires}
+	}
+	var targetState string
+	if err := s.db.QueryRow(ctx, `SELECT state FROM agent_device_target_request
+		WHERE conversation_id=$1 AND user_id=$2 ORDER BY created_at DESC LIMIT 1`,
+		st.ConversationID, st.UserID).Scan(&targetState); err == nil {
+		out["last_target_request"] = targetState
+	}
+	return out
 }
 
 // agentAttachToMessage 把附件附到用户消息上（第 6.2 节第 4、5 项）。

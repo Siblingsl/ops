@@ -187,6 +187,16 @@ var desktopOperations = map[string]desktopOperation{
 	"routes.update":     {Name: "routes.update", Scope: desktopProofAIScope, Method: http.MethodPut, Path: "/api/v1/desktop/routes", Limit: desktopMaxModelRequest},
 	"connection.create": {Name: "connection.create", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/connections", Limit: desktopMaxModelRequest},
 
+	// DEV-DC03-S5（docs/45 §5.1）：设备连接器桌面端持证操作。操作名逐字对照
+	// desktop/src/client/device.ts；AI 作用域（owner/editor + 工作区 AI 访问）。
+	"device.connector.sync":       {Name: "device.connector.sync", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/device-connectors/sync", Limit: desktopMaxModelRequest},
+	"device.grants.pending":       {Name: "device.grants.pending", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/device-grants/pending", Limit: desktopMaxModelRequest},
+	"device.grants.ack":           {Name: "device.grants.ack", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device-grants/{id}/device-ack", Limit: desktopMaxModelRequest},
+	"device.commands.pending":     {Name: "device.commands.pending", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/device/commands/pending", Limit: desktopMaxModelRequest},
+	"device.commands.dispatch":    {Name: "device.commands.dispatch", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/dispatch", Limit: desktopMaxModelRequest},
+	"device.commands.receipt":     {Name: "device.commands.receipt", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/receipt", Limit: desktopMaxModelRequest},
+	"device.target-requests.list": {Name: "device.target-requests.list", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/conversations/{id}/device-target-requests", Limit: desktopMaxModelRequest},
+
 	// 平台采集操作。`connection.create` 是 AI 模型连接，平台连接一律 `platform.connection.*`。
 	"platform.device.register":         {Name: "platform.device.register", Scope: desktopProofPlatformScope, Method: http.MethodPost, Path: "/api/v1/desktop/platform/devices", Limit: desktopPlatformRequestBytes, Register: true, Purpose: desktopPlatformRegisterPurpose},
 	"platform.connection.create":       {Name: "platform.connection.create", Scope: desktopProofPlatformScope, Method: http.MethodPost, Path: "/api/v1/desktop/platform/connections", Limit: desktopPlatformRequestBytes},
@@ -235,7 +245,9 @@ func desktopOperationPathAllowed(operation, method, path string) bool {
 
 func (op desktopOperation) matches(method, path string) bool {
 	pathAllowed := strings.HasPrefix(op.Path, "/api/v1/desktop/") ||
-		(op.Scope == desktopProofPlatformScope && strings.HasPrefix(op.Path, "/api/v1/accounts/"))
+		(op.Scope == desktopProofPlatformScope && strings.HasPrefix(op.Path, "/api/v1/accounts/")) ||
+		(op.Scope == desktopProofAIScope && (strings.HasPrefix(op.Path, "/api/v1/agent/device") ||
+			strings.HasPrefix(op.Path, "/api/v1/agent/conversations/")))
 	if path == "" || !pathAllowed || strings.Contains(path, "?") ||
 		strings.Contains(path, "#") || strings.Contains(path, "\\") || strings.Contains(path, "..") {
 		return false
@@ -250,7 +262,7 @@ func (op desktopOperation) matches(method, path string) bool {
 	}
 	for i, seg := range want {
 		switch seg {
-		case "{uuid}":
+		case "{uuid}", "{id}":
 			if _, err := uuid.Parse(got[i]); err != nil {
 				return false
 			}

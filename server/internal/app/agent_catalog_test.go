@@ -479,6 +479,25 @@ func agentClassifiedRouteList() map[string]string {
 		"POST /api/v1/agent/computer-grants/{id}/handoff",
 		// P1-4：设备确认（pending → active、revoking → revoked），202 只表示受理。
 		"POST /api/v1/agent/computer/grants/{id}/device-ack",
+		// DEV-DC03-S5（docs/45 §5.1）真实手机连接器：本人工作台/本机桥调用，不进入模型工具目录以外的执行面。
+		"POST /api/v1/desktop/device-connectors/sync",
+		"GET /api/v1/agent/devices",
+		"GET /api/v1/agent/device/capabilities",
+		"POST /api/v1/agent/conversations/{id}/device-grants",
+		"GET /api/v1/agent/conversations/{id}/device-grants",
+		"GET /api/v1/agent/conversations/{id}/device-target-requests",
+		"POST /api/v1/agent/device-target-requests/{id}/dismiss",
+		"DELETE /api/v1/agent/device-grants/{id}",
+		"POST /api/v1/agent/device-grants/{id}/handoff",
+		"GET /api/v1/agent/device-grants/pending",
+		"POST /api/v1/agent/device-grants/{id}/device-ack",
+		"POST /api/v1/agent/device/commands",
+		"POST /api/v1/agent/device/cards/{card_id}/cancel",
+		"GET /api/v1/agent/device/commands/pending",
+		"POST /api/v1/agent/device/commands/{id}/dispatch",
+		"POST /api/v1/agent/device/commands/{id}/receipt",
+		"GET /api/v1/agent/device/commands",
+		"GET /api/v1/agent/device/snapshots/{id}",
 		// DEV-AI27-13（W13）个人跨对话记忆：本人设置页与 run 内提案工具共用，不进入模型工具目录以外的执行面。
 		"GET /api/v1/agent/personal-memories",
 		"POST /api/v1/agent/personal-memories",
@@ -669,8 +688,10 @@ func TestAG04CatalogShape(t *testing.T) {
 	// REF41 A3 又加 1 条：report_capability_gap（能力缺口记录元工具，A3 证据登记）。
 	// D-232 §4.10：新增 profile__suggest、works__suggest_format 两条只建议不保存的工具，
 	// 目录条目数 323 → 325（工具只增不减，无批量/全部执行入口）。
-	if len(agentCatalog()) != 325 {
-		t.Fatalf("目录条目数 %d，期望 325（附录 A 287 条 + 元工具 11 条 + DEV-AI27 16 条 + DEV-CU 6 条 + CF-TPL-06 2 条 + REF41-A3 1 条 + D-232 2 条）", len(agentCatalog()))
+	// DEV-DC03-S5：device 域 9 条（device_list/request_target/request_handoff/observe 与
+	// tap/swipe/scroll/text/key 五个写类动作），目录条目数 325 → 334。
+	if len(agentCatalog()) != 334 {
+		t.Fatalf("目录条目数 %d，期望 334（附录 A 287 条 + 元工具 11 条 + DEV-AI27 16 条 + DEV-CU 6 条 + CF-TPL-06 2 条 + REF41-A3 1 条 + D-232 2 条 + DEV-DC03-S5 9 条）", len(agentCatalog()))
 	}
 	for _, d := range agentDomains {
 		if counts[d.Name] == 0 {

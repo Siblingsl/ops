@@ -107,7 +107,7 @@ func (s *Server) agentCommitToolOutcomeTx(ctx context.Context, tx pgx.Tx, st *ag
 			event.Error = result.Error
 		}
 	}
-	if _, err := s.agentInsertMessageTx(ctx, tx, st, "tool", string(rec.Raw), nil, call.ID, call.Function.Name, nil, nil); err != nil {
+	if _, err := s.agentInsertMessageTx(ctx, tx, st, "tool", string(rec.Raw), nil, call.ID, call.Function.Name, rec.Attachments, nil); err != nil {
 		return agentToolEvent{}, err
 	}
 	if _, err := appendAgentEventTx(ctx, tx, st.ConversationID, &st.RunID, "tool.ended", event, nil); err != nil {

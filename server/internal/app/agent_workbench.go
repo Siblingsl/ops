@@ -36,6 +36,8 @@ var agentWorkbenchFeatureNames = []string{
 	"voice_dictation", "voice_realtime",
 	// DEV-AI27-17（W17）：Windows 电脑控制开关（27 15.3 提案名），默认关闭。
 	"computer_use",
+	// DEV-DC03-S5（docs/45 §3.5）：安卓/iOS 真实手机连接器开关，默认关闭。
+	"device_connector",
 	// D-190：38 §16.3 P2 项，默认关闭。
 	"operations_directory", "side_chat", "today_ops",
 	// REF41 A6/A7：角色 bot 与工作流模板（服务端数据面已核验；默认开）。

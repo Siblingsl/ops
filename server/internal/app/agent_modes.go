@@ -76,7 +76,8 @@ func agentRunToolAllowed(st *agentRunState, tool *AgentTool, id *identity) bool 
 		return false
 	}
 	// FN-12：旁问只读，不执行任何 W/H/X 工具，也不触发需要用户切换窗口的打断式动作。
-	if st.Kind == "side" && (tool.Kind != toolR || tool.Name == "computer_request_target" || tool.Name == "browser_request_tab") {
+	if st.Kind == "side" && (tool.Kind != toolR || tool.Name == "computer_request_target" ||
+		tool.Name == "browser_request_tab" || tool.Name == "device_request_target") {
 		return false
 	}
 	mode := agentEffectiveMode(st.Mode, id.Role)

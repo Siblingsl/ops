@@ -346,6 +346,8 @@ func agentDomainFeatureAllowed(st *agentRunState, domain string) bool {
 		return features["chrome_connect"] || features["browser_workspace"]
 	case "computer":
 		return features["computer_use"]
+	case "device":
+		return features[deviceConnectorFeature]
 	case "mcp":
 		return features["plugin_mcp"]
 	case "subagent":
@@ -1039,6 +1041,8 @@ type agentToolRecord struct {
 	Model   []byte
 	Raw     []byte
 	Summary string
+	// Attachments 是随工具结果消息落库的附件（当前仅 device_observe 快照截图）。
+	Attachments []uuid.UUID
 }
 
 // agentToolOutcome 在同一短事务内提交脱敏工具结果与tool.ended，提交后才投影旧SSE。
@@ -1227,6 +1231,11 @@ func (s *Server) agentToolDispatch(ctx context.Context, st *agentRunState, t *Ag
 		return s.agentToolOutcome(ctx, st, call, rec, false, send)
 	}
 	rec.Raw = agentRawResultForStorage(res.Status, res.Raw, secrets)
+	// §6.8：device_observe 成功结果携带快照 ID，作为附件挂到本次工具结果消息，
+	// 下一轮组装消息时按 own run + st.Vision + 每消息 ≤4 图规则转成 msg.Images。
+	if t.Name == "device_observe" {
+		rec.Attachments = s.deviceObserveAttachments(ctx, res.Raw)
+	}
 	// 第 4.4 节第 6 项：G 类结果回写来源 ai_call_id，执行阶段据此为段落注入 applied。
 	// 标签必须在消息落库之后回写：先落库再打标，否则 UPDATE 匹配不到行。
 	tagErr := s.agentToolOutcome(ctx, st, call, rec, true, send)
@@ -1269,6 +1278,21 @@ func (s *Server) agentTagSourceCall(ctx context.Context, st *agentRunState, tool
 			Extras: map[string]any{"run_id": st.RunID.String(), "tool_call_id": callID, "err": err.Error()},
 		})
 	}
+}
+
+// deviceObserveAttachments 从 observe 成功结果体解析快照 ID，作为工具结果消息附件。
+func (s *Server) deviceObserveAttachments(ctx context.Context, raw []byte) []uuid.UUID {
+	var body struct {
+		SnapshotID string `json:"snapshot_id"`
+	}
+	if json.Unmarshal(raw, &body) != nil || strings.TrimSpace(body.SnapshotID) == "" {
+		return nil
+	}
+	snapshotID, err := uuid.Parse(body.SnapshotID)
+	if err != nil {
+		return nil
+	}
+	return []uuid.UUID{snapshotID}
 }
 
 // agentToolSummary 取工具结果的一行摘要，用于 tool 事件与折叠行。

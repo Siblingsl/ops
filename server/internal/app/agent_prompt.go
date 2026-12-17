@@ -58,6 +58,7 @@ type agentEnvPayload struct {
 	Domains       []string          `json:"domains"`
 	AllDomains    []map[string]any  `json:"all_domains"`
 	OpenCards     []map[string]any  `json:"open_cards"`
+	Device        map[string]any    `json:"device,omitempty"`
 	Note          string            `json:"note,omitempty"`
 	Skills        *agentEnvSkills   `json:"skills,omitempty"`
 	SkillRequests []map[string]any  `json:"requested_skills,omitempty"`
@@ -240,6 +241,9 @@ func (s *Server) agentEnvPayload(ctx context.Context, st *agentRunState) (agentE
 	}
 	if lc := agentSkillsGetContextSummary(st.RunID); lc != nil {
 		p.LoadContext = lc
+	}
+	if agentWorkbenchFeatures()[deviceConnectorFeature] {
+		p.Device = s.agentEnvDeviceSummary(ctx, st)
 	}
 	return p, nil
 }
