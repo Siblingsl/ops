@@ -111,6 +111,22 @@ declare global {
       // DEV-AI27-10（W10b）：侧栏草稿/停止事件（主进程桥转发）。
       onSidepanelDraft(listener: (draft: { text: string }) => void): () => void
       onSidepanelStop(listener: () => void): () => void
+      // DEV-DC02-R0（docs/45 §7.8）：手机设备连接器固定意图（白名单，禁止通用透传）。
+      // Web 端 / 桥缺失时渲染器侧封装统一收敛为 { ok:false, code:'desktop_only' }。
+      deviceGetSettings(): Promise<DeviceLocalSettingsResult | DeviceBridgeError>
+      deviceSetSettings(patch: Partial<DeviceLocalSettings>): Promise<DeviceLocalSettingsResult | DeviceBridgeError>
+      deviceRuntimeStatus(force?: boolean): Promise<DeviceRuntimeStatusResult | DeviceBridgeError>
+      deviceList(): Promise<DeviceListResult | DeviceBridgeError>
+      deviceStartSession(deviceKey: string, opts?: DeviceSessionStartOpts): Promise<DeviceSessionResult | DeviceBridgeError>
+      deviceReleaseSession(sessionId: string): Promise<{ ok: boolean } | DeviceBridgeError>
+      deviceStopSession(sessionId: string): Promise<{ ok: boolean } | DeviceBridgeError>
+      deviceSessionState(sessionId: string): Promise<DeviceSessionStateResult | DeviceBridgeError>
+      deviceSendInput(sessionId: string, action: DeviceInputAction): Promise<{ ok: boolean } | DeviceBridgeError>
+      deviceOnSessionEvent(listener: (event: DeviceSessionEvent) => void): () => void
+      deviceSaveScreenshot(sessionId: string): Promise<{ ok: boolean; path?: string } | DeviceBridgeError>
+      devicePickRuntimeExe(): Promise<{ ok: boolean; path?: string } | DeviceBridgeError>
+      deviceLocalAudit(): Promise<DeviceLocalAuditResult | DeviceBridgeError>
+      deviceGetLicense(): Promise<DeviceLicenseResult | DeviceBridgeError>
     }
   }
 }
@@ -364,3 +380,124 @@ export type DesktopMcpOAuthStartResult = {
   state: string
   reason: string
 }
+
+// DEV-DC02-R0（docs/45 §7.7 / §7.8 / §7.11）：手机设备连接器桌面桥类型。
+// 字段与主进程 IPC 返回体一一对应；本机不透明键（deviceKey/maskedId）不交叉进服务端视图。
+
+export type DevicePlatform = 'android' | 'ios'
+
+export type DeviceState = 'device' | 'unauthorized' | 'unpaired' | 'offline' | 'unknown'
+
+export type DeviceConnection = 'usb' | 'wireless' | 'unknown'
+
+export type DeviceQuality = 'smooth' | 'balanced' | 'sharp'
+
+export type DeviceEmbedMode = 'component' | 'iframe'
+
+/** §7.7 本地设置六项（键名与主进程 settings-store 一致）。 */
+export type DeviceLocalSettings = {
+  enabled: boolean
+  exePath: string
+  quality: DeviceQuality
+  aiConsent: boolean
+  pollWhileIdle: boolean
+  embedMode: DeviceEmbedMode
+}
+
+/** §7.8 本地 IPC 错误结果：code 取值含 desktop_only / device_grant_active / device_local_not_found /
+ *  device_session_not_found / device_list_timeout / device_start_timeout / device_invalid_args / device_internal。 */
+export type DeviceBridgeError = { ok: false; code: string; message: string }
+
+/** §7.8 deviceList() 掩码设备项（不含完整 serial/UDID；maskedId 与服务端 short_id 一致）。 */
+export type DeviceSummary = {
+  deviceKey: string
+  platform: DevicePlatform
+  name: string
+  maskedId: string
+  state: DeviceState
+  connection: DeviceConnection
+}
+
+export type DeviceRuntimeStatus = {
+  ok: boolean
+  path: string
+  version: string
+  source: string
+  versionSupported: boolean
+  license: string
+  sourceUrl: string
+}
+
+export type DeviceLocalCheck = { ok: boolean; detail: string }
+
+export type DeviceRuntimeStatusResult = {
+  ok: boolean
+  runtime: DeviceRuntimeStatus
+  android: DeviceLocalCheck
+  ios: DeviceLocalCheck
+  devices: DeviceSummary[]
+}
+
+export type DeviceListResult = { ok: boolean; devices: DeviceSummary[] }
+
+export type DeviceSessionStartOpts = { quality?: DeviceQuality }
+
+/** §7.8 deviceStartSession() 返回：embedUrl/wsUrl/healthUrl 为本机回环地址，不出本机。 */
+export type DeviceSessionResult = {
+  ok: boolean
+  sessionId: string
+  embedUrl: string
+  wsUrl: string
+  healthUrl: string
+  platform: DevicePlatform
+  name: string
+}
+
+export type DeviceSessionStateKind = 'connecting' | 'live' | 'disconnected' | 'ended'
+
+export type DeviceSessionStateResult = {
+  ok: boolean
+  state: DeviceSessionStateKind
+  fps?: number
+  error?: string
+}
+
+/** §2.3 / §7.8 deviceSendInput 白名单动作（后备方案；正常路径走 <phone-beam> 组件方法）。 */
+export type DeviceInputAction =
+  | { type: 'tap'; x: number; y: number }
+  | { type: 'swipe'; x1: number; y1: number; x2: number; y2: number; duration_ms: number }
+  | { type: 'scroll'; x: number; y: number; dx: number; dy: number }
+  | { type: 'text'; text: string }
+  | { type: 'key'; name: string }
+  | { type: 'keyframe' }
+
+/** §7.11.A 主进程 → 渲染器会话事件：session-state / devices-changed / runtime-changed。 */
+export type DeviceSessionEventKind = 'session-state' | 'devices-changed' | 'runtime-changed'
+
+export type DeviceSessionEvent = {
+  kind: DeviceSessionEventKind
+  sessionId?: string
+  state?: DeviceSessionStateResult
+}
+
+/** §7.8 deviceLocalAudit() 本机审计摘要（不含截图与文本内容；主进程 ring buffer 保留最近 50 条）。 */
+export type DeviceAuditEntry = {
+  time: string
+  action: string
+  success: boolean
+  error_code: string
+}
+
+export type DeviceLocalAuditResult = { ok: boolean; entries: DeviceAuditEntry[] }
+
+export type DeviceLicenseResult = {
+  ok: boolean
+  name: string
+  version: string
+  license: string
+  sourceUrl: string
+  text: string
+  noticesPath: string
+}
+
+export type DeviceLocalSettingsResult = { ok: boolean; settings: DeviceLocalSettings }
