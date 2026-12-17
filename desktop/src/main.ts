@@ -26,7 +26,8 @@ import { registerVoiceIpcHandlers, setRealtimeBridge } from './ipc/voice';
 import { registerComputerIpcHandlers, setComputerWorkerHost } from './ipc/computer';
 import { registerCXIpcHandlers } from './ipc/cx';
 import { registerPublishPackIpcHandlers } from './ipc/publish-pack';
-import { registerDesktopUiIpcHandlers } from './ipc/desktop-ui';
+import { registerDesktopUiIpcHandlers, createDevicePickExeDialog, createDeviceSaveScreenshotDialog } from './ipc/desktop-ui';
+import { createDeviceConnectorRuntime, registerDeviceIpcHandlers, type DeviceConnectorRuntime } from './ipc/device';
 // OPT-E02（docs/43 §5）：只读版本更新检查——通道在 ipc/update.ts，检查器在 update-check.ts。
 import { registerDesktopUpdateIpcHandlers, DESKTOP_UI_UPDATE_STATUS_CHANNEL } from './ipc/update';
 import { createDesktopUpdateChecker, type DesktopUpdateChecker } from './update-check';
@@ -197,6 +198,8 @@ let pendingNativeSettingsRequest = false;
 let desktopClient: DesktopClient | null = null;
 // OPT-E02：进程内单例检查器；通过固定 IPC 暴露给业务窗口，并在退出时 dispose。
 let desktopUpdateChecker: DesktopUpdateChecker | null = null;
+// DEV-DC04-D6：设备连接器运行时单例（manager / runner / client / registry / store 共用）。
+let deviceRuntime: DeviceConnectorRuntime | null = null;
 let clientHealthTimer: NodeJS.Timeout | null = null;
 let collectionHealth: DesktopClientHealth['collection'] = { status: 'idle', message: '自动采集状态尚未更新。', updatedAt: null };
 let presenceHealth: DesktopClientHealth['presence'] = { status: 'unknown', message: '平台连接状态尚未更新。', updatedAt: null };
@@ -753,6 +756,7 @@ function disposeApplicationResources(): void {
     activeCXLongImageCaptures.clear();
   });
   safeDispose('desktop update checker', () => desktopUpdateChecker?.dispose());
+  safeDispose('device connector', () => deviceRuntime?.dispose());
   safeDispose('desktop client', () => desktopClient?.disconnect());
 }
 
@@ -831,6 +835,21 @@ function registerIpcHandlers(): void {
   // OPT-U04（docs/43 §4）：平台重登与本机设置面板的固定 IPC——通道与校验都在 ipc/desktop-ui.ts，
   // 业务页不再依赖会被拦截的 window.open；原 setWindowOpenHandler 的 ops-desktop://ui/* 兼容保留。
   registerDesktopUiIpcHandlers({ ipcHandle, businessWindow: () => businessWindow, isBusinessUrl, applyIntent: applyDesktopUiIntent });
+  // DEV-DC04-D6（docs/45 §7.8 / §7.11）：设备连接器运行时与固定 IPC 接线。
+  // 服务端签名通道适配待 desktop-client 公开设备协议调用方法后接入（阻塞项见交付报告）；
+  // 当前 gateway 缺省，本地链路（设置/自检/会话/输入/截图/审计/许可）可用，服务端对账降级。
+  deviceRuntime = createDeviceConnectorRuntime({
+    gateway: undefined,
+    isAuthenticated: () => desktopClient !== null,
+    saveDialog: createDeviceSaveScreenshotDialog(() => businessWindow),
+    pickExeDialog: createDevicePickExeDialog(() => businessWindow),
+  });
+  registerDeviceIpcHandlers({
+    ipcHandle,
+    getRuntime: () => deviceRuntime,
+    businessWindow: () => businessWindow,
+    isBusinessUrl,
+  });
   // OPT-E02（docs/43 §5）：版本更新三通道。checker 在 whenReady 里已创建；这里只接线，
   // 业务窗口守卫与「打开下载页只吃已校验链接」都在 ipc/update.ts 内完成。
   if (desktopUpdateChecker) {

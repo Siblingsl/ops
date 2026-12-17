@@ -18,6 +18,22 @@ const DESKTOP_UI_OPEN_UPDATE_DOWNLOAD_CHANNEL = 'desktop-ui:open-update-download
 // POLISH-02（docs/43 §4 第 3.2 条）：本机连接/运行/版本诊断——只读摘要 + 脱敏导出（均无参）。
 const DESKTOP_UI_GET_CLIENT_DIAGNOSTICS_CHANNEL = 'desktop-ui:get-client-diagnostics';
 const DESKTOP_UI_EXPORT_CLIENT_DIAGNOSTICS_CHANNEL = 'desktop-ui:export-client-diagnostics';
+// DEV-DC02-R0 / DEV-DC04-D6（docs/45 §7.8）：手机设备连接器固定意图白名单通道。
+// 只暴露契约方法，禁止通用透传；通道名与主进程 ipc/device.ts 逐字对齐。
+const DEVICE_GET_SETTINGS_CHANNEL = 'device:get-settings';
+const DEVICE_SET_SETTINGS_CHANNEL = 'device:set-settings';
+const DEVICE_RUNTIME_STATUS_CHANNEL = 'device:runtime-status';
+const DEVICE_LIST_CHANNEL = 'device:list';
+const DEVICE_START_SESSION_CHANNEL = 'device:start-session';
+const DEVICE_RELEASE_SESSION_CHANNEL = 'device:release-session';
+const DEVICE_STOP_SESSION_CHANNEL = 'device:stop-session';
+const DEVICE_SESSION_STATE_CHANNEL = 'device:session-state';
+const DEVICE_SEND_INPUT_CHANNEL = 'device:send-input';
+const DEVICE_SESSION_EVENT_CHANNEL = 'device:on-session-event';
+const DEVICE_SAVE_SCREENSHOT_CHANNEL = 'device:save-screenshot';
+const DEVICE_PICK_RUNTIME_EXE_CHANNEL = 'device:pick-runtime-exe';
+const DEVICE_LOCAL_AUDIT_CHANNEL = 'device:local-audit';
+const DEVICE_GET_LICENSE_CHANNEL = 'device:get-license';
 
 type LocalSettingsState = { dirty: boolean; busy: boolean };
 type SettingsOpenListener = () => void;
@@ -219,6 +235,7 @@ const localSettingsStateListeners = new Set<LocalSettingsStateListener>();
 const platformIntentResultListeners = new Set<PlatformIntentResultListener>();
 const clientHealthListeners = new Set<ClientHealthListener>();
 const updateStatusListeners = new Set<DesktopUpdateStatusListener>();
+const deviceSessionEventListeners = new Set<DeviceSessionEventListener>();
 let pendingOpenSettings = false;
 let latestLocalSettingsState: LocalSettingsState | null = null;
 let latestClientHealth: DesktopClientHealth | null = null;
@@ -235,6 +252,37 @@ const PLATFORM_LOGIN_KEYS = 'accountId,platform';
 function asRecord(raw: unknown): Record<string, unknown> | null {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
   return raw as Record<string, unknown>;
+}
+
+// DEV-DC04-D6：设备连接器入参本机校验（非法即回 invalid_argument，不发 IPC）。
+const DEVICE_KEY_PATTERN = /^[a-z0-9]{1,64}$/;
+const DEVICE_SESSION_ID_PATTERN = /^[a-zA-Z0-9:_-]{1,128}$/;
+const DEVICE_INPUT_TYPES = new Set(['tap', 'swipe', 'scroll', 'text', 'key', 'keyframe']);
+const DEVICE_QUALITIES = new Set(['smooth', 'balanced', 'sharp']);
+
+type DeviceSessionEventView = { kind: string; sessionId?: string; state?: unknown };
+type DeviceSessionEventListener = (event: DeviceSessionEventView) => void;
+
+function parseDeviceAction(raw: unknown): Record<string, unknown> | null {
+  const value = asRecord(raw);
+  if (!value || typeof value.type !== 'string' || !DEVICE_INPUT_TYPES.has(value.type)) return null;
+  const num = (key: string): boolean => typeof value[key] === 'number' && Number.isFinite(value[key]);
+  switch (value.type) {
+    case 'tap':
+      return num('x') && num('y') ? value : null;
+    case 'swipe':
+      return num('x1') && num('y1') && num('x2') && num('y2') && typeof value.duration_ms === 'number' ? value : null;
+    case 'scroll':
+      return num('x') && num('y') && num('dx') && num('dy') ? value : null;
+    case 'text':
+      return typeof value.text === 'string' ? value : null;
+    case 'key':
+      return typeof value.name === 'string' ? value : null;
+    case 'keyframe':
+      return value;
+    default:
+      return null;
+  }
 }
 
 function isUuid(value: unknown): value is string {
@@ -960,6 +1008,15 @@ ipcRenderer.on(DESKTOP_UI_UPDATE_STATUS_CHANNEL, (_event: IpcRendererEvent, raw:
   for (const listener of updateStatusListeners) listener(status);
 });
 
+ipcRenderer.on(DEVICE_SESSION_EVENT_CHANNEL, (_event: IpcRendererEvent, raw: unknown) => {
+  const value = asRecord(raw);
+  if (!value || typeof value.kind !== 'string') return;
+  const event: DeviceSessionEventView = { kind: value.kind };
+  if (typeof value.sessionId === 'string') event.sessionId = value.sessionId;
+  if (value.state !== undefined) event.state = value.state;
+  for (const listener of deviceSessionEventListeners) listener(event);
+});
+
 contextBridge.exposeInMainWorld('opsDesktopUI', {
   onOpenSettings(listener: SettingsOpenListener) {
     openSettingsListeners.add(listener);
@@ -1234,5 +1291,129 @@ contextBridge.exposeInMainWorld('opsDesktopUI', {
     const wrapped = () => listener();
     ipcRenderer.on('desktop-ui:sidepanel-stop', wrapped);
     return () => { ipcRenderer.removeListener('desktop-ui:sidepanel-stop', wrapped); };
+  },
+  // DEV-DC04-D6（docs/45 §7.8）：手机设备连接器固定意图白名单。
+  // 参数本机校验后转发固定通道；不提供批量入口；invoke 失败统一收敛为 device_unavailable。
+  async deviceGetSettings() {
+    try {
+      return await ipcRenderer.invoke(DEVICE_GET_SETTINGS_CHANNEL);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceSetSettings(patch: Record<string, unknown>) {
+    const input = asRecord(patch);
+    if (!input) return { ok: false, code: 'invalid_argument', message: '设置参数无效。' };
+    try {
+      return await ipcRenderer.invoke(DEVICE_SET_SETTINGS_CHANNEL, input);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceRuntimeStatus(force?: boolean) {
+    try {
+      return await ipcRenderer.invoke(DEVICE_RUNTIME_STATUS_CHANNEL, { force: force === true });
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceList() {
+    try {
+      return await ipcRenderer.invoke(DEVICE_LIST_CHANNEL);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceStartSession(deviceKey: string, opts?: { quality?: string }) {
+    if (typeof deviceKey !== 'string' || !DEVICE_KEY_PATTERN.test(deviceKey)) {
+      return { ok: false, code: 'invalid_argument', message: '设备标识无效。' };
+    }
+    if (opts !== undefined) {
+      if (typeof opts.quality !== 'undefined' && !DEVICE_QUALITIES.has(opts.quality)) {
+        return { ok: false, code: 'invalid_argument', message: '画质预设无效。' };
+      }
+    }
+    try {
+      return await ipcRenderer.invoke(DEVICE_START_SESSION_CHANNEL, deviceKey, opts);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceReleaseSession(sessionId: string) {
+    if (typeof sessionId !== 'string' || !DEVICE_SESSION_ID_PATTERN.test(sessionId)) {
+      return { ok: false, code: 'invalid_argument', message: '会话标识无效。' };
+    }
+    try {
+      return await ipcRenderer.invoke(DEVICE_RELEASE_SESSION_CHANNEL, sessionId);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceStopSession(sessionId: string) {
+    if (typeof sessionId !== 'string' || !DEVICE_SESSION_ID_PATTERN.test(sessionId)) {
+      return { ok: false, code: 'invalid_argument', message: '会话标识无效。' };
+    }
+    try {
+      return await ipcRenderer.invoke(DEVICE_STOP_SESSION_CHANNEL, sessionId);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceSessionState(sessionId: string) {
+    if (typeof sessionId !== 'string' || !DEVICE_SESSION_ID_PATTERN.test(sessionId)) {
+      return { ok: false, code: 'invalid_argument', message: '会话标识无效。' };
+    }
+    try {
+      return await ipcRenderer.invoke(DEVICE_SESSION_STATE_CHANNEL, sessionId);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceSendInput(sessionId: string, action: Record<string, unknown>) {
+    if (typeof sessionId !== 'string' || !DEVICE_SESSION_ID_PATTERN.test(sessionId)) {
+      return { ok: false, code: 'invalid_argument', message: '会话标识无效。' };
+    }
+    const parsed = parseDeviceAction(action);
+    if (!parsed) return { ok: false, code: 'invalid_argument', message: '输入动作参数无效。' };
+    try {
+      return await ipcRenderer.invoke(DEVICE_SEND_INPUT_CHANNEL, sessionId, parsed);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  deviceOnSessionEvent(listener: DeviceSessionEventListener) {
+    deviceSessionEventListeners.add(listener);
+    return () => { deviceSessionEventListeners.delete(listener); };
+  },
+  async deviceSaveScreenshot(sessionId: string) {
+    if (typeof sessionId !== 'string' || !DEVICE_SESSION_ID_PATTERN.test(sessionId)) {
+      return { ok: false, code: 'invalid_argument', message: '会话标识无效。' };
+    }
+    try {
+      return await ipcRenderer.invoke(DEVICE_SAVE_SCREENSHOT_CHANNEL, sessionId);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async devicePickRuntimeExe() {
+    try {
+      return await ipcRenderer.invoke(DEVICE_PICK_RUNTIME_EXE_CHANNEL);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceLocalAudit() {
+    try {
+      return await ipcRenderer.invoke(DEVICE_LOCAL_AUDIT_CHANNEL);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
+  },
+  async deviceGetLicense() {
+    try {
+      return await ipcRenderer.invoke(DEVICE_GET_LICENSE_CHANNEL);
+    } catch {
+      return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
+    }
   }
 });

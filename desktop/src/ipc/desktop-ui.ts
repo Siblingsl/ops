@@ -1,4 +1,4 @@
-import type { BrowserWindow, IpcMainInvokeEvent } from 'electron';
+import { dialog, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
 import type { LocalSettingsPanel } from '../settings-view';
 import type { DesktopUiIntent } from '../ui-intents';
 
@@ -99,4 +99,51 @@ export function registerDesktopUiIpcHandlers(deps: DesktopUiIpcDeps): void {
     applyIntent(host, intentForSettingsAction(action));
     return { ok: true };
   });
+}
+
+// DEV-DC04-D6（docs/45 §7.8 / §7.11）：设备连接器对话框接线。
+// 保存 / 选择 exe 都只能由用户手势触发；返回纯相对结果，绝对路径不进渲染器。
+
+/** 设备截图保存对话框工厂（注入 manager.saveDialog）。 */
+export function createDeviceSaveScreenshotDialog(getWindow: () => BrowserWindow | null) {
+  return async (defaultName: string): Promise<{ canceled: boolean; filePath: string }> => {
+    const win = getWindow();
+    const filters = [{ name: 'PNG 图片', extensions: ['png'] }];
+    const { canceled, filePath } = win && !win.isDestroyed()
+      ? await dialog.showSaveDialog(win, {
+          title: '保存设备截图',
+          buttonLabel: '保存截图',
+          defaultPath: defaultName,
+          filters,
+        })
+      : await dialog.showSaveDialog({
+          title: '保存设备截图',
+          buttonLabel: '保存截图',
+          defaultPath: defaultName,
+          filters,
+        });
+    return { canceled, filePath: filePath ?? '' };
+  };
+}
+
+/** PhoneBeam 运行时 exe 选择对话框工厂（注入 manager.pickExeDialog）。 */
+export function createDevicePickExeDialog(getWindow: () => BrowserWindow | null) {
+  return async (): Promise<string | undefined> => {
+    const win = getWindow();
+    const filters = [{ name: '可执行文件', extensions: ['exe'] }];
+    const { canceled, filePaths } = win && !win.isDestroyed()
+      ? await dialog.showOpenDialog(win, {
+          title: '选择 PhoneBeam 运行时',
+          buttonLabel: '选择',
+          properties: ['openFile'],
+          filters,
+        })
+      : await dialog.showOpenDialog({
+          title: '选择 PhoneBeam 运行时',
+          buttonLabel: '选择',
+          properties: ['openFile'],
+          filters,
+        });
+    return canceled ? undefined : filePaths[0];
+  };
 }
