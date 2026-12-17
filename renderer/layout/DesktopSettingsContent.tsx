@@ -20,6 +20,7 @@ const Feishu = lazy(() => import('@/pages/settings/Feishu'))
 const JobRuns = lazy(() => import('@/pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('@/pages/settings/ParserDiagnostics'))
 const DataTools = lazy(() => import('@/pages/settings/DataTools'))
+const LocalDevices = lazy(() => import('@/pages/settings/LocalDevices'))
 
 export default function DesktopSettingsContent({ location }: { location: Location }) {
   return <Suspense fallback={<PageLoading />}><Routes location={location}>
@@ -48,6 +49,7 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
       <Route path="local/ai" element={<LocalSettingsFallback panel="ai" />} />
       <Route path="local/account-device" element={<LocalSettingsFallback panel="account-device" />} />
       <Route path="local/diagnostics" element={<LocalSettingsFallback panel="diagnostics" />} />
+      <Route path="local/devices" element={<LocalDevices />} />
     </Route>
   </Routes></Suspense>
 }

@@ -39,11 +39,13 @@ let routeRevision = 0;
 let routeRows = [];
 let currentDeviceId = '';
 
-const embeddedPanel = new URL(location.href).pathname.match(/^\/embedded\/(connection|ai|account-device|diagnostics)$/)?.[1] ?? null;
+const embeddedPanel = new URL(location.href).pathname.match(/^\/embedded\/(connection|ai|account-device|diagnostics|devices)$/)?.[1] ?? null;
+// DEV-DC01-R3：devices 面板由渲染器设置宿主（LocalDevices.tsx）渲染，原生 HTML 无对应面板。
 const activePanelNames = embeddedPanel === 'ai' ? ['models', 'selftest', 'routes']
   : embeddedPanel === 'account-device' ? ['account']
     : embeddedPanel === 'diagnostics' ? ['diagnostics']
-      : embeddedPanel === 'connection' ? ['connection'] : [];
+      : embeddedPanel === 'connection' ? ['connection']
+        : embeddedPanel === 'devices' ? [] : [];
 let activeOperations = 0;
 let panelBaselines = new Map();
 let dirty = false;
@@ -850,7 +852,8 @@ const initialLoads = embeddedPanel === 'connection' ? [loadInfo()]
   : embeddedPanel === 'ai' ? [loadModels(), loadRoutes()]
     : embeddedPanel === 'account-device' ? [loadInfo(), loadDevices(), loadPlatformBrowser()]
       : embeddedPanel === 'diagnostics' ? [loadInfo()]
-        : [loadInfo(), loadModels(), loadRoutes(), loadDevices(), loadPlatformBrowser()];
+        : embeddedPanel === 'devices' ? []
+          : [loadInfo(), loadModels(), loadRoutes(), loadDevices(), loadPlatformBrowser()];
 void Promise.all(initialLoads).finally(() => {
   if (!embeddedPanel) return;
   activePanelNames.forEach(savePanelBaseline);

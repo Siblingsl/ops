@@ -1,4 +1,4 @@
-import { Activity, Bot, Cpu, Gauge, KeyRound, Plug, ScrollText, Shield, ShieldAlert, SlidersHorizontal, Sparkles, Trash2, Users, type LucideIcon } from 'lucide-react'
+import { Activity, Bot, Cpu, Gauge, KeyRound, Plug, ScrollText, Shield, ShieldAlert, SlidersHorizontal, Smartphone, Sparkles, Trash2, Users, type LucideIcon } from 'lucide-react'
 
 export type SettingsScope = '个人' | '当前账号' | '工作区' | '此电脑' | '系统'
 
@@ -14,7 +14,7 @@ export interface SettingsEntry {
   /** 主窗口独立工具页：从设置窗跳出后应能回到设置窗（ST-06）。 */
   tool?: boolean
   adminOnly?: boolean
-  localPanel?: 'connection' | 'ai' | 'account-device' | 'diagnostics'
+  localPanel?: 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'devices'
   /** 桌面端专属，Web 用户菜单/命令面板不显示。 */
   webHidden?: boolean
   /** Web 专属，桌面设置窗不显示（23 文档第 12 节的跨端可见性边界）。 */
@@ -65,6 +65,8 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/local/ai', label: '本机 AI 配置', group: '本机与系统', scope: '此电脑', icon: Cpu, keywords: '模型 密钥 代理 自检 任务映射', localPanel: 'ai', webHidden: true },
   { path: '/settings/local/account-device', label: '账号与设备', group: '本机与系统', scope: '此电脑', icon: Users, keywords: '登录 重新认证 设备 平台 browser', localPanel: 'account-device', webHidden: true },
   { path: '/settings/local/diagnostics', label: '诊断与关于', group: '本机与系统', scope: '此电脑', icon: Activity, keywords: '脱敏 诊断 版本 服务信息 数据占用', localPanel: 'diagnostics', webHidden: true },
+  // DEV-DC01-R3（docs/45 §8.3.A）：设置 → 本机客户端 → 手机设备；渲染器面板，桌面端专属。
+  { path: '/settings/local/devices', label: '手机设备', group: '本机客户端', scope: '此电脑', icon: Smartphone, keywords: '手机 投屏 Android iPhone 设备 AI 操作 权限 调试', localPanel: 'devices', webHidden: true },
 ]
 
 /**

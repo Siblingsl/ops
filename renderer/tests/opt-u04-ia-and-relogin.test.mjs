@@ -8,7 +8,7 @@ import test from 'node:test'
 
 // OPT-U04（docs/43 §4）：信息架构瘦身与 RC-03 桌面重登去 window.open 依赖。
 // 1) Shell 桌面侧栏 3 组结构（AI 对话第一组；运营入口保留；底部不再重复）；
-// 2) settingsGroupOf 把 28 项全部确定性归入 5 常用组 + 1 高级区；
+// 2) settingsGroupOf 把 29 项全部确定性归入 5 常用组 + 1 高级区；
 // 3) DesktopSettingsHost / platform-connection 优先走 opsDesktopUI 固定 IPC，
 //    window.open 只留旧宿主降级分支。
 
@@ -82,9 +82,9 @@ test('OPT-U04：设置分组常量为 5 大常用组 + 1 个折叠高级区，�
   assert.equal(Array.from(registry.SETTINGS_GROUP_ORDER).at(-1), registry.ADVANCED_SETTINGS_GROUP, '高级区必须最后')
 })
 
-test('OPT-U04：settingsGroupOf 对 28 项逐一命中且无漏项，冻结项与系统工具进高级区', () => {
+test('OPT-U04：settingsGroupOf 对 29 项逐一命中且无漏项，冻结项与系统工具进高级区', () => {
   const entries = Array.from(registry.settingsEntries)
-  assert.equal(entries.length, 28, 'settingsEntries 仍应为 28 项')
+  assert.equal(entries.length, 29, 'settingsEntries 仍应为 29 项')
   const order = new Set(Array.from(registry.SETTINGS_GROUP_ORDER))
   for (const entry of entries) {
     const group = registry.settingsGroupOf(entry)
@@ -120,14 +120,15 @@ test('OPT-U04：settingsGroupOf 对 28 项逐一命中且无漏项，冻结项�
     '/settings/local/ai=本机客户端',
     '/settings/local/account-device=本机客户端',
     '/settings/local/diagnostics=本机客户端',
+    '/settings/local/devices=本机客户端',
   ]
   assert.deepEqual(mapped.slice().sort(), expected.slice().sort())
-  // 高级区必含五个系统/诊断页；本机四项全在本机客户端。
+  // 高级区必含五个系统/诊断页；本机五项全在本机客户端。
   for (const path of ['/settings/logs', '/settings/usage', '/settings/quality', '/settings/prompts', '/settings/admin']) {
     const entry = entries.find((item) => item.path === path)
     assert.equal(registry.settingsGroupOf(entry), registry.ADVANCED_SETTINGS_GROUP, `${path} 必须在高级与诊断`)
   }
-  for (const path of ['/settings/local/connection', '/settings/local/ai', '/settings/local/account-device', '/settings/local/diagnostics']) {
+  for (const path of ['/settings/local/connection', '/settings/local/ai', '/settings/local/account-device', '/settings/local/diagnostics', '/settings/local/devices']) {
     const entry = entries.find((item) => item.path === path)
     assert.equal(registry.settingsGroupOf(entry), '本机客户端', `${path} 必须在本机客户端`)
   }
@@ -151,7 +152,7 @@ test('OPT-U04：DesktopSettingsHost 按固定顺序渲染 5+1 分组，高级区
 })
 
 test('OPT-U04：本机设置面板优先走固定 IPC，window.open 只保留旧宿主降级一处', () => {
-  assert.match(host, /function syncLocalSettingsPanel\(action: 'connection' \| 'ai' \| 'account-device' \| 'diagnostics' \| 'detach' \| 'close'\)/)
+  assert.match(host, /function syncLocalSettingsPanel\(action: 'connection' \| 'ai' \| 'account-device' \| 'diagnostics' \| 'devices' \| 'detach' \| 'close'\)/)
   // POLISH-01 双层断言：宿主走平台桥封装，桥接层再落到固定 IPC。
   assert.match(host, /from '@\/lib\/platform-bridge'/)
   assert.match(host, /hasDesktopBridgeMethod\('setLocalSettingsPanel'\)/)

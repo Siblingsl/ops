@@ -20,7 +20,7 @@ const locationPath = (location: Location) => location.pathname + location.search
  * 新宿主走平台桥固定 IPC，彻底绕开会返回 null 的 window.open；
  * 只有旧宿主没有 setLocalSettingsPanel 时才退回自定义协议深链。
  */
-function syncLocalSettingsPanel(action: 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'detach' | 'close') {
+function syncLocalSettingsPanel(action: 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'devices' | 'detach' | 'close') {
   if (hasDesktopBridgeMethod('setLocalSettingsPanel')) {
     void setDesktopLocalSettingsPanel(action)
     return

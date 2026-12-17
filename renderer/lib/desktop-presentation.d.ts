@@ -171,7 +171,8 @@ export type DesktopPlatformLoginInput = {
   platform: DesktopUiPlatform
 }
 
-export type DesktopLocalSettingsAction = 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'detach' | 'close'
+// DEV-DC01-R3：'devices' 为渲染器面板（LocalDevices.tsx）标记；主进程白名单仍只接受前四个本机面板。
+export type DesktopLocalSettingsAction = 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'devices' | 'detach' | 'close'
 
 export type DesktopUiActionResult =
   | { ok: false; code: string; message: string }
