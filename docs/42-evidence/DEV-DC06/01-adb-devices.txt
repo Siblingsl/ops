@@ -1,0 +1,4 @@
+# 2026-12-17T05:56:24.247Z
+List of devices attached
+6d70…ef               device product:OnePlus6 model:ONEPLUS_A6000 device:OnePlus6 transport_id:3
+

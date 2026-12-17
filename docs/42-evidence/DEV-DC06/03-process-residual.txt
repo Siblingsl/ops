@@ -1,0 +1,5 @@
+# 2026-12-17T05:56:38.575Z
+stop 前 phonebeam.exe 计数：0（[]）
+session.stop() 后子进程已退出：false（exitCode=null）
+/health 断连后状态：不可达
+stop 后 phonebeam.exe 计数：0（[]）

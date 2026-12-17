@@ -1,0 +1,24 @@
+{
+  "package": {
+    "name": "phonebeam",
+    "version": "0.1.2"
+  },
+  "resolvedExe": "F:\\code\\project\\OPS\\desktop\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe",
+  "devices": [
+    {
+      "platform": "android",
+      "name": "ONEPLUS A6000",
+      "state": "device",
+      "connection": "usb",
+      "id": "6d70…ef"
+    },
+    {
+      "platform": "ios",
+      "name": "0000…10-000110340E6B801E",
+      "state": "usb",
+      "connection": "usb",
+      "id": "0000…801E"
+    }
+  ],
+  "error": null
+}

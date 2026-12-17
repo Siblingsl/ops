@@ -1,0 +1,66 @@
+# DEV-DC06-F1 守卫 / 构建 / 测试结果记录（2026-12-17，本机 Windows + PowerShell 7.6.4）
+
+> 执行口径：只跑工单要求的定向命令；E2E（`pnpm test:e2e:renderer`）归 Q1 / DEV-DC05，本工单不重跑。
+> 全部命令在仓库根 `F:\code\project\OPS` 下执行；未做 git add/commit/push/reset/branch。
+
+## 1. 渲染器守卫（node --test）
+
+命令：
+```
+cd renderer; node --test tests/g02-structure-guard.test.mjs tests/admin-feature-labels.test.mjs tests/e2e-boundary.test.mjs
+```
+结果：tests 20 / pass 20 / fail 0 / skipped 0。
+
+分文件：
+- `g02-structure-guard.test.mjs`：tests 9 / pass 9 / fail 0
+- `admin-feature-labels.test.mjs`：tests 4 / pass 4 / fail 0
+- `e2e-boundary.test.mjs`：tests 7 / pass 7 / fail 0
+
+G-02 baseline 复算（`renderer/tests/fixtures/g02-structure-baseline.json`）：
+- routes 140（基线 111 → checkpoint 140）
+- migrations 144（基线 111 → checkpoint 144）
+- feature flags 25（含 `device_connector`，默认开 13）
+- deltas 71；exceptions 2（00112 / 00115，WIP 显式登记）
+- 结构增量均回链 docs/90 决策；无未登记路由 / 迁移 / flag / 壳层导航变更。
+
+## 2. 渲染器类型检查与单测
+
+命令：
+```
+cd renderer; pnpm typecheck
+cd renderer; node --test tests/*.test.mjs
+```
+结果：typecheck exit 0；单测 tests 398 / pass 398 / fail 0 / skipped 0。
+
+## 3. 桌面端构建与 Node 测试
+
+命令：
+```
+cd desktop; pnpm test
+```
+结果：tests 942 / pass 935 / fail 0 / skipped 7；exit 0。
+
+- 7 条 skipped 均为既有 UIA 人工 opt-in 用例（`OPS_UIA_MANUAL=1` / `OPS_UIA_SPAWN=1` 才开启），与设备连接器无关，非本次跳过。
+- 设备连接器定向：`node --test test/device-connector-*.test.cjs` → tests 95 / pass 95 / fail 0 / skipped 0。
+
+## 4. 服务端构建与定向测试
+
+命令：
+```
+cd server; go build ./...
+cd server; go test ./internal/app -run 'TestDevice' -count=1
+cd server; go test ./internal/app -run 'TestHC' -count=1
+cd server; go test ./internal/app -run 'TestAG03ConversationPrivacy|TestAG04CatalogShape' -count=1
+```
+结果：
+- `go build ./...`：exit 0
+- `TestDevice*`：RUN 27 / PASS 27 / FAIL 0（25.803s，ok）
+- `TestHC*`：RUN 37 / PASS 37 / FAIL 0（65.917s，ok）
+- `TestAG03ConversationPrivacy`（HC-31）、`TestAG04CatalogShape`（HC-28，目录 334 条断言）：ok（8.885s）
+- HC-01~25 位于 `hc_test.go`，HC-26/27/29/30 位于 `agent_hc_test.go`，HC-28 目录形状、HC-31 会话隐私分别在 catalog / agent 测试中；本次未删除、未跳过任何 HC 用例。
+
+## 5. 未在本工单执行的验证（归属与原因）
+
+- 桌面 E2E（`renderer/e2e/`，195 条 spec，其中 device 4 条：device-settings / device-workspace / device-ai-loop / device-redline）：归 DEV-DC05-Q1；截至本工单快照 `docs/42-evidence/DEV-DC05/` 目录为空，结果待 Q1 交付后只读引用。
+- 服务端全量 `go test ./internal/app`：本工单只跑定向 TestDevice / TestHC / HC-28/31；全量回归未在本轮执行。
+- 打包安装包（`pnpm package`）产物在真机业务窗的启动与操作：见 README R-12 阻塞项。

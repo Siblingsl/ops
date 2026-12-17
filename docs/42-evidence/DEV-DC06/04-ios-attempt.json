@@ -1,0 +1,25 @@
+{
+  "attempted": true,
+  "ready": true,
+  "reason": null,
+  "device": "iPho…7.0)",
+  "healthHttp": 200,
+  "health": {
+    "state": "streaming",
+    "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+    "mime": "video/hevc",
+    "width": 1170,
+    "height": 2532,
+    "frames": 1,
+    "error": null
+  },
+  "ws": {
+    "open": true,
+    "binaryFrames": 104,
+    "textMessages": [
+      "{\"type\":\"config\",\"platform\":\"ios\",\"device\":\"iPhone (iOS 27.0)\",\"codec\":\"hvc1.1.C000…06.L0.00.B0.00.00.03\",\"mime\":\"video/hevc\",\"width\":1170,\"height\":2532,\"description\":\"AQFgAAADALAAAAMAAPAA/P34+AAADwOgAAEAGEABHAH//wFgAAADALAAAAMAAAMAlgzAkKEAAQA/QgERAWAAAAMAsAAAAwAAAwCWSACUIAKEWIDO5FIYufxPwv6G/UP+qCP1UE/qqCv1VQX+qqgz9VVSm4EBAQBAogABAAhEAUgHLwWyQA==\",\"rotation\":0}"
+    ],
+    "error": null,
+    "closeCode": null
+  }
+}

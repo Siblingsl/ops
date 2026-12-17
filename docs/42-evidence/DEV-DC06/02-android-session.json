@@ -1,0 +1,30 @@
+{
+  "attempted": true,
+  "ready": true,
+  "reason": null,
+  "platform": "android",
+  "id": "6d70…ef",
+  "port": 58478,
+  "healthHttp": 200,
+  "health": {
+    "ok": true,
+    "state": "streaming",
+    "codec": "avc1.64002A",
+    "mime": "video/avc",
+    "width": 756,
+    "height": 1600,
+    "frames": 1,
+    "keyframes": 1,
+    "error": null
+  },
+  "ws": {
+    "open": true,
+    "binaryFrames": 27,
+    "textMessages": [
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}",
+      "{\"type\":\"config\",\"platform\":\"android\",\"device\":\"ONEPLUS A6000\",\"codec\":\"avc1.64002A\",\"mime\":\"video/avc\",\"width\":756,\"height\":1600,\"description\":\"AWQAKv/hABNnZAAqrLQGAGTz8pBQYGBtChNQAQAFaO4G4sA=\",\"rotation\":0}"
+    ],
+    "error": null,
+    "closeCode": null
+  }
+}
