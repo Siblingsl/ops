@@ -1,0 +1,353 @@
+/* DEV-DC05-R4（docs/45 §8.3.C / §8.4 / §8.5 / §8.7 / §8.8）：AI 对话设备坞样式。
+ * 全部消费 Studio v7 Token；登记例外字面量：#3DDC84 为 Android 品牌绿圆点（§8.4）。
+ * 设备黑 #0B0F17 由 R1 DeviceScreen 宿主容器持有，本文件不重复定义。 */
+
+.device-dock-backdrop {
+  display: none;
+}
+
+.device-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 18px;
+  background: var(--ops-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ops-text);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 头部（48px）                                                                */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 4px;
+}
+
+.device-dock-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ops-muted);
+}
+
+.device-dock-header-title {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.device-dock-device-select {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  background: var(--ops-canvas);
+  color: var(--ops-text);
+  font-size: 12px;
+  outline: none;
+}
+
+.device-dock-device-select:focus {
+  border-color: var(--ops-accent);
+}
+
+.device-dock-collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  cursor: pointer;
+}
+
+.device-dock-collapse:hover {
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+}
+
+.device-dock-header-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  cursor: pointer;
+}
+
+.device-dock-header-action:hover {
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+}
+
+.device-dock-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ops-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 工具栏按钮右上角在线绿点（§8.2；#3DDC84 为 Android 品牌绿登记例外）。 */
+.device-dock-toggle-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #3DDC84;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 画面区（紧凑尺寸，容器最大 340px 居中）                                     */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: calc(100vh - 320px);
+  min-height: 120px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 空态                                                                        */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.device-dock-empty-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.device-dock-empty-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.device-dock-empty-hint a {
+  color: var(--ops-accent);
+}
+
+.device-dock-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.device-dock-device-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-left: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--ops-surface);
+  color: var(--ops-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-dock-device-row:hover {
+  background: var(--ops-subtle);
+}
+
+.device-dock-device-row[aria-pressed='true'] {
+  background: var(--ops-accent-soft);
+  border-left-color: var(--ops-accent);
+}
+
+.device-dock-device-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-dock-device-meta {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-dock-pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--ops-primary);
+  border-radius: 10px;
+  background: var(--ops-primary);
+  color: var(--ops-primary-fg);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.device-dock-pick:hover:not(:disabled) {
+  background: var(--ops-primary-hover, var(--ops-primary));
+}
+
+/* -------------------------------------------------------------------------- */
+/* 底部操作栏 / 错误 / 切换确认                                                */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ops-border);
+}
+
+.device-dock-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.device-dock-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.device-dock-btn--secondary {
+  border: 1px solid var(--ops-border);
+  background: var(--ops-surface);
+  color: var(--ops-text);
+}
+
+.device-dock-btn--secondary:hover:not(:disabled) {
+  background: var(--ops-subtle);
+}
+
+.device-dock-btn--danger {
+  border: 1px solid var(--ops-danger);
+  background: var(--ops-surface);
+  color: var(--ops-danger);
+}
+
+.device-dock-btn--danger:hover:not(:disabled) {
+  background: var(--ops-subtle);
+}
+
+.device-dock-inline-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ops-danger);
+}
+
+.device-dock-switch-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-subtle);
+}
+
+.device-dock-switch-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-text);
+}
+
+.device-dock-switch-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 响应式（§8.7）：≥1320 固定第 4 列；1000–1319 overlay 抽屉；<1000 宽度自适应 */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1319px) {
+  .device-dock-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    background: rgb(20 26 38 / 0.32);
+  }
+
+  .device-dock {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    width: 360px;
+    border-radius: 18px 0 0 18px;
+  }
+}
+
+@media (max-width: 999px) {
+  .device-dock {
+    width: min(360px, 92vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-dock-collapse,
+  .device-dock-btn,
+  .device-dock-pick {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Bot, CalendarClock, FileText, LoaderCircle, Menu, Settings2 } from 'lucide-react'
+import { Bot, CalendarClock, FileText, LoaderCircle, Menu, Settings2, Smartphone } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom' // AG-01: Added useNavigate for navigation to settings pages
@@ -45,6 +45,11 @@ import type { AgentCommand, ComposerTrigger } from '@/lib/agent-ui.js'
 import { modelKey, type PendingAgentMessage } from '@/pages/agent/MessageChrome'
 import { useAgentRun } from '@/pages/agent/useAgentRun'
 import { WorkbenchSidePanel, type WorkbenchTab } from '@/pages/agent/Workbench'
+import { DeviceDock } from '@/pages/agent/DeviceDock'
+import { DevicePicker } from '@/pages/agent/DevicePicker'
+import { usePendingTargetRequests } from '@/lib/use-device'
+import { deviceList } from '@/lib/device-bridge'
+import { isElectronDesktop } from '@/lib/desktop-presentation.js'
 import '@/pages/agent/agent-p01.css'
 
 export default function Agent() {
@@ -111,6 +116,16 @@ export default function Agent() {
   const lastDraftConversationID = useRef(conversationId)
   const sendDestinationConversationID = useRef('')
   const bootstrapData = bootstrap.data
+  // DEV-DC05-R4：AI 对话设备坞（桌面端专属；Web 端不挂载，§8.1）。
+  const isDesktopApp = isElectronDesktop(navigator.userAgent)
+  const deviceDockEnabled = isDesktopApp && bootstrapData?.features.device_connector === true
+  const [deviceDockOpen, setDeviceDockOpen] = useState(false)
+  const [devicePickerOpen, setDevicePickerOpen] = useState(false)
+  const [pickerPreselect, setPickerPreselect] = useState<string | undefined>(undefined)
+  const deviceParam = searchParams.get('device') ?? undefined
+  const pickParam = searchParams.get('pick') === '1'
+  const { pendingRequest } = usePendingTargetRequests(conversationId ?? '', deviceDockEnabled && pageVisible && !!conversationId)
+  const [onlineDeviceCount, setOnlineDeviceCount] = useState(0)
   const rolesQuery = useQuery({
     queryKey: ['agent-roles'],
     queryFn: () => get<{ roles: AgentRole[] }>('/agent-roles'),
@@ -176,6 +191,35 @@ export default function Agent() {
   const questions = detail?.questions ?? []
   const pendingQuestion = questions.find((question) => question.status === 'pending' && Date.now() < new Date(question.expires_at).getTime())
   const pendingActions = actions.filter((action) => ['pending', 'needs_input'].includes(action.status)).length
+  const devicePendingCards = actions.filter((action) => action.tool_name === 'device_command' && (action.status === 'pending' || action.status === 'needs_input')).length
+
+  // URL ?device=<short_id> 预选；&pick=1 会话就绪后自动打开 DevicePicker（§8.3.C）。
+  useEffect(() => {
+    if (!deviceDockEnabled) return
+    if (deviceParam || pickParam) {
+      setDeviceDockOpen(true)
+      if (pickParam) setDevicePickerOpen(true)
+    }
+  }, [deviceDockEnabled, deviceParam, pickParam])
+
+  // AI 发起 device_target_request：自动弹出 DevicePicker（去重由 hook + sessionStorage 负责）。
+  useEffect(() => {
+    if (pendingRequest) {
+      setDeviceDockOpen(true)
+      setDevicePickerOpen(true)
+    }
+  }, [pendingRequest])
+
+  // 工具栏绿点：存在已连接设备（§8.2）。
+  useEffect(() => {
+    if (!deviceDockEnabled) { setOnlineDeviceCount(0); return }
+    let alive = true
+    void (async () => {
+      const res = await deviceList()
+      if (alive && res.ok) setOnlineDeviceCount(res.devices.filter((d) => d.state === 'device').length)
+    })()
+    return () => { alive = false }
+  }, [deviceDockEnabled])
   const baseMessages = detail?.messages ?? []
   const {
     streaming, streamText, streamStage, streamError, streamErrors, setStreamError,
@@ -1007,6 +1051,12 @@ ${draft.text}` : draft.text))
         {bootstrapData.features.artifacts === true && conversation && <IconButton label="查看产物" onClick={() => setArtifactsOpen(true)}><FileText className="size-4" /></IconButton>}
         {goalsEnabled && conversation && <IconButton label="任务目标与上下文整理" onClick={openGoalPanel}><Bot className="size-4" /></IconButton>}
         {routinesEnabled && <IconButton label="例行任务" onClick={() => setRoutinePanelOpen(true)}><CalendarClock className="size-4" /></IconButton>}
+        {deviceDockEnabled && (
+          <IconButton label="手机设备" className="relative" data-testid="agent-device-toggle" aria-pressed={deviceDockOpen} onClick={() => setDeviceDockOpen((value) => !value)}>
+            <Smartphone className="size-4" />
+            {onlineDeviceCount > 0 && <span className="device-dock-toggle-dot" aria-hidden="true" />}
+          </IconButton>
+        )}
         <IconButton label="对话设置" onClick={() => setSettingsOpen(true)}><Settings2 className="size-4" /></IconButton>
       </>, toolbarSlot)}
       <div className={`relative flex h-full min-h-0 overflow-hidden bg-[var(--ops-canvas)] ${desktopPresentation ? 'desktop-agent-workspace' : ''} ${workbenchUI ? 'desktop-agent-workbench desktop-agent-p01-shell' : ''}`} data-list-collapsed={workbenchListCollapsed} data-panel-open={workbenchPanelOpen} data-agent-block={workbenchUI ? 'shell' : undefined}>
@@ -1090,6 +1140,28 @@ ${draft.text}` : draft.text))
           document.querySelector(`[data-message-id="${ref.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
         }}
       />}
+
+      {deviceDockEnabled && (
+        <DeviceDock
+          conversationId={conversationId}
+          open={deviceDockOpen}
+          preselectShortId={deviceParam}
+          pendingCardCount={devicePendingCards}
+          onClose={() => setDeviceDockOpen(false)}
+          onPickDevice={(shortId) => { setPickerPreselect(shortId); setDeviceDockOpen(true); setDevicePickerOpen(true) }}
+        />
+      )}
+      {deviceDockEnabled && (
+        <DevicePicker
+          open={devicePickerOpen}
+          conversationId={conversationId ?? ''}
+          runId={visibleRunID || undefined}
+          requestId={pendingRequest?.request_id}
+          preselectShortId={pickerPreselect ?? deviceParam}
+          onClose={() => setDevicePickerOpen(false)}
+          onGranted={() => { setDevicePickerOpen(false); setDeviceDockOpen(true) }}
+        />
+      )}
 
       {!workbenchUI && <Dialog open={goalPanelOpen} onClose={() => setGoalPanelOpen(false)} title="任务目标与上下文整理" desc="目标推进仍受账号权限、运行预算和逐张操作卡片确认约束。" width="max-w-2xl">
         <GoalPanel conversationID={conversation?.id} conversation={conversation} goal={detail?.goal} models={bootstrapData.models} goalsEnabled={goalsEnabled} compactEnabled={eventResumeEnabled} canManage={canManageGoals} busy={busy} onCompact={compactRun}
