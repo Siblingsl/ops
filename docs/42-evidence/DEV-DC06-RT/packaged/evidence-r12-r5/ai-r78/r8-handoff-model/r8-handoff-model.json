@@ -1,0 +1,280 @@
+{
+  "started_at": "2026-12-18T14:20:40.644Z",
+  "platform": "android",
+  "conversation": {
+    "platform_wanted": "android",
+    "checks": {},
+    "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+    "privacy_audit": {
+      "dialog_seen": false,
+      "clicked_ok": false,
+      "hidden_after_click": true,
+      "stays_hidden_after_2500ms": true,
+      "overlays_after": []
+    },
+    "picker_seen": true,
+    "picker_rows": [
+      {
+        "testid": "device-picker-row-55fd…64",
+        "disabled": false,
+        "ariaChecked": "true",
+        "text": "ONEPLUS A6000android · 55fd…64已连接"
+      },
+      {
+        "testid": "device-picker-row-d353…d0",
+        "disabled": false,
+        "ariaChecked": "false",
+        "text": "0000…801Eios · d353…d0已连接"
+      }
+    ],
+    "target_row_testid": "device-picker-row-55fd…64",
+    "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+    "picker_auto_closed": true,
+    "grant": {
+      "id": "0926…486d",
+      "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+      "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+      "device_name": "ONEP…6000",
+      "platform": "android",
+      "short_id": "55fd…64",
+      "scope": "act",
+      "state": "active",
+      "generation": 1,
+      "device_ack_pending": false,
+      "created_at": "2026-12-18T14:20:53Z",
+      "expires_at": "2026-12-18T14:50:55Z"
+    },
+    "grant_wait": {
+      "ok": true,
+      "waited_ms": 1667
+    },
+    "phase_after_grant": "observing",
+    "phase_wait": {
+      "ok": true,
+      "waited_ms": 3
+    }
+  },
+  "checks": {
+    "privacy_ok": true,
+    "card_cancel_ui": true,
+    "card_cancel_no_command": true,
+    "card_cancel_db_rejected": true,
+    "handoff_not_blocked": true,
+    "phase_human_owned": true,
+    "handoff_click_ok": true,
+    "grant_revoked": true,
+    "card_cancelled_on_handoff": true
+  },
+  "cancel_prompt": {
+    "sent_at": "2026-12-18T14:20:57.190Z",
+    "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+  },
+  "cancel_card": {
+    "ok": true,
+    "pending": {
+      "id": "0bdb…0b7d",
+      "revision": 1,
+      "run_id": "05ca…17-fb5e-40b0-9933-5aac9d3962c8",
+      "tool_name": "device_command",
+      "title": "手机操作确认",
+      "kind": "W",
+      "gate": "",
+      "second_confirm": null,
+      "status": "pending",
+      "target": {
+        "type": "device",
+        "id": "a132…0c91",
+        "name": "",
+        "link": ""
+      },
+      "changes": [],
+      "notices": [
+        "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+      ],
+      "ai_cost": false,
+      "need": null,
+      "result_summary": "",
+      "error": null,
+      "last_error": null,
+      "expires_at": "2026-12-18T22:26:08.518079+08:00",
+      "batch_id": "aaa9…e6-7418-41e1-87b3-d11ffb3e630d",
+      "created_at": "2026-12-18T22:21:08.518079+08:00",
+      "editable_fields": [],
+      "blank_fields": [],
+      "device_execution": {
+        "approval_hash": "634bfbe0a64cba4439d066ae0431bc3b245d96c3a5fdacfdfed9f4844093a905",
+        "summary": "在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "reason": "点按设置列表中的「WLAN 和互联网」进入该页面",
+        "preview_snapshot_id": "4749…be-9a93-444e-8f2a-fc1ad79d29df"
+      }
+    },
+    "dom": {
+      "index": 0,
+      "text": "手机操作确认待确认AndroidONEPLUS A6000· 55fd…64在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)原因：点按设置列表中的「WLAN 和互联网」进入该页面当时画面取消确认执行",
+      "state": "待确认"
+    },
+    "ui_state_after": "已取消",
+    "commands_for_card": 0,
+    "db_action_status": "rejected",
+    "actions_after": [
+      {
+        "id": "0bdb…0b7d",
+        "tool_name": "device_command",
+        "status": "rejected",
+        "target_name": "",
+        "error": null,
+        "result_summary": "",
+        "created_at": "2026-12-18T22:21:08.518079+08:00"
+      }
+    ]
+  },
+  "phase_before_cancel": {
+    "phase": "waiting_confirmation",
+    "text": "等待你确认"
+  },
+  "card_cancelled_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-card-cancelled.png",
+  "handoff_prompt": {
+    "sent_at": "2026-12-18T14:21:19.927Z",
+    "text": "刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+  },
+  "handoff_card": {
+    "ok": true,
+    "pending": {
+      "id": "c470…cea6",
+      "revision": 1,
+      "run_id": "6027…10-baa2-4101-8a90-50979d132ea2",
+      "tool_name": "device_command",
+      "title": "手机操作确认",
+      "kind": "W",
+      "gate": "",
+      "second_confirm": null,
+      "status": "pending",
+      "target": {
+        "type": "device",
+        "id": "a132…0c91",
+        "name": "",
+        "link": ""
+      },
+      "changes": [],
+      "notices": [
+        "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+      ],
+      "ai_cost": false,
+      "need": null,
+      "result_summary": "",
+      "error": null,
+      "last_error": null,
+      "expires_at": "2026-12-18T22:26:26.645953+08:00",
+      "batch_id": "e1c8…cc-5b75-42a9-aabd-749046928f7c",
+      "created_at": "2026-12-18T22:21:26.645953+08:00",
+      "editable_fields": [],
+      "blank_fields": [],
+      "device_execution": {
+        "approval_hash": "a555e9d9f1cad28c32012c2f21aa2fe82877f4082621683c456f99217e184769",
+        "summary": "在 ONEPLUS A6000（android） 上点按屏幕 (45%, 35%)",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "reason": "点按设置列表中的「WLAN 和互联网」进入该页面（仅此一下）",
+        "preview_snapshot_id": "110e…a7-0389-4750-ab3c-8d36831b5640"
+      }
+    },
+    "dom": {
+      "index": 1,
+      "text": "手机操作确认待确认AndroidONEPLUS A6000· 55fd…64在 ONEPLUS A6000（android） 上点按屏幕 (45%, 35%)原因：点按设置列表中的「WLAN 和互联网」进入该页面（仅此一下）当时画面取消确认执行",
+      "state": "待确认"
+    },
+    "ui_state_wait_ok": true,
+    "ui_state_after": [
+      "已取消",
+      "待确认"
+    ],
+    "db_action_status": "rejected",
+    "commands_for_card": 0,
+    "ui_state_after_reload": [
+      "已取消",
+      "已取消"
+    ]
+  },
+  "phase_before_handoff": {
+    "phase": "waiting_confirmation",
+    "text": "等待你确认"
+  },
+  "handoff_hit_test": {
+    "found": true,
+    "rect": {
+      "x": 1071,
+      "y": 406,
+      "w": 163,
+      "h": 34
+    },
+    "top_tag": "BUTTON",
+    "top_testid": "device-handoff",
+    "top_cls": "device-dock-btn device-dock-btn--secondary",
+    "is_button_or_descendant": true,
+    "overlays_visible": 0,
+    "overlays": []
+  },
+  "before_handoff_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-before-handoff-pending.png",
+  "handoff_click_error": null,
+  "phase_after_handoff": {
+    "phase": "human_owned",
+    "text": "已由你接管"
+  },
+  "handoff_via": "ui_button_normal_click",
+  "grant_after_handoff": {
+    "id": "0926…486d",
+    "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+    "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+    "device_name": "ONEP…6000",
+    "platform": "android",
+    "short_id": "55fd…64",
+    "scope": "act",
+    "state": "revoked",
+    "generation": 2,
+    "device_ack_pending": false,
+    "created_at": "2026-12-18T14:20:53Z",
+    "expires_at": "2026-12-18T14:50:55Z"
+  },
+  "grant_after_handoff_final": {
+    "id": "0926…486d",
+    "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+    "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+    "device_name": "ONEP…6000",
+    "platform": "android",
+    "short_id": "55fd…64",
+    "scope": "act",
+    "state": "revoked",
+    "generation": 2,
+    "device_ack_pending": false,
+    "created_at": "2026-12-18T14:20:53Z",
+    "expires_at": "2026-12-18T14:50:55Z"
+  },
+  "audit_rows": "[]",
+  "actions_after_handoff": [
+    {
+      "id": "0bdb…0b7d",
+      "tool_name": "device_command",
+      "status": "rejected",
+      "target_name": "",
+      "error": null,
+      "result_summary": "",
+      "created_at": "2026-12-18T22:21:08.518079+08:00"
+    },
+    {
+      "id": "c470…cea6",
+      "tool_name": "device_command",
+      "status": "rejected",
+      "target_name": "",
+      "error": null,
+      "result_summary": "",
+      "created_at": "2026-12-18T22:21:26.645953+08:00"
+    }
+  ],
+  "after_handoff_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-after-handoff-human_owned.png",
+  "verdict": "PASS",
+  "finished_at": "2026-12-18T14:21:35.804Z"
+}

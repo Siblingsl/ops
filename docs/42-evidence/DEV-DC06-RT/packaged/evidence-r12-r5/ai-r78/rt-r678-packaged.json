@@ -1,0 +1,812 @@
+{
+  "target": "packaged",
+  "started_at": "2026-12-18T14:19:40.748Z",
+  "items": [
+    "R7",
+    "R8"
+  ],
+  "results": {
+    "R7": {
+      "started_at": "2026-12-18T14:19:48.016Z",
+      "platform": "ios",
+      "conversation": {
+        "platform_wanted": "ios",
+        "checks": {},
+        "conversation_id": "46de…28-1597-457b-94a5-2b79f4840913",
+        "privacy_audit": {
+          "dialog_seen": false,
+          "clicked_ok": false,
+          "hidden_after_click": true,
+          "stays_hidden_after_2500ms": true,
+          "overlays_after": []
+        },
+        "picker_seen": true,
+        "picker_rows": [
+          {
+            "testid": "device-picker-row-55fd…64",
+            "disabled": false,
+            "ariaChecked": "true",
+            "text": "ONEPLUS A6000android · 55fd…64已连接"
+          },
+          {
+            "testid": "device-picker-row-d353…d0",
+            "disabled": false,
+            "ariaChecked": "false",
+            "text": "0000…801Eios · d353…d0已连接"
+          }
+        ],
+        "target_row_testid": "device-picker-row-d353…d0",
+        "target_row_text": "0000…801Eios · d353…d0已连接",
+        "picker_auto_closed": true,
+        "grant": {
+          "id": "cf19…9f10",
+          "conversation_id": "46de…28-1597-457b-94a5-2b79f4840913",
+          "device_id": "6455…34-7fa7-424f-a117-bdd24238605d",
+          "device_name": "0000…801E",
+          "platform": "ios",
+          "short_id": "d353…d0",
+          "scope": "act",
+          "state": "active",
+          "generation": 1,
+          "device_ack_pending": false,
+          "created_at": "2026-12-18T14:19:59Z",
+          "expires_at": "2026-12-18T14:50:01Z"
+        },
+        "grant_wait": {
+          "ok": true,
+          "waited_ms": 1668
+        },
+        "phase_after_grant": "observing",
+        "phase_wait": {
+          "ok": true,
+          "waited_ms": 4
+        }
+      },
+      "prompt": {
+        "sent_at": "2026-12-18T14:20:02.995Z",
+        "text": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。"
+      },
+      "card": {
+        "ok": true,
+        "pending": {
+          "id": "a843…ae42",
+          "revision": 1,
+          "run_id": "d6e4…0f-efcf-41b9-af48-44cb765b3a32",
+          "tool_name": "device_command",
+          "title": "手机操作确认",
+          "kind": "W",
+          "gate": "",
+          "second_confirm": null,
+          "status": "pending",
+          "target": {
+            "type": "device",
+            "id": "6455…605d",
+            "name": "",
+            "link": ""
+          },
+          "changes": [],
+          "notices": [
+            "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+          ],
+          "ai_cost": false,
+          "need": null,
+          "result_summary": "",
+          "error": null,
+          "last_error": null,
+          "expires_at": "2026-12-18T22:25:14.729172+08:00",
+          "batch_id": "6c5b…23-2ba8-4dcb-a1a4-8a29e2a12b6a",
+          "created_at": "2026-12-18T22:20:14.729172+08:00",
+          "editable_fields": [],
+          "blank_fields": [],
+          "device_execution": {
+            "approval_hash": "13c9ce4bda10a97a6e52c95fe852efb61448c0d3fb17d407753901f3fe3dd6e7",
+            "summary": "在 0000…801E（ios） 上点按屏幕 (13%, 85%)",
+            "device_name": "0000…801E",
+            "platform": "ios",
+            "short_id": "d353…d0",
+            "reason": "点按屏幕下方清晰可见的「设置」应用图标，让画面切换到设置界面",
+            "preview_snapshot_id": "8c99…c6-d71d-45a7-b681-ef5753c12b51"
+          }
+        },
+        "dom": {
+          "index": 0,
+          "text": "手机操作确认待确认iOS0000…801E· d353…d0在 0000…801E（ios） 上点按屏幕 (13%, 85%)原因：点按屏幕下方清晰可见的「设置」应用图标，让画面切换到设置界面当时画面取消确认执行",
+          "state": "待确认"
+        },
+        "dom_ok": true
+      },
+      "detail_at_card": {
+        "messages": [
+          {
+            "seq": 2,
+            "role": "user",
+            "content": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…4075",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…5900",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…3042",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…9115",
+                "name": "device_tap",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          }
+        ],
+        "actions": [
+          {
+            "id": "a843…ae42",
+            "tool_name": "device_command",
+            "status": "pending",
+            "target_name": "",
+            "error": null,
+            "result_summary": "",
+            "created_at": "2026-12-18T22:20:14.729172+08:00"
+          }
+        ],
+        "last_run": {
+          "id": "d6e4…3a32",
+          "status": "running",
+          "stage": "thinking",
+          "trigger": "message",
+          "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash",
+          "started_at": "2026-12-18T22:20:02.937522+08:00",
+          "mode": "execute",
+          "config_snapshot": {
+            "version": 1,
+            "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+            "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+            "role": "owner",
+            "account_id": null,
+            "mode": "execute",
+            "execution_origin": "interactive",
+            "selected_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "model": "auto/deepseek-v4.1-flash"
+            },
+            "actual_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+              "model": "auto/deepseek-v4.1-flash",
+              "channel": "server"
+            },
+            "context_refs": [],
+            "skill_requests": []
+          },
+          "cost_micros": null,
+          "cost_currency": "CNY",
+          "outcome": "completed",
+          "final_check": {}
+        }
+      },
+      "card_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r7-ios-ai/r7-ios-card-pending.png",
+      "snapshots_before_confirm": [
+        {
+          "id": "8c99…2b51",
+          "width": 336,
+          "height": 722,
+          "sha256": "e6a8ed3d81a2103c75189750c637f343401e38a3f1c8f1bac6585c34e48e570b",
+          "created_at": "2026-12-18T22:20:10.938789+08:00"
+        }
+      ],
+      "command_after_confirm": {
+        "ok": true,
+        "waited_ms": 2605,
+        "command": {
+          "id": "eeaa…74a9",
+          "card_id": "a843…07-4f60-4492-9457-dcb55081ae42",
+          "grant_id": "cf19…7f-a752-41d8-ae1d-5f3c93b49f10",
+          "action_kind": "tap",
+          "state": "succeeded",
+          "summary": "在  上点按屏幕 (13%, 85%)",
+          "result": {
+            "duration_ms": 1440,
+            "post_snapshot_id": "",
+            "post_snapshot_sha256": "f363aae9e78463bf22b4b517fa22489561f2c0e09a42878365ab9d5e864a9314"
+          },
+          "created_at": "2026-12-18T14:20:19Z",
+          "updated_at": "2026-12-18T14:20:21Z"
+        }
+      },
+      "card_state_after_confirm": "已执行",
+      "card_executed_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r7-ios-ai/r7-ios-card-executed.png",
+      "followup_prompt": {
+        "sent_at": "2026-12-18T14:20:28.209Z",
+        "text": "请再次查看当前手机屏幕，描述现在显示的内容，并确认画面是否与点击前不同。"
+      },
+      "followup_reply": {
+        "ok": true,
+        "waited_ms": 9772,
+        "content": "点按已成功执行，我再次查看了手机屏幕，画面确实发生了变化。\n\n**点击前**：手机显示的是 iOS 负一屏小组件页面，其中有地图、电池 100%、股票行情和「屏幕使用时间」小组件，下方还有一排应用图标。\n\n**现在显示的内容**：画面已进入「设置」中的屏幕使用时间页面：\n- 顶部标题为「iPhone」，左上有返回箭头，右侧有「每周 / 每天」切换，当前选中「每天」\n- 「屏幕时间」显示 12月18日 今天，共 7小时8分钟，下面是按周和按小时的柱状图\n- 分类用时：创意 55分钟、社交 3分钟、效率与财务 14秒\n- 数据「更新于 今天 20:01」\n- 「最常使用」列表：设置 1小时32分钟、抖音 52分钟、小红书 2分钟\n\n画面与点击前不同，符合预期：点按「设置」图标后进入了屏幕使用时间界面。已按你的要求停下，未做其他操作。"
+      },
+      "transcript": {
+        "messages": [
+          {
+            "seq": 2,
+            "role": "user",
+            "content": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…4075",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…5900",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…3042",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…9115",
+                "name": "device_tap",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 11,
+            "role": "assistant",
+            "content": "已查看当前手机画面。屏幕是 iOS 的负一屏小组件页面，下方有「设置」「小红书」「抖音」「Safari浏览器」「照片」「微信」等清晰可辨的应用图标。\n\n我已生成一张点按卡片，待你确认后执行：\n- 目标：屏幕下方「设置」应用图标（坐标约 13%, 85%）\n- 动作：点按一次，仅此一个动作\n- 确认卡片 ID：a843…07-4f60-4492-9457-dcb55081ae42\n\n在你确认卡片之前，这次点按不会执行。确认并执行后请告诉我，我再查看一次画面确认结果；我不会自动继续做其他操作。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 12,
+            "role": "action_result",
+            "content": "以下是用户在操作卡片上的处理结果（系统生成，不是用户的话）\n<<<操作结果 id=操作结果>>>\n[{\"id\":\"a843…07-4f60-4492-9457-dcb55081ae42\",\"tool_name\":\"device_command\",\"status\":\"succeeded\",\"target\":{\"type\":\"device\",\"id\":\"6455…34-7fa7-424f-a117-bdd24238605d\"}}]\n<<<结束>>>\n",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 13,
+            "role": "user",
+            "content": "请再次查看当前手机屏幕，描述现在显示的内容，并确认画面是否与点击前不同。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 14,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…3156",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 16,
+            "role": "assistant",
+            "content": "点按已成功执行，我再次查看了手机屏幕，画面确实发生了变化。\n\n**点击前**：手机显示的是 iOS 负一屏小组件页面，其中有地图、电池 100%、股票行情和「屏幕使用时间」小组件，下方还有一排应用图标。\n\n**现在显示的内容**：画面已进入「设置」中的屏幕使用时间页面：\n- 顶部标题为「iPhone」，左上有返回箭头，右侧有「每周 / 每天」切换，当前选中「每天」\n- 「屏幕时间」显示 12月18日 今天，共 7小时8分钟，下面是按周和按小时的柱状图\n- 分类用时：创意 55分钟、社交 3分钟、效率与财务 14秒\n- 数据「更新于 今天 20:01」\n- 「最常使用」列表：设置 1小时32分钟、抖音 52分钟、小红书 2分钟\n\n画面与点击前不同，符合预期：点按「设置」图标后进入了屏幕使用时间界面。已按你的要求停下，未做其他操作。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          }
+        ],
+        "actions": [
+          {
+            "id": "a843…ae42",
+            "tool_name": "device_command",
+            "status": "succeeded",
+            "target_name": "",
+            "error": null,
+            "result_summary": "",
+            "created_at": "2026-12-18T22:20:14.729172+08:00"
+          }
+        ],
+        "last_run": {
+          "id": "1690…cadc",
+          "status": "completed",
+          "stage": "completed",
+          "trigger": "message",
+          "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash",
+          "started_at": "2026-12-18T22:20:28.182288+08:00",
+          "mode": "execute",
+          "config_snapshot": {
+            "version": 1,
+            "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+            "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+            "role": "owner",
+            "account_id": null,
+            "mode": "execute",
+            "execution_origin": "interactive",
+            "selected_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "model": "auto/deepseek-v4.1-flash"
+            },
+            "actual_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+              "model": "auto/deepseek-v4.1-flash",
+              "channel": "server"
+            },
+            "context_refs": [],
+            "skill_requests": []
+          },
+          "prompt_tokens": 9714,
+          "completion_tokens": 393,
+          "cost_micros": null,
+          "cost_currency": "CNY",
+          "outcome": "completed",
+          "final_check": {
+            "blocked": null,
+            "claims": [],
+            "evidence": 0
+          }
+        }
+      },
+      "snapshots": [
+        {
+          "id": "8c99…2b51",
+          "width": 336,
+          "height": 722,
+          "sha256": "e6a8ed3d81a2103c75189750c637f343401e38a3f1c8f1bac6585c34e48e570b",
+          "created_at": "2026-12-18T22:20:10.938789+08:00"
+        },
+        {
+          "id": "091c…7dc2",
+          "width": 336,
+          "height": 722,
+          "sha256": "a76d6cf62622988f5c0aefc5ba752edf2879139fd90877f0aca236bfb3832212",
+          "created_at": "2026-12-18T22:20:33.314679+08:00"
+        }
+      ],
+      "checks": {
+        "observe_after_confirm": true,
+        "model_tool_calls": true,
+        "observe_image_attached": false
+      },
+      "verdict": "PASS",
+      "finished_at": "2026-12-18T14:20:38.180Z"
+    },
+    "R8": {
+      "started_at": "2026-12-18T14:20:40.644Z",
+      "platform": "android",
+      "conversation": {
+        "platform_wanted": "android",
+        "checks": {},
+        "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+        "privacy_audit": {
+          "dialog_seen": false,
+          "clicked_ok": false,
+          "hidden_after_click": true,
+          "stays_hidden_after_2500ms": true,
+          "overlays_after": []
+        },
+        "picker_seen": true,
+        "picker_rows": [
+          {
+            "testid": "device-picker-row-55fd…64",
+            "disabled": false,
+            "ariaChecked": "true",
+            "text": "ONEPLUS A6000android · 55fd…64已连接"
+          },
+          {
+            "testid": "device-picker-row-d353…d0",
+            "disabled": false,
+            "ariaChecked": "false",
+            "text": "0000…801Eios · d353…d0已连接"
+          }
+        ],
+        "target_row_testid": "device-picker-row-55fd…64",
+        "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+        "picker_auto_closed": true,
+        "grant": {
+          "id": "0926…486d",
+          "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+          "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+          "device_name": "ONEP…6000",
+          "platform": "android",
+          "short_id": "55fd…64",
+          "scope": "act",
+          "state": "active",
+          "generation": 1,
+          "device_ack_pending": false,
+          "created_at": "2026-12-18T14:20:53Z",
+          "expires_at": "2026-12-18T14:50:55Z"
+        },
+        "grant_wait": {
+          "ok": true,
+          "waited_ms": 1667
+        },
+        "phase_after_grant": "observing",
+        "phase_wait": {
+          "ok": true,
+          "waited_ms": 3
+        }
+      },
+      "checks": {
+        "privacy_ok": true,
+        "card_cancel_ui": true,
+        "card_cancel_no_command": true,
+        "card_cancel_db_rejected": true,
+        "handoff_not_blocked": true,
+        "phase_human_owned": true,
+        "handoff_click_ok": true,
+        "grant_revoked": true,
+        "card_cancelled_on_handoff": true
+      },
+      "cancel_prompt": {
+        "sent_at": "2026-12-18T14:20:57.190Z",
+        "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+      },
+      "cancel_card": {
+        "ok": true,
+        "pending": {
+          "id": "0bdb…0b7d",
+          "revision": 1,
+          "run_id": "05ca…17-fb5e-40b0-9933-5aac9d3962c8",
+          "tool_name": "device_command",
+          "title": "手机操作确认",
+          "kind": "W",
+          "gate": "",
+          "second_confirm": null,
+          "status": "pending",
+          "target": {
+            "type": "device",
+            "id": "a132…0c91",
+            "name": "",
+            "link": ""
+          },
+          "changes": [],
+          "notices": [
+            "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+          ],
+          "ai_cost": false,
+          "need": null,
+          "result_summary": "",
+          "error": null,
+          "last_error": null,
+          "expires_at": "2026-12-18T22:26:08.518079+08:00",
+          "batch_id": "aaa9…e6-7418-41e1-87b3-d11ffb3e630d",
+          "created_at": "2026-12-18T22:21:08.518079+08:00",
+          "editable_fields": [],
+          "blank_fields": [],
+          "device_execution": {
+            "approval_hash": "634bfbe0a64cba4439d066ae0431bc3b245d96c3a5fdacfdfed9f4844093a905",
+            "summary": "在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)",
+            "device_name": "ONEP…6000",
+            "platform": "android",
+            "short_id": "55fd…64",
+            "reason": "点按设置列表中的「WLAN 和互联网」进入该页面",
+            "preview_snapshot_id": "4749…be-9a93-444e-8f2a-fc1ad79d29df"
+          }
+        },
+        "dom": {
+          "index": 0,
+          "text": "手机操作确认待确认AndroidONEPLUS A6000· 55fd…64在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)原因：点按设置列表中的「WLAN 和互联网」进入该页面当时画面取消确认执行",
+          "state": "待确认"
+        },
+        "ui_state_after": "已取消",
+        "commands_for_card": 0,
+        "db_action_status": "rejected",
+        "actions_after": [
+          {
+            "id": "0bdb…0b7d",
+            "tool_name": "device_command",
+            "status": "rejected",
+            "target_name": "",
+            "error": null,
+            "result_summary": "",
+            "created_at": "2026-12-18T22:21:08.518079+08:00"
+          }
+        ]
+      },
+      "phase_before_cancel": {
+        "phase": "waiting_confirmation",
+        "text": "等待你确认"
+      },
+      "card_cancelled_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-card-cancelled.png",
+      "handoff_prompt": {
+        "sent_at": "2026-12-18T14:21:19.927Z",
+        "text": "刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+      },
+      "handoff_card": {
+        "ok": true,
+        "pending": {
+          "id": "c470…cea6",
+          "revision": 1,
+          "run_id": "6027…10-baa2-4101-8a90-50979d132ea2",
+          "tool_name": "device_command",
+          "title": "手机操作确认",
+          "kind": "W",
+          "gate": "",
+          "second_confirm": null,
+          "status": "pending",
+          "target": {
+            "type": "device",
+            "id": "a132…0c91",
+            "name": "",
+            "link": ""
+          },
+          "changes": [],
+          "notices": [
+            "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+          ],
+          "ai_cost": false,
+          "need": null,
+          "result_summary": "",
+          "error": null,
+          "last_error": null,
+          "expires_at": "2026-12-18T22:26:26.645953+08:00",
+          "batch_id": "e1c8…cc-5b75-42a9-aabd-749046928f7c",
+          "created_at": "2026-12-18T22:21:26.645953+08:00",
+          "editable_fields": [],
+          "blank_fields": [],
+          "device_execution": {
+            "approval_hash": "a555e9d9f1cad28c32012c2f21aa2fe82877f4082621683c456f99217e184769",
+            "summary": "在 ONEPLUS A6000（android） 上点按屏幕 (45%, 35%)",
+            "device_name": "ONEP…6000",
+            "platform": "android",
+            "short_id": "55fd…64",
+            "reason": "点按设置列表中的「WLAN 和互联网」进入该页面（仅此一下）",
+            "preview_snapshot_id": "110e…a7-0389-4750-ab3c-8d36831b5640"
+          }
+        },
+        "dom": {
+          "index": 1,
+          "text": "手机操作确认待确认AndroidONEPLUS A6000· 55fd…64在 ONEPLUS A6000（android） 上点按屏幕 (45%, 35%)原因：点按设置列表中的「WLAN 和互联网」进入该页面（仅此一下）当时画面取消确认执行",
+          "state": "待确认"
+        },
+        "ui_state_wait_ok": true,
+        "ui_state_after": [
+          "已取消",
+          "待确认"
+        ],
+        "db_action_status": "rejected",
+        "commands_for_card": 0,
+        "ui_state_after_reload": [
+          "已取消",
+          "已取消"
+        ]
+      },
+      "phase_before_handoff": {
+        "phase": "waiting_confirmation",
+        "text": "等待你确认"
+      },
+      "handoff_hit_test": {
+        "found": true,
+        "rect": {
+          "x": 1071,
+          "y": 406,
+          "w": 163,
+          "h": 34
+        },
+        "top_tag": "BUTTON",
+        "top_testid": "device-handoff",
+        "top_cls": "device-dock-btn device-dock-btn--secondary",
+        "is_button_or_descendant": true,
+        "overlays_visible": 0,
+        "overlays": []
+      },
+      "before_handoff_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-before-handoff-pending.png",
+      "handoff_click_error": null,
+      "phase_after_handoff": {
+        "phase": "human_owned",
+        "text": "已由你接管"
+      },
+      "handoff_via": "ui_button_normal_click",
+      "grant_after_handoff": {
+        "id": "0926…486d",
+        "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+        "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "scope": "act",
+        "state": "revoked",
+        "generation": 2,
+        "device_ack_pending": false,
+        "created_at": "2026-12-18T14:20:53Z",
+        "expires_at": "2026-12-18T14:50:55Z"
+      },
+      "grant_after_handoff_final": {
+        "id": "0926…486d",
+        "conversation_id": "eb04…31-eae3-44a1-bcb4-4a53e48c69ef",
+        "device_id": "a132…2c-4406-44ce-9ff2-43eef98b0c91",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "scope": "act",
+        "state": "revoked",
+        "generation": 2,
+        "device_ack_pending": false,
+        "created_at": "2026-12-18T14:20:53Z",
+        "expires_at": "2026-12-18T14:50:55Z"
+      },
+      "audit_rows": "[]",
+      "actions_after_handoff": [
+        {
+          "id": "0bdb…0b7d",
+          "tool_name": "device_command",
+          "status": "rejected",
+          "target_name": "",
+          "error": null,
+          "result_summary": "",
+          "created_at": "2026-12-18T22:21:08.518079+08:00"
+        },
+        {
+          "id": "c470…cea6",
+          "tool_name": "device_command",
+          "status": "rejected",
+          "target_name": "",
+          "error": null,
+          "result_summary": "",
+          "created_at": "2026-12-18T22:21:26.645953+08:00"
+        }
+      ],
+      "after_handoff_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai-r78/r8-handoff-model/r8-after-handoff-human_owned.png",
+      "verdict": "PASS",
+      "finished_at": "2026-12-18T14:21:35.804Z"
+    }
+  },
+  "checks": {
+    "revoked_after_R7": 1
+  },
+  "prepare": {
+    "conn": {
+      "ok": true,
+      "settings": {
+        "enabled": true,
+        "exePath": "C:\\Users\\User\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\ops-rt-runtime\\phonebeam-ops.exe",
+        "quality": "balanced",
+        "aiConsent": true,
+        "pollWhileIdle": false,
+        "embedMode": "iframe"
+      }
+    },
+    "caps": {
+      "actions": [
+        "observe",
+        "tap",
+        "swipe",
+        "scroll",
+        "text",
+        "key"
+      ],
+      "ai_consent": true,
+      "available": true,
+      "connected_devices": 131,
+      "device_state": "connected",
+      "limits": {
+        "action_deadline_seconds": 15,
+        "budget_max_commands": 60,
+        "budget_window_seconds": 600,
+        "grant_max_seconds": 1800,
+        "observe_deadline_seconds": 20
+      },
+      "model_vision_ok": true,
+      "reason": "",
+      "runtime_state": "ready",
+      "runtime_version": "0.1.2",
+      "vision_required": true
+    },
+    "revoked": 1,
+    "account": {
+      "account_count": 0
+    },
+    "runtime_override_exe": "C:\\Users\\User\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\ops-rt-runtime\\phonebeam-ops.exe"
+  },
+  "packaged_pid": 16736,
+  "finished_at": "2026-12-18T14:21:35.813Z",
+  "fatal": null,
+  "phonebeam_processes_after": {
+    "count": 0,
+    "pids": []
+  }
+}

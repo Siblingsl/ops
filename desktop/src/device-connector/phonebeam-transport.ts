@@ -91,6 +91,23 @@ export function packagedExe(): string | undefined {
   return packagedExePath(process.resourcesPath || '');
 }
 
+/**
+ * 运行时 exe 解析（docs/45 §7.2 / §7.10 / §7.11 优先级）：高级覆盖 `deviceConnector.exePath`（排最前）→
+ * 打包态随包 exe（`app.asar.unpacked`）→ 适配器 `resolveExe()`（env → 包内 npm/bin → 源码 target → PATH）。
+ * DEV-DC06 D-11：旧实现 `packagedExe() ?? this.runtime.resolveExe(this.overrideExe)` 在打包态被随包路径短路，
+ * 高级覆盖 `exePath` 对列表/启动完全不生效（`runtimeStatus` 却显示 override），故提为纯函数并让覆盖排最前。
+ */
+export function pickExePath(input: {
+  overrideExe?: string;
+  packaged?: string;
+  resolveExe: () => string | undefined;
+}): string | undefined {
+  const override = typeof input.overrideExe === 'string' ? input.overrideExe.trim() : '';
+  if (override) return override;
+  if (input.packaged) return input.packaged;
+  return input.resolveExe();
+}
+
 function readPackageVersion(): string {
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -214,6 +231,11 @@ interface SessionHandle {
 export interface PhoneBeamTransportOptions {
   /** 高级覆盖 exe 路径（对应本地设置 `exePath`，排障用；正常留空）。 */
   overrideExe?: string;
+  /**
+   * 动态读取高级覆盖 exe（生产接本地设置 `deviceConnector.exePath` 的实时值，排最前，DEV-DC06 D-11）。
+   * 给出时优先于构造期 `overrideExe`，`listDevices` / `startSession` / `runtimeStatus` 每次调用重新读取。
+   */
+  getOverrideExe?: () => string | undefined;
   /** 可注入的 runtime 适配器（单测替换；生产用默认 phonebeam 包装）。 */
   adapter?: PhoneBeamRuntimeAdapter;
   listTimeoutMs?: number;
@@ -226,6 +248,7 @@ export class PhoneBeamTransport implements DeviceTransport {
 
   private readonly runtime: PhoneBeamRuntimeAdapter;
   private readonly overrideExe?: string;
+  private readonly getOverrideExe?: () => string | undefined;
   private readonly listTimeoutMs: number;
   private readonly startTimeoutMs: number;
   private readonly sessions = new Map<string, SessionHandle>();
@@ -233,12 +256,20 @@ export class PhoneBeamTransport implements DeviceTransport {
   constructor(options: PhoneBeamTransportOptions = {}) {
     this.runtime = options.adapter ?? defaultRuntimeAdapter();
     this.overrideExe = options.overrideExe;
+    this.getOverrideExe = options.getOverrideExe;
     this.listTimeoutMs = options.listTimeoutMs ?? LIST_TIMEOUT_MS;
     this.startTimeoutMs = options.startTimeoutMs ?? START_TIMEOUT_MS;
   }
 
+  /** 当前生效的高级覆盖 exe：动态来源（本地设置实时值）优先于构造期静态值；空白视同未设置。 */
+  private currentOverrideExe(): string | undefined {
+    const raw = this.getOverrideExe ? this.getOverrideExe() : this.overrideExe;
+    const trimmed = typeof raw === 'string' ? raw.trim() : '';
+    return trimmed || undefined;
+  }
+
   async runtimeStatus(): Promise<RuntimeStatus> {
-    return resolveRuntimeWith(this.runtime, this.overrideExe);
+    return resolveRuntimeWith(this.runtime, this.currentOverrideExe());
   }
 
   async listDevices(): Promise<DeviceSummary[]> {
@@ -255,7 +286,7 @@ export class PhoneBeamTransport implements DeviceTransport {
     device: { platform: DevicePlatform; externalId: string },
     opts: { maxSize?: number; fps?: number; bitRate?: number } = {},
   ): Promise<DeviceSessionInfo> {
-    const runtime = resolveRuntimeWith(this.runtime, this.overrideExe);
+    const runtime = resolveRuntimeWith(this.runtime, this.currentOverrideExe());
     if (runtime.source === 'missing') {
       throw new DeviceTransportError(
         'device_exe_missing',
@@ -336,7 +367,11 @@ export class PhoneBeamTransport implements DeviceTransport {
   }
 
   private resolveExePath(): string | undefined {
-    return packagedExe() ?? this.runtime.resolveExe(this.overrideExe);
+    return pickExePath({
+      overrideExe: this.currentOverrideExe(),
+      packaged: packagedExe(),
+      resolveExe: () => this.runtime.resolveExe(),
+    });
   }
 
   private markEndedHandle(handle: SessionHandle, reason: string): void {

@@ -15,7 +15,10 @@ const PACKAGED_EXE = path.join(DESKTOP, 'out', 'OPS Desktop-win32-x64', 'OPS Des
 const BUSINESS_ORIGIN = 'ops-desktop://business';
 const PAGE_API = 'http://localhost:8080';
 const ADB = process.env.ADB_PATH || 'F:\\environment\\ToolEnvironment\\adb\\platform-tools-latest-windows\\platform-tools\\adb.exe';
-const OUT = path.join(__dirname, 'evidence-r12', 'r12-mirror');
+// RT_EVID_OUT：可选，输出子目录（相对 packaged/ 目录），缺省 evidence-r12/r12-mirror（保持第二轮口径不变）。
+const OUT = process.env.RT_EVID_OUT
+  ? path.join(__dirname, process.env.RT_EVID_OUT)
+  : path.join(__dirname, 'evidence-r12', 'r12-mirror');
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ADMIN_USER = process.env.OPS_RT_ADMIN_USER || 'skyeder';
@@ -134,7 +137,7 @@ async function main() {
   await sleep(500);
   try {
     require('node:child_process').execFileSync('powershell', ['-NoProfile', '-Command',
-      "Get-CimInstance Win32_Process -Filter \"Name='phonebeam.exe'\" | Where-Object { $_.CommandLine -like '*app.asar.unpacked*phonebeam*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"], { encoding: 'utf8', timeout: 10000 });
+      "Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'phonebeam.exe' -or $_.Name -eq 'phonebeam-ops.exe') -and ($_.CommandLine -like '*app.asar.unpacked*phonebeam*' -or $_.CommandLine -like '*ops-rt-runtime*') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"], { encoding: 'utf8', timeout: 10000 });
   } catch { /* ignore */ }
   console.log('DONE', JSON.stringify({ discovery: out.discovery, android: out.results.android && out.results.android.verdict, ios: out.results.ios && out.results.ios.verdict, fatal: out.fatal || null }));
   process.exit(out.fatal ? 1 : 0);

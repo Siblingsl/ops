@@ -1,0 +1,6 @@
+﻿guard start 2026-12-18T21:14:27.6640325+08:00
+21:38:09 killed 27488 "F:\code\project\OPS\desktop\out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_mo
+21:38:34 killed 12540 "F:\code\project\OPS\desktop\out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_mo
+21:38:58 killed 23260 "F:\code\project\OPS\desktop\out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_mo
+21:41:43 killed 27784 "F:\code\project\OPS\desktop\out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_mo
+21:45:18 killed 7812 F:\code\project\OPS\desktop\node_modules\phonebeam\npm\bin\phonebeam.exe android --port 18

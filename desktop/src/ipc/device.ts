@@ -134,8 +134,12 @@ function createFallbackInputSender(registry: SessionRegistry) {
 
 /** 构造设备连接器运行时：manager / runner / client / registry / store 共用同一实例。 */
 export function createDeviceConnectorRuntime(deps: DeviceRuntimeDeps): DeviceConnectorRuntime {
-  const transport = new PhoneBeamTransport();
   const settingsStore = new DeviceSettingsStore();
+  // 高级覆盖 exe 每次调用实时读本地设置（DEV-DC06 D-11）：此前 `new PhoneBeamTransport()` 未接线，
+  // 设置页「高级：覆盖运行时路径」写入的 exePath 对设备发现/会话启动从未生效（仅自检显示 override）。
+  const transport = new PhoneBeamTransport({
+    getOverrideExe: () => settingsStore.getSettings().exePath || undefined,
+  });
   const registry = createSessionRegistry({ transport });
   const client = new DeviceConnectorClient(deps.gateway ?? unavailableGateway);
 

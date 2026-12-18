@@ -1,0 +1,75 @@
+{
+  "target": "packaged",
+  "started_at": "2026-12-18T14:22:56.466Z",
+  "items": [
+    "R6",
+    "R7",
+    "R8"
+  ],
+  "results": {
+    "R6": {
+      "fatal": "page.evaluate: Target page, context or browser has been closed\n    at apiCall (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:112:15)\n    at detail (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:147:19)\n    at runR6 (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:502:45)\n    at async main (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:721:33)"
+    },
+    "R7": {
+      "fatal": "page.evaluate: Target page, context or browser has been closed\n    at apiCall (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:112:15)\n    at openConversationWithDevice (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:298:22)\n    at runR7 (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:520:22)\n    at main (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:727:39)"
+    },
+    "R8": {
+      "fatal": "page.evaluate: Target page, context or browser has been closed\n    at apiCall (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:112:15)\n    at openConversationWithDevice (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:298:22)\n    at runR8 (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:582:22)\n    at async main (F:\\code\\project\\OPS\\docs\\42-evidence\\DEV-DC06-RT\\dev\\rt-r678-ai.cjs:732:33)"
+    }
+  },
+  "checks": {
+    "revoked_after_R6": -1,
+    "revoked_after_R7": -1
+  },
+  "prepare": {
+    "conn": {
+      "ok": true,
+      "settings": {
+        "enabled": true,
+        "exePath": "",
+        "quality": "balanced",
+        "aiConsent": true,
+        "pollWhileIdle": false,
+        "embedMode": "iframe"
+      }
+    },
+    "caps": {
+      "actions": [
+        "observe",
+        "tap",
+        "swipe",
+        "scroll",
+        "text",
+        "key"
+      ],
+      "ai_consent": true,
+      "available": true,
+      "connected_devices": 135,
+      "device_state": "connected",
+      "limits": {
+        "action_deadline_seconds": 15,
+        "budget_max_commands": 60,
+        "budget_window_seconds": 600,
+        "grant_max_seconds": 1800,
+        "observe_deadline_seconds": 20
+      },
+      "model_vision_ok": true,
+      "reason": "",
+      "runtime_state": "ready",
+      "runtime_version": "0.1.2",
+      "vision_required": true
+    },
+    "revoked": 0,
+    "account": {
+      "account_count": 0
+    },
+    "runtime_override_exe": null
+  },
+  "packaged_pid": 26440,
+  "finished_at": "2026-12-18T14:25:44.062Z",
+  "fatal": null,
+  "phonebeam_processes_after": {
+    "count": 0,
+    "pids": []
+  }
+}

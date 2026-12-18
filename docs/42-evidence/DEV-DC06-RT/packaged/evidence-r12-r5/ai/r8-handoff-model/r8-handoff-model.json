@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-12-18T14:12:00.171Z",
+  "platform": "android",
+  "conversation": {
+    "platform_wanted": "android",
+    "checks": {},
+    "conversation_id": "e23c…1b-ff2a-4238-bfc2-d48520de839a",
+    "privacy_audit": {
+      "dialog_seen": false,
+      "clicked_ok": false,
+      "hidden_after_click": true,
+      "stays_hidden_after_2500ms": true,
+      "overlays_after": []
+    },
+    "picker_seen": true,
+    "picker_rows": [
+      {
+        "testid": "device-picker-row-d353…d0",
+        "disabled": false,
+        "ariaChecked": "true",
+        "text": "0000…801Eios · d353…d0已连接"
+      },
+      {
+        "testid": "device-picker-row-55fd…64",
+        "disabled": false,
+        "ariaChecked": "false",
+        "text": "ONEPLUS A6000android · 55fd…64已连接"
+      }
+    ],
+    "target_row_testid": "device-picker-row-55fd…64",
+    "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+    "picker_auto_closed": false,
+    "grant": null,
+    "grant_wait": {
+      "ok": false,
+      "waited_ms": 30530
+    },
+    "phase_after_grant": null,
+    "phase_wait": {
+      "ok": false,
+      "waited_ms": 20065
+    }
+  },
+  "checks": {
+    "privacy_ok": true
+  },
+  "cancel_prompt": {
+    "sent_at": "2026-12-18T14:13:20.610Z",
+    "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+  },
+  "cancel_card": {
+    "ok": false,
+    "waited_ms": 150540,
+    "pending": null,
+    "dom": null
+  },
+  "handoff_prompt": {
+    "sent_at": "2026-12-18T14:15:51.437Z",
+    "text": "刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+  },
+  "handoff_card": {
+    "ok": false,
+    "waited_ms": 150619,
+    "pending": null,
+    "dom": null
+  },
+  "verdict": "PARTIAL",
+  "finished_at": "2026-12-18T14:18:22.101Z"
+}

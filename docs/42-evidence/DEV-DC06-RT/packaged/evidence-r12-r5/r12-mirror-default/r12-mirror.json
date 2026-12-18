@@ -1,0 +1,287 @@
+{
+  "started_at": "2026-12-18T14:21:59.809Z",
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "results": {
+    "android": {
+      "device": {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      "start": {
+        "ok": true,
+        "sessionId": "6d70…ef",
+        "embedUrl": "http://127.0.0.1:51288/?embed=1",
+        "wsUrl": "ws://127.0.0.1:51288/ws",
+        "healthUrl": "http://127.0.0.1:51288/health",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "embedMode": "iframe"
+      },
+      "session_state": {
+        "ok": true,
+        "state": "live"
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:51288/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 11,
+            "decoded": 11,
+            "fps": 0,
+            "recvFps": 0,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:51288/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 16,
+            "decoded": 16,
+            "fps": 0,
+            "recvFps": 0,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:51288/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 23,
+            "decoded": 23,
+            "fps": 8,
+            "recvFps": 8,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:51288/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 23,
+            "decoded": 23,
+            "fps": 4,
+            "recvFps": 4,
+            "rotation": 0
+          }
+        ],
+        "health": {
+          "status": 200,
+          "body": {
+            "bytes": 166432,
+            "clients": 1,
+            "codec": "avc1.640020",
+            "device": "ONEP…6000",
+            "device_id": "6d70…ef",
+            "error": null,
+            "frames": 25,
+            "height": 1280,
+            "keyframes": 2,
+            "mime": "video/avc",
+            "ok": true,
+            "platform": "android",
+            "rotation": 0,
+            "state": "streaming",
+            "uptime_ms": 10215,
+            "width": 606
+          }
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices",
+          "http://127.0.0.1:51288/?embed=1"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "mute",
+        "notifications",
+        "quick_settings",
+        "rotate",
+        "text",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "focus_before": "mCurrentFocus=Window{f7f9588 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{d9cb712 token=Token{f5b669d ActivityRecord{2e4174 u0 com.android.settings/.homepage.SettingsHomepageActivity t97}}} | mFocusedApp=Token{f5b669d ActivityRecord{2e4174 u0 com.android.settings/.homepage.SettingsHomepageActivity t97}}",
+        "home": {
+          "ok": true
+        },
+        "focus_after_home": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+        "back": {
+          "ok": true
+        },
+        "focus_after_back": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+      },
+      "verdict": true
+    },
+    "ios": {
+      "device": {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      },
+      "start": {
+        "ok": true,
+        "sessionId": "0000…801E",
+        "embedUrl": "http://127.0.0.1:55144/?embed=1",
+        "wsUrl": "ws://127.0.0.1:55144/ws",
+        "healthUrl": "http://127.0.0.1:55144/health",
+        "platform": "ios",
+        "name": "iPhone (iOS 27.0)",
+        "embedMode": "iframe"
+      },
+      "session_state": {
+        "ok": true,
+        "state": "live"
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:55144/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 154,
+            "decoded": 121,
+            "fps": 60,
+            "recvFps": 60,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:55144/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 196,
+            "decoded": 163,
+            "fps": 51,
+            "recvFps": 51,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:55144/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 215,
+            "decoded": 182,
+            "fps": 21,
+            "recvFps": 21,
+            "rotation": 0
+          },
+          {
+            "frame_found": true,
+            "frame_url": "http://127.0.0.1:55144/?embed=1",
+            "state": "streaming",
+            "ready": true,
+            "frames": 237,
+            "decoded": 204,
+            "fps": 21,
+            "recvFps": 21,
+            "rotation": 0
+          }
+        ],
+        "health": {
+          "status": 200,
+          "body": {
+            "bytes": 1314644,
+            "clients": 1,
+            "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+            "device": "iPho…7.0)",
+            "device_id": "0000…801E",
+            "error": null,
+            "frames": 268,
+            "height": 2532,
+            "keyframes": 2,
+            "mime": "video/hevc",
+            "ok": true,
+            "platform": "ios",
+            "rotation": 0,
+            "state": "streaming",
+            "uptime_ms": 7596,
+            "width": 1170
+          }
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices",
+          "http://127.0.0.1:55144/?embed=1"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "text",
+        "keyboard",
+        "wake",
+        "paste",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "rotate_result": {
+          "ok": false,
+          "code": "device_action_not_supported",
+          "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+        }
+      },
+      "verdict": true
+    }
+  },
+  "login": 200,
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "runtime_override_exe": null,
+  "discovery": {
+    "ok": true,
+    "rows": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      }
+    ],
+    "verdict": true
+  },
+  "finished_at": "2026-12-18T14:22:25.305Z"
+}

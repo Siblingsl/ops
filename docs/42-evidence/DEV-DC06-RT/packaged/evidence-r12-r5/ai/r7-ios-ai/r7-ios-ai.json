@@ -1,0 +1,131 @@
+{
+  "started_at": "2026-12-18T14:08:10.395Z",
+  "platform": "ios",
+  "conversation": {
+    "platform_wanted": "ios",
+    "checks": {},
+    "conversation_id": "595e…e2-e1a9-4681-aba6-b7e71319e7aa",
+    "privacy_audit": {
+      "dialog_seen": false,
+      "clicked_ok": false,
+      "hidden_after_click": true,
+      "stays_hidden_after_2500ms": true,
+      "overlays_after": []
+    },
+    "picker_seen": true,
+    "picker_rows": [
+      {
+        "testid": "device-picker-row-d353…d0",
+        "disabled": false,
+        "ariaChecked": "true",
+        "text": "0000…801Eios · d353…d0已连接"
+      },
+      {
+        "testid": "device-picker-row-55fd…64",
+        "disabled": false,
+        "ariaChecked": "false",
+        "text": "ONEPLUS A6000android · 55fd…64已连接"
+      }
+    ],
+    "target_row_testid": "device-picker-row-d353…d0",
+    "target_row_text": "0000…801Eios · d353…d0已连接",
+    "picker_auto_closed": false,
+    "grant": null,
+    "grant_wait": {
+      "ok": false,
+      "waited_ms": 30505
+    },
+    "phase_after_grant": null,
+    "phase_wait": {
+      "ok": false,
+      "waited_ms": 20140
+    }
+  },
+  "prompt": {
+    "sent_at": "2026-12-18T14:09:29.059Z",
+    "text": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。"
+  },
+  "card": {
+    "ok": false,
+    "waited_ms": 150903,
+    "pending": null,
+    "dom": null,
+    "dom_ok": false
+  },
+  "detail_at_card": {
+    "messages": [
+      {
+        "seq": 2,
+        "role": "user",
+        "content": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 3,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…1ece",
+            "name": "load_tool_domain",
+            "arguments": ""
+          },
+          {
+            "id": "call…2c25",
+            "name": "get_context",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      }
+    ],
+    "actions": [],
+    "last_run": {
+      "id": "be01…a91f",
+      "status": "failed",
+      "stage": "failed",
+      "trigger": "message",
+      "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+      "model": "auto/deepseek-v4.1-flash",
+      "started_at": "2026-12-18T22:09:29.364765+08:00",
+      "mode": "execute",
+      "config_snapshot": {
+        "version": 1,
+        "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+        "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+        "role": "owner",
+        "account_id": null,
+        "mode": "execute",
+        "execution_origin": "interactive",
+        "selected_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash"
+        },
+        "actual_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+          "model": "auto/deepseek-v4.1-flash",
+          "channel": "server"
+        },
+        "context_refs": [],
+        "skill_requests": []
+      },
+      "error_code": "ai_timeout",
+      "prompt_tokens": 2772,
+      "completion_tokens": 161,
+      "cost_micros": null,
+      "cost_currency": "CNY",
+      "outcome": "failed",
+      "final_check": {}
+    }
+  },
+  "card_screenshot": "docs/42-evidence/DEV-DC06-RT/..\\packaged\\evidence-r12-r5\\ai/r7-ios-ai/r7-ios-card-pending.png",
+  "verdict": "FAIL",
+  "reason": "未生成待确认卡",
+  "finished_at": "2026-12-18T14:12:00.168Z"
+}

@@ -32,6 +32,8 @@ function maskShort(serial) {
 
 function sanitizeText(text) {
   return String(text)
+    // iOS UDID：8-16 位十六进制（渲染器卡片文本里可能紧贴中文/字母，无 \b 边界，必须先于 8 位片段规则处理）
+    .replace(/[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}/g, (m) => maskShort(m))
     // 8 位十六进制（adb serial / UDID 片段）
     .replace(/\b[0-9a-fA-F]{8}\b/g, (m) => maskShort(m))
     // UUID：8-4-4-4-12

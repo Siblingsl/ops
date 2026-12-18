@@ -17,6 +17,7 @@ const {
   EXPECTED_VERSION,
   packagedExePath,
   packagedExe,
+  pickExePath,
   resolveRuntime,
   normalizeDeviceState,
 } = require('../.build/device-connector/phonebeam-transport.js');
@@ -252,6 +253,61 @@ test('运行时 exe 缺失时 startSession 拒绝 device_exe_missing', async () 
     () => transport.startSession({ platform: 'android', externalId: 'MOCK-ANDROID-001' }),
     (err) => {
       assert.ok(err instanceof DeviceTransportError);
+      assert.equal(err.code, 'device_exe_missing');
+      return true;
+    },
+  );
+});
+
+// ---- DEV-DC06 D-11：高级覆盖 exePath 在打包态排最前，并随本地设置实时生效 ----
+
+test('D-11 pickExePath：高级覆盖排最前，其次打包态随包 exe，最后适配器 resolveExe', () => {
+  const PKG = path.join('C:\\pkg', 'app.asar.unpacked', 'phonebeam.exe');
+  const resolveExe = () => 'FIXTURE-RESOLVED';
+  // 覆盖 > 打包：打包态下 exePath 覆盖必须生效（旧实现 packagedExe() ?? 短路覆盖）
+  assert.equal(pickExePath({ overrideExe: FIXTURE_CMD, packaged: PKG, resolveExe }), FIXTURE_CMD);
+  // 覆盖去首尾空白
+  assert.equal(pickExePath({ overrideExe: `  ${FIXTURE_CMD}  `, packaged: PKG, resolveExe }), FIXTURE_CMD);
+  // 覆盖为空白视同未设置 → 打包态用随包 exe
+  assert.equal(pickExePath({ overrideExe: '   ', packaged: PKG, resolveExe }), PKG);
+  // 未覆盖、开发态（无打包路径）→ 适配器 resolveExe（env → 包内 → PATH）
+  assert.equal(pickExePath({ overrideExe: '', packaged: undefined, resolveExe }), 'FIXTURE-RESOLVED');
+  assert.equal(pickExePath({ packaged: undefined, resolveExe }), 'FIXTURE-RESOLVED');
+});
+
+test('D-11 getOverrideExe：listDevices / startSession 每次实时读取覆盖 exe，设置变化立即生效', async () => {
+  let current = '';
+  const seen = { list: [], start: [] };
+  const adapter = makeAdapter({
+    listPhoneDevices: (opts) => { seen.list.push(opts && opts.exe); return Promise.resolve(mock.listDevices()); },
+    startPhoneBeam: (platform, opts) => { seen.start.push(opts && opts.exe); return mock.startSession(platform, { serial: opts && opts.serial }); },
+  });
+  const transport = new PhoneBeamTransport({ adapter, getOverrideExe: () => current });
+
+  await transport.listDevices();
+  assert.equal(seen.list[0], makeAdapter().resolveExe()); // 未覆盖 → 适配器默认（开发态无打包 exe）
+
+  current = FIXTURE_CMD;
+  await transport.listDevices();
+  assert.equal(seen.list[1], FIXTURE_CMD);
+
+  const info = await transport.startSession({ platform: 'ios', externalId: 'MOCK-IOS-001' });
+  assert.equal(seen.start[0], FIXTURE_CMD);
+  const rt = await transport.runtimeStatus();
+  assert.equal(rt.source, 'override');
+  assert.equal(rt.path, FIXTURE_CMD);
+  await transport.stopSession(info.sessionId);
+
+  // 设置清空覆盖 → 不再使用 FIXTURE_CMD
+  current = '';
+  await transport.listDevices();
+  assert.equal(seen.list[2], makeAdapter().resolveExe());
+
+  // 覆盖指向不存在文件 → 拒绝 device_exe_missing（校验与启动同一来源）
+  current = MISSING_EXE;
+  await assert.rejects(
+    () => transport.startSession({ platform: 'android', externalId: 'MOCK-ANDROID-001' }),
+    (err) => {
       assert.equal(err.code, 'device_exe_missing');
       return true;
     },

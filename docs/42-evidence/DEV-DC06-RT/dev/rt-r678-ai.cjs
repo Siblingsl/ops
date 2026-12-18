@@ -204,10 +204,12 @@ async function login(page) {
   if (!loginWait.ok) throw new Error('登录失败：/auth/me 未返回 200');
 }
 
-async function prepare(page, evid) {
-  await apiCall(page, 'PUT', '/admin/system-settings', { agent_feature: { name: 'device_connector', enabled: true } });
-  const conn = await bridgeCall(page, 'deviceSetSettings', { enabled: true, aiConsent: true });
-  // 清理遗留 pending/active 租约（只撤销，不删除历史证据）
+/**
+ * 撤销本人全部 pending/active 设备租约（只撤销，不删历史证据）。
+ * 服务端 §4.4 互斥：同一用户同时只允许一个活动 act 租约、同一设备只允许一个活动租约；
+ * 连续跑 R6→R7→R8 时若上一项租约仍 active，下一项在设备选择器提交会 409 device_foreground_busy（表现为 grant=null）。
+ */
+async function revokeAllActiveGrants(page) {
   const convs = await apiCall(page, 'GET', '/agent/conversations?limit=100');
   const items = (convs.body && convs.body.items) || [];
   let revoked = 0;
@@ -220,6 +222,19 @@ async function prepare(page, evid) {
       }
     }
   }
+  return revoked;
+}
+
+async function prepare(page, evid) {
+  await apiCall(page, 'PUT', '/admin/system-settings', { agent_feature: { name: 'device_connector', enabled: true } });
+  // RT_PHONEBEAM_EXE：可选，指定「高级覆盖 exePath」（排障路径，正常留空）。
+  // 用途：本机存在外部清理守卫按进程名 phonebeam.exe 杀随包运行时时，用同哈希改名副本走覆盖 exePath 复验。
+  const overrideExe = process.env.RT_PHONEBEAM_EXE || '';
+  const conn = await bridgeCall(page, 'deviceSetSettings', overrideExe
+    ? { enabled: true, aiConsent: true, exePath: overrideExe }
+    : { enabled: true, aiConsent: true });
+  // 清理遗留 pending/active 租约（只撤销，不删除历史证据）
+  const revoked = await revokeAllActiveGrants(page);
   await sleep(2500);
   await page.goto(BUSINESS_ORIGIN + '/agent', { waitUntil: 'domcontentloaded' });
   const accSetup = await page.evaluate(async (apiBase) => {
@@ -236,12 +251,13 @@ async function prepare(page, evid) {
   writeEvid('env', 'model-capabilities.json', {
     target: TARGET,
     connector_settings: conn,
+    runtime_override_exe: overrideExe || null,
     account_selection: accSetup,
     revoked_stale_grants: revoked,
     capabilities: caps.body,
     checked_at: new Date().toISOString(),
   });
-  return { conn, caps: caps.body, revoked, account: accSetup };
+  return { conn, caps: caps.body, revoked, account: accSetup, runtime_override_exe: overrideExe || null };
 }
 
 // ---------- 页面交互 ----------
@@ -703,9 +719,14 @@ async function main() {
     report.packaged_pid = app.process().pid;
     if (ITEMS.includes('R6')) {
       try { report.results.R6 = await runR6(page); } catch (e) { report.results.R6 = { fatal: String(e && e.stack || e) }; }
+      // 下一项前撤销本项活动租约（§4.4 同一用户/同一设备活动租约互斥，否则下一项选择器提交 409）
+      report.checks.revoked_after_R6 = await revokeAllActiveGrants(page).catch(() => -1);
+      await sleep(1500);
     }
     if (ITEMS.includes('R7')) {
       try { report.results.R7 = await runR7(page); } catch (e) { report.results.R7 = { fatal: String(e && e.stack || e) }; }
+      report.checks.revoked_after_R7 = await revokeAllActiveGrants(page).catch(() => -1);
+      await sleep(1500);
     }
     if (ITEMS.includes('R8')) {
       try { report.results.R8 = await runR8(page); } catch (e) { report.results.R8 = { fatal: String(e && e.stack || e) }; }
@@ -723,10 +744,18 @@ async function main() {
   // Playwright 的 app.close 在打包态偶发不回收子进程；按树兜底清理本次启动的进程。
   try { if (appPid) execFileSync('taskkill', ['/PID', String(appPid), '/T', '/F'], { stdio: 'ignore', timeout: 8000 }); } catch { /* already gone */ }
   await sleep(500);
-  // 仅清理本仓库 desktop/node_modules/phonebeam 派生进程，不动外部 CTS phonebeam
+  // 仅清理本仓库/OPS 覆盖运行时派生的 phonebeam 进程（含 RT_PHONEBEAM_EXE 改名副本），不动外部 CTS phonebeam
   try {
     execFileSync('powershell', ['-NoProfile', '-Command',
-      "Get-CimInstance Win32_Process -Filter \"Name='phonebeam.exe'\" | Where-Object { $_.CommandLine -like '*OPS\\desktop\\node_modules\\phonebeam*' -or $_.CommandLine -like '*desktop\\node_modules\\phonebeam*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"], { encoding: 'utf8', timeout: 10000 });
+      "Get-CimInstance Win32_Process | Where-Object { ($_.Name -eq 'phonebeam.exe' -or $_.Name -eq 'phonebeam-ops.exe') -and ($_.CommandLine -like '*desktop\\node_modules\\phonebeam*' -or $_.CommandLine -like '*app.asar.unpacked*phonebeam*' -or $_.CommandLine -like '*ops-rt-runtime*') } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"], { encoding: 'utf8', timeout: 10000 });
+  } catch { /* ignore */ }
+  // 打包态 Electron 主进程偶发在 taskkill(appPid) 后仍存活：按本次启动的临时 profile 名兜底清理（仅本次实例）
+  try {
+    const profileTag = path.basename(profile);
+    if (profileTag) {
+      execFileSync('powershell', ['-NoProfile', '-Command',
+        `Get-CimInstance Win32_Process -Filter "Name='OPS Desktop.exe'" | Where-Object { $_.CommandLine -like '*${profileTag}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`], { encoding: 'utf8', timeout: 10000 });
+    }
   } catch { /* ignore */ }
   await rm(profile, { recursive: true, force: true }).catch(() => undefined);
   console.log('DONE', JSON.stringify({

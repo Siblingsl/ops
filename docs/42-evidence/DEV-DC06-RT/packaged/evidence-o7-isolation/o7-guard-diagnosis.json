@@ -1,0 +1,66 @@
+{
+  "observed_at": "2026-12-18T21:57:30+08:00",
+  "question": "21:40-22:00 期间随包 phonebeam.exe 启动即退出 phonebeam exited (4294967295) 的根因定位",
+  "conclusion": "外部会话的清理守卫（guard2.ps1）每 1.2s 扫描 Name='phonebeam.exe' 并杀掉命令行不含 CTS release 原路径的进程；任何名为 phonebeam.exe 的进程在约 0.3-1.5s 内被强杀（exit code -1 → 4294967295）。与编码器竞争、随包 0.1.0 可执行体、USB 状态均无关。",
+  "guard_process": {
+    "pid": 27300,
+    "started_at": "2026-12-18T21:14:26+08:00",
+    "script_name": "guard2.ps1",
+    "script_sha256": "BF617DCC8A726094E765191AC4964F4B5C718F84B90BA54B88ED78010306C3C4",
+    "script_bytes": 1188,
+    "behavior": "while (now < start+3h) { Get-CimInstance Win32_Process -Filter \"Name='phonebeam.exe'\" | Where-Object { $_.CommandLine -notlike '*CTS\\phonebeam\\target\\release\\phonebeam.exe*' } | Stop-Process -Force; log to C:\\Users\\User\\AppData\\Local\\Temp\\pb-logs\\guard.log; sleep 1.2s }",
+    "alive_at_215730": true,
+    "alive_at_220719": false,
+    "note": "21:57:30 时 PID 27300 仍在；22:07:19 复查已不在（非本任务所杀；guard.log 无 guard stop 行，应为外部会话收尾时终止）。更早还有 guard-sidecar.ps1（20:33:40 起约 70 分钟），按 ExecutablePath != CTS 原路径击杀。",
+    "killed_by_guard_log": [
+      "2026-12-18T21:14:27.6640325+08:00 guard start",
+      "21:38:09 killed 27488 \"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_mo…",
+      "21:38:34 killed 12540 \"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_mo…",
+      "21:38:58 killed 23260 \"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_mo…",
+      "21:41:43 killed 27784 \"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_mo…",
+      "21:45:18 killed 7812 F:\\code\\project\\OPS\\desktop\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe android --port 18…"
+    ],
+    "guard_log_file": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-o7-isolation/guard.log.txt"
+  },
+  "controlled_experiments": [
+    {
+      "case": "随包 phonebeam.exe 原名启动（android --port 0 --serial 6d70…ef --max-size 1280 --bit-rate 8000000 --fps 60）",
+      "result": "EXIT 约 159ms，exit code 4294967295，stdout 无输出（guard 在 ready 行之前即杀掉）"
+    },
+    {
+      "case": "把同一文件（同 SHA-256）复制改名为 phonebeam-ops.exe 后以相同参数启动",
+      "result": "存活并 streaming：ready 约 872ms，health 200；改名副本与随包 exe 字节一致（SHA-256 544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2，2,931,200 B）"
+    },
+    {
+      "case": "把 CTS 0.1.2 release exe 复制到其他目录并命名为 phonebeam.exe 后启动",
+      "result": "EXIT 约 326ms（同样被守卫按进程名击杀），证明不是 0.1.0 随包二进制本身的问题"
+    },
+    {
+      "case": "把 C:\\Windows\\System32\\PING.EXE 复制命名为 phonebeam.exe 启动 3s",
+      "result": "被杀死；同目录非该名字的副本存活 → 证明按进程名击杀，与设备/USB/编码器无关"
+    },
+    {
+      "case": "CTS release 原路径 exe 启动",
+      "result": "存活（命令行含 CTS\\phonebeam\\target\\release\\phonebeam.exe，被守卫白名单放行）"
+    }
+  ],
+  "secondary_defect_found": {
+    "id": "D-11",
+    "title": "打包态「高级覆盖 exePath」对设备列表/会话启动不生效",
+    "detail": "desktop/src/device-connector/phonebeam-transport.ts resolveExePath() 原实现为 `packagedExe() ?? this.runtime.resolveExe(this.overrideExe)`：打包态 packagedExe() 永远非空，直接短路覆盖路径；且 desktop/src/ipc/device.ts createDeviceConnectorRuntime() 里 `new PhoneBeamTransport()` 未传入任何选项，本地设置 exePath 从未接到 transport（只有 runtimeStatus 自检读 settings.exePath）。因此 21:52:32 用 RT_PHONEBEAM_EXE 写入 exePath=phonebeam-ops.exe 后（r12-mirror.json settings 已回显），startSession 仍 spawn 随包 app.asar.unpacked 的 phonebeam.exe，被守卫杀掉报 4294967295。",
+    "evidence": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12-iso/r12-mirror/r12-mirror.json（runtime_override_exe 已写入、settings.exePath 已回显，android 仍 device_start_failed: phonebeam exited (4294967295)）",
+    "fix": "phonebeam-transport.ts 增加 getOverrideExe 动态覆盖来源与 pickExePath 纯函数（高级覆盖 → 打包态随包 exe → 适配器 resolveExe）；ipc/device.ts 创建 transport 时接 getOverrideExe: () => settingsStore.getSettings().exePath || undefined；新增 2 条单测（desktop/test/device-connector-transport.test.cjs），desktop 设备连接器单测 56 pass / 0 fail。",
+    "rebuilt_artifact": {
+      "built_at": "2026-12-18T22:04:29+08:00",
+      "command": "$env:OPS_API_BASE='http://localhost:8080'; cd desktop; pnpm package",
+      "exe": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+      "exe_bytes": 246588416,
+      "exe_sha256": "7CE8F1A91F1966D052DBF2E18FC2059C224AF45CA5AACBC2AB2D36AE1322896D",
+      "app_asar_bytes": 2651187,
+      "app_asar_sha256": "7B0FDCB8EE81332F5833ABCE304633558D88257A53AE731908FFE5F8B1E5B63D",
+      "app_asar_contains_pickExePath": true,
+      "app_asar_contains_getOverrideExe": true,
+      "bundled_phonebeam_sha256": "544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2"
+    }
+  }
+}

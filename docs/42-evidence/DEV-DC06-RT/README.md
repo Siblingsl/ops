@@ -8,6 +8,26 @@
 - 打包态（`pnpm package` 产物 `OPS Desktop.exe`，`app.asar.unpacked` 启动）明细：`packaged/README.md`
 - 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；`evidence/` 为第一轮修复后复测；`evidence/model-r678/`、`packaged/evidence-r12/` 为第二轮（D-4..D-6）结果。
 
+## 第五轮（2026-12-18 深夜；O-7 根因定位 + D-11 修复重打包 + 打包态 R-6/R-7/R-8/R-12 全通过）
+
+**O-7 根因更正（推翻第四轮「编码器竞争」推论）**：第四轮「随包 0.1.0 运行时启动即 `phonebeam exited (4294967295)`」**不是**编码器竞争、不是随包 0.1.0 exe 缺陷、也不是 USB 状态，而是另一并行会话（session `38460757442483458`）的清理守卫 `guard2.ps1`（PID 27300，21:14:26 启动、3h 循环）每 1.2s 按进程名 `Name='phonebeam.exe'` 击杀命令行不含 `CTS\phonebeam\target\release\phonebeam.exe` 的进程（脚本 SHA-256 `BF617DCC…6C3C4`，日志 `packaged/evidence-o7-isolation/guard.log.txt` 记录 5 次击杀 OPS 派生 `phonebeam.exe`）。对照：随包 exe 原名启动 159ms 退出；**同哈希复制改名 `phonebeam-ops.exe` 存活 streaming health 200**；CTS 0.1.2 exe 复制命名 `phonebeam.exe` 同样被杀；`PING.EXE` 改名 `phonebeam.exe` 亦被杀（按名击杀）。守卫于 22:07:19 复查时已不在（非本任务所杀）。详见 `packaged/evidence-o7-isolation/README.md`。
+
+**D-11（顺带定位的产品缺陷）**：打包态「高级：覆盖运行时路径（`deviceConnector.exePath`）」对设备列表/会话启动不生效——`phonebeam-transport.ts` `resolveExePath()` 原为 `packagedExe() ?? resolveExe(overrideExe)`（打包态被随包路径短路），且 `ipc/device.ts` 的 `new PhoneBeamTransport()` 未传入任何选项（`settings.exePath` 从未接到 transport）。修复：`PhoneBeamTransportOptions.getOverrideExe`（每次实时读取）+ 导出纯函数 `pickExePath`（高级覆盖 → 打包态随包 exe → 适配器 resolveExe），`ipc/device.ts` 接 `() => settingsStore.getSettings().exePath || undefined`；`desktop/test/device-connector-transport.test.cjs` 新增 2 条单测，`pnpm build` + `node --test test/device-connector-{manager,session,transport}.test.cjs` **56 pass / 0 fail**。
+
+新打包产物（含 D-7..D-11）：`$env:OPS_API_BASE='http://localhost:8080'; cd desktop; pnpm package` → `OPS Desktop.exe`（22:04:29，246,588,416 B，SHA-256 `7CE8F1A91F1966D052DBF2E18FC2059C224AF45CA5AACBC2AB2D36AE1322896D`），`resources/app.asar` 2,651,187 B SHA-256 `7B0FDCB8…B63D`（含 `pickExePath`/`getOverrideExe`），随包运行时 exe 哈希不变（`544F6EDB…A5D2`）。
+
+| # | 用例 | 最终结论 | 关键实测 | 证据 |
+|---|---|---|---|---|
+| R-12 | 镜像 + 控制条（**默认随包运行时路径**，`exePath=''` 无任何覆盖） | **通过** | discovery 两机 `device/usb`；Android `live/streaming` health 200 **606×1280**、14 键、home 焦点 Settings→Launcher oracle 通过；iOS `live/streaming` health 200 **1170×2532**、13 键、rotate `device_action_not_supported`；截图 3 张（已脱敏）。 | `packaged/evidence-r12-r5/r12-mirror-default/` |
+| R-12 | 镜像 + 控制条（高级覆盖同名哈希改名副本 `phonebeam-ops.exe`） | **通过** | 同上（Android 606×1280 14 键、iOS 1170×2532 13 键，home/back/rotate oracle 与默认路径一致） | `packaged/evidence-r12-r5/r12-mirror/` |
+| R-6 | Android 真实模型 AI 闭环 | **通过（PASS）** | `evidence-r12-r5/ai-default2/r6-android-ai/`（默认路径）：真实网关模型 observe 读图（WLAN 和互联网页）→ 单张 tap 卡 → 确认 → `succeeded` → adb 焦点 `SettingsHomepageActivity→SubSettings` 且画面哈希变化 → 追问复述页面；另有覆盖路径同样 PASS（`evidence-r12-r5/ai/r6-android-ai/`） | `packaged/evidence-r12-r5/ai-default2/`、`packaged/evidence-r12-r5/ai/` |
+| R-7 | iOS 真实模型 AI 闭环 | **通过（PASS）** | 默认路径：模型 observe → 点按「设置」图标单张卡 → 确认 → `succeeded` → 画面由负一屏小组件进入「屏幕使用时间」页 → 追问确认画面变化；覆盖路径同样 PASS。首跑 `ai/` 中 R7 因上一项 R6 活动租约未释放被 §4.4 409 拒绝（`grant=null`，harness 顺序问题，非产品缺陷；已加 `revokeAllActiveGrants` 修正） | `packaged/evidence-r12-r5/ai-default2/r7-ios-ai/`、`packaged/evidence-r12-r5/ai-r78/r7-ios-ai/` |
+| R-8 | 人工接管/取消卡 | **通过（PASS）** | 默认路径：取消卡（UI 已取消/DB rejected/命令 0）；待确认期间人工接管正常点击不被遮挡、`human_owned`、租约 `revoked`、卡片即时取消、命令 0；覆盖路径同样 PASS | `packaged/evidence-r12-r5/ai-default2/r8-handoff-model/`、`packaged/evidence-r12-r5/ai-r78/r8-handoff-model/` |
+
+- 本轮补跑口径：所有 R-6/R-7/R-8/R-12 打包态证据均来自 **22:04:29 D-11 新打包产物**；默认路径（不设 `RT_PHONEBEAM_EXE`、`exePath=''`，应用自动 spawn `app.asar.unpacked/.../phonebeam.exe`）在守卫消失后完整跑通 `R6→R7→R8`（`ai-default2`，`checks.revoked_after_R6=1 / revoked_after_R7=1`），证明随包 0.1.0 运行时本身可正常启动 streaming。覆盖路径用例（`ai`/`ai-r78`/`r12-mirror`）只在守卫仍存续的 21:52–22:2x 窗口内用于排除守卫干扰，不是交付口径依赖。
+- 两次 harness 修正：`rt-r678-ai.cjs` 增加 `revokeAllActiveGrants()`（每项前后撤销活动租约，避免 R6→R7/R8 触发 §4.4 互斥 409）与 `RT_PHONEBEAM_EXE` 覆盖支持、清理范围扩到 `phonebeam-ops.exe`/`app.asar.unpacked`/本次临时 profile；`rt-common.cjs` `sanitizeText` 补 `8-16` 位 iOS UDID 模式（旧正则漏掉紧贴中文/字母的 UDID）；本轮新证据截图对 r7 的 UDID 区域按白底覆盖脱敏。`rt-r12-mirror.cjs` 加 `RT_EVID_OUT`/`RT_PHONEBEAM_EXE`/`runtime_override_exe` 记录。
+- 仍未闭环（不冒充）：R-9 人工子项（`r9-manual-checklist.md` A1–A3/B1–B2/C1–C4）；R-5 iOS `back` 无设备侧 oracle、文本 ASCII-only；历史已提交证据（33 个文件，第四轮及之前）仍含旧脱敏规则残留的 UDID 片段 `0000…10-000110340E6B801E`，本轮未改动历史证据，如需统一清洗另立任务。
+
 ## 第四轮（2026-12-18 夜间；新打包产物复验：iOS R-4/R-5/R-9 闭环，R-6/R-7/R-8 与 R-12 镜像受阻于运行时会话启动）
 
 新打包产物（含 D-7/D-8/D-9/D-10 与 R-3 文本 ASCII 限制）：`OPS_API_BASE=http://localhost:8080` 后 `cd desktop; pnpm package`，产出 `desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe`（19:56:25，246,588,416 B，SHA-256 `D1826D393E5EFD36406CDCDF88E63D9C9BDF278EF53B50F135774EA135BBDABE`）。**注意 exe 只是壳**：应用代码在 `resources/app.asar`（2,649,436 B，内含 D-7「EventEmitter 监听器只收到 emit 的 payload」与 D-10「失败同样消耗一次退避尝试」注释）与 `resources/renderer/assets/index-*.js`（内含 `http://localhost:8080`、不含 `ops-api.88813888.xyz`）；因此 exe 哈希与 19:47 版相同（同为 `D1826D39…BBDABE`），"含最新修复"应以 payload 指纹为准，不能只看 exe 哈希。打包态启动约定：`OPS_DESKTOP_ALLOW_LOCAL_API=1`、`OPS_DESKTOP_DEV_URL=http://localhost:8080`，页面 origin `ops-desktop://business`，接口与登录走 `http://localhost:8080`（用 127.0.0.1 会因 cookie 域不一致 401）。

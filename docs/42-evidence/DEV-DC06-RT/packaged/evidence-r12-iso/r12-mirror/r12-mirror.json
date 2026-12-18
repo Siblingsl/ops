@@ -1,0 +1,214 @@
+{
+  "started_at": "2026-12-18T13:52:33.663Z",
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "results": {
+    "android": {
+      "device": {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      "start": {
+        "ok": false,
+        "code": "device_start_failed",
+        "message": "phonebeam exited (4294967295): "
+      },
+      "session_state": {
+        "ok": false,
+        "code": "invalid_argument",
+        "message": "会话标识无效。"
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices",
+              "about:blank"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices",
+              "about:blank"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices",
+              "about:blank"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices",
+              "about:blank"
+            ]
+          }
+        ],
+        "health": {
+          "error": "embed frame not found"
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "mute",
+        "notifications",
+        "quick_settings",
+        "rotate",
+        "text",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "focus_before": "mCurrentFocus=Window{579d147 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{551a020 token=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}} | mFocusedApp=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}",
+        "home": {
+          "ok": false,
+          "code": "invalid_argument",
+          "message": "会话标识无效。"
+        },
+        "focus_after_home": "mCurrentFocus=Window{579d147 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{551a020 token=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}} | mFocusedApp=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}",
+        "back": {
+          "ok": false,
+          "code": "invalid_argument",
+          "message": "会话标识无效。"
+        },
+        "focus_after_back": "mCurrentFocus=Window{579d147 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{551a020 token=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}} | mFocusedApp=Token{ac93323 ActivityRecord{e14f452 u0 com.android.settings/.homepage.SettingsHomepageActivity t96}}"
+      },
+      "verdict": false
+    },
+    "ios": {
+      "device": {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      },
+      "start": {
+        "ok": true,
+        "sessionId": "0000…801E",
+        "embedUrl": "http://127.0.0.1:65172/?embed=1",
+        "wsUrl": "ws://127.0.0.1:65172/ws",
+        "healthUrl": "http://127.0.0.1:65172/health",
+        "platform": "ios",
+        "name": "iPhone (iOS 27.0)",
+        "embedMode": "iframe"
+      },
+      "session_state": {
+        "ok": true,
+        "state": "disconnected"
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          }
+        ],
+        "health": {
+          "error": "embed frame not found"
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "text",
+        "keyboard",
+        "wake",
+        "paste",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "rotate_result": {
+          "ok": false,
+          "code": "device_action_not_supported",
+          "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+        }
+      },
+      "verdict": false
+    }
+  },
+  "login": 200,
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "C:\\Users\\User\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\ops-rt-runtime\\phonebeam-ops.exe",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "runtime_override_exe": "C:\\Users\\User\\AppData\\Local\\Doubao\\User Data\\Default\\.doubao\\agent_mode\\workspace\\ops-rt-runtime\\phonebeam-ops.exe",
+  "discovery": {
+    "ok": true,
+    "rows": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      }
+    ],
+    "verdict": true
+  },
+  "finished_at": "2026-12-18T13:52:58.068Z"
+}
