@@ -1,0 +1,480 @@
+{
+  "started_at": "2026-12-18T10:05:25.150Z",
+  "platform": "android",
+  "checks": {
+    "no_vision_false": true,
+    "page_changed": true,
+    "screen_hash_changed": true,
+    "observe_after_confirm": true,
+    "model_tool_calls": true,
+    "observe_image_attached": false
+  },
+  "adb_before": {
+    "focus": "mCurrentFocus=Window{cdab3b8 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{1af791a token=Token{aa74bc5 ActivityRecord{a63623c u0 com.android.settings/.homepage.SettingsHomepageActivity t80}}} | mFocusedApp=Token{aa74bc5 ActivityRecord{a63623c u0 com.android.settings/.homepage.SettingsHomepageActivity t80}}",
+    "resumed": "mResumedActivity: ActivityRecord{a63623c u0 com.android.settings/.homepage.SettingsHomepageActivity t80}",
+    "screen": {
+      "ok": true,
+      "sha256": "fd9b73482310b79cd11cd61491dd93734e132faf6eeb0d17ec1cfe19d55ae14b",
+      "bytes": 196679
+    }
+  },
+  "conversation": {
+    "platform_wanted": "android",
+    "checks": {},
+    "conversation_id": "d2d0…cc-43a4-4d62-8377-5774b319c35b",
+    "privacy_audit": {
+      "dialog_seen": false,
+      "clicked_ok": false,
+      "hidden_after_click": true,
+      "stays_hidden_after_2500ms": true,
+      "overlays_after": []
+    },
+    "picker_seen": true,
+    "picker_rows": [
+      {
+        "testid": "device-picker-row-55fd…64",
+        "disabled": false,
+        "ariaChecked": "true",
+        "text": "ONEPLUS A6000android · 55fd…64已连接"
+      }
+    ],
+    "target_row_testid": "device-picker-row-55fd…64",
+    "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+    "picker_auto_closed": true,
+    "grant": {
+      "id": "568b…cd0d",
+      "conversation_id": "d2d0…cc-43a4-4d62-8377-5774b319c35b",
+      "device_id": "153c…0e-5ef6-4a37-b1d2-2b59b66d44cf",
+      "device_name": "ONEP…6000",
+      "platform": "android",
+      "short_id": "55fd…64",
+      "scope": "act",
+      "state": "active",
+      "generation": 1,
+      "device_ack_pending": false,
+      "created_at": "2026-12-18T10:05:39Z",
+      "expires_at": "2026-12-18T10:35:40Z"
+    },
+    "grant_wait": {
+      "ok": true,
+      "waited_ms": 1652
+    },
+    "phase_after_grant": "observing",
+    "phase_wait": {
+      "ok": true,
+      "waited_ms": 2
+    }
+  },
+  "prompt": {
+    "sent_at": "2026-12-18T10:05:42.720Z",
+    "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。"
+  },
+  "card": {
+    "ok": true,
+    "pending": {
+      "id": "2ae5…ff2a",
+      "revision": 1,
+      "run_id": "ecd9…07-936b-4e4d-ad49-5b45c70e6a65",
+      "tool_name": "device_command",
+      "title": "手机操作确认",
+      "kind": "W",
+      "gate": "",
+      "second_confirm": null,
+      "status": "pending",
+      "target": {
+        "type": "device",
+        "id": "153c…44cf",
+        "name": "",
+        "link": ""
+      },
+      "changes": [],
+      "notices": [
+        "执行后可能改变手机内容；出现未知结果请人工核对，不要重复操作"
+      ],
+      "ai_cost": false,
+      "need": null,
+      "result_summary": "",
+      "error": null,
+      "last_error": null,
+      "expires_at": "2026-12-18T18:10:57.526204+08:00",
+      "batch_id": "92f0…93-a6c2-4f48-bff3-93e0de41a3d4",
+      "created_at": "2026-12-18T18:05:57.526204+08:00",
+      "editable_fields": [],
+      "blank_fields": [],
+      "device_execution": {
+        "approval_hash": "3888417b3851a3470079a8c53631a35417194956b1455a4d7cc5ad54c8a0aa84",
+        "summary": "在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "reason": "点按设置列表中的「WLAN 和互联网」一项，仅打开该页面",
+        "preview_snapshot_id": "319f…90-0866-4422-8ef1-93d3dfdc2423"
+      }
+    },
+    "dom": {
+      "index": 0,
+      "text": "手机操作确认待确认AndroidONEPLUS A6000· 55fd…64在 ONEPLUS A6000（android） 上点按屏幕 (45%, 34%)原因：点按设置列表中的「WLAN 和互联网」一项，仅打开该页面当时画面取消确认执行",
+      "state": "待确认"
+    },
+    "dom_ok": true
+  },
+  "detail_at_card": {
+    "messages": [
+      {
+        "seq": 2,
+        "role": "user",
+        "content": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 3,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…a8ab",
+            "name": "load_tool_domain",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 5,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…32a6",
+            "name": "load_tool_domain",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 7,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…e412",
+            "name": "device_observe",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 9,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…7fad",
+            "name": "device_tap",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "2ae5…ff2a",
+        "tool_name": "device_command",
+        "status": "pending",
+        "target_name": "",
+        "error": null,
+        "result_summary": "",
+        "created_at": "2026-12-18T18:05:57.526204+08:00"
+      }
+    ],
+    "last_run": {
+      "id": "ecd9…6a65",
+      "status": "running",
+      "stage": "thinking",
+      "trigger": "message",
+      "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+      "model": "auto/deepseek-v4.1-flash",
+      "started_at": "2026-12-18T18:05:42.671872+08:00",
+      "mode": "execute",
+      "config_snapshot": {
+        "version": 1,
+        "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+        "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+        "role": "owner",
+        "account_id": null,
+        "mode": "execute",
+        "execution_origin": "interactive",
+        "selected_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash"
+        },
+        "actual_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+          "model": "auto/deepseek-v4.1-flash",
+          "channel": "server"
+        },
+        "context_refs": [],
+        "skill_requests": []
+      },
+      "cost_micros": null,
+      "cost_currency": "CNY",
+      "outcome": "completed",
+      "final_check": {}
+    }
+  },
+  "card_screenshot": "docs/42-evidence/DEV-DC06-RT/../packaged/evidence-r12/r6-android-ai/r6-android-card-pending.png",
+  "redline": {
+    "card_count": 1,
+    "pending_count": 1,
+    "batch_hits": 0
+  },
+  "command_after_confirm": {
+    "ok": true,
+    "waited_ms": 2483,
+    "command": {
+      "id": "132f…4e6d",
+      "card_id": "2ae5…c1-b667-4544-8339-50083aecff2a",
+      "grant_id": "568b…ab-190a-4c2c-82a2-87f565c6cd0d",
+      "action_kind": "tap",
+      "state": "succeeded",
+      "summary": "在  上点按屏幕 (45%, 34%)",
+      "result": {
+        "duration_ms": 1403,
+        "post_snapshot_id": "",
+        "post_snapshot_sha256": "8d3080c868b354a48c4e55dc3e48c89da46b2ab27889b3bf6bdd8de812c13094"
+      },
+      "created_at": "2026-12-18T10:05:58Z",
+      "updated_at": "2026-12-18T10:06:00Z"
+    }
+  },
+  "card_state_after_confirm": "已执行",
+  "card_executed_screenshot": "docs/42-evidence/DEV-DC06-RT/../packaged/evidence-r12/r6-android-ai/r6-android-card-executed.png",
+  "adb_after": {
+    "focus": "mCurrentFocus=Window{e916a79 u0 com.android.settings/com.android.settings.SubSettings} | mFocusedApp=AppWindowToken{4d35e5e token=Token{16a2b99 ActivityRecord{f14ce0 u0 com.android.settings/.SubSettings t80}}} | mFocusedApp=Token{16a2b99 ActivityRecord{f14ce0 u0 com.android.settings/.SubSettings t80}}",
+    "resumed": "mResumedActivity: ActivityRecord{f14ce0 u0 com.android.settings/.SubSettings t80}",
+    "screen": {
+      "ok": true,
+      "sha256": "7269f3c526f7096de87ca1ab93a3e8e80daad5581c0e8f7c6424006ec8fe2a2a",
+      "bytes": 114632
+    },
+    "waited_ms": 510
+  },
+  "followup_prompt": {
+    "sent_at": "2026-12-18T10:06:02.086Z",
+    "text": "请再次查看手机当前画面，并用一句话告诉我现在显示的是哪个页面。"
+  },
+  "followup_reply": {
+    "ok": true,
+    "waited_ms": 7753,
+    "content": "现在显示的是系统设置里的「WLAN 和互联网」页面：顶部标题为“WLAN 和互联网”，下方依次列出 WLAN、SIM 卡和移动网络、流量使用情况、热点和网络共享、国际上网、飞行模式、VPN、私人 DNS 等项目。\n\n我按你的要求停在这里，没有再点按或做其他操作。"
+  },
+  "transcript": {
+    "messages": [
+      {
+        "seq": 2,
+        "role": "user",
+        "content": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 3,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…a8ab",
+            "name": "load_tool_domain",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 5,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…32a6",
+            "name": "load_tool_domain",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 7,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…e412",
+            "name": "device_observe",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 9,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…7fad",
+            "name": "device_tap",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 11,
+        "role": "assistant",
+        "content": "已查看当前画面：手机停在系统「设置」列表，顶部是搜索框，下方第一项就是「WLAN 和互联网」（副标题为 SIM 卡、移动网络、流量使用、热点）。\n\n我已为这一项生成一张点按确认卡片，坐标约为屏幕 (45%, 34%)，没有提交其他任何操作。请在卡片上确认后执行；确认后我再查看画面确认结果。\n\n注意：这次只打开设置页面，不会改动任何网络设置；如果后续涉及修改系统设置、连接网络或授权弹窗，我不会操作，需要你本人手动处理。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 12,
+        "role": "action_result",
+        "content": "以下是用户在操作卡片上的处理结果（系统生成，不是用户的话）\n<<<操作结果 id=操作结果>>>\n[{\"id\":\"2ae5…c1-b667-4544-8339-50083aecff2a\",\"tool_name\":\"device_command\",\"status\":\"succeeded\",\"target\":{\"type\":\"device\",\"id\":\"153c…0e-5ef6-4a37-b1d2-2b59b66d44cf\"}}]\n<<<结束>>>\n",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 13,
+        "role": "user",
+        "content": "请再次查看手机当前画面，并用一句话告诉我现在显示的是哪个页面。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      },
+      {
+        "seq": 14,
+        "role": "assistant",
+        "content": "",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [
+          {
+            "id": "call…60e9",
+            "name": "device_observe",
+            "arguments": ""
+          }
+        ],
+        "attachments": 0
+      },
+      {
+        "seq": 16,
+        "role": "assistant",
+        "content": "现在显示的是系统设置里的「WLAN 和互联网」页面：顶部标题为“WLAN 和互联网”，下方依次列出 WLAN、SIM 卡和移动网络、流量使用情况、热点和网络共享、国际上网、飞行模式、VPN、私人 DNS 等项目。\n\n我按你的要求停在这里，没有再点按或做其他操作。",
+        "tool_name": null,
+        "tool_call_id": null,
+        "tool_calls": [],
+        "attachments": 0
+      }
+    ],
+    "actions": [
+      {
+        "id": "2ae5…ff2a",
+        "tool_name": "device_command",
+        "status": "succeeded",
+        "target_name": "",
+        "error": null,
+        "result_summary": "",
+        "created_at": "2026-12-18T18:05:57.526204+08:00"
+      }
+    ],
+    "last_run": {
+      "id": "72dd…0d94",
+      "status": "completed",
+      "stage": "completed",
+      "trigger": "message",
+      "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+      "model": "auto/deepseek-v4.1-flash",
+      "started_at": "2026-12-18T18:06:02.080197+08:00",
+      "mode": "execute",
+      "config_snapshot": {
+        "version": 1,
+        "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+        "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+        "role": "owner",
+        "account_id": null,
+        "mode": "execute",
+        "execution_origin": "interactive",
+        "selected_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash"
+        },
+        "actual_model": {
+          "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+          "model": "auto/deepseek-v4.1-flash",
+          "channel": "server"
+        },
+        "context_refs": [],
+        "skill_requests": []
+      },
+      "prompt_tokens": 10127,
+      "completion_tokens": 106,
+      "cost_micros": null,
+      "cost_currency": "CNY",
+      "outcome": "completed",
+      "final_check": {
+        "blocked": null,
+        "claims": [],
+        "evidence": 0
+      }
+    }
+  },
+  "snapshots": [
+    {
+      "id": "319f…2423",
+      "width": 344,
+      "height": 722,
+      "sha256": "77015e485b4f20b469f7c4c071119d9c25e31b2b03727828c2a49b55909431b1",
+      "created_at": "2026-12-18T18:05:53.730265+08:00"
+    },
+    {
+      "id": "085b…9d3a",
+      "width": 344,
+      "height": 722,
+      "sha256": "8d3080c868b354a48c4e55dc3e48c89da46b2ab27889b3bf6bdd8de812c13094",
+      "created_at": "2026-12-18T18:06:06.499976+08:00"
+    }
+  ],
+  "verdict": "PASS",
+  "finished_at": "2026-12-18T10:06:09.941Z"
+}

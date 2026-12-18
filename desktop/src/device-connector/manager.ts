@@ -48,6 +48,9 @@ import { unsupportedDeviceActionMessage } from './action-policy';
 const DISCOVERY_ACTIVE_MS = 2000;
 const DISCOVERY_IDLE_MS = 10000;
 const GRANT_POLL_MS = 1500;
+// 心跳保活：服务端以「最近 sync ≤20s」判定桌面在线（deviceDesktopSyncMaxAge）；
+// 设备清单无变化时也须定期重报，否则 App 启动 20s 后建租约恒 409 device_offline（DEV-DC06 D-6）。
+const SYNC_KEEPALIVE_MS = 8000;
 const ACTIVE_WINDOW_MS = 60_000;
 const LIST_TIMEOUT_MS = 6000;
 const GRANT_BACKOFF_MAX_MS = 10_000;
@@ -294,7 +297,9 @@ export class DeviceConnectorManager extends EventEmitter {
   private lastSyncKey = '';
   private lastActivityAt = 0;
   private discoveryTimer: NodeJS.Timeout | null = null;
+  private syncTimer: NodeJS.Timeout | null = null;
   private grantTimer: NodeJS.Timeout | null = null;
+  private lastRuntime: RuntimeStatus | null = null;
   private grantBackoffMs = GRANT_POLL_MS;
   private activeGrants = new Map<string, ActiveGrantRecord>();
   /** 本轮对账刚 ack active 的租约；不参与“消失”diff（服务端 active_grants 下一轮才回带）。 */
@@ -333,6 +338,7 @@ export class DeviceConnectorManager extends EventEmitter {
     if (this.settingsStore.getSettings().enabled) {
       this.scheduleDiscovery();
       this.scheduleGrant();
+      this.scheduleSyncKeepalive();
     }
   }
 
@@ -341,8 +347,10 @@ export class DeviceConnectorManager extends EventEmitter {
     if (this.disposed) return;
     this.disposed = true;
     if (this.discoveryTimer) this.timers.clearTimeout(this.discoveryTimer);
+    if (this.syncTimer) this.timers.clearTimeout(this.syncTimer);
     if (this.grantTimer) this.timers.clearTimeout(this.grantTimer);
     this.discoveryTimer = null;
+    this.syncTimer = null;
     this.grantTimer = null;
     for (const surface of this.surfaces.values()) {
       try {
@@ -379,6 +387,7 @@ export class DeviceConnectorManager extends EventEmitter {
     if (after.enabled && !before.enabled) {
       this.scheduleDiscovery();
       this.scheduleGrant();
+      this.scheduleSyncKeepalive();
     } else if (after.enabled && after.aiConsent !== before.aiConsent) {
       // 知情同意变化需立即重同步到服务端，否则首次授权会因服务端仍是旧的 ai_consent=false 被 403。
       void this.listDevices();
@@ -685,9 +694,10 @@ export class DeviceConnectorManager extends EventEmitter {
     });
   }
 
-  /** 比对本地发现结果；变化（或运行时 / 同意状态变化）才上报 sync。 */
+  /** 比对本地发现结果；变化（或运行时 / 同意状态变化）才上报 sync；另由心跳定时器按 8s 保活重报。 */
   private async applyDevices(devices: DeviceSummary[]): Promise<void> {
     const runtime = await this.transport.runtimeStatus();
+    this.lastRuntime = runtime;
     const settings = this.settingsStore.getSettings();
     const runtimeKey = [runtime.ok, runtime.version, runtime.source, settings.aiConsent].join('|');
 
@@ -714,6 +724,24 @@ export class DeviceConnectorManager extends EventEmitter {
       if (await this.syncDevices(runtime, devices)) this.lastSyncKey = syncKey;
     }
     if (changed) this.emit('devices-changed', { devices: this.maskDevices(devices) });
+  }
+
+  /** sync 心跳：设备清单无变化也每 8s 重报一次缓存快照，保证服务端「最近同步 ≤20s」在线判定不过期。 */
+  private scheduleSyncKeepalive(): void {
+    if (this.syncTimer || this.disposed) return;
+    this.syncTimer = this.timers.setTimeout(() => void this.runSyncKeepalive(), SYNC_KEEPALIVE_MS);
+  }
+
+  private async runSyncKeepalive(): Promise<void> {
+    this.syncTimer = null;
+    if (this.disposed || !this.settingsStore.getSettings().enabled) return;
+    try {
+      if (this.isAuthenticated() && this.channel && this.lastRuntime) {
+        await this.syncDevices(this.lastRuntime, this.lastDevices);
+      }
+    } finally {
+      if (!this.disposed && this.settingsStore.getSettings().enabled) this.scheduleSyncKeepalive();
+    }
   }
 
   private async syncDevices(runtime: RuntimeStatus, devices: DeviceSummary[]): Promise<boolean> {
@@ -933,8 +961,10 @@ export class DeviceConnectorManager extends EventEmitter {
 
   private stopPolling(): void {
     if (this.discoveryTimer) this.timers.clearTimeout(this.discoveryTimer);
+    if (this.syncTimer) this.timers.clearTimeout(this.syncTimer);
     if (this.grantTimer) this.timers.clearTimeout(this.grantTimer);
     this.discoveryTimer = null;
+    this.syncTimer = null;
     this.grantTimer = null;
   }
 

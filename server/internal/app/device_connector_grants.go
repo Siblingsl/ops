@@ -378,25 +378,31 @@ func (s *Server) listDeviceGrants(ctx context.Context, id *identity, conversatio
 
 // revokeDeviceGrant 把 pending/active 租约幂等转入 revoking；auditAction 区分撤销与接管。
 // 返回最新状态与 generation；终态租约重复调用按幂等返回当前状态，不存在返回 404。
+// 租约撤销/接管时，同一租约绑定的待确认 device_command 卡一并取消（agent_action 落 rejected，
+// 对外投影为 cancelled；docs/45 §8.3.C「若 AI 正在等确认，卡片自动取消」）。
 func (s *Server) revokeDeviceGrant(ctx context.Context, id *identity, grantID uuid.UUID, auditAction string) (string, int64, error) {
 	var newState string
 	var newGeneration int64
+	var conversationID uuid.UUID
 	err := s.db.QueryRow(ctx, `UPDATE agent_device_grant
 		SET state='revoking', device_ack_pending=true, generation=generation+1, updated_at=now()
 		WHERE id=$1 AND user_id=$2 AND workspace_id=$3 AND state IN ('pending','active')
-		RETURNING state, generation`,
-		grantID, id.UserID, id.WorkspaceID).Scan(&newState, &newGeneration)
+		RETURNING state, generation, conversation_id`,
+		grantID, id.UserID, id.WorkspaceID).Scan(&newState, &newGeneration, &conversationID)
 	if err == pgx.ErrNoRows {
 		// 幂等：已在 revoking/revoked/expired 的租约重复撤销不报错，返回当前状态。
 		var currentState string
 		var currentGeneration int64
-		err := s.db.QueryRow(ctx, `SELECT state, generation FROM agent_device_grant
+		err := s.db.QueryRow(ctx, `SELECT state, generation, conversation_id FROM agent_device_grant
 			WHERE id=$1 AND user_id=$2 AND workspace_id=$3`,
-			grantID, id.UserID, id.WorkspaceID).Scan(&currentState, &currentGeneration)
+			grantID, id.UserID, id.WorkspaceID).Scan(&currentState, &currentGeneration, &conversationID)
 		if err == pgx.ErrNoRows {
 			return "", 0, deviceAPIErr(DeviceNotFound)
 		}
 		if err != nil {
+			return "", 0, err
+		}
+		if err := s.cancelPendingDeviceCardsForGrant(ctx, id, conversationID, grantID); err != nil {
 			return "", 0, err
 		}
 		return currentState, currentGeneration, nil
@@ -404,9 +410,27 @@ func (s *Server) revokeDeviceGrant(ctx context.Context, id *identity, grantID uu
 	if err != nil {
 		return "", 0, err
 	}
+	if err := s.cancelPendingDeviceCardsForGrant(ctx, id, conversationID, grantID); err != nil {
+		return "", 0, err
+	}
 	s.audit(ctx, auditAction, "device_grant", grantID.String(), "ok",
 		map[string]any{"scope": "", "from_state": "pending/active"})
 	return newState, newGeneration, nil
+}
+
+// cancelPendingDeviceCardsForGrant 把绑定到该租约的待确认卡落 rejected（终态；UI 投影为「已取消」），
+// 并借 agentMutateActions 写入 action.updated 事件，让对话页无需刷新即可更新卡片状态。
+func (s *Server) cancelPendingDeviceCardsForGrant(ctx context.Context, id *identity, conversationID, grantID uuid.UUID) error {
+	if conversationID == uuid.Nil {
+		return nil
+	}
+	_, err := s.agentMutateActions(ctx, conversationID, `UPDATE agent_action
+		SET status='rejected', finished_at=now(), revision=revision+1
+		WHERE user_id=$1 AND workspace_id=$2 AND conversation_id=$3
+		  AND tool_name='device_command' AND status IN ('pending','needs_input')
+		  AND params->>'grant_id'=$4`,
+		id.UserID, id.WorkspaceID, conversationID, grantID.String())
+	return err
 }
 
 // handleRevokeDeviceGrant DELETE /agent/device-grants/{id}：撤销租约（→revoking，幂等）。

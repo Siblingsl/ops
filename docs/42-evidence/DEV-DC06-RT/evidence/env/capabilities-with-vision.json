@@ -1,0 +1,92 @@
+{
+  "/agent/device/capabilities": {
+    "actions": [
+      "observe",
+      "tap",
+      "swipe",
+      "scroll",
+      "text",
+      "key"
+    ],
+    "ai_consent": true,
+    "available": true,
+    "connected_devices": 16,
+    "device_state": "connected",
+    "limits": {
+      "action_deadline_seconds": 15,
+      "budget_max_commands": 60,
+      "budget_window_seconds": 600,
+      "grant_max_seconds": 1800,
+      "observe_deadline_seconds": 20
+    },
+    "model_vision_ok": true,
+    "reason": "",
+    "runtime_state": "ready",
+    "runtime_version": "0.1.2",
+    "vision_required": true
+  },
+  "/model-providers": [
+    {
+      "id": "1f4959ed-1669-4ae8-ad8f-5a20fb487aae",
+      "name": "本地模拟模型",
+      "base_url": "http://127.0.0.1:8091/v1",
+      "key_mask": "loca********",
+      "models": [
+        "mock-writer",
+        "mock-fast",
+        "mock-embed"
+      ],
+      "status": "active",
+      "last_test_at": null,
+      "last_test_ok": null,
+      "last_test_result": "",
+      "price_per_1k_prompt": null,
+      "price_per_1k_completion": null,
+      "input_price_micros_per_1k": null,
+      "output_price_micros_per_1k": null,
+      "price_currency": "CNY",
+      "price_updated_at": null,
+      "context_window_tokens": null,
+      "circuit_state": "closed",
+      "retry_after_seconds": 0,
+      "capabilities": []
+    },
+    {
+      "id": "8dabdec9-4c69-4d50-97a9-e57c85150e1e",
+      "name": "本地真实视觉网关(127.0.0.1:3425)",
+      "base_url": "http://127.0.0.1:3425/v1",
+      "key_mask": "magp********",
+      "models": [
+        "gpt/auto",
+        "auto/deepseek-v4.1-flash"
+      ],
+      "status": "active",
+      "last_test_at": "2026-12-18T16:48:23.598649+08:00",
+      "last_test_ok": true,
+      "last_test_result": "核心 3 项通过（对话/工具/看图）；可选探针 5/6（模型 auto/deepseek-v4.1-flash）",
+      "price_per_1k_prompt": null,
+      "price_per_1k_completion": null,
+      "input_price_micros_per_1k": null,
+      "output_price_micros_per_1k": null,
+      "price_currency": "CNY",
+      "price_updated_at": null,
+      "context_window_tokens": null,
+      "circuit_state": "closed",
+      "retry_after_seconds": 0,
+      "capabilities": [
+        {
+          "model": "auto/deepseek-v4.1-flash",
+          "tools_ok": true,
+          "vision_ok": true,
+          "tested_at": "2026-12-18T16:48:23.598649+08:00"
+        },
+        {
+          "model": "gpt/auto",
+          "tools_ok": false,
+          "vision_ok": true,
+          "tested_at": "2026-12-18T16:47:03.415274+08:00"
+        }
+      ]
+    }
+  ]
+}

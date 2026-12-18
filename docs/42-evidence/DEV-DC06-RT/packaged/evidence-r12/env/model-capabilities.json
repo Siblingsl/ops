@@ -1,0 +1,45 @@
+{
+  "target": "packaged",
+  "connector_settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "account_selection": {
+    "account_count": 0
+  },
+  "revoked_stale_grants": 1,
+  "capabilities": {
+    "actions": [
+      "observe",
+      "tap",
+      "swipe",
+      "scroll",
+      "text",
+      "key"
+    ],
+    "ai_consent": true,
+    "available": true,
+    "connected_devices": 40,
+    "device_state": "connected",
+    "limits": {
+      "action_deadline_seconds": 15,
+      "budget_max_commands": 60,
+      "budget_window_seconds": 600,
+      "grant_max_seconds": 1800,
+      "observe_deadline_seconds": 20
+    },
+    "model_vision_ok": true,
+    "reason": "",
+    "runtime_state": "ready",
+    "runtime_version": "0.1.2",
+    "vision_required": true
+  },
+  "checked_at": "2026-12-18T10:16:35.207Z"
+}

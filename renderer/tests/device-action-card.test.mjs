@@ -21,6 +21,8 @@ test('R5 确认卡：状态机覆盖待确认/执行中/已执行/失败/已取�
   }
   // 命令在途状态归并到执行中。
   assert.match(card, /EXECUTING_STATES = new Set\(\['queued', 'dispatched', 'executing'\]\)/)
+  // 服务端取消/人工接管把待确认卡落 agent_action.status='rejected'，刷新后仍须显示「已取消」。
+  assert.match(card, /raw === 'cancelled' \|\| raw === 'rejected'/)
   // 终态分支：失败中文提示 + 结果未知人工核对文案。
   assert.match(card, /重新观察后让 AI 再试/)
   assert.match(card, /结果未知，请人工核对手机画面/)

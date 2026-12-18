@@ -146,10 +146,38 @@ type deltaToolCall struct {
 	} `json:"function"`
 }
 
+// outboundMessages 把内部消息列表转成发往上游的 OpenAI 兼容 messages 数组。
+// role=tool 的 content 只发文本（OpenAI 兼容接口的 tool 消息不接受 image_url）；
+// 若工具结果消息携带图片附件（如 device_observe 截图），紧随其后追加一条 user 多模态消息承载图片，
+// 保证下一轮模型能看到工具返回的图（docs/45 §6.8）。
+func outboundMessages(msgs []Message) []any {
+	out := make([]any, 0, len(msgs))
+	for _, m := range msgs {
+		if m.Role == "tool" && len(m.Images) > 0 {
+			toolMsg := m
+			toolMsg.Images = nil
+			out = append(out, toolMsg)
+			parts := make([]map[string]any, 0, len(m.Images)+1)
+			label := "以下是上一条工具结果返回的截图"
+			if m.Name != "" {
+				label = "以下是工具 " + m.Name + " 刚刚返回的截图（对应上一条工具结果）"
+			}
+			parts = append(parts, map[string]any{"type": "text", "text": label})
+			for _, u := range m.Images {
+				parts = append(parts, map[string]any{"type": "image_url", "image_url": map[string]string{"url": u}})
+			}
+			out = append(out, map[string]any{"role": "user", "content": parts})
+			continue
+		}
+		out = append(out, m)
+	}
+	return out
+}
+
 func stream(ctx context.Context, hc *http.Client, req Request, onDelta func(string), jsonMode bool) (string, Usage, []ToolCall, string, error) {
 	body := map[string]any{
 		"model":          req.Model,
-		"messages":       req.Messages,
+		"messages":       outboundMessages(req.Messages),
 		"stream":         true,
 		"stream_options": map[string]bool{"include_usage": true},
 	}

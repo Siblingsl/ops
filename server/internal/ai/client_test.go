@@ -232,6 +232,67 @@ func TestMessageMarshalShapes(t *testing.T) {
 	}
 }
 
+// 工具结果携带图片（device_observe 截图）：role=tool 只发文本，图片以紧随其后的 user 多模态消息发送；
+// 无图片的工具消息保持单条不变（docs/45 §6.8）。
+func TestToolMessageImagesSerializedForModel(t *testing.T) {
+	var got map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(body, &got)
+		w.Header().Set("Content-Type", "text/event-stream")
+		fmt.Fprint(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":\"stop\"}]}\n\n")
+		fmt.Fprint(w, "data: [DONE]\n\n")
+	}))
+	defer srv.Close()
+
+	_, _, _, _, err := Stream(context.Background(), srv.Client(), Request{
+		BaseURL: srv.URL, APIKey: "k", Model: "m",
+		Messages: []Message{
+			{Role: "assistant", ToolCalls: []ToolCall{{ID: "call_1", Type: "function"}}},
+			{Role: "tool", Content: `{"ok":true,"snapshot_id":"s1"}`, ToolCallID: "call_1", Name: "device_observe",
+				Images: []string{"data:image/png;base64,AAAA"}},
+			{Role: "tool", Content: `{"ok":true}`, ToolCallID: "call_2", Name: "device_observe"},
+		},
+	}, nil)
+	if err != nil {
+		t.Fatalf("Stream 出错：%v", err)
+	}
+	msgs, ok := got["messages"].([]any)
+	if !ok {
+		t.Fatalf("请求缺少 messages：%v", got)
+	}
+	// assistant + tool(text) + user(image) + tool(无图) = 4 条
+	if len(msgs) != 4 {
+		t.Fatalf("messages 条数应为 4，得到 %d：%v", len(msgs), msgs)
+	}
+	toolMsg, _ := msgs[1].(map[string]any)
+	if toolMsg["role"] != "tool" || toolMsg["tool_call_id"] != "call_1" || toolMsg["content"] != `{"ok":true,"snapshot_id":"s1"}` {
+		t.Fatalf("tool 消息应保持纯文本 + tool_call_id：%v", toolMsg)
+	}
+	if _, hasParts := toolMsg["content"].([]any); hasParts {
+		t.Fatalf("tool 消息 content 不应是数组：%v", toolMsg)
+	}
+	imgMsg, _ := msgs[2].(map[string]any)
+	if imgMsg["role"] != "user" {
+		t.Fatalf("工具图片应通过紧随其后的 user 消息发送：%v", imgMsg)
+	}
+	parts, _ := imgMsg["content"].([]any)
+	if len(parts) != 2 {
+		t.Fatalf("user 多模态消息应含 1 个文本 + 1 张图：%v", imgMsg)
+	}
+	if p0, _ := parts[0].(map[string]any); p0["type"] != "text" || !strings.Contains(fmt.Sprint(p0["text"]), "device_observe") {
+		t.Fatalf("说明文本应指明 device_observe：%v", parts[0])
+	}
+	if p1, _ := parts[1].(map[string]any); p1["type"] != "image_url" {
+		t.Fatalf("第二段应为 image_url：%v", parts[1])
+	} else if iu, _ := p1["image_url"].(map[string]any); iu["url"] != "data:image/png;base64,AAAA" {
+		t.Fatalf("图片 data URL 错误：%v", iu)
+	}
+	if last, _ := msgs[3].(map[string]any); last["role"] != "tool" || last["tool_call_id"] != "call_2" {
+		t.Fatalf("无图工具消息不应改变形态：%v", last)
+	}
+}
+
 // 判据 6：助手消息同时有文字与 tool_calls 时两者都发送。
 func TestMessageMarshalKeepsContentWithToolCalls(t *testing.T) {
 	raw, _ := json.Marshal(Message{Role: "assistant", Content: "先说明", ToolCalls: []ToolCall{{ID: "call_a", Type: "function"}}})

@@ -1201,7 +1201,7 @@ Get-FileHash 'out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_modules
 
 | 执行方 | 任务 | 通道 / 接口 | 间隔 | 启停条件 |
 |---|---|---|---|---|
-| 主进程 `manager.ts` | 设备发现 + 同步 | `PhoneBeamTransport.listDevices()` → 有变化才 `POST /desktop/device-connectors/sync` | 活跃 2s / 空闲 10s（`pollWhileIdle=false` 时空闲不轮询） | 本地 `enabled=true`；「活跃」= 最近 60s 内渲染器调用过 `deviceList/deviceRuntimeStatus/deviceStartSession` |
+| 主进程 `manager.ts` | 设备发现 + 同步 | `PhoneBeamTransport.listDevices()` → 有变化才 `POST /desktop/device-connectors/sync`；另每 **8s** 心跳重报缓存快照（保活服务端「最近 sync ≤20s」在线窗口，DEV-DC06 D-6） | 活跃 2s / 空闲 10s（`pollWhileIdle=false` 时空闲不轮询）；心跳固定 8s | 本地 `enabled=true`；「活跃」= 最近 60s 内渲染器调用过 `deviceList/deviceRuntimeStatus/deviceStartSession` |
 | 主进程 `manager.ts` | 待 ack 租约 + 活跃租约对账 | `GET /agent/device-grants/pending` → 新 pending 起会话并 `POST …/device-ack`；`active_grants` 与本地集合 diff，消失的租约销毁截屏面并推送事件 | 1.5s | 本地 `enabled=true` 且桌面已登录；失败指数退避到 10s，恢复即回落 |
 | 主进程 `command-runner.ts` | 待执行命令 | `GET /agent/device/commands/pending` → `dispatch` → 执行 → `receipt` | 1s（串行，单次最多领取 1 条；有命令时处理完立刻下一轮） | 同上；收到 `device_connector` 409 时退避 30s |
 | 主进程 `capture-surface.ts` | 出帧判定 | `GET session.health` | 200ms，上限 8s | 仅 observe / 截图期间 |
@@ -1668,6 +1668,30 @@ cd desktop; pnpm test:e2e:renderer
 
 #### 10.6.1 真机验收进度（2026-12-18，DEV-DC06-RT）
 
+**第二轮（2026-12-18 下午，真实视觉模型接入后收口）**
+
+- 真实视觉模型网关（OpenAI 兼容 `http://127.0.0.1:3425/v1`，密钥不落证据）作为服务端 provider 接入后自检：`auto/deepseek-v4.1-flash` 的 `core_ok/chat_ok/tools_ok/vision_ok` 全 true；`gpt/auto` 不支持工具调用，未用于 agent 闭环。能力快照 `model_vision_ok=true`（`evidence/env/model-selftest.json`、`evidence/env/capabilities-with-vision.json`）。
+- 第二轮暴露并修复 3 个新缺陷（均补回归测试，按 `DEV-DC06` 提交）：
+
+| 缺陷 | 根因与修复 | 复测结果 |
+|---|---|---|
+| D-4（blocking） | `server/internal/ai/client.go` 的 `Message.MarshalJSON()` 对 `role=tool` 只输出文本，丢弃 `ai.Message.Images`，`device_observe` 截图到不了模型。新增 `outboundMessages`：tool 消息保持纯文本，紧随其后追加一条 user 多模态消息承载截图（`image_url`）；新增 `TestToolMessageImagesSerializedForModel` | R-6/R-7 真实模型能读到截图：Android 点按「WLAN 和互联网」进入 SubSettings，追问能描述当前页；iOS 点按 App Library 中的「小红书」打开首页 |
+| D-5（high） | 人工接管/撤销租约只改 grant，不清绑定该租约的待确认 `device_command` 卡；`DeviceActionCard.resolveState` 未把 `agent_action.status='rejected'` 映射为已取消（刷新后错显待确认）。`revokeDeviceGrant` 增加 `cancelPendingDeviceCardsForGrant`（落 rejected + `finished_at` + `action.updated` 事件）；`resolveState` 映射 `rejected→cancelled`；新增 `TestDeviceHandoffCancelsPendingCard` 与卡片单测守卫 | R-8：接管后 DB `rejected`、SSE 即时与硬刷新后 UI 均「已取消」、卡片命令数 0、租约 `revoked`、状态条 `human_owned`；取消场景同样无命令行 |
+| D-6（high） | 桌面 `manager.ts` 仅在设备清单变化时 sync，而服务端以「最近 sync ≤20s」判 `desktop_online`；启动/空闲 20s 后建租约恒 409 `device_offline`（App 启动 20s 后选设备必失败）。增加 `SYNC_KEEPALIVE_MS=8000` 心跳重报缓存快照，开关关闭/退出停止；新增 2 个 manager 单测 | 打包态 R-6/R-7/R-8 连续真机复验均能建租约并通过 |
+
+- 第二轮真机状态（物理 OnePlus 6 + 物理 iPhone，真实模型 `auto/deepseek-v4.1-flash`；证据 `evidence/model-r678/` 开发态、`packaged/evidence-r12/` 打包态）：
+  - **R-6 通过**（开发态 PASS + 打包态 PASS）：发「请先查看当前手机画面，然后点按屏幕上的『WLAN 和互联网』…」→ 真模型调用 load_tool_domain/device_observe 看到截图 → 生成单张 tap 卡 → 正常点击确认 → 命令 succeeded → adb 焦点由 SettingsHomepageActivity 变为 SubSettings（WLAN 页）、截屏哈希变化 → 追问能描述「WLAN 和互联网」页；全程无批量入口。
+  - **R-7 通过**（开发态 PASS + 打包态 PASS）：选 iOS 发「查看当前画面并点按一个清晰可辨认的按钮/图标…只点一次」→ observe→单张 tap 卡→确认→succeeded→截屏哈希变化→追问能描述打开「小红书」后的首页笔记流。
+  - **R-8 通过**（开发态 PASS + 打包态 PASS）：①取消待确认卡：UI「已取消」、DB rejected、命令数 0；②待确认时点「人工接管」：正常 click 不被遮挡（`elementFromPoint` 命中按钮本身、无浮层，O-4 复核关闭），状态条 `human_owned`，租约 `revoked`，卡片 DB rejected / UI 即时与刷新后均「已取消」、命令数 0。
+  - **O-4 复核关闭**：旧 harness 失败是隐私弹窗时序问题；本轮 `dismissPrivacyAndAudit` + 正常点击（非 force）通过。
+  - **R-9**：进程回收（开发态/打包态退出后本 harness 派生 phonebeam=0）沿用通过；物理拔插、Android 取消 USB 调试授权、iPhone 锁机/取消信任需人工单步配合，仍待人工执行。
+  - **R-12 重建并复验**：第二轮 `pnpm package` 产物 `desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe`（246,588,416 B，SHA-256 `a676f9e5ff67f908a798319a215742e56286e80b7de6ec5bfda19e93ff8afa2c`，17:48:10）含 D-1..D-6；台账 `packaged/evidence-r12/env/packaged-product-rebuilt.json`。打包态真机 R-6/R-7/R-8 均 PASS；Android 工作台复验（`packaged/evidence-r12/r12-mirror/r12-mirror.json`）：iframe 加载 `http://127.0.0.1:<port>/?embed=1`，`state=streaming/ready=true`，health 200（606×1280 avc1），控制条 14 键可见，home 下发后 adb 焦点由 Settings 回到 launcher（`ok:true`）；iOS 工作台/控制条打包态单独复验因 iPhone 在收尾时脱离 USB（PnP 无 Apple 设备）未再重跑，iOS 打包态闭环以 R-7 实机 observe→tap 通过为准。
+  - **O-5 仍开放**：打包态 Android 工作台采样 fps 0–3（`decoded` 45→48）仍低于 25 标准；iOS 帧率与 Android rotate 方向未重新测量，保留为未修观察项。
+- 第二轮回归：`go test ./internal/ai -count=1` ok；`go test ./internal/app -run 'TestDevice' -count=1` ok；`renderer` `pnpm test:unit` 398 pass / 0 fail；`desktop` `node --test test/device-connector-manager.test.cjs` 21 pass / 0 fail。
+- 因此 DEV-DC06 剩余未闭环仅：R-9 物理拔插/未授权人工项、R-2/R-3/R-4/R-5/O-5 的覆盖缺口（iOS 其余动作设备侧 oracle、中文输入/滚轮/右键返回、fps<25、rotate 方向）；仍不标记 E-13 完成。
+
+**第一轮（2026-12-18 上午，D-1/D-2/D-3 修复与复测）**
+
 - 证据与复现脚本：`docs/42-evidence/DEV-DC06-RT/`（汇总 `README.md`；开发态 `dev/README.md`；打包态 `packaged/README.md`；修复前对照 `evidence-before-fix/`）。
 - 环境：Windows 11 + 物理 Android OnePlus 6（ONEPLUS_A6000）+ 物理 iPhone；真实 Electron 桌面端 + 真实 `phonebeam@0.1.2` 运行时；未使用 mock 夹具，未以模拟模型冒充真视觉模型。
 - 第一轮真机验收暴露 3 个缺陷并已按 `DEV-DC06` 修复、补单测/E2E 后重建 desktop 复测：
@@ -1932,6 +1956,7 @@ packagerConfig: {
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.7 | 2026-12-18 | §10.6.1 补第二轮真机验收：D-4（`server/internal/ai/client.go` tool 消息图片经紧随其后的 user 多模态消息送达模型）/D-5（人工接管与取消时待确认卡自动取消，`rejected→cancelled` 投影）/D-6（桌面 manager 每 8s 心跳重报 sync 保活 20s 在线窗口）修复并补测试；真实视觉模型下 R-6/R-7/R-8 开发态与打包态均 PASS，O-4 复核关闭，R-12 重建打包产物（SHA-256 `a676f9e5…8afa2c`）并在打包态复验真机 AI 闭环通过；§7.11.A 同步 8s 心跳；剩余 R-9 人工项与 O-5 fps/rotate 开放 |
 | v1.6 | 2026-12-18 | §10.6.1 回写 DEV-DC06 真机验收进度：D-1（回环 phonebeam 会话源放行）/D-2（iOS rotate 桌面桥拒绝）/D-3（phonebeam iOS state 归一化）修复并补单测/E2E、复测通过；R-1~R-12 现状、未闭环阻塞（R-6/R-7 真视觉模型配置步骤、R-9 拔插人工配合、O-5 帧率/旋转、O-4 遮罩、R-12 待重建打包复验）与证据路径；契约行为定义不变 |
 | v1.0 | 2026-12-17 | 首版：PhoneBeam 0.1.2 实读调研、方案与许可证结论、数据/接口/工具/桌面/UI/安全/测试/分期任务全量规格；待 D-01～D-10 拍板 |
 | v1.5 | 2026-12-17 | DEV-DC06-F1 收口实测口径回写：① §7.7/§2.8 `embedMode` 默认值由设计稿 `component` 更正为 **`iframe`**（P0-12 实测无独立 `<phone-beam>` 组件），`component` 保留可配置；② §7.10 `asar.unpack` 通配符实测口径更正为 `**/node_modules/phonebeam/**`（不带前导 `**/` 在 Windows 绝对路径 minimatch 下不匹配）；③ 附录 D 同步 04/05/06/08/16/90；真机 R-1~R-12 阻塞项见 `docs/42-evidence/DEV-DC06/README.md`，契约行为定义不变 |

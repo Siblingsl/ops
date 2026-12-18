@@ -1,0 +1,9 @@
+=== round=2 exit=0 elapsed=8.06s started=2026-12-18 17:45:57 finished=2026-12-18 17:46:05 env:OPS_API_BASE=http://localhost:8080 ===
+
+> ops-desktop@0.1.0 build F:\code\project\OPS\desktop
+> tsc --project tsconfig.json && node scripts/copy-worker-assets.cjs
+
+[copy-worker-assets] .build\computer-worker
+[copy-worker-assets] .build\browser-bridge\diagnostics.html
+[copy-worker-assets] .build\platforms\rules\xhs.default.json
+

@@ -1,0 +1,130 @@
+{
+  "schema": "DEV-DC06-RT-R12-packaged-product-rebuilt",
+  "round": 2,
+  "rebuilt_at": "2026-12-18",
+  "built_at": "2026-12-18T09:49:24.130Z",
+  "built_at_local": "2026-12-18T17:49:24.130+08:00",
+  "build_command": "pnpm package",
+  "build_cwd": "desktop",
+  "env": {
+    "OPS_API_BASE": "http://localhost:8080",
+    "note": "构建期注入 renderer __OPS_API_BASE__；未启动真机测试、未做 git 提交"
+  },
+  "fixes_included": [
+    {
+      "id": "D-5",
+      "source": "renderer/pages/agent/DeviceActionCard.tsx",
+      "description": "agent_action 终态无 cancelled：用户取消/人工接管取消待确认卡落 rejected，卡片统一投影为 cancelled 并显示「已取消」；bundle 内含 device-action-card-cancel 钩子（Agent-Bjj5bF7F.js）。"
+    },
+    {
+      "id": "D-6",
+      "source": "desktop/src/device-connector/manager.ts",
+      "description": "SYNC_KEEPALIVE_MS=8000，心跳定时器每 8s 重报 sync（runSyncKeepalive），保证服务端「最近 sync ≤20s」在线窗口不过期；已从包内 app.asar 解包 manager.js 复核该常量与保活函数。"
+    }
+  ],
+  "packaged_dir": {
+    "repo_path": "desktop/out/OPS Desktop-win32-x64",
+    "absolute": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64"
+  },
+  "exe": {
+    "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+    "repo_path": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+    "bytes": 246588416,
+    "sha256": "a676f9e5ff67f908a798319a215742e56286e80b7de6ec5bfda19e93ff8afa2c",
+    "mtime": "2026-12-18T17:48:10.240+08:00",
+    "mtime_unix": 1797587290
+  },
+  "unpacked_phonebeam": {
+    "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe",
+    "repo_path": "desktop/out/OPS Desktop-win32-x64/resources/app.asar.unpacked/node_modules/phonebeam/npm/bin/phonebeam.exe",
+    "bytes": 2931200,
+    "sha256": "544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2",
+    "mtime": "2026-12-18T17:48:06.244+08:00",
+    "mtime_unix": 1797587286
+  },
+  "renderer_artifact": {
+    "repo_dir": "desktop/renderer",
+    "newest_file": "desktop/renderer/assets/vendor-tiptap-BStdPPTT.js",
+    "newest_mtime": "2026-12-18T09:47:28.631Z",
+    "note": "desktop/renderer 与包内 resources/renderer 产物均为本轮 17:47:28 更新；renderer bundle 注入 localhost:8080，无生产网关域名残留。"
+  },
+  "build_stages": [
+    {
+      "stage": "renderer",
+      "command": "pnpm build:renderer",
+      "exit_code": 0,
+      "elapsed_sec": 97.38,
+      "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-renderer.log"
+    },
+    {
+      "stage": "main",
+      "command": "pnpm build",
+      "exit_code": 0,
+      "elapsed_sec": 8.06,
+      "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-main.log"
+    },
+    {
+      "stage": "package",
+      "command": "pnpm package",
+      "exit_code": 0,
+      "elapsed_sec": 108.27,
+      "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/forge-package.log"
+    }
+  ],
+  "logs_dir": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs",
+  "archived_logs_previous_round": [
+    "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-renderer.r1-165937.log",
+    "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-main.r1-170001.log",
+    "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/forge-package.r1-170205.log"
+  ],
+  "verification": {
+    "exe_exists": true,
+    "phonebeam_exists": true,
+    "exe_mtime_after": "2026-12-18 17:05:00 +08:00",
+    "packaged_renderer_fresh": true,
+    "asar_manager_keepalive_verified": true,
+    "errors": []
+  },
+  "previous_round": {
+    "note": "首轮（17:02）产物事实，留痕对照；已被本轮覆盖。",
+    "exe": {
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+      "repo_path": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+      "bytes": 246588416,
+      "sha256": "a779ff82d3c84943d3f1b467f58d269e3574b3dcc2b76aa36abfe02f85c8d63f",
+      "mtime": "2026-12-18T17:02:05.022+08:00",
+      "mtime_unix": 1797584525
+    },
+    "unpacked_phonebeam": {
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe",
+      "repo_path": "desktop/out/OPS Desktop-win32-x64/resources/app.asar.unpacked/node_modules/phonebeam/npm/bin/phonebeam.exe",
+      "bytes": 2931200,
+      "sha256": "544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2",
+      "mtime": "2026-12-18T17:02:01.234+08:00",
+      "mtime_unix": 1797584521
+    },
+    "build_stages": [
+      {
+        "stage": "renderer",
+        "command": "pnpm build:renderer",
+        "exit_code": 0,
+        "elapsed_sec": 124.33,
+        "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-renderer.log"
+      },
+      {
+        "stage": "main",
+        "command": "pnpm build",
+        "exit_code": 0,
+        "elapsed_sec": 9.63,
+        "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/build-main.log"
+      },
+      {
+        "stage": "package",
+        "command": "pnpm package",
+        "exit_code": 0,
+        "elapsed_sec": 108.41,
+        "log": "docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12/logs/forge-package.log"
+      }
+    ]
+  }
+}

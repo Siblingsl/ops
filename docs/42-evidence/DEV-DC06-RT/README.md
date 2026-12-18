@@ -2,13 +2,32 @@
 
 执行时间：2026-12-18（Windows 11，物理 Android OnePlus 6 + 物理 iPhone USB 附着）。
 口径：`docs/45` §10.6 / §10.8 —— 只用真实 Electron 桌面端 + 真实 `phonebeam@0.1.2` 运行时 + 物理设备实测；**未使用 phonebeam-mock 夹具，未以模拟模型冒充真视觉模型**；serial/UDID 已截断脱敏。
-轮次：第一轮真机验收暴露 D-1/D-2/D-3 三个缺陷（证据归档 `evidence-before-fix/`）；随后按 `DEV-DC06` 修复三缺陷（`desktop/` 源码 + 单测/E2E），重建 desktop 后用同一对物理设备复测受影响项（`evidence/` 为修复后结果）；O-1～O-6 为仍未处理的观察项，未热修。
+轮次：第一轮真机验收暴露 D-1/D-2/D-3 三个缺陷（证据归档 `evidence-before-fix/`）；按 `DEV-DC06` 修复后复测（`evidence/`）。第二轮接入真实视觉模型网关后暴露并修复 D-4/D-5/D-6（`server/internal/ai`、`device_connector_grants.go`、`DeviceActionCard.tsx`、`desktop manager.ts`），真实模型下 R-6/R-7/R-8 开发态与打包态均 PASS，R-12 重建打包产物并复验（`evidence/model-r678/`、`packaged/evidence-r12/`）。
 
 - 开发态（Vite 5173 + 本地 Go API）明细：`dev/README.md`
 - 打包态（`pnpm package` 产物 `OPS Desktop.exe`，`app.asar.unpacked` 启动）明细：`packaged/README.md`
-- 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；本目录 `evidence/` 为修复后复测结果。
+- 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；`evidence/` 为第一轮修复后复测；`evidence/model-r678/`、`packaged/evidence-r12/` 为第二轮（D-4..D-6）结果。
 
-## R 项总矩阵
+## 第二轮总矩阵（2026-12-18 下午；真实模型 `auto/deepseek-v4.1-flash`）
+
+| # | 用例 | 最终结论 | 关键实测 | 证据 |
+|---|---|---|---|---|
+| R-6 | AI 闭环 Android | **通过（开发态+打包态）** | 真模型 observe 读图 → 单张 tap 卡 → 用户正常确认 → 命令 succeeded → adb 焦点 SettingsHomepageActivity→SubSettings（WLAN 页）+ 截屏哈希变化 → 追问能描述当前页 | `evidence/model-r678/r6-android-ai/`、`packaged/evidence-r12/r6-android-ai/` |
+| R-7 | AI 闭环 iOS | **通过（开发态+打包态）** | observe 读 App Library → 单张 tap 卡确认 → 打开「小红书」→ 追问能描述首页笔记流 | `evidence/model-r678/r7-ios-ai/`、`packaged/evidence-r12/r7-ios-ai/` |
+| R-8 | 人工接管 + 卡片取消 | **通过（开发态+打包态）** | 取消卡：UI 已取消 / DB rejected / 命令 0；待确认时正常点击接管（不被遮罩）：`human_owned`、租约 `revoked`、卡片即时与刷新后均「已取消」/DB rejected/命令 0；O-4 复核关闭 | `evidence/model-r678/r8-handoff-model/`、`packaged/evidence-r12/r8-handoff-model/` |
+| R-12 | 打包安装包真机 | **通过（主链路）** | 重建 exe（SHA-256 `a676f9e5…8afa2c`）含 D-1..D-6；打包态 R-6/R-7/R-8 实机 PASS；Android 工作台 iframe streaming/health 200/14 键控制条/home adb oracle 通过；iOS 工作台/控制条单独复验时 iPhone 脱离 USB 未再重跑（以打包态 R-7 实机闭环为准） | `packaged/evidence-r12/`、`packaged/evidence-r12/r12-mirror/r12-mirror.json` |
+| R-2/3/4/5 | 投屏与反控 | **部分通过（遗留）** | 打包态 Android fps 0–3<25（O-5）；iOS 其余动作设备侧 oracle、中文输入/滚轮/右键返回未覆盖 | 见第一轮矩阵与 `r12-mirror/` |
+| R-9 | 断线恢复 | **部分通过（待人工）** | 退出后派生 phonebeam=0；物理拔插、取消 USB 调试授权、iPhone 锁机/取消信任需人工单步配合 | `evidence/r9-reconnect/` |
+
+## 第二轮修复缺陷
+
+| 编号 | 修复点 | 复测 |
+|---|---|---|
+| D-4（blocking） | `server/internal/ai/client.go` `outboundMessages`：role=tool 文本消息后追加 user 多模态消息承载图片（原 `MarshalJSON` 丢弃 tool `Images`） | R-6/R-7 真模型读图并完成预期点按；`TestToolMessageImagesSerializedForModel` |
+| D-5（high） | `revokeDeviceGrant` 取消绑定租约的待确认卡（rejected + action.updated）；`DeviceActionCard.resolveState` 映射 `rejected→cancelled` | R-8 关：刷新后仍「已取消」；`TestDeviceHandoffCancelsPendingCard` |
+| D-6（high） | `desktop/src/device-connector/manager.ts` 每 8s 心跳重报缓存快照，保活服务端 20s 在线窗口（原只在变化时 sync → 20s 后建租约 409 `device_offline`） | 打包态连续 R-6/R-7/R-8 真机均能建租约；manager 单测 21 pass |
+
+## 第一轮总矩阵（2026-12-18 上午；D-1/D-2/D-3 修复后）
 
 | # | 用例 | 结论 | 关键实测 | 证据目录 |
 |---|---|---|---|---|

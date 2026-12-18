@@ -47,7 +47,9 @@ function resolveState(view: DeviceActionCardView, command?: DeviceCommandView): 
   if (EXECUTING_STATES.has(raw)) return 'executing'
   if (raw === 'succeeded') return 'succeeded'
   if (raw === 'failed') return 'failed'
-  if (raw === 'cancelled') return 'cancelled'
+  // agent_action 的终态枚举没有 cancelled：用户取消/人工接管取消待确认卡都落 rejected，
+  // 卡片统一显示「已取消」（服务端 loadDeviceCard 同样把 rejected 投影为 cancelled）。
+  if (raw === 'cancelled' || raw === 'rejected') return 'cancelled'
   if (raw === 'expired') return 'expired'
   if (raw === 'unknown_outcome' || raw === 'timeout') return 'unknown'
   return 'pending'

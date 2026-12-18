@@ -1,0 +1,198 @@
+=== round=2 exit=0 elapsed=108.27s started=2026-12-18 17:46:22 finished=2026-12-18 17:48:10 env:OPS_API_BASE=http://localhost:8080 ===
+
+> ops-desktop@0.1.0 package F:\code\project\OPS\desktop
+> pnpm build:renderer && pnpm build && electron-forge package --arch=x64
+
+
+> ops-desktop@0.1.0 build:renderer F:\code\project\OPS\desktop
+> pnpm --dir ../renderer run build:desktop
+
+
+> ops-desktop-renderer@0.1.0 build:desktop F:\code\project\OPS\renderer
+> tsc -b && vite build --mode desktop
+
+[36mvite v6.4.5 [32mbuilding for desktop...[36m[39m
+transforming...
+Found 3 warnings while optimizing generated CSS:
+
+Issue #1:
+│   box-shadow: 0 0 0 2px var(--color-gamboge-300);
+│ }
+│ ::highlight(ops-lint) {
+┆             ^-- 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?
+┆
+│   text-decoration: wavy underline #ea580c;
+│   text-decoration-thickness: 1.5px;
+
+Issue #2:
+│   text-underline-offset: 3px;
+│ }
+│ ::highlight(ops-lint-memory) {
+┆             ^-- 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?
+┆
+│   text-decoration: wavy underline #0284c7;
+│   text-decoration-thickness: 1.5px;
+
+Issue #3:
+│   text-underline-offset: 3px;
+│ }
+│ ::highlight(ops-pending) {
+┆             ^-- 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?
+┆
+│   background-color: #fde8e1;
+│   color: #9a3412;
+
+[32m✓[39m 2098 modules transformed.
+rendering chunks...
+[plugin vite:reporter] 
+(!) F:/code/project/OPS/renderer/lib/api.ts is dynamically imported by F:/code/project/OPS/renderer/pages/settings/Security.tsx but also statically imported by F:/code/project/OPS/renderer/App.tsx, F:/code/project/OPS/renderer/components/account-forms.tsx, F:/code/project/OPS/renderer/components/backfill.tsx, F:/code/project/OPS/renderer/components/capability-gap-list.tsx, F:/code/project/OPS/renderer/components/command-palette.tsx, F:/code/project/OPS/renderer/components/conversion-link-card.tsx, F:/code/project/OPS/renderer/components/create-work-panel.tsx, F:/code/project/OPS/renderer/components/demo-onboarding.tsx, F:/code/project/OPS/renderer/components/derive.tsx, F:/code/project/OPS/renderer/components/error-boundary.tsx, F:/code/project/OPS/renderer/components/first-value-guide.tsx, F:/code/project/OPS/renderer/components/health-ring.tsx, F:/code/project/OPS/renderer/components/inbox-panel.tsx, F:/code/project/OPS/renderer/components/notifications.tsx, F:/code/project/OPS/renderer/components/platform-connection.tsx, F:/code/project/OPS/renderer/components/platform-sync-details.tsx, F:/code/project/OPS/renderer/components/publish-manifest.tsx, F:/code/project/OPS/renderer/components/publish-state.tsx, F:/code/project/OPS/renderer/components/publish-task-board.tsx, F:/code/project/OPS/renderer/components/quick-collect.tsx, F:/code/project/OPS/renderer/components/refs.tsx, F:/code/project/OPS/renderer/components/skill-receipt.tsx, F:/code/project/OPS/renderer/components/star-button.tsx, F:/code/project/OPS/renderer/components/ui.tsx, F:/code/project/OPS/renderer/components/wechat-drafts.tsx, F:/code/project/OPS/renderer/components/xhs-cards.tsx, F:/code/project/OPS/renderer/components/xhs-manual-fallback.tsx, F:/code/project/OPS/renderer/layout/Shell.tsx, F:/code/project/OPS/renderer/layout/WorkspaceAccountTree.tsx, F:/code/project/OPS/renderer/layout/session-expiry-banner.tsx, F:/code/project/OPS/renderer/layout/today-usage.tsx, F:/code/project/OPS/renderer/lib/agent-telemetry-client.ts, F:/code/project/OPS/renderer/lib/agent.ts, F:/code/project/OPS/renderer/lib/computer-api.ts, F:/code/project/OPS/renderer/lib/desktop-capabilities.ts, F:/code/project/OPS/renderer/lib/device-api.ts, F:/code/project/OPS/renderer/lib/session.tsx, F:/code/project/OPS/renderer/lib/v3.ts, F:/code/project/OPS/renderer/lib/wechat-html.ts, F:/code/project/OPS/renderer/main.tsx, F:/code/project/OPS/renderer/pages/Agent.tsx, F:/code/project/OPS/renderer/pages/Calendar.tsx, F:/code/project/OPS/renderer/pages/Dashboard.tsx, F:/code/project/OPS/renderer/pages/Images.tsx, F:/code/project/OPS/renderer/pages/Login.tsx, F:/code/project/OPS/renderer/pages/Materials.tsx, F:/code/project/OPS/renderer/pages/Ops.tsx, F:/code/project/OPS/renderer/pages/Profile.tsx, F:/code/project/OPS/renderer/pages/ProfileSkills.tsx, F:/code/project/OPS/renderer/pages/PublicPreview.tsx, F:/code/project/OPS/renderer/pages/Register.tsx, F:/code/project/OPS/renderer/pages/Review.tsx, F:/code/project/OPS/renderer/pages/Search.tsx, F:/code/project/OPS/renderer/pages/Setup.tsx, F:/code/project/OPS/renderer/pages/Share.tsx, F:/code/project/OPS/renderer/pages/Topics.tsx, F:/code/project/OPS/renderer/pages/Works.tsx, F:/code/project/OPS/renderer/pages/account-analysis-tab.tsx, F:/code/project/OPS/renderer/pages/agent/ActionCards.tsx, F:/code/project/OPS/renderer/pages/agent/AgentMessageStream.tsx, F:/code/project/OPS/renderer/pages/agent/ArtifactPanel.tsx, F:/code/project/OPS/renderer/pages/agent/BrowserControlBar.tsx, F:/code/project/OPS/renderer/pages/agent/BrowserStatusBlock.tsx, F:/code/project/OPS/renderer/pages/agent/BrowserTabAuthorizeDialog.tsx, F:/code/project/OPS/renderer/pages/agent/CapabilityList.tsx, F:/code/project/OPS/renderer/pages/agent/ComposerCandidates.tsx, F:/code/project/OPS/renderer/pages/agent/ComputerControlBar.tsx, F:/code/project/OPS/renderer/pages/agent/ComputerWindowPicker.tsx, F:/code/project/OPS/renderer/pages/agent/ContextPickers.tsx, F:/code/project/OPS/renderer/pages/agent/ConversationList.tsx, F:/code/project/OPS/renderer/pages/agent/DelegationPanel.tsx, F:/code/project/OPS/renderer/pages/agent/GoalPanel.tsx, F:/code/project/OPS/renderer/pages/agent/InBrowsePanel.tsx, F:/code/project/OPS/renderer/pages/agent/MemoryOverrideSwitch.tsx, F:/code/project/OPS/renderer/pages/agent/MemoryUsagePanel.tsx, F:/code/project/OPS/renderer/pages/agent/OperationDirectoryDrawer.tsx, F:/code/project/OPS/renderer/pages/agent/RealtimeVoiceBar.tsx, F:/code/project/OPS/renderer/pages/agent/RoutinePanel.tsx, F:/code/project/OPS/renderer/pages/agent/SourcePanel.tsx, F:/code/project/OPS/renderer/pages/agent/TodayOpsPanel.tsx, F:/code/project/OPS/renderer/pages/agent/VoiceBar.tsx, F:/code/project/OPS/renderer/pages/agent/Workbench.tsx, F:/code/project/OPS/renderer/pages/agent/useAgentRun.ts, F:/code/project/OPS/renderer/pages/agent/useAttachmentQueue.ts, F:/code/project/OPS/renderer/pages/agent/useConversationList.ts, F:/code/project/OPS/renderer/pages/agent/workflow-dialog.tsx, F:/code/project/OPS/renderer/pages/benchmark-tab.tsx, F:/code/project/OPS/renderer/pages/comment-inbox-tab.tsx, F:/code/project/OPS/renderer/pages/ops/Daily.tsx, F:/code/project/OPS/renderer/pages/ops/DailyStats.tsx, F:/code/project/OPS/renderer/pages/ops/Hot.tsx, F:/code/project/OPS/renderer/pages/ops/References.tsx, F:/code/project/OPS/renderer/pages/ops/Trends.tsx, F:/code/project/OPS/renderer/pages/platform-works.tsx, F:/code/project/OPS/renderer/pages/profile-check-tab.tsx, F:/code/project/OPS/renderer/pages/review-cx21.tsx, F:/code/project/OPS/renderer/pages/review-followers.tsx, F:/code/project/OPS/renderer/pages/review-insights.tsx, F:/code/project/OPS/renderer/pages/review-peer.tsx, F:/code/project/OPS/renderer/pages/review-screenshots.tsx, F:/code/project/OPS/renderer/pages/settings/Accounts.tsx, F:/code/project/OPS/renderer/pages/settings/Admin.tsx, F:/code/project/OPS/renderer/pages/settings/Agent.tsx, F:/code/project/OPS/renderer/pages/settings/Crawl.tsx, F:/code/project/OPS/renderer/pages/settings/Daily.tsx, F:/code/project/OPS/renderer/pages/settings/DesktopPanels.tsx, F:/code/project/OPS/renderer/pages/settings/DesktopPolicy.tsx, F:/code/project/OPS/renderer/pages/settings/Export.tsx, F:/code/project/OPS/renderer/pages/settings/Feishu.tsx, F:/code/project/OPS/renderer/pages/settings/JobRuns.tsx, F:/code/project/OPS/renderer/pages/settings/Logs.tsx, F:/code/project/OPS/renderer/pages/settings/Members.tsx, F:/code/project/OPS/renderer/pages/settings/Models.tsx, F:/code/project/OPS/renderer/pages/settings/ParserDiagnostics.tsx, F:/code/project/OPS/renderer/pages/settings/PersonalMemory.tsx, F:/code/project/OPS/renderer/pages/settings/Plugins.tsx, F:/code/project/OPS/renderer/pages/settings/Preferences.tsx, F:/code/project/OPS/renderer/pages/settings/Prompts.tsx, F:/code/project/OPS/renderer/pages/settings/Quality.tsx, F:/code/project/OPS/renderer/pages/settings/Security.tsx, F:/code/project/OPS/renderer/pages/settings/SkillEditor.tsx, F:/code/project/OPS/renderer/pages/settings/Skills.tsx, F:/code/project/OPS/renderer/pages/settings/Trash.tsx, F:/code/project/OPS/renderer/pages/settings/Usage.tsx, F:/code/project/OPS/renderer/pages/settings/Words.tsx, F:/code/project/OPS/renderer/pages/standards-tab.tsx, F:/code/project/OPS/renderer/pages/topic-diagnosis.tsx, F:/code/project/OPS/renderer/pages/topic-score.tsx, F:/code/project/OPS/renderer/pages/visual-dna-tab.tsx, F:/code/project/OPS/renderer/pages/work-import-dialog.tsx, F:/code/project/OPS/renderer/pages/work/BuildPanel.tsx, F:/code/project/OPS/renderer/pages/work/CardEditor.tsx, F:/code/project/OPS/renderer/pages/work/CardsBuildPanel.tsx, F:/code/project/OPS/renderer/pages/work/Check.tsx, F:/code/project/OPS/renderer/pages/work/CheckReport.tsx, F:/code/project/OPS/renderer/pages/work/ComicEditor.tsx, F:/code/project/OPS/renderer/pages/work/Compare.tsx, F:/code/project/OPS/renderer/pages/work/CoverBuildPanel.tsx, F:/code/project/OPS/renderer/pages/work/Editor.tsx, F:/code/project/OPS/renderer/pages/work/ManualVisualCards.tsx, F:/code/project/OPS/renderer/pages/work/Pack.tsx, F:/code/project/OPS/renderer/pages/work/Preview.tsx, F:/code/project/OPS/renderer/pages/work/Push.tsx, F:/code/project/OPS/renderer/pages/work/ToutiaoPack.tsx, F:/code/project/OPS/renderer/pages/work/VisualPlanPanel.tsx, F:/code/project/OPS/renderer/pages/work/WorkLayout.tsx, F:/code/project/OPS/renderer/pages/work/cx-visual-cards-render.ts, F:/code/project/OPS/renderer/pages/work/editor-images.tsx, F:/code/project/OPS/renderer/pages/work/editor-outline.tsx, F:/code/project/OPS/renderer/pages/work/editor-sidebar.tsx, F:/code/project/OPS/renderer/pages/work/editor-title.tsx, F:/code/project/OPS/renderer/pages/work/editor-tools.tsx, F:/code/project/OPS/renderer/pages/work/panel-review.tsx, F:/code/project/OPS/renderer/pages/work/section-block.tsx, F:/code/project/OPS/renderer/pages/work/section-save-dialogs.tsx, F:/code/project/OPS/renderer/pages/work/use-section-save.ts, F:/code/project/OPS/renderer/pages/work/use-viewpoint-field.ts, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) F:/code/project/OPS/renderer/components/dialog.tsx is dynamically imported by F:/code/project/OPS/renderer/main.tsx but also statically imported by F:/code/project/OPS/renderer/components/command-palette.tsx, F:/code/project/OPS/renderer/components/cover-crop.tsx, F:/code/project/OPS/renderer/components/create-work-panel.tsx, F:/code/project/OPS/renderer/components/demo-onboarding.tsx, F:/code/project/OPS/renderer/components/derive.tsx, F:/code/project/OPS/renderer/components/desktop-update-dialog.tsx, F:/code/project/OPS/renderer/components/hot-fallback-dialog.tsx, F:/code/project/OPS/renderer/components/inbox-panel.tsx, F:/code/project/OPS/renderer/components/platform-sync-details.tsx, F:/code/project/OPS/renderer/components/quick-collect.tsx, F:/code/project/OPS/renderer/components/wechat-drafts.tsx, F:/code/project/OPS/renderer/components/xhs-cards.tsx, F:/code/project/OPS/renderer/layout/AccountCreateHost.tsx, F:/code/project/OPS/renderer/layout/DesktopSettingsHost.tsx, F:/code/project/OPS/renderer/layout/WorkspaceAccountTree.tsx, F:/code/project/OPS/renderer/layout/session-expiry-banner.tsx, F:/code/project/OPS/renderer/pages/Agent.tsx, F:/code/project/OPS/renderer/pages/Calendar.tsx, F:/code/project/OPS/renderer/pages/Images.tsx, F:/code/project/OPS/renderer/pages/Materials.tsx, F:/code/project/OPS/renderer/pages/Ops.tsx, F:/code/project/OPS/renderer/pages/Profile.tsx, F:/code/project/OPS/renderer/pages/Review.tsx, F:/code/project/OPS/renderer/pages/Topics.tsx, F:/code/project/OPS/renderer/pages/Works.tsx, F:/code/project/OPS/renderer/pages/agent/ActionCards.tsx, F:/code/project/OPS/renderer/pages/agent/AgentDialogs.tsx, F:/code/project/OPS/renderer/pages/agent/BrowserTabAuthorizeDialog.tsx, F:/code/project/OPS/renderer/pages/agent/ComputerWindowPicker.tsx, F:/code/project/OPS/renderer/pages/agent/ContextPickers.tsx, F:/code/project/OPS/renderer/pages/agent/ConversationList.tsx, F:/code/project/OPS/renderer/pages/agent/OperationDirectoryDrawer.tsx, F:/code/project/OPS/renderer/pages/agent/RoutinePanel.tsx, F:/code/project/OPS/renderer/pages/agent/useConversationList.ts, F:/code/project/OPS/renderer/pages/agent/workflow-dialog.tsx, F:/code/project/OPS/renderer/pages/platform-works.tsx, F:/code/project/OPS/renderer/pages/review-insights.tsx, F:/code/project/OPS/renderer/pages/review-screenshots.tsx, F:/code/project/OPS/renderer/pages/settings/Accounts.tsx, F:/code/project/OPS/renderer/pages/settings/Admin.tsx, F:/code/project/OPS/renderer/pages/settings/Agent.tsx, F:/code/project/OPS/renderer/pages/settings/Feishu.tsx, F:/code/project/OPS/renderer/pages/settings/Logs.tsx, F:/code/project/OPS/renderer/pages/settings/Members.tsx, F:/code/project/OPS/renderer/pages/settings/Models.tsx, F:/code/project/OPS/renderer/pages/settings/Preferences.tsx, F:/code/project/OPS/renderer/pages/settings/Quality.tsx, F:/code/project/OPS/renderer/pages/settings/SkillEditor.tsx, F:/code/project/OPS/renderer/pages/settings/Skills.tsx, F:/code/project/OPS/renderer/pages/settings/Trash.tsx, F:/code/project/OPS/renderer/pages/settings/use-skill-draft-guard.ts, F:/code/project/OPS/renderer/pages/work-import-dialog.tsx, F:/code/project/OPS/renderer/pages/work/CardEditor.tsx, F:/code/project/OPS/renderer/pages/work/Check.tsx, F:/code/project/OPS/renderer/pages/work/ComicEditor.tsx, F:/code/project/OPS/renderer/pages/work/Compare.tsx, F:/code/project/OPS/renderer/pages/work/Editor.tsx, F:/code/project/OPS/renderer/pages/work/FormOrchestration.tsx, F:/code/project/OPS/renderer/pages/work/Push.tsx, F:/code/project/OPS/renderer/pages/work/ToutiaoPack.tsx, F:/code/project/OPS/renderer/pages/work/WorkLayout.tsx, F:/code/project/OPS/renderer/pages/work/editor-images.tsx, F:/code/project/OPS/renderer/pages/work/editor-outline.tsx, F:/code/project/OPS/renderer/pages/work/editor-sidebar.tsx, F:/code/project/OPS/renderer/pages/work/editor-tools.tsx, F:/code/project/OPS/renderer/pages/work/section-block.tsx, F:/code/project/OPS/renderer/pages/work/section-save-dialogs.tsx, dynamic import will not move module into another chunk.
+
+[plugin vite:reporter] 
+(!) F:/code/project/OPS/renderer/pages/settings/DesktopPolicy.tsx is dynamically imported by F:/code/project/OPS/renderer/App.tsx but also statically imported by F:/code/project/OPS/renderer/layout/DesktopSettingsContent.tsx, dynamic import will not move module into another chunk.
+
+computing gzip size...
+[2m../desktop/renderer/[22m[32mindex.html                                  [39m[1m[2m  2.59 kB[22m[1m[22m[2m │ gzip:   1.43 kB[22m
+[2m../desktop/renderer/[22m[35massets/Review-BUX6oAYb.css                  [39m[1m[2m  1.74 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2m../desktop/renderer/[22m[35massets/Images-CEPduYOp.css                  [39m[1m[2m  2.46 kB[22m[1m[22m[2m │ gzip:   0.59 kB[22m
+[2m../desktop/renderer/[22m[35massets/Topics-DGzSmVzC.css                  [39m[1m[2m  2.56 kB[22m[1m[22m[2m │ gzip:   0.42 kB[22m
+[2m../desktop/renderer/[22m[35massets/Materials-MxYIdf6O.css               [39m[1m[2m  6.64 kB[22m[1m[22m[2m │ gzip:   1.25 kB[22m
+[2m../desktop/renderer/[22m[35massets/LocalDevices-gl6CrBVX.css            [39m[1m[2m  8.29 kB[22m[1m[22m[2m │ gzip:   1.69 kB[22m
+[2m../desktop/renderer/[22m[35massets/Ops-DPzJ6NNf.css                     [39m[1m[2m  9.81 kB[22m[1m[22m[2m │ gzip:   1.42 kB[22m
+[2m../desktop/renderer/[22m[35massets/DeviceControlBar-BtPUMFVM.css        [39m[1m[2m 10.22 kB[22m[1m[22m[2m │ gzip:   2.01 kB[22m
+[2m../desktop/renderer/[22m[35massets/Works-pcg8sGjh.css                   [39m[1m[2m 11.62 kB[22m[1m[22m[2m │ gzip:   1.65 kB[22m
+[2m../desktop/renderer/[22m[35massets/Agent-CnOkZtLM.css                   [39m[1m[2m 13.75 kB[22m[1m[22m[2m │ gzip:   2.41 kB[22m
+[2m../desktop/renderer/[22m[35massets/Calendar-uDtLfVkq.css                [39m[1m[2m 20.15 kB[22m[1m[22m[2m │ gzip:   2.75 kB[22m
+[2m../desktop/renderer/[22m[35massets/index-BouZ3x4D.css                   [39m[1m[2m398.05 kB[22m[1m[22m[2m │ gzip:  58.79 kB[22m
+[2m../desktop/renderer/[22m[36massets/custom-theme-state-DAdgAstA.js       [39m[1m[2m  0.07 kB[22m[1m[22m[2m │ gzip:   0.08 kB[22m
+[2m../desktop/renderer/[22m[36massets/page-poll-5wYSnIYH.js                [39m[1m[2m  0.14 kB[22m[1m[22m[2m │ gzip:   0.13 kB[22m
+[2m../desktop/renderer/[22m[36massets/page-status-MegGoqYw.js              [39m[1m[2m  0.15 kB[22m[1m[22m[2m │ gzip:   0.14 kB[22m
+[2m../desktop/renderer/[22m[36massets/agent-Dt9ahSBC.js                    [39m[1m[2m  0.21 kB[22m[1m[22m[2m │ gzip:   0.18 kB[22m
+[2m../desktop/renderer/[22m[36massets/visibility-CWR53yB6.js               [39m[1m[2m  0.29 kB[22m[1m[22m[2m │ gzip:   0.21 kB[22m
+[2m../desktop/renderer/[22m[36massets/back-to-settings-DvvsUP6U.js         [39m[1m[2m  0.37 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2m../desktop/renderer/[22m[36massets/desktop-capabilities-Enzs6oYd.js     [39m[1m[2m  0.53 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2m../desktop/renderer/[22m[36massets/undo-CYy5lIyn.js                     [39m[1m[2m  0.58 kB[22m[1m[22m[2m │ gzip:   0.45 kB[22m
+[2m../desktop/renderer/[22m[36massets/Capabilities-DjwqJKIL.js             [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.62 kB[22m
+[2m../desktop/renderer/[22m[36massets/wechat-html-lQ1iNtAs.js              [39m[1m[2m  0.93 kB[22m[1m[22m[2m │ gzip:   0.58 kB[22m
+[2m../desktop/renderer/[22m[36massets/star-button-CTwMTbAX.js              [39m[1m[2m  1.04 kB[22m[1m[22m[2m │ gzip:   0.68 kB[22m
+[2m../desktop/renderer/[22m[36massets/work-save-BtxLKbpl.js                [39m[1m[2m  1.05 kB[22m[1m[22m[2m │ gzip:   0.55 kB[22m
+[2m../desktop/renderer/[22m[36massets/skills-BMND42ZS.js                   [39m[1m[2m  1.69 kB[22m[1m[22m[2m │ gzip:   0.95 kB[22m
+[2m../desktop/renderer/[22m[36massets/ai-error-Fl9lFgw0.js                 [39m[1m[2m  1.84 kB[22m[1m[22m[2m │ gzip:   1.14 kB[22m
+[2m../desktop/renderer/[22m[36massets/hot-fallback-dialog-ypG5-EkP.js      [39m[1m[2m  1.86 kB[22m[1m[22m[2m │ gzip:   1.15 kB[22m
+[2m../desktop/renderer/[22m[36massets/Register-DPprY0_J.js                 [39m[1m[2m  1.89 kB[22m[1m[22m[2m │ gzip:   1.01 kB[22m
+[2m../desktop/renderer/[22m[36massets/desktop-update-dialog-BrEtgRxZ.js    [39m[1m[2m  2.72 kB[22m[1m[22m[2m │ gzip:   1.31 kB[22m
+[2m../desktop/renderer/[22m[36massets/Daily-BfpZTaxM.js                    [39m[1m[2m  3.13 kB[22m[1m[22m[2m │ gzip:   1.56 kB[22m
+[2m../desktop/renderer/[22m[36massets/Setup-Caks9IBM.js                    [39m[1m[2m  3.18 kB[22m[1m[22m[2m │ gzip:   1.59 kB[22m
+[2m../desktop/renderer/[22m[36massets/derive-Bo_Ilzgz.js                   [39m[1m[2m  3.26 kB[22m[1m[22m[2m │ gzip:   1.84 kB[22m
+[2m../desktop/renderer/[22m[36massets/DailyStats-B2Jytvcc.js               [39m[1m[2m  3.33 kB[22m[1m[22m[2m │ gzip:   1.73 kB[22m
+[2m../desktop/renderer/[22m[36massets/v3-N4lvKPx4.js                       [39m[1m[2m  3.53 kB[22m[1m[22m[2m │ gzip:   1.88 kB[22m
+[2m../desktop/renderer/[22m[36massets/format-picker-DzVzof2S.js            [39m[1m[2m  4.03 kB[22m[1m[22m[2m │ gzip:   2.00 kB[22m
+[2m../desktop/renderer/[22m[36massets/CheckReport-BzeRYgm2.js              [39m[1m[2m  4.19 kB[22m[1m[22m[2m │ gzip:   1.89 kB[22m
+[2m../desktop/renderer/[22m[36massets/Share-BsmIGuXl.js                    [39m[1m[2m  4.26 kB[22m[1m[22m[2m │ gzip:   2.02 kB[22m
+[2m../desktop/renderer/[22m[36massets/notification-panel-CLjSNFIs.js       [39m[1m[2m  4.31 kB[22m[1m[22m[2m │ gzip:   1.92 kB[22m
+[2m../desktop/renderer/[22m[36massets/desktop-platform-intent--OEV-_Wc.js  [39m[1m[2m  4.38 kB[22m[1m[22m[2m │ gzip:   2.11 kB[22m
+[2m../desktop/renderer/[22m[36massets/CapabilityList-CgBO_Mhy.js           [39m[1m[2m  4.65 kB[22m[1m[22m[2m │ gzip:   1.79 kB[22m
+[2m../desktop/renderer/[22m[36massets/Words-jhTBWYHQ.js                    [39m[1m[2m  4.83 kB[22m[1m[22m[2m │ gzip:   2.22 kB[22m
+[2m../desktop/renderer/[22m[36massets/PublicPreview-Dcq4sz0T.js            [39m[1m[2m  5.17 kB[22m[1m[22m[2m │ gzip:   2.21 kB[22m
+[2m../desktop/renderer/[22m[36massets/device-bridge-Lv5huxuJ.js            [39m[1m[2m  5.65 kB[22m[1m[22m[2m │ gzip:   2.43 kB[22m
+[2m../desktop/renderer/[22m[36massets/WorkOverview-Bf2Fdprq.js             [39m[1m[2m  5.96 kB[22m[1m[22m[2m │ gzip:   2.23 kB[22m
+[2m../desktop/renderer/[22m[36massets/ParserDiagnostics-BGoaXJZT.js        [39m[1m[2m  6.10 kB[22m[1m[22m[2m │ gzip:   2.35 kB[22m
+[2m../desktop/renderer/[22m[36massets/Export-Bf2ykMgZ.js                   [39m[1m[2m  6.11 kB[22m[1m[22m[2m │ gzip:   2.42 kB[22m
+[2m../desktop/renderer/[22m[36massets/conversion-link-card-Cyjt8UNF.js     [39m[1m[2m  6.33 kB[22m[1m[22m[2m │ gzip:   2.49 kB[22m
+[2m../desktop/renderer/[22m[36massets/PersonalMemory-CWB3vJr8.js           [39m[1m[2m  6.50 kB[22m[1m[22m[2m │ gzip:   2.45 kB[22m
+[2m../desktop/renderer/[22m[36massets/DataTools-CcWqrwbK.js                [39m[1m[2m  6.56 kB[22m[1m[22m[2m │ gzip:   2.59 kB[22m
+[2m../desktop/renderer/[22m[36massets/create-work-panel-Car9_oGT.js        [39m[1m[2m  6.63 kB[22m[1m[22m[2m │ gzip:   3.04 kB[22m
+[2m../desktop/renderer/[22m[36massets/quick-collect-DDUzg5qD.js            [39m[1m[2m  6.77 kB[22m[1m[22m[2m │ gzip:   3.24 kB[22m
+[2m../desktop/renderer/[22m[36massets/xhs-cards-Pna_XTqw.js                [39m[1m[2m  6.85 kB[22m[1m[22m[2m │ gzip:   3.28 kB[22m
+[2m../desktop/renderer/[22m[36massets/Trash-D3qfGqlg.js                    [39m[1m[2m  7.26 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+[2m../desktop/renderer/[22m[36massets/xhs-manual-fallback-Bakkb-4R.js      [39m[1m[2m  7.41 kB[22m[1m[22m[2m │ gzip:   3.48 kB[22m
+[2m../desktop/renderer/[22m[36massets/refs-DG5Qx-up.js                     [39m[1m[2m  7.65 kB[22m[1m[22m[2m │ gzip:   3.23 kB[22m
+[2m../desktop/renderer/[22m[36massets/JobRuns-LwBCzHiH.js                  [39m[1m[2m  8.13 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+[2m../desktop/renderer/[22m[36massets/inbox-panel-ZXlHw_wl.js              [39m[1m[2m  8.16 kB[22m[1m[22m[2m │ gzip:   3.62 kB[22m
+[2m../desktop/renderer/[22m[36massets/Search-CIiJhfPJ.js                   [39m[1m[2m  8.81 kB[22m[1m[22m[2m │ gzip:   3.71 kB[22m
+[2m../desktop/renderer/[22m[36massets/Images-DK2vVgnA.js                   [39m[1m[2m  9.66 kB[22m[1m[22m[2m │ gzip:   4.13 kB[22m
+[2m../desktop/renderer/[22m[36massets/Prompts-DVcXCCy9.js                  [39m[1m[2m 10.01 kB[22m[1m[22m[2m │ gzip:   3.90 kB[22m
+[2m../desktop/renderer/[22m[36massets/Logs-CCBTgCX4.js                     [39m[1m[2m 10.38 kB[22m[1m[22m[2m │ gzip:   3.88 kB[22m
+[2m../desktop/renderer/[22m[36massets/Members-BVR_H7na.js                  [39m[1m[2m 10.97 kB[22m[1m[22m[2m │ gzip:   3.93 kB[22m
+[2m../desktop/renderer/[22m[36massets/account-forms-C6DcHffC.js            [39m[1m[2m 11.30 kB[22m[1m[22m[2m │ gzip:   4.42 kB[22m
+[2m../desktop/renderer/[22m[36massets/Agent-DBqjuh0K.js                    [39m[1m[2m 11.34 kB[22m[1m[22m[2m │ gzip:   4.23 kB[22m
+[2m../desktop/renderer/[22m[36massets/Devices-DBx29tcw.js                  [39m[1m[2m 11.64 kB[22m[1m[22m[2m │ gzip:   4.18 kB[22m
+[2m../desktop/renderer/[22m[36massets/Preview-Fq-flV8D.js                  [39m[1m[2m 11.92 kB[22m[1m[22m[2m │ gzip:   4.79 kB[22m
+[2m../desktop/renderer/[22m[36massets/DeviceControlBar-CdoB28Ni.js         [39m[1m[2m 12.36 kB[22m[1m[22m[2m │ gzip:   4.98 kB[22m
+[2m../desktop/renderer/[22m[36massets/render-DkMKNrhm.js                   [39m[1m[2m 12.56 kB[22m[1m[22m[2m │ gzip:   4.45 kB[22m
+[2m../desktop/renderer/[22m[36massets/Usage-lI41yK82.js                    [39m[1m[2m 12.92 kB[22m[1m[22m[2m │ gzip:   3.51 kB[22m
+[2m../desktop/renderer/[22m[36massets/agent-ui-BGdoEKUO.js                 [39m[1m[2m 13.66 kB[22m[1m[22m[2m │ gzip:   5.80 kB[22m
+[2m../desktop/renderer/[22m[36massets/Feishu-CSDR-S2F.js                   [39m[1m[2m 14.30 kB[22m[1m[22m[2m │ gzip:   4.64 kB[22m
+[2m../desktop/renderer/[22m[36massets/Preferences-n4zX1THf.js              [39m[1m[2m 14.76 kB[22m[1m[22m[2m │ gzip:   5.96 kB[22m
+[2m../desktop/renderer/[22m[36massets/command-palette-BGWIwy9h.js          [39m[1m[2m 14.95 kB[22m[1m[22m[2m │ gzip:   6.12 kB[22m
+[2m../desktop/renderer/[22m[36massets/Security-6YF6HWlT.js                 [39m[1m[2m 15.37 kB[22m[1m[22m[2m │ gzip:   5.70 kB[22m
+[2m../desktop/renderer/[22m[36massets/index-DfXK8Znn.js                    [39m[1m[2m 16.69 kB[22m[1m[22m[2m │ gzip:   6.28 kB[22m
+[2m../desktop/renderer/[22m[36massets/use-section-save-B1c_ixr5.js         [39m[1m[2m 17.42 kB[22m[1m[22m[2m │ gzip:   6.55 kB[22m
+[2m../desktop/renderer/[22m[36massets/LocalDevices-DgIQGT4z.js             [39m[1m[2m 18.36 kB[22m[1m[22m[2m │ gzip:   5.90 kB[22m
+[2m../desktop/renderer/[22m[36massets/Quality-kLghLQ4W.js                  [39m[1m[2m 20.23 kB[22m[1m[22m[2m │ gzip:   6.95 kB[22m
+[2m../desktop/renderer/[22m[36massets/Login-xaOUGW-v.js                    [39m[1m[2m 20.23 kB[22m[1m[22m[2m │ gzip:   5.94 kB[22m
+[2m../desktop/renderer/[22m[36massets/Calendar-BTv2Evtj.js                 [39m[1m[2m 21.01 kB[22m[1m[22m[2m │ gzip:   6.60 kB[22m
+[2m../desktop/renderer/[22m[36massets/publish-state-jjW737di.js            [39m[1m[2m 21.53 kB[22m[1m[22m[2m │ gzip:   7.60 kB[22m
+[2m../desktop/renderer/[22m[36massets/Hot-gWbfkb-Q.js                      [39m[1m[2m 22.52 kB[22m[1m[22m[2m │ gzip:   8.75 kB[22m
+[2m../desktop/renderer/[22m[36massets/Compare-BsrD20c6.js                  [39m[1m[2m 24.14 kB[22m[1m[22m[2m │ gzip:   8.40 kB[22m
+[2m../desktop/renderer/[22m[36massets/Plugins-C-I2z-ul.js                  [39m[1m[2m 24.19 kB[22m[1m[22m[2m │ gzip:   6.56 kB[22m
+[2m../desktop/renderer/[22m[36massets/cover-crop-lf-Abbpj.js               [39m[1m[2m 29.48 kB[22m[1m[22m[2m │ gzip:   9.34 kB[22m
+[2m../desktop/renderer/[22m[36massets/Materials-CQWDIPX5.js                [39m[1m[2m 31.70 kB[22m[1m[22m[2m │ gzip:  10.34 kB[22m
+[2m../desktop/renderer/[22m[36massets/Skills-BXtvt_8K.js                   [39m[1m[2m 32.90 kB[22m[1m[22m[2m │ gzip:  11.40 kB[22m
+[2m../desktop/renderer/[22m[36massets/Crawl-CqpBnKtj.js                    [39m[1m[2m 33.71 kB[22m[1m[22m[2m │ gzip:  10.89 kB[22m
+[2m../desktop/renderer/[22m[36massets/marked.esm-uaHpQHnZ.js               [39m[1m[2m 36.25 kB[22m[1m[22m[2m │ gzip:  11.31 kB[22m
+[2m../desktop/renderer/[22m[36massets/Check-DkFm7qfB.js                    [39m[1m[2m 36.54 kB[22m[1m[22m[2m │ gzip:  12.47 kB[22m
+[2m../desktop/renderer/[22m[36massets/Admin-CJDhA8xs.js                    [39m[1m[2m 40.62 kB[22m[1m[22m[2m │ gzip:  12.34 kB[22m
+[2m../desktop/renderer/[22m[36massets/vendor-query-Dsi6RsTl.js             [39m[1m[2m 41.90 kB[22m[1m[22m[2m │ gzip:  12.37 kB[22m
+[2m../desktop/renderer/[22m[36massets/Ops-BsEPCF4u.js                      [39m[1m[2m 42.53 kB[22m[1m[22m[2m │ gzip:  14.05 kB[22m
+[2m../desktop/renderer/[22m[36massets/Models-DTv7ZJ0q.js                   [39m[1m[2m 44.87 kB[22m[1m[22m[2m │ gzip:  14.03 kB[22m
+[2m../desktop/renderer/[22m[36massets/Works-C-P-XTyr.js                    [39m[1m[2m 48.66 kB[22m[1m[22m[2m │ gzip:  15.17 kB[22m
+[2m../desktop/renderer/[22m[36massets/Push-kPp8q4Pd.js                     [39m[1m[2m 50.15 kB[22m[1m[22m[2m │ gzip:  12.76 kB[22m
+[2m../desktop/renderer/[22m[36massets/Topics-BS_n0F2N.js                   [39m[1m[2m 56.85 kB[22m[1m[22m[2m │ gzip:  16.71 kB[22m
+[2m../desktop/renderer/[22m[36massets/Shell-BQFYo6R_.js                    [39m[1m[2m 61.02 kB[22m[1m[22m[2m │ gzip:  17.94 kB[22m
+[2m../desktop/renderer/[22m[36massets/Dashboard-DdF-kNzs.js                [39m[1m[2m 65.31 kB[22m[1m[22m[2m │ gzip:  16.07 kB[22m
+[2m../desktop/renderer/[22m[36massets/lucide-react-B5KN68NJ.js             [39m[1m[2m 76.26 kB[22m[1m[22m[2m │ gzip:  13.61 kB[22m
+[2m../desktop/renderer/[22m[36massets/Accounts-BDWmJIBp.js                 [39m[1m[2m 76.52 kB[22m[1m[22m[2m │ gzip:  22.38 kB[22m
+[2m../desktop/renderer/[22m[36massets/Pack-CdBeIs5r.js                     [39m[1m[2m 78.68 kB[22m[1m[22m[2m │ gzip:  16.93 kB[22m
+[2m../desktop/renderer/[22m[36massets/WorkLayout-DHC9ATzP.js               [39m[1m[2m 88.42 kB[22m[1m[22m[2m │ gzip:  26.06 kB[22m
+[2m../desktop/renderer/[22m[36massets/Review-DO1iqPV3.js                   [39m[1m[2m123.46 kB[22m[1m[22m[2m │ gzip:  36.49 kB[22m
+[2m../desktop/renderer/[22m[36massets/Profile-KnJlH7oo.js                  [39m[1m[2m163.55 kB[22m[1m[22m[2m │ gzip:  45.01 kB[22m
+[2m../desktop/renderer/[22m[36massets/vendor-react-DGPANtGV.js             [39m[1m[2m176.23 kB[22m[1m[22m[2m │ gzip:  55.26 kB[22m
+[2m../desktop/renderer/[22m[36massets/index-E2OIDODG.js                    [39m[1m[2m212.66 kB[22m[1m[22m[2m │ gzip:  62.68 kB[22m
+[2m../desktop/renderer/[22m[36massets/Editor-DR2978X8.js                   [39m[1m[2m275.67 kB[22m[1m[22m[2m │ gzip:  85.70 kB[22m
+[2m../desktop/renderer/[22m[36massets/Agent-Bjj5bF7F.js                    [39m[1m[2m386.91 kB[22m[1m[22m[2m │ gzip: 116.90 kB[22m
+[2m../desktop/renderer/[22m[36massets/vendor-tiptap-BStdPPTT.js            [39m[1m[2m608.04 kB[22m[1m[22m[2m │ gzip: 205.56 kB[22m
+[32m✓ built in 15.91s[39m
+
+> ops-desktop@0.1.0 build F:\code\project\OPS\desktop
+> tsc --project tsconfig.json && node scripts/copy-worker-assets.cjs
+
+[copy-worker-assets] .build\computer-worker
+[copy-worker-assets] .build\browser-bridge\diagnostics.html
+[copy-worker-assets] .build\platforms\rules\xhs.default.json
+> Checking your system
+√ Checking your system
+> Preparing to package application
+√ Preparing to package application
+> Running packaging hooks
+> Running generateAssets hook
+√ Running generateAssets hook
+> Running prePackage hook
+√ Running prePackage hook
+√ Running packaging hooks
+> Packaging application
+› Determining targets...
+> Packaging for x64 on win32
+> Copying files
+√ Copying files
+> Preparing native dependencies
+√ Preparing native dependencies
+> Finalizing package
+√ Finalizing package
+√ Packaging for x64 on win32
+√ Packaging application
+> Running postPackage hook
+√ Running postPackage hook
+

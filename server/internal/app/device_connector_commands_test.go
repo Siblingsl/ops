@@ -258,6 +258,63 @@ func TestDeviceCardCancel(t *testing.T) {
 	assertDeviceErr(t, err, DeviceApprovalConflict)
 }
 
+// TestDeviceHandoffCancelsPendingCard（R-8 / D-5）：AI 等待确认时人工接管 → 租约 revoking，
+// 且绑定该租约的待确认卡自动取消（落 rejected → 投影 cancelled），重复接管幂等。
+func TestDeviceHandoffCancelsPendingCard(t *testing.T) {
+	seed := dc03SeedGrant(t, "act")
+	if _, _, _, _, err := env.srv.storeDeviceSnapshot(seed.ctx, seed.workspaceID, seed.userID,
+		seed.convID, seed.runID, seed.seed.deviceID, uuid.Nil, dc03ImageBytes(t, 300, 400)); err != nil {
+		t.Fatal(err)
+	}
+	in := deviceCommandInput{
+		ConversationID: seed.convID, RunID: seed.runID, Vision: true,
+		Action: "tap", Payload: map[string]any{"x": 0.5, "y": 0.5},
+	}
+	out, err := env.srv.deviceCommandRun(seed.ctx, in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cardID := uuid.MustParse(out["action_id"].(string))
+	// 接管前卡片应为 pending。
+	var status string
+	if err := env.srv.db.QueryRow(seed.ctx, `SELECT status FROM agent_action WHERE id=$1`, cardID).Scan(&status); err != nil {
+		t.Fatal(err)
+	}
+	if status != "pending" {
+		t.Fatalf("接管前卡片应为 pending，实际 %s", status)
+	}
+
+	state, gen, err := env.srv.revokeDeviceGrant(context.Background(), seed.seed.identity, seed.grantID, DeviceAuditHandoff)
+	if err != nil {
+		t.Fatalf("人工接管失败：%v", err)
+	}
+	if state != "revoking" || gen < 2 {
+		t.Fatalf("接管后租约应 revoking 且 generation 递增：state=%s gen=%d", state, gen)
+	}
+	var finished bool
+	if err := env.srv.db.QueryRow(seed.ctx,
+		`SELECT status, finished_at IS NOT NULL FROM agent_action WHERE id=$1`, cardID).Scan(&status, &finished); err != nil {
+		t.Fatal(err)
+	}
+	if status != "rejected" || !finished {
+		t.Fatalf("接管后待确认卡应落 rejected 并写 finished_at：status=%s finished=%v", status, finished)
+	}
+	card, err := env.srv.loadDeviceCard(seed.ctx, cardID, seed.userID)
+	if err != nil || card == nil || card.Status != "cancelled" {
+		t.Fatalf("卡片视图应投影为 cancelled：%+v err=%v", card, err)
+	}
+	// 幂等：重复接管仍成功，卡片保持 rejected。
+	state2, _, err := env.srv.revokeDeviceGrant(context.Background(), seed.seed.identity, seed.grantID, DeviceAuditHandoff)
+	if err != nil || state2 != "revoking" {
+		t.Fatalf("重复接管幂等失败：state=%s err=%v", state2, err)
+	}
+	// 已取消卡片不能再确认入队。
+	_, err = env.srv.confirmDeviceCommandRequest(seed.ctx, seed.seed.identity, deviceConfirmBody{
+		RunID: seed.runID.String(), RequestID: uuid.New().String(), CardID: cardID.String(), ApprovalHash: card.Params.ApprovalHash,
+	})
+	assertDeviceErr(t, err, DeviceApprovalConflict)
+}
+
 // TestDeviceSnapshotAccess：本人 + 工作区可读；他人/过期返回 404。
 func TestDeviceSnapshotAccess(t *testing.T) {
 	seed := dc03SeedGrant(t, "observe")

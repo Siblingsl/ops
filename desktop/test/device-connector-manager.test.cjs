@@ -245,6 +245,33 @@ test('设备清单无变化时只上报一次 sync；清单变化后再次上报
   manager.dispose();
 });
 
+test('DEV-DC06 D-6：sync 心跳保活 —— 清单无变化也每 8s 重报，服务端 20s 在线窗口不过期', async () => {
+  const { manager, clock, channel } = buildManager();
+  manager.start();
+  await clock.tick(2000); // 首轮发现 → sync #1
+  assert.equal(channel.calls.sync.length, 1);
+  await clock.tick(8000); // 心跳 #1（无变化重报）
+  assert.equal(channel.calls.sync.length, 2);
+  await clock.tick(8000); // 心跳 #2
+  assert.equal(channel.calls.sync.length, 3);
+  assert.equal(channel.calls.sync[2].devices[0].external_id, 'SERIAL-1');
+  const audit = manager.localAudit().entries;
+  assert.ok(audit.some((e) => e.action === 'sync' && e.ok));
+  manager.dispose();
+  assert.equal(clock.pendingCount(), 0);
+});
+
+test('DEV-DC06 D-6：关闭开关后心跳停止，不再 sync', async () => {
+  const { manager, clock, channel } = buildManager();
+  manager.start();
+  await clock.tick(2000);
+  const before = channel.calls.sync.length;
+  manager.setSettings({ enabled: false });
+  await clock.tick(24000);
+  assert.equal(channel.calls.sync.length, before);
+  manager.dispose();
+});
+
 test('listDevices 失败保留上次结果并记审计错误，不抛给列表调用', async () => {
   const { manager, clock, channel, transport } = buildManager();
   manager.start();
