@@ -55,7 +55,10 @@ export class CaptureSurfaceError extends Error {
 export interface CaptureImage {
   toJPEG(quality: number): Buffer;
   toPNG(): Buffer;
-  size(): { width: number; height: number };
+  /** Electron NativeImage 官方 API。 */
+  getSize?(): { width: number; height: number };
+  /** 兼容既有 fake 投影。 */
+  size?(): { width: number; height: number };
 }
 
 /** 可注入 webContents 最小接口（单测 fake 实现）。 */
@@ -200,7 +203,8 @@ export class CaptureSurface {
     const image = await this.window.webContents.capturePage();
     if (!image) throw new CaptureSurfaceError('capture_empty', 'capturePage 返回空画面。');
 
-    const size = image.size();
+    const size = typeof image.getSize === 'function' ? image.getSize() : image.size?.();
+    if (!size) throw new CaptureSurfaceError('capture_empty', 'capturePage 返回的画面缺少尺寸。');
     this.validateSize(size.width, size.height);
 
     if (format === 'png') {
@@ -300,19 +304,20 @@ export class CaptureSurface {
 
   private async waitForFrame(): Promise<void> {
     const deadline = Date.now() + this.healthTimeoutMs;
-    let baseline = this.readCounter(await this.safeHealth());
+    const baseline = this.readCounter(await this.safeHealth());
 
     while (Date.now() < deadline) {
       const health = await this.safeHealth();
       const counter = this.readCounter(health);
-      if (Number.isFinite(baseline) && Number.isFinite(counter) && counter > baseline + 1) {
+      // 与起算值比较（不能每轮重置基线：每轮更新会让 +1 增速永远追不上阈值）。
+      if (Number.isFinite(baseline) && Number.isFinite(counter) && counter >= baseline + 2) {
         return;
       }
       if (!Number.isFinite(counter)) {
         // health 无计数：退化为两次 capturePage 字节比对（§7.5）。
         if (await this.byteDiffReady()) return;
+        break;
       }
-      baseline = Number.isFinite(counter) ? counter : baseline;
       await this.sleep(this.healthPollMs);
     }
     throw new CaptureSurfaceError('capture_timeout', '截图面未在 8s 内出帧。');

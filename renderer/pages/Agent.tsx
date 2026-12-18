@@ -1068,6 +1068,12 @@ ${draft.text}` : draft.text))
           ? <ConversationHeader state={headerState} editable={!!conversation && !bootstrapData.read_only} onRename={(title) => void renameConversation(title)}
             onTogglePanel={() => { setMobileListOpen(false); setWorkbenchPanelOpen((value) => !value) }} onOpenModels={() => navigate('/settings/models')}
             onPrivacySeen={() => savePrefs.mutate({ agent_privacy_notice_seen: true })}
+            deviceAction={deviceDockEnabled ? (
+              <IconButton label="手机设备" className="relative" data-testid="agent-device-toggle" aria-pressed={deviceDockOpen} onClick={() => setDeviceDockOpen((value) => !value)}>
+                <Smartphone className="size-4" />
+                {onlineDeviceCount > 0 && <span className="device-dock-toggle-dot" aria-hidden="true" />}
+              </IconButton>
+            ) : undefined}
             leading={<IconButton label={workbenchListCollapsed ? '打开对话列表' : '收起会话列表'} className="desktop-agent-workbench-list-button md:hidden" onClick={() => {
               if (workbenchListCollapsed) setWorkbenchListCollapsed(false); else { setWorkbenchPanelOpen(false); setMobileListOpen(true) }
             }}><Menu className="size-4" /></IconButton>}

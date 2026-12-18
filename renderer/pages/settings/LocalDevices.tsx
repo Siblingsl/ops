@@ -232,16 +232,15 @@ export default function LocalDevices() {
         deviceApi.capabilities(),
       ])
       if (!alive) return
+      const featureOff = capsRes.status === 'rejected' && deviceErrorCode(capsRes.reason) === 'agent_feature_unavailable'
+      setFlagOff(featureOff)
       if (settingsRes.status === 'fulfilled' && settingsRes.value.ok) setSettings(settingsRes.value.settings)
       if (runtimeRes.status === 'fulfilled' && runtimeRes.value.ok) {
         setRuntime(runtimeRes.value)
-        setDevices(runtimeRes.value.devices ?? [])
+        if (!featureOff) setDevices(runtimeRes.value.devices ?? [])
       }
-      if (listRes.status === 'fulfilled' && listRes.value.ok) setDevices(listRes.value.devices ?? [])
+      if (listRes.status === 'fulfilled' && listRes.value.ok && !featureOff) setDevices(listRes.value.devices ?? [])
       if (auditRes.status === 'fulfilled' && auditRes.value.ok) setAudit(auditRes.value.entries ?? [])
-      if (capsRes.status === 'rejected') {
-        setFlagOff(deviceErrorCode(capsRes.reason) === 'agent_feature_unavailable')
-      }
     })()
     return () => { alive = false }
   }, [])
@@ -269,7 +268,7 @@ export default function LocalDevices() {
     const res = await deviceRuntimeStatus(force)
     if (res.ok) {
       setRuntime(res)
-      setDevices(res.devices ?? [])
+      if (!flagOff) setDevices(res.devices ?? [])
     }
   }
 
@@ -278,7 +277,7 @@ export default function LocalDevices() {
     try {
       await refreshRuntime(true)
       const listRes = await deviceList()
-      if (listRes.ok) setDevices(listRes.devices ?? [])
+      if (listRes.ok && !flagOff) setDevices(listRes.devices ?? [])
     } finally {
       setDetecting(false)
     }
@@ -286,7 +285,7 @@ export default function LocalDevices() {
 
   const refreshDevices = async () => {
     const listRes = await deviceList()
-    if (listRes.ok) setDevices(listRes.devices ?? [])
+    if (listRes.ok && !flagOff) setDevices(listRes.devices ?? [])
     const runtimeRes = await deviceRuntimeStatus(false)
     if (runtimeRes.ok) setRuntime(runtimeRes)
   }
@@ -459,7 +458,9 @@ export default function LocalDevices() {
                 <RefreshCw aria-hidden="true" /> 刷新
               </button>
             </div>
-            {devices.length === 0 ? (
+            {flagOff ? (
+              <p className="device-notice" role="status">设备连接器尚未启用，暂不可发现或投屏手机。</p>
+            ) : devices.length === 0 ? (
               <p className="device-empty-text">把手机用数据线连到电脑 → 解锁并在手机上允许调试 / 信任 → 点刷新。</p>
             ) : (
               <ul className="device-device-list">

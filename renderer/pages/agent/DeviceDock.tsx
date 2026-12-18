@@ -228,7 +228,8 @@ export function DeviceDock({
 
   const screenStatus = deriveScreenStatus(grantRow, session.sessionState)
   const aiBusy = grant?.state === 'active' && grant.scope === 'act'
-  const flagOff = !caps.loading && !caps.available
+  // 仅特性开关关闭时显示「尚未启用」；离线/无权限/无视觉模型由各自占位与提示承担。
+  const flagOff = !caps.loading && !caps.available && caps.reason === 'agent_feature_unavailable'
   const onlineRows = rows.filter((row) => row.online && row.local)
 
   const sendKey = useCallback((name: DeviceKeyName) => {

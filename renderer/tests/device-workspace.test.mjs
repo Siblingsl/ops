@@ -48,7 +48,7 @@ test('R2：默认 embedMode=iframe（P0 实测兜底）；component 仅作可配
 })
 
 test('R2：会话建立/释放归 useDeviceSession（卸载/切设备由 hook 调 deviceReleaseSession）', () => {
-  assert.match(devices, /useDeviceSession\(selectedRow\?\.local \? selectedRow\.key : '', embedMode\)/)
+  assert.match(devices, /useDeviceSession\(selectedRow\?\.local && !flagOff \? selectedRow\.key : '', embedMode\)/)
   assert.match(devices, /from '@\/lib\/use-device'/)
   // 工作台不直接持有 release/stop 之外的会话句柄，不自行杀进程。
   assert.doesNotMatch(devices, /deviceReleaseSession\(/)

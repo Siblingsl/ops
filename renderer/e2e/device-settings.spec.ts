@@ -18,6 +18,7 @@ import {
   gotoElectron,
   launchDeviceElectron,
   loginElectron,
+  mockDeviceFeatureOff,
   saveDeviceShot,
   setViewport,
   type DeviceElectron,
@@ -31,6 +32,11 @@ async function openDevicesPage(page: Page, baseURL: string) {
   await expect(page.getByTestId('local-devices-page')).toBeVisible({ timeout: 20_000 })
 }
 
+async function closeSettings(page: Page) {
+  await page.getByRole('button', { name: '关闭设置' }).click()
+  await expect(page.getByTestId('desktop-settings-window')).toHaveCount(0)
+}
+
 test.describe('DEV-DC05-Q1 设置页 · 手机设备', () => {
   test('开关关闭态：如实提示、开关禁用、不渲染设备行', async ({ page, baseURL }) => {
     test.skip(process.platform !== 'win32', '真实 Electron 验收需要 Windows')
@@ -38,10 +44,14 @@ test.describe('DEV-DC05-Q1 设置页 · 手机设备', () => {
     try {
       client = await launchDeviceElectron(baseURL!, { tag: 'off' })
       await loginElectron(client.page, baseURL!, ADMIN_USER, ADMIN_PASS)
+      // 主 E2E 服务进程开启了 device_connector；关闭态在 UI 层拦截 bootstrap 特性位与能力快照验证。
+      await mockDeviceFeatureOff(client.page)
       await openDevicesPage(client.page, baseURL!)
 
       // §8.6 文案：服务端 flag 关时设置页如实提示。
       await expect(client.page.getByText('服务端未启用 device_connector')).toBeVisible()
+      // §8.3.A 第 4 张卡默认折叠（§8.6 折叠规则），先展开 AI 操作权限卡。
+      await client.page.getByTestId('device-ai-card').locator('button.device-card-head').click()
       await expect(client.page.getByTestId('device-enabled-toggle')).toBeDisabled()
       await expect(client.page.getByTestId('device-ai-consent-toggle')).toBeDisabled()
       // 关闭态不应出现任何设备行与投屏入口。
@@ -76,14 +86,19 @@ test.describe('DEV-DC05-Q1 设置页 · 手机设备', () => {
       const rows = client.page.locator('[data-testid^="device-row-"]')
       await expect(rows.first()).toBeVisible({ timeout: 15_000 })
       const firstRow = rows.first()
-      await expect(firstRow.getByText('Android')).toBeVisible()
+      await expect(firstRow).toContainText('Android')
       await expect(firstRow.getByTestId(/^device-start-/)).toBeVisible()
 
       // §8.9 视觉：1440 light / dark、1024、960。
       await saveDeviceShot(client.page, 'device-settings-on-1440-light.png')
+      // 设置面板打开时用户菜单被模态遮住；先关闭设置再切主题，重新进入设备页截图。
+      await closeSettings(client.page)
       await toggleDesktopTheme(client.page, '深色')
+      await openDevicesPage(client.page, baseURL!)
       await saveDeviceShot(client.page, 'device-settings-on-1440-dark.png')
+      await closeSettings(client.page)
       await toggleDesktopTheme(client.page, '浅色')
+      await openDevicesPage(client.page, baseURL!)
       await setViewport(client.page, 1024, 768)
       await saveDeviceShot(client.page, 'device-settings-on-1024-light.png')
       await setViewport(client.page, 960, 640)

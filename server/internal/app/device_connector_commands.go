@@ -94,15 +94,26 @@ const deviceCommandColumns = `c.id::text, c.grant_id::text, c.workspace_id::text
 
 func scanDeviceCommand(row pgx.Row) (*deviceCommandRow, error) {
 	var v deviceCommandRow
-	var runID, deadlineAt, dispatchedAt, result, createdAt, updatedAt string
+	var runID, cardID, deadlineAt, dispatchedAt, result, createdAt, updatedAt string
 	err := row.Scan(&v.ID, &v.GrantID, &v.WorkspaceID, &v.UserID, &v.ConversationID, &runID,
-		&v.RequestID, &v.CardID, &v.ApprovalHash, &v.ActionKind, &v.Payload, &v.InputHash,
+		&v.RequestID, &cardID, &v.ApprovalHash, &v.ActionKind, &v.Payload, &v.InputHash,
 		&v.State, &v.RequiresConfirmation, &v.Generation, &deadlineAt, &dispatchedAt,
 		&result, &v.ErrorCode, &createdAt, &updatedAt)
 	if err != nil {
 		return nil, err
 	}
-	v.RunID = uuid.MustParse(runID)
+	if runID != "" {
+		v.RunID, err = uuid.Parse(runID)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if cardID != "" {
+		v.CardID, err = uuid.Parse(cardID)
+		if err != nil {
+			return nil, err
+		}
+	}
 	if deadlineAt != "" {
 		if t, err := time.Parse(time.RFC3339, deadlineAt); err == nil {
 			v.DeadlineAt = t
@@ -255,16 +266,55 @@ func (s *Server) handleToolDeviceCommand(w http.ResponseWriter, r *http.Request)
 	if err := s.deviceCommandGuard(id); err != nil {
 		return err
 	}
-	var body struct {
-		ConversationID string         `json:"conversation_id"`
-		RunID          string         `json:"run_id"`
-		RequestID      string         `json:"request_id"`
-		Vision         bool           `json:"vision"`
-		Action         string         `json:"action"`
-		Payload        map[string]any `json:"payload"`
-	}
-	if err := decode(r, &body); err != nil {
+	var raw map[string]any
+	if err := decode(r, &raw); err != nil {
 		return err
+	}
+	body := struct {
+		ConversationID string
+		RunID          string
+		RequestID      string
+		Vision         bool
+		Action         string
+		Payload        map[string]any
+	}{
+		ConversationID: payloadString(raw, "conversation_id"),
+		RunID:          payloadString(raw, "run_id"),
+		RequestID:      payloadString(raw, "request_id"),
+		Action:         payloadString(raw, "action"),
+	}
+	if v, ok := raw["vision"].(bool); ok {
+		body.Vision = v
+	}
+	if p, ok := raw["payload"].(map[string]any); ok {
+		body.Payload = p
+	} else if raw["payload"] != nil {
+		return deviceErr(DeviceInvalidArgs, "payload 必须是对象")
+	}
+	// 模型工具目录把动作参数平铺在 body（pBody("x")/pBody("text")），不是嵌套 payload；
+	// 这里归一成 payload（与 computer 工具链同口径，docs/45 §6.1 / 附录 B）。
+	deviceFlatPayloadKeys := map[string]bool{
+		"note": true, "x": true, "y": true, "reason": true,
+		"x1": true, "y1": true, "x2": true, "y2": true, "duration_ms": true,
+		"dx": true, "dy": true, "text": true, "name": true, "repeat": true,
+	}
+	envelopeKeys := map[string]bool{
+		"conversation_id": true, "run_id": true, "request_id": true,
+		"vision": true, "action": true, "payload": true,
+	}
+	for k, v := range raw {
+		if envelopeKeys[k] {
+			continue
+		}
+		if !deviceFlatPayloadKeys[k] {
+			return deviceErr(DeviceInvalidArgs, "动作 "+body.Action+" 不允许参数 "+k)
+		}
+		if body.Payload == nil {
+			body.Payload = map[string]any{}
+		}
+		if _, exists := body.Payload[k]; !exists {
+			body.Payload[k] = v
+		}
 	}
 	in := deviceCommandInput{
 		Vision:  body.Vision,
@@ -326,6 +376,11 @@ func (s *Server) deviceCommandRun(ctx context.Context, in deviceCommandInput) (m
 	}
 	if !grant.AIConsent {
 		return nil, deviceErr(DevicePolicyDenied, "当前身份或设置不允许使用设备连接器（观察者、代访问或未同意截图发送）")
+	}
+	// 会话级租约 run_id 可为空（授权时未绑定 run）；本次命令来自某个 run 时，
+	// 命令/快照/确认卡统一绑定到该 run（agent_action.run_id NOT NULL）。
+	if in.RunID != uuid.Nil {
+		grant.RunID = in.RunID
 	}
 
 	if in.Action == "observe" {

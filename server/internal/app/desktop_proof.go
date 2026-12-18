@@ -152,6 +152,10 @@ type desktopProofScope int
 const (
 	// desktopProofAIScope：旧桌面 AI 操作，仍受全局开关、工作区策略与成员端点条件约束。
 	desktopProofAIScope desktopProofScope = iota
+	// desktopProofDeviceScope：设备连接器桌面通道（含其设备登记与挑战）。与桌面 AI 策略解耦：
+	// 设备连接器由独立的 device_connector 特性开关控制，不能因隐藏的桌面 AI 策略默认关闭而失效。
+	// 仅要求当前会话属于有效工作区、角色为 owner/editor，且设备归本人所有。
+	desktopProofDeviceScope
 	// desktopProofPlatformScope：平台采集操作，要求全局开关、工作区采集策略与角色。
 	desktopProofPlatformScope
 	// desktopProofPlatformAccountScope：账户级回收操作，只校验本人会话与设备归属，
@@ -179,7 +183,7 @@ const desktopPlatformRegisterPurpose = "platform_collection"
 
 var desktopOperations = map[string]desktopOperation{
 	// 旧桌面 AI 操作，语义与白名单不因新增平台能力扩大。
-	"device.register":   {Name: "device.register", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/devices", Limit: desktopMaxModelRequest, Register: true},
+	"device.register":   {Name: "device.register", Scope: desktopProofDeviceScope, Method: http.MethodPost, Path: "/api/v1/desktop/devices", Limit: desktopMaxModelRequest, Register: true},
 	"model.create":      {Name: "model.create", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/models", Limit: desktopMaxModelRequest},
 	"model.update":      {Name: "model.update", Scope: desktopProofAIScope, Method: http.MethodPut, Path: "/api/v1/desktop/models/{uuid}", Limit: desktopMaxModelRequest},
 	"model.delete":      {Name: "model.delete", Scope: desktopProofAIScope, Method: http.MethodDelete, Path: "/api/v1/desktop/models/{uuid}", Limit: desktopMaxModelRequest},
@@ -188,14 +192,14 @@ var desktopOperations = map[string]desktopOperation{
 	"connection.create": {Name: "connection.create", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/connections", Limit: desktopMaxModelRequest},
 
 	// DEV-DC03-S5（docs/45 §5.1）：设备连接器桌面端持证操作。操作名逐字对照
-	// desktop/src/client/device.ts；AI 作用域（owner/editor + 工作区 AI 访问）。
-	"device.connector.sync":       {Name: "device.connector.sync", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/desktop/device-connectors/sync", Limit: desktopMaxModelRequest},
-	"device.grants.pending":       {Name: "device.grants.pending", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/device-grants/pending", Limit: desktopMaxModelRequest},
-	"device.grants.ack":           {Name: "device.grants.ack", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device-grants/{id}/device-ack", Limit: desktopMaxModelRequest},
-	"device.commands.pending":     {Name: "device.commands.pending", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/device/commands/pending", Limit: desktopMaxModelRequest},
-	"device.commands.dispatch":    {Name: "device.commands.dispatch", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/dispatch", Limit: desktopMaxModelRequest},
-	"device.commands.receipt":     {Name: "device.commands.receipt", Scope: desktopProofAIScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/receipt", Limit: desktopMaxModelRequest},
-	"device.target-requests.list": {Name: "device.target-requests.list", Scope: desktopProofAIScope, Method: http.MethodGet, Path: "/api/v1/agent/conversations/{id}/device-target-requests", Limit: desktopMaxModelRequest},
+	// desktop/src/client/device.ts；设备作用域（owner/editor + 设备归属），独立于桌面 AI 策略。
+	"device.connector.sync":       {Name: "device.connector.sync", Scope: desktopProofDeviceScope, Method: http.MethodPost, Path: "/api/v1/desktop/device-connectors/sync", Limit: desktopMaxModelRequest},
+	"device.grants.pending":       {Name: "device.grants.pending", Scope: desktopProofDeviceScope, Method: http.MethodGet, Path: "/api/v1/agent/device-grants/pending", Limit: desktopMaxModelRequest},
+	"device.grants.ack":           {Name: "device.grants.ack", Scope: desktopProofDeviceScope, Method: http.MethodPost, Path: "/api/v1/agent/device-grants/{id}/device-ack", Limit: desktopMaxModelRequest},
+	"device.commands.pending":     {Name: "device.commands.pending", Scope: desktopProofDeviceScope, Method: http.MethodGet, Path: "/api/v1/agent/device/commands/pending", Limit: desktopMaxModelRequest},
+	"device.commands.dispatch":    {Name: "device.commands.dispatch", Scope: desktopProofDeviceScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/dispatch", Limit: desktopMaxModelRequest},
+	"device.commands.receipt":     {Name: "device.commands.receipt", Scope: desktopProofDeviceScope, Method: http.MethodPost, Path: "/api/v1/agent/device/commands/{id}/receipt", Limit: desktopMaxModelRequest},
+	"device.target-requests.list": {Name: "device.target-requests.list", Scope: desktopProofDeviceScope, Method: http.MethodGet, Path: "/api/v1/agent/conversations/{id}/device-target-requests", Limit: desktopMaxModelRequest},
 
 	// 平台采集操作。`connection.create` 是 AI 模型连接，平台连接一律 `platform.connection.*`。
 	"platform.device.register":         {Name: "platform.device.register", Scope: desktopProofPlatformScope, Method: http.MethodPost, Path: "/api/v1/desktop/platform/devices", Limit: desktopPlatformRequestBytes, Register: true, Purpose: desktopPlatformRegisterPurpose},
@@ -246,8 +250,9 @@ func desktopOperationPathAllowed(operation, method, path string) bool {
 func (op desktopOperation) matches(method, path string) bool {
 	pathAllowed := strings.HasPrefix(op.Path, "/api/v1/desktop/") ||
 		(op.Scope == desktopProofPlatformScope && strings.HasPrefix(op.Path, "/api/v1/accounts/")) ||
-		(op.Scope == desktopProofAIScope && (strings.HasPrefix(op.Path, "/api/v1/agent/device") ||
-			strings.HasPrefix(op.Path, "/api/v1/agent/conversations/")))
+		((op.Scope == desktopProofAIScope || op.Scope == desktopProofDeviceScope) &&
+			(strings.HasPrefix(op.Path, "/api/v1/agent/device") ||
+				strings.HasPrefix(op.Path, "/api/v1/agent/conversations/")))
 	if path == "" || !pathAllowed || strings.Contains(path, "?") ||
 		strings.Contains(path, "#") || strings.Contains(path, "\\") || strings.Contains(path, "..") {
 		return false
@@ -373,7 +378,7 @@ func (s *Server) desktopReadAndVerifyProof(r *http.Request, operation string) ([
 		if err := s.db.QueryRow(r.Context(), `SELECT public_key FROM desktop_device
 			WHERE id=$1 AND user_id=$2 AND revoked_at IS NULL`, c.DeviceID, id.UserID).Scan(&liveKey); err != nil || !bytes.Equal(liveKey, c.PublicKey) {
 			code, msg := "desktop_device_revoked", "该设备已撤销或不可用"
-			if op.Scope != desktopProofAIScope {
+			if op.Scope != desktopProofAIScope && op.Scope != desktopProofDeviceScope {
 				code, msg = "platform_device_revoked", "该设备已撤销或不可用"
 			}
 			return nil, desktopChallenge{}, apiErr(403, code, msg)
@@ -394,6 +399,8 @@ func (s *Server) desktopRequireProofScope(ctx context.Context, op desktopOperati
 	switch op.Scope {
 	case desktopProofAIScope:
 		return s.desktopRequireWorkspaceAccess(ctx, deviceID)
+	case desktopProofDeviceScope:
+		return s.desktopRequireDeviceAccess(ctx, deviceID)
 	case desktopProofPlatformScope:
 		return s.desktopRequirePlatformCollectionAccess(ctx, deviceID)
 	case desktopProofPlatformAccountScope:
@@ -436,6 +443,20 @@ func (s *Server) desktopRequireOwnedDevice(ctx context.Context, deviceID uuid.UU
 func desktopHashMatches(want [32]byte, body []byte) bool {
 	got := sha256.Sum256(body)
 	return bytes.Equal(want[:], got[:])
+}
+
+func (s *Server) desktopRequireDeviceAccess(ctx context.Context, deviceID uuid.UUID) error {
+	id := ident(ctx)
+	if id == nil || id.AdminOverride {
+		return apiErr(403, "device_policy_denied", "当前身份不能使用设备连接器")
+	}
+	if id.Role != "owner" && id.Role != "editor" {
+		return apiErr(403, "device_policy_denied", "当前角色不能使用设备连接器")
+	}
+	if deviceID != uuid.Nil {
+		return s.desktopRequireOwnedDevice(ctx, deviceID)
+	}
+	return nil
 }
 
 func (s *Server) desktopRequireWorkspaceAccess(ctx context.Context, deviceID uuid.UUID) error {
@@ -488,7 +509,7 @@ func (s *Server) desktopRegisterDevice(w http.ResponseWriter, r *http.Request) e
 	if !id.ReauthOK {
 		return errReauth
 	}
-	if err := s.desktopRequireWorkspaceAccess(r.Context(), uuid.Nil); err != nil {
+	if err := s.desktopRequireDeviceAccess(r.Context(), uuid.Nil); err != nil {
 		return err
 	}
 	return s.desktopInsertDevice(w, r, in, publicKey, "desktop_device_register")

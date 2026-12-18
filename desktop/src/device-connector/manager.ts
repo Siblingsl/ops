@@ -289,6 +289,8 @@ export class DeviceConnectorManager extends EventEmitter {
   private audit: DeviceAuditEntry[] = [];
   private lastDevices: DeviceSummary[] = [];
   private lastRuntimeKey = '';
+  /** 最近一次成功上报到服务端的快照签名；失败不推进，保证登录/网络恢复后能补报。 */
+  private lastSyncKey = '';
   private lastActivityAt = 0;
   private discoveryTimer: NodeJS.Timeout | null = null;
   private grantTimer: NodeJS.Timeout | null = null;
@@ -376,6 +378,9 @@ export class DeviceConnectorManager extends EventEmitter {
     if (after.enabled && !before.enabled) {
       this.scheduleDiscovery();
       this.scheduleGrant();
+    } else if (after.enabled && after.aiConsent !== before.aiConsent) {
+      // 知情同意变化需立即重同步到服务端，否则首次授权会因服务端仍是旧的 ai_consent=false 被 403。
+      void this.listDevices();
     } else if (!after.enabled && before.enabled) {
       this.stopPolling();
       void this.registry.dispose();
@@ -416,7 +421,7 @@ export class DeviceConnectorManager extends EventEmitter {
     let devices: DeviceSummary[];
     try {
       devices = await this.withListTimeout(this.transport.listDevices());
-      this.applyDevices(devices);
+      await this.applyDevices(devices);
     } catch {
       // 失败保留上次结果 + 错误标记（§7.2）；不抛给渲染器列表调用。
       devices = this.lastDevices;
@@ -691,16 +696,21 @@ export class DeviceConnectorManager extends EventEmitter {
       ) ||
       runtimeKey !== this.lastRuntimeKey;
 
+    const syncKey = JSON.stringify([
+      runtimeKey,
+      devices.map((d) => [d.platform, d.externalId, d.name, d.state, d.connection]),
+    ]);
     this.lastDevices = devices;
     this.lastRuntimeKey = runtimeKey;
-    if (!changed) return;
-
-    await this.syncDevices(runtime, devices);
-    this.emit('devices-changed', { devices: this.maskDevices(devices) });
+    if (syncKey !== this.lastSyncKey) {
+      // listDevices 会等待本轮同步完成，确保渲染器随后拉取服务端设备列表时已能匹配 short_id。
+      if (await this.syncDevices(runtime, devices)) this.lastSyncKey = syncKey;
+    }
+    if (changed) this.emit('devices-changed', { devices: this.maskDevices(devices) });
   }
 
-  private async syncDevices(runtime: RuntimeStatus, devices: DeviceSummary[]): Promise<void> {
-    if (!this.channel) return;
+  private async syncDevices(runtime: RuntimeStatus, devices: DeviceSummary[]): Promise<boolean> {
+    if (!this.channel) return false;
     const settings = this.settingsStore.getSettings();
     const body: DeviceSyncBody = {
       runtime: {
@@ -722,10 +732,12 @@ export class DeviceConnectorManager extends EventEmitter {
     try {
       await this.channel.syncDeviceConnectors(body);
       this.recordAudit('sync', true, '');
+      return true;
     } catch (err) {
       const code =
         err instanceof Error && 'code' in err ? String((err as { code: unknown }).code) : 'device_transport_error';
       this.recordAudit('sync', false, code);
+      return false;
     }
   }
 

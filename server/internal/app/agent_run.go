@@ -1161,6 +1161,13 @@ func (s *Server) agentHandleToolCall(ctx context.Context, st *agentRunState, id 
 		}
 		return s.agentToolDispatch(ctx, st, t, call, clean, send)
 	case toolW, toolH, toolX:
+		// 设备写类工具走自己的确认卡链路：/tools/device/commands 内校验租约/视觉/硬禁区，
+		// 生成 preview 后落 tool_name='device_command' 卡（docs/45 §5.2⑥）。不能再交给
+		// agentPropose 生成通用 tool_name='device_tap' 卡片，否则会与设备卡并存且 ActionCards
+		// 无法渲染成手机操作确认卡。
+		if t.Domain == "device" {
+			return s.agentToolDispatch(ctx, st, t, call, clean, send)
+		}
 		return s.agentPropose(ctx, st, id, t, call, clean, send)
 	}
 	return s.agentToolError(ctx, st, call, "unknown_tool", "该工具当前不可用", send)
@@ -1213,6 +1220,9 @@ func (s *Server) agentToolDispatch(ctx context.Context, st *agentRunState, t *Ag
 			RoutineID: agentRunRoutineID(st), RoutineOccurrenceID: agentRunRoutineOccurrenceID(st)},
 		Tool:    t,
 		Args:    args,
+		// 设备写工具把本次运行的模型视觉能力作为内部人工字段 vision 注入请求体，
+		// 服务端据此执行 device_model_no_vision 门控（模型不可见、不可覆盖）。
+		Human:   map[string]any{"vision": st.Vision},
 		Timeout: timeout,
 	})
 	if err != nil {

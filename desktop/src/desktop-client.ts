@@ -292,6 +292,8 @@ interface RequestRoutingState {
 export class DesktopClient extends ConfigMixin(PlatformMixin(ModelsMixin(ChannelMixin))) {
   requestRouting: RequestRoutingState = { mode: 'server', requestContext: {} };
   appliedRouteRevision = 0;
+  /** 首次登录时多路证明调用并发触发 ensureDevice：单飞，避免注册出多个本机设备 id 互相覆盖。 */
+  private deviceEnsureInflight = new Map<string, Promise<StoredDevice>>();
 
   constructor(
     readonly businessSession: Session,
@@ -624,6 +626,18 @@ export class DesktopClient extends ConfigMixin(PlatformMixin(ModelsMixin(Channel
       this.decrypt(account.device.encryptedPrivateKey);
       return account.device;
     }
+    const inflight = this.deviceEnsureInflight.get(accountKey);
+    if (inflight) return inflight;
+    const task = this.registerDevice(auth, account, accountKey, signal);
+    this.deviceEnsureInflight.set(accountKey, task);
+    try {
+      return await task;
+    } finally {
+      if (this.deviceEnsureInflight.get(accountKey) === task) this.deviceEnsureInflight.delete(accountKey);
+    }
+  }
+
+  private async registerDevice(auth: AuthInfo, account: StoredAccount, accountKey: string, signal?: AbortSignal): Promise<StoredDevice> {
     if (!safeStorage.isEncryptionAvailable()) throw new Error('系统加密存储不可用，不能注册并持久化设备密钥。');
     if (!auth.reauth_ok) throw new Error('请先在本窗口完成密码重新认证，再创建本机设备。');
 
@@ -651,6 +665,53 @@ export class DesktopClient extends ConfigMixin(PlatformMixin(ModelsMixin(Channel
     account.device = device;
     await this.saveConfig();
     return device;
+  }
+
+  /**
+   * AI 设备证明调用（非平台采集通道）：网络挑战 → 用 AI 设备私钥签名 → 携带桌面证明头请求。
+   * 设备连接器等 AI 作用域操作走这里；不复用 platformSignedCall，因为后者依赖平台采集能力开启
+   * 并登记 platform.device。
+   */
+  async deviceProofCall(
+    operation: string,
+    method: string,
+    pathName: string,
+    bodyValue: unknown,
+    extraHeaders: Record<string, string> = {}
+  ): Promise<unknown> {
+    const auth = await this.getAuthInfo();
+    const { account, accountKey } = await this.getWorkspace(auth);
+    const device = await this.ensureDevice(auth, account, accountKey);
+    const hasBody = method !== 'GET' && method !== 'HEAD';
+    const body = hasBody ? JSON.stringify(bodyValue ?? {}) : '';
+    const relative = pathName.startsWith(API_PREFIX) ? pathName.slice(API_PREFIX.length) : pathName;
+    const requestPath = `${API_PREFIX}${relative}`;
+    const challenge = await this.request<{ challenge_id: string; signature_payload: string }>(
+      '/desktop/challenges', {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': auth.csrf_token },
+        body: JSON.stringify({
+          device_id: device.id,
+          operation,
+          method,
+          path: requestPath,
+          body_sha256: createHash('sha256').update(body).digest('hex')
+        })
+      }
+    );
+    const privateKey = createPrivateKey(this.decrypt(device.encryptedPrivateKey));
+    const signature = sign(null, Buffer.from(challenge.signature_payload, 'base64'), privateKey).toString('base64');
+    return this.request(relative, {
+      method,
+      headers: {
+        'X-CSRF-Token': auth.csrf_token,
+        'X-OPS-Desktop-Device': device.id,
+        'X-OPS-Desktop-Challenge': challenge.challenge_id,
+        'X-OPS-Desktop-Signature': signature,
+        ...extraHeaders
+      },
+      ...(hasBody ? { body } : {})
+    });
   }
 
   protected async signedRequest<T = unknown>(

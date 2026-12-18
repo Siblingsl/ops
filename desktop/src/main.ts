@@ -836,7 +836,8 @@ function registerIpcHandlers(): void {
   // 业务页不再依赖会被拦截的 window.open；原 setWindowOpenHandler 的 ops-desktop://ui/* 兼容保留。
   registerDesktopUiIpcHandlers({ ipcHandle, businessWindow: () => businessWindow, isBusinessUrl, applyIntent: applyDesktopUiIntent });
   // DEV-DC04-D6（docs/45 §7.8 / §7.11）：设备连接器运行时与固定 IPC 接线。
-  // gateway 复用既有 platformSignedCall：挑战→签名→带设备证明头；服务端 desktop_proof 白名单已登记。
+  // gateway 走 AI 设备证明调用 deviceProofCall：挑战→签名→带设备证明头；服务端 desktop_proof 白名单已登记。
+  // 设备连接器属于 AI 作用域，不能走依赖平台采集能力的 platformSignedCall。
   // 路径相对/带 /api/v1 前缀两种传法都兼容；desktopClient 未初始化时回稳定错误码。
   deviceRuntime = createDeviceConnectorRuntime({
     gateway: async (operation, method, path, body, extraHeaders) => {
@@ -845,7 +846,7 @@ function registerIpcHandlers(): void {
         notReady.code = 'device_desktop_not_authenticated';
         throw notReady;
       }
-      return desktopClient.platformSignedCall(operation, method, path, body, extraHeaders);
+      return desktopClient.deviceProofCall(operation, method, path, body, extraHeaders);
     },
     isAuthenticated: () => desktopClient !== null,
     saveDialog: createDeviceSaveScreenshotDialog(() => businessWindow),

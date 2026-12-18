@@ -1246,6 +1246,9 @@ type agentActionView struct {
 	// ComputerExecution 仅 tool_name=computer_command 的卡片出现：渲染器执行按钮
 	// 需要 grant/generation/payload/approval_hash 才能走 /agent/computer/commands。
 	ComputerExecution *computerCardExecution `json:"computer_execution,omitempty"`
+	// DeviceExecution 仅 tool_name=device_command 的卡片出现：渲染器确认按钮
+	// 需要 card_id(即 action.id)+approval_hash 走 /agent/device/commands；模型侧不可见。
+	DeviceExecution *deviceCardExecution `json:"device_execution,omitempty"`
 }
 
 // computerCardExecution 是电脑操作卡片创建时写进 agent_action.params 的执行凭据。
@@ -1257,6 +1260,17 @@ type computerCardExecution struct {
 	TargetRef     string         `json:"target_ref"`
 	TargetSummary string         `json:"target_summary"`
 	ApprovalHash  string         `json:"approval_hash"`
+}
+
+// deviceCardExecution 是手机确认卡渲染器所需的执行凭据（不含 grant_id/generation/payload）。
+type deviceCardExecution struct {
+	ApprovalHash      string `json:"approval_hash"`
+	Summary           string `json:"summary,omitempty"`
+	DeviceName        string `json:"device_name,omitempty"`
+	Platform          string `json:"platform,omitempty"`
+	ShortID           string `json:"short_id,omitempty"`
+	Reason            string `json:"reason,omitempty"`
+	PreviewSnapshotID string `json:"preview_snapshot_id,omitempty"`
 }
 
 type agentActiveRun struct {
@@ -1937,6 +1951,42 @@ func agentActionViewFrom(row pgx.Row) (*agentActionView, error) {
 	}
 	var pv agentCardPreview
 	_ = json.Unmarshal(preview, &pv)
+	if a.ToolName == "device_command" && len(paramsJSON) > 0 {
+		var params deviceCardParams
+		var cardPreview struct {
+			Summary           string `json:"summary"`
+			DeviceName        string `json:"device_name"`
+			Platform          string `json:"platform"`
+			ShortID           string `json:"short_id"`
+			PreviewSnapshotID string `json:"preview_snapshot_id"`
+		}
+		if err := json.Unmarshal(paramsJSON, &params); err == nil {
+			_ = json.Unmarshal(preview, &cardPreview)
+			reason, _ := params.Payload["reason"].(string)
+			exec := deviceCardExecution{
+				ApprovalHash:      params.ApprovalHash,
+				Summary:           cardPreview.Summary,
+				DeviceName:        cardPreview.DeviceName,
+				Platform:          cardPreview.Platform,
+				ShortID:           cardPreview.ShortID,
+				Reason:            reason,
+				PreviewSnapshotID: params.PreviewSnapshotID,
+			}
+			if exec.DeviceName == "" {
+				exec.DeviceName = params.DeviceName
+			}
+			if exec.Platform == "" {
+				exec.Platform = params.Platform
+			}
+			if exec.ShortID == "" {
+				exec.ShortID = params.ShortID
+			}
+			if exec.PreviewSnapshotID == "" {
+				exec.PreviewSnapshotID = cardPreview.PreviewSnapshotID
+			}
+			a.DeviceExecution = &exec
+		}
+	}
 	a.Title = pv.Title
 	a.SecondConfirm = pv.SecondConfirm
 	a.Changes = pv.Changes

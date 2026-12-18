@@ -174,6 +174,8 @@ export default function Devices() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const caps = useDeviceCapabilities()
+  // 仅特性开关关闭时显示「尚未启用」整页态；device_offline / policy / vision 等能力原因走各自状态提示，避免误报。
+  const flagOff = !caps.loading && !caps.available && caps.reason === 'agent_feature_unavailable'
 
   const [rows, setRows] = useState<DeviceRow[]>([])
   const [selectedKey, setSelectedKey] = useState('')
@@ -209,11 +211,11 @@ export default function Devices() {
   }, [searchParams])
 
   const selectedRow = rows.find((row) => row.key === selectedKey)
-  const session = useDeviceSession(selectedRow?.local ? selectedRow.key : '', embedMode)
+  // 特性关闭时不启动/复用任何投屏会话，避免在禁用态仍拉起本机运行时。
+  const session = useDeviceSession(selectedRow?.local && !flagOff ? selectedRow.key : '', embedMode)
   const status = deriveScreenStatus(selectedRow, session.sessionState)
   const statusMeta = STATUS_META[status]
   const aiBusy = selectedRow?.activeGrantScope === 'act'
-  const flagOff = !caps.loading && !caps.available
 
   const sendKey = useCallback(
     (name: DeviceKeyName) => {
@@ -282,6 +284,19 @@ export default function Devices() {
           <button type="button" className="device-btn device-btn--primary" onClick={() => navigate('/settings/local/devices')}>
             去设置开启
           </button>
+        </div>
+      </div>
+    )
+  }
+
+  // 服务端 flag 关闭：整页如实提示，不渲染设备列表/操作入口（§8.6、红线 §10.4）。
+  if (flagOff) {
+    return (
+      <div className="devices-page" data-testid="devices-page">
+        <div className="devices-empty" data-testid="devices-empty">
+          <div className="device-empty-icon"><Smartphone aria-hidden="true" /></div>
+          <h1 className="device-empty-title">设备连接器尚未启用（服务端未打开 device_connector）。</h1>
+          <p className="device-empty-text">请联系管理员在智能体能力中打开后再使用手机设备。</p>
         </div>
       </div>
     )
@@ -359,16 +374,7 @@ export default function Devices() {
       </aside>
 
       <section className="device-stage" data-testid="device-stage" ref={stageRef}>
-        {flagOff ? (
-          <div className="devices-empty" role="status">
-            <div className="device-empty-icon" aria-hidden="true"><Smartphone /></div>
-            <h1 className="device-empty-title">设备连接器尚未启用（服务端未打开 device_connector）。</h1>
-            <p className="device-empty-text">请联系管理员在智能体能力中打开设备连接器后再使用。</p>
-            <button type="button" className="device-btn device-btn--secondary" onClick={() => navigate('/settings/local/devices')}>
-              去设置开启
-            </button>
-          </div>
-        ) : rows.length === 0 ? (
+        {rows.length === 0 ? (
           <div className="devices-empty" data-testid="devices-empty">
             <div className="device-empty-icon" aria-hidden="true"><Smartphone /></div>
             <h1 className="device-empty-title">还没有连接手机</h1>

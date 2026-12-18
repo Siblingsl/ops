@@ -18,7 +18,7 @@ export type ConversationHeaderState = {
 }
 
 export function ConversationHeader({
-  state, editable, onRename, onTogglePanel, onOpenModels, onPrivacySeen, leading, sideChat, onOpenMainConversation,
+  state, editable, onRename, onTogglePanel, onOpenModels, onPrivacySeen, leading, sideChat, onOpenMainConversation, deviceAction,
 }: {
   state: ConversationHeaderState
   editable: boolean
@@ -29,6 +29,8 @@ export function ConversationHeader({
   leading?: ReactNode
   sideChat?: boolean
   onOpenMainConversation?: () => void
+  /** 顶栏扩展操作（DEV-DC05-R4：桌面端「手机设备」按钮，位于任务面板按钮之前）。 */
+  deviceAction?: ReactNode
 }) {
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [usageOpen, setUsageOpen] = useState(false)
@@ -95,6 +97,7 @@ export function ConversationHeader({
           <p className="desktop-agent-header-popover-note">按服务端记账；供应商迟报时以实际回执为准。</p>
         </div>}
       </div>}
+      {deviceAction}
       <button type="button" className="desktop-agent-panel-button" aria-expanded={state.panel.open} aria-controls="agent-workbench-panel"
         aria-label={state.panel.open ? '关闭任务面板' : '打开任务面板'} onClick={onTogglePanel}>
         <PanelRight aria-hidden="true" /><span>{state.panel.label}</span>

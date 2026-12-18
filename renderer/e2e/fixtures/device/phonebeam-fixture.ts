@@ -9,6 +9,8 @@
  * 仓库根按 `resolve(process.cwd(), '..')` 定位。
  */
 
+import { execFileSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { platform } from 'node:os'
 
@@ -71,11 +73,18 @@ function repoRoot(): string {
 
 /**
  * 返回 phonebeam-mock 可执行夹具绝对路径。
- * Windows 用 `.cmd` 垫片；其它环境回退 `.cjs`（需由调用方用 `process.execPath` 启动）。
+ * Windows 下 phonebeam 客户端裸 spawn `.cmd` 在 Node 22 会 EINVAL（Q1 实测），
+ * 因此用 Go 编写的 `launcher/main.go` 生成真实 `.exe` 垫片（首次缺失时自动 go build，
+ * 产物被 .gitignore 忽略）；其它环境回退 `.cjs`（需由调用方用 process.execPath 启动）。
  */
 export function phonebeamMockExe(): string {
   const dir = join(repoRoot(), 'desktop', 'test', 'fixtures', 'phonebeam-mock')
-  return platform() === 'win32' ? join(dir, 'phonebeam-mock.cmd') : join(dir, 'phonebeam-mock.cjs')
+  if (platform() !== 'win32') return join(dir, 'phonebeam-mock.cjs')
+  const exe = join(dir, 'phonebeam-mock.exe')
+  if (!existsSync(exe)) {
+    execFileSync('go', ['build', '-o', exe, '.'], { cwd: join(dir, 'launcher'), stdio: 'pipe' })
+  }
+  return exe
 }
 
 /** 把钩子组装成注入子进程的环境变量表（未设置的项不写入）。 */

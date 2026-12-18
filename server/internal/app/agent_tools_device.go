@@ -14,7 +14,7 @@ import (
 
 // deviceConnectorTools 注册 §6.1 的 9 个设备工具。
 func deviceConnectorTools() []AgentTool {
-	return []AgentTool{
+	tools := []AgentTool{
 		{
 			Name: "device_list", Domain: "device", Kind: toolR, Method: http.MethodPost,
 			Path:        "/tools/device/devices",
@@ -106,6 +106,13 @@ func deviceConnectorTools() []AgentTool {
 			Project: deviceCommandModelProject, MinRole: roleEditor,
 		},
 	}
+	// 写类命令的 vision 由运行循环从当前模型能力注入（agentRunState.Vision），模型不可见。
+	for i := range tools {
+		if tools[i].Kind == toolW {
+			tools[i].Human = []HumanField{hBody("vision", schemaBool)}
+		}
+	}
+	return tools
 }
 
 // handleToolDeviceList POST /tools/device/devices：工具门设备列表，复用本人设备投影。

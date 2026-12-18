@@ -14,6 +14,7 @@ import {
   gotoElectron,
   launchDeviceElectron,
   loginElectron,
+  mockDeviceFeatureOff,
   saveDeviceShot,
   type DeviceElectron,
 } from './fixtures/device/device-launch'
@@ -56,7 +57,8 @@ test.describe('DEV-DC05-Q1 设备连接器红线', () => {
     try {
       client = await launchDeviceElectron(baseURL!, { tag: 'redline-off' })
       await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
-      // 刻意不调用 enableDeviceFeature：保持关闭态。
+      // 主 E2E 服务进程开启了 device_connector；关闭态在 UI 层拦截 bootstrap 特性位与能力快照验证。
+      await mockDeviceFeatureOff(client.page)
 
       await gotoElectron(client.page, baseURL!, '/settings/local/devices')
       await expect(client.page.getByText('服务端未启用 device_connector')).toBeVisible()

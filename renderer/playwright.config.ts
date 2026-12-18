@@ -162,7 +162,7 @@ const sharedScenarios = [
   'sec-tiptap3-bubble-menu.spec.ts',
 ]
 
-const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates'
+const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates,device_connector'
 
 export default defineConfig({
   outputDir: '../.playwright-results/desktop-renderer',
@@ -252,6 +252,10 @@ export default defineConfig({
         'i1-benchmark-monitor-desktop.spec.ts',
         'i1-a5-benchmark-observe-desktop.spec.ts',
         'ref41-electron-gates.spec.ts',
+        'device-settings.spec.ts',
+        'device-workspace.spec.ts',
+        'device-ai-loop.spec.ts',
+        'device-redline.spec.ts',
       ],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
     },

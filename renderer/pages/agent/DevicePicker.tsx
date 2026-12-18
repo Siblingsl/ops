@@ -55,6 +55,8 @@ export function DevicePicker({
   const [error, setError] = useState('')
   const panelRef = useRef<HTMLDivElement>(null)
   const requestIdRef = useRef('')
+  const consentPendingRef = useRef<Promise<unknown> | null>(null)
+  const consentJustCheckedRef = useRef(false)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -165,7 +167,8 @@ export function DevicePicker({
   const onConsentChange = (checked: boolean) => {
     setConsentChecked(checked)
     if (checked && !consentLocked) {
-      void deviceSetSettings({ aiConsent: true })
+      consentJustCheckedRef.current = true
+      consentPendingRef.current = deviceSetSettings({ aiConsent: true }).catch(() => undefined)
     }
   }
 
@@ -177,6 +180,19 @@ export function DevicePicker({
     setBusy(true)
     setError('')
     try {
+      // 首次勾选知情：等设置落盘并立即触发一次同步，避免服务端仍读到旧的 ai_consent=false 而 403。
+      if (consentPendingRef.current) {
+        await consentPendingRef.current
+        consentPendingRef.current = null
+      }
+      if (consentJustCheckedRef.current) {
+        consentJustCheckedRef.current = false
+        try {
+          await deviceList()
+        } catch {
+          // 同步失败仍继续创建租约，由服务端返回明确错误。
+        }
+      }
       if (!requestIdRef.current) requestIdRef.current = crypto.randomUUID()
       const grant = await deviceApi.createGrant(conversationId, {
         device_id: target.deviceId,

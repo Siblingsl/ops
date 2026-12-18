@@ -12,12 +12,38 @@ import { expect, test, type Page, type Request } from '@playwright/test'
 import {
   apiEvaluate,
   enableDeviceFeature,
+  enableLocalDeviceConnector,
   gotoElectron,
   launchDeviceElectron,
   loginElectron,
+  prepareUsableModel,
+  revokeStaleDeviceGrants,
   saveDeviceShot,
+  waitForGrantState,
   type DeviceElectron,
 } from './fixtures/device/device-launch'
+
+/** 打开选择器弹窗（R5 实现 testid：device-picker）。 */
+function pickerDialog(page: Page) {
+  return page.getByTestId('device-picker')
+}
+
+/** 选择器内可选设备行（R5 实现每行 testid=device-picker-row-<short_id>）。 */
+function pickerSelectableRows(page: Page) {
+  return pickerDialog(page).locator('[data-testid^="device-picker-row-"]:not([disabled])')
+}
+
+/** 勾选知情同意（首次勾选后主进程记住 aiConsent，复选框变 locked，不再重复点）。 */
+async function ensurePickerConsent(page: Page) {
+  const consent = pickerDialog(page).getByTestId('device-picker-consent')
+  if (!(await consent.isChecked())) await consent.check()
+}
+
+/** 首次进入智能体页可能弹出隐私说明；不阻断对话操作的准备。 */
+async function dismissPrivacyNotice(page: Page) {
+  const button = page.getByRole('button', { name: '我知道了', exact: true })
+  await button.click({ timeout: 2_000 }).catch(() => undefined)
+}
 
 type PendingGrant = { id: string; generation: number; state: string }
 
@@ -27,9 +53,13 @@ async function createConversation(page: Page): Promise<string> {
   return response.body.id
 }
 
-async function listPendingGrants(page: Page): Promise<PendingGrant[]> {
-  const response = await apiEvaluate<{ grants: PendingGrant[] }>(page, 'GET', '/agent/device-grants/pending')
-  return response.body?.grants ?? []
+async function listPendingGrants(page: Page, conversationId: string): Promise<PendingGrant[]> {
+  const response = await apiEvaluate<{ grants: PendingGrant[] }>(
+    page,
+    'GET',
+    `/agent/conversations/${conversationId}/device-grants`,
+  )
+  return (response.body?.grants ?? []).filter((grant) => grant.state === 'pending')
 }
 
 test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => {
@@ -39,42 +69,49 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
     try {
       client = await launchDeviceElectron(baseURL!, { tag: 'loop-picker' })
       await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
+      await revokeStaleDeviceGrants(client.page)
       await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      await prepareUsableModel(client.page)
       const conversationId = await createConversation(client.page)
       await gotoElectron(client.page, baseURL!, `/agent/c/${conversationId}?pick=1`)
+      await dismissPrivacyNotice(client.page)
 
       // §8.3.E 选择器弹窗。
-      const dialog = client.page.getByTestId('device-picker-dialog')
+      const dialog = pickerDialog(client.page)
       await expect(dialog).toBeVisible({ timeout: 20_000 })
       await expect(dialog.getByRole('heading', { name: '选择要交给 AI 的手机' })).toBeVisible()
-      await expect(dialog.getByTestId('device-picker-list')).toBeVisible()
-      const rows = dialog.locator('[data-testid="device-picker-row"]')
+      await expect(dialog.getByRole('radiogroup', { name: '可选择的手机' })).toBeVisible()
+      const rows = dialog.locator('[data-testid^="device-picker-row-"]')
       await expect(rows.first()).toBeVisible()
 
       // 未勾选同意、未选设备前「授权」禁用；取消关闭弹窗。
-      await expect(dialog.getByTestId('device-picker-authorize')).toBeDisabled()
-      await dialog.getByTestId('device-picker-consent').check()
-      await expect(dialog.getByTestId('device-picker-authorize')).toBeVisible()
+      await expect(dialog.getByTestId('device-picker-submit')).toBeDisabled()
+      await ensurePickerConsent(client.page)
+      await expect(dialog.getByTestId('device-picker-submit')).toBeEnabled()
       await dialog.getByTestId('device-picker-cancel').click()
       await expect(dialog).toBeHidden()
 
       // 重新打开选择器：选一台可选设备并授权。
-      await client.page.getByTestId('agent-device-toggle').click()
+      // `?pick=1` 首次进入时设备坞默认展开；取消后若坞已收起再点工具栏开关。
+      if (!(await client.page.getByTestId('device-dock-pick').isVisible().catch(() => false))) {
+        await client.page.getByTestId('agent-device-toggle').click()
+      }
       await client.page.getByTestId('device-dock-pick').click()
       await expect(dialog).toBeVisible()
-      await dialog.getByTestId('device-picker-consent').check()
-      const selectable = rows.filter({ hasNot: client.page.locator('[aria-disabled="true"]') })
-      const rowCount = await selectable.count()
-      if (rowCount > 0) await selectable.first().click()
-      await dialog.getByTestId('device-picker-authorize').click()
+      await ensurePickerConsent(client.page)
+      const selectable = pickerSelectableRows(client.page)
+      await expect(selectable.first()).toBeVisible({ timeout: 15_000 })
+      await selectable.first().click()
+      await expect(dialog.getByTestId('device-picker-submit')).toBeEnabled()
+      await dialog.getByTestId('device-picker-submit').click()
+      await expect(dialog).toBeHidden()
 
-      // 租约进入 pending；模拟桌面证明通道 ack=active（真机由主进程对账回执）。
-      const pending = await listPendingGrants(client.page)
+      // 租约进入 pending；主进程走桌面证明轮询并 ack=active（真机/夹具同一链路）。
+      const pending = await listPendingGrants(client.page, conversationId)
       expect(pending.length).toBeGreaterThan(0)
       const grant = pending[0]
-      await apiEvaluate(client.page, 'POST', `/agent/device-grants/${grant.id}/device-ack`, {
-        ack: 'active', generation: grant.generation, error_code: '',
-      })
+      await waitForGrantState(client.page, conversationId, grant.id, 'active')
 
       // 设备坞状态条进入观察态（data-phase 与 §8.3.D 对齐）。
       await expect(client.page.getByTestId('device-control-state')).toHaveAttribute('data-phase', 'observing', { timeout: 15_000 })
@@ -90,12 +127,35 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
     try {
       client = await launchDeviceElectron(baseURL!, { tag: 'loop-card' })
       await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
+      await revokeStaleDeviceGrants(client.page)
       await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      await prepareUsableModel(client.page)
       const conversationId = await createConversation(client.page)
       await gotoElectron(client.page, baseURL!, `/agent/c/${conversationId}`)
+      await dismissPrivacyNotice(client.page)
+
+      // 先建立并激活设备租约，否则写命令会被服务端以 device_grant_required 拒绝。
+      await client.page.getByTestId('agent-device-toggle').click()
+      await client.page.getByTestId('device-dock-pick').click()
+      const dialog = pickerDialog(client.page)
+      await expect(dialog).toBeVisible()
+      await ensurePickerConsent(client.page)
+      const selectable = pickerSelectableRows(client.page)
+      await expect(selectable.first()).toBeVisible({ timeout: 15_000 })
+      await selectable.first().click()
+      await dialog.getByTestId('device-picker-submit').click()
+      await expect(dialog).toBeHidden()
+      const pendingGrants = await listPendingGrants(client.page, conversationId)
+      expect(pendingGrants.length).toBeGreaterThan(0)
+      const grant = pendingGrants[0]
+      await waitForGrantState(client.page, conversationId, grant.id, 'active')
+      await expect(client.page.getByTestId('device-control-state')).toHaveAttribute('data-phase', 'observing', { timeout: 15_000 })
 
       // 驱动服务端产出一张写命令确认卡（device_tap）。
-      await client.page.getByRole('textbox', { name: '发送消息' }).fill(
+      const composer = client.page.getByRole('textbox', { name: '发送消息' })
+      await expect(composer).toBeEnabled({ timeout: 15_000 })
+      await composer.fill(
         '#tool load_tool_domain {"domain":"device"}\n#tool device_tap {"x":0.5,"y":0.5,"reason":"DC05-Q1 验收点按"}',
       )
       await client.page.getByRole('button', { name: '发送', exact: true }).click()
@@ -122,7 +182,7 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
       expect(body.approval_hash).toBeTruthy()
 
       // 人工接管：撤销 AI 租约（handoff 审计 device_handoff）。
-      await client.page.getByTestId('device-control-handoff').click()
+      await client.page.getByTestId('device-handoff').click()
       await expect(client.page.getByTestId('device-control-state')).toHaveAttribute('data-phase', 'human_owned', { timeout: 15_000 })
       await saveDeviceShot(client.page, 'device-ai-loop-card-confirmed-1440-light.png')
     } finally {
@@ -136,27 +196,38 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
     try {
       client = await launchDeviceElectron(baseURL!, { tag: 'loop-switch' })
       await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
+      await revokeStaleDeviceGrants(client.page)
       await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      await prepareUsableModel(client.page)
       const conversationId = await createConversation(client.page)
       await gotoElectron(client.page, baseURL!, `/agent/c/${conversationId}`)
+      await dismissPrivacyNotice(client.page)
 
       // 先在坞内选择设备（建立当前授权）。
       await client.page.getByTestId('agent-device-toggle').click()
       await client.page.getByTestId('device-dock-pick').click()
-      const dialog = client.page.getByTestId('device-picker-dialog')
+      const dialog = pickerDialog(client.page)
       await expect(dialog).toBeVisible()
-      await dialog.getByTestId('device-picker-consent').check()
-      const selectable = dialog.locator('[data-testid="device-picker-row"]').filter({ hasNot: client.page.locator('[aria-disabled="true"]') })
-      if (await selectable.count() > 0) await selectable.first().click()
-      await dialog.getByTestId('device-picker-authorize').click()
+      await ensurePickerConsent(client.page)
+      const selectable = pickerSelectableRows(client.page)
+      await expect(selectable.first()).toBeVisible({ timeout: 15_000 })
+      await selectable.first().click()
+      await dialog.getByTestId('device-picker-submit').click()
+      await expect(dialog).toBeHidden()
 
-      // 坞内下拉切换到另一台设备 → 二次确认条；取消留在原设备。
-      await client.page.getByTestId('device-dock-select').click()
-      const options = client.page.locator('[data-testid="device-dock-option"]')
-      if (await options.count() > 1) {
-        await options.nth(1).click()
+      // 等授权进入对话 grants 轮询、坞切到租约态后再切换（否则 grant 为空会直接切换无确认条）。
+      await expect(client.page.getByTestId('device-control-state')).toBeVisible({ timeout: 10_000 })
+      const select = client.page.getByRole('combobox', { name: '切换设备' })
+      await expect(select).toBeVisible({ timeout: 10_000 })
+      const optionValues = await select.locator('option').evaluateAll((options) =>
+        options.map((option) => (option as HTMLOptionElement).value),
+      )
+      if (optionValues.length > 1) {
+        await select.selectOption(optionValues[1])
         await expect(client.page.getByText('切换设备将结束当前授权')).toBeVisible()
         await client.page.getByRole('button', { name: '取消', exact: true }).click()
+        await expect(client.page.getByText('切换设备将结束当前授权')).toBeHidden()
       }
       await saveDeviceShot(client.page, 'device-ai-loop-switch-confirm-1440-light.png')
     } finally {

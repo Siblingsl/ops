@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   deviceApi,
+  deviceErrorCode,
   DEVICE_POLL_COMMANDS_MS,
   DEVICE_POLL_GRANTS_MS,
   DEVICE_POLL_TARGET_REQUESTS_MS,
@@ -14,6 +15,7 @@ import {
 import {
   deviceOnSessionEvent,
   deviceReleaseSession,
+  deviceSessionState,
   deviceStartSession,
 } from './device-bridge'
 import type {
@@ -162,8 +164,11 @@ export function useDeviceCapabilities() {
         connectedDevices: caps.connected_devices,
         runtimeState: caps.runtime_state,
       })
-    } catch {
-      setState((prev) => ({ ...prev, loading: false }))
+    } catch (e) {
+      // 服务端 flag 关闭时 capabilities 返回 409 agent_feature_unavailable；保留 reason 供关闭态判定，
+      // 避免离线/无权限与「尚未启用」混为一谈。
+      const code = deviceErrorCode(e)
+      setState((prev) => ({ ...prev, loading: false, available: false, reason: code || prev.reason }))
     }
   }, [])
 
@@ -295,6 +300,12 @@ export function useDeviceSession(deviceKey: string, embedMode?: DeviceEmbedMode)
         wsUrl: res.wsUrl,
         healthUrl: res.healthUrl,
         sessionState: { ok: true, state: 'connecting' },
+      })
+      // 复用主进程已存在的会话时不会再有 live 事件推送，需主动查询当前状态，
+      // 否则 UI 永远停在 connecting，人工接管后的 human_owned 判定也会失效。
+      void deviceSessionState(res.sessionId).then((st) => {
+        if (!st.ok || !st.state) return
+        setSession((prev) => (prev.sessionId === res.sessionId ? { ...prev, sessionState: st } : prev))
       })
     }
   }, [deviceKey])

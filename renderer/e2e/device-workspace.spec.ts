@@ -9,10 +9,12 @@ import { expect, test, type Page } from '@playwright/test'
 import { readFixtureHealth, readFixtureInputLog } from './fixtures/device/phonebeam-fixture'
 import {
   enableDeviceFeature,
+  enableLocalDeviceConnector,
   gotoElectron,
   launchDeviceElectron,
   loginElectron,
   saveDeviceShot,
+  setLocalDeviceQuality,
   setViewport,
   type DeviceElectron,
 } from './fixtures/device/device-launch'
@@ -26,6 +28,8 @@ async function openWorkspace(page: Page, baseURL: string) {
 async function fixtureBaseUrl(page: Page): Promise<string> {
   const iframe = page.locator('[data-testid="device-screen"] iframe').first()
   await expect(iframe).toBeAttached({ timeout: 15_000 })
+  await expect.poll(async () => (await iframe.getAttribute('src')) ?? '', { timeout: 15_000 })
+    .toMatch(/^https?:\/\/127\.0\.0\.1:\d+\//)
   const src = await iframe.getAttribute('src')
   if (!src) throw new Error('夹具 iframe 缺少 src')
   return new URL('/', src).href
@@ -39,13 +43,16 @@ test.describe('DEV-DC05-Q1 设备工作台', () => {
       client = await launchDeviceElectron(baseURL!, { tag: 'ws' })
       await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
       await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      // 默认 balanced 为 60fps；切到「流畅」30fps 以验证画质预设真实传入手机会话。
+      await setLocalDeviceQuality(client.page, 'smooth')
       await openWorkspace(client.page, baseURL!)
 
       // §8.3.B 左栏列表。
       await expect(client.page.getByTestId('devices-list')).toBeVisible()
       const rows = client.page.locator('[data-testid^="device-row-"]')
       await expect(rows.first()).toBeVisible({ timeout: 15_000 })
-      await expect(rows.first().getByText('Android')).toBeVisible()
+      await expect(rows.first()).toContainText('Android')
 
       // 中栏舞台与画面承载（默认 iframe 兜底；不挂 <phone-beam>）。
       await expect(client.page.getByTestId('device-stage')).toBeVisible()
