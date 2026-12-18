@@ -8,6 +8,20 @@
 - 打包态（`pnpm package` 产物 `OPS Desktop.exe`，`app.asar.unpacked` 启动）明细：`packaged/README.md`
 - 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；`evidence/` 为第一轮修复后复测；`evidence/model-r678/`、`packaged/evidence-r12/` 为第二轮（D-4..D-6）结果。
 
+## 第六轮（2026-12-18 深夜；R-9 三项人工子项：用户人工实测确认通过）
+
+用户本人在真机上手动完成 `r9-manual-checklist.md` 的 A/B/C 三项，于 2026-12-18 反馈「全部正常」；并**明确表示「不需要截图或记录，已经人工确认没问题了」**。据此 R-9 记为 **通过**，验收方式 = **用户人工实测确认**；无归档截图/命令输出是用户明确同意的记录方式（非缺口、不要求补交），本文不代填、不伪造任何机器产物（详见 `r9-manual-checklist.md` 的「执行记录」）。
+
+| # | 用例 | 最终结论 | 实测现象（用户人工实测） | 证据 |
+|---|---|---|---|---|
+| R-9 人工 A | Android 物理拔线静置 20s 后重插解锁 | **通过（用户人工实测确认）** | 拔线静置 20 秒出现断连；重插并解锁后自动恢复实时画面 | `r9-manual-checklist.md`「执行记录」 |
+| R-9 人工 B | Android 撤销 USB 调试授权 → 重新允许 | **通过（用户人工实测确认）** | 撤销后显示「未授权」、不无限重连；重新允许 USB 调试后恢复投屏 | 同上 |
+| R-9 人工 C | iPhone 锁屏/解锁、取消信任 → 重新信任 | **通过（用户人工实测确认）** | 锁屏解锁恢复；取消信任后显示「未信任」、不自动重连且 Windows 不再识别设备；重新信任后恢复投屏 | 同上 |
+
+- **R-9 总口径：通过**——自动部分（`adb reconnect` 断连自愈，开发态 `evidence/r9-adb-reconnect/` + 打包态 `evidence/r9-adb-reconnect-packaged/`）通过；三项人工子项由**用户人工实测确认通过**（无归档机器证据为用户明确同意）。
+- **E-13 评估（如实）**：真机验收矩阵 R-1～R-12 至此全部有结论（通过；带限制的 R-5 见下）；剩余仅为**已知观察项/限制**而非未执行用例——① R-5 iOS `back` 桥返回 ok 但设备侧无 oracle（实测未回网格，iOS 无 adb 类手段）；② 文本输入仅 ASCII（phonebeam 上游限制，Android/iOS 一致，已在 `device_text` 描述与输入框占位写明）；③ 历史已提交证据（33 个文件）旧脱敏残留 UDID 片段（文档卫生项）。**本轮不改 E-13 标签**：`docs/04 §13`、`docs/08 DEV-DC06-F1` 行、`docs/90 D-233` 的 E-13 状态文案仍写「真机验收未闭环/部分完成」，且不在本轮授权修改范围内；若 owner 认可上述口径，只需同步这几处状态行即可按 §0.3 DoD 标 E-13 交付。
+- 本轮无代码改动、无机器产物新增（仅更新清单执行记录、本 README 与 `docs/45` §10.6.1）；结束时 OPS 派生 `OPS Desktop.exe` / `phonebeam(.exe|-ops.exe)` 进程为 0（仅外部会话的 `pbwin.exe` 在跑，未触碰）。
+
 ## 第五轮（2026-12-18 深夜；O-7 根因定位 + D-11 修复重打包 + 打包态 R-6/R-7/R-8/R-12 全通过）
 
 **O-7 根因更正（推翻第四轮「编码器竞争」推论）**：第四轮「随包 0.1.0 运行时启动即 `phonebeam exited (4294967295)`」**不是**编码器竞争、不是随包 0.1.0 exe 缺陷、也不是 USB 状态，而是另一并行会话（session `38460757442483458`）的清理守卫 `guard2.ps1`（PID 27300，21:14:26 启动、3h 循环）每 1.2s 按进程名 `Name='phonebeam.exe'` 击杀命令行不含 `CTS\phonebeam\target\release\phonebeam.exe` 的进程（脚本 SHA-256 `BF617DCC…6C3C4`，日志 `packaged/evidence-o7-isolation/guard.log.txt` 记录 5 次击杀 OPS 派生 `phonebeam.exe`）。对照：随包 exe 原名启动 159ms 退出；**同哈希复制改名 `phonebeam-ops.exe` 存活 streaming health 200**；CTS 0.1.2 exe 复制命名 `phonebeam.exe` 同样被杀；`PING.EXE` 改名 `phonebeam.exe` 亦被杀（按名击杀）。守卫于 22:07:19 复查时已不在（非本任务所杀）。详见 `packaged/evidence-o7-isolation/README.md`。
@@ -26,7 +40,7 @@
 
 - 本轮补跑口径：所有 R-6/R-7/R-8/R-12 打包态证据均来自 **22:04:29 D-11 新打包产物**；默认路径（不设 `RT_PHONEBEAM_EXE`、`exePath=''`，应用自动 spawn `app.asar.unpacked/.../phonebeam.exe`）在守卫消失后完整跑通 `R6→R7→R8`（`ai-default2`，`checks.revoked_after_R6=1 / revoked_after_R7=1`），证明随包 0.1.0 运行时本身可正常启动 streaming。覆盖路径用例（`ai`/`ai-r78`/`r12-mirror`）只在守卫仍存续的 21:52–22:2x 窗口内用于排除守卫干扰，不是交付口径依赖。
 - 两次 harness 修正：`rt-r678-ai.cjs` 增加 `revokeAllActiveGrants()`（每项前后撤销活动租约，避免 R6→R7/R8 触发 §4.4 互斥 409）与 `RT_PHONEBEAM_EXE` 覆盖支持、清理范围扩到 `phonebeam-ops.exe`/`app.asar.unpacked`/本次临时 profile；`rt-common.cjs` `sanitizeText` 补 `8-16` 位 iOS UDID 模式（旧正则漏掉紧贴中文/字母的 UDID）；本轮新证据截图对 r7 的 UDID 区域按白底覆盖脱敏。`rt-r12-mirror.cjs` 加 `RT_EVID_OUT`/`RT_PHONEBEAM_EXE`/`runtime_override_exe` 记录。
-- 仍未闭环（不冒充）：R-9 人工子项（`r9-manual-checklist.md` A1–A3/B1–B2/C1–C4）；R-5 iOS `back` 无设备侧 oracle、文本 ASCII-only；历史已提交证据（33 个文件，第四轮及之前）仍含旧脱敏规则残留的 UDID 片段 `0000…10-000110340E6B801E`，本轮未改动历史证据，如需统一清洗另立任务。
+- 仍未闭环（不冒充，截至第五轮）：R-9 人工子项（`r9-manual-checklist.md` A1–A3/B1–B2/C1–C4；第六轮更新：用户人工实测确认通过，2026-12-18 用户明确同意不归档截图/记录）；R-5 iOS `back` 设备侧无 oracle、文本 ASCII-only（已知观察项）；历史已提交证据（33 个文件，第四轮及之前）仍含旧脱敏规则残留的 UDID 片段 `0000…10-000110340E6B801E`，本轮未改动历史证据，如需统一清洗另立任务。
 
 ## 第四轮（2026-12-18 夜间；新打包产物复验：iOS R-4/R-5/R-9 闭环，R-6/R-7/R-8 与 R-12 镜像受阻于运行时会话启动）
 
@@ -42,7 +56,7 @@
 
 **O-7 运行时阻塞定位（本轮新增观察，未修）**：随包运行时 `desktop/node_modules/phonebeam/npm/bin/phonebeam.exe`（自报 0.1.0，2,931,200 B，SHA-256 `544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2`，与 `resources/app.asar.unpacked` 内同名 exe 哈希一致）在 21:00 之后于本机对 Android **任何**参数都立即退出（应用实际参数为 `android --port 0 --serial 6d706def --max-size 1280 --bit-rate 8000000 --fps 60`，退出码 4294967295、无 stdout/stderr；`RUST_LOG=debug` 只打出 `scrcpy: [server] INFO: Device ...` 后即退出），iOS 在 `event=ready` 后约 2s 退出；同一台设备、同一时刻用仓库内另一份运行时 `F:\code\project\CTS\phonebeam\target\release\phonebeam.exe`（3,567,616 B，0.1.2 系）以**完全相同**的参数可正常 `streaming`（health 200、756×1600、avc1）。adb logcat 同期反复出现 `OMX-VENC ... async_venc_message_thread interrupted to be exited`（编码器反复 init/deinit）。据此判定：本轮失败**不在打包产物代码路径**（同一产物在 20:0x–20:3x 的 R-4/R-5/R-9 均正常出帧），而在随包运行时二进制/编码器竞争（外部 CTS 常驻 18099 与 OPS 会话并存，且 0.1.0 exe 退出信息缺失，与 O-1「包 0.1.2 / exe 0.1.0」口径不一致）。待办：单机隔离（暂停外部 CTS）复跑、或把随包运行时升级到与 0.1.2 一致并重打包，再补 R-12 镜像/控制条与 R-6/R-7/R-8 的打包态证据；本轮不以旧产物证据或桥返回 ok 冒充新产物通过。
 
-**R-9 人工子项清单**：三项需人工配合的子项已整理为一页版 `r9-manual-checklist.md`（A1–A3 Android 物理拔线 20s 重插、B1–B2 Android 撤销 USB 调试授权 `unauthorized`、C1–C4 iPhone 锁屏/取消信任 `unpaired`，含前置基线命令、预期现象、证据回填方式与 `## 执行记录` 待填区；明确不得用 `adb kill-server`、不得重启 App 掩盖失败后记通过）。本轮未执行，仍为未闭环项。
+**R-9 人工子项清单**：三项需人工配合的子项已整理为一页版 `r9-manual-checklist.md`（A1–A3 Android 物理拔线 20s 重插、B1–B2 Android 撤销 USB 调试授权 `unauthorized`、C1–C4 iPhone 锁屏/取消信任 `unpaired`，含前置基线命令、预期现象、证据回填方式与 `## 执行记录` 待填区；明确不得用 `adb kill-server`、不得重启 App 掩盖失败后记通过）。本轮未执行，仍为未闭环项（第六轮更新：用户已人工实测并确认全部正常，验收方式=用户人工实测确认，用户明确同意不归档截图/记录）。
 
 ## 第三轮（2026-12-18 晚间；R-2/R-3/O-5 复验、R-9 自动断连、R-12 iOS 打包态补跑）
 
