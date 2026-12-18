@@ -8,6 +8,26 @@
 - 打包态（`pnpm package` 产物 `OPS Desktop.exe`，`app.asar.unpacked` 启动）明细：`packaged/README.md`
 - 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；`evidence/` 为第一轮修复后复测；`evidence/model-r678/`、`packaged/evidence-r12/` 为第二轮（D-4..D-6）结果。
 
+## 第三轮（2026-12-18 晚间；R-2/R-3/O-5 复验、R-9 自动断连、R-12 iOS 打包态补跑）
+
+| # | 用例 | 最终结论 | 关键实测 | 证据 |
+|---|---|---|---|---|
+| R-2/R-3/O-5 | Android 投屏/反控/帧率口径 | **通过（带限制）** | O-5：静态 Settings 空闲 9.2 fps 属静态不发帧；Chrome 持续滑动 11s 平均 decoded **30.5**、health frames 增量 **30.6**（≥25，`active_ge25:true`）→ 旧证据 <25 是静态采样统计口径。R-3 rotate（Chrome 页面）：health `606×1280→1280×606`、adb 截屏 `1080×2280→2280×1080`，恢复后 `user_rotation=0,accelerometer_rotation=0`；`wheel_changed:true`、`right_back_home:true`。中文/Unicode 不落字（`text_oracle:"ascii_only"`，phonebeam 上游仅 ASCII）；按 docs/45 G8 最小修复：`device_text` 工具描述与 `DeviceTextInput` placeholder 明确 Android 仅支持 ASCII、中文人工粘贴。 | `evidence/r235-o5-android/`、`dev/rt-r235-o5.cjs` |
+| R-9 | 断线恢复（自动部分） | **通过（自动 adb transport 断连；人工子项未执行）** | `adb reconnect`：`state_sequence=["live","disconnected","live"]`，`events_sequence_raw=["session-state:disconnected","session-state:live"]`；断线时设备坞「连接已断开」/占位「画面连接已断开，正在重连…」，恢复后新端口 iframe streaming、新 health 200、旧 health 已失效（`iframe_port_changed:true`、`auto_recovered_without_manual_click:true`）；OPS 派生 phonebeam `1→1` 无堆积、脚本退出后 0。 | `evidence/r9-adb-reconnect/`、`dev/rt-r9-reconnect.cjs` |
+| R-12 | 打包态 iOS 投屏+控制条（iPhone 重新附着后补跑） | **通过** | 既有打包产物 `OPS Desktop.exe`（SHA-256 `a676f9e5…8afa2c`，含 D-1..D-6；本轮未重新打包）：discovery Android+iOS 均 `device/usb`；iOS 工作台 iframe `http://127.0.0.1:52118/?embed=1` `streaming/ready=true`、health 200 `1170×2532` `video/hevc`（4 次采样 decoded 53→107）；iOS 控制条 13 键，`rotate` 返回 `{ok:false, code:'device_action_not_supported'}`；Android 同步复验通过（14 键、streaming、health 200 `606×1280`、home/back ok）。 | `packaged/evidence-r12/r12-mirror/r12-mirror.json` 及同目录 android/ios/workspace PNG |
+
+### 第三轮发现并修复的缺陷（R-9）
+
+| 编号 | 缺陷 | 修复 | 回归 |
+|---|---|---|---|
+| D-7（high） | `manager.ts` `onEvent` 把 Node EventEmitter 监听器直接当 `(event,payload)` 用，实际只收到 payload，IPC 层把对象当 `kind`，渲染器 preload 全部丢弃 → 断线后 UI 状态条/占位不更新 | 按事件名分别包装 handler，显式 `cb('session-state', payload)`/`devices-changed`/`runtime-changed` | `desktop/test/device-connector-manager.test.cjs` onEvent 转发/取消订阅 |
+| D-8（high） | `onEnded` 与 `child exit` 重复触发并发重启；同名 `sessionId` 重启覆盖 transport 句柄，旧回调误触发新会话并堆积 phonebeam | `handleExit` 断开态早退；`restartEntry` 先 `stopSession` 旧句柄再启动；transport 回调绑定本次 `SessionHandle`，`startSession` 先停旧同名句柄 | `device-connector-session.test.cjs` 重复退出/重启刷新；`device-connector-transport.test.cjs` 同名重启隔离 |
+| D-9（high） | 自愈重启换端口后渲染器只更新 `sessionState`，iframe/health 仍持旧端口死链 | `use-device.ts` 收到 `live` 事件后 `refreshAfterRestart` 重新 `deviceStartSession` 更新三个 URL，设备缓存暂空时 600ms×8 重试 | `renderer/tests/device-workspace.test.mjs` 守卫 + 真机 R-9 |
+| D-10（medium） | 重启尝试失败一次即永久 `ended/restart-failed`，未按下一档退避重试；`adb reconnect` 刚恢复时 phonebeam 首次拉起可能因设备未就绪失败 | 失败也消耗一次重启尝试，未达 `MAX_RESTARTS=2` 时按下一档退避继续重试，耗尽才置 `ended` | `device-connector-session.test.cjs` 首次失败第二次成功回 `live`；真机 R-9 |
+
+- 第三轮回归：`desktop` `pnpm build` 后 `node --test test/device-connector-{manager,session,transport}.test.cjs` **54 pass / 0 fail**；`renderer` `device-workspace.test.mjs` + `device-embed-methods.test.mjs` **18 pass / 0 fail**；`server` `go test ./internal/app -run 'TestDeviceConnectorCatalogShape|TestDeviceConnector' -count=1` ok。
+- 第三轮未闭环/剩余项：R-9 人工子项（Android 物理拔线 20s 并重插、Android 撤销 USB 调试授权 `unauthorized`、iPhone 锁屏/取消信任 `unpaired`）无执行证据；R-4 iOS fps 仍沿用第一轮 18.6<25（本轮未重测）；R-5 iOS 除 rotate 外的设备侧 oracle 仍无 adb 类手段；iOS 中文/滚轮/右键不适用；本轮打包 exe 未重建（最新 R-9/R-3 修复仅在开发态验证）。
+
 ## 第二轮总矩阵（2026-12-18 下午；真实模型 `auto/deepseek-v4.1-flash`）
 
 | # | 用例 | 最终结论 | 关键实测 | 证据 |

@@ -1668,6 +1668,19 @@ cd desktop; pnpm test:e2e:renderer
 
 #### 10.6.1 真机验收进度（2026-12-18，DEV-DC06-RT）
 
+**第三轮（2026-12-18 晚间，R-2/R-3/O-5 复验、R-9 自动断连与 R-12 iOS 打包态补跑）**
+
+- R-2/R-3/O-5（Android OnePlus 6 真机，证据 `docs/42-evidence/DEV-DC06-RT/evidence/r235-o5-android/r235-o5-android.json`）：**O-5 关闭**——静态 Settings 空闲 9.2 fps 属静态不发帧；Chrome 持续滑动 11s 平均 decoded **30.5**、health frames 增量 **30.6**（`active_ge25:true`），旧 <25 为静态采样统计口径。**R-3 rotate 通过**（Chrome 页面）：health `606×1280→1280×606`、adb 截屏 `1080×2280→2280×1080`，`rotate_changed:true`；恢复后 `user_rotation=0,accelerometer_rotation=0`、health 回到 `606×1280`（health 的 `rotation` 字段仍为 0，方向以宽高交换+截屏尺寸+adb 为准）。滚轮（`wheel_changed:true`）与右键返回（`right_back_home:true`，焦点回 SettingsHomepageActivity）设备侧落地通过。中文/Unicode 文本 `deviceSendInput` 返回 `{ok:true}` 但 uiautomator dump 不落字，仅 ASCII 落字（`text_oracle:"ascii_only"`，phonebeam 上游行为）；按 §10.8/G8 做最小修复：`server/internal/app/agent_tools_device.go` 的 `device_text` 描述与 `renderer/pages/agent/DeviceTextInput.tsx` placeholder 明确 Android 仅支持 ASCII、中文请用户人工粘贴，并补单测断言。
+- R-9 自动化断连（安全触发 `adb reconnect`，不碰设备设置/不撤销授权/不清数据；证据 `docs/42-evidence/DEV-DC06-RT/evidence/r9-adb-reconnect/r9-adb-reconnect.json`）：**自动部分通过**——`state_sequence=["live","disconnected","live"]`，断线时设备坞显示「连接已断开」/「画面连接已断开，正在重连…」，无需人工点击即恢复新端口 iframe streaming、新 health 200、旧 health 失效（`iframe_port_changed:true`、`auto_recovered_without_manual_click:true`）；OPS 派生 phonebeam `1→1` 无堆积、脚本退出后 0（外部 CTS phonebeam 不计且未 kill）。本轮暴露并修复 4 个缺陷（均补单测）：
+  - D-7：`desktop/src/device-connector/manager.ts` 的 `onEvent` 监听器实际只收到 payload，IPC `kind` 收到对象被 preload 丢弃，断线事件到不了渲染器；改为按事件名分别包装 `cb('session-state', payload)` 等。
+  - D-8：`onEnded` 与 `child exit` 重复触发并发重启，且同名 `sessionId` 重启覆盖 transport 句柄导致旧回调误触发新会话、堆积 phonebeam；`handleExit` 断开态早退、`restartEntry` 先停旧会话再启动、transport 回调绑定本次 handle、同名启动先停旧句柄。
+  - D-9：重启换端口后 `renderer/lib/use-device.ts` 仍持旧 `embedUrl/wsUrl/healthUrl`；收到 `live` 事件后重新 `deviceStartSession` 更新三 URL（设备缓存暂空时 600ms×8 重试）。
+  - D-10：重启尝试失败一次即 `ended/restart-failed`，未按下一档退避重试；改为失败也消耗一次尝试并按下一档退避，耗尽 `MAX_RESTARTS=2` 才置 ended。
+  - R-9 仍待人工子项（无自动证据）：Android 物理拔线 20s 并重插；Android 设置→开发者选项→撤销 USB 调试授权（`unauthorized`）；iPhone 锁屏/取消信任（`unpaired`）。adb 无法驱动授权/信任，不得以 `adb reconnect` 冒充。
+- R-12 打包态 iOS 补跑（iPhone 重新附着 USB/PnP 为 Apple iPhone 后）：**通过**——沿用既有打包产物 `desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe`（SHA-256 `a676f9e5ff67f908a798319a215742e56286e80b7de6ec5bfda19e93ff8afa2c`，含 D-1..D-6；本轮未重新打包）：`packaged/evidence-r12/r12-mirror/r12-mirror.json` 显示发现 Android+iOS 均 `device/usb`；iOS 工作台 iframe `http://127.0.0.1:52118/?embed=1` `streaming/ready=true`、health 200 `1170×2532` `video/hevc`，控制条 13 键，`rotate` 返回 `{ok:false, code:'device_action_not_supported'}`；Android 同步复验通过（14 键，streaming，health 200 `606×1280`，home/back ok）。同目录保留 `android-workspace.png`/`ios-workspace.png`/`workspace-devices.png`。
+- 第三轮回归：`desktop` `pnpm build` + `node --test test/device-connector-manager.test.cjs test/device-connector-session.test.cjs test/device-connector-transport.test.cjs` **54 pass / 0 fail**；`renderer` `node --test tests/device-workspace.test.mjs tests/device-embed-methods.test.mjs` **18 pass / 0 fail**；`server` `go test ./internal/app -run 'TestDeviceConnectorCatalogShape|TestDeviceConnector' -count=1` ok。
+- 第三轮结束后仍未闭环：R-9 三项人工子项；R-4 iOS fps 仍沿用第一轮 18.6<25（本轮未重测）；R-5 iOS 除 rotate 外设备侧 oracle 仍缺；最新 R-9/R-3 修复未进入打包 exe（仅开发态验证）；中文输入仅明确限制为 ASCII。仍不标记 E-13 完成。
+
 **第二轮（2026-12-18 下午，真实视觉模型接入后收口）**
 
 - 真实视觉模型网关（OpenAI 兼容 `http://127.0.0.1:3425/v1`，密钥不落证据）作为服务端 provider 接入后自检：`auto/deepseek-v4.1-flash` 的 `core_ok/chat_ok/tools_ok/vision_ok` 全 true；`gpt/auto` 不支持工具调用，未用于 agent 闭环。能力快照 `model_vision_ok=true`（`evidence/env/model-selftest.json`、`evidence/env/capabilities-with-vision.json`）。

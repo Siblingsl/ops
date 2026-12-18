@@ -636,16 +636,20 @@ export class DeviceConnectorManager extends EventEmitter {
 
   // ---- 事件转发 ----
 
-  /** 订阅会话 / 设备 / 运行时事件；返回取消订阅函数。 */
+  /** 订阅会话 / 设备 / 运行时事件；回调固定收到 (kind, payload)；返回取消订阅函数。 */
   onEvent(cb: (event: ManagerEvent, payload?: unknown) => void): () => void {
-    const handler = (event: ManagerEvent, payload?: unknown) => cb(event, payload);
-    this.on('session-state', handler);
-    this.on('devices-changed', handler);
-    this.on('runtime-changed', handler);
+    // EventEmitter 监听器只收到 emit 的 payload，不会收到事件名；必须显式包一层把 kind 传给回调，
+    // 否则 IPC 层会把 payload 当作 kind，`typeof kind !== 'string'` 被渲染器 preload 丢弃。
+    const onSessionState = (payload?: unknown) => cb('session-state', payload);
+    const onDevicesChanged = (payload?: unknown) => cb('devices-changed', payload);
+    const onRuntimeChanged = (payload?: unknown) => cb('runtime-changed', payload);
+    this.on('session-state', onSessionState);
+    this.on('devices-changed', onDevicesChanged);
+    this.on('runtime-changed', onRuntimeChanged);
     return () => {
-      this.off('session-state', handler);
-      this.off('devices-changed', handler);
-      this.off('runtime-changed', handler);
+      this.off('session-state', onSessionState);
+      this.off('devices-changed', onDevicesChanged);
+      this.off('runtime-changed', onRuntimeChanged);
     };
   }
 

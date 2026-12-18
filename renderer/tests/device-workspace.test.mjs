@@ -68,6 +68,14 @@ test('R2：无「全部/批量」入口（D-117 红线）', () => {
   }
 })
 
+test('DEV-DC06 R-9：live 事件后重新获取会话信息，断线自愈换端口后刷新 embedUrl/wsUrl/healthUrl', () => {
+  const useDevice = read('../lib/use-device.ts')
+  assert.match(useDevice, /refreshAfterRestart/)
+  assert.match(useDevice, /state\.state === 'live'/)
+  assert.match(useDevice, /embedUrl: res\.embedUrl/)
+  assert.match(useDevice, /healthUrl: res\.healthUrl/)
+})
+
 test('R2：控制条/文本/刷新优先走主进程 deviceSendInput（WS 兜底）；截图走 deviceSaveScreenshot；关闭投屏走 deviceStopSession', () => {
   assert.match(devices, /deviceSendInput\(session\.sessionId, \{ type: 'key', name \}\)/)
   assert.match(devices, /deviceSendInput\(session\.sessionId, \{ type: 'text', text \}\)/)

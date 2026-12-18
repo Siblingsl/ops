@@ -333,6 +333,9 @@ export class SessionRegistry extends EventEmitter {
 
   private handleExit(entry: InternalEntry, reason: string): void {
     if (entry.ended) return;
+    // 同一会话可能先收到 session.onEnded，再收到 child exit（或反之）；只在首次退出进入监督，
+    // 否则会并发注册多个退避定时器，重复拉起 phonebeam 进程。
+    if (entry.state === 'disconnected') return;
     entry.state = 'disconnected';
     this.emit('session-state', { sessionId: entry.sessionId, state: 'disconnected', reason });
 
@@ -347,12 +350,23 @@ export class SessionRegistry extends EventEmitter {
       return;
     }
     const backoff = this.restartBackoffsMs[entry.restarts] ?? this.restartBackoffsMs[this.restartBackoffsMs.length - 1];
-    entry.restartTimer = this.timers.setTimeout(() => this.restartEntry(entry), backoff);
+    entry.restartTimer = this.timers.setTimeout(() => {
+      entry.restartTimer = undefined;
+      void this.restartEntry(entry);
+    }, backoff);
   }
 
   private async restartEntry(entry: InternalEntry): Promise<void> {
     if (entry.ended || this.entries.get(entry.deviceKey) !== entry) return;
     try {
+      const previousSessionId = entry.sessionId;
+      try {
+        // 先结束旧会话/旧子进程，避免同一 sessionId 在 transport 中残留旧句柄与新进程并存。
+        await this.transport.stopSession(previousSessionId);
+      } catch {
+        // 旧会话可能已退出；清理失败不阻断重启。
+      }
+      if (entry.ended || this.entries.get(entry.deviceKey) !== entry) return;
       const info = await this.transport.startSession(
         { platform: entry.platform, externalId: entry.externalId },
         entry.startOpts,
@@ -365,6 +379,19 @@ export class SessionRegistry extends EventEmitter {
       this.transport.onExit(info.sessionId, (reason) => this.handleExit(entry, reason));
       this.emit('session-state', { sessionId: info.sessionId, state: 'live', reason: 'restarted' });
     } catch (err: unknown) {
+      // R-9：adb transport 刚重连时 phonebeam 首次拉起可能因设备尚未就绪而失败；
+      // 失败同样消耗一次退避尝试，未达上限则按下一档退避继续重试，而不是首次失败就落 ended。
+      entry.restarts += 1;
+      if (entry.restarts < MAX_RESTARTS) {
+        const backoff =
+          this.restartBackoffsMs[entry.restarts] ??
+          this.restartBackoffsMs[this.restartBackoffsMs.length - 1];
+        entry.restartTimer = this.timers.setTimeout(() => {
+          entry.restartTimer = undefined;
+          void this.restartEntry(entry);
+        }, backoff);
+        return;
+      }
       entry.state = 'ended';
       entry.ended = true;
       entry.lastError = err instanceof Error ? err.message : String(err);

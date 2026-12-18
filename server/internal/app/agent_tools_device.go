@@ -85,7 +85,7 @@ func deviceConnectorTools() []AgentTool {
 		{
 			Name: "device_text", Domain: "device", Kind: toolW, Method: http.MethodPost,
 			Path:        "/tools/device/commands",
-			Description: "向当前文本控件输入文本（1..200 字）。写类动作只生成确认卡，须用户逐张确认后执行。",
+			Description: "向当前文本控件输入 ASCII 文本（1..200 字；Android 真机实测中文/Unicode 不会落字，中文请提示用户人工粘贴）。写类动作只生成确认卡，须用户逐张确认后执行。",
 			Params: []ToolParam{
 				pBody("text", `{"type":"string","minLength":1,"maxLength":200}`, true, "U"),
 				pBody("reason", `{"type":"string","maxLength":120}`, false, "U"),

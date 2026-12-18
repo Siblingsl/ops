@@ -188,6 +188,51 @@ test('startSession 映射 embed/ws/health；onExit 在停止后回调；stopSess
   await transport.stopSession(info.sessionId);
 });
 
+test('DEV-DC06 R-9：同一 sessionId 重启时旧句柄的 onEnded/child exit 不误触发新会话，旧会话被停止', async () => {
+  const created = [];
+  const adapter = makeAdapter({
+    startPhoneBeam: async () => {
+      let endedCb = null;
+      let exitCb = null;
+      const handle = {
+        id: 'same-session-id',
+        device: 'Mock Android Device',
+        port: 54000 + created.length,
+        embed: `http://127.0.0.1:${54000 + created.length}/?embed=1`,
+        ws: `ws://127.0.0.1:${54000 + created.length}/ws`,
+        health: `http://127.0.0.1:${54000 + created.length}/health`,
+        stopped: false,
+        child: { once: (ev, cb) => { if (ev === 'exit') exitCb = cb; } },
+        onEnded: (cb) => { endedCb = cb; },
+        stop: () => { handle.stopped = true; },
+        fireEnded: () => { if (endedCb) endedCb('ended'); },
+        fireExit: () => { if (exitCb) exitCb(0); },
+      };
+      created.push(handle);
+      return handle;
+    },
+  });
+  const transport = new PhoneBeamTransport({ adapter, overrideExe: FIXTURE_CMD });
+  const first = await transport.startSession({ platform: 'android', externalId: 'MOCK-ANDROID-001' });
+  const firstReasons = [];
+  transport.onExit(first.sessionId, (reason) => firstReasons.push(reason));
+  const second = await transport.startSession({ platform: 'android', externalId: 'MOCK-ANDROID-001' });
+  assert.equal(second.sessionId, first.sessionId);
+  assert.equal(created[0].stopped, true);
+  assert.deepEqual(firstReasons, ['stopped']);
+
+  const secondReasons = [];
+  transport.onExit(second.sessionId, (reason) => secondReasons.push(reason));
+  // 旧进程迟到的退出事件不能影响新会话。
+  created[0].fireEnded();
+  created[0].fireExit();
+  assert.deepEqual(secondReasons, []);
+  created[1].fireEnded();
+  assert.deepEqual(secondReasons, ['ended']);
+  created[1].fireExit();
+  assert.deepEqual(secondReasons, ['ended']);
+});
+
 test('start 挂起时按启动超时口径拒绝（测试注入 30ms 短超时）', async () => {
   const adapter = makeAdapter({ startPhoneBeam: () => new Promise(() => {}) });
   const transport = new PhoneBeamTransport({ adapter, overrideExe: FIXTURE_CMD, startTimeoutMs: 30 });

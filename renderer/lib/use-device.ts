@@ -312,10 +312,27 @@ export function useDeviceSession(deviceKey: string, embedMode?: DeviceEmbedMode)
 
   useEffect(() => {
     void start()
+    const refreshAfterRestart = (expectedSessionId: string, state: DeviceSessionStateResult, attempt = 0) => {
+      if (!deviceKey || attempt > 8) return
+      // 主进程断线自愈会重启 phonebeam 并分配新端口，sessionId 仍按设备固定；
+      // 这里重新取一次会话信息刷新 embedUrl/wsUrl/healthUrl，避免 iframe 留在旧端口死链。
+      // live 事件可能早于下一次设备发现（lastDevices 缓存短暂缺少该设备），失败时短暂重试。
+      void deviceStartSession(deviceKey, {}).then((res) => {
+        if (!res.ok) {
+          window.setTimeout(() => refreshAfterRestart(expectedSessionId, state, attempt + 1), 600)
+          return
+        }
+        releaseRef.current = res.sessionId
+        setSession((prev) => (prev.sessionId === expectedSessionId
+          ? { ...prev, sessionId: res.sessionId, embedUrl: res.embedUrl, wsUrl: res.wsUrl, healthUrl: res.healthUrl, sessionState: state }
+          : prev))
+      })
+    }
     const unsub = deviceOnSessionEvent((event: DeviceSessionEvent) => {
       if (event.sessionId && event.state) {
         const state = event.state
         setSession((prev) => (prev.sessionId === event.sessionId ? { ...prev, sessionState: state } : prev))
+        if (state.state === 'live' && event.sessionId) refreshAfterRestart(event.sessionId, state)
       }
     })
     return () => {
@@ -323,7 +340,7 @@ export function useDeviceSession(deviceKey: string, embedMode?: DeviceEmbedMode)
       void releaseTrackedDeviceSession(releaseRef.current)
       releaseRef.current = null
     }
-  }, [start])
+  }, [deviceKey, start])
 
   const reload = useCallback(async () => {
     await releaseTrackedDeviceSession(releaseRef.current)

@@ -45,7 +45,7 @@ export function DeviceTextInput({ onSend, onCancel, disabled = false, autoFocus 
         className="device-text-input-field"
         type="text"
         value={value}
-        placeholder="输入要发送到手机的文本（≤200 字）"
+        placeholder="输入要发送到手机的文本（≤200 字）；Android 仅支持 ASCII，中文请人工粘贴"
         maxLength={200}
         disabled={disabled}
         onCompositionStart={() => {

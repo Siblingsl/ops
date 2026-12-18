@@ -201,6 +201,60 @@ test('ended/child exit 退避重启最多 2 次，仍失败置 ended；主动 st
   assert.equal(entry.restarts, 2);
 });
 
+test('DEV-DC06 R-9：同一会话重复退出只重启一次，重启前停止旧句柄并刷新端口', async () => {
+  const transport = makeMockTransport();
+  const registry = createSessionRegistry({
+    transport,
+    idleGraceMs: 30,
+    restartBackoffsMs: [20, 20],
+  });
+  const session = await registry.startSession({ platform: 'android', externalId: 'A-R9' }, {}, 650);
+  const oldInfo = session;
+  transport.emitExit(session.sessionId, 'ended');
+  transport.emitExit(session.sessionId, 'child-exit');
+  await sleep(50);
+  // 两次退出事件只允许触发一次重启，避免并发拉起多个 phonebeam。
+  assert.equal(transport.startCalls, 2);
+  const entry = registry.getEntry(session.sessionId);
+  assert.equal(entry.state, 'live');
+  assert.equal(entry.restarts, 1);
+  assert.notEqual(entry.info.embedUrl, oldInfo.embedUrl);
+  assert.match(entry.info.embedUrl, /^http:\/\/127\.0\.0\.1:\d+\/\?embed=1$/);
+});
+
+test('DEV-DC06 R-9：首次重启失败按下一档退避继续重试，第二次成功仍回 live', async () => {
+  const transport = makeMockTransport();
+  const origStart = transport.startSession.bind(transport);
+  let failOnce = 0;
+  transport.startSession = async (device, opts) => {
+    if (failOnce > 0) {
+      failOnce -= 1;
+      transport.startCalls += 1;
+      const err = new Error('adb: the scrcpy server exited before connecting');
+      err.code = 'device_offline';
+      throw err;
+    }
+    return origStart(device, opts);
+  };
+  const registry = createSessionRegistry({
+    transport,
+    idleGraceMs: 30,
+    restartBackoffsMs: [15, 25],
+  });
+  const events = [];
+  registry.on('session-state', (ev) => events.push(ev));
+  const session = await registry.startSession({ platform: 'android', externalId: 'A-R9-BACKOFF' }, {}, 651);
+  failOnce = 1; // 仅让首次重启尝试失败，第二次重试成功
+  transport.emitExit(session.sessionId, 'ended');
+  await sleep(90);
+  const entry = registry.getEntry(session.sessionId);
+  assert.equal(entry.state, 'live');
+  assert.equal(entry.restarts, 2);
+  assert.equal(transport.startCalls, 3); // 初始 + 首次失败重试 + 第二次成功
+  assert.equal(events.some((e) => e.state === 'ended'), false);
+  assert.equal(events.filter((e) => e.state === 'live' && e.reason === 'restarted').length, 1);
+});
+
 test('主动 stopSession 后 child exit 不触发重启；重复 stop 幂等', async () => {
   const transport = makeMockTransport();
   const registry = createSessionRegistry({ transport, idleGraceMs: 30 });

@@ -1,0 +1,1475 @@
+{
+  "started_at": "2026-12-18T10:33:42.683Z",
+  "target": "dev",
+  "admin_user": "skyeder",
+  "items": {},
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "discovery": {
+    "devices": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      }
+    ],
+    "android": true,
+    "ios": false
+  },
+  "session_start": {
+    "ok": true,
+    "sessionId": "6d70…ef",
+    "embedUrl": "http://127.0.0.1:52239/?embed=1",
+    "wsUrl": "ws://127.0.0.1:52239/ws",
+    "healthUrl": "http://127.0.0.1:52239/health",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "embedMode": "iframe"
+  },
+  "session_state_live": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "state": "live"
+    },
+    "waited_ms": 3
+  },
+  "embed_base": {
+    "frame_found": true,
+    "state": "streaming",
+    "ready": true,
+    "frames": 25,
+    "decoded": 25,
+    "fps": 10,
+    "recvFps": 10,
+    "idle": true,
+    "rotation": 0,
+    "codec": "avc1.640020",
+    "config": {
+      "width": 606,
+      "height": 1280,
+      "rotation": 0
+    }
+  },
+  "control_bar": [
+    "home",
+    "back",
+    "recents",
+    "power",
+    "volume_up",
+    "volume_down",
+    "mute",
+    "notifications",
+    "quick_settings",
+    "rotate",
+    "text",
+    "screenshot",
+    "fullscreen",
+    "keyframe"
+  ],
+  "fps_idle": {
+    "label": "idle_static_settings",
+    "samples": [
+      {
+        "at_ms": 26,
+        "wall": "2026-12-18T10:33:53.512Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 101,
+          "decoded": 101,
+          "fps": 23,
+          "recvFps": 23,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1572480,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 103,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 6130,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 1043,
+        "wall": "2026-12-18T10:33:54.529Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 112,
+          "decoded": 112,
+          "fps": 11,
+          "recvFps": 11,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1600400,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 114,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 7157,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 2064,
+        "wall": "2026-12-18T10:33:55.550Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 124,
+          "decoded": 124,
+          "fps": 12,
+          "recvFps": 12,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1630880,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 126,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 8179,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 3138,
+        "wall": "2026-12-18T10:33:56.624Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 127,
+          "decoded": 127,
+          "fps": 7,
+          "recvFps": 7,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1638416,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 129,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 9251,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 4151,
+        "wall": "2026-12-18T10:33:57.637Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 138,
+          "decoded": 138,
+          "fps": 5,
+          "recvFps": 5,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1666176,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 140,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 10265,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 5169,
+        "wall": "2026-12-18T10:33:58.655Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 148,
+          "decoded": 148,
+          "fps": 11,
+          "recvFps": 11,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1691296,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 150,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 11284,
+          "width": 606
+        }
+      }
+    ],
+    "delta": [
+      {
+        "at_ms": 1043,
+        "decoded_fps": 10.8,
+        "health_frames_fps": 10.8,
+        "bridge_fps": 11,
+        "decoded": 112,
+        "health_frames": 114
+      },
+      {
+        "at_ms": 2064,
+        "decoded_fps": 11.8,
+        "health_frames_fps": 11.8,
+        "bridge_fps": 12,
+        "decoded": 124,
+        "health_frames": 126
+      },
+      {
+        "at_ms": 3138,
+        "decoded_fps": 2.8,
+        "health_frames_fps": 2.8,
+        "bridge_fps": 7,
+        "decoded": 127,
+        "health_frames": 129
+      },
+      {
+        "at_ms": 4151,
+        "decoded_fps": 10.9,
+        "health_frames_fps": 10.9,
+        "bridge_fps": 5,
+        "decoded": 138,
+        "health_frames": 140
+      },
+      {
+        "at_ms": 5169,
+        "decoded_fps": 9.8,
+        "health_frames_fps": 9.8,
+        "bridge_fps": 11,
+        "decoded": 148,
+        "health_frames": 150
+      }
+    ],
+    "avg_decoded_fps": 9.2,
+    "avg_health_frames_fps": 9.2,
+    "max_decoded_fps": 11.8,
+    "avg_bridge_reported_fps": 9.2
+  },
+  "fps_active": {
+    "label": "active_continuous_swipe",
+    "samples": [
+      {
+        "at_ms": 14,
+        "wall": "2026-12-18T10:33:59.673Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 148,
+          "decoded": 148,
+          "fps": 5,
+          "recvFps": 5,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 1691296,
+          "clients": 2,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 150,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 12301,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 1030,
+        "wall": "2026-12-18T10:34:00.689Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 177,
+          "decoded": 177,
+          "fps": 12,
+          "recvFps": 12,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 2148928,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 179,
+          "height": 1280,
+          "keyframes": 7,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 13318,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 2049,
+        "wall": "2026-12-18T10:34:01.708Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 206,
+          "decoded": 206,
+          "fps": 28,
+          "recvFps": 28,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 2574656,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 208,
+          "height": 1280,
+          "keyframes": 12,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 14336,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 3061,
+        "wall": "2026-12-18T10:34:02.720Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 236,
+          "decoded": 236,
+          "fps": 30,
+          "recvFps": 30,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 2985296,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 238,
+          "height": 1280,
+          "keyframes": 17,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 15347,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 4071,
+        "wall": "2026-12-18T10:34:03.730Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 263,
+          "decoded": 263,
+          "fps": 30,
+          "recvFps": 30,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 3423616,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 265,
+          "height": 1280,
+          "keyframes": 22,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 16360,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 5085,
+        "wall": "2026-12-18T10:34:04.744Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 291,
+          "decoded": 291,
+          "fps": 25,
+          "recvFps": 25,
+          "idle": true,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 3842064,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 293,
+          "height": 1280,
+          "keyframes": 27,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 17373,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 6096,
+        "wall": "2026-12-18T10:34:05.755Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 320,
+          "decoded": 320,
+          "fps": 30,
+          "recvFps": 33,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 4296480,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 322,
+          "height": 1280,
+          "keyframes": 32,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 18384,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 7106,
+        "wall": "2026-12-18T10:34:06.765Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 354,
+          "decoded": 354,
+          "fps": 31,
+          "recvFps": 28,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 4814240,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 356,
+          "height": 1280,
+          "keyframes": 38,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 19393,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 8125,
+        "wall": "2026-12-18T10:34:07.784Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 389,
+          "decoded": 389,
+          "fps": 31,
+          "recvFps": 33,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 5322784,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 391,
+          "height": 1280,
+          "keyframes": 43,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 20411,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 9132,
+        "wall": "2026-12-18T10:34:08.791Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 424,
+          "decoded": 424,
+          "fps": 37,
+          "recvFps": 35,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 5812992,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 426,
+          "height": 1280,
+          "keyframes": 48,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 21420,
+          "width": 606
+        }
+      },
+      {
+        "at_ms": 10145,
+        "wall": "2026-12-18T10:34:09.804Z",
+        "bridge": {
+          "frame_found": true,
+          "state": "streaming",
+          "ready": true,
+          "frames": 458,
+          "decoded": 457,
+          "fps": 35,
+          "recvFps": 35,
+          "idle": false,
+          "rotation": 0,
+          "codec": "avc1.640020",
+          "config": {
+            "width": 606,
+            "height": 1280,
+            "rotation": 0
+          }
+        },
+        "health": {
+          "bytes": 6294032,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 460,
+          "height": 1280,
+          "keyframes": 53,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 22433,
+          "width": 606
+        }
+      }
+    ],
+    "delta": [
+      {
+        "at_ms": 1030,
+        "decoded_fps": 28.5,
+        "health_frames_fps": 28.5,
+        "bridge_fps": 12,
+        "decoded": 177,
+        "health_frames": 179
+      },
+      {
+        "at_ms": 2049,
+        "decoded_fps": 28.5,
+        "health_frames_fps": 28.5,
+        "bridge_fps": 28,
+        "decoded": 206,
+        "health_frames": 208
+      },
+      {
+        "at_ms": 3061,
+        "decoded_fps": 29.6,
+        "health_frames_fps": 29.6,
+        "bridge_fps": 30,
+        "decoded": 236,
+        "health_frames": 238
+      },
+      {
+        "at_ms": 4071,
+        "decoded_fps": 26.7,
+        "health_frames_fps": 26.7,
+        "bridge_fps": 30,
+        "decoded": 263,
+        "health_frames": 265
+      },
+      {
+        "at_ms": 5085,
+        "decoded_fps": 27.6,
+        "health_frames_fps": 27.6,
+        "bridge_fps": 25,
+        "decoded": 291,
+        "health_frames": 293
+      },
+      {
+        "at_ms": 6096,
+        "decoded_fps": 28.7,
+        "health_frames_fps": 28.7,
+        "bridge_fps": 30,
+        "decoded": 320,
+        "health_frames": 322
+      },
+      {
+        "at_ms": 7106,
+        "decoded_fps": 33.7,
+        "health_frames_fps": 33.7,
+        "bridge_fps": 31,
+        "decoded": 354,
+        "health_frames": 356
+      },
+      {
+        "at_ms": 8125,
+        "decoded_fps": 34.3,
+        "health_frames_fps": 34.3,
+        "bridge_fps": 31,
+        "decoded": 389,
+        "health_frames": 391
+      },
+      {
+        "at_ms": 9132,
+        "decoded_fps": 34.8,
+        "health_frames_fps": 34.8,
+        "bridge_fps": 37,
+        "decoded": 424,
+        "health_frames": 426
+      },
+      {
+        "at_ms": 10145,
+        "decoded_fps": 32.6,
+        "health_frames_fps": 33.6,
+        "bridge_fps": 35,
+        "decoded": 457,
+        "health_frames": 460
+      }
+    ],
+    "avg_decoded_fps": 30.5,
+    "avg_health_frames_fps": 30.6,
+    "max_decoded_fps": 34.8,
+    "avg_bridge_reported_fps": 28.9,
+    "swipe_count": 84,
+    "swipe_errors": [],
+    "avg_decoded_fps_ge25": true
+  },
+  "rotate": {
+    "send": {
+      "ok": true
+    },
+    "before": {
+      "health": {
+        "bytes": 7638896,
+        "clients": 1,
+        "codec": "avc1.640020",
+        "device": "ONEP…6000",
+        "device_id": "6d70…ef",
+        "error": null,
+        "frames": 598,
+        "height": 1280,
+        "keyframes": 75,
+        "mime": "video/avc",
+        "ok": true,
+        "platform": "android",
+        "rotation": 0,
+        "state": "streaming",
+        "uptime_ms": 26717,
+        "width": 606
+      },
+      "rotation": {
+        "display_lines": [
+          "mDeferredRotationPauseCount=0",
+          "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 1080 x 2159, real 1080 x 2280, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 0, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+          "DisplayRotation",
+          "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+          "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+          "mSupportAutoRotation=true",
+          "mCurrentRotation=ROTATION_0",
+          "mDesiredRotation=-1"
+        ],
+        "input_lines": [
+          "SurfaceOrientation: 0"
+        ]
+      },
+      "settings": {
+        "accelerometer_rotation": "0",
+        "user_rotation": "0"
+      },
+      "screen": {
+        "ok": true,
+        "sha256": "dd9e4b4c1bfc1fe93ab536080a4fd992a00191939958d037fc9fdb42be6069e1",
+        "bytes": 156932,
+        "width": 1080,
+        "height": 2280,
+        "file": "rotate-before.png"
+      },
+      "focus": "mCurrentFocus=Window{22fa693 u0 com.android.chrome/com.google.android.apps.chrome.Main} | mFocusedApp=AppWindowToken{4c39c21 token=Token{fcf8a88 ActivityRecord{9cc262b u0 com.android.chrome/com.google.android.apps.chrome.Main t89}}} | mFocusedApp=Token{fcf8a88 ActivityRecord{9cc262b u0 com.android.chrome/com.google.android.apps.chrome.Main t89}}"
+    },
+    "poll": [
+      {
+        "t_ms": 600,
+        "health": {
+          "bytes": 8041872,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 661,
+          "height": 1280,
+          "keyframes": 84,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 28553,
+          "width": 606
+        },
+        "rotation": {
+          "display_lines": [
+            "mDeferredRotationPauseCount=0",
+            "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 1080 x 2159, real 1080 x 2280, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 0, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+            "DisplayRotation",
+            "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+            "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+            "mSupportAutoRotation=true",
+            "mCurrentRotation=ROTATION_0",
+            "mDesiredRotation=-1"
+          ],
+          "input_lines": [
+            "SurfaceOrientation: 0"
+          ]
+        },
+        "settings": {
+          "accelerometer_rotation": "0",
+          "user_rotation": "1"
+        }
+      },
+      {
+        "t_ms": 1200,
+        "health": {
+          "bytes": 8500064,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 699,
+          "height": 606,
+          "keyframes": 88,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 29634,
+          "width": 1280
+        },
+        "rotation": {
+          "display_lines": [
+            "mDeferredRotationPauseCount=0",
+            "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 2201 x 1038, real 2280 x 1080, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 1, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+            "DisplayRotation",
+            "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+            "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+            "mSupportAutoRotation=true",
+            "mCurrentRotation=ROTATION_90",
+            "mDesiredRotation=-1"
+          ],
+          "input_lines": [
+            "SurfaceOrientation: 1"
+          ]
+        },
+        "settings": {
+          "accelerometer_rotation": "0",
+          "user_rotation": "1"
+        }
+      },
+      {
+        "t_ms": 1800,
+        "health": {
+          "bytes": 8936464,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 757,
+          "height": 606,
+          "keyframes": 88,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 30725,
+          "width": 1280
+        },
+        "rotation": {
+          "display_lines": [
+            "mDeferredRotationPauseCount=0",
+            "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 2201 x 1038, real 2280 x 1080, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 1, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+            "DisplayRotation",
+            "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+            "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+            "mSupportAutoRotation=true",
+            "mCurrentRotation=ROTATION_90",
+            "mDesiredRotation=-1"
+          ],
+          "input_lines": [
+            "SurfaceOrientation: 1"
+          ]
+        },
+        "settings": {
+          "accelerometer_rotation": "0",
+          "user_rotation": "1"
+        }
+      },
+      {
+        "t_ms": 2400,
+        "health": {
+          "bytes": 9202928,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 811,
+          "height": 606,
+          "keyframes": 88,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 32002,
+          "width": 1280
+        },
+        "rotation": {
+          "display_lines": [
+            "mDeferredRotationPauseCount=0",
+            "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 2201 x 1038, real 2280 x 1080, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 1, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+            "DisplayRotation",
+            "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+            "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+            "mSupportAutoRotation=true",
+            "mCurrentRotation=ROTATION_90",
+            "mDesiredRotation=-1"
+          ],
+          "input_lines": [
+            "SurfaceOrientation: 1"
+          ]
+        },
+        "settings": {
+          "accelerometer_rotation": "0",
+          "user_rotation": "1"
+        }
+      },
+      {
+        "t_ms": 3000,
+        "health": {
+          "bytes": 9271248,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 825,
+          "height": 606,
+          "keyframes": 88,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 33228,
+          "width": 1280
+        },
+        "rotation": {
+          "display_lines": [
+            "mDeferredRotationPauseCount=0",
+            "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 2201 x 1038, real 2280 x 1080, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 1, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+            "DisplayRotation",
+            "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+            "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+            "mSupportAutoRotation=true",
+            "mCurrentRotation=ROTATION_90",
+            "mDesiredRotation=-1"
+          ],
+          "input_lines": [
+            "SurfaceOrientation: 1"
+          ]
+        },
+        "settings": {
+          "accelerometer_rotation": "0",
+          "user_rotation": "1"
+        }
+      }
+    ],
+    "after": {
+      "health": {
+        "bytes": 9295632,
+        "clients": 1,
+        "codec": "avc1.640020",
+        "device": "ONEP…6000",
+        "device_id": "6d70…ef",
+        "error": null,
+        "frames": 830,
+        "height": 606,
+        "keyframes": 88,
+        "mime": "video/avc",
+        "ok": true,
+        "platform": "android",
+        "rotation": 0,
+        "state": "streaming",
+        "uptime_ms": 33810,
+        "width": 1280
+      },
+      "rotation": {
+        "display_lines": [
+          "mDeferredRotationPauseCount=0",
+          "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 2201 x 1038, real 2280 x 1080, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 1, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+          "DisplayRotation",
+          "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+          "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+          "mSupportAutoRotation=true",
+          "mCurrentRotation=ROTATION_90",
+          "mDesiredRotation=-1"
+        ],
+        "input_lines": [
+          "SurfaceOrientation: 1"
+        ]
+      },
+      "settings": {
+        "accelerometer_rotation": "0",
+        "user_rotation": "1"
+      },
+      "screen": {
+        "ok": true,
+        "sha256": "c8f8c7d27180feeec7705fb1759687e747d72319d1f8fd6fbd6ba16196adf770",
+        "bytes": 159005,
+        "width": 2280,
+        "height": 1080,
+        "file": "rotate-after.png"
+      },
+      "focus": "mCurrentFocus=Window{22fa693 u0 com.android.chrome/com.google.android.apps.chrome.Main} | mFocusedApp=AppWindowToken{4c39c21 token=Token{fcf8a88 ActivityRecord{9cc262b u0 com.android.chrome/com.google.android.apps.chrome.Main t89}}} | mFocusedApp=Token{fcf8a88 ActivityRecord{9cc262b u0 com.android.chrome/com.google.android.apps.chrome.Main t89}}"
+    },
+    "changed": true,
+    "note": "在 Chrome 页面测试（Settings 主页可能强制竖屏）；rotate 后以 health rotation/宽高交换 + adb dumpsys rotation + 截屏尺寸为准；测后恢复原 user_rotation/accelerometer_rotation",
+    "screen_dims_changed": true
+  },
+  "rotate_restored": {
+    "settings": {
+      "accelerometer_rotation": "0",
+      "user_rotation": "0"
+    },
+    "rotation": {
+      "display_lines": [
+        "mDeferredRotationPauseCount=0",
+        "mDisplayInfo=DisplayInfo{\"内置屏幕, displayId 0\", uniqueId \"local:19260865398887809\", app 1080 x 2159, real 1080 x 2280, largest app 2201 x 2158, smallest app 1080 x 958, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2280, fps=60.000004}], colorMode 0, supportedColorModes [0, 7, 9], hdrCapabilities android.view.Display$HdrCapabilities@8e38…06, rotation 0, density 420 (403.411 x 399.393) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 1666…66, type BUILT_IN, address {port=129, model=0x446da7b02ad5}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}",
+        "DisplayRotation",
+        "mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270",
+        "mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180",
+        "mSupportAutoRotation=true",
+        "mCurrentRotation=ROTATION_0",
+        "mDesiredRotation=-1"
+      ],
+      "input_lines": [
+        "SurfaceOrientation: 0"
+      ]
+    },
+    "health": {
+      "bytes": 10189872,
+      "clients": 1,
+      "codec": "avc1.640020",
+      "device": "ONEP…6000",
+      "device_id": "6d70…ef",
+      "error": null,
+      "frames": 947,
+      "height": 1280,
+      "keyframes": 89,
+      "mime": "video/avc",
+      "ok": true,
+      "platform": "android",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 37180,
+      "width": 606
+    }
+  },
+  "wheel_scroll": {
+    "wheel": {
+      "ok": true,
+      "box": {
+        "x": 726.8000335693359,
+        "y": 385.20001220703125,
+        "w": 398.3999938964844,
+        "h": 150
+      }
+    },
+    "wheel2": {
+      "ok": true,
+      "box": {
+        "x": 726.8000335693359,
+        "y": 385.20001220703125,
+        "w": 398.3999938964844,
+        "h": 150
+      }
+    },
+    "before": {
+      "screen": {
+        "ok": true,
+        "sha256": "6c5f58cf16a2c9cd4c8ebdb7972e8376b8a90489f8d21ffa7e1d0e89e35b4c67",
+        "bytes": 191619,
+        "width": 1080,
+        "height": 2280,
+        "file": "wheel-before.png"
+      },
+      "ui_texts": [
+        "显示",
+        "状态栏、息屏显示、夜间模式、阅读模式",
+        "个性化",
+        "壁纸、强调色、字体、色调",
+        "声音和振动",
+        "勿扰、耳机模式、铃声和振动",
+        "按键和手势",
+        "三段式开关、虚拟按键和全屏手势、快捷手势",
+        "应用和通知",
+        "默认应用、通知、权限",
+        "安全和锁屏",
+        "指纹、人脸解锁、紧急救援",
+        "隐私",
+        "权限、个人数据",
+        "位置信息",
+        "已开启 - 8 个应用有权访问位置信息",
+        "电池",
+        "100%"
+      ]
+    },
+    "after": {
+      "screen": {
+        "ok": true,
+        "sha256": "074af90a1031676fbc7eb12247652c08d192014557f99ab621792cd723c4a009",
+        "bytes": 184687,
+        "width": 1080,
+        "height": 2280,
+        "file": "wheel-after.png"
+      },
+      "ui_texts": [
+        "个性化",
+        "壁纸、强调色、字体、色调",
+        "声音和振动",
+        "勿扰、耳机模式、铃声和振动",
+        "按键和手势",
+        "三段式开关、虚拟按键和全屏手势、快捷手势",
+        "应用和通知",
+        "默认应用、通知、权限",
+        "安全和锁屏",
+        "指纹、人脸解锁、紧急救援",
+        "隐私",
+        "权限、个人数据",
+        "位置信息",
+        "已开启 - 8 个应用有权访问位置信息",
+        "电池",
+        "100%",
+        "存储",
+        "已使用 18% - 还剩 209 GB"
+      ]
+    },
+    "back": {
+      "screen": {
+        "ok": true,
+        "sha256": "84ccb9fbbc171902a2873ef392b6dbe68886716afb375552c86f3651df12825d",
+        "bytes": 189609,
+        "width": 1080,
+        "height": 2280,
+        "file": "wheel-back.png"
+      },
+      "ui_texts": [
+        "显示",
+        "状态栏、息屏显示、夜间模式、阅读模式",
+        "个性化",
+        "壁纸、强调色、字体、色调",
+        "声音和振动",
+        "勿扰、耳机模式、铃声和振动",
+        "按键和手势",
+        "三段式开关、虚拟按键和全屏手势、快捷手势",
+        "应用和通知",
+        "默认应用、通知、权限",
+        "安全和锁屏",
+        "指纹、人脸解锁、紧急救援",
+        "隐私",
+        "权限、个人数据",
+        "位置信息",
+        "已开启 - 8 个应用有权访问位置信息",
+        "电池",
+        "100%"
+      ]
+    },
+    "screen_hash_changed": true,
+    "ui_texts_changed": true,
+    "back_screen_hash_changed": true
+  },
+  "right_click_back": {
+    "click": {
+      "ok": true,
+      "box": {
+        "x": 726.8000335693359,
+        "y": 385.20001220703125,
+        "w": 398.3999938964844,
+        "h": 150
+      }
+    },
+    "before": {
+      "focus": "mCurrentFocus=Window{a1bb510 u0 com.android.settings/com.android.settings.Settings$WifiSettingsActivity} | mFocusedApp=AppWindowToken{86f8d9d token=Token{3eea474 ActivityRecord{a690447 u0 com.android.settings/.Settings$WifiSettingsActivity t87}}} | mFocusedApp=Token{3eea474 ActivityRecord{a690447 u0 com.android.settings/.Settings$WifiSettingsActivity t87}}",
+      "screen": {
+        "ok": true,
+        "sha256": "f4edacf946fb01f88a5f7c3246b2ac3dd74abd305843b009fc1472457f7559dc",
+        "bytes": 110302,
+        "width": 1080,
+        "height": 2280,
+        "file": "rightclick-before.png"
+      }
+    },
+    "after": {
+      "focus": "mCurrentFocus=Window{4cd636c u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{65f85ae token=Token{e9c1e29 ActivityRecord{9602fb0 u0 com.android.settings/.homepage.SettingsHomepageActivity t87}}} | mFocusedApp=Token{e9c1e29 ActivityRecord{9602fb0 u0 com.android.settings/.homepage.SettingsHomepageActivity t87}}",
+      "screen": {
+        "ok": true,
+        "sha256": "84ccb9fbbc171902a2873ef392b6dbe68886716afb375552c86f3651df12825d",
+        "bytes": 189609,
+        "width": 1080,
+        "height": 2280,
+        "file": "rightclick-after.png"
+      }
+    },
+    "focus_changed": true,
+    "returned_to_settings_home": true,
+    "screen_hash_changed": true
+  },
+  "text_input": {
+    "chrome_ui_initial": [
+      "前往：百度：www.baidu.com",
+      "百度",
+      "前往：YouTube：m.youtube.com",
+      "YouTube",
+      "前往：虎扑：www.hupu.com",
+      "虎扑",
+      "前往：Facebook：m.facebook.com",
+      "Facebook",
+      "前往：GitHub：github.com",
+      "GitHub",
+      "前往：维基百科：zh.m.wikipedia.org",
+      "维基百科"
+    ],
+    "edit_node": {
+      "text": "OPSRT%55555555555",
+      "desc": "",
+      "cls": "android.widget.EditText",
+      "res": "com.android.chrome:id/url_bar",
+      "bounds": "[147,88][933,219]",
+      "focused": "true",
+      "editable": true
+    },
+    "tap": {
+      "ok": true
+    },
+    "send_cn": {
+      "ok": true
+    },
+    "cn": {
+      "sent": "中文输入测试",
+      "dump_matches": [],
+      "all_editable_texts": [
+        "OPSRT%55555555555"
+      ],
+      "screen_hash_changed": true,
+      "ui_texts": [
+        "前往：百度：www.baidu.com",
+        "百度",
+        "前往：YouTube：m.youtube.com",
+        "YouTube",
+        "前往：虎扑：www.hupu.com",
+        "虎扑",
+        "前往：Facebook：m.facebook.com",
+        "Facebook",
+        "前往：GitHub：github.com",
+        "GitHub",
+        "前往：维基百科：zh.m.wikipedia.org",
+        "维基百科",
+        "前往：V2EX：www.v2ex.com",
+        "V2EX",
+        "前往：百度知道：zhidao.baidu.com",
+        "百度知道"
+      ],
+      "before": {
+        "ok": true,
+        "sha256": "fd7758e4ce9e7801d5526cecb12970199a9bd3eebbe19aef5290cea4cebd1aaf",
+        "bytes": 155041,
+        "width": 1080,
+        "height": 2280,
+        "file": "text-before.png"
+      },
+      "after": {
+        "ok": true,
+        "sha256": "70f128b9796a6a2db65b737b6e07d7e4dffcc80b8450620b25daee20d33b6977",
+        "bytes": 153637,
+        "width": 1080,
+        "height": 2280,
+        "file": "text-after-cn.png"
+      }
+    },
+    "send_ascii": {
+      "ok": true
+    },
+    "ascii": {
+      "sent": "OPSRT",
+      "dump_matches": [
+        {
+          "text": "OPSRT%5555555555OPSRT5",
+          "bounds": "[147,272][1069,329]"
+        },
+        {
+          "text": "OPSRT%5555555555OPSRT5",
+          "bounds": "[147,88][933,219]"
+        }
+      ]
+    },
+    "oracle": "ascii_only"
+  },
+  "finished_at": "2026-12-18T10:34:55.456Z"
+}

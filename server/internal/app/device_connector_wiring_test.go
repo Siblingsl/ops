@@ -70,6 +70,10 @@ func TestDeviceConnectorCatalogShape(t *testing.T) {
 	if deviceCount != 9 {
 		t.Errorf("device 域工具数 %d，期望 9", deviceCount)
 	}
+	// G8/R-3 真机实测（rt-r235-o5）：Android 文本输入仅 ASCII 落地，v1 工具描述须如实限制并提示中文人工粘贴。
+	if textTool := agentTool("device_text"); textTool != nil && (!strings.Contains(textTool.Description, "ASCII") || !strings.Contains(textTool.Description, "中文")) {
+		t.Errorf("device_text 描述须写明仅 ASCII 与中文人工粘贴，实际 %q", textTool.Description)
+	}
 }
 
 func TestDeviceConnectorFeatureDefaultOff(t *testing.T) {

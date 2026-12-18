@@ -130,6 +130,7 @@ test('R1：DeviceTextInput 占位/Enter/Esc/IME/maxLength 契约', () => {
   assert.match(src, /data-testid="device-text-send"/)
   assert.match(src, /data-testid="device-text-cancel"/)
   assert.match(src, /输入要发送到手机的文本（≤200 字）/)
+  assert.match(src, /Android 仅支持 ASCII，中文请人工粘贴/)
   assert.match(src, /maxLength=\{200\}/)
   assert.match(src, /onCompositionStart/)
   assert.match(src, /onCompositionEnd/)

@@ -221,6 +221,21 @@ const GRANT_A = {
 
 // ---- 掩码 ----
 
+test('DEV-DC06 R-9：onEvent 按 (kind, payload) 转发会话/设备/运行时事件，取消订阅后不再收到', () => {
+  const { manager } = buildManager();
+  const events = [];
+  const off = manager.onEvent((kind, payload) => events.push({ kind, payload }));
+  manager.emit('session-state', { sessionId: 's1', state: 'disconnected', reason: 'ended' });
+  manager.emit('devices-changed', { devices: [] });
+  manager.emit('runtime-changed', { ok: true });
+  assert.deepEqual(events.map((e) => e.kind), ['session-state', 'devices-changed', 'runtime-changed']);
+  assert.equal(events[0].payload.sessionId, 's1');
+  assert.equal(events[0].payload.state, 'disconnected');
+  off();
+  manager.emit('session-state', { sessionId: 's2', state: 'live' });
+  assert.equal(events.length, 3);
+});
+
 test('deviceKey 16 位 hex、maskedId 8 位 hex，且与平台组合绑定', () => {
   const key = deviceKeyOf('android', 'SERIAL-1');
   const masked = maskedIdOf('android', 'SERIAL-1');

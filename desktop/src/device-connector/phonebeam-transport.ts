@@ -298,8 +298,20 @@ export class PhoneBeamTransport implements DeviceTransport {
     };
 
     const handle: SessionHandle = { session, info, endedCbs: [], exited: false };
-    session.onEnded((reason) => this.markEnded(sessionId, reason));
-    session.child.once('exit', () => this.markEnded(sessionId, 'child-exit'));
+    // 回调绑定到本次启动的 handle 实例：sessionId 可能按设备固定复用（如 phonebeam.id=serial），
+    // 重启覆盖同名条目后，旧进程的 onEnded/child exit 不能误触发新会话的退出。
+    session.onEnded((reason) => this.markEndedHandle(handle, reason));
+    session.child.once('exit', () => this.markEndedHandle(handle, 'child-exit'));
+    const previous = this.sessions.get(sessionId);
+    if (previous) {
+      this.sessions.delete(sessionId);
+      this.notifyEnded(previous, 'stopped');
+      try {
+        previous.session.stop();
+      } catch {
+        // 旧进程可能已退出；清理链路不抛错。
+      }
+    }
     this.sessions.set(sessionId, handle);
     return info;
   }
@@ -327,9 +339,7 @@ export class PhoneBeamTransport implements DeviceTransport {
     return packagedExe() ?? this.runtime.resolveExe(this.overrideExe);
   }
 
-  private markEnded(sessionId: string, reason: string): void {
-    const handle = this.sessions.get(sessionId);
-    if (!handle) return;
+  private markEndedHandle(handle: SessionHandle, reason: string): void {
     this.notifyEnded(handle, reason);
   }
 
