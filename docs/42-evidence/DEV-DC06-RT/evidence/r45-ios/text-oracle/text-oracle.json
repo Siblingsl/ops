@@ -1,0 +1,31 @@
+{
+  "case": "R-5 iOS 文本输入设备侧 oracle（镜像帧取图判别，不用桥返回 ok 冒充）",
+  "target": "packaged",
+  "exe": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+  "device": "iPhone (iOS 27.0)，UDID 脱敏 0000…10-000110340E6B801E",
+  "method": "真实 phonebeam 镜像视频帧 → embed 页 canvas 取帧 PNG；脚本 docs/42-evidence/DEV-DC06-RT/dev/rt-r5-ios-text.cjs",
+  "flow": [
+    "key home → 主页",
+    "tap Dock 第 2 个图标（Safari，x=0.36 y=0.93）→ 打开 Safari 起始页",
+    "tap 底部地址栏（x=0.45 y=0.94）→ 地址栏聚焦、键盘弹出",
+    "deviceSendInput {type:'text', text:'OPSRT'} → 截图",
+    "deviceSendInput {type:'text', text:'中文测试'} → 截图"
+  ],
+  "observations": {
+    "ascii_landed": true,
+    "ascii_evidence": "text-oracle/ascii-landed.png：地址栏显示 opsrt（iOS 地址栏小写化显示），百度建议出现 opsrt / opsrts，说明文本真实落字到设备侧输入框",
+    "cjk_landed": false,
+    "cjk_evidence": "text-oracle/cjk-not-landed.png：发送「中文测试」后地址栏仍为 opsrt，未出现任何中文字符，建议列表未变化",
+    "bridge_returned_ok": true,
+    "note": "deviceSendInput 对 ASCII 与中文都返回 {ok:true}；中文未落字说明桥只保证下发成功，不保证设备侧落字。"
+  },
+  "files": {
+    "safari-opened.png": "2f57a88e09d8514949",
+    "ascii-landed.png": "24c5592fcfef7545",
+    "cjk-not-landed.png": "dc8772d543b02a6d"
+  },
+  "limitations": [
+    "iOS 无 adb 类设备侧接口，只能以镜像帧目视 + 哈希判定；本用例的落字判定依赖地址栏可见文本。",
+    "中文未落字与 Android 真机结论一致（phonebeam 上游文本注入仅 ASCII），因此 iOS 侧同样按 docs/45 G8 以 ASCII 作为 v1 支持边界。"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "started_at": "2026-12-18T13:08:10.966Z",
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "results": {
+    "android": {
+      "device": {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      "start": {
+        "ok": true,
+        "sessionId": "6d70…ef",
+        "embedUrl": "http://127.0.0.1:54476/?embed=1",
+        "wsUrl": "ws://127.0.0.1:54476/ws",
+        "healthUrl": "http://127.0.0.1:54476/health",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "embedMode": "iframe"
+      },
+      "session_state": {
+        "ok": true,
+        "state": "ended",
+        "error": "phonebeam exited (4294967295): "
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          }
+        ],
+        "health": {
+          "error": "embed frame not found"
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "mute",
+        "notifications",
+        "quick_settings",
+        "rotate",
+        "text",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "focus_before": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+        "home": {
+          "ok": false,
+          "code": "device_action_failed",
+          "message": "device_action_failed"
+        },
+        "focus_after_home": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+        "back": {
+          "ok": false,
+          "code": "device_action_failed",
+          "message": "device_action_failed"
+        },
+        "focus_after_back": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+      },
+      "verdict": false
+    },
+    "ios": {
+      "device": {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      },
+      "start": {
+        "ok": true,
+        "sessionId": "0000…10-000110340E6B801E",
+        "embedUrl": "http://127.0.0.1:51051/?embed=1",
+        "wsUrl": "ws://127.0.0.1:51051/ws",
+        "healthUrl": "http://127.0.0.1:51051/health",
+        "platform": "ios",
+        "name": "iPhone (iOS 27.0)",
+        "embedMode": "iframe"
+      },
+      "session_state": {
+        "ok": true,
+        "state": "disconnected"
+      },
+      "mirror": {
+        "samples": [
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          },
+          {
+            "frame_found": false,
+            "frames": [
+              "ops-desktop://business/agent/devices"
+            ]
+          }
+        ],
+        "health": {
+          "error": "embed frame not found"
+        },
+        "frame_urls": [
+          "ops-desktop://business/agent/devices"
+        ]
+      },
+      "control_bar": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "text",
+        "keyboard",
+        "wake",
+        "paste",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "control": {
+        "rotate_result": {
+          "ok": false,
+          "code": "device_action_not_supported",
+          "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+        }
+      },
+      "verdict": false
+    }
+  },
+  "login": 200,
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "discovery": {
+    "ok": true,
+    "rows": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64"
+      },
+      {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0"
+      }
+    ],
+    "verdict": true
+  },
+  "finished_at": "2026-12-18T13:08:36.044Z"
+}

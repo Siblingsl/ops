@@ -1,0 +1,4308 @@
+{
+  "started_at": "2026-12-18T12:21:41.576Z",
+  "target": "packaged",
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "trigger": "adb reconnect (host-side transport kick)",
+  "items": {},
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "device": {
+    "deviceKey": "55fd3d641460a0fa",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "maskedId": "55fd…64"
+  },
+  "event_listener_reg": {
+    "registered": true,
+    "unsubType": "function"
+  },
+  "main_logs": [],
+  "session_start": {
+    "ok": true,
+    "sessionId": "6d70…ef",
+    "embedUrl": "http://127.0.0.1:59537/?embed=1",
+    "wsUrl": "ws://127.0.0.1:59537/ws",
+    "healthUrl": "http://127.0.0.1:59537/health",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "embedMode": "iframe"
+  },
+  "session_state_live": {
+    "ok": true,
+    "value": {
+      "ok": true,
+      "state": "live"
+    },
+    "waited_ms": 4
+  },
+  "embed_base": {
+    "frame_found": true,
+    "frame_url": "http://127.0.0.1:59537/?embed=1",
+    "state": "streaming",
+    "ready": true,
+    "frames": 11,
+    "decoded": 11,
+    "fps": 2,
+    "idle": true,
+    "rotation": 0,
+    "config": {
+      "width": 606,
+      "height": 1280
+    }
+  },
+  "baseline": {
+    "at": "2026-12-18T12:21:46.807Z",
+    "session_state": {
+      "ok": true,
+      "state": "live"
+    },
+    "health": {
+      "status": 200,
+      "body": {
+        "bytes": 334928,
+        "clients": 1,
+        "codec": "avc1.640020",
+        "device": "ONEP…6000",
+        "device_id": "6d70…ef",
+        "error": null,
+        "frames": 13,
+        "height": 1280,
+        "keyframes": 2,
+        "mime": "video/avc",
+        "ok": true,
+        "platform": "android",
+        "rotation": 0,
+        "state": "streaming",
+        "uptime_ms": 2939,
+        "width": 606
+      }
+    },
+    "bridge": {
+      "frame_found": true,
+      "frame_url": "http://127.0.0.1:59537/?embed=1",
+      "state": "streaming",
+      "ready": true,
+      "frames": 11,
+      "decoded": 11,
+      "fps": 2,
+      "idle": true,
+      "rotation": 0,
+      "config": {
+        "width": 606,
+        "height": 1280
+      }
+    },
+    "dom": {
+      "caption": "ONEPLUS A6000 · Android · — · 实时",
+      "placeholder": "",
+      "iframe_srcs": [
+        "http://127.0.0.1:59537/?embed=1"
+      ],
+      "snippets": [],
+      "has_disconnected_hint": false,
+      "has_reconnecting_hint": false
+    },
+    "adb_devices": {
+      "ok": true,
+      "out": "List of devices attached\r\n6d70…ef               device product:OnePlus6 model:ONEPLUS_A6000 device:OnePlus6 transport_id:15"
+    },
+    "procs": {
+      "count": 2,
+      "ops_count": 1,
+      "procs": [
+        {
+          "pid": 25328,
+          "name": "phonebeam.exe",
+          "command_line": "\"F:\\code\\project\\CTS\\phonebeam\\target\\release\\phonebeam.exe\" android --serial 6d70…ef --port 18099 --window",
+          "ops_derived": false
+        },
+        {
+          "pid": 24404,
+          "name": "phonebeam.exe",
+          "command_line": "\"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe\" android --port 0 --serial 6d70…ef --max-size 1280 --bit-rate 8000000 --fps 60",
+          "ops_derived": true
+        }
+      ]
+    },
+    "api_devices": {
+      "status": 200,
+      "devices": [
+        {
+          "id": "6928…4c6d",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": true,
+          "last_seen_at": "2026-12-18T12:21:43Z"
+        },
+        {
+          "id": "488a…2ff4",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": true,
+          "last_seen_at": "2026-12-18T12:21:43Z"
+        },
+        {
+          "id": "a13d…1daf",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:20:42Z"
+        },
+        {
+          "id": "6b34…50af",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:20:42Z"
+        },
+        {
+          "id": "17df…efc0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:18:55Z"
+        },
+        {
+          "id": "ad8e…5679",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:18:55Z"
+        },
+        {
+          "id": "af48…ca48",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:17:25Z"
+        },
+        {
+          "id": "e770…4a77",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:17:25Z"
+        },
+        {
+          "id": "3039…9b99",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:16:20Z"
+        },
+        {
+          "id": "bc41…02f6",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:16:20Z"
+        },
+        {
+          "id": "5a8e…2412",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:14:12Z"
+        },
+        {
+          "id": "5557…369f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:14:12Z"
+        },
+        {
+          "id": "673a…4b75",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:10:36Z"
+        },
+        {
+          "id": "42dc…d715",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:10:36Z"
+        },
+        {
+          "id": "8f6f…f556",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:09:32Z"
+        },
+        {
+          "id": "c394…4fe6",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:09:32Z"
+        },
+        {
+          "id": "7210…5f0f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:07:34Z"
+        },
+        {
+          "id": "ff28…d283",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:07:34Z"
+        },
+        {
+          "id": "6c2a…5995",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:06:32Z"
+        },
+        {
+          "id": "5476…b2da",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:06:32Z"
+        },
+        {
+          "id": "ea78…4b51",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:05:12Z"
+        },
+        {
+          "id": "cd10…5a85",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:05:12Z"
+        },
+        {
+          "id": "f34c…8f19",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:04:04Z"
+        },
+        {
+          "id": "5c72…e35d",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:04:04Z"
+        },
+        {
+          "id": "70bd…fbed",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:02:18Z"
+        },
+        {
+          "id": "828b…c88e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:02:18Z"
+        },
+        {
+          "id": "3287…865e",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:01:05Z"
+        },
+        {
+          "id": "0e68…3f87",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:01:05Z"
+        },
+        {
+          "id": "43a7…52ee",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:46:24Z"
+        },
+        {
+          "id": "6ad1…52ec",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:46:24Z"
+        },
+        {
+          "id": "90fd…0589",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:45:24Z"
+        },
+        {
+          "id": "055e…714f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:45:24Z"
+        },
+        {
+          "id": "4685…616b",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:44:51Z"
+        },
+        {
+          "id": "a1fd…9d5f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:44:51Z"
+        },
+        {
+          "id": "8b79…c8a9",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:05:49Z"
+        },
+        {
+          "id": "1e3f…7c3f",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:05:49Z"
+        },
+        {
+          "id": "a3fb…7bbb",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:02:16Z"
+        },
+        {
+          "id": "cfc9…4dda",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:02:16Z"
+        },
+        {
+          "id": "3d74…66d1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:00:18Z"
+        },
+        {
+          "id": "cd60…78fe",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:00:18Z"
+        },
+        {
+          "id": "2884…7130",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:59:40Z"
+        },
+        {
+          "id": "e89b…fba3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:59:40Z"
+        },
+        {
+          "id": "608f…9e29",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:26Z"
+        },
+        {
+          "id": "7e4e…96f2",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:26Z"
+        },
+        {
+          "id": "f9b0…f5e4",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:25Z"
+        },
+        {
+          "id": "9a98…75f0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:25Z"
+        },
+        {
+          "id": "2111…2dfb",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "a1ba…c6c9",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "d985…1847",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "ad06…f66e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "e85c…ed9f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:29Z"
+        },
+        {
+          "id": "1122…ad79",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:29Z"
+        },
+        {
+          "id": "3c45…e1e3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:27Z"
+        },
+        {
+          "id": "1553…533a",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:27Z"
+        },
+        {
+          "id": "f88c…b1b0",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:26Z"
+        },
+        {
+          "id": "40ba…c51d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:26Z"
+        },
+        {
+          "id": "f0ff…ec10",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:24Z"
+        },
+        {
+          "id": "d2e5…8e38",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:24Z"
+        },
+        {
+          "id": "af04…8725",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:43Z"
+        },
+        {
+          "id": "11f0…2708",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:38Z"
+        },
+        {
+          "id": "f75e…bf13",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:27Z"
+        },
+        {
+          "id": "1437…eeee",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:27Z"
+        },
+        {
+          "id": "f72e…718b",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:19:21Z"
+        },
+        {
+          "id": "3055…ade3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:19:20Z"
+        },
+        {
+          "id": "3e72…c52c",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:16:11Z"
+        },
+        {
+          "id": "153c…44cf",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:16:04Z"
+        },
+        {
+          "id": "bcb9…606f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:04:44Z"
+        },
+        {
+          "id": "9e7d…8fcd",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:42:53Z"
+        },
+        {
+          "id": "fce6…cb9b",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:42:53Z"
+        },
+        {
+          "id": "e4de…d97c",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:32:02Z"
+        },
+        {
+          "id": "d6ff…b331",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:32:02Z"
+        },
+        {
+          "id": "7f59…2c46",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:25:58Z"
+        },
+        {
+          "id": "aa73…1018",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:25:58Z"
+        },
+        {
+          "id": "b83b…1046",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:24:33Z"
+        },
+        {
+          "id": "0371…93ca",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:24:33Z"
+        },
+        {
+          "id": "2ebb…9689",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:23:16Z"
+        },
+        {
+          "id": "2c02…dc8e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:23:16Z"
+        },
+        {
+          "id": "cf25…0dff",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:15:35Z"
+        },
+        {
+          "id": "0ed3…4b48",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:15:35Z"
+        },
+        {
+          "id": "d1c3…a894",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:12:36Z"
+        },
+        {
+          "id": "bed4…a9fe",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:12:36Z"
+        },
+        {
+          "id": "4020…fe69",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:08:45Z"
+        },
+        {
+          "id": "8ade…73c1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:08:45Z"
+        },
+        {
+          "id": "6cea…e26d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:05:53Z"
+        },
+        {
+          "id": "dc0e…a6f7",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:05:53Z"
+        },
+        {
+          "id": "3505…f5f7",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T08:59:41Z"
+        },
+        {
+          "id": "0fcd…4238",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T08:59:41Z"
+        },
+        {
+          "id": "b8d2…8f22",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:46:44Z"
+        },
+        {
+          "id": "6f31…91f0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:46:44Z"
+        },
+        {
+          "id": "e600…d508",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:43:49Z"
+        },
+        {
+          "id": "1393…3a4e",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:43:49Z"
+        },
+        {
+          "id": "6088…2601",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:42:21Z"
+        },
+        {
+          "id": "aecb…975d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:42:21Z"
+        },
+        {
+          "id": "9cee…2f85",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:41:00Z"
+        },
+        {
+          "id": "d18f…cd07",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:41:00Z"
+        },
+        {
+          "id": "9bb5…3bef",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:29:18Z"
+        },
+        {
+          "id": "73e0…a57a",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:29:18Z"
+        },
+        {
+          "id": "1a4f…1ad2",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:22:00Z"
+        },
+        {
+          "id": "9601…7b30",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:22:00Z"
+        },
+        {
+          "id": "6720…a1d6",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:18:48Z"
+        },
+        {
+          "id": "a9e4…0fd1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:18:48Z"
+        },
+        {
+          "id": "bce6…b578",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:08:25Z"
+        },
+        {
+          "id": "83cc…9150",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:08:25Z"
+        }
+      ]
+    }
+  },
+  "reconnect_cmd": {
+    "ok": true,
+    "out": "reconnecting 6d70…ef [device]"
+  },
+  "poll_trigger_wall": "2026-12-18T12:21:50.379Z",
+  "poll_duration_ms": 19757,
+  "poll": [
+    {
+      "t_ms": 18,
+      "wall": "2026-12-18T12:21:49.185Z",
+      "events_count": 0,
+      "events": [],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:59537/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 11,
+        "decoded": 11,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "status": 200,
+        "body": {
+          "bytes": 334928,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 13,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 5300,
+          "width": 606
+        }
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:59537/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": -1194
+    },
+    {
+      "t_ms": 16,
+      "wall": "2026-12-18T12:21:49.915Z",
+      "events_count": 0,
+      "events": [],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:59537/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 11,
+        "decoded": 11,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "status": 200,
+        "body": {
+          "bytes": 334928,
+          "clients": 1,
+          "codec": "avc1.640020",
+          "device": "ONEP…6000",
+          "device_id": "6d70…ef",
+          "error": null,
+          "frames": 13,
+          "height": 1280,
+          "keyframes": 2,
+          "mime": "video/avc",
+          "ok": true,
+          "platform": "android",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 6030,
+          "width": 606
+        }
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:59537/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": -464
+    },
+    {
+      "t_ms": 10,
+      "wall": "2026-12-18T12:21:50.638Z",
+      "events_count": 1,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "disconnected"
+      },
+      "bridge": {
+        "frame_found": false
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 连接已断开",
+        "placeholder": "画面连接已断开，正在重连…",
+        "iframe_srcs": [],
+        "snippets": [
+          "Android · — · 连接已断开",
+          "画面连接已断开，正在重连…",
+          "连接已断开",
+          "连接已断开"
+        ],
+        "has_disconnected_hint": true,
+        "has_reconnecting_hint": true
+      },
+      "t_ms_from_trigger": 259
+    },
+    {
+      "t_ms": 43,
+      "wall": "2026-12-18T12:21:51.387Z",
+      "events_count": 1,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "disconnected"
+      },
+      "bridge": {
+        "frame_found": false
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 连接已断开",
+        "placeholder": "画面连接已断开，正在重连…",
+        "iframe_srcs": [],
+        "snippets": [
+          "Android · — · 连接已断开",
+          "画面连接已断开，正在重连…",
+          "连接已断开",
+          "连接已断开"
+        ],
+        "has_disconnected_hint": true,
+        "has_reconnecting_hint": true
+      },
+      "t_ms_from_trigger": 1008
+    },
+    {
+      "t_ms": 14,
+      "wall": "2026-12-18T12:21:52.103Z",
+      "events_count": 1,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "disconnected"
+      },
+      "bridge": {
+        "frame_found": false
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 连接已断开",
+        "placeholder": "画面连接已断开，正在重连…",
+        "iframe_srcs": [],
+        "snippets": [
+          "Android · — · 连接已断开",
+          "画面连接已断开，正在重连…",
+          "连接已断开",
+          "连接已断开"
+        ],
+        "has_disconnected_hint": true,
+        "has_reconnecting_hint": true
+      },
+      "t_ms_from_trigger": 1724
+    },
+    {
+      "t_ms": 20,
+      "wall": "2026-12-18T12:21:52.837Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 4,
+        "decoded": 4,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 2458
+    },
+    {
+      "t_ms": 16,
+      "wall": "2026-12-18T12:21:53.559Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 11,
+        "decoded": 11,
+        "fps": 9,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 3180
+    },
+    {
+      "t_ms": 19,
+      "wall": "2026-12-18T12:21:54.280Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 11,
+        "decoded": 11,
+        "fps": 9,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 3901
+    },
+    {
+      "t_ms": 17,
+      "wall": "2026-12-18T12:21:55.011Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 15,
+        "decoded": 15,
+        "fps": 2,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 4632
+    },
+    {
+      "t_ms": 13,
+      "wall": "2026-12-18T12:21:55.736Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 22,
+        "decoded": 22,
+        "fps": 7,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 5357
+    },
+    {
+      "t_ms": 18,
+      "wall": "2026-12-18T12:21:56.464Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 23,
+        "decoded": 23,
+        "fps": 5,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 6085
+    },
+    {
+      "t_ms": 14,
+      "wall": "2026-12-18T12:21:57.186Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 23,
+        "decoded": 23,
+        "fps": 5,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 6807
+    },
+    {
+      "t_ms": 15,
+      "wall": "2026-12-18T12:21:57.907Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 27,
+        "decoded": 27,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 7528
+    },
+    {
+      "t_ms": 12,
+      "wall": "2026-12-18T12:21:58.623Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 34,
+        "decoded": 34,
+        "fps": 8,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 8244
+    },
+    {
+      "t_ms": 20,
+      "wall": "2026-12-18T12:21:59.350Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 4,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 8971
+    },
+    {
+      "t_ms": 11,
+      "wall": "2026-12-18T12:22:00.061Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 4,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 9682
+    },
+    {
+      "t_ms": 9,
+      "wall": "2026-12-18T12:22:00.782Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 10403
+    },
+    {
+      "t_ms": 11,
+      "wall": "2026-12-18T12:22:01.504Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 11125
+    },
+    {
+      "t_ms": 9,
+      "wall": "2026-12-18T12:22:02.215Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 11836
+    },
+    {
+      "t_ms": 9,
+      "wall": "2026-12-18T12:22:02.935Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 12556
+    },
+    {
+      "t_ms": 10,
+      "wall": "2026-12-18T12:22:03.656Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 35,
+        "decoded": 35,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 13277
+    },
+    {
+      "t_ms": 12,
+      "wall": "2026-12-18T12:22:04.371Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 40,
+        "decoded": 40,
+        "fps": 4,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 13992
+    },
+    {
+      "t_ms": 15,
+      "wall": "2026-12-18T12:22:05.089Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 4,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 14710
+    },
+    {
+      "t_ms": 31,
+      "wall": "2026-12-18T12:22:05.827Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 8,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 15448
+    },
+    {
+      "t_ms": 11,
+      "wall": "2026-12-18T12:22:06.550Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 16171
+    },
+    {
+      "t_ms": 10,
+      "wall": "2026-12-18T12:22:07.273Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 16894
+    },
+    {
+      "t_ms": 11,
+      "wall": "2026-12-18T12:22:07.994Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 17615
+    },
+    {
+      "t_ms": 9,
+      "wall": "2026-12-18T12:22:08.716Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 18337
+    },
+    {
+      "t_ms": 9,
+      "wall": "2026-12-18T12:22:09.428Z",
+      "events_count": 2,
+      "events": [
+        {
+          "t_ms": 3686,
+          "wall": "2026-12-18T12:21:50.469Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "disconnected"
+            }
+          }
+        },
+        {
+          "t_ms": 5394,
+          "wall": "2026-12-18T12:21:52.177Z",
+          "ev": {
+            "kind": "session-state",
+            "sessionId": "6d70…ef",
+            "state": {
+              "ok": true,
+              "state": "live"
+            }
+          }
+        }
+      ],
+      "session_state_old_id": {
+        "ok": true,
+        "state": "live"
+      },
+      "bridge": {
+        "frame_found": true,
+        "frame_url": "http://127.0.0.1:54359/?embed=1",
+        "state": "streaming",
+        "ready": true,
+        "frames": 47,
+        "decoded": 47,
+        "fps": 0,
+        "idle": true,
+        "rotation": 0,
+        "config": {
+          "width": 606,
+          "height": 1280
+        }
+      },
+      "health_old_url": {
+        "error": "fetch failed"
+      },
+      "dom": {
+        "caption": "ONEPLUS A6000 · Android · — · 实时",
+        "placeholder": "",
+        "iframe_srcs": [
+          "http://127.0.0.1:54359/?embed=1"
+        ],
+        "snippets": [],
+        "has_disconnected_hint": false,
+        "has_reconnecting_hint": false
+      },
+      "t_ms_from_trigger": 19049
+    }
+  ],
+  "after_20s": {
+    "at": "2026-12-18T12:22:10.137Z",
+    "events": [
+      {
+        "t_ms": 3686,
+        "wall": "2026-12-18T12:21:50.469Z",
+        "ev": {
+          "kind": "session-state",
+          "sessionId": "6d70…ef",
+          "state": {
+            "ok": true,
+            "state": "disconnected"
+          }
+        }
+      },
+      {
+        "t_ms": 5394,
+        "wall": "2026-12-18T12:21:52.177Z",
+        "ev": {
+          "kind": "session-state",
+          "sessionId": "6d70…ef",
+          "state": {
+            "ok": true,
+            "state": "live"
+          }
+        }
+      }
+    ],
+    "session_state_old_id": {
+      "ok": true,
+      "state": "live"
+    },
+    "bridge": {
+      "frame_found": true,
+      "frame_url": "http://127.0.0.1:54359/?embed=1",
+      "state": "streaming",
+      "ready": true,
+      "frames": 47,
+      "decoded": 47,
+      "fps": 0,
+      "idle": true,
+      "rotation": 0,
+      "config": {
+        "width": 606,
+        "height": 1280
+      }
+    },
+    "health_old_url": {
+      "error": "fetch failed"
+    },
+    "dom": {
+      "caption": "ONEPLUS A6000 · Android · — · 实时",
+      "placeholder": "",
+      "iframe_srcs": [
+        "http://127.0.0.1:54359/?embed=1"
+      ],
+      "snippets": [],
+      "has_disconnected_hint": false,
+      "has_reconnecting_hint": false
+    },
+    "adb_devices": {
+      "ok": true,
+      "out": "List of devices attached\r\n6d70…ef               device product:OnePlus6 model:ONEPLUS_A6000 device:OnePlus6 transport_id:16"
+    },
+    "procs": {
+      "count": 1,
+      "ops_count": 1,
+      "procs": [
+        {
+          "pid": 23052,
+          "name": "phonebeam.exe",
+          "command_line": "\"F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe\" android --port 0 --serial 6d70…ef --max-size 1280 --bit-rate 8000000 --fps 60",
+          "ops_derived": true
+        }
+      ]
+    },
+    "api_devices": {
+      "status": 200,
+      "devices": [
+        {
+          "id": "6928…4c6d",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": true,
+          "last_seen_at": "2026-12-18T12:22:07Z"
+        },
+        {
+          "id": "488a…2ff4",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": true,
+          "last_seen_at": "2026-12-18T12:22:07Z"
+        },
+        {
+          "id": "6b34…50af",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:20:42Z"
+        },
+        {
+          "id": "a13d…1daf",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:20:42Z"
+        },
+        {
+          "id": "17df…efc0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:18:55Z"
+        },
+        {
+          "id": "ad8e…5679",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:18:55Z"
+        },
+        {
+          "id": "e770…4a77",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:17:25Z"
+        },
+        {
+          "id": "af48…ca48",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:17:25Z"
+        },
+        {
+          "id": "3039…9b99",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:16:20Z"
+        },
+        {
+          "id": "bc41…02f6",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:16:20Z"
+        },
+        {
+          "id": "5a8e…2412",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:14:12Z"
+        },
+        {
+          "id": "5557…369f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:14:12Z"
+        },
+        {
+          "id": "673a…4b75",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:10:36Z"
+        },
+        {
+          "id": "42dc…d715",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:10:36Z"
+        },
+        {
+          "id": "8f6f…f556",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:09:32Z"
+        },
+        {
+          "id": "c394…4fe6",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:09:32Z"
+        },
+        {
+          "id": "7210…5f0f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:07:34Z"
+        },
+        {
+          "id": "ff28…d283",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:07:34Z"
+        },
+        {
+          "id": "6c2a…5995",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:06:32Z"
+        },
+        {
+          "id": "5476…b2da",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:06:32Z"
+        },
+        {
+          "id": "ea78…4b51",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:05:12Z"
+        },
+        {
+          "id": "cd10…5a85",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:05:12Z"
+        },
+        {
+          "id": "f34c…8f19",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:04:04Z"
+        },
+        {
+          "id": "5c72…e35d",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:04:04Z"
+        },
+        {
+          "id": "70bd…fbed",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:02:18Z"
+        },
+        {
+          "id": "828b…c88e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:02:18Z"
+        },
+        {
+          "id": "3287…865e",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:01:05Z"
+        },
+        {
+          "id": "0e68…3f87",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T12:01:05Z"
+        },
+        {
+          "id": "43a7…52ee",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:46:24Z"
+        },
+        {
+          "id": "6ad1…52ec",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:46:24Z"
+        },
+        {
+          "id": "90fd…0589",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:45:24Z"
+        },
+        {
+          "id": "055e…714f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:45:24Z"
+        },
+        {
+          "id": "4685…616b",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:44:51Z"
+        },
+        {
+          "id": "a1fd…9d5f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:44:51Z"
+        },
+        {
+          "id": "8b79…c8a9",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:05:49Z"
+        },
+        {
+          "id": "1e3f…7c3f",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:05:49Z"
+        },
+        {
+          "id": "a3fb…7bbb",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:02:16Z"
+        },
+        {
+          "id": "cfc9…4dda",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:02:16Z"
+        },
+        {
+          "id": "3d74…66d1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:00:18Z"
+        },
+        {
+          "id": "cd60…78fe",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T11:00:18Z"
+        },
+        {
+          "id": "2884…7130",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:59:40Z"
+        },
+        {
+          "id": "e89b…fba3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:59:40Z"
+        },
+        {
+          "id": "608f…9e29",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:26Z"
+        },
+        {
+          "id": "7e4e…96f2",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:26Z"
+        },
+        {
+          "id": "f9b0…f5e4",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:25Z"
+        },
+        {
+          "id": "9a98…75f0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:25Z"
+        },
+        {
+          "id": "2111…2dfb",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "a1ba…c6c9",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "d985…1847",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "ad06…f66e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:58:23Z"
+        },
+        {
+          "id": "e85c…ed9f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:29Z"
+        },
+        {
+          "id": "1122…ad79",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:29Z"
+        },
+        {
+          "id": "3c45…e1e3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:27Z"
+        },
+        {
+          "id": "1553…533a",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:27Z"
+        },
+        {
+          "id": "f88c…b1b0",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:26Z"
+        },
+        {
+          "id": "40ba…c51d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:26Z"
+        },
+        {
+          "id": "f0ff…ec10",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:24Z"
+        },
+        {
+          "id": "d2e5…8e38",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:52:24Z"
+        },
+        {
+          "id": "af04…8725",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:43Z"
+        },
+        {
+          "id": "11f0…2708",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:38Z"
+        },
+        {
+          "id": "f75e…bf13",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:27Z"
+        },
+        {
+          "id": "1437…eeee",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:42:27Z"
+        },
+        {
+          "id": "f72e…718b",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:19:21Z"
+        },
+        {
+          "id": "3055…ade3",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:19:20Z"
+        },
+        {
+          "id": "3e72…c52c",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:16:11Z"
+        },
+        {
+          "id": "153c…44cf",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:16:04Z"
+        },
+        {
+          "id": "bcb9…606f",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T10:04:44Z"
+        },
+        {
+          "id": "9e7d…8fcd",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:42:53Z"
+        },
+        {
+          "id": "fce6…cb9b",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:42:53Z"
+        },
+        {
+          "id": "e4de…d97c",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:32:02Z"
+        },
+        {
+          "id": "d6ff…b331",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:32:02Z"
+        },
+        {
+          "id": "7f59…2c46",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:25:58Z"
+        },
+        {
+          "id": "aa73…1018",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:25:58Z"
+        },
+        {
+          "id": "b83b…1046",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:24:33Z"
+        },
+        {
+          "id": "0371…93ca",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:24:33Z"
+        },
+        {
+          "id": "2ebb…9689",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:23:16Z"
+        },
+        {
+          "id": "2c02…dc8e",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:23:16Z"
+        },
+        {
+          "id": "cf25…0dff",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:15:35Z"
+        },
+        {
+          "id": "0ed3…4b48",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:15:35Z"
+        },
+        {
+          "id": "d1c3…a894",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:12:36Z"
+        },
+        {
+          "id": "bed4…a9fe",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:12:36Z"
+        },
+        {
+          "id": "4020…fe69",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:08:45Z"
+        },
+        {
+          "id": "8ade…73c1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:08:45Z"
+        },
+        {
+          "id": "6cea…e26d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:05:53Z"
+        },
+        {
+          "id": "dc0e…a6f7",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T09:05:53Z"
+        },
+        {
+          "id": "3505…f5f7",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T08:59:41Z"
+        },
+        {
+          "id": "0fcd…4238",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T08:59:41Z"
+        },
+        {
+          "id": "b8d2…8f22",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:46:44Z"
+        },
+        {
+          "id": "6f31…91f0",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:46:44Z"
+        },
+        {
+          "id": "e600…d508",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:43:49Z"
+        },
+        {
+          "id": "1393…3a4e",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:43:49Z"
+        },
+        {
+          "id": "6088…2601",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:42:21Z"
+        },
+        {
+          "id": "aecb…975d",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:42:21Z"
+        },
+        {
+          "id": "9cee…2f85",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:41:00Z"
+        },
+        {
+          "id": "d18f…cd07",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:41:00Z"
+        },
+        {
+          "id": "9bb5…3bef",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:29:18Z"
+        },
+        {
+          "id": "73e0…a57a",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:29:18Z"
+        },
+        {
+          "id": "1a4f…1ad2",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:22:00Z"
+        },
+        {
+          "id": "9601…7b30",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:22:00Z"
+        },
+        {
+          "id": "6720…a1d6",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:18:48Z"
+        },
+        {
+          "id": "a9e4…0fd1",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:18:48Z"
+        },
+        {
+          "id": "bce6…b578",
+          "platform": "ios",
+          "name": "0000…10-000110340E6B801E",
+          "short_id": "d353…d0",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:08:25Z"
+        },
+        {
+          "id": "83cc…9150",
+          "platform": "android",
+          "name": "ONEPLUS A6000",
+          "short_id": "55fd…64",
+          "state": "device",
+          "online": true,
+          "connection": "usb",
+          "desktop_online": false,
+          "last_seen_at": "2026-12-18T04:08:25Z"
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "trigger_ok": true,
+    "state_sequence": [
+      "live",
+      "disconnected",
+      "live"
+    ],
+    "events_sequence_raw": [
+      "session-state:disconnected",
+      "session-state:live"
+    ],
+    "saw_disconnected": true,
+    "saw_ended": false,
+    "recovered_live": true,
+    "old_session_state": {
+      "ok": true,
+      "state": "live"
+    },
+    "new_session_id_seen": false,
+    "new_session_state": null,
+    "old_health_200_after": false,
+    "new_embed_url_after": "http://127.0.0.1:54359/?embed=1",
+    "iframe_port_changed": true,
+    "new_health_200_after": true,
+    "iframe_responding_after": true,
+    "ops_phonebeam_procs_before": 1,
+    "ops_phonebeam_procs_after": 1,
+    "dom_has_disconnected_hint_after": false,
+    "auto_recovered_without_manual_click": true,
+    "note": "自动恢复通过需同时满足：出现 disconnected→live 自愈 + 无需人工点击新端口 iframe 出帧 + 新 health 200 + OPS 派生 phonebeam 进程无堆积；adb reconnect 不等同物理拔线/撤销授权/iPhone 信任。"
+  }
+}

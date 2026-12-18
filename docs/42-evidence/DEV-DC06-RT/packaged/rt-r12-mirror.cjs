@@ -73,7 +73,12 @@ async function main() {
       if (ok) break; await sleep(500);
     }
     out.login = await page.evaluate(async (b) => (await fetch(b + '/api/v1/auth/me', { credentials: 'include' })).status, PAGE_API).catch(() => 0);
-    out.settings = await bridgeCall(page, 'deviceSetSettings', { enabled: true, aiConsent: true });
+    // 随包运行时不可用时可用 RT_PHONEBEAM_EXE 指定「高级覆盖 exePath」（排障路径，正常留空）
+    const overrideExe = process.env.RT_PHONEBEAM_EXE || '';
+    out.settings = await bridgeCall(page, 'deviceSetSettings', overrideExe
+      ? { enabled: true, aiConsent: true, exePath: overrideExe }
+      : { enabled: true, aiConsent: true });
+    out.runtime_override_exe = overrideExe || null;
     await page.goto(BUSINESS_ORIGIN + '/agent/devices', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await sleep(3000);
     const list = await bridgeCall(page, 'deviceList');

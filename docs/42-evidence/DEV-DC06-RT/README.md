@@ -8,6 +8,22 @@
 - 打包态（`pnpm package` 产物 `OPS Desktop.exe`，`app.asar.unpacked` 启动）明细：`packaged/README.md`
 - 修复前对照：`evidence-before-fix/`（只读归档，未覆盖）；`evidence/` 为第一轮修复后复测；`evidence/model-r678/`、`packaged/evidence-r12/` 为第二轮（D-4..D-6）结果。
 
+## 第四轮（2026-12-18 夜间；新打包产物复验：iOS R-4/R-5/R-9 闭环，R-6/R-7/R-8 与 R-12 镜像受阻于运行时会话启动）
+
+新打包产物（含 D-7/D-8/D-9/D-10 与 R-3 文本 ASCII 限制）：`OPS_API_BASE=http://localhost:8080` 后 `cd desktop; pnpm package`，产出 `desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe`（19:56:25，246,588,416 B，SHA-256 `D1826D393E5EFD36406CDCDF88E63D9C9BDF278EF53B50F135774EA135BBDABE`）。**注意 exe 只是壳**：应用代码在 `resources/app.asar`（2,649,436 B，内含 D-7「EventEmitter 监听器只收到 emit 的 payload」与 D-10「失败同样消耗一次退避尝试」注释）与 `resources/renderer/assets/index-*.js`（内含 `http://localhost:8080`、不含 `ops-api.88813888.xyz`）；因此 exe 哈希与 19:47 版相同（同为 `D1826D39…BBDABE`），"含最新修复"应以 payload 指纹为准，不能只看 exe 哈希。打包态启动约定：`OPS_DESKTOP_ALLOW_LOCAL_API=1`、`OPS_DESKTOP_DEV_URL=http://localhost:8080`，页面 origin `ops-desktop://business`，接口与登录走 `http://localhost:8080`（用 127.0.0.1 会因 cookie 域不一致 401）。
+
+| # | 用例 | 最终结论 | 关键实测 | 证据 |
+|---|---|---|---|---|
+| R-4 | iOS 投屏动态帧率 | **通过** | 11s 持续交替 swipe 期间双口径采样：health `frames` 增量 **53.51 / 57.70** fps、`__phoneBeam.decoded` **53.59 / 53.51** fps，均 ≥25（`health_ge25/decoded_ge25=true`）；对照开发态 41.83 / 53.84。O-5 的 <25 只出现在 Android 静态画面采样口径，iOS 动态场景不成立。 | `evidence/r45-ios/r45-ios-packaged.json` |
+| R-5 | iOS 反控设备侧 oracle | **部分通过（home/swipe 有 oracle；back 无可靠 oracle；文本 ASCII-only）** | 打包态镜像帧前后 `mean_diff`：`swipe` 84.999（App 内滚动落地）、`home` 96.092（回 iOS 桌面，`r5-home-after.png` 目视为桌面组件+Dock）、`back` 0.621（照片详情页发出 back 后仍为全屏照片，独立脚本 `dev/rt-r5-ios-back.cjs` 复核仍未回网格）→ **back 记为「桥返回 ok、设备侧无 oracle」，不冒充通过**。文本：`dev/rt-r5-ios-text.cjs` 走 主页→Dock Safari→**底部地址栏**，ASCII `OPSRT` 落字（地址栏显示 `opsrt`、联想词出现 opsrt/opsrts），再发「中文测试」地址栏不变 → 中文不落字，与 Android 结论一致（phonebeam 上游仅 ASCII）。 | `evidence/r45-ios/`、`evidence/r45-ios/text-oracle/` |
+| R-9 | 打包态断连自愈（adb reconnect） | **通过（3 次采样 2 次通过，1 次偶发二次断连已记录）** | run2：`["live","disconnected","live"]`；run3：`["live","disconnected","live","disconnected","live"]`（新端口 59995、`new_health_200_after:true`、`iframe_port_changed:true`、OPS 派生 phonebeam `1→1`、`auto_recovered_without_manual_click:true`）；run1 自愈后约 18.3s 二次断连，20s 取样点落在 disconnected 被判未通过（该次 JSON 已被后续 run 覆盖，数值仅记于本节）。结论：`adb reconnect` 会引发**两次** phonebeam 退出，`MAX_RESTARTS=2` + D-10 的"失败也消耗退避"恰好覆盖；样本仅 3 次，稳定性仍待更多采样。 | `evidence/r9-adb-reconnect-packaged/`（`r9-adb-reconnect.json`=run3、`r9-run2-pass.json`、`r9-run3.json`） |
+| R-6/R-7/R-8 | 新产物真机 AI 闭环 | **未通过（本轮无新增通过证据，如实记录）** | run1：R6 FAIL（模型读图后自述"手机停在桌面、没有『WLAN 和互联网』"，未生成待确认卡）、R7 FAIL（点选 iOS 行后未建立 AI 授权，模型报 `device_grant_missing`，其"请用户选择设备"两次返回 422 `device_invalid_args`）、R8 PARTIAL（取消卡/接管卡均未生成）；run2：R6 FAIL（同样未建立授权）、R7 FAIL（授权建立，但会话报 `phonebeam exited (4294967295)`，模型自述 `device_runtime_unavailable`）、R8 PARTIAL。旧产物（`a676f9e5…`）的打包态 R-6/R-7/R-8 通过证据仍保留在 `packaged/evidence-r12/`，未被本轮覆盖。 | `packaged/evidence-r12-run2/rt-r678-packaged.json` |
+| R-12 | 工作台镜像 + 控制条（新产物） | **未完成（运行时会话启动失败，非 app 代码路径）** | 21:00 后用新产物复跑 `packaged/rt-r12-mirror.cjs`，连续 4 次失败：`device_start_failed: phonebeam exited (4294967295)`；用 `RT_PHONEBEAM_EXE` 把「高级覆盖 exePath」指向可用运行时后 `start.ok` 但会话即刻 `ended/disconnected`、无帧。根因见 O-7。旧产物（`a676f9e5…`）的镜像/控制条通过证据保留在 `packaged/evidence-r12/r12-mirror/`。 | `packaged/evidence-r12-run2/r12-mirror-after-runtime-fail.json` |
+
+**O-7 运行时阻塞定位（本轮新增观察，未修）**：随包运行时 `desktop/node_modules/phonebeam/npm/bin/phonebeam.exe`（自报 0.1.0，2,931,200 B，SHA-256 `544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2`，与 `resources/app.asar.unpacked` 内同名 exe 哈希一致）在 21:00 之后于本机对 Android **任何**参数都立即退出（应用实际参数为 `android --port 0 --serial 6d706def --max-size 1280 --bit-rate 8000000 --fps 60`，退出码 4294967295、无 stdout/stderr；`RUST_LOG=debug` 只打出 `scrcpy: [server] INFO: Device ...` 后即退出），iOS 在 `event=ready` 后约 2s 退出；同一台设备、同一时刻用仓库内另一份运行时 `F:\code\project\CTS\phonebeam\target\release\phonebeam.exe`（3,567,616 B，0.1.2 系）以**完全相同**的参数可正常 `streaming`（health 200、756×1600、avc1）。adb logcat 同期反复出现 `OMX-VENC ... async_venc_message_thread interrupted to be exited`（编码器反复 init/deinit）。据此判定：本轮失败**不在打包产物代码路径**（同一产物在 20:0x–20:3x 的 R-4/R-5/R-9 均正常出帧），而在随包运行时二进制/编码器竞争（外部 CTS 常驻 18099 与 OPS 会话并存，且 0.1.0 exe 退出信息缺失，与 O-1「包 0.1.2 / exe 0.1.0」口径不一致）。待办：单机隔离（暂停外部 CTS）复跑、或把随包运行时升级到与 0.1.2 一致并重打包，再补 R-12 镜像/控制条与 R-6/R-7/R-8 的打包态证据；本轮不以旧产物证据或桥返回 ok 冒充新产物通过。
+
+**R-9 人工子项清单**：三项需人工配合的子项已整理为一页版 `r9-manual-checklist.md`（A1–A3 Android 物理拔线 20s 重插、B1–B2 Android 撤销 USB 调试授权 `unauthorized`、C1–C4 iPhone 锁屏/取消信任 `unpaired`，含前置基线命令、预期现象、证据回填方式与 `## 执行记录` 待填区；明确不得用 `adb kill-server`、不得重启 App 掩盖失败后记通过）。本轮未执行，仍为未闭环项。
+
 ## 第三轮（2026-12-18 晚间；R-2/R-3/O-5 复验、R-9 自动断连、R-12 iOS 打包态补跑）
 
 | # | 用例 | 最终结论 | 关键实测 | 证据 |
@@ -81,6 +97,8 @@
 | O-4 | 观察 | 浮层遮挡 | R-8 设备坞 | 隐私说明遮罩残留拦截 `device-handoff`，需 force click | 核对弹窗关闭/自动 dismiss 时机 |
 | O-5 | 观察 | 投屏帧率/旋转 | R-2 Android | 平均 fps 4.8<25；rotate 方向未实测到变化 | 复核帧增量口径与设备旋转上报 |
 | O-6 | 观察 | 外部共设备 | R-9/R-11 | 外部 CTS phonebeam 同时附着 Android+iOS（18099/18098） | 计数区分外部基线；禁止 kill 外部进程 |
+| O-7 | 观察（本轮阻塞项） | 随包运行时 | R-12/R-6/R-7/R-8 | 21:00 后随包 `phonebeam.exe`（0.1.0，SHA-256 `544F6EDB…`）对 Android 任何参数立即退出（4294967295，无 stderr），iOS 在 ready 后约 2s 退出；同设备同参数下 CTS 0.1.2 运行时正常 streaming；logcat `OMX-VENC` 反复 init/deinit | 单机隔离（暂停外部 CTS）复跑；或统一运行时到 0.1.2 后重打包再补 R-12/R-6/R-7/R-8 打包态证据 |
+| O-8 | 观察 | iOS back | R-5 | `back` 桥返回 ok，但照片详情页前后镜像 diff 0.621，设备侧未见导航变化（独立脚本复核仍为全屏照片） | 记为「无设备侧 oracle」；如需定论应在可滚动列表页做对照实验 |
 
 ## 未验证 / 风险清单
 

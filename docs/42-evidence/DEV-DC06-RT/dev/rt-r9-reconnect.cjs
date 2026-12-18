@@ -12,12 +12,16 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const { mkdtemp } = require('node:fs/promises');
 const C = require('./rt-common.cjs');
-const { BASE_URL, DESKTOP, sleep, requirePlaywright } = C;
+const { BASE_URL, API_BASE, DESKTOP, sleep, requirePlaywright } = C;
 
 const ADMIN_USER = process.env.OPS_RT_ADMIN_USER || 'skyeder';
 const ADMIN_PASS = process.env.OPS_RT_ADMIN_PASSWORD || '';
 const ADB = process.env.ADB_PATH || 'F:\\environment\\ToolEnvironment\\adb\\platform-tools-latest-windows\\platform-tools\\adb.exe';
-const OUT = path.join(C.EVID_ROOT, 'r9-adb-reconnect');
+// OPS_RT_TARGET=packaged 时用打包产物 desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe 复跑，证据落 r9-adb-reconnect-packaged/。
+const TARGET = process.env.OPS_RT_TARGET === 'packaged' ? 'packaged' : 'dev';
+const PACKAGED_EXE = path.join(DESKTOP, 'out', 'OPS Desktop-win32-x64', 'OPS Desktop.exe');
+const BUSINESS_ORIGIN = TARGET === 'packaged' ? 'ops-desktop://business' : BASE_URL;
+const OUT = path.join(C.EVID_ROOT, TARGET === 'packaged' ? 'r9-adb-reconnect-packaged' : 'r9-adb-reconnect');
 fs.mkdirSync(OUT, { recursive: true });
 const writeJson = (name, data) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(C.sanitize(data), null, 2) + '\n', 'utf8');
 
@@ -50,13 +54,14 @@ async function bridgeCall(page, method, ...args) {
   }, { method, args });
 }
 async function apiCall(page, method, apiPath, body) {
-  return page.evaluate(async ({ method, apiPath, body }) => {
-    const me = await fetch('/api/v1/auth/me', { credentials: 'include' }).then((r) => r.json()).catch(() => ({}));
+  const base = TARGET === 'packaged' ? 'http://localhost:8080' : '';
+  return page.evaluate(async ({ method, apiPath, body, base }) => {
+    const me = await fetch(base + '/api/v1/auth/me', { credentials: 'include' }).then((r) => r.json()).catch(() => ({}));
     const headers = { 'Content-Type': 'application/json' };
     if (me.csrf_token) headers['X-CSRF-Token'] = me.csrf_token;
-    const res = await fetch('/api/v1' + apiPath, { method, credentials: 'include', headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    const res = await fetch(base + '/api/v1' + apiPath, { method, credentials: 'include', headers, body: body === undefined ? undefined : JSON.stringify(body) });
     return { status: res.status, body: await res.json().catch(() => null) };
-  }, { method, apiPath, body });
+  }, { method, apiPath, body, base });
 }
 function embedFrame(page) {
   return page.frames().find((f) => f.url() !== page.url() && /^https?:\/\/(127\.0\.0\.1|localhost):\d+/.test(f.url()));
@@ -105,20 +110,28 @@ async function main() {
   const profile = await mkdtemp(path.join(os.tmpdir(), 'ops-rt-r9-'));
   const launchEnv = { ...process.env };
   delete launchEnv.PHONEBEAM_EXE; delete launchEnv.PHONE_BRIDGE_EXE; delete launchEnv.ELECTRON_RUN_AS_NODE;
-  launchEnv.OPS_DESKTOP_DEV_URL = BASE_URL;
-  const app = await _electron.launch({ executablePath: path.join(DESKTOP, 'node_modules', 'electron', 'dist', 'electron.exe'), args: [path.join(DESKTOP, '.build', 'bootstrap.js'), `--user-data-dir=${profile}`], env: launchEnv, timeout: 60000 });
+  let app;
+  if (TARGET === 'packaged') {
+    launchEnv.OPS_DESKTOP_ALLOW_LOCAL_API = '1';
+    launchEnv.OPS_DESKTOP_DEV_URL = 'http://localhost:8080';
+    app = await _electron.launch({ executablePath: PACKAGED_EXE, args: [`--user-data-dir=${profile}`], env: launchEnv, timeout: 90000 });
+  } else {
+    launchEnv.OPS_DESKTOP_DEV_URL = BASE_URL;
+    app = await _electron.launch({ executablePath: path.join(DESKTOP, 'node_modules', 'electron', 'dist', 'electron.exe'), args: [path.join(DESKTOP, '.build', 'bootstrap.js'), `--user-data-dir=${profile}`], env: launchEnv, timeout: 60000 });
+  }
   const mainLogs = [];
   try { app.process().stderr && app.process().stderr.on('data', (d) => mainLogs.push(String(d))); app.process().stdout && app.process().stdout.on('data', (d) => mainLogs.push(String(d))); } catch {}
   const page = await app.firstWindow();
-  const out = { started_at: new Date().toISOString(), target: 'dev', trigger: 'adb reconnect (host-side transport kick)', items: {} };
+  const out = { started_at: new Date().toISOString(), target: TARGET, exe: TARGET === 'packaged' ? PACKAGED_EXE : null, trigger: 'adb reconnect (host-side transport kick)', items: {} };
+  const probeUrl = TARGET === 'packaged' ? 'http://localhost:8080' : BASE_URL;
   let session = null;
   try {
     await page.waitForURL(/^(ops-desktop|https?):\/\//, { timeout: 30000 }).catch(() => undefined);
-    await page.goto(BASE_URL + '/login', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto(BUSINESS_ORIGIN + '/login', { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.getByLabel('用户名', { exact: true }).fill(ADMIN_USER);
     await page.getByLabel('密码', { exact: true }).fill(ADMIN_PASS);
     await page.getByRole('button', { name: '登录', exact: true }).click();
-    const loginWait = await waitFor(async () => page.evaluate(async () => (await fetch('/api/v1/auth/me', { credentials: 'include' })).status === 200), 20000, 500);
+    const loginWait = await waitFor(async () => page.evaluate(async (b) => (await fetch(b + '/api/v1/auth/me', { credentials: 'include' })).status === 200, probeUrl), 20000, 500);
     if (!loginWait.ok) throw new Error('登录失败');
     await apiCall(page, 'PUT', '/admin/system-settings', { agent_feature: { name: 'device_connector', enabled: true } });
     out.settings = await bridgeCall(page, 'deviceSetSettings', { enabled: true, aiConsent: true });
@@ -132,7 +145,7 @@ async function main() {
     if (!android) throw new Error('未发现 Android 设备');
     out.device = { deviceKey: android.deviceKey, platform: android.platform, name: android.name, maskedId: android.maskedId };
 
-    await page.goto(BASE_URL + '/agent/devices', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.goto(BUSINESS_ORIGIN + '/agent/devices', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await sleep(2200);
     await page.getByTestId(`device-row-${android.maskedId}`).click({ timeout: 10000 }).catch((e) => { out.row_click_error = String(e && e.message || e); });
     await sleep(1200);

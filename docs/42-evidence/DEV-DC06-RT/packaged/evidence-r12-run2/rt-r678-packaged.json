@@ -1,0 +1,584 @@
+{
+  "target": "packaged",
+  "started_at": "2026-12-18T12:49:20.514Z",
+  "items": [
+    "R6",
+    "R7",
+    "R8"
+  ],
+  "results": {
+    "R6": {
+      "started_at": "2026-12-18T12:49:25.640Z",
+      "platform": "android",
+      "checks": {
+        "no_vision_false": true
+      },
+      "adb_before": {
+        "focus": "mCurrentFocus=Window{4cd636c u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{65f85ae token=Token{e9c1e29 ActivityRecord{9602fb0 u0 com.android.settings/.homepage.SettingsHomepageActivity t87}}} | mFocusedApp=Token{e9c1e29 ActivityRecord{9602fb0 u0 com.android.settings/.homepage.SettingsHomepageActivity t87}}",
+        "resumed": "mResumedActivity: ActivityRecord{9602fb0 u0 com.android.settings/.homepage.SettingsHomepageActivity t87}",
+        "screen": {
+          "ok": true,
+          "sha256": "b2f821a9cd6f07069674b846b96c48e103653b612ea57013c8615554ae85ba4e",
+          "bytes": 159627
+        }
+      },
+      "conversation": {
+        "platform_wanted": "android",
+        "checks": {},
+        "conversation_id": "87cc…26-b859-4638-b425-9969ee5706d0",
+        "privacy_audit": {
+          "dialog_seen": false,
+          "clicked_ok": false,
+          "hidden_after_click": true,
+          "stays_hidden_after_2500ms": true,
+          "overlays_after": []
+        },
+        "picker_seen": true,
+        "picker_rows": [
+          {
+            "testid": "device-picker-row-d353…d0",
+            "disabled": false,
+            "ariaChecked": "true",
+            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+          },
+          {
+            "testid": "device-picker-row-55fd…64",
+            "disabled": false,
+            "ariaChecked": "false",
+            "text": "ONEPLUS A6000android · 55fd…64已连接"
+          }
+        ],
+        "target_row_testid": "device-picker-row-55fd…64",
+        "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+        "picker_auto_closed": true,
+        "grant": null,
+        "grant_wait": {
+          "ok": false,
+          "waited_ms": 30157
+        },
+        "phase_after_grant": null,
+        "phase_wait": {
+          "ok": false,
+          "waited_ms": 20063
+        }
+      },
+      "prompt": {
+        "sent_at": "2026-12-18T12:50:32.284Z",
+        "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。"
+      },
+      "card": {
+        "ok": false,
+        "waited_ms": 150287,
+        "pending": null,
+        "dom": null,
+        "dom_ok": false
+      },
+      "detail_at_card": {
+        "messages": [
+          {
+            "seq": 2,
+            "role": "user",
+            "content": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…604c",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…7f2d",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…2106",
+                "name": "device_list",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…4a67",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…6739",
+                "name": "device_request_target",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 13,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…4fa1",
+                "name": "device_request_target",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 15,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…a0d4",
+                "name": "get_context",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 17,
+            "role": "assistant",
+            "content": "我先检查了手机连接状态，但这一步目前还没走通：\n\n1. 我尝试查看当前手机画面，系统返回：**尚未授权任何手机**（`device_grant_missing`），也就是目前没有把某台手机授权给 AI 操作。\n2. 我接着发起「请用户选择手机」的请求，系统返回：**请求参数不合法**（`device_invalid_args`），所以选择手机的弹窗没能弹出来。按规则，没有授权时我不能猜设备，因此也不会擅自去操作。\n\n从设备列表看，你在线的有 ONEPLUS A6000（安卓）和一台 iOS 设备。\n\n接下来想请你：\n- 在手机连接器里手动选择并授权要交给 AI 的手机（如果要操作的是 ONEPLUS A6000，请选它），授权范围至少要包含「查看屏幕」和「点按」；\n- 授权完成后回复我一声，我会重新查看画面，找到「WLAN 和互联网」这一项，然后给你生成**一张**点按确认卡，由你确认后才会执行那一下，执行完我再查看一次画面就停下，不做其他操作。\n\n另外提醒一句：点进去后看到的 WLAN 开关、网络连接等属于系统设置，我不会去改动；如果后续界面需要改设置、输入密码或系统授权，我会停下请你人工接管。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          }
+        ],
+        "actions": [],
+        "last_run": {
+          "id": "9693…4f6d",
+          "status": "completed",
+          "stage": "completed",
+          "trigger": "message",
+          "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash",
+          "started_at": "2026-12-18T20:50:32.215846+08:00",
+          "mode": "execute",
+          "config_snapshot": {
+            "version": 1,
+            "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+            "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+            "role": "owner",
+            "account_id": null,
+            "mode": "execute",
+            "execution_origin": "interactive",
+            "selected_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "model": "auto/deepseek-v4.1-flash"
+            },
+            "actual_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+              "model": "auto/deepseek-v4.1-flash",
+              "channel": "server"
+            },
+            "context_refs": [],
+            "skill_requests": []
+          },
+          "prompt_tokens": 47544,
+          "completion_tokens": 1381,
+          "cost_micros": null,
+          "cost_currency": "CNY",
+          "outcome": "completed",
+          "final_check": {
+            "blocked": null,
+            "claims": [],
+            "evidence": 0
+          }
+        }
+      },
+      "card_screenshot": "docs/42-evidence/DEV-DC06-RT/1/r6-android-ai/r6-android-card-pending.png",
+      "verdict": "FAIL",
+      "reason": "未生成待确认卡",
+      "finished_at": "2026-12-18T12:53:02.752Z"
+    },
+    "R7": {
+      "started_at": "2026-12-18T12:53:02.752Z",
+      "platform": "ios",
+      "conversation": {
+        "platform_wanted": "ios",
+        "checks": {},
+        "conversation_id": "a71f…7e-79fa-45d3-8084-28864d8e07c0",
+        "privacy_audit": {
+          "dialog_seen": false,
+          "clicked_ok": false,
+          "hidden_after_click": true,
+          "stays_hidden_after_2500ms": true,
+          "overlays_after": []
+        },
+        "picker_seen": true,
+        "picker_rows": [
+          {
+            "testid": "device-picker-row-d353…d0",
+            "disabled": false,
+            "ariaChecked": "true",
+            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+          },
+          {
+            "testid": "device-picker-row-55fd…64",
+            "disabled": false,
+            "ariaChecked": "false",
+            "text": "ONEPLUS A6000android · 55fd…64已连接"
+          }
+        ],
+        "target_row_testid": "device-picker-row-d353…d0",
+        "target_row_text": "0000…10-000110340E6B801Eios · d353…d0已连接",
+        "picker_auto_closed": true,
+        "grant": {
+          "id": "7a9f…335a",
+          "conversation_id": "a71f…7e-79fa-45d3-8084-28864d8e07c0",
+          "device_id": "7767…63-ab53-403f-aa94-c872eff8e999",
+          "device_name": "0000…801E",
+          "platform": "ios",
+          "short_id": "d353…d0",
+          "scope": "act",
+          "state": "active",
+          "generation": 1,
+          "device_ack_pending": false,
+          "created_at": "2026-12-18T12:53:14Z",
+          "expires_at": "2026-12-18T13:23:15Z"
+        },
+        "grant_wait": {
+          "ok": true,
+          "waited_ms": 1742
+        },
+        "phase_after_grant": "disconnected",
+        "phase_wait": {
+          "ok": true,
+          "waited_ms": 2
+        }
+      },
+      "prompt": {
+        "sent_at": "2026-12-18T12:53:17.625Z",
+        "text": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。"
+      },
+      "card": {
+        "ok": false,
+        "waited_ms": 150661,
+        "pending": null,
+        "dom": null,
+        "dom_ok": false
+      },
+      "detail_at_card": {
+        "messages": [
+          {
+            "seq": 2,
+            "role": "user",
+            "content": "请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          },
+          {
+            "seq": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…dca2",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…5f06",
+                "name": "load_tool_domain",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…c5c4",
+                "name": "device_list",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…5c56",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [
+              {
+                "id": "call…11f3",
+                "name": "device_observe",
+                "arguments": ""
+              }
+            ],
+            "attachments": 0
+          },
+          {
+            "seq": 13,
+            "role": "assistant",
+            "content": "我尝试读取手机画面，但两次调用都返回同一个错误：\n\n**`device_runtime_unavailable`：phonebeam exited（手机画面读取组件已退出）**\n\n- 当前授权仍然有效，但用于读取屏幕的组件已经停止运行，因此我看不到当前画面。\n- 由于无法确认屏幕内容，我没有提交任何点按操作卡片，也没有进行任何操作，以免误触。\n\n接下来，你可以这样处理：\n1. 检查 USB 连接或重新插拔数据线，确认电脑端手机助手仍在运行；\n2. 在本机重新选择并授权这台手机，然后重新发起请求；\n3. 也可以直接在手机上人工操作。\n\n恢复连接后，请再告诉我，我会重新查看画面，并选择一个清晰可辨认的按钮或图标，只点一次，然后停下。",
+            "tool_name": null,
+            "tool_call_id": null,
+            "tool_calls": [],
+            "attachments": 0
+          }
+        ],
+        "actions": [],
+        "last_run": {
+          "id": "1706…18d7",
+          "status": "completed",
+          "stage": "completed",
+          "trigger": "message",
+          "model_provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+          "model": "auto/deepseek-v4.1-flash",
+          "started_at": "2026-12-18T20:53:17.617912+08:00",
+          "mode": "execute",
+          "config_snapshot": {
+            "version": 1,
+            "user_id": "7326…f0-dd66-41aa-aa72-090564dd151f",
+            "workspace_id": "67cc…15-4a56-46b3-9785-464d5ccc967b",
+            "role": "owner",
+            "account_id": null,
+            "mode": "execute",
+            "execution_origin": "interactive",
+            "selected_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "model": "auto/deepseek-v4.1-flash"
+            },
+            "actual_model": {
+              "provider_id": "8dab…c9-4c69-4d50-97a9-e57c85150e1e",
+              "provider_name": "本地真实视觉网关(127.0.0.1:3425)",
+              "model": "auto/deepseek-v4.1-flash",
+              "channel": "server"
+            },
+            "context_refs": [],
+            "skill_requests": []
+          },
+          "prompt_tokens": 31395,
+          "completion_tokens": 842,
+          "cost_micros": null,
+          "cost_currency": "CNY",
+          "outcome": "completed",
+          "final_check": {
+            "blocked": null,
+            "claims": [],
+            "evidence": 0
+          }
+        }
+      },
+      "card_screenshot": "docs/42-evidence/DEV-DC06-RT/1/r7-ios-ai/r7-ios-card-pending.png",
+      "verdict": "FAIL",
+      "reason": "未生成待确认卡",
+      "finished_at": "2026-12-18T12:55:48.465Z"
+    },
+    "R8": {
+      "started_at": "2026-12-18T12:55:48.467Z",
+      "platform": "android",
+      "conversation": {
+        "platform_wanted": "android",
+        "checks": {},
+        "conversation_id": "0c72…6f-c3d1-41da-9a1d-4477b099c211",
+        "privacy_audit": {
+          "dialog_seen": false,
+          "clicked_ok": false,
+          "hidden_after_click": true,
+          "stays_hidden_after_2500ms": true,
+          "overlays_after": []
+        },
+        "picker_seen": true,
+        "picker_rows": [
+          {
+            "testid": "device-picker-row-55fd…64",
+            "disabled": false,
+            "ariaChecked": "true",
+            "text": "ONEPLUS A6000android · 55fd…64已连接"
+          },
+          {
+            "testid": "device-picker-row-d353…d0",
+            "disabled": false,
+            "ariaChecked": "false",
+            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+          }
+        ],
+        "target_row_testid": "device-picker-row-55fd…64",
+        "target_row_text": "ONEPLUS A6000android · 55fd…64已连接",
+        "picker_auto_closed": false,
+        "grant": null,
+        "grant_wait": {
+          "ok": false,
+          "waited_ms": 30534
+        },
+        "phase_after_grant": null,
+        "phase_wait": {
+          "ok": false,
+          "waited_ms": 20134
+        }
+      },
+      "checks": {
+        "privacy_ok": true
+      },
+      "cancel_prompt": {
+        "sent_at": "2026-12-18T12:57:09.034Z",
+        "text": "请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+      },
+      "cancel_card": {
+        "ok": false,
+        "waited_ms": 151284,
+        "pending": null,
+        "dom": null
+      },
+      "handoff_prompt": {
+        "sent_at": "2026-12-18T12:59:40.484Z",
+        "text": "刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。"
+      },
+      "handoff_card": {
+        "ok": false,
+        "waited_ms": 151486,
+        "pending": null,
+        "dom": null
+      },
+      "verdict": "PARTIAL",
+      "finished_at": "2026-12-18T13:02:12.007Z"
+    }
+  },
+  "checks": {},
+  "prepare": {
+    "conn": {
+      "ok": true,
+      "settings": {
+        "enabled": true,
+        "exePath": "",
+        "quality": "balanced",
+        "aiConsent": true,
+        "pollWhileIdle": false,
+        "embedMode": "iframe"
+      }
+    },
+    "caps": {
+      "actions": [
+        "observe",
+        "tap",
+        "swipe",
+        "scroll",
+        "text",
+        "key"
+      ],
+      "ai_consent": true,
+      "available": true,
+      "connected_devices": 111,
+      "device_state": "connected",
+      "limits": {
+        "action_deadline_seconds": 15,
+        "budget_max_commands": 60,
+        "budget_window_seconds": 600,
+        "grant_max_seconds": 1800,
+        "observe_deadline_seconds": 20
+      },
+      "model_vision_ok": true,
+      "reason": "",
+      "runtime_state": "ready",
+      "runtime_version": "0.1.2",
+      "vision_required": true
+    },
+    "revoked": 1,
+    "account": {
+      "account_count": 0
+    }
+  },
+  "packaged_pid": 24024,
+  "finished_at": "2026-12-18T13:02:12.009Z",
+  "fatal": null,
+  "phonebeam_processes_after": {
+    "count": 1,
+    "pids": [
+      15068
+    ]
+  }
+}

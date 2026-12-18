@@ -1,0 +1,400 @@
+{
+  "started_at": "2026-12-18T12:16:57.416Z",
+  "target": "packaged",
+  "results": {
+    "r4": {
+      "samples": [
+        {
+          "wall_ms": 569,
+          "health_frames": 56,
+          "health_fps_inst": 43.94,
+          "decoded": 35,
+          "decoded_fps_inst": 43.94,
+          "bridge_frames": 53,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 1118,
+          "health_frames": 84,
+          "health_fps_inst": 51,
+          "decoded": 63,
+          "decoded_fps_inst": 51,
+          "bridge_frames": 81,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 1696,
+          "health_frames": 116,
+          "health_fps_inst": 55.36,
+          "decoded": 96,
+          "decoded_fps_inst": 57.09,
+          "bridge_frames": 114,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 2247,
+          "health_frames": 143,
+          "health_fps_inst": 49,
+          "decoded": 122,
+          "decoded_fps_inst": 47.19,
+          "bridge_frames": 140,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 2793,
+          "health_frames": 172,
+          "health_fps_inst": 53.11,
+          "decoded": 151,
+          "decoded_fps_inst": 53.11,
+          "bridge_frames": 169,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 3346,
+          "health_frames": 202,
+          "health_fps_inst": 54.25,
+          "decoded": 181,
+          "decoded_fps_inst": 54.25,
+          "bridge_frames": 199,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 3922,
+          "health_frames": 233,
+          "health_fps_inst": 53.82,
+          "decoded": 212,
+          "decoded_fps_inst": 53.82,
+          "bridge_frames": 230,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 4469,
+          "health_frames": 261,
+          "health_fps_inst": 51.19,
+          "decoded": 241,
+          "decoded_fps_inst": 53.02,
+          "bridge_frames": 259,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 5011,
+          "health_frames": 290,
+          "health_fps_inst": 53.51,
+          "decoded": 269,
+          "decoded_fps_inst": 51.66,
+          "bridge_frames": 287,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 5552,
+          "health_frames": 319,
+          "health_fps_inst": 53.6,
+          "decoded": 298,
+          "decoded_fps_inst": 53.6,
+          "bridge_frames": 316,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 6094,
+          "health_frames": 351,
+          "health_fps_inst": 59.04,
+          "decoded": 330,
+          "decoded_fps_inst": 59.04,
+          "bridge_frames": 348,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 6646,
+          "health_frames": 381,
+          "health_fps_inst": 54.35,
+          "decoded": 360,
+          "decoded_fps_inst": 54.35,
+          "bridge_frames": 378,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 7193,
+          "health_frames": 412,
+          "health_fps_inst": 56.67,
+          "decoded": 391,
+          "decoded_fps_inst": 56.67,
+          "bridge_frames": 409,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 7743,
+          "health_frames": 441,
+          "health_fps_inst": 52.73,
+          "decoded": 420,
+          "decoded_fps_inst": 52.73,
+          "bridge_frames": 438,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 8290,
+          "health_frames": 472,
+          "health_fps_inst": 56.67,
+          "decoded": 451,
+          "decoded_fps_inst": 56.67,
+          "bridge_frames": 469,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 8856,
+          "health_frames": 501,
+          "health_fps_inst": 51.24,
+          "decoded": 481,
+          "decoded_fps_inst": 53,
+          "bridge_frames": 499,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 9413,
+          "health_frames": 533,
+          "health_fps_inst": 57.45,
+          "decoded": 513,
+          "decoded_fps_inst": 57.45,
+          "bridge_frames": 531,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 9962,
+          "health_frames": 562,
+          "health_fps_inst": 52.82,
+          "decoded": 541,
+          "decoded_fps_inst": 51,
+          "bridge_frames": 559,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 10513,
+          "health_frames": 592,
+          "health_fps_inst": 54.45,
+          "decoded": 571,
+          "decoded_fps_inst": 54.45,
+          "bridge_frames": 589,
+          "bridge_state": "streaming"
+        },
+        {
+          "wall_ms": 11064,
+          "health_frames": 623,
+          "health_fps_inst": 56.26,
+          "decoded": 602,
+          "decoded_fps_inst": 56.26,
+          "bridge_frames": 620,
+          "bridge_state": "streaming"
+        }
+      ],
+      "before_png": {
+        "file": "r4-before.png",
+        "bytes": 1326941,
+        "hash": "8f4aeab0be2355b9",
+        "width": 1184,
+        "height": 2576,
+        "mean_diff": null
+      },
+      "first": {
+        "health": {
+          "status": 200,
+          "body": {
+            "bytes": 251943,
+            "clients": 1,
+            "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+            "device": "iPho…7.0)",
+            "device_id": "0000…10-000110340E6B801E",
+            "error": null,
+            "frames": 31,
+            "height": 2532,
+            "keyframes": 2,
+            "mime": "video/hevc",
+            "ok": true,
+            "platform": "ios",
+            "rotation": 0,
+            "state": "streaming",
+            "uptime_ms": 1742,
+            "width": 1170
+          }
+        },
+        "bridge": {
+          "state": "streaming",
+          "ready": true,
+          "frames": 28,
+          "decoded": 10,
+          "fps": 2,
+          "recvFps": 20,
+          "rotation": 0
+        }
+      },
+      "duration_s": 11.06,
+      "health_avg_fps": 53.51,
+      "decoded_avg_fps": 53.51,
+      "health_last": {
+        "status": 200,
+        "body": {
+          "bytes": 7254116,
+          "clients": 1,
+          "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+          "device": "iPho…7.0)",
+          "device_id": "0000…10-000110340E6B801E",
+          "error": null,
+          "frames": 624,
+          "height": 2532,
+          "keyframes": 12,
+          "mime": "video/hevc",
+          "ok": true,
+          "platform": "ios",
+          "rotation": 0,
+          "state": "streaming",
+          "uptime_ms": 12800,
+          "width": 1170
+        }
+      },
+      "after_png": {
+        "file": "r4-after.png",
+        "bytes": 1685461,
+        "hash": "1dc7acfbcffb0349",
+        "width": 1184,
+        "height": 2576,
+        "mean_diff": 82.45516566644284
+      },
+      "verdict": {
+        "health_ge25": true,
+        "decoded_ge25": true
+      }
+    },
+    "r5": {
+      "steps": {
+        "swipe": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5-swipe-before.png",
+            "bytes": 2821096,
+            "hash": "79e602b03a286b0f",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 20.199958316721226
+          },
+          "after": {
+            "file": "r5-swipe-after.png",
+            "bytes": 1587194,
+            "hash": "c5150d285022134e",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 84.9990554048808
+          },
+          "screen_changed": true,
+          "mean_diff": 84.999
+        },
+        "back": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5-back-before.png",
+            "bytes": 1819235,
+            "hash": "502fa37248b2cf08",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.5289219003553243
+          },
+          "after": {
+            "file": "r5-back-after.png",
+            "bytes": 2116960,
+            "hash": "5ecbe864d7611bda",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.6208149507232388
+          },
+          "screen_changed": true,
+          "mean_diff": 0.621
+        },
+        "home": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5-home-before.png",
+            "bytes": 2104243,
+            "hash": "a00a8ddc2cddd438",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.04865730443176095
+          },
+          "after": {
+            "file": "r5-home-after.png",
+            "bytes": 2531554,
+            "hash": "c2741d6252c1fb94",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 96.09158616351212
+          },
+          "screen_changed": true,
+          "mean_diff": 96.092
+        }
+      },
+      "text_oracle_ref": "evidence/r45-ios/text-oracle/text-oracle.json"
+    }
+  },
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "login": 200,
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "device": {
+    "deviceKey": "d35364d09430d36c",
+    "platform": "ios",
+    "name": "0000…10-000110340E6B801E",
+    "state": "device",
+    "maskedId": "d353…d0"
+  },
+  "session_start": {
+    "ok": true,
+    "sessionId": "0000…10-000110340E6B801E",
+    "embedUrl": "http://127.0.0.1:60914/?embed=1",
+    "wsUrl": "ws://127.0.0.1:60914/ws",
+    "healthUrl": "http://127.0.0.1:60914/health",
+    "platform": "ios",
+    "name": "iPhone (iOS 27.0)",
+    "embedMode": "iframe"
+  },
+  "session_state_live": {
+    "ok": true,
+    "state": "live"
+  },
+  "embed_url": "http://127.0.0.1:60914/?embed=1",
+  "capture_helper": {
+    "installed": true,
+    "surface": "canvas"
+  },
+  "health_final": {
+    "status": 200,
+    "body": {
+      "bytes": 11246738,
+      "clients": 1,
+      "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+      "device": "iPho…7.0)",
+      "device_id": "0000…10-000110340E6B801E",
+      "error": null,
+      "frames": 931,
+      "height": 2532,
+      "keyframes": 15,
+      "mime": "video/hevc",
+      "ok": true,
+      "platform": "ios",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 20863,
+      "width": 1170
+    }
+  }
+}
