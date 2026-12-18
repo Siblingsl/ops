@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-12-18T11:28:47.2849191+08:00",
+  "environment": "packaged",
+  "exe_path": "resources/app.asar.unpacked/node_modules/phonebeam/npm/bin/phonebeam.exe",
+  "processes": [
+    {
+      "platform": "android",
+      "id_masked": "6d70…ef",
+      "exe_in_unpacked": true
+    },
+    {
+      "platform": "ios",
+      "id_masked": "0000…801E",
+      "exe_in_unpacked": true
+    }
+  ],
+  "note": "命令行完整 serial/UDID 已脱敏；ExecutablePath 证明 phonebeam.exe 从 app.asar.unpacked 解包目录启动，非开发态 node_modules。"
+}

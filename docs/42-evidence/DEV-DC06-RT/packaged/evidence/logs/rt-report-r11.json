@@ -1,0 +1,18 @@
+{
+  "before": {
+    "count": 2,
+    "pids": [
+      4716,
+      17168
+    ]
+  },
+  "after_sessions_closed": {
+    "count": 0,
+    "pids": []
+  },
+  "recorded_at": "2026-12-18T03:21:52.612Z",
+  "after_app_exit": {
+    "count": 0,
+    "pids": []
+  }
+}

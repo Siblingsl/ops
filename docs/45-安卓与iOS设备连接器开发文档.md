@@ -1666,6 +1666,28 @@ cd desktop; pnpm test:e2e:renderer
 | R-11 | 资源回收 | 关闭所有界面 10 分钟后 `phonebeam.exe` 进程数为 0；退出应用后为 0 |
 | **R-12** | **打包安装包真机** | `cd desktop; pnpm package` 产出的 `OPS Desktop.exe`（非 `pnpm start` 开发态）在同一台有真机的 Windows 上完成：发现两机 → 工作台投屏（Android + iOS）→ 控制条操作 → AI observe+tap 一张卡 → 人工接管；确认从 `app.asar.unpacked` 启动 exe 成功 |
 
+#### 10.6.1 真机验收进度（2026-12-18，DEV-DC06-RT）
+
+- 证据与复现脚本：`docs/42-evidence/DEV-DC06-RT/`（汇总 `README.md`；开发态 `dev/README.md`；打包态 `packaged/README.md`；修复前对照 `evidence-before-fix/`）。
+- 环境：Windows 11 + 物理 Android OnePlus 6（ONEPLUS_A6000）+ 物理 iPhone；真实 Electron 桌面端 + 真实 `phonebeam@0.1.2` 运行时；未使用 mock 夹具，未以模拟模型冒充真视觉模型。
+- 第一轮真机验收暴露 3 个缺陷并已按 `DEV-DC06` 修复、补单测/E2E 后重建 desktop 复测：
+
+| 缺陷 | 根因与修复 | 复测结果 |
+|---|---|---|
+| D-1（high） | `desktop/src/main.ts` 的 `will-frame-navigate`/`will-redirect` 只豁免 `businessOrigin`。新增 `desktop/src/device-connector/loopback-origin.ts` `isDeviceConnectorLoopbackUrl`：仅放行回环主机（127.0.0.1 / localhost / [::1]）带显式端口的 `/?embed=1`、`/embed.js`、`/health`、`ws://.../ws`；两处守卫增加该豁免 | R-2/R-4 内嵌帧加载到 `127.0.0.1:<port>/?embed=1`，health 可采（不再 about:blank、零请求） |
+| D-2（medium） | 桌面桥 `manager.sendInput` 未按会话平台拒绝 iOS 不支持动作。新增 `desktop/src/device-connector/action-policy.ts` `unsupportedDeviceActionMessage`，`manager.sendInput` 与 `command-runner` 共用；iOS `rotate` 返回 `{ok:false, code:'device_action_not_supported'}` 且不调输入发送器、记审计 | R-5 rotate 下发返回 `device_action_not_supported`；UI 仍隐藏 rotate 按钮 |
+| D-3（medium） | phonebeam 实测 iOS 已连接 state=`usb`，`phonebeam-transport.ts` 直接透传导致 `POST /desktop/device-connectors/sync` 整包 422 `device_invalid_args`，`agent_device` 为空。`toSummary` 改经 `normalizeDeviceState`（`device/usb→device`，`unauthorized/unpaired/offline` 保留，其余→`unknown`） | `/api/v1/agent/devices` 返回 Android+iOS；对话设备选择器两行 enabled；可建立 active 租约并人工接管撤销至 `revoked` |
+
+- 修复后真机状态（详细数值与证据文件见 `docs/42-evidence/DEV-DC06-RT/dev/README.md`）：
+  - R-1 通过（带保留）；R-2 部分通过（画面已加载，平均估算 fps 4.8 <25，rotate 方向未实测到变化）；R-3 部分通过（home 经 adb 焦点证实、tap/swipe 截图哈希变化；中文输入/滚轮/右键返回未验证）；R-4 部分通过（画面已加载，平均 fps 18.6 <25）；R-5 部分通过（D-2 已通过；iOS 其余动作设备侧落地未验证）；R-8 部分通过（D-3 已通过；租约 active→revoked，状态条 `no_vision` 未到 `human_owned`）；R-9 仅进程回收复测（物理拔插待人工）；R-10 通过（带保留）；R-11 开发态进程计数 0（10 分钟浸泡沿用打包态 t10=0）；R-12 为修复前打包产物验收，待 `pnpm package` 重建后复验。
+  - 回归：`desktop` 单测 946（939 pass / 7 skipped / 0 fail）；`renderer/e2e/device-*.spec.ts` 14 passed；新增 `device-loopback-origin.test.cjs`、D-2/D-3 单测与 D-1/D-2/D-3 E2E 回归。
+- 未闭环阻塞与需人工配合：
+  - **R-6/R-7（真视觉模型）**：环境仅有本地模拟模型（`model_vision_ok=false`）。需用户提供：① OpenAI 兼容且支持图片输入的接口地址（以 `/v1` 结尾）；② API 密钥；③ 支持 vision 的模型名。最小步骤：桌面端「设置 → AI 模型（模型供应商）」添加供应商并勾选该模型 →「保存并测试」（自检需「对话/工具调用/看图」通过）→ 设为默认（主力模型）→「设置 → 手机设备」开启总开关并同意截图发送 → 确认能力快照 `model_vision_ok=true` 后重跑 R-6/R-7。
+  - **R-9 物理拔插/重连、R-1 拔线 20s 离线与未授权/未信任状态**：需人工在投屏中拔线、锁机/取消 USB 调试授权等配合后复测。
+  - **O-5 帧率/旋转**：Android 4.8 fps、iOS 18.6 fps 低于 25 fps 标准；Android rotate 后分辨率/旋转未变，需复核帧增量口径、设备旋转锁定与 health 上报。
+  - **O-4 浮层遮挡**：对话页「智能体隐私说明」遮罩残留会拦截设备坞 `device-handoff`，当前需 force click，待核对弹窗关闭时机。
+  - 因此 DEV-DC06 尚未满足全部 DoD，不标记 E-13 完成。
+
 ### 10.7 守卫与红线更新
 
 - `scripts/g02-structure-guard.mjs` 会统计路由数、迁移数、feature flag 数；本次新增路由（§5.1）、1 个迁移（00144）、1 个 flag（`device_connector`）属于**已登记结构增量**，必须在对应 D 编号（D-233+）与 `docs/90` 中登记后更新守卫基线；不得跳过或用通配忽略。
@@ -1910,6 +1932,7 @@ packagerConfig: {
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.6 | 2026-12-18 | §10.6.1 回写 DEV-DC06 真机验收进度：D-1（回环 phonebeam 会话源放行）/D-2（iOS rotate 桌面桥拒绝）/D-3（phonebeam iOS state 归一化）修复并补单测/E2E、复测通过；R-1~R-12 现状、未闭环阻塞（R-6/R-7 真视觉模型配置步骤、R-9 拔插人工配合、O-5 帧率/旋转、O-4 遮罩、R-12 待重建打包复验）与证据路径；契约行为定义不变 |
 | v1.0 | 2026-12-17 | 首版：PhoneBeam 0.1.2 实读调研、方案与许可证结论、数据/接口/工具/桌面/UI/安全/测试/分期任务全量规格；待 D-01～D-10 拍板 |
 | v1.5 | 2026-12-17 | DEV-DC06-F1 收口实测口径回写：① §7.7/§2.8 `embedMode` 默认值由设计稿 `component` 更正为 **`iframe`**（P0-12 实测无独立 `<phone-beam>` 组件），`component` 保留可配置；② §7.10 `asar.unpack` 通配符实测口径更正为 `**/node_modules/phonebeam/**`（不带前导 `**/` 在 Windows 绝对路径 minimatch 下不匹配）；③ 附录 D 同步 04/05/06/08/16/90；真机 R-1~R-12 阻塞项见 `docs/42-evidence/DEV-DC06/README.md`，契约行为定义不变 |
 | v1.4 | 2026-12-17 | 新增并行任务拆解配套文档 `docs/45-1-安卓与iOS设备连接器并行开发任务拆解.md`（21 个工单、独占写集、7 个波次、派发 prompt 模板与收单检查）；§11 增加指向；契约内容无变化 |

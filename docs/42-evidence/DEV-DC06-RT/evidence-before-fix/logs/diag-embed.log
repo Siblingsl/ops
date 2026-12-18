@@ -1,0 +1,79 @@
+DEVICE LIST: {
+  "ok": true,
+  "devices": [
+    {
+      "deviceKey": "55fd3d641460a0fa",
+      "platform": "android",
+      "name": "ONEPLUS A6000",
+      "maskedId": "55fd…64",
+      "state": "device",
+      "connection": "usb"
+    },
+    {
+      "deviceKey": "d35364d09430d36c",
+      "platform": "ios",
+      "name": "0000…10-000110340E6B801E",
+      "maskedId": "d353…d0",
+      "state": "usb",
+      "connection": "usb"
+    }
+  ]
+}
+FRAMES: [
+  "http://localhost:5173/agent/devices",
+  "about:blank"
+]
+DUMP: {
+  "url": "http://localhost:5173/agent/devices",
+  "iframes": [
+    {
+      "src": "http://127.0.0.1:55454/?embed=1",
+      "currentSrc": "http://127.0.0.1:55454/?embed=1",
+      "doc": {
+        "url": "about:blank",
+        "readyState": "complete",
+        "title": ""
+      }
+    }
+  ],
+  "caption": "ONEPLUS A6000 · Android · — · 实时"
+}
+REQUESTS:
+
+FAILED:
+
+RESPONSES:
+
+CONSOLE:
+[warning] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[debug] [vite] connecting...
+[debug] [vite] connected.
+[info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[warning] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[debug] [vite] connecting...
+[debug] [vite] connected.
+[info] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold
+[warning] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.

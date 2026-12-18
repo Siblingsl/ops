@@ -1,0 +1,24 @@
+{
+  "before": {
+    "count": 3,
+    "pids": [
+      23400,
+      19204,
+      23252
+    ]
+  },
+  "after_sessions_closed": {
+    "count": 2,
+    "pids": [
+      23400,
+      16576
+    ]
+  },
+  "recorded_at": "2026-12-18T04:20:55.336Z",
+  "after_app_exit": {
+    "count": 1,
+    "pids": [
+      23400
+    ]
+  }
+}

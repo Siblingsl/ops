@@ -1,0 +1,23 @@
+{
+  "criterion": "R-11 资源回收：关闭会话/退出应用后，本 harness 派生的 phonebeam.exe 无残留（外部 CTS 项目进程不计入残留）",
+  "before": {
+    "count": 3,
+    "pids": [23400, 19204, 23252],
+    "note": "其中 23400 为外部 CTS 项目 phonebeam（端口 18099/18098），非本 harness 派生。"
+  },
+  "after_sessions_closed": {
+    "count": 2,
+    "pids": [23400, 16576],
+    "note": "16576 为本 harness 会话关闭后短暂残留的会话子进程，应用退出后已释放。"
+  },
+  "external_baseline": {
+    "project": "F:\\code\\project\\CTS\\phonebeam（外部项目，与本机真机共享设备，禁止 kill）",
+    "measured_after_harness_exit": {
+      "count": 2,
+      "pids": [24004, 23188],
+      "platform": ["android", "ios"],
+      "note": "退出本 harness 后仅剩外部 CTS 两个 phonebeam；本 harness 派生计数为 0。"
+    }
+  },
+  "note": "10 分钟空闲浸泡引用打包态证据 packaged/evidence/r12/r11-10min-soak.json；开发态关闭后约 3s 即采样，长空闲残留风险以打包态浸泡为准。"
+}

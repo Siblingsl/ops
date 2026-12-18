@@ -1,0 +1,17 @@
+{
+  "login": "ok",
+  "electron_pid": 6604,
+  "base_url": "http://localhost:5173",
+  "recorded_at": "2026-12-18T02:42:23.090Z",
+  "local_settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  }
+}

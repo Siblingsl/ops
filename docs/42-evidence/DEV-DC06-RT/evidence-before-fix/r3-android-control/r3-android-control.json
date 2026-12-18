@@ -1,0 +1,68 @@
+{
+  "device": {
+    "deviceKey": "55fd3d641460a0fa",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "55fd…64",
+    "online": true
+  },
+  "focus_before": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+  "actions": [
+    {
+      "action": "home",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "recents",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "back",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "volume_up",
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "action": "volume_down",
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "action": "tap_canvas",
+      "box": {
+        "x": 528,
+        "y": 310,
+        "w": 398,
+        "h": 150
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "swipe_canvas",
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "text",
+      "result": {
+        "ok": true
+      },
+      "note": "设备无聚焦可编辑框时，文本落地画面无法目视确认；仅核对下发链路。"
+    }
+  ]
+}

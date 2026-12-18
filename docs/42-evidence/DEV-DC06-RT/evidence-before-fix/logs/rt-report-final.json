@@ -1,0 +1,277 @@
+{
+  "started_at": "2026-12-18T02:42:19.986Z",
+  "phases": {
+    "boot": {
+      "login": "ok",
+      "electron_pid": 6604,
+      "base_url": "http://localhost:5173",
+      "recorded_at": "2026-12-18T02:42:23.090Z",
+      "local_settings": {
+        "ok": true,
+        "settings": {
+          "enabled": true,
+          "exePath": "",
+          "quality": "balanced",
+          "aiConsent": true,
+          "pollWhileIdle": false,
+          "embedMode": "iframe"
+        }
+      }
+    },
+    "r1": {
+      "settings_page": {
+        "ok": true,
+        "count": 2,
+        "runtime": {
+          "ok": true,
+          "runtime": {
+            "ok": true,
+            "path": "F:/…/bin/phonebeam.exe",
+            "version": "0.1.2",
+            "source": "bundled",
+            "versionSupported": true,
+            "license": "GPL-3.0-only",
+            "sourceUrl": "https://github.com/Siblingsl/phonebeam"
+          },
+          "android": {
+            "ok": true,
+            "detail": ""
+          },
+          "ios": {
+            "ok": true,
+            "detail": "Apple Mobile Device 服务正在运行。"
+          },
+          "devices": []
+        }
+      },
+      "workspace_page": {
+        "ok": true,
+        "rows": [
+          {
+            "deviceKey": "55fd3d641460a0fa",
+            "platform": "android",
+            "name": "ONEPLUS A6000",
+            "state": "device",
+            "connection": "usb",
+            "maskedId": "55fd…64",
+            "online": true
+          },
+          {
+            "deviceKey": "d35364d09430d36c",
+            "platform": "ios",
+            "name": "0000…10-000110340E6B801E",
+            "state": "usb",
+            "connection": "usb",
+            "maskedId": "d353…d0",
+            "online": true
+          }
+        ]
+      },
+      "server_devices": {
+        "status": 200,
+        "body": {
+          "devices": []
+        }
+      },
+      "screenshot": [
+        "settings-page.png",
+        "workspace-page.png"
+      ],
+      "verdict": {
+        "android": true,
+        "ios": true,
+        "pass": true
+      },
+      "recorded_at": "2026-12-18T02:42:29.108Z"
+    },
+    "r2": {
+      "device": {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64",
+        "online": true
+      },
+      "state": {
+        "ok": true,
+        "state": "live"
+      },
+      "mirror_summary": {
+        "states": [
+          "unknown"
+        ],
+        "avg_decoded_fps": 0,
+        "avg_decoded_frames_per_sec": 0,
+        "last_decoded": 0,
+        "frame_found": false
+      },
+      "health": {
+        "error": "embed frame not found"
+      },
+      "recorded_at": "2026-12-18T02:42:42.589Z"
+    },
+    "r3": {
+      "device": {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64",
+        "online": true
+      },
+      "action_count": 8,
+      "actions": [
+        {
+          "action": "home",
+          "result": {
+            "ok": true
+          },
+          "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+        },
+        {
+          "action": "recents",
+          "result": {
+            "ok": true
+          },
+          "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+        },
+        {
+          "action": "back",
+          "result": {
+            "ok": true
+          },
+          "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+        },
+        {
+          "action": "volume_up",
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "action": "volume_down",
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "action": "tap_canvas",
+          "box": {
+            "x": 528,
+            "y": 310,
+            "w": 398,
+            "h": 150
+          },
+          "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+        },
+        {
+          "action": "swipe_canvas",
+          "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+        },
+        {
+          "action": "text",
+          "result": {
+            "ok": true
+          },
+          "note": "设备无聚焦可编辑框时，文本落地画面无法目视确认；仅核对下发链路。"
+        }
+      ],
+      "recorded_at": "2026-12-18T02:42:50.147Z"
+    },
+    "r4": {
+      "device": {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "usb",
+        "connection": "usb",
+        "maskedId": "d353…d0",
+        "online": true
+      },
+      "state": {
+        "ok": true,
+        "state": "live"
+      },
+      "mirror_summary": {
+        "states": [
+          "unknown"
+        ],
+        "avg_decoded_fps": 0,
+        "avg_decoded_frames_per_sec": 0,
+        "last_decoded": 0,
+        "frame_found": false
+      },
+      "health": {
+        "error": "embed frame not found"
+      },
+      "recorded_at": "2026-12-18T02:43:03.667Z"
+    },
+    "r5": {
+      "device": {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "usb",
+        "connection": "usb",
+        "maskedId": "d353…d0",
+        "online": true
+      },
+      "visible_keys": [
+        "home",
+        "back",
+        "recents",
+        "power",
+        "volume_up",
+        "volume_down",
+        "text",
+        "keyboard",
+        "wake",
+        "paste",
+        "screenshot",
+        "fullscreen",
+        "keyframe"
+      ],
+      "rotate_button_visible": false,
+      "rotate_send_result": {
+        "ok": true
+      },
+      "recorded_at": "2026-12-18T02:43:03.771Z"
+    },
+    "r8": {
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('device-picker').locator('[data-testid=\"device-picker-row-55fd…64\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled role=\"radio\" type=\"button\" aria-checked=\"true\" class=\"device-picker-row\" data-testid=\"device-picker-row-55fd…64\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "recorded_at": "2026-12-18T02:43:17.882Z"
+    },
+    "r10": {
+      "ui_audit": {
+        "scanned": 37,
+        "hits": []
+      },
+      "note": "服务端硬禁区（支付密码/电源连发/批量卡片）由 Go TestDeviceHardForbidden 覆盖，见 r10-redline/server-hard-forbidden.txt。",
+      "recorded_at": "2026-12-18T02:43:19.329Z"
+    },
+    "r11": {
+      "before": {
+        "count": 2,
+        "pids": [
+          17032,
+          6280
+        ]
+      },
+      "after_sessions_closed": {
+        "count": 0,
+        "pids": []
+      },
+      "recorded_at": "2026-12-18T02:43:28.312Z",
+      "after_app_exit": {
+        "count": 0,
+        "pids": []
+      }
+    }
+  },
+  "blockers": [],
+  "defects": [],
+  "electron_pid": 6604
+}

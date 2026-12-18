@@ -1,0 +1,30 @@
+{
+  "device": {
+    "deviceKey": "d353…d0",
+    "platform": "ios",
+    "name": "0000…801E",
+    "state": "usb",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "state": {
+    "ok": true,
+    "state": "live"
+  },
+  "mirror_summary": {
+    "states": [
+      "unknown"
+    ],
+    "avg_decoded_fps": 0,
+    "avg_decoded_frames_per_sec": 0,
+    "last_decoded": 0,
+    "frame_found": false
+  },
+  "health": {
+    "error": "embed frame not found"
+  },
+  "recorded_at": "2026-12-18T03:21:23.074Z"
+}
+
+

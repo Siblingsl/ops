@@ -1,0 +1,14 @@
+{
+  "before": {
+    "count": 2,
+    "pids": [
+      4716,
+      17168
+    ]
+  },
+  "after_sessions_closed": {
+    "count": 0,
+    "pids": []
+  },
+  "note": "打包态立即计数；10 分钟空闲浸泡见 r11-10min-soak.json。"
+}

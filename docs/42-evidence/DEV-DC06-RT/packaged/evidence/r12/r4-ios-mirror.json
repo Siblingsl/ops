@@ -1,0 +1,132 @@
+{
+  "device": {
+    "deviceKey": "d353…d0",
+    "platform": "ios",
+    "name": "0000…801E",
+    "state": "usb",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "start": {
+    "ok": true,
+    "sessionId": "0000…801E",
+    "embedUrl": "http://127.0.0.1:50945/?embed=1",
+    "wsUrl": "ws://127.0.0.1:50945/ws",
+    "healthUrl": "http://127.0.0.1:50945/health",
+    "platform": "ios",
+    "name": "iPhone (iOS 27.0)",
+    "embedMode": "iframe"
+  },
+  "state": {
+    "ok": true,
+    "state": "live"
+  },
+  "mirror": {
+    "sampled_seconds": 12,
+    "health": {
+      "error": "embed frame not found"
+    },
+    "samples": [
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      },
+      {
+        "frameFound": false,
+        "frames": [
+          "ops-desktop://business/agent/devices",
+          "about:blank"
+        ]
+      }
+    ],
+    "summary": {
+      "states": [
+        "unknown"
+      ],
+      "avg_decoded_fps": 0,
+      "avg_decoded_frames_per_sec": 0,
+      "last_decoded": 0,
+      "frame_found": false
+    }
+  },
+  "embed_frames": [
+    "ops-desktop://business/agent/devices",
+    "about:blank"
+  ]
+}
+
+

@@ -1,0 +1,20 @@
+[
+  {
+    "status": "OK",
+    "class": "USBDevice",
+    "friendly": "Apple Mobile Device USB Composite Device",
+    "instance_id": "USB\\…801E"
+  },
+  {
+    "status": "OK",
+    "class": "WPD",
+    "friendly": "Apple iPhone",
+    "instance_id": "USB\\…0000"
+  },
+  {
+    "status": "OK",
+    "class": "USBDevice",
+    "friendly": "Apple Mobile Device USB Device",
+    "instance_id": "USB\\…0001"
+  }
+]

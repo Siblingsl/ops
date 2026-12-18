@@ -1,0 +1,58 @@
+{
+  "capabilities": {
+    "actions": [
+      "observe",
+      "tap",
+      "swipe",
+      "scroll",
+      "text",
+      "key"
+    ],
+    "ai_consent": false,
+    "available": false,
+    "connected_devices": 0,
+    "device_state": "unknown",
+    "limits": {
+      "action_deadline_seconds": 15,
+      "budget_max_commands": 60,
+      "budget_window_seconds": 600,
+      "grant_max_seconds": 1800,
+      "observe_deadline_seconds": 20
+    },
+    "model_vision_ok": false,
+    "reason": "device_offline",
+    "runtime_state": "unknown",
+    "runtime_version": "",
+    "vision_required": true
+  },
+  "providers": [
+    {
+      "id": "1f49…7aae",
+      "name": "本地模拟模型",
+      "base_url": "http://127.0.0.1:8091/v1",
+      "key_mask": "loca********",
+      "models": [
+        "mock-writer",
+        "mock-fast",
+        "mock-embed"
+      ],
+      "status": "active",
+      "last_test_at": null,
+      "last_test_ok": null,
+      "last_test_result": "",
+      "price_per_1k_prompt": null,
+      "price_per_1k_completion": null,
+      "input_price_micros_per_1k": null,
+      "output_price_micros_per_1k": null,
+      "price_currency": "CNY",
+      "price_updated_at": null,
+      "context_window_tokens": null,
+      "circuit_state": "closed",
+      "retry_after_seconds": 0,
+      "capabilities": []
+    }
+  ],
+  "vision_ok": false,
+  "observe_tap_executed": false,
+  "blocker": "无真实视觉模型凭据：provider 仅模拟模型（mock-writer/mock-fast/mock-embed），model_vision_ok=false；按 §10.8 不以模拟模型冒充真机/真视觉证据。"
+}

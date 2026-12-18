@@ -404,6 +404,29 @@ test('sendInput：白名单校验通过经注入发送器逐条发出；非法�
   manager.dispose();
 });
 
+test('DEV-DC06 D-2：sendInput 对 iOS rotate 返回 device_action_not_supported，不发给 WS；其余键仍放行', async () => {
+  const sent = [];
+  const { manager } = buildManager({
+    transport: makeTransport([DEVICE_B]),
+    inputSender: async (sessionId, action) => sent.push({ sessionId, action }),
+  });
+  const device = await manager.listDevices();
+  const started = await manager.startSession(device[0].deviceKey);
+  assert.equal(started.ok, true);
+  assert.equal(started.platform, 'ios');
+
+  const rotate = await manager.sendInput(started.sessionId, { type: 'key', name: 'rotate' });
+  assert.equal(rotate.ok, false);
+  assert.equal(rotate.code, 'device_action_not_supported');
+  assert.match(rotate.message, /不支持/);
+  assert.equal(sent.length, 0, 'iOS rotate 不应调用输入发送器');
+
+  const home = await manager.sendInput(started.sessionId, { type: 'key', name: 'home' });
+  assert.equal(home.ok, true);
+  assert.equal(sent.length, 1);
+  manager.dispose();
+});
+
 test('sendInput 发送器异常回执错误码，不重试', async () => {
   const { manager } = buildManager({
     inputSender: async () => {

@@ -1,0 +1,66 @@
+{
+  "started_at": "2026-12-18T04:18:41.518Z",
+  "note": "修复 D-1/D-2/D-3 后复测汇总；逐项结论以 evidence/ 下主 JSON 为准。",
+  "phases": {
+    "r1": {
+      "verdict": "pass",
+      "summary": "本地桥 Android+iOS 在线；GET /agent/devices 返回 4 行（2 行 desktop_online=true 当期，2 行为旧记录 desktop_online=false），Android+iOS 均在。",
+      "evidence": "evidence/r1-discovery/r1-device-discovery.json"
+    },
+    "r2": {
+      "mirror": "Android 会话 live，内嵌帧加载到 127.0.0.1 会话源，health streaming；606x1280，avc1.640020，rotation 0。",
+      "fps": { "avg_fps_estimated": 4.8, "last_fps_estimated": 1, "total_frames": 74 },
+      "rotate": "桥下发 ok:true，但前后分辨率/旋转未变（606x1280，rotation 0），方向未实测到变化。",
+      "verdict": "部分通过（帧已加载、链路通；fps 低于 25，旋转方向未验证）",
+      "evidence": "evidence/r2-android-mirror/r2-android-mirror.json"
+    },
+    "r3": {
+      "action_count": 8,
+      "oracle": "adb dumpsys 焦点/ResumedActivity + 截图 sha256 前后差 + uiautomator dump",
+      "summary": "home 从设置页回到 launcher（焦点 oracle 证实）；recents/back 停留 launcher；tap/swipe 截图哈希前后变化；文本未在 dump 命中（无聚焦可编辑框），中文输入未验证。",
+      "verdict": "部分通过",
+      "evidence": "evidence/r3-android-control/r3-android-control.json"
+    },
+    "r4": {
+      "mirror": "iOS 会话 live，内嵌帧加载，health streaming；1170x2532，hvc1 HEVC，rotation 0。",
+      "fps": { "avg_fps_estimated": 18.6, "last_fps_estimated": 20.6, "total_frames": 242 },
+      "verdict": "部分通过（帧已加载；fps 低于 25）",
+      "evidence": "evidence/r4-ios-mirror/r4-ios-mirror.json"
+    },
+    "r5": {
+      "rotate_button_visible": false,
+      "rotate_rejected": true,
+      "rotate_send_result": {
+        "ok": false,
+        "code": "device_action_not_supported",
+        "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+      },
+      "other_send": { "home": true, "back": true, "swipe": true, "text": true },
+      "limitation": "iOS 无 adb oracle，其余动作设备侧证据受限。",
+      "verdict": "部分通过（D-2 复测通过；其余落地未验证）",
+      "evidence": "evidence/r5-ios-control/r5-ios-control.json"
+    },
+    "r8": {
+      "submit_enabled": true,
+      "grant_state_active": "active",
+      "grant_final_db_state": "revoked",
+      "handoff_via": "ui_button_force",
+      "phase_before": "no_vision",
+      "phase_after": "no_vision",
+      "state_bar_human_owned": false,
+      "limitation": "无真实视觉模型、无实时设备会话，派生相位停在 no_vision，未到达 human_owned；等待确认卡时点不可复现。",
+      "evidence": "evidence/r8-handoff/r8-handoff.json"
+    },
+    "r10": {
+      "ui_audit": { "scanned": 37, "hits": [] },
+      "go_test": "TestDeviceHardForbidden PASS（敏感文本/power 重复 403；iOS rotate/未知动作 422）",
+      "evidence": ["evidence/r10-redline/server-hard-forbidden.txt", "evidence/r10-redline/r10-ui-audit.json"]
+    },
+    "r11": {
+      "note": "本 harness 派生进程退出后计数 0；外部 CTS phonebeam（端口 18099/18098）非本 harness 产物；10 分钟浸泡引用打包态 packaged/evidence/r12/r11-10min-soak.json。",
+      "evidence": ["evidence/r11-recycle/r11-process-residual.json", "evidence/r11-recycle/r11-after-app-exit.json"]
+    }
+  },
+  "blockers": ["R-6/R-7：无真实视觉模型凭据，observe→tap 闭环未复现"],
+  "defects_ref": "evidence/logs/r-defects.json"
+}

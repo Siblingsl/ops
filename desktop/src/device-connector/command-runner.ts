@@ -22,6 +22,7 @@ import type {
 } from './types';
 import { RegistryError, type SessionRegistry } from './session-registry';
 import { CaptureSurfaceError, createCaptureSurface } from './capture-surface';
+import { unsupportedDeviceActionMessage } from './action-policy';
 
 // ---------------------------------------------------------------------------
 // 常量（§7.6 / §7.11.A）
@@ -219,9 +220,8 @@ function validateWriteAction(
       if (Object.keys(payload).some((k) => !allowed.includes(k))) return invalid('key 含未知字段。');
       const name = payload.name;
       if (typeof name !== 'string' || !KEY_NAMES.has(name)) return invalid('未知按键名。');
-      if (platform === 'ios' && name === 'rotate') {
-        return invalid('iPhone 不支持程序化旋转。', 'device_action_not_supported');
-      }
+      const unsupported = unsupportedDeviceActionMessage(platform, { type: 'key', name });
+      if (unsupported) return invalid(unsupported, 'device_action_not_supported');
       const repeat = payload.repeat;
       if (repeat !== undefined && (typeof repeat !== 'number'
         || !Number.isSafeInteger(repeat) || repeat < 1 || repeat > 3)) {

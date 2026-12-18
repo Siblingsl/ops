@@ -1,0 +1,112 @@
+{
+  "settings_page": {
+    "ok": true,
+    "count": 2,
+    "runtime": {
+      "ok": true,
+      "runtime": {
+        "ok": true,
+        "path": "F:/…/bin/phonebeam.exe",
+        "version": "0.1.2",
+        "source": "bundled",
+        "versionSupported": true,
+        "license": "GPL-3.0-only",
+        "sourceUrl": "https://github.com/Siblingsl/phonebeam"
+      },
+      "android": {
+        "ok": true,
+        "detail": ""
+      },
+      "ios": {
+        "ok": true,
+        "detail": "Apple Mobile Device 服务正在运行。"
+      },
+      "devices": []
+    }
+  },
+  "workspace_page": {
+    "ok": true,
+    "rows": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64",
+        "online": true
+      },
+      {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "d353…d0",
+        "online": true
+      }
+    ]
+  },
+  "server_devices": {
+    "status": 200,
+    "count": 4,
+    "rows": [
+      {
+        "id": "a9e4…0fd1",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "short_id": "55fd…64",
+        "state": "device",
+        "online": true,
+        "connection": "usb",
+        "desktop_online": true,
+        "last_seen_at": "2026-12-18T04:18:48Z"
+      },
+      {
+        "id": "6720…a1d6",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "short_id": "d353…d0",
+        "state": "device",
+        "online": true,
+        "connection": "usb",
+        "desktop_online": true,
+        "last_seen_at": "2026-12-18T04:18:48Z"
+      },
+      {
+        "id": "83cc…9150",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "short_id": "55fd…64",
+        "state": "device",
+        "online": true,
+        "connection": "usb",
+        "desktop_online": false,
+        "last_seen_at": "2026-12-18T04:08:25Z"
+      },
+      {
+        "id": "bce6…b578",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "short_id": "d353…d0",
+        "state": "device",
+        "online": true,
+        "connection": "usb",
+        "desktop_online": false,
+        "last_seen_at": "2026-12-18T04:08:25Z"
+      }
+    ]
+  },
+  "screenshot": [
+    "settings-page.png",
+    "workspace-page.png"
+  ],
+  "verdict": {
+    "android": true,
+    "ios": true,
+    "server_android": true,
+    "server_ios": true,
+    "pass": true
+  },
+  "recorded_at": "2026-12-18T04:18:51.584Z"
+}

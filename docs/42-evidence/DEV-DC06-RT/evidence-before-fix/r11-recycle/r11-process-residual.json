@@ -1,0 +1,14 @@
+{
+  "before": {
+    "count": 2,
+    "pids": [
+      17032,
+      6280
+    ]
+  },
+  "after_sessions_closed": {
+    "count": 0,
+    "pids": []
+  },
+  "note": "应用退出后计数见 app-exit 记录；10 分钟空闲浸泡本轮未执行（见 README 风险）。"
+}

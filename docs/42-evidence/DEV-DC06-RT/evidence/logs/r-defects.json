@@ -1,0 +1,80 @@
+{
+  "recorded_at": "2026-12-18",
+  "policy": "仅记录源码缺陷/观察项，本轮未热修、未改业务源码、未提交 Git。修复 D-1/D-2/D-3 后的复测结论见 status 字段。",
+  "defects": [
+    {
+      "id": "DC06-RT-D1",
+      "severity": "high",
+      "status": "修复后复测通过（2026-12-18）",
+      "type": "产品缺陷（修复前）",
+      "area": "desktop/src/main.ts",
+      "location": "will-frame-navigate / will-redirect；新增 device-connector/loopback-origin.ts 豁免",
+      "symptom": "修复前：本机 phonebeam 会话源子帧被导航守卫 preventDefault，帧停 about:blank，零网络请求。",
+      "fix": "loopback-origin.ts `isDeviceConnectorLoopbackUrl` 仅放行 127.0.0.1/localhost/[::1] 带显式端口的 /?embed=1、/embed.js、/health、/ws；main.ts 两个导航钩子增加该豁免。",
+      "post_fix_evidence": [
+        "evidence/r2-android-mirror/r2-android-mirror.json",
+        "evidence/r4-ios-mirror/r4-ios-mirror.json"
+      ],
+      "post_fix_result": "R-2/R-4 内嵌帧均加载到 127.0.0.1 会话源，health 返回 streaming、分辨率/编码可采；不再 about:blank。"
+    },
+    {
+      "id": "DC06-RT-D2",
+      "severity": "medium",
+      "status": "修复后复测通过（2026-12-18）",
+      "type": "行为偏差（修复前）",
+      "area": "desktop/src/device-connector/action-policy.ts / manager.sendInput / command-runner",
+      "location": "iOS 会话下发 rotate",
+      "symptom": "修复前：iOS rotate 桥下发返回 {ok:true}，未拒绝 device_action_not_supported。",
+      "fix": "action-policy.ts `unsupportedDeviceActionMessage`；manager.sendInput 对 iOS rotate 返回 {ok:false, code:'device_action_not_supported'} 且不调用输入发送器、记审计；command-runner 复用同一策略。",
+      "post_fix_evidence": ["evidence/r5-ios-control/r5-ios-control.json"],
+      "post_fix_result": "iOS rotate 下发返回 {ok:false, code:'device_action_not_supported', message:'这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。'}，符合契约。"
+    },
+    {
+      "id": "DC06-RT-D3",
+      "severity": "medium",
+      "status": "修复后复测通过（2026-12-18）",
+      "type": "状态/同步缺口（修复前）",
+      "area": "desktop/src/device-connector/phonebeam-transport.ts",
+      "location": "normalizeDeviceState 状态归一化",
+      "symptom": "修复前：phonebeam 实测 iOS state=`usb` 未归一化，服务端 sync 整包 422 device_invalid_args，/agent/devices 为空、选择器置灰。",
+      "fix": "normalizeDeviceState：device/usb→device；unauthorized/unpaired/offline 保留；其余→unknown。",
+      "post_fix_evidence": [
+        "evidence/r1-discovery/r1-device-discovery.json",
+        "evidence/r8-handoff/r8-handoff.json"
+      ],
+      "post_fix_result": "服务端 /agent/devices 返回 Android+iOS（含 desktop_online=true 行）；选择器两行 enabled，可建立 active 租约并人工接管。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "DC06-RT-O1",
+      "note": "phonebeam 包版本 0.1.2，可执行文件自报 0.1.0；桥运行时状态报 0.1.2（包元数据）。版本串不一致，待核实打包/产物口径。",
+      "evidence": ["evidence/env/env-baseline.json", "evidence/r1-discovery/r1-device-discovery.json"]
+    },
+    {
+      "id": "DC06-RT-O2",
+      "note": "R-3 反控：home 经 adb 焦点/ResumedActivity 证实从设置页回到 launcher；recents/back 焦点停留 launcher；tap/swipe 截图哈希前后变化（画面状态改变）；文本落地未在 uiautomator dump 命中（设备无聚焦可编辑框），中文输入记未验证。滚轮/右键返回本轮未覆盖。",
+      "evidence": ["evidence/r3-android-control/r3-android-control.json"]
+    },
+    {
+      "id": "DC06-RT-O3",
+      "note": "R-10 服务端硬禁区（敏感文本/power 重复/iOS 不支持键/未知动作）由 Go TestDeviceHardForbidden 纯函数单测覆盖并通过；真机会话级拒绝未在本轮端到端复验（受无实时视觉模型/会话上下文限制）。",
+      "evidence": ["evidence/r10-redline/server-hard-forbidden.txt", "evidence/r10-redline/r10-ui-audit.json"]
+    },
+    {
+      "id": "DC06-RT-O4",
+      "note": "R-8 复测：「智能体隐私说明」弹窗遮罩在对话页残留，遮挡设备坞，device-handoff 按钮被遮罩拦截、普通点击不可达；harness 经 force click 绕过。建议核对弹窗关闭/自动 dismiss 时机，避免遮罩阻断坞内操作。",
+      "evidence": ["evidence/r8-handoff/r8-handoff.json"]
+    },
+    {
+      "id": "DC06-RT-O5",
+      "note": "R-2 Android 实测 12s 平均估算 fps 4.8（末值 1），低于 25 fps 标准；静止/低画面变化帧增量为 0 属上游特性。rotate 桥下发 ok:true，但前后分辨率/旋转未变（606x1280，rotation 0），方向未实测到变化。",
+      "evidence": ["evidence/r2-android-mirror/r2-android-mirror.json"]
+    },
+    {
+      "id": "DC06-RT-O6",
+      "note": "本机 Android 由外部 CTS 项目 phonebeam 同时附着（端口 18099/18098，android+ios）；非本 harness 产物，不计入幽灵进程，验收期间禁止 kill。R-11/R-9 计数已区分外部基线。",
+      "evidence": ["evidence/r11-recycle/r11-process-residual.json", "evidence/r9-reconnect/r9-reconnect.json"]
+    }
+  ]
+}

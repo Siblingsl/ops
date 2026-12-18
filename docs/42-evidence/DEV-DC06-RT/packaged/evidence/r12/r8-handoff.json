@@ -1,0 +1,18 @@
+{
+  "conversation_id": "39ce…ff-e43f-4ccc-a5f8-b11d6545fc67",
+  "picker_rows": [
+    {
+      "testid": "device-picker-row-55fd…64",
+      "disabled": true,
+      "text": "ONEPLUS A6000android · 55fd…64尚未同步到服务端"
+    }
+  ],
+  "pick_submit": {
+    "target_masked_id": "55fd…64",
+    "row_disabled": true
+  },
+  "grant_before": null,
+  "handoff_button_available": false,
+  "phase_after": null,
+  "note": "无真实视觉模型，未复现「等待确认卡」时点；接管路径可达性按选择器/租约/按钮状态记录。"
+}

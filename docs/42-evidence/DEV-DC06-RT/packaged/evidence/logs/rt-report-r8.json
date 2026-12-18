@@ -1,0 +1,14 @@
+{
+  "conversation_id": "39ce…ff-e43f-4ccc-a5f8-b11d6545fc67",
+  "picker_rows": [
+    {
+      "testid": "device-picker-row-55fd…64",
+      "disabled": true,
+      "text": "ONEPLUS A6000android · 55fd…64尚未同步到服务端"
+    }
+  ],
+  "grant_before": null,
+  "handoff_available": false,
+  "phase_after": null,
+  "recorded_at": "2026-12-18T03:21:43.890Z"
+}

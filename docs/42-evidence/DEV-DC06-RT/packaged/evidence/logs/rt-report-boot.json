@@ -1,0 +1,35 @@
+{
+  "packaged_product": {
+    "packaged_dir": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64",
+    "packaged_exe": {
+      "exists": true,
+      "bytes": 246588416,
+      "sha256": "8ff1982e81f016bc3790aa0d5e237b72ca2cea62a5e78c55701a50de964a7af8"
+    },
+    "unpacked_phonebeam_exe": {
+      "exists": true,
+      "bytes": 2931200,
+      "sha256": "544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2",
+      "self_report": "phonebeam 0.1.0",
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe"
+    },
+    "built_with_api_base": "http://localhost:8080",
+    "business_origin": "ops-desktop://business"
+  },
+  "recorded_at": "2026-12-18T03:20:42.699Z",
+  "login": "ok",
+  "electron_pid": 22196,
+  "business_origin": "ops-desktop://business",
+  "api_base": "http://localhost:8080",
+  "local_settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  }
+}

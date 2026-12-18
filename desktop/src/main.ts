@@ -63,6 +63,7 @@ import {
   resolvePackagedLocalApiOrigin,
   resolveServiceNamespace
 } from './business-origin';
+import { isDeviceConnectorLoopbackUrl } from './device-connector/loopback-origin';
 import { DesktopClient } from './desktop-client';
 import { registerDesktopPowerHandlers } from './power-lifecycle';
 import { PlatformBrowserError } from './platform-worker';
@@ -594,7 +595,8 @@ function createBusinessWindow(businessSession: Session): void {
   });
 
   currentWindow.webContents.on('will-frame-navigate', (details) => {
-    if (isBusinessUrl(details.url)) return;
+    // 设备连接器内嵌的 phonebeam 会话页来自本机回环临时端口，只豁免这一类会话源（DEV-DC06 D-1）。
+    if (isBusinessUrl(details.url) || isDeviceConnectorLoopbackUrl(details.url)) return;
     details.preventDefault();
     if (details.isMainFrame && isSafeExternalUrl(details.url)) {
       void confirmAndOpenExternal(details.url);
@@ -602,7 +604,8 @@ function createBusinessWindow(businessSession: Session): void {
   });
 
   currentWindow.webContents.on('will-redirect', (details) => {
-    if (!isBusinessUrl(details.url)) details.preventDefault();
+    if (isBusinessUrl(details.url) || isDeviceConnectorLoopbackUrl(details.url)) return;
+    details.preventDefault();
   });
 
   currentWindow.webContents.on('did-navigate', (_event, url) => {

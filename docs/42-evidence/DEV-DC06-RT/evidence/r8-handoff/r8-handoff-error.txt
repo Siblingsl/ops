@@ -1,0 +1,2 @@
+本文件为复测过程中一次中间运行的临时错误记录；修复前失败对照见归档 evidence-before-fix/。
+当前（修复后）R-8 结论以 r8-handoff.json 为准：租约 active → 人工接管后 DB 状态 revoked；UI 遮罩拦截经 force click 绕过（见 r-defects.json O-4）。

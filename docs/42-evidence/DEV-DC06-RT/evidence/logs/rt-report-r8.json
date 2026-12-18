@@ -1,0 +1,13 @@
+{
+  "conversation_id": "625b67c3-96f9-43c7-986b-d00a93388e2c",
+  "submit_enabled": true,
+  "grant_state_active": "active",
+  "grant_final_db_state": "revoked",
+  "handoff_via": "ui_button_force",
+  "phase_before": "no_vision",
+  "phase_after": "no_vision",
+  "state_bar_human_owned": false,
+  "limitation": "无真实视觉模型、无实时设备会话，派生相位停在 no_vision，未到达 human_owned；等待确认卡时点不可复现。",
+  "evidence": "evidence/r8-handoff/r8-handoff.json",
+  "recorded_at": "2026-12-18T04:45:00+08:00"
+}

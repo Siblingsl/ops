@@ -1,0 +1,118 @@
+{
+  "conversation_id": "625b…c3-96f9-43c7-986b-d00a93388e2c",
+  "connector_settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "picker_rows": [
+    {
+      "testid": "device-picker-row-55fd…64",
+      "disabled": false,
+      "ariaChecked": "true",
+      "text": "ONEPLUS A6000android · 55fd…64已连接"
+    },
+    {
+      "testid": "device-picker-row-d353…d0",
+      "disabled": false,
+      "ariaChecked": "false",
+      "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+    }
+  ],
+  "target_row_testid": "device-picker-row-55fd…64",
+  "submit_enabled": true,
+  "grant_after_submit": {
+    "id": "0981…3464",
+    "conversation_id": "625b…c3-96f9-43c7-986b-d00a93388e2c",
+    "device_id": "e600…10-501f-4921-b64e-c0e4614ed508",
+    "device_name": "ONEP…6000",
+    "platform": "android",
+    "short_id": "55fd…64",
+    "scope": "act",
+    "state": "active",
+    "generation": 1,
+    "device_ack_pending": false,
+    "created_at": "2026-12-18T04:43:53Z",
+    "expires_at": "2026-12-18T05:13:54Z"
+  },
+  "grant_active": {
+    "id": "0981…3464",
+    "conversation_id": "625b…c3-96f9-43c7-986b-d00a93388e2c",
+    "device_id": "e600…10-501f-4921-b64e-c0e4614ed508",
+    "device_name": "ONEP…6000",
+    "platform": "android",
+    "short_id": "55fd…64",
+    "scope": "act",
+    "state": "active",
+    "generation": 1,
+    "device_ack_pending": false,
+    "created_at": "2026-12-18T04:43:53Z",
+    "expires_at": "2026-12-18T05:13:54Z"
+  },
+  "phase_before": {
+    "phase": "no_vision",
+    "label": "当前模型不能看图"
+  },
+  "grant_handoff": {
+    "id": "0981…3464",
+    "conversation_id": "625b…c3-96f9-43c7-986b-d00a93388e2c",
+    "device_id": "e600…10-501f-4921-b64e-c0e4614ed508",
+    "device_name": "ONEP…6000",
+    "platform": "android",
+    "short_id": "55fd…64",
+    "scope": "act",
+    "state": "active",
+    "generation": 1,
+    "device_ack_pending": false,
+    "created_at": "2026-12-18T04:43:53Z",
+    "expires_at": "2026-12-18T05:13:54Z"
+  },
+  "handoff_via": "ui_button_force",
+  "final_grant_db_state": "revoked",
+  "state_bar_phase_after": "no_vision（未到达 human_owned：无实时设备会话且模型不能看图，派生相位停在 no_vision）",
+  "overlays": {
+    "overlays": [
+      {
+        "cls": "fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-mist-900/35 p-4 pt-[8vh] backdrop-blur-[2px] anima",
+        "panel": null,
+        "text": "智能体隐私说明对话仅你本人可见。工作区所有者和系统管理员也无法查看你的对话；卡片执行会照常写入操作日志，并标记为来自智能体。不要在对话或附件中发送 API 密钥"
+      }
+    ],
+    "dialogs": [
+      {
+        "testid": null,
+        "text": "智能体隐私说明对话仅你本人可见。工作区所有者和系统管理员也无法查看你的对话；卡片执行会照常写入操作日志，并标记为来自智能体。不要在对话或附件中发送 API 密钥"
+      }
+    ]
+  },
+  "grants_after": {
+    "grants": [
+      {
+        "id": "0981…3464",
+        "conversation_id": "625b…c3-96f9-43c7-986b-d00a93388e2c",
+        "device_id": "e600…10-501f-4921-b64e-c0e4614ed508",
+        "device_name": "ONEP…6000",
+        "platform": "android",
+        "short_id": "55fd…64",
+        "scope": "act",
+        "state": "revoking",
+        "generation": 2,
+        "device_ack_pending": true,
+        "created_at": "2026-12-18T04:43:53Z",
+        "expires_at": "2026-12-18T05:13:54Z"
+      }
+    ]
+  },
+  "phase_after": {
+    "phase": "no_vision",
+    "label": "当前模型不能看图"
+  },
+  "error": null,
+  "note": "本轮无真实视觉模型，未复现「等待确认卡」时点；人工接管在已激活观察租约上验证。"
+}

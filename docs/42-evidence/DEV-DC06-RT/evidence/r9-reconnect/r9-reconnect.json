@@ -1,0 +1,14 @@
+{
+  "criterion": "R-9 断线恢复：投屏中拔线 → 设备坞「连接已断开」→ 重插 → 重新连接成功（无幽灵进程，任务管理器无残留 phonebeam）",
+  "physical_unplug_replug": {
+    "performed": false,
+    "status": "待人工配合",
+    "reason": "验收代理无法物理拔插 USB 线缆；本轮未执行真机拔线/重插，设备坞断连提示与重连成功路径未复现，不伪造证据。"
+  },
+  "runtime_level": {
+    "session_stop_via_bridge": "deviceStopSession 经桌面桥下发（见 R-11 进程残留记录）",
+    "health_after_stop": "停止后 health 不可达状态未独立采样；本轮 health 经 Node 侧直连会话 /health 取得（见 R-2/R-4 采样）。",
+    "ghost_process": "会话关闭后、应用退出后本 harness 派生 phonebeam 计数为 0；外部 CTS 项目 phonebeam（端口 18099/18098）非本 harness 产物，不计入幽灵进程，禁止 kill。"
+  },
+  "verdict": "部分通过（仅进程回收层面有证据）；拔线断连与重插重连路径待人工配合验证，存在风险。"
+}

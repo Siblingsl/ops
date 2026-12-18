@@ -1,0 +1,41 @@
+{
+  "device": {
+    "deviceKey": "55fd3d641460a0fa",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "55fd…64",
+    "online": true
+  },
+  "state": {
+    "ok": true,
+    "state": "live"
+  },
+  "mirror_summary": {
+    "states": [
+      "streaming"
+    ],
+    "avg_fps_estimated": 4.8,
+    "last_fps_estimated": 1,
+    "total_frames": 74,
+    "last_size": "606x1280",
+    "last_rotation": 0,
+    "last_codec": "avc1.640020",
+    "frame_found": true
+  },
+  "embed": {
+    "frames": [
+      "http://localhost:5173/agent/devices",
+      "http://127.0.0.1:56201/?embed=1"
+    ],
+    "embed_frame_found": true,
+    "dom": {
+      "iframe": true,
+      "src": "http://127.0.0.1:56201/?embed=1",
+      "inner": null
+    },
+    "bridge": {}
+  },
+  "recorded_at": "2026-12-18T04:19:06.371Z"
+}

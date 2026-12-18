@@ -18,6 +18,7 @@ const {
   packagedExePath,
   packagedExe,
   resolveRuntime,
+  normalizeDeviceState,
 } = require('../.build/device-connector/phonebeam-transport.js');
 
 const mock = require(path.join(__dirname, 'fixtures', 'phonebeam-mock', 'mock-runtime.cjs'));
@@ -110,6 +111,31 @@ test('listDevices 把夹具设备映射为 DeviceSummary', async () => {
   assert.equal(ios.externalId, 'MOCK-IOS-001');
   assert.equal(ios.state, 'unauthorized');
   assert.equal(ios.connection, 'usb');
+});
+
+test('DEV-DC06 D-3：phonebeam 外层状态归一化为契约枚举（iOS usb → device）', async () => {
+  assert.equal(normalizeDeviceState('device'), 'device');
+  assert.equal(normalizeDeviceState('usb'), 'device');
+  assert.equal(normalizeDeviceState('USB'), 'device');
+  assert.equal(normalizeDeviceState('unauthorized'), 'unauthorized');
+  assert.equal(normalizeDeviceState('unpaired'), 'unpaired');
+  assert.equal(normalizeDeviceState('offline'), 'offline');
+  assert.equal(normalizeDeviceState('recovery'), 'unknown');
+  assert.equal(normalizeDeviceState(undefined), 'unknown');
+
+  const adapter = makeAdapter({
+    listPhoneDevices: () => Promise.resolve({
+      devices: [
+        { platform: 'android', id: 'SERIAL-1', name: 'ONEPLUS A6000', state: 'device', connection: 'usb' },
+        { platform: 'ios', id: 'UDID-2', name: 'iPhone', state: 'usb', connection: 'usb' },
+      ],
+    }),
+  });
+  const transport = new PhoneBeamTransport({ adapter, overrideExe: FIXTURE_CMD });
+  const devices = await transport.listDevices();
+  assert.equal(devices.find((d) => d.platform === 'ios').state, 'device');
+  const allowed = new Set(['device', 'unauthorized', 'unpaired', 'offline', 'unknown']);
+  for (const device of devices) assert.ok(allowed.has(device.state), `${device.platform} state 必须在契约枚举内`);
 });
 
 test('list 挂起时按列表超时口径拒绝（测试注入 30ms 短超时）', async () => {

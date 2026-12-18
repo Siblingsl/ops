@@ -1,0 +1,270 @@
+{
+  "device": {
+    "deviceKey": "55fd3d641460a0fa",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "55fd…64",
+    "online": true
+  },
+  "start": {
+    "ok": true,
+    "sessionId": "6d70…ef",
+    "embedUrl": "http://127.0.0.1:56201/?embed=1",
+    "wsUrl": "ws://127.0.0.1:56201/ws",
+    "healthUrl": "http://127.0.0.1:56201/health",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "embedMode": "iframe"
+  },
+  "state": {
+    "ok": true,
+    "state": "live"
+  },
+  "health_base": {
+    "status": 200,
+    "ok": true,
+    "body": {
+      "bytes": 451744,
+      "clients": 1,
+      "codec": "avc1.640020",
+      "device": "ONEP…6000",
+      "device_id": "6d70…ef",
+      "error": null,
+      "frames": 16,
+      "height": 1280,
+      "keyframes": 2,
+      "mime": "video/avc",
+      "ok": true,
+      "platform": "android",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 2779,
+      "width": 606
+    }
+  },
+  "mirror": {
+    "sampled_seconds": 12,
+    "samples": [
+      {
+        "at_ms": 5,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 16,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 0
+      },
+      {
+        "at_ms": 1013,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 26,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 9.9
+      },
+      {
+        "at_ms": 2018,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 26,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 0
+      },
+      {
+        "at_ms": 3035,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 30,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 3.9
+      },
+      {
+        "at_ms": 4041,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 38,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 8
+      },
+      {
+        "at_ms": 5056,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 45,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 6.9
+      },
+      {
+        "at_ms": 6062,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 50,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 5
+      },
+      {
+        "at_ms": 7074,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 52,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 2
+      },
+      {
+        "at_ms": 8093,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 62,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 9.8
+      },
+      {
+        "at_ms": 9097,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 62,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 0
+      },
+      {
+        "at_ms": 10110,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 73,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 10.9
+      },
+      {
+        "at_ms": 11117,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 74,
+        "keyframes": 2,
+        "width": 606,
+        "height": 1280,
+        "rotation": 0,
+        "codec": "avc1.640020",
+        "mime": "video/avc",
+        "error": null,
+        "fps_estimated": 1
+      }
+    ],
+    "summary": {
+      "states": [
+        "streaming"
+      ],
+      "avg_fps_estimated": 4.8,
+      "last_fps_estimated": 1,
+      "total_frames": 74,
+      "last_size": "606x1280",
+      "last_rotation": 0,
+      "last_codec": "avc1.640020",
+      "frame_found": true
+    }
+  },
+  "rotate": {
+    "before_size": "606x1280",
+    "send_result": {
+      "ok": true
+    },
+    "after": {
+      "bytes": 1710464,
+      "clients": 1,
+      "codec": "avc1.640020",
+      "device": "ONEP…6000",
+      "device_id": "6d70…ef",
+      "error": null,
+      "frames": 85,
+      "height": 1280,
+      "keyframes": 3,
+      "mime": "video/avc",
+      "ok": true,
+      "platform": "android",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 16154,
+      "width": 606
+    },
+    "after_status": 200
+  },
+  "embed": {
+    "frames": [
+      "http://localhost:5173/agent/devices",
+      "http://127.0.0.1:56201/?embed=1"
+    ],
+    "embed_frame_found": true,
+    "dom": {
+      "iframe": true,
+      "src": "http://127.0.0.1:56201/?embed=1",
+      "inner": null
+    },
+    "bridge": {}
+  }
+}

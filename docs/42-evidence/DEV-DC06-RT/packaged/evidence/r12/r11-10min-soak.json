@@ -1,0 +1,92 @@
+{
+  "measured_at": "2026-12-18T03:28:03.376Z",
+  "environment": "packaged",
+  "packaged_exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "api_base": "http://localhost:8080",
+  "business_origin": "ops-desktop://business",
+  "soak_minutes": 10,
+  "sessions_started": [
+    {
+      "platform": "android",
+      "maskedId": "55fd…64",
+      "session_state": "live",
+      "embed_url": "http://127.0.0.1:62237/?embed=1"
+    },
+    {
+      "platform": "ios",
+      "maskedId": "d353…d0",
+      "session_state": "live",
+      "embed_url": "http://127.0.0.1:62253/?embed=1"
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_minutes": 0,
+      "sampled_at": "2026-12-18T03:28:12.069Z",
+      "phonebeam": {
+        "count": 2,
+        "pids": [
+          6308,
+          16856
+        ]
+      }
+    },
+    {
+      "elapsed_minutes": 5,
+      "sampled_at": "2026-12-18T03:33:12.077Z",
+      "phonebeam": {
+        "count": 2,
+        "pids": [
+          6308,
+          16856
+        ]
+      }
+    },
+    {
+      "elapsed_minutes": 10,
+      "sampled_at": "2026-12-18T03:38:12.07Z",
+      "phonebeam": {
+        "count": 0,
+        "pids": []
+      }
+    }
+  ],
+  "after_app_exit": {
+    "count": 0,
+    "pids": []
+  },
+  "notes": [
+    "会话启动后 phonebeam.exe 计数=2"
+  ],
+  "electron_pid": 2356,
+  "discovered_devices": [
+    {
+      "deviceKey": "55fd…64",
+      "platform": "android",
+      "name": "ONEPLUS A6000",
+      "state": "device",
+      "maskedId": "55fd…64"
+    },
+    {
+      "deviceKey": "d353…d0",
+      "platform": "ios",
+      "name": "0000…801E",
+      "state": "usb",
+      "maskedId": "d353…d0"
+    }
+  ],
+  "after_sessions_started": {
+    "count": 2,
+    "pids": [
+      6308,
+      16856
+    ]
+  },
+  "ui_closed_at": "2026-12-18T03:28:12.069Z",
+  "main_process_alive": true,
+  "verdict": "打包态：关闭界面 10 分钟后 phonebeam.exe 进程数=0，满足 R-11 十分钟空闲条件；应用主进程在浸泡期间保持存活。",
+  "observation": "界面关闭后 0/5 分钟采样 phonebeam 仍为 2（会话未随窗口立即释放），5→10 分钟之间回落至 0；退出应用后计数仍为 0。该 5 分钟残留窗口作为观察项记录，未热修。",
+  "policy": "本浸泡在打包产物 OPS Desktop.exe 上测得，非开发态 pnpm start；未注入夹具，未用模拟模型。"
+}
+
+

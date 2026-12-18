@@ -171,12 +171,35 @@ function classifyStartError(err: unknown): DeviceTransportError {
   return new DeviceTransportError('device_start_failed', message);
 }
 
+/**
+ * phonebeam 的外层设备状态 → OPS 契约状态（docs/45 §7.1 DeviceSummary.state）。
+ * 实测 phonebeam@0.1.2：Android 已授权报 `device`，iOS 已连接报 `usb`（未信任报 `unpaired`）。
+ * 若原样透传 `usb`，服务端 device sync 会按枚举校验整包 422 `device_invalid_args`，
+ * 导致 agent_device 为空、选择器置灰（DEV-DC06 D-3）。
+ */
+export function normalizeDeviceState(raw: unknown): DeviceState {
+  const value = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+  switch (value) {
+    case 'device':
+    case 'usb':
+      return 'device';
+    case 'unauthorized':
+      return 'unauthorized';
+    case 'unpaired':
+      return 'unpaired';
+    case 'offline':
+      return 'offline';
+    default:
+      return 'unknown';
+  }
+}
+
 function toSummary(device: PhoneDevice): DeviceSummary {
   return {
     platform: device.platform,
     externalId: device.id,
     name: device.name,
-    state: (device.state || 'unknown') as DeviceState,
+    state: normalizeDeviceState(device.state),
     connection: (device.connection || 'unknown') as DeviceConnection,
   };
 }

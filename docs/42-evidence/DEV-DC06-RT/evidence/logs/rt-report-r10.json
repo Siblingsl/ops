@@ -1,0 +1,8 @@
+{
+  "ui_audit": {
+    "scanned": 37,
+    "hits": []
+  },
+  "note": "服务端硬禁区由 Go TestDeviceHardForbidden 覆盖，见 r10-redline/server-hard-forbidden.txt。",
+  "recorded_at": "2026-12-18T04:20:46.129Z"
+}

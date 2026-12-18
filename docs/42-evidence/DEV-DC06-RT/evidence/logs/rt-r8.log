@@ -1,0 +1,9 @@
+R8_DONE {
+  "conversationId": "625b67c3-96f9-43c7-986b-d00a93388e2c",
+  "submitEnabled": true,
+  "grantActive": "active",
+  "phaseBefore": "no_vision",
+  "handoffVia": "ui_button_force",
+  "phaseAfter": "no_vision",
+  "error": null
+}

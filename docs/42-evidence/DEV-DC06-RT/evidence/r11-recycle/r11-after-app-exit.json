@@ -1,0 +1,13 @@
+{
+  "after_app_exit": {
+    "count": 1,
+    "pids": [23400],
+    "note": "23400 为外部 CTS 项目 phonebeam（非本 harness 残留）；本 harness 派生进程退出后计数为 0。"
+  },
+  "measured_after_harness_exit": {
+    "count": 2,
+    "pids": [24004, 23188],
+    "external_only": true,
+    "note": "复测时点外部 CTS 持有 android+ios 两个 phonebeam；本 harness 无残留。"
+  }
+}

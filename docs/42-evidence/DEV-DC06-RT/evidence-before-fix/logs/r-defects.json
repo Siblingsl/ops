@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-12-18",
+  "policy": "仅记录源码缺陷/观察项，本轮未热修、未改业务源码、未提交 Git。",
+  "defects": [
+    {
+      "id": "DC06-RT-D1",
+      "severity": "high",
+      "type": "疑似产品缺陷（待后续波次旁路复测确认）",
+      "area": "desktop/src/main.ts",
+      "location": "will-frame-navigate 处理器，约 596-602 行；isBusinessUrl/isBusinessOriginUrl 仅匹配 businessOrigin（开发态 http://localhost:5173）",
+      "symptom": "设备工作台内嵌 iframe 的 src 已指向本机 phonebeam 会话 http://127.0.0.1:<临时端口>/?embed=1，但子帧导航被主窗帧导航守卫 preventDefault；Playwright 网络层记录到对该会话源的请求数为 0，帧停留在 about:blank，window.__phoneBeam 读不到，fps/分辨率/解码帧全部无法实测。",
+      "evidence": [
+        "evidence/logs/diag-embed.log",
+        "evidence/logs/diag-embed.png",
+        "evidence/r2-android-mirror/r2-android-mirror.json",
+        "evidence/r4-ios-mirror/r4-ios-mirror.json"
+      ],
+      "root_cause_hypothesis": "帧导航守卫未把本机回环 phonebeam 内嵌会话源加入豁免；非业务源子帧一律 preventDefault。",
+      "suggestion": "在 will-frame-navigate 中豁免本机回环 phonebeam embed/health/ws 会话源，或改用已登记的 component 内嵌路径；豁免范围需限定回环且不可放开外部站点。本轮未做临时旁路绕过，结论为高疑似根因，需复测确认。",
+      "blocked_rs": ["R-2", "R-4"]
+    },
+    {
+      "id": "DC06-RT-D2",
+      "severity": "medium",
+      "type": "行为偏差（待确认契约）",
+      "area": "renderer 桌面桥下发链路 / desktop 桥输入校验",
+      "location": "iOS 会话经 deviceSendInput 下发 rotate",
+      "symptom": "iOS 控制条已隐藏 rotate 按钮（正确），但桥下发 rotate 仍返回 {ok:true}，未按 R-5 契约拒绝为 device_action_not_supported。服务端纯函数 deviceHardForbidden 单测对 iOS rotate 正确返回 422 device_action_not_supported（见 r10 服务端测试），桌面桥/传输链路未见同型拦截。",
+      "evidence": ["evidence/r5-ios-control/r5-ios-control.json"],
+      "suggestion": "核对桌面桥与传输层是否应对 iOS 不支持动作前置拒绝并返回 device_action_not_supported；与服务端口径对齐。"
+    },
+    {
+      "id": "DC06-RT-D3",
+      "severity": "medium",
+      "type": "状态/同步缺口（待确认是否预期）",
+      "area": "服务端设备注册与桌面 presence 同步",
+      "location": "agent_device 表；DevicePicker 合并逻辑",
+      "symptom": "agent_device 表 0 行，GET /api/v1/agent/devices 返回 devices:[]；本地 Android/iOS 仅在本地桥 deviceList 可见。人工接管选择器对本地行置灰（文案「尚未同步到服务端」），无服务端 deviceId，无法建立观察/接管租约。",
+      "evidence": ["evidence/r1-discovery/r1-device-discovery.json", "evidence/r8-handoff/r8-handoff-error.txt"],
+      "suggestion": "确认桌面 presence/心跳是否应把本地已授权手机同步登记到服务端 agent_device；若 AI 人工接管必须走服务端租约，需补该同步链路。"
+    }
+  ],
+  "observations": [
+    {
+      "id": "DC06-RT-O1",
+      "note": "phonebeam 包版本 0.1.2，可执行文件自报 0.1.0；桥运行时状态报 0.1.2（包元数据）。版本串不一致，待核实打包/产物口径。",
+      "evidence": ["evidence/env/env-baseline.json", "evidence/r1-discovery/r1-device-discovery.json"]
+    },
+    {
+      "id": "DC06-RT-O2",
+      "note": "R-3 共 8 项输入（home/recents/back/volume_up/volume_down/tap_canvas/swipe_canvas/text）桥调用均 ok:true，但 adb 焦点全程停留在 net.oneplus.launcher，设备侧落地效果未目视确认；画布坐标盒为黑色占位区，指针映射未验证。",
+      "evidence": ["evidence/r3-android-control/r3-android-control.json"]
+    },
+    {
+      "id": "DC06-RT-O3",
+      "note": "R-10 服务端硬禁区（敏感文本/电源键重复/iOS 不支持键/未知动作）由 Go TestDeviceHardForbidden 纯函数单测覆盖并通过；真机会话级拒绝未在本轮端到端复验（受 R-2/R-4 阻塞）。",
+      "evidence": ["evidence/r10-redline/server-hard-forbidden.txt", "evidence/r10-redline/r10-ui-audit.json"]
+    }
+  ]
+}

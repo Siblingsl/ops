@@ -1,0 +1,245 @@
+{
+  "device": {
+    "deviceKey": "d35364d09430d36c",
+    "platform": "ios",
+    "name": "0000…10-000110340E6B801E",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "start": {
+    "ok": true,
+    "sessionId": "0000…10-000110340E6B801E",
+    "embedUrl": "http://127.0.0.1:64710/?embed=1",
+    "wsUrl": "ws://127.0.0.1:64710/ws",
+    "healthUrl": "http://127.0.0.1:64710/health",
+    "platform": "ios",
+    "name": "iPhone (iOS 27.0)",
+    "embedMode": "iframe"
+  },
+  "state": {
+    "ok": true,
+    "state": "live"
+  },
+  "health_base": {
+    "status": 200,
+    "ok": true,
+    "body": {
+      "bytes": 105483,
+      "clients": 1,
+      "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+      "device": "iPho…7.0)",
+      "device_id": "0000…10-000110340E6B801E",
+      "error": null,
+      "frames": 16,
+      "height": 2532,
+      "keyframes": 1,
+      "mime": "video/hevc",
+      "ok": true,
+      "platform": "ios",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 1129,
+      "width": 1170
+    }
+  },
+  "mirror": {
+    "sampled_seconds": 12,
+    "samples": [
+      {
+        "at_ms": 3,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 16,
+        "keyframes": 1,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 0
+      },
+      {
+        "at_ms": 1009,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 36,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 19.9
+      },
+      {
+        "at_ms": 2015,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 57,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.9
+      },
+      {
+        "at_ms": 3028,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 77,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 19.7
+      },
+      {
+        "at_ms": 4038,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 98,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.8
+      },
+      {
+        "at_ms": 5054,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 119,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.7
+      },
+      {
+        "at_ms": 6071,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 140,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.6
+      },
+      {
+        "at_ms": 7073,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 160,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20
+      },
+      {
+        "at_ms": 8087,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 180,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 19.7
+      },
+      {
+        "at_ms": 9093,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 201,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.9
+      },
+      {
+        "at_ms": 10106,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 221,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 19.7
+      },
+      {
+        "at_ms": 11123,
+        "health_status": 200,
+        "state": "streaming",
+        "frames": 242,
+        "keyframes": 2,
+        "width": 1170,
+        "height": 2532,
+        "rotation": 0,
+        "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+        "mime": "video/hevc",
+        "error": null,
+        "fps_estimated": 20.6
+      }
+    ],
+    "summary": {
+      "states": [
+        "streaming"
+      ],
+      "avg_fps_estimated": 18.6,
+      "last_fps_estimated": 20.6,
+      "total_frames": 242,
+      "last_size": "1170x2532",
+      "last_rotation": 0,
+      "last_codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+      "frame_found": true
+    }
+  },
+  "embed": {
+    "frames": [
+      "http://localhost:5173/agent/devices",
+      "http://127.0.0.1:64710/?embed=1"
+    ],
+    "embed_frame_found": true,
+    "dom": {
+      "iframe": true,
+      "src": "http://127.0.0.1:64710/?embed=1",
+      "inner": null
+    },
+    "bridge": {}
+  }
+}

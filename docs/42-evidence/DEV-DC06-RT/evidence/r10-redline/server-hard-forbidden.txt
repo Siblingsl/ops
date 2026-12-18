@@ -1,0 +1,10 @@
+2026/12/18 12:29:53 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/18 12:29:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=9b2092bc-5c93-41b5-9663-2d51d64f8770
+2026/12/18 12:29:53 INFO HTTP 请求 request_id=ASUS/oDep7uXKFI-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=85.7481 workspace_id=""
+2026/12/18 12:29:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1c2579bb-c901-4543-8f95-1e16c41d44ee
+2026/12/18 12:29:53 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/18 12:29:53 INFO HTTP 请求 request_id=ASUS/oDep7uXKFI-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6669 workspace_id=9b2092bc-5c93-41b5-9663-2d51d64f8770
+=== RUN   TestDeviceHardForbidden
+--- PASS: TestDeviceHardForbidden (0.00s)
+PASS
+ok  	ops/internal/app	9.612s

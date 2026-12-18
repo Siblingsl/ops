@@ -1,0 +1,5 @@
+# adb devices -l（脱敏）
+List of devices attached
+6d70…ef               device product:OnePlus6 model:ONEPLUS_A6000 device:OnePlus6 transport_id:1
+
+

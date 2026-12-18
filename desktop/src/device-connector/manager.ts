@@ -41,6 +41,7 @@ import {
   type RuntimeCheckResult,
 } from './runtime-check';
 import { createCaptureSurface, type CaptureSurface } from './capture-surface';
+import { unsupportedDeviceActionMessage } from './action-policy';
 
 // ---- 轮询与节流常量（§7.11.A，冻结值） ----
 
@@ -553,6 +554,12 @@ export class DeviceConnectorManager extends EventEmitter {
     if (!session) return { ok: false, code: 'device_session_not_found', message: '会话不存在。' };
     const invalid = validateDeviceAction(action);
     if (invalid) return { ok: false, code: invalid, message: '输入动作参数无效。' };
+    // iOS 不支持的动作（rotate）在桌面桥就按契约拒绝，不能返回 ok:true 却设备侧无效（DEV-DC06 D-2）。
+    const unsupported = unsupportedDeviceActionMessage(session.platform, action);
+    if (unsupported) {
+      this.recordAudit('send_input', false, 'device_action_not_supported');
+      return { ok: false, code: 'device_action_not_supported', message: unsupported };
+    }
     if (!this.inputSender) {
       return { ok: false, code: 'device_invalid_args', message: '输入通道未启用。' };
     }

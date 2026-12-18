@@ -1,0 +1,33 @@
+{
+  "device": {
+    "deviceKey": "d353…d0",
+    "platform": "ios",
+    "name": "0000…801E",
+    "state": "usb",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "visible_keys": [
+    "home",
+    "back",
+    "recents",
+    "power",
+    "volume_up",
+    "volume_down",
+    "text",
+    "keyboard",
+    "wake",
+    "paste",
+    "screenshot",
+    "fullscreen",
+    "keyframe"
+  ],
+  "rotate_button_visible": false,
+  "rotate_send_result": {
+    "ok": true
+  },
+  "recorded_at": "2026-12-18T03:21:23.194Z"
+}
+
+

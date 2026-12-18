@@ -1,0 +1,34 @@
+{
+  "device": {
+    "deviceKey": "d35364d09430d36c",
+    "platform": "ios",
+    "name": "0000…10-000110340E6B801E",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "visible_keys": [
+    "home",
+    "back",
+    "recents",
+    "power",
+    "volume_up",
+    "volume_down",
+    "text",
+    "keyboard",
+    "wake",
+    "paste",
+    "screenshot",
+    "fullscreen",
+    "keyframe"
+  ],
+  "rotate_button_visible": false,
+  "rotate_rejected": true,
+  "rotate_send_result": {
+    "ok": false,
+    "code": "device_action_not_supported",
+    "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+  },
+  "recorded_at": "2026-12-18T04:19:40.614Z"
+}

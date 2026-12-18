@@ -1,0 +1,26 @@
+{
+  "actions": [
+    "observe",
+    "tap",
+    "swipe",
+    "scroll",
+    "text",
+    "key"
+  ],
+  "ai_consent": false,
+  "available": false,
+  "connected_devices": 0,
+  "device_state": "unknown",
+  "limits": {
+    "action_deadline_seconds": 15,
+    "budget_max_commands": 60,
+    "budget_window_seconds": 600,
+    "grant_max_seconds": 1800,
+    "observe_deadline_seconds": 20
+  },
+  "model_vision_ok": false,
+  "reason": "device_offline",
+  "runtime_state": "unknown",
+  "runtime_version": "",
+  "vision_required": true
+}

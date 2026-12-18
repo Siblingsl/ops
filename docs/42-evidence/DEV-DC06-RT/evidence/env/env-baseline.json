@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-18T10:33:24.5453822+08:00",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "node_version": "v22.23.2",
+  "electron_exe_exists": true,
+  "electron_exe_bytes": 246588416,
+  "phonebeam_package_version": "0.1.2",
+  "phonebeam_exe_exists": true,
+  "phonebeam_exe_bytes": 2931200,
+  "phonebeam_exe_self_report": "phonebeam 0.1.0",
+  "amds_status": "Running",
+  "env_PHONEBEAM_EXE": "empty(未注入)",
+  "env_OPS_DESKTOP_DEV_URL": null,
+  "backend_url": "http://127.0.0.1:8080",
+  "vite_url": "http://localhost:5173"
+}

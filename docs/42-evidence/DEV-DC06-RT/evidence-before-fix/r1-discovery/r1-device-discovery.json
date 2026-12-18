@@ -1,0 +1,65 @@
+{
+  "settings_page": {
+    "ok": true,
+    "count": 2,
+    "runtime": {
+      "ok": true,
+      "runtime": {
+        "ok": true,
+        "path": "F:/…/bin/phonebeam.exe",
+        "version": "0.1.2",
+        "source": "bundled",
+        "versionSupported": true,
+        "license": "GPL-3.0-only",
+        "sourceUrl": "https://github.com/Siblingsl/phonebeam"
+      },
+      "android": {
+        "ok": true,
+        "detail": ""
+      },
+      "ios": {
+        "ok": true,
+        "detail": "Apple Mobile Device 服务正在运行。"
+      },
+      "devices": []
+    }
+  },
+  "workspace_page": {
+    "ok": true,
+    "rows": [
+      {
+        "deviceKey": "55fd3d641460a0fa",
+        "platform": "android",
+        "name": "ONEPLUS A6000",
+        "state": "device",
+        "connection": "usb",
+        "maskedId": "55fd…64",
+        "online": true
+      },
+      {
+        "deviceKey": "d35364d09430d36c",
+        "platform": "ios",
+        "name": "0000…10-000110340E6B801E",
+        "state": "usb",
+        "connection": "usb",
+        "maskedId": "d353…d0",
+        "online": true
+      }
+    ]
+  },
+  "server_devices": {
+    "status": 200,
+    "body": {
+      "devices": []
+    }
+  },
+  "screenshot": [
+    "settings-page.png",
+    "workspace-page.png"
+  ],
+  "verdict": {
+    "android": true,
+    "ios": true,
+    "pass": true
+  }
+}

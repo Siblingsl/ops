@@ -1,0 +1,13 @@
+{
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "requests_failed": [],
+  "embed_frames": [
+    "ops-desktop://business/agent/devices",
+    "about:blank"
+  ]
+}

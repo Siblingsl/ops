@@ -1,0 +1,23 @@
+> Checking your system
+√ Checking your system
+> Preparing to package application
+√ Preparing to package application
+> Running packaging hooks
+> Running generateAssets hook
+√ Running generateAssets hook
+> Running prePackage hook
+√ Running prePackage hook
+√ Running packaging hooks
+> Packaging application
+› Determining targets...
+> Packaging for x64 on win32
+> Copying files
+√ Copying files
+> Preparing native dependencies
+√ Preparing native dependencies
+> Finalizing package
+√ Finalizing package
+√ Packaging for x64 on win32
+√ Packaging application
+> Running postPackage hook
+√ Running postPackage hook

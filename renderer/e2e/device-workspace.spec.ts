@@ -8,6 +8,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFixtureHealth, readFixtureInputLog } from './fixtures/device/phonebeam-fixture'
 import {
+  apiEvaluate,
   enableDeviceFeature,
   enableLocalDeviceConnector,
   gotoElectron,
@@ -60,6 +61,11 @@ test.describe('DEV-DC05-Q1 设备工作台', () => {
       const embedHost = client.page.getByTestId('device-screen')
       await expect(embedHost).toBeVisible()
       await expect(embedHost.locator('iframe')).toHaveCount(1)
+      // DEV-DC06 D-1 回归：帧导航守卫放行本机回环会话源后，iframe 必须真正加载出画面页，
+      // 而不是被拦成 about:blank（旧守卫只豁免 businessOrigin）。
+      await expect(
+        client.page.frameLocator('[data-testid="device-screen"] iframe').locator('body'),
+      ).toContainText('夹具占位画面', { timeout: 15_000 })
 
       // 右栏会话信息与主/次按钮。
       await expect(client.page.getByTestId('device-session-info')).toBeVisible()
@@ -107,6 +113,68 @@ test.describe('DEV-DC05-Q1 设备工作台', () => {
       await expect(client.page.getByTestId('devices-empty')).toBeVisible()
       await expect(client.page.getByText('还没有连接手机')).toBeVisible()
       await saveDeviceShot(client.page, 'device-workspace-empty-1440-light.png')
+    } finally {
+      await client?.stop()
+    }
+  })
+
+  test('DEV-DC06 D-3 回归：iOS 设备 state=usb 时 sync 成功并出现在服务端 /agent/devices', async ({ baseURL }) => {
+    test.skip(process.platform !== 'win32', '真实 Electron 验收需要 Windows')
+    let client: DeviceElectron | undefined
+    try {
+      // phonebeam 实测 iOS 已连接态为 usb；归一化后应能整包通过服务端枚举校验并登记两机。
+      client = await launchDeviceElectron(baseURL!, { tag: 'ws-sync-usb', hooks: { iosState: 'usb' } })
+      await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
+      await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      await openWorkspace(client.page, baseURL!)
+
+      await expect.poll(async () => {
+        const res = await apiEvaluate<{
+          devices?: Array<{ platform: string; online?: boolean; desktop_online?: boolean }>
+        }>(client!.page, 'GET', '/agent/devices')
+        // 只取当前桌面最近 sync（desktop_online）且在线（online）的登记行：历史 profile 的旧行会保留为离线。
+        const fresh = (res.body?.devices ?? []).filter((d) => d.online && d.desktop_online)
+        return [...new Set(fresh.map((d) => d.platform))].sort()
+      }, { timeout: 20_000 }).toEqual(['android', 'ios'])
+    } finally {
+      await client?.stop()
+    }
+  })
+
+  test('DEV-DC06 D-2 回归：iOS 控制条不显示 rotate，桌面桥下发 rotate 返回 device_action_not_supported', async ({ baseURL }) => {
+    test.skip(process.platform !== 'win32', '真实 Electron 验收需要 Windows')
+    let client: DeviceElectron | undefined
+    try {
+      client = await launchDeviceElectron(baseURL!, { tag: 'ws-ios-rotate' })
+      await loginElectron(client.page, baseURL!, 'skyeder', 'local-e2e-admin-pass-456')
+      await enableDeviceFeature(client.page)
+      await enableLocalDeviceConnector(client.page)
+      await openWorkspace(client.page, baseURL!)
+
+      const iosRow = client.page.locator('[data-testid^="device-row-"]').filter({ hasText: 'Mock iPhone' }).first()
+      await expect(iosRow).toBeVisible({ timeout: 15_000 })
+      await iosRow.click()
+      await expect(client.page.getByTestId('device-control-bar')).toBeVisible({ timeout: 20_000 })
+      await expect(client.page.getByTestId('device-control-rotate')).toHaveCount(0)
+
+      const result = await client.page.evaluate(async () => {
+        const api = (window as unknown as {
+          opsDesktopUI: {
+            deviceList: () => Promise<{ ok?: boolean; devices?: Array<{ platform: string; deviceKey: string }> }>
+            deviceStartSession: (key: string) => Promise<{ ok?: boolean; sessionId?: string; code?: string }>
+            deviceSendInput: (sessionId: string, action: unknown) => Promise<{ ok?: boolean; code?: string }>
+          }
+        }).opsDesktopUI
+        const list = await api.deviceList()
+        const ios = (list.devices ?? []).find((d) => d.platform === 'ios')
+        if (!ios) return { ok: true, code: 'ios_missing' }
+        const started = await api.deviceStartSession(ios.deviceKey)
+        if (!started.sessionId) return { ok: true, code: started.code ?? 'start_failed' }
+        return api.deviceSendInput(started.sessionId, { type: 'key', name: 'rotate' })
+      })
+      expect(result.ok).toBe(false)
+      expect(result.code).toBe('device_action_not_supported')
     } finally {
       await client?.stop()
     }

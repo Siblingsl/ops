@@ -1,0 +1,69 @@
+{
+  "device": {
+    "deviceKey": "d35364d09430d36c",
+    "platform": "ios",
+    "name": "0000…10-000110340E6B801E",
+    "state": "device",
+    "connection": "usb",
+    "maskedId": "d353…d0",
+    "online": true
+  },
+  "visible_keys": [
+    "home",
+    "back",
+    "recents",
+    "power",
+    "volume_up",
+    "volume_down",
+    "text",
+    "keyboard",
+    "wake",
+    "paste",
+    "screenshot",
+    "fullscreen",
+    "keyframe"
+  ],
+  "rotate_button_visible": false,
+  "rotate_send_result": {
+    "ok": false,
+    "code": "device_action_not_supported",
+    "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+  },
+  "rotate_rejected_as_not_supported": true,
+  "other_send": {
+    "home": {
+      "ok": true
+    },
+    "back": {
+      "ok": true
+    },
+    "swipe": {
+      "ok": true
+    },
+    "text": {
+      "ok": true
+    }
+  },
+  "health_after": {
+    "status": 200,
+    "ok": true,
+    "body": {
+      "bytes": 1182925,
+      "clients": 1,
+      "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
+      "device": "iPho…7.0)",
+      "device_id": "0000…10-000110340E6B801E",
+      "error": null,
+      "frames": 267,
+      "height": 2532,
+      "keyframes": 2,
+      "mime": "video/hevc",
+      "ok": true,
+      "platform": "ios",
+      "rotation": 0,
+      "state": "streaming",
+      "uptime_ms": 13435,
+      "width": 1170
+    }
+  }
+}

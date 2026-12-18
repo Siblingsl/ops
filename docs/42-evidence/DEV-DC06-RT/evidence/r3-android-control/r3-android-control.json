@@ -1,0 +1,83 @@
+{
+  "device": {
+    "deviceKey": "55fd3d641460a0fa",
+    "platform": "android",
+    "name": "ONEPLUS A6000",
+    "maskedId": "55fd…64",
+    "state": "device",
+    "connection": "usb"
+  },
+  "baseline": {
+    "focus": "mCurrentFocus=Window{a449881 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity} | mFocusedApp=AppWindowToken{93f75bb token=Token{1b6c24a ActivityRecord{1663bb5 u0 com.android.settings/.homepage.SettingsHomepageActivity t73}}} | mFocusedApp=Token{1b6c24a ActivityRecord{1663bb5 u0 com.android.settings/.homepage.SettingsHomepageActivity t73}}",
+    "resumed": "mResumedActivity: ActivityRecord{1663bb5 u0 com.android.settings/.homepage.SettingsHomepageActivity t73}",
+    "screen_hash": "f1a39073d3dc1049"
+  },
+  "actions": [
+    {
+      "action": "home",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+      "resumed_after": "mResumedActivity: ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}",
+      "hash_after": "b712de30677f37ea"
+    },
+    {
+      "action": "recents",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+      "resumed_after": "mResumedActivity: ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}",
+      "hash_after": "35a44bfddad1b723"
+    },
+    {
+      "action": "back",
+      "result": {
+        "ok": true
+      },
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}",
+      "resumed_after": "mResumedActivity: ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}",
+      "hash_after": "b1e473694da305fd"
+    },
+    {
+      "action": "volume_up",
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "action": "volume_down",
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "action": "tap",
+      "result": {
+        "ok": true
+      },
+      "hash_before": "c01328767317e4e5",
+      "hash_after": "b1e473694da305fd",
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "swipe",
+      "result": {
+        "ok": true
+      },
+      "hash_before": "b1e473694da305fd",
+      "hash_after": "83d45ec096f7d7fc",
+      "focus_after": "mCurrentFocus=Window{8121064 u0 net.oneplus.launcher/net.oneplus.launcher.Launcher} | mFocusedApp=AppWindowToken{162f485 token=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}} | mFocusedApp=Token{91535fc ActivityRecord{de807ce u0 net.oneplus.launcher/.Launcher t2}}"
+    },
+    {
+      "action": "text",
+      "result": {
+        "ok": true
+      },
+      "text_in_ui_dump": false,
+      "note": "设备无聚焦可编辑框时，文本落地以 uiautomator dump 为准；未命中则记未验证。"
+    }
+  ],
+  "text_dump_excerpt": "<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation=\"0\"><node index=\"0\" text=\"\" resource-id=\"\" class=\"android.widget.FrameLayout\" package=\"net.oneplus.launcher\" content-desc=\"\" checkable=\"false\" checked=\"false\" clickable=\"false\" enabled=\"true\" focusable=\"false\" focused=\"false\" scrollable=\"false\" long-clickable=\"false\" password=\"false\" selected=\"false\" bounds=\"[0,0][1080,215"
+}

@@ -1,0 +1,9 @@
+{
+  "device": { "platform": "android", "name": "ONEPLUS A6000", "state": "device", "connection": "usb" },
+  "action_count": 8,
+  "oracle": "adb dumpsys 焦点/ResumedActivity + 截图 sha256 前后差 + uiautomator dump",
+  "summary": "home 从设置页回到 launcher（焦点 oracle 证实）；recents/back 停留 launcher；tap/swipe 截图哈希前后变化；文本未在 dump 命中（无聚焦可编辑框），中文输入未验证。",
+  "verdict": "部分通过",
+  "evidence": "evidence/r3-android-control/r3-android-control.json",
+  "recorded_at": "2026-12-18T04:40:00+08:00"
+}
