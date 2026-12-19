@@ -1,12 +1,12 @@
 {
-  "recorded_at": "2026-12-18T08:48:23.605Z",
+  "recorded_at": "2026-12-19T07:08:20.133Z",
   "gateway": {
     "base_url": "http://127.0.0.1:3425/v1",
-    "model": "auto/deepseek-v4.1-flash",
+    "model": "workbuddy-ai/deepseek-v4.1-flash",
     "api_key": "***redacted***"
   },
   "provider": {
-    "id": "8dabdec9-4c69-4d50-97a9-e57c85150e1e",
+    "id": "1010ad9f-1026-4a64-a1ec-76b897a177f8",
     "name": "本地真实视觉网关(127.0.0.1:3425)",
     "base_url": "http://127.0.0.1:3425/v1",
     "key_mask": "magp********",
@@ -17,7 +17,7 @@
   "selftest": {
     "chat_ok": true,
     "core_ok": true,
-    "model": "auto/deepseek-v4.1-flash",
+    "model": "workbuddy-ai/deepseek-v4.1-flash",
     "ok": true,
     "results": [
       {
@@ -25,7 +25,7 @@
         "label": "对话连通",
         "ok": true,
         "skipped": false,
-        "latency_ms": 1070,
+        "latency_ms": 1119,
         "detail": "回复：连接正常"
       },
       {
@@ -33,7 +33,7 @@
         "label": "JSON 模式",
         "ok": true,
         "skipped": false,
-        "latency_ms": 1353,
+        "latency_ms": 1732,
         "detail": "JSON 输出可解析"
       },
       {
@@ -41,15 +41,15 @@
         "label": "流式输出",
         "ok": true,
         "skipped": false,
-        "latency_ms": 1976,
-        "detail": "收到 22 个流式分块"
+        "latency_ms": 1650,
+        "detail": "收到 31 个流式分块"
       },
       {
         "key": "image",
         "label": "文生图",
         "ok": false,
         "skipped": false,
-        "latency_ms": 396,
+        "latency_ms": 428,
         "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"workbuddy-ai: 400 Bad Request: Create image failed with error: model [deepseek-v4.1-flash] is not supported on image endpoint (14401)\",\"param\":null,\"type\":\"invalid_request_error\"}}"
       },
       {
@@ -65,7 +65,7 @@
         "label": "工具调用",
         "ok": true,
         "skipped": false,
-        "latency_ms": 1971,
+        "latency_ms": 2820,
         "detail": "工具调用与结果回传正常"
       },
       {
@@ -73,34 +73,34 @@
         "label": "看图",
         "ok": true,
         "skipped": false,
-        "latency_ms": 1081,
+        "latency_ms": 1555,
         "detail": "识别到红色"
       }
     ],
-    "summary": "核心 3 项通过（对话/工具/看图）；可选探针 5/6（模型 auto/deepseek-v4.1-flash）",
+    "summary": "核心 3 项通过（对话/工具/看图）；可选探针 5/6（模型 workbuddy-ai/deepseek-v4.1-flash）",
     "tools_ok": true,
     "vision_ok": true
   },
   "selftest_status": 200,
   "routes_updated": {
-    "default": "auto/deepseek-v4.1-flash",
-    "agent_chat": "auto/deepseek-v4.1-flash",
+    "default": "workbuddy-ai/deepseek-v4.1-flash",
+    "agent_chat": "workbuddy-ai/deepseek-v4.1-flash",
     "status": 200
   },
   "routes_current": [
     {
       "task_type": "default",
       "label": "默认模型",
-      "provider_id": "8dabdec9-4c69-4d50-97a9-e57c85150e1e",
-      "model": "auto/deepseek-v4.1-flash",
+      "provider_id": "1010ad9f-1026-4a64-a1ec-76b897a177f8",
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
       "fallback_provider_id": null,
       "fallback_model": ""
     },
     {
       "task_type": "agent_chat",
       "label": "智能体对话",
-      "provider_id": "8dabdec9-4c69-4d50-97a9-e57c85150e1e",
-      "model": "auto/deepseek-v4.1-flash",
+      "provider_id": "1010ad9f-1026-4a64-a1ec-76b897a177f8",
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
       "fallback_provider_id": null,
       "fallback_model": ""
     },

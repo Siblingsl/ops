@@ -376,6 +376,95 @@ async function sendMessage(page, text) {
   return { sent_at: new Date().toISOString(), text };
 }
 
+// ---------- 上游瞬时失败重试（不改变验收口径：仍是真实模型 + 真实设备，仅对失败 run 重发同一条消息） ----------
+// 背景（2026-12-19 第七轮复验）：Magpie 免费 WorkBuddy 账号偶发 403 "restricted this account for unusual activity"，
+// 服务端把上游 401/403 统一映射为 ai_key_invalid 并终结本次 run；等待后重发同一提示即可成功（上游账号恢复/轮换）。
+const MODEL_RETRY_MAX = Math.max(1, Number(process.env.OPS_RT_MODEL_RETRY_MAX || 12));
+const MODEL_RETRY_GAP_MS = Math.max(0, Number(process.env.OPS_RT_MODEL_RETRY_GAP_MS || 15000));
+function isTransientRunFailure(run) {
+  if (!run || run.status !== 'failed') return false;
+  const code = String(run.error_code || '');
+  return ['ai_key_invalid', 'ai_rate', 'ai_upstream', 'ai_network', 'ai_timeout', 'ai_unavailable', 'ai_service'].some((p) => code.startsWith(p));
+}
+function runKeyOf(run) { return run ? `${run.id || ''}|${run.started_at || ''}` : ''; }
+
+/** 发送提示并等新的待确认卡；若新 run 因上游瞬时失败终结则等待后重发同一提示（最多 MODEL_RETRY_MAX 次）。 */
+async function sendPromptForCard(page, conversationId, knownCardIds, text, timeoutMs = 150000) {
+  const attempts = [];
+  let lastPrompt = null;
+  let lastCard = null;
+  for (let i = 1; i <= MODEL_RETRY_MAX; i += 1) {
+    const pre = await detail(page, conversationId);
+    const preRunKey = runKeyOf(pre && pre.last_run);
+    const prompt = await sendMessage(page, text);
+    lastPrompt = prompt;
+    const res = await waitFor(page, async () => {
+      const d = await detail(page, conversationId);
+      if (!d) return null;
+      const pending = (d.actions || []).find((a) => a.tool_name === 'device_command' && a.status === 'pending' && !knownCardIds.has(a.id));
+      if (pending) return { kind: 'card' };
+      const lr = d.last_run;
+      if (!d.active_run && lr && runKeyOf(lr) !== preRunKey && lr.status === 'failed') return { kind: 'run_failed', run: lr };
+      return null;
+    }, timeoutMs, 1500, 'pending-card');
+    if (res.ok && res.value && res.value.kind === 'card') {
+      // 卡已出现：沿用原 waitForNewPendingCard 的 DOM 可见性确认（API 立即命中）
+      lastCard = await waitForNewPendingCard(page, conversationId, knownCardIds, 3000);
+      if (lastCard.ok && lastCard.pending) return { prompt: lastPrompt, card: lastCard, retry: attempts };
+      attempts.push({ attempt: i, sent_at: prompt.sent_at, outcome: 'card_not_visible', waited_ms: res.waited_ms });
+      break;
+    }
+    if (res.ok && res.value && res.value.kind === 'run_failed') {
+      const lr = res.value.run;
+      attempts.push({ attempt: i, sent_at: prompt.sent_at, outcome: 'run_failed', error_code: lr.error_code || '', error_message: String(lr.error_message || '').slice(0, 160), waited_ms: res.waited_ms });
+      if (!isTransientRunFailure(lr)) break;
+      if (i < MODEL_RETRY_MAX) await sleep(MODEL_RETRY_GAP_MS);
+      continue;
+    }
+    attempts.push({ attempt: i, sent_at: prompt.sent_at, outcome: 'timeout', waited_ms: res.waited_ms });
+    break;
+  }
+  if (!lastCard) lastCard = await waitForNewPendingCard(page, conversationId, knownCardIds, 3000);
+  return { prompt: lastPrompt, card: lastCard, retry: attempts };
+}
+
+/** 发送提示并等新的 assistant 文本回复；若新 run 因上游瞬时失败终结则等待后重发同一提示（最多 MODEL_RETRY_MAX 次）。 */
+async function sendPromptForReply(page, conversationId, baselineMsgCount, text, timeoutMs = 120000) {
+  const attempts = [];
+  let lastPrompt = null;
+  for (let i = 1; i <= MODEL_RETRY_MAX; i += 1) {
+    const pre = await detail(page, conversationId);
+    const preRunKey = runKeyOf(pre && pre.last_run);
+    const prompt = await sendMessage(page, text);
+    lastPrompt = prompt;
+    const res = await waitFor(page, async () => {
+      const d = await detail(page, conversationId);
+      if (!d || d.active_run) return null;
+      const msgs = d.messages || [];
+      const lastAssistant = [...msgs].reverse().find((m) => m.role === 'assistant' && String(m.content || '').trim());
+      if (lastAssistant && msgs.length > baselineMsgCount && msgs.indexOf(lastAssistant) >= baselineMsgCount) {
+        return { kind: 'reply', content: String(lastAssistant.content || '').trim(), detail: d };
+      }
+      const lr = d.last_run;
+      if (lr && runKeyOf(lr) !== preRunKey && lr.status === 'failed') return { kind: 'run_failed', run: lr, detail: d };
+      return null;
+    }, timeoutMs, 1500, 'assistant-reply');
+    if (res.ok && res.value && res.value.kind === 'reply') {
+      return { prompt: lastPrompt, reply: { ok: true, waited_ms: res.waited_ms, content: res.value.content, detail: res.value.detail }, retry: attempts };
+    }
+    if (res.ok && res.value && res.value.kind === 'run_failed') {
+      const lr = res.value.run;
+      attempts.push({ attempt: i, sent_at: prompt.sent_at, outcome: 'run_failed', error_code: lr.error_code || '', error_message: String(lr.error_message || '').slice(0, 160), waited_ms: res.waited_ms });
+      if (!isTransientRunFailure(lr)) return { prompt: lastPrompt, reply: { ok: false, waited_ms: res.waited_ms, content: '', detail: res.value.detail }, retry: attempts };
+      if (i < MODEL_RETRY_MAX) await sleep(MODEL_RETRY_GAP_MS);
+      continue;
+    }
+    attempts.push({ attempt: i, sent_at: prompt.sent_at, outcome: 'timeout', waited_ms: res.waited_ms });
+    return { prompt: lastPrompt, reply: { ok: false, waited_ms: res.waited_ms, content: '', detail: await detail(page, conversationId) }, retry: attempts };
+  }
+  return { prompt: lastPrompt, reply: { ok: false, waited_ms: 0, content: '', detail: await detail(page, conversationId) }, retry: attempts };
+}
+
 /** 等待某对话新增一张 pending 的 device_command 卡（优先以 API 为准，再确认 DOM 卡可见）。 */
 async function waitForNewPendingCard(page, conversationId, knownCardIds, timeoutMs = 120000) {
   const res = await waitFor(page, async () => {
@@ -448,8 +537,10 @@ async function runR6(page) {
   out.checks.no_vision_false = out.conversation.phase_after_grant !== 'no_vision';
   const baseline = (await detail(page, out.conversation.conversation_id)).messages.length;
   const knownCards = new Set();
-  out.prompt = await sendMessage(page, '请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。');
-  const card = await waitForNewPendingCard(page, out.conversation.conversation_id, knownCards, 150000);
+  const r6Prompt = await sendPromptForCard(page, out.conversation.conversation_id, knownCards, '请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下，不要做其他操作）。', 150000);
+  out.prompt = r6Prompt.prompt;
+  out.prompt_retry = r6Prompt.retry;
+  const card = r6Prompt.card;
   out.card = { ok: card.ok, waited_ms: card.waited_ms, pending: card.pending || null, dom: card.dom || null, dom_ok: card.dom_ok || false };
   out.detail_at_card = card.detail ? { messages: slimMessages(card.detail), actions: slimActions(card.detail), last_run: card.detail.last_run || null } : null;
   const cardShot = path.join(evidDir(sub), 'r6-android-card-pending.png');
@@ -496,8 +587,10 @@ async function runR6(page) {
 
   // 后观察确认：再发一条让模型 observe 当前画面并描述
   const beforeObserveCount = ((await detail(page, out.conversation.conversation_id)).messages || []).length;
-  out.followup_prompt = await sendMessage(page, '请再次查看手机当前画面，并用一句话告诉我现在显示的是哪个页面。');
-  const reply = await waitForAssistantReply(page, out.conversation.conversation_id, beforeObserveCount, 120000);
+  const r6Follow = await sendPromptForReply(page, out.conversation.conversation_id, beforeObserveCount, '请再次查看手机当前画面，并用一句话告诉我现在显示的是哪个页面。', 120000);
+  out.followup_prompt = r6Follow.prompt;
+  out.followup_retry = r6Follow.retry;
+  const reply = r6Follow.reply;
   out.followup_reply = { ok: reply.ok, waited_ms: reply.waited_ms, content: reply.content };
   const finalDetail = reply.detail || await detail(page, out.conversation.conversation_id);
   out.transcript = { messages: slimMessages(finalDetail), actions: slimActions(finalDetail), last_run: finalDetail.last_run || null };
@@ -521,8 +614,10 @@ async function runR7(page) {
   out.conversation = conv;
   const baseline = (await detail(page, out.conversation.conversation_id)).messages.length;
   const knownCards = new Set();
-  out.prompt = await sendMessage(page, '请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。');
-  const card = await waitForNewPendingCard(page, out.conversation.conversation_id, knownCards, 150000);
+  const r7Prompt = await sendPromptForCard(page, out.conversation.conversation_id, knownCards, '请先查看当前手机画面，然后点按屏幕上一个清晰可辨认的按钮或图标（例如某个应用图标或设置项），让画面发生变化；只点一次，点完先停下，不要做其他操作。', 150000);
+  out.prompt = r7Prompt.prompt;
+  out.prompt_retry = r7Prompt.retry;
+  const card = r7Prompt.card;
   out.card = { ok: card.ok, waited_ms: card.waited_ms, pending: card.pending || null, dom: card.dom || null, dom_ok: card.dom_ok || false };
   out.detail_at_card = card.detail ? { messages: slimMessages(card.detail), actions: slimActions(card.detail), last_run: card.detail.last_run || null } : null;
   const cardShot = path.join(evidDir(sub), 'r7-ios-card-pending.png');
@@ -554,8 +649,10 @@ async function runR7(page) {
 
   // 后观察确认
   const beforeObserveCount = ((await detail(page, out.conversation.conversation_id)).messages || []).length;
-  out.followup_prompt = await sendMessage(page, '请再次查看当前手机屏幕，描述现在显示的内容，并确认画面是否与点击前不同。');
-  const reply = await waitForAssistantReply(page, out.conversation.conversation_id, beforeObserveCount, 120000);
+  const r7Follow = await sendPromptForReply(page, out.conversation.conversation_id, beforeObserveCount, '请再次查看当前手机屏幕，描述现在显示的内容，并确认画面是否与点击前不同。', 120000);
+  out.followup_prompt = r7Follow.prompt;
+  out.followup_retry = r7Follow.retry;
+  const reply = r7Follow.reply;
   out.followup_reply = { ok: reply.ok, waited_ms: reply.waited_ms, content: reply.content };
   const finalDetail = reply.detail || await detail(page, out.conversation.conversation_id);
   out.transcript = { messages: slimMessages(finalDetail), actions: slimActions(finalDetail), last_run: finalDetail.last_run || null };
@@ -584,8 +681,10 @@ async function runR8(page) {
   out.checks = { privacy_ok: conv.privacy_audit && conv.privacy_audit.stays_hidden_after_2500ms === true };
 
   // ---- ① 确认卡取消 ----
-  out.cancel_prompt = await sendMessage(page, '请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。');
-  const card1 = await waitForNewPendingCard(page, out.conversation.conversation_id, new Set(), 150000);
+  const r8Cancel = await sendPromptForCard(page, out.conversation.conversation_id, new Set(), '请先查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。', 150000);
+  out.cancel_prompt = r8Cancel.prompt;
+  out.cancel_prompt_retry = r8Cancel.retry;
+  const card1 = r8Cancel.card;
   out.cancel_card = { ok: card1.ok, waited_ms: card1.waited_ms, pending: card1.pending || null, dom: card1.dom || null };
   if (card1.ok && card1.pending) {
     out.phase_before_cancel = await page.evaluate(() => {
@@ -613,8 +712,10 @@ async function runR8(page) {
   }
 
   // ---- ② 等待确认时点人工接管 ----
-  out.handoff_prompt = await sendMessage(page, '刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。');
-  const card2 = await waitForNewPendingCard(page, out.conversation.conversation_id, new Set(card1.pending ? [card1.pending.id] : []), 150000);
+  const r8Handoff = await sendPromptForCard(page, out.conversation.conversation_id, new Set(card1.pending ? [card1.pending.id] : []), '刚才的取消不算。请再次查看当前手机画面，然后点按屏幕上的「WLAN 和互联网」这个设置项（只点这一下，点完先停下）。', 150000);
+  out.handoff_prompt = r8Handoff.prompt;
+  out.handoff_prompt_retry = r8Handoff.retry;
+  const card2 = r8Handoff.card;
   out.handoff_card = { ok: card2.ok, waited_ms: card2.waited_ms, pending: card2.pending || null, dom: card2.dom || null };
   if (card2.ok && card2.pending) {
     out.phase_before_handoff = await page.evaluate(() => {
@@ -710,6 +811,11 @@ async function runR8(page) {
 // ---------- main ----------
 
 async function main() {
+  // DB oracle 前置检查：pgRows 依赖本机 psql + OPS_DB_PASSWORD；缺失会让全部 DB oracle 静默为空（证据失真，2026-12-19 已踩过）。
+  const dbProbe = pgRows("SELECT 'ok'");
+  if (dbProbe[0] !== 'ok') {
+    throw new Error(`DB oracle 不可用：请设置 OPS_DB_PASSWORD 并确认 ${PSQL} 可连接 127.0.0.1:5440（否则 DB oracle 会全部落空）`);
+  }
   const { app, page, profile } = await launch();
   const report = { target: TARGET, started_at: new Date().toISOString(), items: ITEMS, results: {}, checks: {} };
   let fatal = null;

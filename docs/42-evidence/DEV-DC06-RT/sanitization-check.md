@@ -131,6 +131,7 @@ Get-ChildItem -LiteralPath $root -Recurse -File |
 - 未跟踪文件 `需求.txt` 未读取、未修改。
 - 工作树中既有的其他未跟踪产物（`dev/rt-r5-ios-back-probe.cjs`、`evidence/r5-back-probe/`）本次仅做只读扫描，未写入。
 - **2026-12-19 主流程补记（第七轮收口）**：上述 README 两处延后残留已清除（UDID 残片 → `0000…801E`，adb serial → `<android-serial，脱敏 6d70…ef>`），`docs/45` 中同源残片（旧 UDID 片段 2 处、`--serial` 实值 1 处、设计示例中的真实 serial/UDID 前缀 3 处 → 占位符）同步清除；探索脚本 `dev/rt-r5-ios-back-probe.cjs` 与 `evidence/r5-back-probe/` 已删除。全仓文本复扫（不含 `需求.txt` 与 `.git`）对完整 UDID / 旧遮罩片段 / 8 位 serial 命中为 0。
+- **2026-12-19 补验新增证据（R-6/R-7/R-8 新产物 PASS）扫描**：新增 `packaged/evidence-r12-r7/`（15 个文件：`rt-r678-packaged.json`、`env/*.json`、`r6-android-ai/`、`r7-ios-ai/`、`r8-handoff-model/` 的 JSON 与 PNG）与更新的 `evidence/env/model-selftest.json`，均为 `rt-common.cjs` 的 `writeEvid`/`sanitize` 自动脱敏落盘；按第 2 节基线复查（完整 UDID 前后段、旧遮罩片段、8 位 adb serial、管理口令、Bearer 令牌）文本命中 0，证据 JSON 中设备标识为 `0000…801E` / `ONEPLUS A6000` / `55fd3d64` 等脱敏形态，图片为设备截屏（不含凭据）。
 
 ## 7. 复核后保留、未遮罩的内容说明
 
