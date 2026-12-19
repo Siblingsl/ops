@@ -24,11 +24,11 @@
         "testid": "device-picker-row-d353…d0",
         "disabled": false,
         "ariaChecked": "false",
-        "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+        "text": "0000…801Eios · d353…d0已连接"
       }
     ],
     "target_row_testid": "device-picker-row-d353…d0",
-    "target_row_text": "0000…10-000110340E6B801Eios · d353…d0已连接",
+    "target_row_text": "0000…801Eios · d353…d0已连接",
     "picker_auto_closed": true,
     "grant": {
       "id": "9945…5512",
@@ -92,7 +92,7 @@
       "blank_fields": [],
       "device_execution": {
         "approval_hash": "96fa2311abf03db4eeb57d3b245bb028e7414147859946037c586b7a52abe796",
-        "summary": "在 0000…10-000110340E6B801E（ios） 上点按屏幕 (36%, 48%)",
+        "summary": "在 0000…801E（ios） 上点按屏幕 (36%, 48%)",
         "device_name": "0000…801E",
         "platform": "ios",
         "short_id": "d353…d0",
@@ -102,7 +102,7 @@
     },
     "dom": {
       "index": 0,
-      "text": "手机操作确认待确认iOS00008110-000110340E6B801E· d353…d0在 0000…10-000110340E6B801E（ios） 上点按屏幕 (36%, 48%)原因：点按 App 资源库中「社交」分组里的「小红书」图标，打开应用使画面变化当时画面取消确认执行",
+      "text": "手机操作确认待确认iOS0000…801E· d353…d0在 0000…801E（ios） 上点按屏幕 (36%, 48%)原因：点按 App 资源库中「社交」分组里的「小红书」图标，打开应用使画面变化当时画面取消确认执行",
       "state": "待确认"
     },
     "dom_ok": true

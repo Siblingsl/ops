@@ -130,7 +130,8 @@ test('R1：DeviceTextInput 占位/Enter/Esc/IME/maxLength 契约', () => {
   assert.match(src, /data-testid="device-text-send"/)
   assert.match(src, /data-testid="device-text-cancel"/)
   assert.match(src, /输入要发送到手机的文本（≤200 字）/)
-  assert.match(src, /Android 仅支持 ASCII，中文请人工粘贴/)
+  // DEV-DC06 第七轮：Android 与 iOS 真机均实测中文不落字（phonebeam 上游 HID 仅 US 键盘），提示必须双平台写明。
+  assert.match(src, /Android\/iOS 仅支持 ASCII 文本，中文请人工粘贴/)
   assert.match(src, /maxLength=\{200\}/)
   assert.match(src, /onCompositionStart/)
   assert.match(src, /onCompositionEnd/)

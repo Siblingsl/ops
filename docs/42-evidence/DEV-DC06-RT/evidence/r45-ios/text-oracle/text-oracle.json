@@ -2,7 +2,7 @@
   "case": "R-5 iOS 文本输入设备侧 oracle（镜像帧取图判别，不用桥返回 ok 冒充）",
   "target": "packaged",
   "exe": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
-  "device": "iPhone (iOS 27.0)，UDID 脱敏 0000…10-000110340E6B801E",
+  "device": "iPhone (iOS 27.0)，UDID 脱敏 0000…801E",
   "method": "真实 phonebeam 镜像视频帧 → embed 页 canvas 取帧 PNG；脚本 docs/42-evidence/DEV-DC06-RT/dev/rt-r5-ios-text.cjs",
   "flow": [
     "key home → 主页",

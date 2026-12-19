@@ -39,7 +39,7 @@
             "testid": "device-picker-row-d353…d0",
             "disabled": false,
             "ariaChecked": "true",
-            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+            "text": "0000…801Eios · d353…d0已连接"
           },
           {
             "testid": "device-picker-row-55fd…64",
@@ -267,7 +267,7 @@
             "testid": "device-picker-row-d353…d0",
             "disabled": false,
             "ariaChecked": "true",
-            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+            "text": "0000…801Eios · d353…d0已连接"
           },
           {
             "testid": "device-picker-row-55fd…64",
@@ -277,7 +277,7 @@
           }
         ],
         "target_row_testid": "device-picker-row-d353…d0",
-        "target_row_text": "0000…10-000110340E6B801Eios · d353…d0已连接",
+        "target_row_text": "0000…801Eios · d353…d0已连接",
         "picker_auto_closed": true,
         "grant": {
           "id": "7a9f…335a",
@@ -484,7 +484,7 @@
             "testid": "device-picker-row-d353…d0",
             "disabled": false,
             "ariaChecked": "false",
-            "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+            "text": "0000…801Eios · d353…d0已连接"
           }
         ],
         "target_row_testid": "device-picker-row-55fd…64",

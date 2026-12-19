@@ -14,7 +14,7 @@ SERVER_DEVICES {
     {
       "id": "6720…a1d6",
       "platform": "ios",
-      "name": "0000…10-000110340E6B801E",
+      "name": "0000…801E",
       "short_id": "d353…d0",
       "state": "device",
       "online": true,
@@ -36,7 +36,7 @@ SERVER_DEVICES {
     {
       "id": "bce6…b578",
       "platform": "ios",
-      "name": "0000…10-000110340E6B801E",
+      "name": "0000…801E",
       "short_id": "d353…d0",
       "state": "device",
       "online": true,
@@ -60,7 +60,7 @@ PICKER_DUMP {
       "testid": "device-picker-row-d353…d0",
       "disabled": false,
       "ariaChecked": "false",
-      "text": "0000…10-000110340E6B801Eios · d353…d0已连接"
+      "text": "0000…801Eios · d353…d0已连接"
     }
   ],
   "consentChecked": true,

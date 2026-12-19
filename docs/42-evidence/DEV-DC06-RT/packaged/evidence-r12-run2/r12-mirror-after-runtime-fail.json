@@ -97,14 +97,14 @@
       "device": {
         "deviceKey": "d35364d09430d36c",
         "platform": "ios",
-        "name": "0000…10-000110340E6B801E",
+        "name": "0000…801E",
         "state": "device",
         "connection": "usb",
         "maskedId": "d353…d0"
       },
       "start": {
         "ok": true,
-        "sessionId": "0000…10-000110340E6B801E",
+        "sessionId": "0000…801E",
         "embedUrl": "http://127.0.0.1:51051/?embed=1",
         "wsUrl": "ws://127.0.0.1:51051/ws",
         "healthUrl": "http://127.0.0.1:51051/health",
@@ -201,7 +201,7 @@
       {
         "deviceKey": "d35364d09430d36c",
         "platform": "ios",
-        "name": "0000…10-000110340E6B801E",
+        "name": "0000…801E",
         "state": "device",
         "connection": "usb",
         "maskedId": "d353…d0"

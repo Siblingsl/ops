@@ -1,0 +1,358 @@
+{
+  "started_at": "2026-12-18T15:41:35.952Z",
+  "target": "packaged",
+  "results": {
+    "r5": {
+      "steps": {
+        "open_settings": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-01-open-settings-before.png",
+            "bytes": 2069424,
+            "hash": "8b4b651948a67d15",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": null,
+            "masks": [
+              [
+                0.51,
+                0.085,
+                0.985,
+                0.275
+              ]
+            ]
+          },
+          "after": {
+            "file": "r5c-01-open-settings-after.png",
+            "bytes": 323525,
+            "hash": "b8fabd5f7d1d66e0",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 100.627,
+            "masks": [
+              [
+                0.02,
+                0.105,
+                0.98,
+                0.255
+              ],
+              [
+                0.55,
+                0.44,
+                0.96,
+                0.53
+              ]
+            ]
+          },
+          "screen_changed": true,
+          "mean_diff": 100.627
+        },
+        "tap_battery": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-02-tap-battery-before.png",
+            "bytes": 320139,
+            "hash": "68b39051acb766f9",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.004,
+            "masks": [
+              [
+                0.02,
+                0.105,
+                0.98,
+                0.255
+              ],
+              [
+                0.55,
+                0.44,
+                0.96,
+                0.53
+              ]
+            ]
+          },
+          "after": {
+            "file": "r5c-02-tap-battery-after.png",
+            "bytes": 413084,
+            "hash": "82d2758ec03b04b7",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 12.668
+          },
+          "screen_changed": true,
+          "mean_diff": 12.668
+        },
+        "swipe_scroll": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-03-swipe-scroll-before.png",
+            "bytes": 411629,
+            "hash": "556a61dc1d575323",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.01
+          },
+          "after": {
+            "file": "r5c-03-swipe-scroll-after.png",
+            "bytes": 460705,
+            "hash": "eb41028942e0244b",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 12.513
+          },
+          "screen_changed": true,
+          "mean_diff": 12.513
+        },
+        "back_to_settings": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-04-back-before.png",
+            "bytes": 463841,
+            "hash": "aa0805851913f8a1",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.004
+          },
+          "after": {
+            "file": "r5c-04-back-after.png",
+            "bytes": 329390,
+            "hash": "15d724945de43401",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 12.694,
+            "masks": [
+              [
+                0.02,
+                0.105,
+                0.98,
+                0.255
+              ],
+              [
+                0.55,
+                0.44,
+                0.96,
+                0.53
+              ]
+            ]
+          },
+          "screen_changed": true,
+          "mean_diff": 12.694
+        },
+        "home": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-05-home-before.png",
+            "bytes": 328938,
+            "hash": "55ff68959d3b8877",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.015,
+            "masks": [
+              [
+                0.02,
+                0.105,
+                0.98,
+                0.255
+              ],
+              [
+                0.55,
+                0.44,
+                0.96,
+                0.53
+              ]
+            ]
+          },
+          "after": {
+            "file": "r5c-05-home-after.png",
+            "bytes": 2099298,
+            "hash": "60f91a0ddd9c22e4",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 100.669,
+            "masks": [
+              [
+                0.51,
+                0.085,
+                0.985,
+                0.275
+              ]
+            ]
+          },
+          "screen_changed": true,
+          "mean_diff": 100.669
+        },
+        "recents": {
+          "call": {
+            "ok": true
+          },
+          "before": {
+            "file": "r5c-06-recents-before.png",
+            "bytes": 2096596,
+            "hash": "009867c6657eb7c5",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 0.022,
+            "masks": [
+              [
+                0.51,
+                0.085,
+                0.985,
+                0.275
+              ]
+            ]
+          },
+          "after": {
+            "file": "r5c-06-recents-after.png",
+            "bytes": 1436820,
+            "hash": "77151657e9b7b715",
+            "width": 1184,
+            "height": 2576,
+            "mean_diff": 67.31,
+            "masks": [
+              [
+                0.02,
+                0.25,
+                0.98,
+                0.345
+              ],
+              [
+                0.55,
+                0.45,
+                0.98,
+                0.51
+              ]
+            ]
+          },
+          "screen_changed": true,
+          "mean_diff": 67.31
+        }
+      },
+      "control_bar": {
+        "keys": [
+          "home",
+          "back",
+          "recents",
+          "power",
+          "volume_up",
+          "volume_down",
+          "text",
+          "keyboard",
+          "wake",
+          "paste",
+          "screenshot",
+          "fullscreen",
+          "keyframe"
+        ],
+        "rotate_visible": false,
+        "wake_visible": true,
+        "keyboard_visible": true,
+        "paste_visible": true
+      },
+      "rotate_call": {
+        "ok": false,
+        "code": "device_action_not_supported",
+        "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+      },
+      "mask_rects_note": "设置主列表截图落盘前用白底矩形遮住账号名/头像与 Wi-Fi 名；mean_diff 用遮罩前像素计算",
+      "verdict": {
+        "open_settings_changed": true,
+        "tap_changed": true,
+        "swipe_changed": true,
+        "back_changed": true,
+        "home_changed": true,
+        "recents_changed": true,
+        "rotate_hidden": true,
+        "rotate_rejected": true,
+        "all_pass": true
+      },
+      "text_oracle_ref": "evidence/r45-ios/text-oracle/text-oracle.json（rt-r5-ios-text.cjs：ASCII 落字 / 中文不落字）"
+    }
+  },
+  "fingerprints": {
+    "exe": {
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+      "bytes": 246588416,
+      "sha256": "7CE8F1A91F1966D052DBF2E18FC2059C224AF45CA5AACBC2AB2D36AE1322896D"
+    },
+    "app_asar": {
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar",
+      "bytes": 2651187,
+      "sha256": "7B0FDCB8EE81332F5833ABCE304633558D88257A53AE731908FFE5F8B1E5B63D"
+    },
+    "phonebeam_exe": {
+      "path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\resources\\app.asar.unpacked\\node_modules\\phonebeam\\npm\\bin\\phonebeam.exe",
+      "bytes": 2931200,
+      "sha256": "544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2"
+    }
+  },
+  "exe": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+  "login": 200,
+  "settings": {
+    "ok": true,
+    "settings": {
+      "enabled": true,
+      "exePath": "",
+      "quality": "balanced",
+      "aiConsent": true,
+      "pollWhileIdle": false,
+      "embedMode": "iframe"
+    }
+  },
+  "device": {
+    "deviceKey": "d35364d09430d36c",
+    "platform": "ios",
+    "name": "0000…801E",
+    "state": "device",
+    "maskedId": "d353…d0"
+  },
+  "session_start": {
+    "ok": true,
+    "platform": "ios",
+    "embedMode": "iframe",
+    "embedUrl": "http://127.0.0.1:62139/?embed=1"
+  },
+  "session_state_live": {
+    "ok": true,
+    "state": "live"
+  },
+  "capture_helper": {
+    "installed": true,
+    "surface": "canvas"
+  },
+  "control_bar": {
+    "keys": [
+      "home",
+      "back",
+      "recents",
+      "power",
+      "volume_up",
+      "volume_down",
+      "text",
+      "keyboard",
+      "wake",
+      "paste",
+      "screenshot",
+      "fullscreen",
+      "keyframe"
+    ],
+    "rotate_visible": false,
+    "wake_visible": true,
+    "keyboard_visible": true,
+    "paste_visible": true
+  },
+  "rotate_call": {
+    "ok": false,
+    "code": "device_action_not_supported",
+    "message": "这台手机不支持该操作（例如 iPhone 不支持程序化旋转）。"
+  }
+}

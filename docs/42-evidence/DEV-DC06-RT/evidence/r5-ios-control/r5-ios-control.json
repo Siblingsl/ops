@@ -2,7 +2,7 @@
   "device": {
     "deviceKey": "d35364d09430d36c",
     "platform": "ios",
-    "name": "0000…10-000110340E6B801E",
+    "name": "0000…801E",
     "state": "device",
     "connection": "usb",
     "maskedId": "d353…d0",
@@ -52,7 +52,7 @@
       "clients": 1,
       "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
       "device": "iPho…7.0)",
-      "device_id": "0000…10-000110340E6B801E",
+      "device_id": "0000…801E",
       "error": null,
       "frames": 267,
       "height": 2532,

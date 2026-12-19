@@ -2,7 +2,7 @@
   "device": {
     "deviceKey": "d35364d09430d36c",
     "platform": "ios",
-    "name": "0000…10-000110340E6B801E",
+    "name": "0000…801E",
     "state": "device",
     "connection": "usb",
     "maskedId": "d353…d0",
@@ -10,7 +10,7 @@
   },
   "start": {
     "ok": true,
-    "sessionId": "0000…10-000110340E6B801E",
+    "sessionId": "0000…801E",
     "embedUrl": "http://127.0.0.1:64710/?embed=1",
     "wsUrl": "ws://127.0.0.1:64710/ws",
     "healthUrl": "http://127.0.0.1:64710/health",
@@ -30,7 +30,7 @@
       "clients": 1,
       "codec": "hvc1.1.C000…06.L0.00.B0.00.00.03",
       "device": "iPho…7.0)",
-      "device_id": "0000…10-000110340E6B801E",
+      "device_id": "0000…801E",
       "error": null,
       "frames": 16,
       "height": 2532,

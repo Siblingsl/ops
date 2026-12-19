@@ -11,7 +11,7 @@
   - **D-1**：`desktop/src/device-connector/loopback-origin.ts` `isDeviceConnectorLoopbackUrl` 仅放行回环主机（127.0.0.1/localhost/[::1]）带显式端口的 `/?embed=1`、`/embed.js`、`/health`、`/ws`；`desktop/src/main.ts` 两个导航钩子增加该豁免。
   - **D-2**：`desktop/src/device-connector/action-policy.ts` `unsupportedDeviceActionMessage`；`manager.sendInput` 对 iOS `rotate` 返回 `{ok:false, code:'device_action_not_supported'}` 且不调用输入发送器、记审计；`command-runner` 复用同一策略。
   - **D-3**：`desktop/src/device-connector/phonebeam-transport.ts` `normalizeDeviceState`（`device/usb→device`，`unauthorized/unpaired/offline` 保留，其余→`unknown`）。
-- 复测机器：Windows 11（NT 10.0.26200.0）、Node v22.23.2、Electron 可执行 246,588,416 字节；真机 OnePlus 6（ONEPLUS_A6000，Android 10，serial 脱敏 `6d70…ef`）+ iPhone（UDID 脱敏 `0000…10-000110340E6B801E`）。
+- 复测机器：Windows 11（NT 10.0.26200.0）、Node v22.23.2、Electron 可执行 246,588,416 字节；真机 OnePlus 6（ONEPLUS_A6000，Android 10，serial 脱敏 `6d70…ef`）+ iPhone（UDID 脱敏 `0000…801E`）。
 - 前置服务（未 kill/重启）：后端 API `http://127.0.0.1:8080`（`OPS_DEV=1`、`OPS_AGENT_WORKBENCH_FEATURES=device_connector`、`OPS_DESKTOP_PLATFORM_ENABLED=1`）；Vite `http://localhost:5173`（代理 `/api→8080`）；模拟模型 `http://127.0.0.1:8091`。
 
 ## 1. 本轮范围与不在范围
@@ -34,7 +34,7 @@
 | phonebeam 运行时 | 包 `desktop/node_modules/phonebeam` 0.1.2；真实 exe 2,931,200 字节；exe 自报 0.1.0（版本串不一致，见 O-1） | `evidence/env/env-baseline.json` |
 | 夹具开关 | `PHONEBEAM_EXE` 为空（未注入 mock）；harness 启动删除 `PHONEBEAM_EXE/PHONE_BRIDGE_EXE/ELECTRON_RUN_AS_NODE` | `evidence/env/env-baseline.json`、`dev/rt-common.cjs`、`dev/rt-electron.cjs` |
 | 物理 Android | OnePlus6，`ONEPLUS_A6000`，Android 10；adb serial 脱敏 `6d70…ef`，`state=device`，USB | `evidence/env/adb-devices.txt` |
-| 物理 iPhone | Windows PnP 三项 OK；AMDS 服务 Running；UDID 脱敏 `0000…10-000110340E6B801E` | `evidence/env/pnp-apple.json` |
+| 物理 iPhone | Windows PnP 三项 OK；AMDS 服务 Running；UDID 脱敏 `0000…801E` | `evidence/env/pnp-apple.json` |
 | 模型 Provider | 仅「本地模拟模型」（`http://127.0.0.1:8091/v1`），models `mock-writer/mock-fast/mock-embed`，`capabilities=[]`；无真实视觉模型密钥 | `evidence/env/model-providers.json` |
 | 能力快照 | `available=false`、`connected_devices=0`、`model_vision_ok=false`、`vision_required=true`、`reason=device_offline`；limits：动作截止 15s、预算 60 命令/600s、租约 1800s、观察 20s | `evidence/env/capabilities.json` |
 
