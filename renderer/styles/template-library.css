@@ -1,0 +1,130 @@
+/* B-07 / UB-07-4：创作模板库自有样式。仅使用既有 ops/mist token，不改动全局样式表。 */
+
+.tpl-library {
+  display: grid;
+  gap: 16px;
+}
+
+.tpl-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tpl-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
+  background: var(--mist-50, #f8fafc);
+  color: var(--mist-600, #475569);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tpl-tag-chip:hover {
+  background: var(--mist-100, #f1f5f9);
+}
+
+.tpl-tag-chip[data-active='true'] {
+  border-color: var(--ops-accent, #2563eb);
+  background: color-mix(in srgb, var(--ops-accent, #2563eb) 10%, transparent);
+  color: var(--ops-accent, #2563eb);
+}
+
+.tpl-card-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.tpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
+  border-radius: 14px;
+  background: var(--ops-surface, #fff);
+  padding: 16px;
+}
+
+.tpl-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tpl-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mist-900, #0f172a);
+}
+
+.tpl-card-meta {
+  font-size: 12px;
+  color: var(--mist-500, #64748b);
+  line-height: 1.5;
+}
+
+.tpl-structure {
+  font-size: 12.5px;
+  color: var(--mist-600, #475569);
+  line-height: 1.55;
+}
+
+.tpl-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.tpl-version-list {
+  display: grid;
+  gap: 8px;
+}
+
+.tpl-version-item {
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--mist-50, #f8fafc);
+}
+
+.tpl-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.tpl-impact-stat {
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--mist-50, #f8fafc);
+}
+
+.tpl-impact-stat b {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mist-900, #0f172a);
+  font-variant-numeric: tabular-nums;
+}
+
+.tpl-impact-stat span {
+  font-size: 11px;
+  color: var(--mist-500, #64748b);
+}
+
+.tpl-reason {
+  font-size: 12px;
+  color: var(--mist-500, #64748b);
+}

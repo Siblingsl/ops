@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/google/uuid"
@@ -30,6 +31,9 @@ type CreationTemplate struct {
 	SectionMin    int            `json:"section_min"`
 	SectionMax    int            `json:"section_max"`
 	Tone          string         `json:"tone"`
+	Tags          []string       `json:"tags"`
+	Meta          map[string]any `json:"meta"`
+	Revision      int            `json:"revision"`
 	UpdatedAt     string         `json:"updated_at,omitempty"`
 }
 
@@ -46,6 +50,24 @@ func templateSteps(headings ...string) []TemplateStep {
 		out = append(out, TemplateStep{Heading: h})
 	}
 	return out
+}
+
+// normalizeTemplateTags 去空白、去重并去掉空标签；meta 兜底为空对象。
+func normalizeTemplateTags(t *CreationTemplate) {
+	seen := map[string]bool{}
+	out := make([]string, 0, len(t.Tags))
+	for _, tag := range t.Tags {
+		tag = strings.TrimSpace(tag)
+		if tag == "" || seen[tag] {
+			continue
+		}
+		seen[tag] = true
+		out = append(out, tag)
+	}
+	t.Tags = out
+	if t.Meta == nil {
+		t.Meta = map[string]any{}
+	}
 }
 
 // builtinCreationTemplates 每类不超过 2 个（D-124），避免模板长成第二套封闭枚举。
@@ -90,17 +112,36 @@ func (s *Server) findCreationTemplate(ctx context.Context, id uuid.UUID) (*Creat
 		}
 	}
 	var t CreationTemplate
-	var raw []byte
-	var updated string
-	err := s.db.QueryRow(ctx, `SELECT id, platform, content_format, name, builtin, structure, prompt_addon, section_min, section_max, tone, to_char(updated_at,'YYYY-MM-DD"T"HH24:MI:SSOF')
-		FROM creation_template WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL`, id, ident(ctx).WorkspaceID).
-		Scan(&t.ID, &t.Platform, &t.ContentFormat, &t.Name, &t.Builtin, &raw, &t.PromptAddon, &t.SectionMin, &t.SectionMax, &t.Tone, &updated)
-	if err != nil {
+	if err := scanTemplateRow(s.db.QueryRow(ctx, `SELECT id, platform, content_format, name, builtin, structure, prompt_addon, section_min, section_max, tone, tags, meta, revision, to_char(updated_at,'YYYY-MM-DD"T"HH24:MI:SSOF')
+		FROM creation_template WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL`, id, ident(ctx).WorkspaceID), &t); err != nil {
 		return nil, validation("模板不存在或已删除")
 	}
-	_ = json.Unmarshal(raw, &t.Structure)
-	t.UpdatedAt = updated
 	return &t, nil
+}
+
+// scanTemplateRow 读取一行 creation_template 到结构体；列顺序与 SQL 必须保持一致。
+func scanTemplateRow(row pgx.Row, t *CreationTemplate) error {
+	var raw, metaRaw []byte
+	var updated string
+	if err := row.Scan(&t.ID, &t.Platform, &t.ContentFormat, &t.Name, &t.Builtin, &raw, &t.PromptAddon,
+		&t.SectionMin, &t.SectionMax, &t.Tone, &t.Tags, &metaRaw, &t.Revision, &updated); err != nil {
+		return err
+	}
+	_ = json.Unmarshal(raw, &t.Structure)
+	if len(metaRaw) > 0 {
+		_ = json.Unmarshal(metaRaw, &t.Meta)
+	}
+	if t.Tags == nil {
+		t.Tags = []string{}
+	}
+	if t.Meta == nil {
+		t.Meta = map[string]any{}
+	}
+	if t.Revision <= 0 {
+		t.Revision = 1
+	}
+	t.UpdatedAt = updated
+	return nil
 }
 
 // templateStableID gives builtin templates a deterministic uuid so they need no rows in the table.
@@ -116,10 +157,14 @@ func templateStableID(t CreationTemplate) uuid.UUID {
 func (s *Server) listCreationTemplates(w http.ResponseWriter, r *http.Request) error {
 	platform := strings.TrimSpace(r.URL.Query().Get("platform"))
 	format := strings.TrimSpace(r.URL.Query().Get("content_format"))
+	tag := strings.TrimSpace(r.URL.Query().Get("tag"))
 	// D-232：传 platform 按 templateMatchesPlatform 过滤（平台模板 ∪ legacy 通用同 key 模板）；
 	// 旧客户端不传 platform 时返回 legacy 三平台模板 + 通用模板，不返回新平台模板。
 	matches := func(t *CreationTemplate) bool {
 		if format != "" && t.ContentFormat != format {
+			return false
+		}
+		if tag != "" && !slices.Contains(t.Tags, tag) {
 			return false
 		}
 		if platform != "" {
@@ -135,7 +180,7 @@ func (s *Server) listCreationTemplates(w http.ResponseWriter, r *http.Request) e
 		t.ID = templateStableID(t)
 		out = append(out, t)
 	}
-	rows, err := s.db.Query(r.Context(), `SELECT id, platform, content_format, name, builtin, structure, prompt_addon, section_min, section_max, tone, to_char(updated_at,'YYYY-MM-DD"T"HH24:MI:SSOF')
+	rows, err := s.db.Query(r.Context(), `SELECT id, platform, content_format, name, builtin, structure, prompt_addon, section_min, section_max, tone, tags, meta, revision, to_char(updated_at,'YYYY-MM-DD"T"HH24:MI:SSOF')
 		FROM creation_template WHERE workspace_id=$1 AND deleted_at IS NULL AND ($2='' OR content_format=$2) ORDER BY created_at`, ident(r.Context()).WorkspaceID, format)
 	if err != nil {
 		return err
@@ -143,13 +188,9 @@ func (s *Server) listCreationTemplates(w http.ResponseWriter, r *http.Request) e
 	defer rows.Close()
 	for rows.Next() {
 		var t CreationTemplate
-		var raw []byte
-		var updated string
-		if err := rows.Scan(&t.ID, &t.Platform, &t.ContentFormat, &t.Name, &t.Builtin, &raw, &t.PromptAddon, &t.SectionMin, &t.SectionMax, &t.Tone, &updated); err != nil {
+		if err := scanTemplateRow(rows, &t); err != nil {
 			return err
 		}
-		_ = json.Unmarshal(raw, &t.Structure)
-		t.UpdatedAt = updated
 		if !matches(&t) {
 			continue
 		}
@@ -192,6 +233,18 @@ func validateCreationTemplate(t *CreationTemplate, allowLegacyEmptyPlatform bool
 	if runeLen(t.Tone) > 40 {
 		return validation("语气说明不能超过 40 字")
 	}
+	normalizeTemplateTags(t)
+	if len(t.Tags) > 8 {
+		return validation("标签最多 8 个")
+	}
+	for _, tag := range t.Tags {
+		if runeLen(tag) > 20 {
+			return validation("单个标签不能超过 20 字")
+		}
+	}
+	if t.Meta == nil {
+		t.Meta = map[string]any{}
+	}
 	if t.Platform == "" {
 		if !allowLegacyEmptyPlatform {
 			return validationFields("请选择模板所属平台", map[string]string{"platform": "请选择模板所属平台"})
@@ -211,6 +264,9 @@ func validateCreationTemplate(t *CreationTemplate, allowLegacyEmptyPlatform bool
 }
 
 func (s *Server) createCreationTemplate(w http.ResponseWriter, r *http.Request) error {
+	if err := s.requireEditor(r.Context()); err != nil {
+		return err
+	}
 	var in CreationTemplate
 	if err := decode(r, &in); err != nil {
 		return err
@@ -220,12 +276,15 @@ func (s *Server) createCreationTemplate(w http.ResponseWriter, r *http.Request) 
 		return err
 	}
 	raw, _ := json.Marshal(in.Structure)
+	metaRaw, _ := json.Marshal(in.Meta)
+	in.Revision = 1
 	var id uuid.UUID
-	if err := s.db.QueryRow(r.Context(), `INSERT INTO creation_template (workspace_id, platform, content_format, name, structure, prompt_addon, section_min, section_max, tone)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
-		ident(r.Context()).WorkspaceID, in.Platform, in.ContentFormat, in.Name, raw, strings.TrimSpace(in.PromptAddon), in.SectionMin, in.SectionMax, strings.TrimSpace(in.Tone)).Scan(&id); err != nil {
+	if err := s.db.QueryRow(r.Context(), `INSERT INTO creation_template (workspace_id, platform, content_format, name, structure, prompt_addon, section_min, section_max, tone, tags, meta, revision)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,1) RETURNING id`,
+		ident(r.Context()).WorkspaceID, in.Platform, in.ContentFormat, in.Name, raw, strings.TrimSpace(in.PromptAddon), in.SectionMin, in.SectionMax, strings.TrimSpace(in.Tone), in.Tags, metaRaw).Scan(&id); err != nil {
 		return err
 	}
+	s.saveTemplateVersion(r.Context(), id, ident(r.Context()).WorkspaceID, 1, in.snapshotJSON(), "创建模板")
 	s.audit(r.Context(), "creation_template_create", "creation_template", id.String(), "ok", map[string]any{"platform": in.Platform, "format": in.ContentFormat})
 	t, err := s.findCreationTemplate(r.Context(), id)
 	if err != nil {
@@ -235,6 +294,9 @@ func (s *Server) createCreationTemplate(w http.ResponseWriter, r *http.Request) 
 }
 
 func (s *Server) updateCreationTemplate(w http.ResponseWriter, r *http.Request) error {
+	if err := s.requireEditor(r.Context()); err != nil {
+		return err
+	}
 	id, err := pathID(r, "id")
 	if err != nil {
 		return err
@@ -252,8 +314,9 @@ func (s *Server) updateCreationTemplate(w http.ResponseWriter, r *http.Request) 
 	// D-232：PUT /creation-templates/{id} 支持绑定/更新平台；旧客户端不传 platform 时，
 	// 仅当原模板 platform='' 且仍为 legacy 通用模板才允许保持空，否则 422 platform。
 	var existingPlatform, existingFormat string
-	err = s.db.QueryRow(ctx, `SELECT platform, content_format FROM creation_template
-		WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL AND NOT builtin`, id, ident(ctx).WorkspaceID).Scan(&existingPlatform, &existingFormat)
+	var existingRevision int
+	err = s.db.QueryRow(ctx, `SELECT platform, content_format, revision FROM creation_template
+		WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL AND NOT builtin`, id, ident(ctx).WorkspaceID).Scan(&existingPlatform, &existingFormat, &existingRevision)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return errNotFound
@@ -272,15 +335,19 @@ func (s *Server) updateCreationTemplate(w http.ResponseWriter, r *http.Request) 
 		return err
 	}
 	raw, _ := json.Marshal(in.Structure)
-	tag, err := s.db.Exec(ctx, `UPDATE creation_template SET name=$3, structure=$4, prompt_addon=$5, section_min=$6, section_max=$7, tone=$8, platform=$9, updated_at=now()
+	metaRaw, _ := json.Marshal(in.Meta)
+	newRevision := existingRevision + 1
+	in.Revision = newRevision
+	tag, err := s.db.Exec(ctx, `UPDATE creation_template SET name=$3, structure=$4, prompt_addon=$5, section_min=$6, section_max=$7, tone=$8, platform=$9, tags=$10, meta=$11, revision=$12, updated_at=now()
 		WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL AND NOT builtin`,
-		id, ident(ctx).WorkspaceID, in.Name, raw, strings.TrimSpace(in.PromptAddon), in.SectionMin, in.SectionMax, strings.TrimSpace(in.Tone), in.Platform)
+		id, ident(ctx).WorkspaceID, in.Name, raw, strings.TrimSpace(in.PromptAddon), in.SectionMin, in.SectionMax, strings.TrimSpace(in.Tone), in.Platform, in.Tags, metaRaw, newRevision)
 	if err != nil {
 		return err
 	}
 	if tag.RowsAffected() == 0 {
 		return errNotFound
 	}
+	s.saveTemplateVersion(ctx, id, ident(ctx).WorkspaceID, newRevision, in.snapshotJSON(), "更新模板")
 	s.audit(ctx, "creation_template_update", "creation_template", id.String(), "ok", map[string]any{"platform": in.Platform})
 	t, err := s.findCreationTemplate(ctx, id)
 	if err != nil {
@@ -290,6 +357,9 @@ func (s *Server) updateCreationTemplate(w http.ResponseWriter, r *http.Request) 
 }
 
 func (s *Server) deleteCreationTemplate(w http.ResponseWriter, r *http.Request) error {
+	if err := s.requireEditor(r.Context()); err != nil {
+		return err
+	}
 	id, err := pathID(r, "id")
 	if err != nil {
 		return err
