@@ -1,0 +1,156 @@
+/* D-05：视频跨平台派生面板。自有样式，随 VideoDerivePanel.tsx 引入。 */
+
+.vd-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.vd-head h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.vd-head p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+  margin: 0;
+}
+
+.vd-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.vd-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vd-section-head h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.vd-targets,
+.vd-candidates,
+.vd-saved,
+.vd-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vd-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+}
+
+.vd-target.is-planned {
+  opacity: 0.75;
+}
+
+.vd-target-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.vd-script-input {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.vd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vd-beats li,
+.vd-candidate,
+.vd-saved-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.vd-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.vd-candidate-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--ops-muted);
+}
+
+.vd-candidate-title,
+.vd-beat-title {
+  font-weight: 500;
+}
+
+.vd-saved-item {
+  padding: 8px 0;
+}
+
+.vd-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vd-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.vd-review-table th,
+.vd-review-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ops-border);
+}
+
+.vd-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+  margin: 0;
+}
+
+.vd-muted {
+  color: var(--ops-muted);
+}

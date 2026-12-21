@@ -52,11 +52,15 @@ test('注册表查询函数行为符合共享层契约', () => {
   assert.equal(formatLabelOf('toutiao', 'bogus'), 'bogus')
   assert.equal(formatFamilyOf('xhs', 'image_note'), 'note')
   assert.equal(formatFamilyOf('xhs', 'bogus'), '')
-  assert.deepEqual(deriveTargets('wechat_mp', 'long_article'), [
+  // D-05：原派生目标必须仍在（不删弱原语义）；允许注册表追加跨平台/视频派生目标（含 planned 只读建议）。
+  const mpTargets = deriveTargets('wechat_mp', 'long_article')
+  for (const want of [
     { platform: 'xhs', format: 'image_note', label: '图文笔记' },
     { platform: 'toutiao', format: 'long_article', label: '文章' },
     { platform: 'toutiao', format: 'micro_post', label: '微头条' },
-  ])
+  ]) {
+    assert.ok(mpTargets.some((t) => t.platform === want.platform && t.format === want.format && t.label === want.label))
+  }
   assert.deepEqual(deriveTargets('wechat_mp', 'qa_article'), [])
   assert.equal(defaultFormat('xhs'), 'image_note')
   assert.equal(defaultFormat('bilibili'), '')

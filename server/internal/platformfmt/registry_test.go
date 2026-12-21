@@ -281,13 +281,18 @@ func TestDeriveTargets(t *testing.T) {
 		platform, format string
 		want             []string
 	}{
-		{"wechat_mp", "long_article", []string{"xhs:image_note", "toutiao:long_article", "toutiao:micro_post"}},
+		{"wechat_mp", "long_article", []string{"xhs:image_note", "toutiao:long_article", "toutiao:micro_post", "bilibili:long_video", "youtube:long_video", "wechat_channels:short_video", "youtube:short_video"}},
 		{"wechat_mp", "comic", []string{"xhs:comic"}},
-		{"xhs", "image_note", []string{"wechat_mp:long_article", "toutiao:long_article", "toutiao:micro_post"}},
+		{"xhs", "image_note", []string{"wechat_mp:long_article", "toutiao:long_article", "toutiao:micro_post", "wechat_channels:short_video"}},
 		{"xhs", "comic", []string{"wechat_mp:comic"}},
 		{"toutiao", "long_article", []string{"wechat_mp:long_article", "xhs:image_note"}},
 		{"wechat_mp", "qa_article", []string{}},
-		{"bilibili", "long_video", []string{}},
+		{"bilibili", "long_video", []string{"wechat_channels:short_video", "youtube:short_video", "wechat_mp:long_article", "xhs:image_note", "youtube:community_post", "toutiao:micro_post", "youtube:long_video"}},
+		{"bilibili", "short_video", []string{"youtube:community_post", "toutiao:micro_post"}},
+		{"bilibili", "column_article", []string{"youtube:long_video"}},
+		{"wechat_channels", "short_video", []string{"bilibili:dynamic_post", "youtube:community_post", "toutiao:micro_post", "xhs:image_note"}},
+		{"youtube", "long_video", []string{"wechat_mp:long_article", "xhs:image_note", "bilibili:column_article", "bilibili:dynamic_post", "toutiao:micro_post"}},
+		{"youtube", "short_video", []string{"bilibili:dynamic_post", "toutiao:micro_post"}},
 		{"unknown", "long_article", []string{}},
 	}
 	for _, c := range cases {

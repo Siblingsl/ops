@@ -64,7 +64,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "derive_targets": [
           "xhs:image_note",
           "toutiao:long_article",
-          "toutiao:micro_post"
+          "toutiao:micro_post",
+          "bilibili:long_video",
+          "youtube:long_video",
+          "wechat_channels:short_video",
+          "youtube:short_video"
         ],
         "ai_brief": "公众号长图文：围绕一个主题展开，开头给出核心信息与阅读价值，正文用小标题分 4–8 段，每段先结论后论据；适配公众号排版（标题、摘要、封面由作品字段单独维护）。",
         "status": "available",
@@ -368,7 +372,8 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "derive_targets": [
           "wechat_mp:long_article",
           "toutiao:long_article",
-          "toutiao:micro_post"
+          "toutiao:micro_post",
+          "wechat_channels:short_video"
         ],
         "ai_brief": "小红书图文笔记：多图 + 短文；标题抓人但不夸张，正文口语化、短句分行，开头给钩子、结尾给行动建议；可带话题标签，配图另行准备。",
         "status": "available",
@@ -853,7 +858,12 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
-        "derive_targets": [],
+        "derive_targets": [
+          "bilibili:dynamic_post",
+          "youtube:community_post",
+          "toutiao:micro_post",
+          "xhs:image_note"
+        ],
         "ai_brief": "视频号短视频：单点价值、节奏紧凑，前 2 秒给冲突或结论；短标题 6–16 字，竖屏 9:16。",
         "status": "planned",
         "version": "0"
@@ -1021,7 +1031,15 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "video:long_video",
-        "derive_targets": [],
+        "derive_targets": [
+          "wechat_channels:short_video",
+          "youtube:short_video",
+          "wechat_mp:long_article",
+          "xhs:image_note",
+          "youtube:community_post",
+          "toutiao:micro_post",
+          "youtube:long_video"
+        ],
         "ai_brief": "B站正片视频：围绕主题做完整叙事，开头交代看点，分段递进，结尾给总结或下期钩子；需分区、标签与自制/转载信息。",
         "status": "planned",
         "version": "0"
@@ -1056,7 +1074,10 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
-        "derive_targets": [],
+        "derive_targets": [
+          "youtube:community_post",
+          "toutiao:micro_post"
+        ],
         "ai_brief": "B站短视频：单点、快节奏，竖屏优先；标题与封面需明确卖点。",
         "status": "planned",
         "version": "0"
@@ -1122,7 +1143,9 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "article:column_article",
-        "derive_targets": [],
+        "derive_targets": [
+          "youtube:long_video"
+        ],
         "ai_brief": "B站专栏：结构清晰的长文，标题与摘要明确，正文用小标题分段，适配专栏编辑器与封面字段。",
         "status": "planned",
         "version": "0"
@@ -1257,7 +1280,13 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "video:long_video",
-        "derive_targets": [],
+        "derive_targets": [
+          "wechat_mp:long_article",
+          "xhs:image_note",
+          "bilibili:column_article",
+          "bilibili:dynamic_post",
+          "toutiao:micro_post"
+        ],
         "ai_brief": "YouTube 长视频：开头 30 秒说明收益与结构，章节清晰，适合加 Chapters 与字幕；标题与缩略图单独准备。",
         "status": "planned",
         "version": "0"
@@ -1293,7 +1322,10 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
-        "derive_targets": [],
+        "derive_targets": [
+          "bilibili:dynamic_post",
+          "toutiao:micro_post"
+        ],
         "ai_brief": "YouTube Shorts：≤180 秒、竖屏或方形，单点价值，前 2 秒抓注意力。",
         "status": "planned",
         "version": "0"

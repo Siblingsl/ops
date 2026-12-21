@@ -66,16 +66,14 @@ func TestToutiaoDerivationMatrixIsExplicitAndRequiresSelectedTargetShape(t *test
 				}
 				continue
 			}
-			if len(got) != len(want) {
-				t.Fatalf("DeriveTargets(%s) = %v, want %v", key, got, want)
-			}
+			// D-05：原 8 条规则的目标必须仍在（不删弱原语义）；允许注册表追加跨平台/视频派生目标（含 planned 只读建议）。
 			seen := map[string]bool{}
 			for _, target := range got {
 				seen[target] = true
 			}
 			for _, target := range want {
 				if !seen[target] {
-					t.Fatalf("DeriveTargets(%s) = %v, missing %s", key, got, target)
+					t.Fatalf("DeriveTargets(%s) = %v, missing original target %s", key, got, target)
 				}
 			}
 		}

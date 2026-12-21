@@ -52,6 +52,7 @@ var f04NewTables = []string{
 	"agent_routine_task",
 	"agent_routine_task_run",
 	"account_ecosystem_link",
+	"work_video_slice",
 }
 
 func f04TableExists(t *testing.T, db *sql.DB, table string) bool {
@@ -609,6 +610,30 @@ func TestF04PerMigrationGuardMatrix(t *testing.T) {
 			downErr: "still has rows",
 			tables:  []string{"account_ecosystem_link"},
 		},
+		{
+			version: 157,
+			label:   "00157_video_slice_list",
+			setup: func(t *testing.T, db *sql.DB) {
+				legacy := seedLegacyPlatformData(t, db)
+				workID := legacy.workIDs[0]
+				var wsID string
+				if err := db.QueryRow(`SELECT workspace_id FROM platform_account WHERE id=$1`, legacy.accountIDs[0]).Scan(&wsID); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`INSERT INTO work_video_slice
+					(workspace_id, work_id, position, start_sec, end_sec, title, hook_text, subtitle_suggestion)
+					VALUES ($1,$2,1,0,12,'开场切片','前 3 秒抛痛点','00:00 开场钩子文案')`, wsID, workID); err != nil {
+					t.Fatal(err)
+				}
+			},
+			cleanup: func(t *testing.T, db *sql.DB) {
+				if _, err := db.Exec(`DELETE FROM work_video_slice`); err != nil {
+					t.Fatal(err)
+				}
+			},
+			downErr: "拒绝回退",
+			tables:  []string{"work_video_slice"},
+		},
 	}
 
 	for _, sp := range specs {
@@ -723,6 +748,12 @@ func TestF04ConstraintsDrill(t *testing.T) {
 		{"155 interval_minutes < 15 拒绝", `INSERT INTO agent_routine_task
 			(workspace_id, owner_user_id, name, instruction, interval_minutes)
 			VALUES ($1,$2,'间隔过短','只读',10)`, []any{wsID, ownerID}},
+		{"157 slice end<=start 拒绝", `INSERT INTO work_video_slice
+			(workspace_id, work_id, position, start_sec, end_sec)
+			VALUES ($1,$2,1,10,10)`, []any{wsID, workID}},
+		{"157 slice start<0 拒绝", `INSERT INTO work_video_slice
+			(workspace_id, work_id, position, start_sec, end_sec)
+			VALUES ($1,$2,1,-1,10)`, []any{wsID, workID}},
 	}
 
 	rejected := 0
@@ -747,6 +778,9 @@ func TestF04ConstraintsDrill(t *testing.T) {
 		{"148 beat position 重复拒绝", `INSERT INTO work_video_beat
 			(workspace_id, work_id, position, beat_type, chapter_title, origin)
 			VALUES ($1,$2,1,'context','重复位置','human')`, []any{wsID, workID}},
+		{"157 slice position 重复拒绝", `INSERT INTO work_video_slice
+			(workspace_id, work_id, position, start_sec, end_sec)
+			VALUES ($1,$2,1,0,10)`, []any{wsID, workID}},
 	}
 	for _, c := range uniqueChecks {
 		if _, err := db.Exec(c.sql, c.args...); err != nil {
