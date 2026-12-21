@@ -1,0 +1,50 @@
+{
+  "key": "xhs-02",
+  "evaluated_at": "2026-12-21T06:43:54.067Z",
+  "model": "unknown（未配置真实模型网关，结果不可作为真实模型效果）",
+  "source": "archive_baseline",
+  "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-02.md",
+  "checks": {
+    "chars": 372,
+    "sections": 3,
+    "placeholder_hits": 0,
+    "flavor_hits": 0,
+    "flavor_words": [],
+    "uncovered_points": [
+      "先说结论"
+    ],
+    "shallow_points": [],
+    "h1_leak": false,
+    "outline_skeleton": false,
+    "skeleton_reasons": [],
+    "missing_persona_keywords": [
+      "我"
+    ]
+  },
+  "scores": {
+    "structure": 4,
+    "ai_flavor": 5,
+    "persona": 4,
+    "fact_restraint": 5,
+    "edit_ratio": 3,
+    "total": 21
+  },
+  "pass": false,
+  "baseline": {
+    "structure": 4,
+    "ai_flavor": 4,
+    "persona": 4,
+    "fact_restraint": 5,
+    "edit_ratio": 5,
+    "total": 22,
+    "edit_ratio_estimate": "0%",
+    "pass": true,
+    "placeholder_hits": 0,
+    "outline_skeleton": false,
+    "h1_in_body": false,
+    "uncovered_points": []
+  },
+  "notes": [
+    "人工修改率为规则代理估计，口径见 docs/42-evidence/RC-08/regression/README.md；不替代第三方盲签。"
+  ]
+}

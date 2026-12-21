@@ -1,0 +1,49 @@
+{
+  "key": "xhs-06",
+  "evaluated_at": "2026-12-21T06:43:54.491Z",
+  "model": "unknown（未配置真实模型网关，结果不可作为真实模型效果）",
+  "source": "archive_baseline",
+  "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-06.md",
+  "checks": {
+    "chars": 281,
+    "sections": 5,
+    "placeholder_hits": 0,
+    "flavor_hits": 0,
+    "flavor_words": [],
+    "uncovered_points": [],
+    "shallow_points": [],
+    "h1_leak": true,
+    "outline_skeleton": true,
+    "skeleton_reasons": [
+      "一级标题（# 开头）被写进正文",
+      "连续否定短句复读（不展开／不补逻辑／不写一类）"
+    ],
+    "missing_persona_keywords": []
+  },
+  "scores": {
+    "structure": 2,
+    "ai_flavor": 4,
+    "persona": 5,
+    "fact_restraint": 5,
+    "edit_ratio": 5,
+    "total": 21
+  },
+  "pass": false,
+  "baseline": {
+    "structure": 2,
+    "ai_flavor": 2,
+    "persona": 3,
+    "fact_restraint": 5,
+    "edit_ratio": 1,
+    "total": 13,
+    "edit_ratio_estimate": ">=60%",
+    "pass": false,
+    "placeholder_hits": 0,
+    "outline_skeleton": true,
+    "h1_in_body": true,
+    "uncovered_points": []
+  },
+  "notes": [
+    "人工修改率为规则代理估计，口径见 docs/42-evidence/RC-08/regression/README.md；不替代第三方盲签。"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-21T06:50:11.114Z",
+  "model": "unknown",
+  "cases_total": 10,
+  "evaluated": 10,
+  "baseline_pass_count": 6,
+  "rule_pass_count": 3,
+  "skeleton_count": 1,
+  "median_rule_total": 21,
+  "scoring_note": "baseline_* 为归档人工盲评（冻结口径）；rule_* 为本脚本规则代理复算，只作信号提示，不替代人工/真实模型评审，不作为 ≥8/10 达标依据。",
+  "threshold": {
+    "edit_ratio": "≤20%",
+    "skeleton": 0,
+    "target_pass": "≥8/10"
+  },
+  "per_case": [
+    {
+      "key": "wc-01",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 21,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "wc-02",
+      "baseline_total": 23,
+      "baseline_pass": true,
+      "rule_total": 21,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "wc-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 23,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "wc-04",
+      "baseline_total": 14,
+      "baseline_pass": false,
+      "rule_total": 18,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "wc-05",
+      "baseline_total": 17,
+      "baseline_pass": false,
+      "rule_total": 22,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "xhs-02",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 21,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "xhs-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 23,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "xhs-04",
+      "baseline_total": 20,
+      "baseline_pass": true,
+      "rule_total": 20,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "xhs-05",
+      "baseline_total": 15,
+      "baseline_pass": false,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "archive_baseline"
+    },
+    {
+      "key": "xhs-06",
+      "baseline_total": 13,
+      "baseline_pass": false,
+      "rule_total": 21,
+      "rule_pass": false,
+      "skeleton": true,
+      "source": "archive_baseline"
+    }
+  ],
+  "blocked": {
+    "status": "blocked_no_gateway",
+    "reason": "本批未接入真实模型网关，output 中仅归档基线的规则复算；未生成新稿件，不得把基线分数当作修复后效果。",
+    "steps": [
+      "启动隔离库与后端（见 docs/46 §2 与 AGENTS.md 本地开发段）。",
+      "在产品供应商配置中持有真实模型网关密钥（密钥不入库、不写日志）。",
+      "逐篇运行写作链路生成稿件，再用 `node scripts/regression-eval.mjs --case <key> --markdown <稿件路径>` 评分。",
+      "同口径复跑 3 次取中位数，全部结果落 output/ 后再生成 summary。"
+    ]
+  }
+}

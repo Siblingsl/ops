@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "task": "B-15 / UB-15-1 写作质量回归集（VERIFY-04 5+5 盲测 10 篇固定样本）",
+  "frozen": {
+    "do_not_swap_samples": true,
+    "do_not_lower_threshold": true,
+    "target": "≥8/10 篇修改率 ≤20%，且 0 篇提纲式骨架；模型波动时同口径复跑 3 次取中位数并全部记录",
+    "five_dimensions": ["结构合理性", "去 AI 味", "人设一致", "事实/数据克制", "人工修改率"],
+    "scope_note": "夹具只保存脱敏输入与基线自评；不含真实密钥、token、作品 ID、个人数据。评测脚本仅单篇生成/评分，不批量、不自动发布。"
+  },
+  "baseline_source": "docs/42-evidence/RC-08/writing-real/blind-review-5x5.md（2026-11-26，开发侧结构化自评，非第三方盲签）",
+  "cases": [
+    {
+      "key": "wc-01",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "topic": "读书会运营",
+      "viewpoint": "把读书会从“打卡”变回“聊天”：我们试了三个月。",
+      "mode": "structured_4_sections",
+      "expected_sections": 4,
+      "required_points": [
+        {"key": "打卡感从哪里来", "aliases": ["打卡感", "打卡"]},
+        {"key": "把提问换一个方向", "aliases": ["提问", "换方向"]},
+        {"key": "让“没读懂”被说出来", "aliases": ["没读懂", "说出来"]}
+      ],
+      "persona": {"note": "务实、先给结论、少形容词的职场账号", "keywords": ["结论", "读者"]},
+      "baseline": {"structure": 5, "ai_flavor": 4, "persona": 4, "fact_restraint": 4, "edit_ratio": 5, "total": 22, "edit_ratio_estimate": "2.2%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/wc-01.md"
+    },
+    {
+      "key": "wc-02",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "topic": "阅读方法",
+      "viewpoint": "一周只读二十页，为什么反而记得住。",
+      "mode": "structured_4_sections",
+      "expected_sections": 4,
+      "required_points": [
+        {"key": "从标题里的反问说起", "aliases": ["反问", "标题"]},
+        {"key": "翻过不等于读过", "aliases": ["翻过", "读过"]},
+        {"key": "二十页给复述留出位置", "aliases": ["二十页", "复述"]},
+        {"key": "联想不是跑题", "aliases": ["联想", "跑题"]}
+      ],
+      "persona": {"note": "务实、先给结论、少形容词的职场账号", "keywords": ["结论", "读者"]},
+      "baseline": {"structure": 5, "ai_flavor": 4, "persona": 4, "fact_restraint": 5, "edit_ratio": 5, "total": 23, "edit_ratio_estimate": "0%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/wc-02.md"
+    },
+    {
+      "key": "wc-03",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "topic": "线下活动筹备",
+      "viewpoint": "在青岛办一场海边读书会，需要准备什么。",
+      "mode": "structured_4_sections",
+      "expected_sections": 4,
+      "required_points": [
+        {"key": "先别急着选海景", "aliases": ["海景", "别急"]},
+        {"key": "场地：能围坐，也能挡一点风", "aliases": ["场地", "围坐", "挡风"]},
+        {"key": "人数与座位：让沉默的人不容易被漏掉", "aliases": ["人数", "座位"]},
+        {"key": "文本：选一段能带进现场的短段落", "aliases": ["文本", "短段落"]}
+      ],
+      "persona": {"note": "务实、先给结论、少形容词的职场账号", "keywords": ["结论", "读者"]},
+      "baseline": {"structure": 5, "ai_flavor": 4, "persona": 4, "fact_restraint": 4, "edit_ratio": 5, "total": 22, "edit_ratio_estimate": "0%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/wc-03.md"
+    },
+    {
+      "key": "xhs-02",
+      "platform": "xhs",
+      "content_format": "image_note",
+      "topic": "阅读习惯",
+      "viewpoint": "打工人重启阅读：每天 10 页的笨办法。",
+      "mode": "structured_3_sections",
+      "expected_sections": 3,
+      "required_points": [
+        {"key": "先说结论", "aliases": ["结论"]},
+        {"key": "目标只设 10 页", "aliases": ["10 页", "十页", "目标"]},
+        {"key": "把书塞进日常动作", "aliases": ["日常动作", "塞进"]}
+      ],
+      "persona": {"note": "第一人称、价格导向、口语化的小红书账号", "keywords": ["我", "日常"]},
+      "baseline": {"structure": 4, "ai_flavor": 4, "persona": 4, "fact_restraint": 5, "edit_ratio": 5, "total": 22, "edit_ratio_estimate": "0%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-02.md"
+    },
+    {
+      "key": "xhs-03",
+      "platform": "xhs",
+      "content_format": "image_note",
+      "topic": "活动清单",
+      "viewpoint": "海边读书会清单｜不晒不累，坐一下午。",
+      "mode": "structured_3_sections",
+      "expected_sections": 3,
+      "required_points": [
+        {"key": "先给结论：别先忙布置", "aliases": ["布置", "结论"]},
+        {"key": "到场先看晒不晒", "aliases": ["晒", "阴凉"]},
+        {"key": "坐垫先铺，再拿书", "aliases": ["坐垫", "铺"]}
+      ],
+      "persona": {"note": "第一人称、价格导向、口语化的小红书账号", "keywords": ["我", "日常"]},
+      "baseline": {"structure": 4, "ai_flavor": 4, "persona": 4, "fact_restraint": 5, "edit_ratio": 5, "total": 22, "edit_ratio_estimate": "0%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-03.md"
+    },
+    {
+      "key": "xhs-04",
+      "platform": "xhs",
+      "content_format": "image_note",
+      "topic": "城市空间选择",
+      "viewpoint": "在青岛找读书角落，我只看这三件事。",
+      "mode": "structured_3_sections",
+      "expected_sections": 3,
+      "required_points": [
+        {"key": "先给结论", "aliases": ["结论"]},
+        {"key": "不赶人", "aliases": ["赶人", "安静"]},
+        {"key": "能背风，也避开反光", "aliases": ["背风", "挡风", "反光", "光线"]}
+      ],
+      "persona": {"note": "第一人称、价格导向、口语化的小红书账号", "keywords": ["我", "日常"]},
+      "baseline": {"structure": 4, "ai_flavor": 4, "persona": 4, "fact_restraint": 4, "edit_ratio": 4, "total": 20, "edit_ratio_estimate": "19.4%", "pass": true, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-04.md"
+    },
+    {
+      "key": "wc-04",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "topic": "团队管理 / 周报",
+      "viewpoint": "周报写满三页却没人看，不是大家不认真，而是模板逼着人汇报过程而不是暴露卡点；把模板改成决策单才能让周报重新有用。",
+      "mode": "structured_4_sections",
+      "expected_sections": 4,
+      "required_points": [
+        {"key": "栏目一：本周完成 → 结论与状态", "aliases": ["本周完成", "结论与状态", "栏目一"]},
+        {"key": "栏目二：下周计划", "aliases": ["下周计划", "栏目二"]},
+        {"key": "栏目三：个人心得", "aliases": ["个人心得", "栏目三"]},
+        {"key": "栏目四：风险与待拍板", "aliases": ["风险", "卡点", "待拍板", "栏目四"]}
+      ],
+      "persona": {"note": "务实、先给结论、少形容词的职场账号", "keywords": ["结论", "读者"]},
+      "baseline": {"structure": 2, "ai_flavor": 3, "persona": 4, "fact_restraint": 4, "edit_ratio": 1, "total": 14, "edit_ratio_estimate": ">=50%", "pass": false, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": ["栏目二：下周计划", "栏目三：个人心得", "栏目四：风险与待拍板"]},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/wc-04.md",
+      "rework_fix": "UB-15-2/1 标题多栏完整性自检：标题列举几项，大纲与正文逐项交代；返回前自检缺栏，缺栏先补全再返回，不足则列出缺失栏提示重生成。"
+    },
+    {
+      "key": "wc-05",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "topic": "跨平台内容运营",
+      "viewpoint": "公众号靠逻辑推进留住人，小红书靠第一屏结论和具体动作留住人；一鱼两吃应该复用底层观点和素材，而不是复制同一套行文结构。",
+      "mode": "structured_4_sections",
+      "expected_sections": 4,
+      "required_points": [
+        {"key": "公众号版：按判断推进", "aliases": ["公众号", "判断推进"]},
+        {"key": "小红书版：结论与动作前置", "aliases": ["小红书", "首屏", "动作前置"]}
+      ],
+      "persona": {"note": "务实、先给结论、少形容词的职场账号", "keywords": ["结论", "读者"]},
+      "baseline": {"structure": 3, "ai_flavor": 4, "persona": 4, "fact_restraint": 3, "edit_ratio": 3, "total": 17, "edit_ratio_estimate": "约25%", "pass": false, "placeholder_hits": 1, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": ["小红书版：结论与动作前置"]},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/wc-05.md",
+      "rework_fix": "UB-15-2/2 跨平台要点覆盖：标题含两端时，正文必须分别交代每个平台的结构与动作；禁止一端详写、另一端一句带过；流程提示语不得泄漏进正文。"
+    },
+    {
+      "key": "xhs-05",
+      "platform": "xhs",
+      "content_format": "image_note",
+      "topic": "租房桌面改造",
+      "viewpoint": "租房书桌想好用，别买一堆装饰摆件；300 块预算全花在台灯光源、桌面理线和增高支架这三处，搬家还能全部带走。",
+      "mode": "structured_3_sections",
+      "expected_sections": 3,
+      "required_points": [
+        {"key": "台灯光源", "aliases": ["台灯", "光源", "补光"]},
+        {"key": "桌面理线", "aliases": ["理线", "走线", "线缆"]},
+        {"key": "增高支架", "aliases": ["增高", "支架", "增高架"]}
+      ],
+      "persona": {"note": "第一人称、价格导向、口语化的小红书账号", "keywords": ["我", "价格"]},
+      "baseline": {"structure": 2, "ai_flavor": 3, "persona": 4, "fact_restraint": 4, "edit_ratio": 2, "total": 15, "edit_ratio_estimate": "约40%", "pass": false, "placeholder_hits": 0, "outline_skeleton": false, "h1_in_body": false, "uncovered_points": ["桌面理线", "增高支架"]},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-05.md",
+      "rework_fix": "UB-15-2/3 多要点详略分配：每个要点至少 1 句展开或一个动作/例证位（可附价格区间）；不得只详写一点、其余仅点名；无素材依据的具体数据不补写。"
+    },
+    {
+      "key": "xhs-06",
+      "platform": "xhs",
+      "content_format": "image_note",
+      "topic": "通勤选题方法",
+      "viewpoint": "每天通勤 40 分钟，按“听到的原话、遇到的卡点、顺手拍的细节”三个抽屉随手记，周末挑最痛的一条写。",
+      "mode": "quick（OPT-U02 organize-notes → apply）",
+      "expected_sections": 5,
+      "required_points": [
+        {"key": "抽屉：听到的原话", "aliases": ["原话", "听到"]},
+        {"key": "抽屉：遇到的卡点", "aliases": ["卡点", "卡住"]},
+        {"key": "抽屉：顺手拍的细节", "aliases": ["细节", "拍"]},
+        {"key": "周末怎么用", "aliases": ["周末", "挑选"]}
+      ],
+      "persona": {"note": "第一人称、通勤场景、口语化的小红书账号", "keywords": ["我", "通勤"]},
+      "baseline": {"structure": 2, "ai_flavor": 2, "persona": 3, "fact_restraint": 5, "edit_ratio": 1, "total": 13, "edit_ratio_estimate": ">=60%", "pass": false, "placeholder_hits": 0, "outline_skeleton": true, "h1_in_body": true, "uncovered_points": []},
+      "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-06.md",
+      "rework_fix": "UB-15-2/4 快写成文：禁止输出 Markdown 一级标题（# 开头）与提纲式骨架；每个要点用完整句子展开，开头有场景或结论、结尾有收束；不连续使用否定短句。"
+    }
+  ]
+}
