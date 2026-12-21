@@ -1,0 +1,35 @@
+/* B-10 / UB-10：受限例行任务面板样式（与 Tailwind 工具类互补，仅做局部结构兜底）。 */
+
+.agent-routines-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.agent-routines-panel__notice {
+  border: 1px solid var(--mist-200, #e2e8f0);
+  border-radius: 0.75rem;
+  background: var(--mist-50, #f8fafc);
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--mist-600, #475569);
+}
+
+.agent-routines-panel__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid var(--mist-200, #e2e8f0);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+
+.agent-routines-panel__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--mist-200, #e2e8f0);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
