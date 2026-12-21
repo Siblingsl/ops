@@ -50,6 +50,7 @@ type Outcome struct {
 	RobotsAllow bool
 	Error       string
 	Paused      bool
+	BodyMissing int `json:"body_missing,omitempty"`
 }
 
 // Store makes budgets and source claims shared across workers and restarts.

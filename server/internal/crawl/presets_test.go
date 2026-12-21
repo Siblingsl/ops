@@ -9,7 +9,7 @@ import (
 
 func TestOPTA04PresetSourcesArePublicAndClientFree(t *testing.T) {
 	list := PresetRSSSources()
-	if len(list) != 5 {
+	if len(list) != 14 {
 		t.Fatalf("preset count = %d", len(list))
 	}
 	seen := map[string]bool{}
@@ -51,6 +51,15 @@ func TestOPTA04PresetSourceKeysAreStable(t *testing.T) {
 		"preset:rss:ifanr":      "https://www.ifanr.com/feed",
 		"preset:rss:ruanyifeng": "https://www.ruanyifeng.com/blog/atom.xml",
 		"preset:rss:huxiu":      "https://www.huxiu.com/rss/0.xml",
+		"preset:rss:solidot":    "https://www.solidot.org/index.rss",
+		"preset:rss:v2ex":       "https://www.v2ex.com/index.xml",
+		"preset:rss:woshipm":    "https://www.woshipm.com/feed/",
+		"preset:rss:hn":         "https://news.ycombinator.com/rss",
+		"preset:rss:techcrunch": "https://techcrunch.com/feed/",
+		"preset:rss:verge":      "https://www.theverge.com/rss/index.xml",
+		"preset:rss:mittr":      "https://www.technologyreview.com/feed/",
+		"preset:rss:forbes":     "https://www.forbes.com/business/feed/",
+		"preset:rss:bbc":        "https://feeds.bbci.co.uk/news/rss.xml",
 	}
 	got := map[string]string{}
 	for _, p := range PresetRSSSources() {
