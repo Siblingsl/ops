@@ -23,10 +23,13 @@ const header = `// AUTO-GENERATED FROM server/internal/platformfmt/registry.go â
 const types = `
 export type PlatformStatus = 'available' | 'planned' | 'hidden'
 export type FormatFamily = 'article' | 'note' | 'card' | 'comic' | 'script' | 'video' | 'dynamic' | 'audio'
+export type DirectSubmitPolicy = 'forbidden' | 'private_draft_only' | 'explicit_once'
 export interface PlatformCaps { publish: boolean; draft_write: boolean; collect: boolean; metrics: boolean; auto_collect: boolean; video: boolean }
-export interface MediaDef { video_required: boolean; video_min_seconds: number; video_max_seconds: number; aspect_ratios: string[]; cover_ratios: string[]; image_min: number; image_max: number; short_title_min: number; short_title_max: number }
+export interface ChannelSpec { channel: string; supported: boolean; requires: string[]; why: string; default_on: boolean; adapter_version: string }
+export interface MetricFieldDef { key: string; label: string; unit: string; family: string }
+export interface MediaDef { video_required: boolean; video_min_seconds: number; video_max_seconds: number; aspect_ratios: string[]; cover_ratios: string[]; image_min: number; image_max: number; short_title_min: number; short_title_max: number; media_mode: string; subtitle_supported: boolean; chapters_required: boolean; dual_cover_required: boolean }
 export interface FormatDef { key: string; label: string; family: FormatFamily; workflow: string; editor: string; publish_channel: string; checks: string[]; templates: boolean; import: boolean; media: MediaDef; metrics_bucket: string; derive_targets: string[]; ai_brief: string; status: PlatformStatus; version: string }
-export interface PlatformDescriptor { key: string; label: string; short_label: string; tone: string; status: PlatformStatus; order: number; default_format: string; primary: boolean; experimental: boolean; login_mode: string; capabilities: PlatformCaps; formats: FormatDef[]; version: string }
+export interface PlatformDescriptor { key: string; label: string; short_label: string; tone: string; status: PlatformStatus; order: number; default_format: string; primary: boolean; experimental: boolean; login_mode: string; capabilities: PlatformCaps; formats: FormatDef[]; rule_pack_key: string; direct_submit_policy: DirectSubmitPolicy; external_key_prefix: string; supports_benchmark: boolean; supports_comment_inbox: boolean; channels: ChannelSpec[]; metrics_schema: MetricFieldDef[]; version: string }
 `
 
 const data = `\nexport const PLATFORM_REGISTRY: PlatformDescriptor[] = ${JSON.stringify(registry, null, 2)}\n`

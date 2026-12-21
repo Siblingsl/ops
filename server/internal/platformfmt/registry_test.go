@@ -38,6 +38,18 @@ var allowedTones = map[string]bool{
 	"confirm": true,
 }
 
+var allowedPolicies = map[string]bool{
+	"forbidden":           true,
+	"private_draft_only":  true,
+	"explicit_once":       true,
+}
+
+var allowedChannels = map[string]bool{
+	"api":     true,
+	"desktop": true,
+	"manual":  true,
+}
+
 func TestRegistryGolden(t *testing.T) {
 	want, err := os.ReadFile("testdata/registry.golden.json")
 	if err != nil {
@@ -88,6 +100,33 @@ func TestRegistryInvariants(t *testing.T) {
 		if p.Status == StatusPlanned {
 			if _, ok := Def(p.Key, p.DefaultFormat); !ok {
 				t.Fatalf("planned 平台 %s 的 DefaultFormat=%q 必须存在于自身形态中", p.Key, p.DefaultFormat)
+			}
+		}
+		if p.RulePackKey == "" || p.ExternalKeyPrefix == "" {
+			t.Fatalf("平台 %s 缺少 RulePackKey/ExternalKeyPrefix", p.Key)
+		}
+		if !allowedPolicies[p.DirectSubmitPolicy] {
+			t.Fatalf("平台 %s 的 DirectSubmitPolicy=%q 非法", p.Key, p.DirectSubmitPolicy)
+		}
+		if len(p.Channels) != len(allowedChannels) {
+			t.Fatalf("平台 %s 的 Channels 必须覆盖 api/desktop/manual 三行", p.Key)
+		}
+		seenChannel := map[string]bool{}
+		for _, ch := range p.Channels {
+			if !allowedChannels[ch.Channel] || seenChannel[ch.Channel] {
+				t.Fatalf("平台 %s 通道 %q 非法或重复", p.Key, ch.Channel)
+			}
+			if ch.Requires == nil {
+				t.Fatalf("平台 %s 通道 %s 的 Requires 不得为 nil", p.Key, ch.Channel)
+			}
+			seenChannel[ch.Channel] = true
+		}
+		if len(p.MetricsSchema) == 0 {
+			t.Fatalf("平台 %s 的 MetricsSchema 不得为空", p.Key)
+		}
+		for _, mf := range p.MetricsSchema {
+			if mf.Key == "" || mf.Unit == "" || mf.Family == "" {
+				t.Fatalf("平台 %s 指标字段 schema 缺必填项：%+v", p.Key, mf)
 			}
 		}
 

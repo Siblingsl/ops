@@ -67,32 +67,62 @@ type PlatformCaps struct {
 	Video       bool `json:"video"`        // 支持视频形态
 }
 
+// ChannelSpec 是某平台在某发布通道（api/desktop/manual）上的声明式能力（C-04 UC-04-2）。
+// 通道维度与 FormatDef.PublishChannel（写入目标）是不同概念，不得混用。
+type ChannelSpec struct {
+	Channel        string   `json:"channel"` // api | desktop | manual
+	Supported      bool     `json:"supported"`
+	Requires       []string `json:"requires"`
+	Why            string   `json:"why"`
+	DefaultOn      bool     `json:"default_on"`
+	AdapterVersion string   `json:"adapter_version"`
+}
+
+// MetricFieldDef 是平台指标字段 schema（C-04 UC-04-2）：标准漏斗字段 + 单位 + 漏斗层级。
+type MetricFieldDef struct {
+	Key    string `json:"key"`
+	Label  string `json:"label"`
+	Unit   string `json:"unit"`   // times | users | seconds | bp | count
+	Family string `json:"family"` // L1_impressions | L2_reads | L4_interactions | L5_conversion
+}
+
 type PlatformDescriptor struct {
-	Key           string       `json:"key"`
-	Label         string       `json:"label"`
-	ShortLabel    string       `json:"short_label"` // PlatformMark 单字
-	Tone          string       `json:"tone"`        // success | danger | ink | accent | confirm（映射现有语义 Token）
-	Status        Status       `json:"status"`
-	Order         int          `json:"order"`
-	DefaultFormat string       `json:"default_format"`
-	Primary       bool         `json:"primary"`      // 新建账号默认露出
-	Experimental  bool         `json:"experimental"` // 收进「更多实验平台」
-	LoginMode     string       `json:"login_mode"`   // oauth_wechat | browser_session | pack_only | oauth_video
-	Capabilities  PlatformCaps `json:"capabilities"`
-	Formats       []FormatDef  `json:"formats"`
-	Version       string       `json:"version"`
+	Key           string          `json:"key"`
+	Label         string          `json:"label"`
+	ShortLabel    string          `json:"short_label"` // PlatformMark 单字
+	Tone          string          `json:"tone"`        // success | danger | ink | accent | confirm（映射现有语义 Token）
+	Status        Status          `json:"status"`
+	Order         int             `json:"order"`
+	DefaultFormat string          `json:"default_format"`
+	Primary       bool            `json:"primary"`      // 新建账号默认露出
+	Experimental  bool            `json:"experimental"` // 收进「更多实验平台」
+	LoginMode     string          `json:"login_mode"`   // oauth_wechat | browser_session | pack_only | oauth_video
+	Capabilities  PlatformCaps    `json:"capabilities"`
+	Formats       []FormatDef     `json:"formats"`
+	RulePackKey   string          `json:"rule_pack_key"`   // 桌面 RulePack 引用键（rules/<key>.json）
+	DirectSubmitPolicy string      `json:"direct_submit_policy"` // forbidden | private_draft_only | explicit_once
+	ExternalKeyPrefix  string      `json:"external_key_prefix"`  // 外部账号标识前缀
+	SupportsBenchmark  bool        `json:"supports_benchmark"`
+	SupportsCommentInbox bool      `json:"supports_comment_inbox"`
+	Channels       []ChannelSpec   `json:"channels"`
+	MetricsSchema  []MetricFieldDef `json:"metrics_schema"`
+	Version        string          `json:"version"`
 }
 
 type MediaDef struct {
-	VideoRequired   bool     `json:"video_required"`
-	VideoMinSeconds int      `json:"video_min_seconds"` // 0 = 不限
-	VideoMaxSeconds int      `json:"video_max_seconds"` // 0 = 不限
-	AspectRatios    []string `json:"aspect_ratios"`     // 9:16 / 16:9 / 1:1
-	CoverRatios     []string `json:"cover_ratios"`      // 3:4 / 16:9 ...
-	ImageMin        int      `json:"image_min"`
-	ImageMax        int      `json:"image_max"` // 0 = 不限
-	ShortTitleMin   int      `json:"short_title_min"`
-	ShortTitleMax   int      `json:"short_title_max"`
+	VideoRequired     bool     `json:"video_required"`
+	VideoMinSeconds   int      `json:"video_min_seconds"` // 0 = 不限
+	VideoMaxSeconds   int      `json:"video_max_seconds"` // 0 = 不限
+	AspectRatios      []string `json:"aspect_ratios"`     // 9:16 / 16:9 / 1:1
+	CoverRatios       []string `json:"cover_ratios"`      // 3:4 / 16:9 ...
+	ImageMin          int      `json:"image_min"`
+	ImageMax          int      `json:"image_max"` // 0 = 不限
+	ShortTitleMin     int      `json:"short_title_min"`
+	ShortTitleMax     int      `json:"short_title_max"`
+	MediaMode         string   `json:"media_mode"`          // text_image | video_required | hybrid
+	SubtitleSupported bool     `json:"subtitle_supported"`
+	ChaptersRequired  bool     `json:"chapters_required"`
+	DualCoverRequired bool     `json:"dual_cover_required"`
 }
 
 type FormatDef struct {
@@ -151,6 +181,19 @@ func cloneMedia(m MediaDef) MediaDef {
 	return m
 }
 
+func cloneChannels(channels []ChannelSpec) []ChannelSpec {
+	out := make([]ChannelSpec, len(channels))
+	for i, ch := range channels {
+		ch.Requires = cloneStrings(ch.Requires)
+		out[i] = ch
+	}
+	return out
+}
+
+func cloneMetricsSchema(schema []MetricFieldDef) []MetricFieldDef {
+	return append([]MetricFieldDef(nil), schema...)
+}
+
 func cloneFormat(f FormatDef) FormatDef {
 	f.Checks = cloneStrings(f.Checks)
 	f.DeriveTargets = cloneStrings(f.DeriveTargets)
@@ -164,6 +207,8 @@ func clonePlatform(p PlatformDescriptor) PlatformDescriptor {
 		formats[i] = cloneFormat(f)
 	}
 	p.Formats = formats
+	p.Channels = cloneChannels(p.Channels)
+	p.MetricsSchema = cloneMetricsSchema(p.MetricsSchema)
 	return p
 }
 
@@ -375,10 +420,40 @@ func mkFormat(f FormatDef) FormatDef {
 	if f.Media.CoverRatios == nil {
 		f.Media.CoverRatios = []string{}
 	}
+	if f.Media.MediaMode == "" {
+		if f.Media.VideoRequired {
+			f.Media.MediaMode = "video_required"
+		} else {
+			f.Media.MediaMode = "text_image"
+		}
+	}
 	if f.MetricsBucket == "" {
 		f.MetricsBucket = f.Family + ":" + f.Key
 	}
 	return f
+}
+
+// standardMetricsSchema 是全平台通用五级漏斗字段 schema（C-04 UC-04-2）；
+// 平台专属字段（如 B站投币/弹幕）在对应平台开放时追加到本注册表，不写散落在业务代码里。
+func standardMetricsSchema() []MetricFieldDef {
+	return []MetricFieldDef{
+		{Key: "impressions", Label: "曝光", Unit: "times", Family: "L1_impressions"},
+		{Key: "reads", Label: "阅读或播放", Unit: "times", Family: "L2_reads"},
+		{Key: "likes", Label: "点赞", Unit: "count", Family: "L4_interactions"},
+		{Key: "favorites", Label: "收藏", Unit: "count", Family: "L4_interactions"},
+		{Key: "comments", Label: "评论", Unit: "count", Family: "L4_interactions"},
+		{Key: "shares", Label: "分享", Unit: "count", Family: "L4_interactions"},
+		{Key: "follows_gained", Label: "净涨粉", Unit: "users", Family: "L5_conversion"},
+	}
+}
+
+// plannedChannels 是尚未开放写入通道的平台占位三行：全部不支持、默认关闭。
+func plannedChannels() []ChannelSpec {
+	return []ChannelSpec{
+		{Channel: "api", Supported: false, Requires: []string{}, Why: "该平台发布通道尚未开放", DefaultOn: false, AdapterVersion: ""},
+		{Channel: "desktop", Supported: false, Requires: []string{}, Why: "该平台发布通道尚未开放", DefaultOn: false, AdapterVersion: ""},
+		{Channel: "manual", Supported: false, Requires: []string{}, Why: "该平台发布通道尚未开放", DefaultOn: false, AdapterVersion: ""},
+	}
 }
 
 func imageMedia(min, max int) MediaDef {
@@ -412,7 +487,18 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: true, Video: false,
 			},
-			Version: "1",
+			RulePackKey:         "wechat_mp",
+			DirectSubmitPolicy:  "explicit_once",
+			ExternalKeyPrefix:   "wechat_biz:",
+			SupportsBenchmark:   true,
+			SupportsCommentInbox: true,
+			Channels: []ChannelSpec{
+				{Channel: "api", Supported: true, Requires: []string{"app_id_secret"}, Why: "仅加草稿，不群发", DefaultOn: true, AdapterVersion: "wechat-mp-api-v1"},
+				{Channel: "desktop", Supported: false, Requires: []string{}, Why: "公众号桌面通道尚未开放", DefaultOn: false, AdapterVersion: ""},
+				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
+			},
+			MetricsSchema: standardMetricsSchema(),
+			Version:       "1",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_article", Label: "长图文", Family: FamilyArticle,
@@ -480,7 +566,18 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: true, Video: false,
 			},
-			Version: "1",
+			RulePackKey:         "xhs",
+			DirectSubmitPolicy:  "forbidden",
+			ExternalKeyPrefix:   "xhs_user_id:",
+			SupportsBenchmark:   true,
+			SupportsCommentInbox: true,
+			Channels: []ChannelSpec{
+				{Channel: "api", Supported: false, Requires: []string{}, Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, AdapterVersion: ""},
+				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login", "adapter_calibrated"}, Why: "网页无官方发布接口，只填不点", DefaultOn: true, AdapterVersion: "xhs-fill-v1"},
+				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
+			},
+			MetricsSchema: standardMetricsSchema(),
+			Version:       "1",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "image_note", Label: "图文笔记", Family: FamilyNote,
@@ -540,7 +637,18 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Publish: true,
 			},
-			Version: "1",
+			RulePackKey:         "toutiao",
+			DirectSubmitPolicy:  "forbidden",
+			ExternalKeyPrefix:   "toutiao_user_id:",
+			SupportsBenchmark:   false,
+			SupportsCommentInbox: false,
+			Channels: []ChannelSpec{
+				{Channel: "api", Supported: false, Requires: []string{}, Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, AdapterVersion: ""},
+				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login", "adapter_calibrated"}, Why: "网页无官方发布接口，只填不点", DefaultOn: true, AdapterVersion: "toutiao-fill-v1"},
+				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
+			},
+			MetricsSchema: standardMetricsSchema(),
+			Version:       "1",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_article", Label: "文章", Family: FamilyArticle,
@@ -575,7 +683,14 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Video: true,
 			},
-			Version: "0",
+			RulePackKey:         "wechat_channels",
+			DirectSubmitPolicy:  "forbidden",
+			ExternalKeyPrefix:   "wechat_channels_finder:",
+			SupportsBenchmark:   false,
+			SupportsCommentInbox: false,
+			Channels:            plannedChannels(),
+			MetricsSchema:       standardMetricsSchema(),
+			Version:             "0",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "视频（正片）", Family: FamilyVideo,
@@ -617,7 +732,14 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Video: true,
 			},
-			Version: "0",
+			RulePackKey:         "bilibili",
+			DirectSubmitPolicy:  "forbidden",
+			ExternalKeyPrefix:   "bilibili_mid:",
+			SupportsBenchmark:   false,
+			SupportsCommentInbox: false,
+			Channels:            plannedChannels(),
+			MetricsSchema:       standardMetricsSchema(),
+			Version:             "0",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "正片视频", Family: FamilyVideo,
@@ -667,7 +789,14 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Video: true,
 			},
-			Version: "0",
+			RulePackKey:         "youtube",
+			DirectSubmitPolicy:  "private_draft_only",
+			ExternalKeyPrefix:   "youtube_channel:",
+			SupportsBenchmark:   false,
+			SupportsCommentInbox: false,
+			Channels:            plannedChannels(),
+			MetricsSchema:       standardMetricsSchema(),
+			Version:             "0",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "长视频", Family: FamilyVideo,

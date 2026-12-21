@@ -1,0 +1,866 @@
+{
+  "version": 1,
+  "note": "C-04 UC-04-1 生产代码平台 ID（toutiao/wechat_mp/xhs）引用盘点白名单。registry=注册表承载；compat=既有闭环/兼容/夹具保留现状；deferred=待后续波次按注册表通用化迁移。测试/迁移/docs/生成物不在扫描范围。",
+  "categories": {
+    "registry": "注册表定义与派生，无需迁移",
+    "compat": "既有发布包/执行器/回执/通道/适配器/历史兼容，随 C-05/06/07 适配收口",
+    "deferred": "需新能力或通用化重构，列入后续波次计划，本 Phase 0 不处理"
+  },
+  "entries": [
+    {
+      "file": "server/internal/app/account_metrics.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/accounts.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/admin.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_card_preview.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_projection.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_run.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_today_ops.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_tools_admin.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_tools_publish.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/agent_tools_writing.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/checks.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/collab.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/comic.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/conversion.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/crawl_platform.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/crawl_settings.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/crawl.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/creation_format.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/creation_template.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_build_artifacts.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_build_validate.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_builds.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_cards_build.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_cards_preview.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_cover_build.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_title_diagnosis.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_topic_diagnosis_http.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_topic_diagnosis.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/cx_visual_plan_http.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/datacube.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/dataprefs.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/desktop_auth.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/insights.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/metric_projection.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/metric_quality.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/metric_review_projection.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/metric_screenshot.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/metrics_import.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/nextactions.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/parser_learning.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/planning.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_account_sync.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_binding.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_comment_facts.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_connection.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_metrics_refresh.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_mirror_draft.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_mirrors_http.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_observation.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_sync_v2_results.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/platform_sync.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/preview_link.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/preview_toutiao.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_api_runner.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_capability.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_correction.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_executor.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_health.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_manifest.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_manual.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_platform_spec.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_state.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_task.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_toutiao_pack.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_wechat_api_receipt.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_wechat_api.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish_xhs_pack.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/publish.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/quality.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/r4.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/references.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/review.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/routes_register.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/server.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/smart.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/wechat_drafts.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/works.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/writing_derive.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/writing_quality_rules.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/writing_save.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/app/writing.go",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "server/internal/platformfmt/registry.go",
+      "category": "registry",
+      "reason": ""
+    },
+    {
+      "file": "server/cmd/ops-e2e/platform_fixture.go",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/ipc/desktop-ui.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/ipc/publish-pack.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/main/platform-collect.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/main/publish-loop.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platforms/rules/loader.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platforms/wechat-mp.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platforms/xhs.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/adapter.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/executor.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/platform-urls.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/registry.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/toutiao.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish/xhs.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/benchmark-observe-page.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/benchmark-observe.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/business-ui-preload.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/desktop-client.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-client.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-ipc.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-login-policy.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-login-runtime.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-login.ts",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-profile.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platform-worker.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/preload.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/publish-page.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/request-context.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/settings-types.d.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/ui-intents.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/account-forms.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/backfill.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/command-palette.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/conversion-link-card.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/demo-onboarding.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/inbox-panel.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/notifications.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/platform-connection.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/publish-manifest.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/publish-state.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/publish-task-board.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/quick-collect.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/ui.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/voice.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/xhs-cards.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/components/xhs-manual-fallback.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/layout/DesktopSettingsHost.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/layout/ShellChrome.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/layout/WorkspaceAccountTree.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/lib/agent-invalidate.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/lib/desktop-presentation.d.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/lib/platform-bridge.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/ops/Trends.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/settings/Accounts.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/settings/Admin.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/settings/Crawl.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/settings/Logs.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/CardEditor.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/CardsBuildPanel.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Check.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/ComicEditor.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Compare.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/CoverBuildPanel.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/editor-images.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/editor-title-diagnosis.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/editor-title.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Editor.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/FormOrchestration.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Pack.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Preview.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/Push.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/section-block.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/ToutiaoPack.tsx",
+      "category": "compat",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/work-progress.ts",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/WorkLayout.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/work/WorkOverview.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/benchmark-tab.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Calendar.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/comment-inbox-tab.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Dashboard.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Login.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/platform-works.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Profile.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/PublicPreview.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/review-followers.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/review-screenshots.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Review.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "renderer/pages/Works.tsx",
+      "category": "deferred",
+      "reason": ""
+    },
+    {
+      "file": "desktop/src/platforms/rules/rulepack-loader.ts",
+      "category": "registry",
+      "reason": "通用 RulePack 加载器内置平台域名轮廓注册表（xhs 轮廓；planned 平台未登记轮廓即拒绝热更新）"
+    }
+  ]
+}

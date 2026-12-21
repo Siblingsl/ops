@@ -1,6 +1,6 @@
 package app
 
-// REF41 P4：发布四态与平台能力矩阵。能力表是静态代码常量；账号凭证、
+// REF41 P4：发布四态与平台能力矩阵。能力表由注册表 available 平台的 Channels 派生；账号凭证、
 // 桌面在线、连接就绪与通道校准状态在请求时读取，不写库、不触发发布。
 // 公开事实仍只由 work.status/markPublished 决定，能力矩阵不产生“已发布”。
 
@@ -27,28 +27,26 @@ type publishCapabilitySpec struct {
 	Supported bool
 }
 
-// publishCapabilitySpecs 固定覆盖三平台 × 三通道，顺序用于 API 稳定输出。
-var publishCapabilitySpecs = []publishCapabilitySpec{
-	{Platform: "wechat_mp", Channel: "api", Requires: []string{"app_id_secret"},
-		Why: "仅加草稿，不群发", DefaultOn: true, Supported: true},
-	{Platform: "wechat_mp", Channel: "desktop", Requires: []string{},
-		Why: "公众号桌面通道尚未开放", DefaultOn: false, Supported: false},
-	{Platform: "wechat_mp", Channel: "manual", Requires: []string{},
-		Why: "人工复制发布包", DefaultOn: true, Supported: true},
+// publishCapabilitySpecs 由平台形态注册表的 available 平台 Channels 派生（C-04 UC-04-3），
+// 不再手抄静态表；通道 Requires/Why/DefaultOn/Supported/AdapterVersion 以注册表为唯一事实源。
+var publishCapabilitySpecs = buildCapabilitySpecs()
 
-	{Platform: "xhs", Channel: "api", Requires: []string{},
-		Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, Supported: false},
-	{Platform: "xhs", Channel: "desktop", Requires: []string{"desktop_online", "account_login", "adapter_calibrated"},
-		Why: "网页无官方发布接口，只填不点", DefaultOn: true, Supported: true},
-	{Platform: "xhs", Channel: "manual", Requires: []string{},
-		Why: "人工复制发布包", DefaultOn: true, Supported: true},
-
-	{Platform: "toutiao", Channel: "api", Requires: []string{},
-		Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, Supported: false},
-	{Platform: "toutiao", Channel: "desktop", Requires: []string{"desktop_online", "account_login", "adapter_calibrated"},
-		Why: "网页无官方发布接口，只填不点", DefaultOn: true, Supported: true},
-	{Platform: "toutiao", Channel: "manual", Requires: []string{},
-		Why: "人工复制发布包", DefaultOn: true, Supported: true},
+func buildCapabilitySpecs() []publishCapabilitySpec {
+	descriptors := platformfmt.AvailablePlatforms()
+	out := make([]publishCapabilitySpec, 0, len(descriptors)*3)
+	for _, d := range descriptors {
+		for _, ch := range d.Channels {
+			out = append(out, publishCapabilitySpec{
+				Platform:  d.Key,
+				Channel:   ch.Channel,
+				Requires:  append([]string{}, ch.Requires...),
+				Why:       ch.Why,
+				DefaultOn: ch.DefaultOn,
+				Supported: ch.Supported,
+			})
+		}
+	}
+	return out
 }
 
 const publishCapabilityChannels = "api,desktop,manual"
@@ -163,19 +161,18 @@ func publishCapabilitySpecsForPlatforms(platform string, platforms []string) []p
 	return out
 }
 
+// publishCurrentAdapterVersion 从注册表 ChannelSpec 读取当前适配器版本；未知平台/通道回空串。
 func publishCurrentAdapterVersion(platform, channel string) string {
-	switch platform + "/" + channel {
-	case "wechat_mp/api":
-		return "wechat-mp-api-v1"
-	case "xhs/desktop":
-		return "xhs-fill-v1"
-	case "toutiao/desktop":
-		return "toutiao-fill-v1"
-	case "wechat_mp/manual", "xhs/manual", "toutiao/manual":
-		return "manual-v1"
-	default:
+	descriptor, ok := platformfmt.Descriptor(platform)
+	if !ok {
 		return ""
 	}
+	for _, ch := range descriptor.Channels {
+		if ch.Channel == channel {
+			return ch.AdapterVersion
+		}
+	}
+	return ""
 }
 
 // PublishChannelCalibrated 是纯函数：只有成功过且版本仍与当前适配器一致才算校准。

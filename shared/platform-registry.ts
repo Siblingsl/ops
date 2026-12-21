@@ -4,10 +4,13 @@
 
 export type PlatformStatus = 'available' | 'planned' | 'hidden'
 export type FormatFamily = 'article' | 'note' | 'card' | 'comic' | 'script' | 'video' | 'dynamic' | 'audio'
+export type DirectSubmitPolicy = 'forbidden' | 'private_draft_only' | 'explicit_once'
 export interface PlatformCaps { publish: boolean; draft_write: boolean; collect: boolean; metrics: boolean; auto_collect: boolean; video: boolean }
-export interface MediaDef { video_required: boolean; video_min_seconds: number; video_max_seconds: number; aspect_ratios: string[]; cover_ratios: string[]; image_min: number; image_max: number; short_title_min: number; short_title_max: number }
+export interface ChannelSpec { channel: string; supported: boolean; requires: string[]; why: string; default_on: boolean; adapter_version: string }
+export interface MetricFieldDef { key: string; label: string; unit: string; family: string }
+export interface MediaDef { video_required: boolean; video_min_seconds: number; video_max_seconds: number; aspect_ratios: string[]; cover_ratios: string[]; image_min: number; image_max: number; short_title_min: number; short_title_max: number; media_mode: string; subtitle_supported: boolean; chapters_required: boolean; dual_cover_required: boolean }
 export interface FormatDef { key: string; label: string; family: FormatFamily; workflow: string; editor: string; publish_channel: string; checks: string[]; templates: boolean; import: boolean; media: MediaDef; metrics_bucket: string; derive_targets: string[]; ai_brief: string; status: PlatformStatus; version: string }
-export interface PlatformDescriptor { key: string; label: string; short_label: string; tone: string; status: PlatformStatus; order: number; default_format: string; primary: boolean; experimental: boolean; login_mode: string; capabilities: PlatformCaps; formats: FormatDef[]; version: string }
+export interface PlatformDescriptor { key: string; label: string; short_label: string; tone: string; status: PlatformStatus; order: number; default_format: string; primary: boolean; experimental: boolean; login_mode: string; capabilities: PlatformCaps; formats: FormatDef[]; rule_pack_key: string; direct_submit_policy: DirectSubmitPolicy; external_key_prefix: string; supports_benchmark: boolean; supports_comment_inbox: boolean; channels: ChannelSpec[]; metrics_schema: MetricFieldDef[]; version: string }
 
 export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
   {
@@ -51,7 +54,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "article:long_article",
         "derive_targets": [
@@ -84,7 +91,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "article:qa_article",
         "derive_targets": [],
@@ -113,7 +124,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "article:briefing",
         "derive_targets": [],
@@ -142,7 +157,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "card:card_post",
         "derive_targets": [],
@@ -171,7 +190,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "script:script",
         "derive_targets": [],
@@ -200,7 +223,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "comic:comic",
         "derive_targets": [
@@ -209,6 +236,83 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "ai_brief": "漫画：先确定角色卡与分镜脚本，再逐格写文案并生成/回传图片；每格画面描述清晰、人物一致，台词简短。",
         "status": "available",
         "version": "1"
+      }
+    ],
+    "rule_pack_key": "wechat_mp",
+    "direct_submit_policy": "explicit_once",
+    "external_key_prefix": "wechat_biz:",
+    "supports_benchmark": true,
+    "supports_comment_inbox": true,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": true,
+        "requires": [
+          "app_id_secret"
+        ],
+        "why": "仅加草稿，不群发",
+        "default_on": true,
+        "adapter_version": "wechat-mp-api-v1"
+      },
+      {
+        "channel": "desktop",
+        "supported": false,
+        "requires": [],
+        "why": "公众号桌面通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "manual",
+        "supported": true,
+        "requires": [],
+        "why": "人工复制发布包",
+        "default_on": true,
+        "adapter_version": "manual-v1"
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "1"
@@ -254,7 +358,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 18,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "note:image_note",
         "derive_targets": [
@@ -287,7 +395,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 18,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "note:list_note",
         "derive_targets": [],
@@ -316,7 +428,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "card:card_post",
         "derive_targets": [],
@@ -345,7 +461,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "script:script",
         "derive_targets": [],
@@ -374,7 +494,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "comic:comic",
         "derive_targets": [
@@ -383,6 +507,85 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "ai_brief": "漫画：先确定角色卡与分镜脚本，再逐格写文案并生成/回传图片；每格画面描述清晰、人物一致，台词简短。",
         "status": "available",
         "version": "1"
+      }
+    ],
+    "rule_pack_key": "xhs",
+    "direct_submit_policy": "forbidden",
+    "external_key_prefix": "xhs_user_id:",
+    "supports_benchmark": true,
+    "supports_comment_inbox": true,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": false,
+        "requires": [],
+        "why": "网页无官方发布接口，仅桌面填写",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "desktop",
+        "supported": true,
+        "requires": [
+          "desktop_online",
+          "account_login",
+          "adapter_calibrated"
+        ],
+        "why": "网页无官方发布接口，只填不点",
+        "default_on": true,
+        "adapter_version": "xhs-fill-v1"
+      },
+      {
+        "channel": "manual",
+        "supported": true,
+        "requires": [],
+        "why": "人工复制发布包",
+        "default_on": true,
+        "adapter_version": "manual-v1"
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "1"
@@ -428,7 +631,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "article:long_article",
         "derive_targets": [
@@ -460,13 +667,96 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 9,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "dynamic:micro_post",
         "derive_targets": [],
         "ai_brief": "微头条：用一个清晰观点串起 1 到 3 个短段落；先写本人观察或结论，再补事实和理由；不扩写成长文章，不编造经历。",
         "status": "available",
         "version": "1"
+      }
+    ],
+    "rule_pack_key": "toutiao",
+    "direct_submit_policy": "forbidden",
+    "external_key_prefix": "toutiao_user_id:",
+    "supports_benchmark": false,
+    "supports_comment_inbox": false,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": false,
+        "requires": [],
+        "why": "网页无官方发布接口，仅桌面填写",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "desktop",
+        "supported": true,
+        "requires": [
+          "desktop_online",
+          "account_login",
+          "adapter_calibrated"
+        ],
+        "why": "网页无官方发布接口，只填不点",
+        "default_on": true,
+        "adapter_version": "toutiao-fill-v1"
+      },
+      {
+        "channel": "manual",
+        "supported": true,
+        "requires": [],
+        "why": "人工复制发布包",
+        "default_on": true,
+        "adapter_version": "manual-v1"
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "1"
@@ -518,7 +808,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 6,
-          "short_title_max": 16
+          "short_title_max": 16,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:long_video",
         "derive_targets": [],
@@ -552,7 +846,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 6,
-          "short_title_max": 16
+          "short_title_max": 16,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
         "derive_targets": [],
@@ -581,13 +879,92 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 1,
           "image_max": 9,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "note:image_note",
         "derive_targets": [],
         "ai_brief": "视频号图文：短图文配多张图片，标题直接点明主题，正文口语化、短句分行，开头给结论或看点；图片另行准备，可挂公众号文章扩展链接。",
         "status": "planned",
         "version": "0"
+      }
+    ],
+    "rule_pack_key": "wechat_channels",
+    "direct_submit_policy": "forbidden",
+    "external_key_prefix": "wechat_channels_finder:",
+    "supports_benchmark": false,
+    "supports_comment_inbox": false,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "desktop",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "manual",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "0"
@@ -637,7 +1014,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:long_video",
         "derive_targets": [],
@@ -668,7 +1049,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
         "derive_targets": [],
@@ -697,7 +1082,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 9,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "dynamic:dynamic_post",
         "derive_targets": [],
@@ -726,13 +1115,92 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "article:column_article",
         "derive_targets": [],
         "ai_brief": "B站专栏：结构清晰的长文，标题与摘要明确，正文用小标题分段，适配专栏编辑器与封面字段。",
         "status": "planned",
         "version": "0"
+      }
+    ],
+    "rule_pack_key": "bilibili",
+    "direct_submit_policy": "forbidden",
+    "external_key_prefix": "bilibili_mid:",
+    "supports_benchmark": false,
+    "supports_comment_inbox": false,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "desktop",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "manual",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "0"
@@ -782,7 +1250,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:long_video",
         "derive_targets": [],
@@ -814,7 +1286,11 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "video_required",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "video:short_video",
         "derive_targets": [],
@@ -843,13 +1319,92 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "image_min": 0,
           "image_max": 0,
           "short_title_min": 0,
-          "short_title_max": 0
+          "short_title_max": 0,
+          "media_mode": "text_image",
+          "subtitle_supported": false,
+          "chapters_required": false,
+          "dual_cover_required": false
         },
         "metrics_bucket": "dynamic:community_post",
         "derive_targets": [],
         "ai_brief": "YouTube 社区帖子：短文本配图片或投票，口语化、信息直接，先给结论或提问，结尾引导评论；不写成长视频脚本。",
         "status": "planned",
         "version": "0"
+      }
+    ],
+    "rule_pack_key": "youtube",
+    "direct_submit_policy": "private_draft_only",
+    "external_key_prefix": "youtube_channel:",
+    "supports_benchmark": false,
+    "supports_comment_inbox": false,
+    "channels": [
+      {
+        "channel": "api",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "desktop",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      },
+      {
+        "channel": "manual",
+        "supported": false,
+        "requires": [],
+        "why": "该平台发布通道尚未开放",
+        "default_on": false,
+        "adapter_version": ""
+      }
+    ],
+    "metrics_schema": [
+      {
+        "key": "impressions",
+        "label": "曝光",
+        "unit": "times",
+        "family": "L1_impressions"
+      },
+      {
+        "key": "reads",
+        "label": "阅读或播放",
+        "unit": "times",
+        "family": "L2_reads"
+      },
+      {
+        "key": "likes",
+        "label": "点赞",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "favorites",
+        "label": "收藏",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "comments",
+        "label": "评论",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "shares",
+        "label": "分享",
+        "unit": "count",
+        "family": "L4_interactions"
+      },
+      {
+        "key": "follows_gained",
+        "label": "净涨粉",
+        "unit": "users",
+        "family": "L5_conversion"
       }
     ],
     "version": "0"
