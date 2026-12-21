@@ -1,0 +1,81 @@
+{
+  "mode": "chat",
+  "generated_at": "2026-12-21T11:11:00.234Z",
+  "conversation_id": "4623ddf7-2304-4a65-81eb-721872d051a1",
+  "requested_rounds": 5,
+  "completed_rounds": 0,
+  "failed_rounds": 5,
+  "http_499_count": 0,
+  "ttft_ms": {
+    "n": 0,
+    "min": null,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "error_count": 0,
+    "statuses": []
+  },
+  "total_ms": {
+    "n": 0,
+    "min": null,
+    "p50": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "error_count": 0,
+    "statuses": []
+  },
+  "per_round": [
+    {
+      "round": 1,
+      "ok": false,
+      "http": 422,
+      "ttft_ms": null,
+      "total_ms": null,
+      "done_status": "http_error",
+      "error": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/jOIsCnKfYY-000628\"}}\n"
+    },
+    {
+      "round": 2,
+      "ok": false,
+      "http": 422,
+      "ttft_ms": null,
+      "total_ms": null,
+      "done_status": "http_error",
+      "error": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/jOIsCnKfYY-000629\"}}\n"
+    },
+    {
+      "round": 3,
+      "ok": false,
+      "http": 422,
+      "ttft_ms": null,
+      "total_ms": null,
+      "done_status": "http_error",
+      "error": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/jOIsCnKfYY-000630\"}}\n"
+    },
+    {
+      "round": 4,
+      "ok": false,
+      "http": 422,
+      "ttft_ms": null,
+      "total_ms": null,
+      "done_status": "http_error",
+      "error": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/jOIsCnKfYY-000631\"}}\n"
+    },
+    {
+      "round": 5,
+      "ok": false,
+      "http": 422,
+      "ttft_ms": null,
+      "total_ms": null,
+      "done_status": "http_error",
+      "error": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/jOIsCnKfYY-000632\"}}\n"
+    }
+  ],
+  "disclaimer": [
+    "本模式直连本地 OPS_DEV=1 模拟模型（mock LLM），测量的是产品 API → 模拟模型的传输路径。",
+    "TTFT/总耗时不代表真实模型推理质量与速度，不替代 NFR-08「单段 AI 流式首字 ≤5 秒」的真实模型验收。",
+    "未单独采集 Electron 控制台错误/FPS/JS Heap；如需 UI 口径请走桌面 E2E。"
+  ]
+}

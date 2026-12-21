@@ -1,0 +1,10 @@
+{
+  "mode": "outage",
+  "generated_at": "2026-12-21T11:10:41.303Z",
+  "hold_seconds": 65,
+  "scaled_down": false,
+  "healthz_before": 200,
+  "server_pid_before": null,
+  "framework_only": true,
+  "note": "未提供 --pid 与 --restart-cmd，仅交付停服→探测→重启→恢复框架；本次未执行真实停服。"
+}

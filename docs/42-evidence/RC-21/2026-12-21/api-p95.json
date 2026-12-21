@@ -1,0 +1,2078 @@
+{
+  "mode": "api",
+  "generated_at": "2026-12-21T11:12:41.925Z",
+  "environment": {
+    "base_url": "http://127.0.0.1:18066",
+    "node": "v22.22.1",
+    "platform": "win32 10.0.26300",
+    "arch": "x64"
+  },
+  "dataset": {
+    "account_id": "5d8474c5-8832-4a7a-80d8-02e04332ecfb",
+    "work_id": "ff70d64e-4adf-49b0-9860-8f77fc9acf2f",
+    "sections_pooled": 40
+  },
+  "samples": {
+    "rounds": 40,
+    "warmup": 2,
+    "metrics": {
+      "works_list": {
+        "n": 40,
+        "min": 8.62,
+        "p50": 10.13,
+        "p95": 11.3,
+        "p99": 13.82,
+        "max": 13.82,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "search": {
+        "n": 40,
+        "min": 11.46,
+        "p50": 12.83,
+        "p95": 15.28,
+        "p99": 16.93,
+        "max": 16.93,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "editor_open": {
+        "n": 40,
+        "min": 4.93,
+        "p50": 6.05,
+        "p95": 7.73,
+        "p99": 9.46,
+        "max": 9.46,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "section_save": {
+        "n": 40,
+        "min": 11.38,
+        "p50": 12.96,
+        "p95": 15.05,
+        "p99": 18.79,
+        "max": 18.79,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "review_board": {
+        "n": 40,
+        "min": 102.57,
+        "p50": 114.81,
+        "p95": 142.32,
+        "p99": 145.44,
+        "max": 145.44,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "review_reports": {
+        "n": 40,
+        "min": 4.54,
+        "p50": 5.33,
+        "p95": 6.25,
+        "p99": 6.85,
+        "max": 6.85,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      "push_preview": {
+        "n": 40,
+        "min": 5.09,
+        "p50": 6.12,
+        "p95": 7.17,
+        "p99": 8.5,
+        "max": 8.5,
+        "error_count": 0,
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      }
+    }
+  },
+  "raw_samples": {
+    "works_list": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 11.2,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 9.2,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 11.43,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 9.9,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 10.67,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 9.93,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 10.52,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 11.06,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 9.46,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 9.55,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 10.21,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 9.97,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 10.59,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 10.29,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 10.71,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 9.7,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 8.94,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 9.43,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 9.21,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 8.71,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 8.77,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 10.31,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 8.8,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 10.13,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 13.82,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 9.57,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 10.16,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 10.46,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 9.14,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 8.62,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 10.46,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 10.89,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 10.2,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 11.3,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 9.51,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 10.34,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 9.73,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 10.84,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 10.4,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 9.5,
+        "error": null
+      }
+    ],
+    "search": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 13.29,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 12.77,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 16.93,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 13.52,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 14.8,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 12.09,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 12.71,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 12.44,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 12.84,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 13.38,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 14.23,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 16.8,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 13.48,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 12.3,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 13.33,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 12.55,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 12.5,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 11.49,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 11.9,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 11.61,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 12.69,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 12.83,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 13.04,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 12.79,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 15.28,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 13.96,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 12.6,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 13.75,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 12.56,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 12.94,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 13.4,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 13.68,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 11.85,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 12.62,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 12.86,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 12.54,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 12.58,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 12.83,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 14.21,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 11.46,
+        "error": null
+      }
+    ],
+    "editor_open": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 6.48,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 6.29,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 5.85,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 5.71,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 7.31,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 5.45,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 6.4,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 6.24,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 6.42,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 6.06,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 5.79,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 8.57,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 5.91,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 6.2,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 6.05,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 5.87,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 5.16,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 4.93,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 5.25,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 5.05,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 5.91,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 6.22,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 5.9,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 6.75,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 9.46,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 6.42,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 5.9,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 7.73,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 6.25,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 6.26,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 5.98,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 5.46,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 6.28,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 5.96,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 5.97,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 6.07,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 5.63,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 6.49,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 6.13,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 5.4,
+        "error": null
+      }
+    ],
+    "section_save": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 13.04,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 14.24,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 11.53,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 12.81,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 13.91,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 13.39,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 13.48,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 13.28,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 14.76,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 12.77,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 13.41,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 13.97,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 12.44,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 12.42,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 13.22,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 12.16,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 11.38,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 11.66,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 12.08,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 11.52,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 13.06,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 13.25,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 11.86,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 15.05,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 18.79,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 12.17,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 11.57,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 13.45,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 13.34,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 11.82,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 12.94,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 12.12,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 12.94,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 13.76,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 12.96,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 13.11,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 17.71,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 13.07,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 12.33,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 11.6,
+        "error": null
+      }
+    ],
+    "review_board": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 108.29,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 107.47,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 111.4,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 112.58,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 104.27,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 114.81,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 112.1,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 112.5,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 142.32,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 117.25,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 122.32,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 145.44,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 115.86,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 128.38,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 111.06,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 105.93,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 102.57,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 105.73,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 105.35,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 106.43,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 123.26,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 114.22,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 119.93,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 119.36,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 144.84,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 111.77,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 117.93,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 123.13,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 114.94,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 109.5,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 112.32,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 117.72,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 117.32,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 114.82,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 117.22,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 118.08,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 116.64,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 116.54,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 109.81,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 107.99,
+        "error": null
+      }
+    ],
+    "review_reports": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 5.49,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 5.95,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 6.06,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 6.1,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 4.61,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 5.75,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 4.84,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 5.02,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 5.95,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 5.01,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 5.82,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 5.16,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 5.49,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 5.46,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 4.69,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 4.95,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 4.72,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 4.8,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 5.07,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 4.9,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 5.38,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 4.91,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 5.2,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 5.81,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 5.34,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 5.85,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 5.27,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 5.33,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 5.01,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 4.93,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 5.14,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 6.11,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 6.25,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 5.74,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 5.78,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 6.28,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 5.6,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 4.54,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 5,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 6.85,
+        "error": null
+      }
+    ],
+    "push_preview": [
+      {
+        "i": 0,
+        "status": 200,
+        "ms": 5.94,
+        "error": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "ms": 6.22,
+        "error": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "ms": 6.05,
+        "error": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "ms": 6.73,
+        "error": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "ms": 6.5,
+        "error": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "ms": 6.03,
+        "error": null
+      },
+      {
+        "i": 6,
+        "status": 200,
+        "ms": 5.6,
+        "error": null
+      },
+      {
+        "i": 7,
+        "status": 200,
+        "ms": 5.94,
+        "error": null
+      },
+      {
+        "i": 8,
+        "status": 200,
+        "ms": 6.28,
+        "error": null
+      },
+      {
+        "i": 9,
+        "status": 200,
+        "ms": 5.42,
+        "error": null
+      },
+      {
+        "i": 10,
+        "status": 200,
+        "ms": 6.75,
+        "error": null
+      },
+      {
+        "i": 11,
+        "status": 200,
+        "ms": 5.53,
+        "error": null
+      },
+      {
+        "i": 12,
+        "status": 200,
+        "ms": 6.51,
+        "error": null
+      },
+      {
+        "i": 13,
+        "status": 200,
+        "ms": 7.17,
+        "error": null
+      },
+      {
+        "i": 14,
+        "status": 200,
+        "ms": 5.5,
+        "error": null
+      },
+      {
+        "i": 15,
+        "status": 200,
+        "ms": 6.12,
+        "error": null
+      },
+      {
+        "i": 16,
+        "status": 200,
+        "ms": 5.46,
+        "error": null
+      },
+      {
+        "i": 17,
+        "status": 200,
+        "ms": 5.13,
+        "error": null
+      },
+      {
+        "i": 18,
+        "status": 200,
+        "ms": 5.73,
+        "error": null
+      },
+      {
+        "i": 19,
+        "status": 200,
+        "ms": 5.79,
+        "error": null
+      },
+      {
+        "i": 20,
+        "status": 200,
+        "ms": 6.66,
+        "error": null
+      },
+      {
+        "i": 21,
+        "status": 200,
+        "ms": 5.72,
+        "error": null
+      },
+      {
+        "i": 22,
+        "status": 200,
+        "ms": 6.65,
+        "error": null
+      },
+      {
+        "i": 23,
+        "status": 200,
+        "ms": 8.5,
+        "error": null
+      },
+      {
+        "i": 24,
+        "status": 200,
+        "ms": 5.91,
+        "error": null
+      },
+      {
+        "i": 25,
+        "status": 200,
+        "ms": 6.19,
+        "error": null
+      },
+      {
+        "i": 26,
+        "status": 200,
+        "ms": 6.21,
+        "error": null
+      },
+      {
+        "i": 27,
+        "status": 200,
+        "ms": 6.21,
+        "error": null
+      },
+      {
+        "i": 28,
+        "status": 200,
+        "ms": 5.92,
+        "error": null
+      },
+      {
+        "i": 29,
+        "status": 200,
+        "ms": 7.21,
+        "error": null
+      },
+      {
+        "i": 30,
+        "status": 200,
+        "ms": 5.94,
+        "error": null
+      },
+      {
+        "i": 31,
+        "status": 200,
+        "ms": 6.71,
+        "error": null
+      },
+      {
+        "i": 32,
+        "status": 200,
+        "ms": 6.25,
+        "error": null
+      },
+      {
+        "i": 33,
+        "status": 200,
+        "ms": 6.88,
+        "error": null
+      },
+      {
+        "i": 34,
+        "status": 200,
+        "ms": 6.38,
+        "error": null
+      },
+      {
+        "i": 35,
+        "status": 200,
+        "ms": 6.42,
+        "error": null
+      },
+      {
+        "i": 36,
+        "status": 200,
+        "ms": 6.33,
+        "error": null
+      },
+      {
+        "i": 37,
+        "status": 200,
+        "ms": 5.09,
+        "error": null
+      },
+      {
+        "i": 38,
+        "status": 200,
+        "ms": 6.03,
+        "error": null
+      },
+      {
+        "i": 39,
+        "status": 200,
+        "ms": 5.86,
+        "error": null
+      }
+    ]
+  },
+  "notes": [
+    "API 口径为服务端往返毫秒；与 RC-21 同为 nearest-rank 百分位。",
+    "section_save 每段仅保存一次（base_revision=1），避免重复提交触发 409 版本冲突。"
+  ]
+}
