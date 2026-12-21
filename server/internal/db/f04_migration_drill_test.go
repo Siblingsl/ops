@@ -1,6 +1,6 @@
 package db
 
-// F-04 / UF-04-1 迁移与数据兼容演练（00145–00156）。
+// F-04 / UF-04-1 迁移与数据兼容演练（00145–00157，含 D-05 的 00157_video_slice_list）。
 // 本文件是 scripts/f04-migration-drill/run-drill.ps1 调用的可复跑演练入口：
 //   - TestF04FreshUpDrill：空库全量 Up 到最新版本，记录耗时与版本号；二次 Up 验证幂等；
 //   - TestF04LegacyUpgradeDrill：停在 00144 的旧库写入代表性旧表行，升级到最新版本，
@@ -29,7 +29,7 @@ func f04GooseSetup(t *testing.T) {
 	}
 }
 
-// 00145–00156 引入的新表清单，用于空库 Up 后的结构核对。
+// 00145–00157 引入的新表清单（含 00157 的 work_video_slice），用于空库 Up 后的结构核对。
 var f04NewTables = []string{
 	"creation_template_version",
 	"skill_exclusion_log",

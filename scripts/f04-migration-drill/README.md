@@ -2,7 +2,7 @@
 
 ## 用途
 
-对迁移批次 00145–00156 做可复跑的数据兼容演练：空库全量 Up、旧库升级、逐迁移带数据 Down 拒绝 / 空表 Down 允许 / 再 Up 恢复、CHECK / UNIQUE 约束抽查与二次 Up 幂等校验。后续波次新增迁移时，按 `server/internal/db/f04_migration_drill_test.go` 的 `f04Spec` 结构追加夹具即可。
+对迁移批次 00145–00157（含 D-05 的 00157_video_slice_list）做可复跑的数据兼容演练：空库全量 Up、旧库升级、逐迁移带数据 Down 拒绝 / 空表 Down 允许 / 再 Up 恢复、CHECK / UNIQUE 约束抽查与二次 Up 幂等校验。后续波次新增迁移时，按 `server/internal/db/f04_migration_drill_test.go` 的 `f04Spec` 结构追加夹具即可。
 
 ## 运行
 
