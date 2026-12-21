@@ -30,6 +30,11 @@ test('手工补录：阅读/分享口径选择「计数」并随保存请求提�
   })
   await page.route('**/api/v1/accounts/*/metrics/screenshots', (route) => route.fulfill({ status: 200, json: { id: 'b16-shot', rows: [] } }))
 
+  // 桌面形态（Electron UA）下复盘页才渲染 desktop-review-table；与既有桌面复盘用例同一注入口径。
+  await page.addInitScript(() => {
+    const userAgent = navigator.userAgent
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+  })
   await page.goto(`/a/${account.id}/review`)
   await expect(page.getByTestId('desktop-review-table')).toBeVisible()
 

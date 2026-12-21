@@ -44,8 +44,11 @@ test('编辑器：加载模板、追加区块、编辑属性并保存，预览�
   await page.route('**/api/v1/layout-templates/import', (route) =>
     route.fulfill({ status: 200, json: sampleTemplate }))
 
-  await page.goto(`/a/${account.id}/layout-templates`)
+  await page.goto('/settings/layout-templates')
   await expect(page.getByTestId('lt-page')).toBeVisible()
+
+  // 先在模板库选中既有模板，载入画布（2 个区块）。
+  await page.getByTestId('lt-template-item').click()
 
   // 区块库追加一个标题区块。
   await page.getByTestId('lt-add-heading').click()

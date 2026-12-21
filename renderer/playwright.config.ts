@@ -171,7 +171,13 @@ const sharedScenarios = [
   'b16-metric-unit.spec.ts',
 ]
 
-const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates,device_connector'
+// 与 server/internal/app/agent_workbench.go 的 agentWorkbenchFeatureNames（29 项）逐项核对：
+// 下列白名单在 E2E API 进程中开启；未列出的默认关特性保持关闭。
+// 13 项默认开 + 既有 E2E 场景所需 + UINT-W4/W5 新增的 content_conversion /
+// external_provider_sync + conversation_share（B-06）。
+// agent_routines：b10-restricted-routines 是「flag 关闭 → 409」红线守卫，主服务白名单保持关闭；
+// voice_dictation / voice_realtime / computer_use 无对应 E2E 场景，保持默认关。
+const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates,device_connector,conversation_share,content_conversion,external_provider_sync'
 
 export default defineConfig({
   outputDir: '../.playwright-results/desktop-renderer',

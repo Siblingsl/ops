@@ -11,5 +11,5 @@ test('受限任务接口未开放时返回 409，面板无批量操作按钮', a
   expect([409, 404]).toContain(response.status())
 
   await page.goto('/agent')
-  await expect(page.getByRole('button', { name: /全部执行|一键执行|批量确认|批量执行/ }).count()).toBe(0)
+  await expect(page.getByRole('button', { name: /全部执行|一键执行|批量确认|批量执行/ })).toHaveCount(0)
 })
