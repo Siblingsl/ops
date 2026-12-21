@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const {
   attachNoteBodies,
+  classifyXhsCommentStage,
   collectPostedNotes,
   commentDedupeId,
   extractShareURL,
@@ -595,6 +596,20 @@ test('PS-T11：作者不符的编号不能当作本人作品', () => {
   assert.equal(verifyNoteAuthor({ data: { userId: 'fixture-other' } }, 'fixture-self'), false);
   assert.equal(verifyNoteAuthor({ data: { nickname: '同昵称' } }, 'fixture-self'), false);
   assert.equal(verifyNoteAuthor({}, 'fixture-self'), false);
+});
+
+test('A-05 UA-05-2：评论授权阶段分类与服务端口径一致，不把未核验标成已授权', () => {
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'ready', reason: null }), 'authorized');
+  assert.equal(classifyXhsCommentStage({ loggedIn: false, availability: 'ready', reason: null }), 'unauthorized');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'login_required', reason: null }), 'unauthorized');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'challenge_required', reason: null }), 'unauthorized');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'restricted', reason: null }), 'restricted');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'identity_mismatch', reason: null }), 'restricted');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'degraded', reason: null }), 'restricted');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'ready', reason: 'permission_denied' }), 'failed');
+  assert.equal(classifyXhsCommentStage({ loggedIn: true, availability: 'ready', reason: 'read_failed' }), 'failed');
+  // 不可读原因优先于登录态/可用性，落到 failed。
+  assert.equal(classifyXhsCommentStage({ loggedIn: false, availability: 'restricted', reason: 'parse_failed' }), 'failed');
 });
 
 // normalize 复用适配器的列表解析，避免测试里另写一套字段映射。

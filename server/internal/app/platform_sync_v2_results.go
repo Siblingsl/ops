@@ -269,6 +269,9 @@ func platformV2BatchLimits(resultType string) (maxBytes, maxRows int) {
 		return platformV2MetricBatchMax, platformV2MetricBatchRows
 	case "control":
 		return platformV2AccountBatchMax, 0
+	case platformCommentResultType:
+		// 评论结果：恒单条，走独立上报端点；不并入 catalog/content/metrics 批次。
+		return platformV2AccountBatchMax, 1
 	default:
 		return 0, 0
 	}
@@ -326,6 +329,13 @@ func platformV2ResultRowCount(resultType string, raw json.RawMessage) (int, erro
 	case "control":
 		var data platformV2ControlResult
 		return 0, decodePlatformV2Data(raw, &data)
+	case platformCommentResultType:
+		// 评论信封严格单条；解码失败（含批量数组）即拒绝，行数恒为 1。
+		result, err := decodePlatformCommentResult(raw)
+		if err != nil {
+			return 0, err
+		}
+		return len(result.Items), nil
 	default:
 		return 0, validation("result_type 不受支持")
 	}

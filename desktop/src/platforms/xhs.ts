@@ -711,8 +711,9 @@ export async function attachNoteBodies(
 
 // ---------- 评论事实（CF-P2-CXEF-06） ----------
 
-// 结论前置：本段只交付「注入式 mock 评论事实 + 单条结果信封」。真账号授权读取链路、
-// 服务端同步票据接线、UI 授权文案都未做；不声称评论采集已可用。
+// 结论前置：本段交付「评论事实解析 + 单条结果信封」。评论读取需由用户本人在小红书
+// 官方客户端/登录态内完成授权；适配器只读取连接保管人本人作品下的评论，逐条上报，
+// 不批量、不自动采集。真账号授权读取链路尚未接线，不声称评论采集已可用。
 export const XHS_COMMENT_FACT_SCHEMA = 'cxef06-comment-facts-v1';
 
 export type XhsCommentReason =
@@ -756,6 +757,45 @@ export interface XhsCommentResult {
   platform: string;
   external_account_key: string;
   items: XhsCommentFact[];
+}
+
+// 评论授权阶段（与服务端 platformCommentAuthorizationStage 口径一致）：
+// unauthorized 未授权 / authorized 已授权 / restricted 受限 / expired 过期 / failed 失败。
+// 阶段轴描述「这条评论当前能否读取」，不描述采集进行到哪一步。
+export type XhsCommentStage = 'unauthorized' | 'authorized' | 'restricted' | 'expired' | 'failed';
+
+// 归入 failed 阶段的不可读事实原因码，与服务端 platformCommentFailedReasons 对齐。
+const XHS_COMMENT_FAILED_REASONS: ReadonlySet<XhsCommentReason> = new Set([
+  'permission_denied',
+  'read_failed',
+  'parse_failed',
+  'comment_absent',
+  'body_absent',
+  'empty_body',
+  'comment_source_missing'
+]);
+
+// classifyXhsCommentStage 按登录态、连接可用性与评论读取原因分类授权阶段。
+// 未登录/要求验证 → unauthorized；受限/身份不符/网络受限 → restricted；已核验 → authorized。
+// 票据过期由服务端在提交时判 expired，客户端不据此推断已授权。
+export function classifyXhsCommentStage(input: {
+  loggedIn: boolean;
+  availability: string;
+  reason: XhsCommentReason | null;
+}): XhsCommentStage {
+  if (input.reason && XHS_COMMENT_FAILED_REASONS.has(input.reason)) return 'failed';
+  if (!input.loggedIn) return 'unauthorized';
+  switch (input.availability) {
+    case 'restricted':
+    case 'identity_mismatch':
+    case 'degraded':
+      return 'restricted';
+    case 'login_required':
+    case 'challenge_required':
+      return 'unauthorized';
+    default:
+      return 'authorized';
+  }
 }
 
 // 中性键约定，不是对平台字段的实测声明；真实契约须由 20/21 验证后由宿主提供。

@@ -8,15 +8,15 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// P0-4（CF-P2-CXEF-06 桌面消费接线）：评论单条上报 HTTP 入口。
+// P0-4（CF-P2-CXEF-06 桌面消费接线）：评论单条上报 HTTP 入口（A-05 UA-05-1 收口）。
 //
-// 边界（与 platform_comment_facts.go 的本地链路一致）：
+// 边界（与 platform_comment_facts.go 的事实层一致）：
 //   - 设备证明操作 platform.comment.ingest（连接保管人本机，desktopProofPlatformAccountScope）；
+//     证明挑战即授权票据：一次性消费、过期、工作区/会话绑定、防重放，在评论层复核；
 //   - 复用本地 comment 结果类型与 ingestPlatformCommentResultTx：严格单条、确定性去重 UUID、
 //     ON CONFLICT DO NOTHING 幂等；
 //   - author / published_at / parent_comment_id 只留事实层，comment_inbox 不落昵称（00082）；
-//   - 不扩 v2 结果类型白名单 / 阶段矩阵（产品授权文案未定，docs/37 §5 拍板项 4）；
-//     本端点是本地链路的 HTTP 化，语义仍是「授权采集 run 中逐条读取、逐条上报」；
+//   - 评论结果类型在 v2 白名单登记为 comment_facts，仍走本端点逐条上报，不并入 v2 批次；
 //   - 审计只记「上报了 1 条评论」事实与去重主键，不记内容、不记作者。
 
 func (s *Server) desktopIngestPlatformComment(w http.ResponseWriter, r *http.Request) error {
@@ -24,26 +24,33 @@ func (s *Server) desktopIngestPlatformComment(w http.ResponseWriter, r *http.Req
 	if err := s.pluginGuardlessDesktopGuard(id); err != nil {
 		return err
 	}
-	body, _, err := s.desktopReadAndVerifyProof(r, "platform.comment.ingest")
+	body, challenge, err := s.desktopReadAndVerifyProof(r, "platform.comment.ingest")
 	if err != nil {
+		return err
+	}
+	// 票据复核：伪造/过期/跨工作区/会话不匹配一律拒绝，不读取对方评论。
+	if err := validatePlatformCommentTicket(challenge, id, s.now()); err != nil {
 		return err
 	}
 	result, err := decodePlatformCommentResult(body)
 	if err != nil {
 		return err
 	}
+	if !platformCommentResultTypeAllowed(platformCommentResultType) {
+		return apiErr(http.StatusUnprocessableEntity, "comment_result_type_unsupported", "评论结果类型不受支持")
+	}
 	var accountID, workspaceID uuid.UUID
-	var accountPlatform, externalKey string
+	var accountPlatform, externalKey, availability string
 	// 同一工作区可能同时存在同平台多个连接（例如巡检号与验收号）。优先选择与
 	// 上报 external_account_key 精确匹配的活动连接；若没有匹配连接，仍取一条活动
 	// 连接交给下面的身份核对返回 409，而不是把“账号不一致”误报成 404。
 	if err := s.db.QueryRow(r.Context(), `
-		SELECT c.account_id::text, c.workspace_id::text, c.platform, c.external_account_key
+		SELECT c.account_id::text, c.workspace_id::text, c.platform, c.external_account_key, c.availability
 		FROM platform_connection c
 		WHERE c.user_id=$1 AND c.workspace_id=$2 AND c.platform=$3 AND c.state='active'
 		ORDER BY (c.external_account_key=$4) DESC, c.created_at
 		LIMIT 1`, id.UserID, id.WorkspaceID, result.Platform, result.ExternalAccountKey).Scan(
-		&accountID, &workspaceID, &accountPlatform, &externalKey); err != nil {
+		&accountID, &workspaceID, &accountPlatform, &externalKey, &availability); err != nil {
 		if err == pgx.ErrNoRows {
 			return apiErr(404, "not_found", "当前会话没有该平台的活动连接，评论上报缺少账号归属")
 		}
@@ -63,11 +70,12 @@ func (s *Server) desktopIngestPlatformComment(w http.ResponseWriter, r *http.Req
 	}); err != nil {
 		return err
 	}
+	stage := platformCommentAuthorizationStage("active", availability, result.Items[0].Reason)
 	s.audit(r.Context(), "platform_comment_ingest", "comment_inbox", insertedID, "ok",
-		map[string]any{"platform": result.Platform, "account_id": accountID.String(), "inserted": inserted})
+		map[string]any{"platform": result.Platform, "account_id": accountID.String(), "inserted": inserted, "stage": stage})
 	writeJSON(w, http.StatusOK, map[string]any{
-		"id": insertedID, "inserted": inserted,
-		"note": "评论授权文案待产品拍板（docs/37 §5 拍板项 4）；本接口为设备保管人本机逐条上报，不批量、不自动采集。",
+		"id": insertedID, "inserted": inserted, "stage": stage,
+		"note": "本接口为设备保管人本机逐条上报；评论读取需由你本人在官方客户端完成授权，不批量、不自动采集。",
 	})
 	return nil
 }

@@ -58,6 +58,33 @@ export function autoAdoptDisabledReason(): string {
   return '待每平台 10 篇以上逐字段正式验收完成后开放'
 }
 
+/**
+ * 评论授权阶段回显（A-05 UA-05-2）：只按连接真实状态分类，不把未核验能力标成已授权。
+ * 与服务端 platformCommentAuthorizationStage 口径一致：unauthorized/authorized/restricted/expired/failed。
+ * 评论读取始终逐条、由本人在官方客户端授权；这里只回显连接侧状态与失败原因，不承诺批量或自动采集。
+ */
+export function commentAuthHint(connection: PlatformConnection): { stage: 'unauthorized' | 'authorized' | 'restricted' | 'expired' | 'failed'; text: string; tone: 'ink' | 'gamboge' | 'red' } {
+  if (connection.state !== 'active') {
+    return { stage: 'unauthorized', text: '连接未激活，评论读取需先恢复平台连接并由本人在官方客户端授权', tone: 'gamboge' }
+  }
+  switch (connection.availability) {
+    case 'ready':
+      return { stage: 'authorized', text: '登录态已核验；评论按你本人在官方客户端的授权逐条读取，不批量、不自动采集', tone: 'ink' }
+    case 'restricted':
+      return { stage: 'restricted', text: '账号受限，评论读取受限，请先核对平台安全状态', tone: 'red' }
+    case 'identity_mismatch':
+      return { stage: 'restricted', text: '账号身份不符，需重新核对本人登录后才能读取评论', tone: 'red' }
+    case 'degraded':
+      return { stage: 'restricted', text: '网络受限，评论读取可能不完整', tone: 'gamboge' }
+    case 'login_required':
+      return { stage: 'unauthorized', text: '需要重新在官方客户端登录授权后才能读取评论', tone: 'gamboge' }
+    case 'challenge_required':
+      return { stage: 'unauthorized', text: '平台要求完成安全验证后才能读取评论', tone: 'gamboge' }
+    default:
+      return { stage: 'unauthorized', text: '评论授权状态待核验，请先重新核对平台登录', tone: 'gamboge' }
+  }
+}
+
 const coverageStageLabel: Record<string, string> = {
   profile: '账号资料',
   catalog: '作品列表',
@@ -463,9 +490,9 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
             ? '头条稳定身份与数据读取能力尚未验证。登录后不会自动同步作品，作品仍通过发布包手动发布。'
             : '尚未连接。登录平台账号后需要本人核对稳定身份；登录不会自动同步历史作品。'} </p>
           <p className="text-mist-400">服务端不会代你登录，也不会保存平台 Cookie 或密码。</p>
-          {/* P0-4（CF-P2-CXEF-06）：评论授权文案占位——产品文案待拍板（docs/37 §5 拍板项 4），
-              先如实告知现状：评论读取能力已在客户端实现链路，但未开放；文案定稿后替换。 */}
-          <p className="text-[12px] text-mist-500">评论区读取：尚未开放（授权说明文案待定，功能与文案会一并上线）。</p>
+          {/* A-05 UA-05-2：评论授权引导文案定稿。不夸大能力：评论读取需由你本人在小红书
+              官方客户端完成授权；OPS 不代你登录，也不会自动读取评论。 */}
+          <p className="text-[12px] text-mist-500">评论区读取：需由你本人在小红书官方客户端完成授权后开通；OPS 不会代你登录，也不会自动读取评论。</p>
           {!isToutiao && canManage && !adminOverride && policyQuery.data && (
             <div className="flex flex-wrap items-center gap-3 border-t border-mist-100 pt-3">
               <Switch label="启用本工作区平台数据读取" checked={policyQuery.data.policy.enabled} disabled={busy !== ''}
@@ -631,6 +658,16 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
       <AlertTriangle className="size-3.5" />{connection.failure_count} 次，达到 5 次会暂停自动采集
     </div>
   </Field>
+  const commentAuth = commentAuthHint(connection)
+  const commentAuthStageLabel: Record<typeof commentAuth.stage, string> = {
+    unauthorized: '未授权', authorized: '已授权', restricted: '受限', expired: '已过期', failed: '失败'
+  }
+  const commentAuthField = <Field label="评论读取授权" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
+    <div className="inline-flex flex-wrap items-center gap-2 text-[13px]">
+      <Badge tone={commentAuth.tone}>{commentAuthStageLabel[commentAuth.stage]}</Badge>
+      <span className="text-mist-600">{commentAuth.text}</span>
+    </div>
+  </Field>
   const loginAction = canOpenPlatform && <Button size="sm" variant="secondary" icon={<ExternalLink className="size-3.5" />} disabled={busy !== ''}
     onClick={openPlatformLogin} aria-label={connection.availability === 'ready' ? '打开平台后台或重新登录' : '重新登录平台账号'}
     title={connection.availability === 'ready' ? '打开平台后台或重新登录' : '重新登录平台账号'}
@@ -759,7 +796,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
       {desktopPresentation ? (
         <div className="desktop-platform-details">
           <section className="desktop-platform-information-grid" aria-label="连接信息">
-            {platformAccountField}{platformProfileField}{consentField}{lastVerifiedField}
+            {platformAccountField}{platformProfileField}{consentField}{commentAuthField}{lastVerifiedField}
           </section>
           <section className="desktop-platform-collection" aria-label="采集设置">
             <div className="desktop-platform-collection-grid">{autoCollectField}{autoAdoptField}{workspacePolicyField}</div>
@@ -767,7 +804,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
           </section>
         </div>
       ) : <div className="grid gap-4 p-5 sm:grid-cols-2">
-        {platformAccountField}{platformProfileField}{consentField}{autoCollectField}{autoAdoptField}{workspacePolicyField}{lastVerifiedField}{nextDueField}{failureField}
+        {platformAccountField}{platformProfileField}{consentField}{commentAuthField}{autoCollectField}{autoAdoptField}{workspacePolicyField}{lastVerifiedField}{nextDueField}{failureField}
       </div>}
 
       {selectedDetails && <PlatformSyncDetails key={`${accountId}:${selectedDetails.id}`} accountId={accountId} operation={selectedDetails} onClose={() => setDetailsOperation(null)} />}

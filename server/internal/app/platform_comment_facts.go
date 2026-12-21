@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net/http"
 	"strings"
 	"time"
 
@@ -15,13 +16,14 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// CF-P2-CXEF-06｜本人作品评论授权读取的 mock 适配器集成（续 CF-P2-CXEF-02）。
+// CF-P2-CXEF-06｜本人作品评论授权读取的事实层（续 CF-P2-CXEF-02；A-05 UA-05-1 收口）。
 //
 // 边界（docs/24 FR-CX-22、docs/27 C09/W17c、docs/34 §14.2）：
-//   - 这里定义的是**本地** comment 结果类型，不是 platform_sync v2 协议里的 result_type。
-//     v2 的结果类型白名单位于票据/派单/阶段矩阵（desktop_auth.go、platform_sync.go、
-//     platformV2StageAllowed），涉及尚未定稿的产品授权文案；本项不扩大该契约、不改票据、
-//     不改阶段矩阵、不新增任何 HTTP 端点或发送路径。
+//   - 评论结果类型在 v2 结果类型白名单中登记为 `comment_facts`（见 platformV2BatchLimits /
+//     platformV2ResultRowCount）；评论仍走独立的单条上报链路，不并入 catalog/content/metrics
+//     批次。票据沿用设备证明挑战（一次性消费、过期、工作区绑定、防重放），在评论层复核。
+//   - 授权阶段矩阵（与 v2 run 阶段 profile/catalog/content/metrics 正交）：
+//     unauthorized 未授权 / authorized 已授权 / restricted 受限 / expired 过期 / failed 失败。
 //   - 只接受**单条**结果（逐条入库）；不提供批量入库 / 全部采集 / 全部执行入口（D-117）。
 //   - comment_inbox 无外部评论 ID 列。去重靠确定性 UUID 作为主键：
 //     sha256("CF-P2-CXEF-06" <US> platform <US> externalAccountKey <US> commentID) 的前 16 字节，
@@ -31,11 +33,22 @@ import (
 //     author_alias 恒为空串——迁移 00082 明确「无 author_raw，默认不持久化真实昵称」；
 //     平台昵称属于非必要内容，不得借适配器读取链路绕过该约束。
 //   - 事实缺失一律 present:false + 原因码，绝不把「没有」写成空串；不可读的事实拒绝入库。
-//
-// 本文件目前只被定向测试调用：宿主真实授权读取链路（CDP 会话 → 服务端）尚未接线，
-// 因此不声称评论采集已可达、不抬交%、不标 done。
 
 const platformCommentFactSchema = "cxef06-comment-facts-v1"
+
+// platformCommentResultType 是评论结果在 v2 结果类型白名单中的登记类型。
+// 评论走独立的单条上报端点，不经过 v2 run 的批次提交；这里只做类型登记与合法性判定。
+const platformCommentResultType = "comment_facts"
+
+// platformCommentAllowedResultTypes 评论链路接受的结果类型白名单。
+var platformCommentAllowedResultTypes = map[string]bool{
+	platformCommentResultType: true,
+}
+
+// platformCommentResultTypeAllowed 判断结果类型是否在评论白名单内。
+func platformCommentResultTypeAllowed(resultType string) bool {
+	return platformCommentAllowedResultTypes[resultType]
+}
 
 var platformCommentReasons = map[string]bool{
 	"comment_source_missing": true,
@@ -45,6 +58,79 @@ var platformCommentReasons = map[string]bool{
 	"comment_absent":         true,
 	"body_absent":            true,
 	"empty_body":             true,
+}
+
+// 评论授权阶段矩阵（docs/46 A-05）。与 v2 run 阶段（profile/catalog/content/metrics）正交：
+// 这里只回答「这条评论当前能否读取」，不描述采集进行到哪一步。
+const (
+	// commentStageUnauthorized 未授权：当前会话尚未在本人官方客户端授权读取评论。
+	commentStageUnauthorized = "unauthorized"
+	// commentStageAuthorized 已授权：连接 active/ready，可逐条读取。
+	commentStageAuthorized = "authorized"
+	// commentStageRestricted 受限：连接受限或平台风控，只能逐条、不可批量。
+	commentStageRestricted = "restricted"
+	// commentStageExpired 过期：授权票据/会话已过期。
+	commentStageExpired = "expired"
+	// commentStageFailed 失败：读取被拒、传输失败或解析失败。
+	commentStageFailed = "failed"
+)
+
+// platformCommentStageOrder 仅用于测试与回显，固定矩阵顺序。
+var platformCommentStageOrder = []string{
+	commentStageUnauthorized, commentStageAuthorized, commentStageRestricted,
+	commentStageExpired, commentStageFailed,
+}
+
+// platformCommentFailedReasons 归入 failed 阶段的不可读事实原因码。
+var platformCommentFailedReasons = map[string]bool{
+	"permission_denied":      true,
+	"read_failed":            true,
+	"parse_failed":           true,
+	"comment_absent":         true,
+	"body_absent":            true,
+	"empty_body":             true,
+	"comment_source_missing": true,
+}
+
+// platformCommentAuthorizationStage 按连接状态、可用性与事实原因给出授权阶段。
+// reason 优先：任何不可读事实都落到 failed；再按连接状态/可用性区分未授权/受限/已授权。
+// 票据过期由票据校验单独判 expired，不进入本分类。
+func platformCommentAuthorizationStage(connectionState, availability string, reason *string) string {
+	if reason != nil && platformCommentFailedReasons[*reason] {
+		return commentStageFailed
+	}
+	if connectionState != "active" {
+		return commentStageUnauthorized
+	}
+	switch availability {
+	case "restricted", "platform_account_restricted", "denied", "paused":
+		return commentStageRestricted
+	}
+	return commentStageAuthorized
+}
+
+// validatePlatformCommentTicket 复核评论授权票据：伪造（空/非法标识）、过期、工作区绑定、
+// 会话绑定。一次性消费与防重放由设备证明挑战在验签前删除（见 desktopReadAndVerifyProof）：
+// 同一挑战第二次使用会因「已不存在」被 403 拒绝，不会重复生效。
+//
+// 票据绑定到当前工作区与会话；跨工作区提交、票据与会话不匹配一律拒绝，不读取对方评论。
+func validatePlatformCommentTicket(challenge desktopChallenge, id *identity, now time.Time) error {
+	if id == nil {
+		return apiErr(http.StatusUnauthorized, "comment_ticket_invalid", "评论授权票据缺失，请先完成设备验证")
+	}
+	if challenge.ID == uuid.Nil {
+		return apiErr(http.StatusForbidden, "comment_ticket_invalid", "评论授权票据无效或已伪造")
+	}
+	if !challenge.ExpiresAt.After(now) {
+		return apiErr(http.StatusForbidden, "comment_ticket_expired", "评论授权票据已过期，请重新在本人官方客户端授权")
+	}
+	if challenge.WorkspaceID != id.WorkspaceID {
+		return apiErr(http.StatusForbidden, "comment_ticket_workspace_mismatch", "评论授权票据不属于当前工作区")
+	}
+	if challenge.SessionID != id.SessionID {
+		return apiErr(http.StatusForbidden, "comment_ticket_session_mismatch", "评论授权票据与当前会话不匹配")
+	}
+	return nil
 }
 
 // platformCommentPresence 给六个字段逐个打 present 标记，缺字段与空值严格区分。
