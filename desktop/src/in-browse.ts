@@ -56,6 +56,16 @@ export type InBrowsePickResult =
   | { ok: true; data: InBrowsePickedElement }
   | { ok: false; reason: string };
 
+/** A-07 / UA-07-6：从 Reddit 帖子页只读摘取的结构化情报草稿（不含原帖长文）。 */
+export interface InBrowseRedditSignalDraft {
+  url: string;
+  subreddit: string;
+  title: string;
+  score: number | null;
+  num_comments: number | null;
+  comments: string[];
+}
+
 export interface InBrowseSnapshot {
   activeTabId: string | null;
   tabs: InBrowseTabSnapshot[];
@@ -604,9 +614,25 @@ export class InBrowseViewController {
     }
   }
 
-  /** 截图（JPEG，≤2MiB，与扩展 captureVisibleTab 同语义——内置视图走 webContents.capturePage）。 */
-  async screenshot(tabID?: string): Promise<{ ok: boolean; reason?: string; data?: { base64: string } }> {
+  /** A-07 / UA-07-6：从活动 Reddit 帖子页只读摘取结构化信号（标题/社区/可见分数/Top 评论）。
+   *  不自动爬取；预览确认后由渲染器单条提交到情报 API（Tier 2B 桌面摘取）。 */
+  async captureRedditSignal(tabID?: string): Promise<{ ok: boolean; reason?: string; data?: InBrowseRedditSignalDraft }> {
     const tab = tabID ? this.tabs.get(tabID) : this.activeTab();
+    if (!tab) return { ok: false, reason: 'no_active_tab' };
+    const url = tab.view.webContents.getURL();
+    if (!/^https?:\/\/([a-z0-9-]+\.)?reddit\.com\//.test(url)) {
+      return { ok: false, reason: 'not_reddit' };
+    }
+    try {
+      const result = await tab.view.webContents.executeJavaScript(`(${inBrowseRedditCaptureFn.toString()})(window.location.href)`, false);
+      return { ok: true, data: result };
+    } catch (err) {
+      return { ok: false, reason: 'capture_failed: ' + String((err as Error).message).slice(0, 120) };
+    }
+  }
+
+  /** 截图（JPEG，≤2MiB，与扩展 captureVisibleTab 同语义——内置视图走 webContents.capturePage）。 */
+  async screenshot(tabID?: string): Promise<{ ok: boolean; reason?: string; data?: { base64: string } }> {    const tab = tabID ? this.tabs.get(tabID) : this.activeTab();
     if (!tab) return { ok: false, reason: 'no_active_tab' };
     try {
       const image = await tab.view.webContents.capturePage();
@@ -851,5 +877,31 @@ function inBrowseExtractFn(selector: string, docRev: string): unknown {
   return {
     text: isValueControl ? String((el as HTMLInputElement).value ?? '').slice(0, 2000) : (el.textContent || '').trim().slice(0, 2000),
     tag: el.tagName.toLowerCase(),
+  };
+}
+
+// A-07 / UA-07-6：页面上下文只读抽取 Reddit 结构化线索；评论上限 5 条、每条 ≤200 字，不回传原帖长文。
+function inBrowseRedditCaptureFn(url: string): InBrowseRedditSignalDraft {
+  const titleEl = document.querySelector('h1[slot="title"], .post-title, h1');
+  const title = (titleEl?.textContent || document.title || '').trim().slice(0, 300);
+  const parts = new URL(url).pathname.split('/').filter(Boolean);
+  const subreddit = parts[0] === 'r' && parts[1] ? parts[1] : '';
+  const scoreText = document.querySelector('.score.unvoted, .score, [aria-label*="vote"]')?.textContent || '';
+  const score = parseInt(scoreText.replace(/[^0-9-]/g, ''), 10);
+  const commentText = document.querySelector('.comment-count, [aria-label*="comment"]')?.textContent || '';
+  const numComments = parseInt(commentText.replace(/[^0-9]/g, ''), 10);
+  const comments: string[] = [];
+  document.querySelectorAll('.comment-body, .Comment__body').forEach((el) => {
+    if (comments.length >= 5) return;
+    const t = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (t) comments.push(t);
+  });
+  return {
+    url,
+    subreddit,
+    title,
+    score: Number.isFinite(score) ? score : null,
+    num_comments: Number.isFinite(numComments) ? numComments : null,
+    comments,
   };
 }

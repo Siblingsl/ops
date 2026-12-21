@@ -1,0 +1,132 @@
+/* A-07 / UA-07-7：海外情报页面自有样式（Studio v7，不覆盖全局样式表）。 */
+
+html[data-presentation='ops-creative-desktop'] .intelligence-page {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intelligence-signal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intelligence-signal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.intelligence-signal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intelligence-signal-titles h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.intelligence-signal-sub,
+.intelligence-source-sub {
+  font-size: 12px;
+  color: var(--ops-mist-600, #5b6572);
+}
+
+.intelligence-signal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intelligence-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intelligence-keyword {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ops-mist-100, #eef1f5) 80%, transparent);
+}
+
+.intelligence-leads {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ops-ink-700, #2b333e);
+}
+
+.intelligence-actions,
+.intelligence-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.intelligence-adopt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intelligence-source-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intelligence-source-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+}
+
+.intelligence-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intelligence-source-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.intelligence-source-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.intelligence-source-card.is-disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 720px) {
+  .intelligence-source-form {
+    grid-template-columns: 1fr;
+  }
+}
