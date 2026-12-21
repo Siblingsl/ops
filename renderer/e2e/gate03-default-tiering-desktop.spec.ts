@@ -22,13 +22,13 @@ const tierAOn = [
 const tierOff = [
   'chrome_connect', 'browser_workspace', 'personal_memories', 'plugin_mcp', 'subagents',
   'voice_dictation', 'voice_realtime', 'computer_use',
-  'operations_directory', 'side_chat', 'today_ops',
+  'operations_directory', 'side_chat', 'today_ops', 'device_connector', 'conversation_share',
 ]
 
 const defaultAPI = 'http://127.0.0.1:8185'
 const binary = join(tmpdir(), `ops-e2e-gate03-desktop-${process.platform}.exe`)
 
-test('CF-GATE-03 P6：空 env 时工作台特性按 D-187+D-190+REF41 A6/A7 默认可达（13 开 / 11 关，共 24 项）', async ({ browser }) => {
+test('CF-GATE-03 P6：空 env 时工作台特性按 D-187+D-190+REF41 A6/A7 默认可达（13 开 / 13 关，共 26 项）', async ({ browser }) => {
   // go run 在 Windows 下是双进程树（go.exe + 编译产物），kill 不净；预编译成单二进制再 spawn。
   test.setTimeout(300_000)
   execFileSync('go', ['build', '-o', binary, './cmd/ops-e2e'], { cwd: resolve('../server'), stdio: 'pipe' })
@@ -80,7 +80,7 @@ test('CF-GATE-03 P6：空 env 时工作台特性按 D-187+D-190+REF41 A6/A7 默�
       for (const name of tierOff) {
         expect(bootstrap.features[name], `非 A 档 ${name} 应默认关`).toBe(false)
       }
-      expect(Object.keys(bootstrap.features).length).toBe(24)
+      expect(Object.keys(bootstrap.features).length).toBe(26)
     } finally {
       await context.close()
     }

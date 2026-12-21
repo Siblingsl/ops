@@ -82,9 +82,9 @@ test('OPT-U04：设置分组常量为 5 大常用组 + 1 个折叠高级区，�
   assert.equal(Array.from(registry.SETTINGS_GROUP_ORDER).at(-1), registry.ADVANCED_SETTINGS_GROUP, '高级区必须最后')
 })
 
-test('OPT-U04：settingsGroupOf 对 29 项逐一命中且无漏项，冻结项与系统工具进高级区', () => {
+test('OPT-U04：settingsGroupOf 对 30 项逐一命中且无漏项，冻结项与系统工具进高级区', () => {
   const entries = Array.from(registry.settingsEntries)
-  assert.equal(entries.length, 29, 'settingsEntries 仍应为 29 项')
+  assert.equal(entries.length, 30, 'settingsEntries 仍应为 30 项（D-245 新增 /settings/templates）')
   const order = new Set(Array.from(registry.SETTINGS_GROUP_ORDER))
   for (const entry of entries) {
     const group = registry.settingsGroupOf(entry)

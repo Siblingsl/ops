@@ -42,6 +42,8 @@ const AGENT_FEATURE_LABELS: { name: AgentWorkbenchFeatureName; label: string; hi
   // REF41 A6/A7：角色 bot 与工作流模板（默认开；服务端数据面已核验）。
   { name: 'agent_roles', label: '角色 bot', hint: '对话设置里的执行角色选择；白名单与预算取小' },
   { name: 'workflow_templates', label: '工作流模板', hint: '内置三模板启动只建计划，逐步确认执行' },
+  // D-245（B-06 接线）：对话共享/导出，默认关闭（D-238：默认不共享，管理员不可查看未共享对话）。
+  { name: 'conversation_share', label: '对话共享与导出', hint: '工作区内显式共享（只读/可评论）与脱敏导出；默认关闭，默认不共享', reason: '依赖工作台 UI；仅成员显式共享后可见' },
 ]
 
 // CF-GATE-03（D-187 P3）：B 档「前往设置」跳转目标；未列出的 B 档项留在本页开启即可。

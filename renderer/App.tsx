@@ -509,6 +509,8 @@ const Preferences = lazy(() => import('./pages/settings/Preferences'))
 const PersonalMemory = lazy(() => import('./pages/settings/PersonalMemory'))
 const Plugins = lazy(() => import('./pages/settings/Plugins'))
 const Skills = lazy(() => import('./pages/settings/Skills'))
+// UINT-W2：B-07 创作模板库（/settings/templates）。
+const TemplateLibrary = lazy(() => import('./pages/settings/Templates'))
 const Feishu = lazy(() => import('./pages/settings/Feishu'))
 const JobRuns = lazy(() => import('./pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('./pages/settings/ParserDiagnostics'))
@@ -680,6 +682,7 @@ function Authed() {
           <Route path="agent" element={<S><AgentSettings /></S>} />
           <Route path="capabilities" element={<S><CapabilitiesSettings /></S>} />
           <Route path="skills" element={<S><Skills /></S>} />
+          <Route path="templates" element={<S><TemplateLibrary /></S>} />
           <Route path="feishu" element={<S><Feishu /></S>} />
           <Route path="job-runs" element={<S><JobRuns /></S>} />
           <Route path="parser-diagnostics" element={<S><ParserDiagnostics /></S>} />

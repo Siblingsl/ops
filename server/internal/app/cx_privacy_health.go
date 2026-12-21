@@ -13,8 +13,8 @@ import (
 
 // cx_formal_downloads 特性开关（默认关闭）。
 // 环境变量 OPS_CX_FORMAL_DOWNLOADS=1 时开放；在调用点读取，便于单测用 t.Setenv 切换。
-// 接线请求（见最终报告「接线请求清单」）：由 UINT-Wn 将 cx_formal_downloads 登记进
-// agent_workbenchFeatureNames / G-02 基线，不在本工单改 agent_workbench.go/shared/server.go。
+// UINT-W2 已裁决：cx_formal_downloads 是独立 env 开关（不属于 OPS_AGENT_WORKBENCH_FEATURES 特性表），
+// 不登记进 agent_workbenchFeatureNames；默认关，仅测试/联调进程显式设 OPS_CX_FORMAL_DOWNLOADS=1。
 func cxFormalDownloadsEnabled() bool {
 	return strings.TrimSpace(os.Getenv("OPS_CX_FORMAL_DOWNLOADS")) == "1"
 }

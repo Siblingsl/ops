@@ -650,8 +650,8 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-error-1440.png' })
 })
 
-// DV2-65：空库（无任何 agent_feature.* 覆盖）按服务端 D-187 默认返回 13 开 / 11 关。
-test('S04T07 空库默认口径：概览 13 / 24 特性开启', async ({ page }) => {
+// DV2-65：空库（无任何 agent_feature.* 覆盖）按服务端 D-187 默认返回 13 开 / 13 关（D-245 新增 conversation_share 默认关）。
+test('S04T07 空库默认口径：概览 13 / 26 特性开启', async ({ page }) => {
   test.setTimeout(90_000)
   const defaultOn = [
     'workbench_ui', 'conversation_organize', 'context_refs', 'skill_requests', 'artifacts',
@@ -662,6 +662,7 @@ test('S04T07 空库默认口径：概览 13 / 24 特性开启', async ({ page })
     ...defaultOn,
     'chrome_connect', 'browser_workspace', 'personal_memories', 'plugin_mcp', 'subagents',
     'voice_dictation', 'voice_realtime', 'computer_use', 'operations_directory', 'side_chat', 'today_ops',
+    'device_connector', 'conversation_share',
   ]
   await electronPresentation(page)
   await loginAsSystemAdmin(page)
@@ -675,9 +676,9 @@ test('S04T07 空库默认口径：概览 13 / 24 特性开启', async ({ page })
   await page.goto('/settings/admin')
   const featureStat = page.getByTestId('admin-stat-features')
   await expect(featureStat).toContainText('13')
-  await expect(featureStat).toContainText('/ 24')
-  await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 24 开')
-  await expect(page.getByTestId('admin-card-agent')).toContainText('11 项默认关')
+  await expect(featureStat).toContainText('/ 26')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 26 开')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('13 项默认关')
 })
 
 // DV2-71：S04T07 §9.3 熔断恢复弹层——不再用 window.prompt，预填可编辑版本号、正整数校验、备注随提交写入。

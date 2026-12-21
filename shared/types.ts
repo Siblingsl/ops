@@ -1003,6 +1003,8 @@ export type AgentWorkbenchFeatureName =
   // REF41 A6/A7：角色 bot 与工作流模板（默认开）。
   | 'agent_roles'
   | 'workflow_templates'
+  // D-245（B-06 接线）：对话共享/导出，默认关闭（D-238 口径）。
+  | 'conversation_share'
 
 export interface SystemSettings {
   registration_open: boolean

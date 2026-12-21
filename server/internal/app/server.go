@@ -445,6 +445,8 @@ func (s *Server) buildRouter() http.Handler {
 			s.registerAgentRoutes(r)
 			s.registerSkillsRoutes(r)
 			s.registerFeishuRoutes(r)
+			// UINT-W2 接线：B-08 技能 A/B 只读实验统计（GET /api/v1/skills/experiment/ab）。
+			s.registerSkillExperimentRoutes(r)
 			r.Get("/parser-events/diagnostics", s.h(s.parserDiagnostics))
 			r.Post("/parser-recipes/{id}/verify", s.h(s.verifyParserRecipe))
 			r.Post("/parser-recipes/{id}/activate", s.h(s.activateParserRecipe))
@@ -535,6 +537,8 @@ func (s *Server) v3Routes(r chi.Router) {
 	r.Post("/creation-templates", s.h(s.createCreationTemplate))
 	r.Put("/creation-templates/{id}", s.h(s.updateCreationTemplate))
 	r.Delete("/creation-templates/{id}", s.h(s.deleteCreationTemplate))
+	// UINT-W2 接线：B-07 创作模板增强（impact/recommended/versions/copy）。
+	s.registerCreationTemplateEnhanceRoutes(r)
 	r.Post("/works/{id}/outline/review", s.h(s.reviewOutline))
 	r.Get("/works/{id}/copilot", s.h(s.listCopilot))
 	r.Post("/works/{id}/copilot", s.h(s.chatCopilot))

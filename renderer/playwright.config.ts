@@ -160,6 +160,10 @@ const sharedScenarios = [
   'toutiao-completion.spec.ts',
   'sec-rr7-navigation.spec.ts',
   'sec-tiptap3-bubble-menu.spec.ts',
+  // UINT-W2 接线：B-07 模板库、B-03 正式下载旅程、B-04 手工卡片预览接构建。
+  'tpl-library.spec.ts',
+  'cx19-formal-download-journey.spec.ts',
+  'ub04-manual-cards-build.spec.ts',
 ]
 
 const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates,device_connector'
@@ -273,6 +277,8 @@ export default defineConfig({
         OPS_E2E_DESKTOP_AI_ENABLED: '1',
         // REF41 I1-A5：桌面 claim/公开页采集需要服务端平台能力开关；仅测试进程。
         OPS_E2E_PLATFORM_ENABLED: '1',
+        // UINT-W2 接线：B-02/B-03 正式下载门禁开关（cx_formal_downloads，仅测试进程开启）。
+        OPS_CX_FORMAL_DOWNLOADS: '1',
       },
       reuseExistingServer: false,
       timeout: 120_000,

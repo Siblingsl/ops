@@ -42,6 +42,8 @@ var agentWorkbenchFeatureNames = []string{
 	"operations_directory", "side_chat", "today_ops",
 	// REF41 A6/A7：角色 bot 与工作流模板（服务端数据面已核验；默认开）。
 	"agent_roles", "workflow_templates",
+	// D-245（B-06 接线）：对话共享/导出开关，默认关闭（D-238 口径）。
+	"conversation_share",
 }
 
 // agentFeatureDefaultOn 是 D-187 已批准的 A 档 11 项：未配置 env / DB 时默认开。

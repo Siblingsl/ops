@@ -223,6 +223,8 @@ func agentClassifiedRouteList() map[string]string {
 		"POST /api/v1/public/conversion/{code}",
 		"POST /api/v1/skills/{id}/procedure/validate",
 		"POST /api/v1/skills/{id}/replay",
+		// UINT-W2：B-08 技能 A/B 只读实验统计（页面只读，不提供智能体工具）。
+		"GET /api/v1/skills/experiment/ab",
 		"GET /api/v1/usage/agent-cost",
 		"GET /api/v1/accounts/{accountId}/conversions",
 		"POST /api/v1/accounts/{accountId}/followers/backfill",
@@ -646,6 +648,11 @@ func agentClassifiedRouteList() map[string]string {
 		"POST /api/v1/creation-templates",
 		"PUT /api/v1/creation-templates/{id}",
 		"DELETE /api/v1/creation-templates/{id}",
+		// UINT-W2：B-07 创作模板增强（页面能力，不提供智能体工具）。
+		"GET /api/v1/creation-templates/impact",
+		"GET /api/v1/creation-templates/recommended",
+		"GET /api/v1/creation-templates/{id}/versions",
+		"POST /api/v1/creation-templates/{id}/copy",
 		// TP-01：丢掉灵感可撤销，但入口在收件箱，智能体不提供批量整理工具。
 		"POST /api/v1/inbox/{id}/restore",
 	} {

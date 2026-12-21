@@ -46,6 +46,8 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/capabilities', label: '智能体能力', group: '工作区设置', scope: '工作区', icon: Bot, keywords: '能力 工具 业务域 可用 权限' },
   // D-224 / OPT-W02：桌面端已放开技能库管理入口；桌面生成与聊天仍使用服务端同一技能规则。
   { path: '/settings/skills', label: '写作技能', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '技能 写作方法 指令包 导入 导出 AI 起草' },
+  // D-245（B-07 接线）：创作模板库（标签筛选/复制/版本/归因/推荐）。
+  { path: '/settings/templates', label: '创作模板库', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '模板 标签 复制 版本 推荐' },
   { path: '/settings/budget', label: 'AI 用量与成本', group: '工作区设置', scope: '工作区', icon: Gauge, keywords: '每日 token 上限 调用 费用', webHidden: true },
   { path: '/settings/usage', label: 'AI 用量与成本', desktopLabel: '完整用量报表', group: '数据与工具', scope: '工作区', icon: Gauge, keywords: 'token 每日 上限 费用', tool: true },
   { path: '/settings/quality', label: 'AI 质量看板', group: '数据与工具', scope: '工作区', icon: Activity, keywords: '独立工具', tool: true },
@@ -121,6 +123,7 @@ const SETTINGS_GROUP_BY_PATH: Record<string, SettingsGroupName> = {
   '/settings/budget': 'AI 模型',
   '/settings/preferences': '写作与风格',
   '/settings/skills': '写作与风格',
+  '/settings/templates': '写作与风格',
   '/settings/memory': '写作与风格',
   '/settings/words': '写作与风格',
   '/settings/hot-sources': '写作与风格',
