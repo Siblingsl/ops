@@ -58,6 +58,7 @@ func agentRunPath(c agentConversation, suffix string) string {
 
 // TestAG05RoundLimit：轮次用尽后运行 completed 且 reason=round_limit，事件序列完整。
 func TestAG05RoundLimit(t *testing.T) {
+	waitForIdleAgentRuns(t)
 	pid := env.ensureToolModel(t)
 	// 使用独立空账号，避免全量测试累积的作品列表挤出#repeat指令。
 	var account Account
@@ -181,6 +182,7 @@ func TestAG05ConcurrentRunLimits(t *testing.T) {
 // TestAG05Continue：未报告卡片合并为 action_result，reported_at 只报告一次，
 // 计数递增，达到 10 次返回 429，用户消息归零（第 6.4 节、第 13.2 节第 6 项）。
 func TestAG05Continue(t *testing.T) {
+	waitForIdleAgentRuns(t)
 	pid := env.ensureToolModel(t)
 	me := env.me(t)
 	userID, _ := uuid.Parse(me.UserID)
@@ -283,6 +285,7 @@ func (e *testEnv) agentTailMessages(t *testing.T, c agentConversation) int {
 
 // TestAG05Regenerate：执行过的卡片阻止重写；删除后续消息并替代未结束卡片（第 6.7 节）。
 func TestAG05Regenerate(t *testing.T) {
+	waitForIdleAgentRuns(t)
 	pid := env.ensureToolModel(t)
 	me := env.me(t)
 	userID, _ := uuid.Parse(me.UserID)

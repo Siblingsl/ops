@@ -136,6 +136,51 @@ type agentPreparedRun struct {
 	Replayed  bool
 }
 
+// agentRejectExhaustedGoalBudgetTx 在通用并发闸门（agent_run_busy / agent_limit_reached）之前，
+// 先判定同对话任务目标预算是否已耗尽，保证预算拒绝稳定返回 agent_goal_budget_reached（429）。
+// 目标快照变化、waiting_user 有待办等待、预算仍充足等情况交回 agentStartRunTx 统一判定，避免改变既有错误优先级。
+func (s *Server) agentRejectExhaustedGoalBudgetTx(ctx context.Context, tx pgx.Tx, c *agentConversation, model agentModelRef, trigger string) error {
+	if trigger == "compact" || trigger == "routine" || !agentWorkbenchFeatures()["goals"] {
+		return nil
+	}
+	var status string
+	var accountID, providerID uuid.UUID
+	var goalModel string
+	var runBudget, secondsBudget, usedRuns, usedSeconds, usedTokens int
+	var tokenBudget *int
+	err := tx.QueryRow(ctx, `SELECT status,account_id,model_provider_id,model,run_budget,seconds_budget,token_budget,used_runs,used_seconds,used_tokens
+		FROM agent_goal WHERE conversation_id=$1 AND status IN ('active','waiting_user','budget_limited')`, c.ID).
+		Scan(&status, &accountID, &providerID, &goalModel, &runBudget, &secondsBudget, &tokenBudget, &usedRuns, &usedSeconds, &usedTokens)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if status == "budget_limited" {
+		return apiErr(429, "agent_goal_budget_reached", "任务目标预算已用尽，请先提高预算并显式恢复后再继续")
+	}
+	if !agentSameUUID(c.AccountID, &accountID) || !agentSameUUID(&model.ProviderID, &providerID) || model.Model != goalModel {
+		return nil
+	}
+	exhausted := usedRuns >= runBudget || usedSeconds >= secondsBudget || tokenBudget != nil && usedTokens >= *tokenBudget
+	if !exhausted {
+		return nil
+	}
+	if status == "waiting_user" {
+		var pending bool
+		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM agent_action WHERE conversation_id=$1 AND status IN ('pending','needs_input','executing'))
+			OR EXISTS(SELECT 1 FROM agent_question WHERE conversation_id=$1 AND status='pending' AND expires_at>now())
+			OR EXISTS(SELECT 1 FROM agent_input WHERE conversation_id=$1 AND status IN ('pending','needs_review'))`, c.ID).Scan(&pending); err != nil {
+			return err
+		}
+		if pending {
+			return nil
+		}
+	}
+	return apiErr(429, "agent_goal_budget_reached", "任务目标预算已达到，请编辑目标预算后再继续")
+}
+
 // agentPrepareRun 串行化受理；模型调用在提交后仍由原 agentRun 循环执行。
 // 所有入口统一采用用户→会话的锁序，消息、结果报告、请求回执及 queued run 同时提交。
 func (s *Server) agentPrepareRun(ctx context.Context, original, selected *agentConversation, trigger string,
@@ -184,6 +229,11 @@ func (s *Server) agentPrepareRun(ctx context.Context, original, selected *agentC
 	}
 	// DEV-A13：先给"组内仍有子任务在跑"更具体的 409（否则会被笼统的 agent_run_busy 抢先）。
 	if err := s.checkDelegationAdoptionReady(ctx, tx, c.ID, trigger); err != nil {
+		return nil, err
+	}
+	// W7（E-19 并发预算回归）：目标预算耗尽必须先于通用并发闸门判定；否则并发消息撞上
+	// 已受理 run 尚未结束时会被 409 agent_run_busy 抢先，掩盖 agent_goal_budget_reached。
+	if err := s.agentRejectExhaustedGoalBudgetTx(ctx, tx, c, model, trigger); err != nil {
 		return nil, err
 	}
 	if err := agentCheckRunLimitsWith(ctx, tx, c.ID, owner); err != nil {

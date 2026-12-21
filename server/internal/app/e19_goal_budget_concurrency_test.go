@@ -114,3 +114,49 @@ func TestE19GoalBudgetConcurrentClaimNoOverdeduct(t *testing.T) {
 		t.Fatalf("秒/代币预算账务越界: seconds=%d tokens=%d", usedSeconds, usedTokens)
 	}
 }
+
+// W7 回归固化：同一对话内目标预算已耗尽且仍有在途 run 时，预算拒绝（429 agent_goal_budget_reached）
+// 必须先于通用并发闸门（409 agent_run_busy），避免并发受理时序导致拒绝码漂移。
+func TestE19GoalBudgetExhaustedPrecedesBusyGate(t *testing.T) {
+	t.Setenv(agentWorkbenchFeatureEnv, "goals,event_resume,run_control,plans")
+	providerID := env.ensureToolModel(t)
+	conversation := env.agentRunConversation(t, providerID)
+	t.Cleanup(func() { deleteConversations(t, conversation.ID) })
+	me := env.me(t)
+	userID, err := uuid.Parse(me.UserID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wsID, err := uuid.Parse(me.Workspace.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pid, err := uuid.Parse(providerID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var created struct {
+		Goal agentGoalView `json:"goal"`
+	}
+	env.mustJSON(t, http.MethodPost, agentRunPath(conversation, "goal"), map[string]any{
+		"request_id": uuid.NewString(), "objective": "预算耗尽优先于并发闸门",
+		"criteria":   []map[string]any{{"text": "返回预算耗尽"}},
+		"account_id": conversation.AccountID.String(),
+		"model":      map[string]any{"provider_id": providerID, "model": "mock-writer"},
+		"run_budget": 1, "seconds_budget": 1800,
+	}, &created)
+	if created.Goal.ID == uuid.Nil {
+		t.Fatalf("创建目标失败: %+v", created.Goal)
+	}
+	// 模拟已受理一次运行（used_runs=1）且该运行仍在途（running）。
+	if _, err := env.srv.db.Exec(t.Context(), `UPDATE agent_goal SET used_runs=1 WHERE id=$1`, created.Goal.ID); err != nil {
+		t.Fatal(err)
+	}
+	agentInsertRun(t, conversation.ID, wsID, userID, pid, "running", "message")
+	status, body := env.do(http.MethodPost, agentRunPath(conversation, "messages"), map[string]any{
+		"text": "预算耗尽优先于忙", "request_id": uuid.NewString(), "protocol_version": 2,
+	})
+	if status != http.StatusTooManyRequests || apiCode(body) != "agent_goal_budget_reached" {
+		t.Fatalf("预算已耗尽且存在在途 run 应返回 429 agent_goal_budget_reached，实际 %d %s", status, body)
+	}
+}

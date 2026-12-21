@@ -573,3 +573,26 @@ func (e *testEnv) push(t *testing.T, wk Work, extra map[string]any) []sseEvent {
 	}
 	return e.sse(t, "/api/v1/works/"+wk.ID.String()+"/wechat/push", in)
 }
+
+// W7：共享测试账号隔离。全量回归中 AG05 三例偶发 429 agent_limit_reached：根因是此前用例
+// 异步启动的运行/后台收尾仍占用同一 owner 账号的 agentMaxRunsPerUser 配额。只等待在途运行
+// 自然收尾（不跳过、不放宽任何断言）；超时则直接失败暴露污染，不静默继续。
+func waitForIdleAgentRuns(t *testing.T) {
+	t.Helper()
+	me := env.me(t)
+	deadline := time.Now().Add(20 * time.Second)
+	for {
+		var active int
+		if err := env.srv.db.QueryRow(context.Background(),
+			`SELECT count(*) FROM agent_run WHERE user_id=$1 AND status IN ('queued','running')`, me.UserID).Scan(&active); err != nil {
+			t.Fatal(err)
+		}
+		if active == 0 {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("共享测试账号仍有 %d 条在途运行未收尾，拒绝在污染状态下继续用例", active)
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
