@@ -480,6 +480,7 @@ func (s *Server) draftSection(w http.ResponseWriter, r *http.Request) error {
 			}
 		}
 	}
+	draftQuality := WritingQualityAddonBlock("UB-15-2/2", "UB-15-2/3", "UB-15-2/4")
 	user := fmt.Sprintf(`## 本段
 本段小标题：%s
 本段要点：%s
@@ -487,8 +488,11 @@ func (s *Server) draftSection(w http.ResponseWriter, r *http.Request) error {
 ## 任务说明
 只写本段正文，不要写本段小标题。长度约 %s。素材中没有的数据写成"【待核实：需要的内容】"。%s
 
+## 写作质量自检
+%s
+
 ## 输出格式
-直接输出 Markdown 正文。`, sec.Heading, sec.KeyPoint, length, typeRule)
+直接输出 Markdown 正文。`, sec.Heading, sec.KeyPoint, length, typeRule, draftQuality)
 	t := aiTask{Type: "section_draft", Account: m.Account, WorkID: &m.ID, User: user, Materials: mids, Work: work, Neighbors: neighbors,
 		History: sec.Heading + " " + sec.KeyPoint, Instruction: in.Instruction, Tier: s.pickTier(ctx, in.Tier), Refs: map[string]any{"section_id": sec.ID},
 		CXBasisEnabled: true, CXExpectedWorkRev: cxExpectedWorkRevision(m.Revision), CXSectionSources: cxDraftSectionSources(contextSections, sec.ID)}

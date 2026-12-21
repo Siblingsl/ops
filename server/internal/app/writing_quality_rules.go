@@ -356,6 +356,27 @@ type WritingQualityAddon struct {
 	Prompt string
 }
 
+// WritingQualityAddonBlock 按 addon ID 子集拼装提示词片段块；未知 ID 自动忽略。
+// 供 outline / section_draft / titles / organize_notes 构造点按需接入。
+func WritingQualityAddonBlock(ids ...string) string {
+	byID := make(map[string]WritingQualityAddon, 4)
+	for _, a := range WritingQualityAddons() {
+		byID[a.ID] = a
+	}
+	var b strings.Builder
+	for _, id := range ids {
+		a, ok := byID[id]
+		if !ok {
+			continue
+		}
+		if b.Len() > 0 {
+			b.WriteString("\n")
+		}
+		b.WriteString("- " + a.Title + "\n" + a.Prompt)
+	}
+	return strings.TrimSpace(b.String())
+}
+
 // WritingQualityAddons 汇总 UB-15-2 四类修复的提示词片段，供 UINT-W3 接入既有提示词构造点。
 // 片段只约束写法与自检，不含批量、定时、自动发布或“全部确认”类指令。
 func WritingQualityAddons() []WritingQualityAddon {

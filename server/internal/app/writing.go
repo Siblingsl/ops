@@ -189,11 +189,15 @@ func (s *Server) generateOutline(w http.ResponseWriter, r *http.Request) error {
 			refs["format_brief"] = m.ContentFormat
 		}
 	}
+	outlineQuality := WritingQualityAddonBlock("UB-15-2/1", "UB-15-2/2", "UB-15-2/3")
 	user := fmt.Sprintf(`## 任务说明
 围绕作者的核心观点，列出%s的大纲。每项给出小标题和本段要点；如果某段适合使用某条素材，在 material_ids 中填写该素材的 id（只能使用上面列出的素材 id）。%s
 
+## 写作质量自检
+%s
+
 ## 输出格式
-只输出 JSON：{"items":[{"heading":"小标题","key_point":"本段要点","material_ids":[]}]}`, outlineRange, structure)
+只输出 JSON：{"items":[{"heading":"小标题","key_point":"本段要点","material_ids":[]}]}`, outlineRange, structure, outlineQuality)
 	var out struct {
 		Items []OutlineItem `json:"items"`
 	}
@@ -593,6 +597,7 @@ func (s *Server) generateTitles(w http.ResponseWriter, r *http.Request) error {
 		want = 3
 		task = fmt.Sprintf("平台：%s。在保留原意的前提下，把这个%s再改写出 3 个不同写法，每个%s：%s", platformfmt.PlatformLabel(m.Account.Platform), label, limit, truncate(base, 64))
 	}
+	titleQuality := WritingQualityAddonBlock("UB-15-2/1")
 	user := fmt.Sprintf(`## 作品
 核心观点：%s
 正文摘要：
@@ -601,8 +606,11 @@ func (s *Server) generateTitles(w http.ResponseWriter, r *http.Request) error {
 ## 任务说明
 %s
 
+## 写作质量自检
+%s
+
 ## 输出格式
-只输出 JSON：{"titles":[{"text":"标题","style":"风格说明"}]}`, m.Viewpoint, bodyDigest(secs, 1500), task)
+只输出 JSON：{"titles":[{"text":"标题","style":"风格说明"}]}`, m.Viewpoint, bodyDigest(secs, 1500), task, titleQuality)
 	if len(recent) > 0 {
 		user += "\n\n避免与这些近期标题雷同：\n- " + strings.Join(recent, "\n- ")
 	}

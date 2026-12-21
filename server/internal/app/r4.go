@@ -204,13 +204,17 @@ func (s *Server) organizeNotes(w http.ResponseWriter, r *http.Request) error {
 	if in.Notes == "" {
 		return validation("请粘贴要点或口述转写文字")
 	}
+	organizeQuality := WritingQualityAddonBlock("UB-15-2/2", "UB-15-2/3", "UB-15-2/4")
 	user := fmt.Sprintf(`## 作者提供的要点
 %s
 
 ## 任务说明
 只整理和组织作者已提供的内容，写成带小标题的初稿 Markdown。不扩充作者未提供的事实；缺数据处用【待核实：…】。
 
-直接输出 Markdown。`, in.Notes)
+## 写作质量自检
+%s
+
+直接输出 Markdown。`, in.Notes, organizeQuality)
 	return s.streamAI(w, r, aiTask{Type: "organize_notes", Account: m.Account, WorkID: &m.ID, User: user}, nil)
 }
 
@@ -263,7 +267,8 @@ func (s *Server) applyOrganizedNotes(w http.ResponseWriter, r *http.Request) err
 type mdPart struct{ Heading, Body string }
 
 func parseMDSections(md string) []mdPart {
-	md = strings.TrimSpace(md)
+	// B-15 / xhs-06：快写初稿禁止把 Markdown 一级标题写进正文，先剔除 `# ` 行（保留 `## `）。
+	md = QuickWriteStripH1(md)
 	if md == "" {
 		return nil
 	}
