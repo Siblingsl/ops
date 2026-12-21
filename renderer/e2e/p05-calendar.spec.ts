@@ -154,3 +154,27 @@ test('P05 1440 下三态事件保留各自背景、文字与左边框，不被 a
   expect(baseRule!.color).toBe('')
   expect(baseRule!.cssText).not.toContain('--ops-accent')
 })
+
+test('P05 无账号空态：引导去添加账号，点击走 SPA 路由', async ({ page }) => {
+  const account = await registerAccount(page)
+  const origin = new URL(page.url()).origin
+
+  // 路由桩：账号列表返回空数组（无账号工作区）。
+  await page.route(/\/api\/v1\/accounts$/, (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: '[]',
+  }))
+
+  await page.goto(`${origin}/a/${account.id}/calendar`)
+  await expect(page.getByText('还没有可用账号，添加账号后即可安排内容日历')).toBeVisible()
+  await expect(page.getByTestId('calendar-empty-accounts')).toBeVisible()
+  // 空态不挂载月网格与日历工具栏交互。
+  await expect(page.getByTestId('desktop-calendar-month-grid')).toHaveCount(0)
+  await expect(page.getByTestId('desktop-calendar-toolbar')).toHaveCount(0)
+
+  const cta = page.getByRole('link', { name: '去添加账号' })
+  await expect(cta).toBeVisible()
+  await cta.click()
+  await expect(page).toHaveURL(/\/settings\/accounts/)
+})

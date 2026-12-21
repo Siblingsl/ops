@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, FormatBadge, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, StatusBadge, Tabs, platformLabelOf, platformFormatLabel } from '@/components/ui'
+import { Button, Card, cn, Empty, FormatBadge, Notice, PageHeader, PageLoading, PageState, PlatformMark, Select, StatusBadge, Tabs, platformLabelOf, platformFormatLabel } from '@/components/ui'
 import { errorMessage, get, patch } from '@/lib/api'
 import { useAccounts, useCanWrite, useCurrentAccount, useMe } from '@/lib/session'
 import type { CalendarItem, TopicPage, WorkListItem, WorkStatus } from '@/lib/types'
@@ -53,7 +53,8 @@ export default function CalendarPage() {
   const { data: me } = useMe()
   // P05 §6-1：viewer 只读。me 尚未加载时也按只读处理，避免首帧误开排期弹窗。
   const canWrite = Boolean(me) && roleCanWrite
-  const { data: accounts } = useAccounts()
+  const accountsQ = useAccounts()
+  const accounts = accountsQ.data
   const [view, setView] = useState<'month' | 'week'>('month')
   const [anchor, setAnchor] = useState(() => new Date())
   const [scope, setScope] = useState<'account' | 'all'>('account')
@@ -87,11 +88,27 @@ export default function CalendarPage() {
     getNextPageParam: (last) => last.next_cursor ?? undefined,
     enabled: !!acc,
   })
-  if (!acc) return <PageLoading />
   const pageHeader = <PageHeader title="内容日历" desc={desktopPresentation ? '计划是提醒，发布仍由你在平台完成。' : '把作品和选题拖到某一天，设为「计划发布日」。到日子只会提醒你，发布永远由你在平台后台完成。'}
     action={desktopPresentation
       ? <label className="desktop-calendar-scope-label"><span>账号范围</span><Select aria-label="日历账号范围" className="desktop-calendar-scope" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}><option value="account">当前账号</option><option value="all">全部账号</option></Select></label>
       : <Tabs value={scope} onChange={setScope} items={[{ value: 'account', label: '当前账号' }, { value: 'all', label: '全部账号' }]} />} />
+  // E-02（docs/46 §6 E-02 UE-02-1）：账号列表已加载、无错误且工作区信息就绪时，
+  // 无账号渲染引导空态并提供「去添加账号」入口；空态不挂载月网格交互。
+  const showEmptyAccounts = (accounts ?? []).length === 0 && !accountsQ.isLoading && !accountsQ.isError && Boolean(me)
+  if (!acc) {
+    if (showEmptyAccounts) return (
+      <div className="animate-fade-in desktop-calendar-page">
+        {pageHeader}
+        <div className="desktop-calendar-state-wrap mx-auto max-w-2xl px-6 py-16">
+          <div data-testid="calendar-empty-accounts">
+            <Empty icon={<CalendarDays className="size-5" />} title="还没有可用账号，添加账号后即可安排内容日历"
+              action={<Link to="/settings/accounts"><Button size="sm">去添加账号</Button></Link>} />
+          </div>
+        </div>
+      </div>
+    )
+    return <PageLoading />
+  }
   // XC-04：日历请求失败要给"加载失败 + 重试"，不能显示成空白日历。
   if (cal.isError || works.isError || topics.isError) {
     return <div className="animate-fade-in desktop-calendar-page">
