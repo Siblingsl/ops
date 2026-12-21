@@ -67,8 +67,8 @@ func TestSkillBuiltinRegistryMatchesDocument(t *testing.T) {
 	if len(names) != 12 || len(seen) != 12 {
 		t.Fatalf("document count: %d/%d", len(seen), len(names))
 	}
-	if len(builtinSkills) != 14 {
-		t.Fatalf("registry count: %d, want 14 (D-211 + A-07)", len(builtinSkills))
+	if len(builtinSkills) != 15 {
+		t.Fatalf("registry count: %d, want 15 (D-211 + A-07 + C-05)", len(builtinSkills))
 	}
 	pf := skillBuiltinByKey("builtin:publish_flow")
 	if pf == nil || pf.Fields.Name != "发布流程" || pf.Fields.Status != "active" || pf.Fields.TaskEnabled || !pf.Fields.AgentEnabled {

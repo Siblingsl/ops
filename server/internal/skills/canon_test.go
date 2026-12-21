@@ -226,11 +226,11 @@ func mustSkillTime(t *testing.T, s string) time.Time {
 	return tm
 }
 
-// T-SK-39（SK1 前置）：内置注册表 14 项（D-211：12 + builtin:publish_flow；A-07：builtin:reddit_signal_synthesis）、
+// T-SK-39（SK1 前置）：内置注册表 15 项（D-211：12 + builtin:publish_flow；A-07：builtin:reddit_signal_synthesis；C-05：builtin:wechat_channels_hook）、
 // key/UUID 唯一、确定性 UUID 全实例一致。
 func TestSkillBuiltinRegistry(t *testing.T) {
-	if len(builtinSkills) != 14 {
-		t.Fatalf("want 14 registered builtins (D-211 + A-07), got %d", len(builtinSkills))
+	if len(builtinSkills) != 15 {
+		t.Fatalf("want 15 registered builtins (D-211 + A-07 + C-05), got %d", len(builtinSkills))
 	}
 	seen := map[uuid.UUID]bool{}
 	for _, b := range builtinSkills {

@@ -157,6 +157,19 @@ var builtinSkills = []builtinSkill{
 	},
 	// UINT-W3：A-07 内置「Reddit 信号提炼与改编」（docs/44 §8，第 14 项）。
 	BuiltinRedditSignal,
+	// C-05：内置「视频号创作与草稿边界」（docs/44 §4.1/§9 Phase 3，第 15 项）。
+	// 纯指令：短标题 6–16 字、双封面、只存草稿、人工确认；不含自动发布/批量。
+	// 平台绑定待 UC-04-4 放开 wechat_channels 平台 CHECK 后再补 Platforms（当前 ValidPlatform 仍为 false）。
+	{
+		Key: "builtin:wechat_channels_hook", Version: 1,
+		Fields: SkillFields{
+			Name:    "视频号创作与草稿边界",
+			Summary: "视频号内容口径与只存草稿、人工确认的边界",
+			Triggers: "准备视频号作品、填写视频号后台或核对视频号封面标题时",
+			Instructions: "围绕视频号短标题（6–16 字，不用中文标点、emoji 与未闭合括号）、3:4 与 16:9 双封面、正文口语化短句组织内容。只填写并保存草稿，回读核对一致后停在人工确认点；不代点发布，不批量执行，不提供“全部发表”入口。需要挂公众号文章时按生态绑定关系选择扩展链接，不编造链接与数据。",
+			TaskTypes: []string{"section_draft", "image_suggest", "title"},
+		},
+	},
 }
 
 // skillBuiltinUUID 按第 13.1 节从完整 key 推导确定性 UUID（全实例一致）。
@@ -245,8 +258,9 @@ func checkBuiltinRegistry() error {
 	// D-211：REF41 A5 内置“发布流程”技能超出 D-156 十二个上限；上限放宽到 13，
 	// 仅容纳 builtin:publish_flow，其余 12 条正文/字段/版本不动。
 	// UINT-W3：A-07 增加 builtin:reddit_signal_synthesis（docs/44 §8），上限 14，既有 13 条不动。
-	if len(builtinSkills) > 14 {
-		return fmt.Errorf("D-211/UINT-W3 内置技能总数不得超过 14 个")
+	// C-05：增加 builtin:wechat_channels_hook（docs/44 §4.1/§9），上限 15，既有 14 条不动。
+	if len(builtinSkills) > 15 {
+		return fmt.Errorf("D-211/UINT-W3/C-05 内置技能总数不得超过 15 个")
 	}
 	// Procedure 校验（D-211）：JSON 数组、≤12 步、每步 title/action/gate 合法、
 	// tool 必须存在于工具目录或为空。

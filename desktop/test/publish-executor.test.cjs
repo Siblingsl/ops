@@ -288,7 +288,7 @@ test('P8 注册表覆盖 xhs/toutiao 桌面适配器，版本写入结果证据'
   const list = registry.list();
   assert.deepEqual(
     list.map((item) => [item.platform, item.version]),
-    [['xhs', 'xhs-fill-v1'], ['toutiao', 'toutiao-fill-v1']]
+    [['xhs', 'xhs-fill-v1'], ['toutiao', 'toutiao-fill-v1'], ['wechat_channels', 'channels-fill-v1']]
   );
   const xhs = registry.get('xhs');
   const preflight = await xhs.preflight(request());
