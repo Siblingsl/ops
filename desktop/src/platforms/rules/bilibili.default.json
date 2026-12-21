@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "platform": "bilibili",
+  "adapter_version": "bilibili-1",
+  "publish_adapter_version": "bilibili-fill-v1",
+  "mapping_version": 1,
+  "updated_at": "2026-12-21T00:00:00Z",
+  "urls": {
+    "creator_origin": "https://member.bilibili.com",
+    "main_origin": "https://www.bilibili.com",
+    "note_manager": "https://member.bilibili.com/platform/upload-manager/article",
+    "publish": "https://member.bilibili.com/platform/upload/video/frame"
+  },
+  "api_paths": {
+    "user_info": "/api/nav.json",
+    "posted_notes": "/api/arc/v1/upload/article/list",
+    "personal_info": "/api/x/web-interface/nav",
+    "comment_page": "/api/v2/reply/main"
+  },
+  "share_hosts": [
+    "www.bilibili.com",
+    "bilibili.com",
+    "member.bilibili.com",
+    "space.bilibili.com"
+  ],
+  "domains": [
+    "member.bilibili.com",
+    "passport.bilibili.com",
+    "space.bilibili.com",
+    "www.bilibili.com"
+  ],
+  "anchors": {
+    "account": "bilibili-account",
+    "title": "bilibili-title",
+    "editor": "bilibili-editor",
+    "prefill": [
+      "bilibili-upload"
+    ]
+  },
+  "selectors": {
+    "note_card": ".bili-video-card",
+    "note_card_covers": [
+      ".bili-video-card__cover",
+      ".bili-video-card__image"
+    ],
+    "title": [
+      "input[placeholder*=\"稿件标题\"]",
+      "input[placeholder*=\"标题\"]",
+      "input[name=\"title\"]",
+      ".video-title input",
+      ".article-title input"
+    ],
+    "editor": [
+      ".ql-editor",
+      ".ProseMirror",
+      "div.tiptap.ProseMirror[contenteditable=\"true\"]",
+      "[contenteditable=\"true\"]",
+      "[role=\"textbox\"][contenteditable=\"true\"]"
+    ],
+    "tag_input": [
+      "input[placeholder*=\"标签\"]",
+      "input[placeholder*=\"话题\"]",
+      "input[placeholder*=\"添加\"]"
+    ],
+    "image_tab_container": ".creator-tab, [role=\"tab\"], button, [role=\"button\"]",
+    "shadow_save_host": "bilibili-publish-btn[data-save-draft=\"true\"]",
+    "shadow_save_button_class": "bili-button",
+    "draft_save_texts": [
+      "存草稿",
+      "保存草稿",
+      "存为草稿"
+    ],
+    "image_tab_texts": [
+      "上传视频"
+    ],
+    "tag_chips": "[class*=\"tag\"] span, [class*=\"topic\"] span, [data-tag]"
+  },
+  "challenge": {
+    "pause_on_challenge": true,
+    "submit_blocked": true,
+    "captcha_selectors": [
+      ".geetest_panel",
+      ".geetest_holder",
+      "[class*=\"captcha\"]",
+      "[class*=\"verify\"]"
+    ],
+    "handoff_text": "检测到验证码/风控弹窗，已暂停自动填写；请人工完成验证后再继续，OPS 不绕过验证码。"
+  },
+  "readback": {
+    "note_body_keys": [
+      "desc",
+      "content",
+      "body",
+      "text"
+    ],
+    "comment_id_keys": [
+      "id",
+      "comment_id",
+      "rpid"
+    ],
+    "comment_body_keys": [
+      "content",
+      "message",
+      "text"
+    ],
+    "comment_time_keys": [
+      "time",
+      "create_time",
+      "published_at"
+    ],
+    "bilibili_field_keys": {
+      "title": "title",
+      "tid": "tid",
+      "copyright": "copyright",
+      "tags": "tags",
+      "cover": "cover",
+      "description": "description",
+      "dynamic_text": "dynamic_text"
+    },
+    "observation_field_paths": {
+      "view_times": "fixture.video.view_count",
+      "like_count": "fixture.video.likes",
+      "favorite_count": "fixture.video.favorites",
+      "comment_count": "fixture.video.replies",
+      "share_times": "fixture.video.shares",
+      "coins": "fixture.video.coins",
+      "danmaku": "fixture.video.danmaku"
+    }
+  }
+}

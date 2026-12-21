@@ -22,6 +22,15 @@ const targets = [
     source: path.join(root, 'src', 'platforms', 'rules', 'xhs.default.json'),
     target: path.join(root, '.build', 'platforms', 'rules', 'xhs.default.json'),
   },
+  // C-05：视频号 RulePack 同样是 JSON 资产，不参与 tsc 编译。
+  {
+    source: path.join(root, 'src', 'platforms', 'rules', 'channels.default.json'),
+    target: path.join(root, '.build', 'platforms', 'rules', 'channels.default.json'),
+  },
+  {
+    source: path.join(root, 'src', 'platforms', 'rules', 'bilibili.default.json'),
+    target: path.join(root, '.build', 'platforms', 'rules', 'bilibili.default.json'),
+  },
 ];
 
 for (const { source, target, dir } of targets) {

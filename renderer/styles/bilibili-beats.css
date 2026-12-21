@@ -1,0 +1,123 @@
+/* C-06 UC-06-2：B站节拍标记面板样式（最小可行，中性简约）。 */
+
+.bili-beats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bili-beats-head {
+  padding: 16px 16px 0;
+}
+
+.bili-beats-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.bili-beats-desc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.bili-beat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 0;
+  list-style: none;
+}
+
+.bili-beat-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.bili-beat-row {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bili-beat-name {
+  font-size: 13px;
+  color: #1f2937;
+}
+
+.bili-marker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bili-marker-chip {
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.bili-marker-chip.is-active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.bili-marker-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bili-marker-badge {
+  margin-left: 4px;
+}
+
+.bili-airdrop {
+  padding: 0 16px 16px;
+}
+
+.bili-airdrop-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.bili-airdrop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bili-airdrop-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.bili-airdrop-time {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+  color: #2563eb;
+}
