@@ -1,0 +1,176 @@
+/* B-05 / D-234：自然化改写侧栏（去 AI 腔）。自有样式，随 NaturalizePanel.tsx 引入。 */
+
+.nat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.nat-intro {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.nat-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.nat-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.nat-hint {
+  border: 1px dashed var(--ops-border);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.nat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nat-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ops-text);
+}
+
+.nat-section-head:hover {
+  color: var(--ops-accent);
+}
+
+.nat-section-count {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.nat-finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nat-finding {
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--ops-surface);
+}
+
+.nat-finding-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nat-severity {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.nat-message {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-text);
+}
+
+.nat-excerpt,
+.nat-hint-text {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ops-muted);
+}
+
+.nat-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.nat-suggestions {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nat-suggestion {
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--ops-subtle);
+}
+
+.nat-suggestion.adopted {
+  opacity: 0.72;
+}
+
+.nat-suggestion.ignored {
+  opacity: 0.55;
+}
+
+.nat-suggestion-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nat-feedback {
+  margin-left: auto;
+}
+
+.nat-suggestion-text {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--ops-text);
+}
+
+.nat-suggestion-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.nat-suggestion-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.nat-status {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.nat-status.adopted {
+  color: var(--ops-success);
+}
+
+.nat-status.ignored {
+  color: var(--ops-muted);
+}
