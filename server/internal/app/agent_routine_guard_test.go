@@ -42,20 +42,20 @@ func (env *testEnv) callRoutine(t *testing.T, h handlerFunc, id *identity, metho
 func TestAgentRoutineFeatureFlagOff(t *testing.T) {
 	owner := ownerIdentity(t)
 
-	list := env.callRoutine(t, env.srv.listAgentRoutineTasks, owner, "GET", "/api/v1/agent/routines", nil, nil)
+	list := env.callRoutine(t, env.srv.listAgentRoutineTasks, owner, "GET", "/api/v1/agent/restricted-routines", nil, nil)
 	assertShareErr(t, list, "agent_feature_unavailable")
 
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines",
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines",
 		validRoutineInput(), nil)
 	assertShareErr(t, create, "agent_feature_unavailable")
 
 	fakeID := uuid.NewString()
-	get := env.callRoutine(t, env.srv.getAgentRoutineTask, owner, "GET", "/api/v1/agent/routines/"+fakeID,
+	get := env.callRoutine(t, env.srv.getAgentRoutineTask, owner, "GET", "/api/v1/agent/restricted-routines/"+fakeID,
 		nil, map[string]string{"id": fakeID})
 	assertShareErr(t, get, "agent_feature_unavailable")
 
 	runs := env.callRoutine(t, env.srv.listAgentRoutineTaskRuns, owner, "GET",
-		"/api/v1/agent/routines/"+fakeID+"/runs", nil, map[string]string{"id": fakeID})
+		"/api/v1/agent/restricted-routines/"+fakeID+"/runs", nil, map[string]string{"id": fakeID})
 	assertShareErr(t, runs, "agent_feature_unavailable")
 }
 
@@ -67,7 +67,7 @@ func TestAgentRoutineRejectsMutatingTools(t *testing.T) {
 	// 登记阶段：混入写工具必须被校验拒绝。
 	in := validRoutineInput()
 	in.AllowedTools = []string{"global_search", "wechat__push"}
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines", in, nil)
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines", in, nil)
 	if create.status == http.StatusOK {
 		t.Fatalf("写工具必须被拒绝，got 200: %s", create.body)
 	}
@@ -115,7 +115,7 @@ func TestAgentRoutinePermissionIsolation(t *testing.T) {
 	editor, _ := seedWorkspaceMember(t, "editor")
 	viewer, _ := seedWorkspaceMember(t, "viewer")
 
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines", validRoutineInput(), nil)
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines", validRoutineInput(), nil)
 	if create.status != http.StatusOK {
 		t.Fatalf("owner 创建例行任务失败：%d %s", create.status, create.body)
 	}
@@ -126,15 +126,15 @@ func TestAgentRoutinePermissionIsolation(t *testing.T) {
 
 	for _, who := range []*identity{editor, viewer} {
 		get := env.callRoutine(t, env.srv.getAgentRoutineTask, who, "GET",
-			"/api/v1/agent/routines/"+created.ID.String(), nil, map[string]string{"id": created.ID.String()})
+			"/api/v1/agent/restricted-routines/"+created.ID.String(), nil, map[string]string{"id": created.ID.String()})
 		assertShareErr(t, get, "not_found")
 
 		patch := env.callRoutine(t, env.srv.patchAgentRoutineTask, who, "PATCH",
-			"/api/v1/agent/routines/"+created.ID.String(), map[string]any{"name": "越权改名"}, map[string]string{"id": created.ID.String()})
+			"/api/v1/agent/restricted-routines/"+created.ID.String(), map[string]any{"name": "越权改名"}, map[string]string{"id": created.ID.String()})
 		assertShareErr(t, patch, "not_found")
 
 		del := env.callRoutine(t, env.srv.deleteAgentRoutineTask, who, "DELETE",
-			"/api/v1/agent/routines/"+created.ID.String(), nil, map[string]string{"id": created.ID.String()})
+			"/api/v1/agent/restricted-routines/"+created.ID.String(), nil, map[string]string{"id": created.ID.String()})
 		assertShareErr(t, del, "not_found")
 	}
 }
@@ -146,7 +146,7 @@ func TestAgentRoutineBudgetGuard(t *testing.T) {
 
 	in := validRoutineInput()
 	in.Budget = json.RawMessage(`{"tokens": 1}`)
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines", in, nil)
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines", in, nil)
 	if create.status != http.StatusOK {
 		t.Fatalf("owner 创建例行任务失败：%d %s", create.status, create.body)
 	}
@@ -188,7 +188,7 @@ func TestAgentRoutineRetryLimit(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentRoutineFeatureFlag)
 	owner := ownerIdentity(t)
 
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines", validRoutineInput(), nil)
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines", validRoutineInput(), nil)
 	if create.status != http.StatusOK {
 		t.Fatalf("owner 创建例行任务失败：%d %s", create.status, create.body)
 	}
@@ -229,7 +229,7 @@ func TestAgentRoutinePeriodicTickInjectClock(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentRoutineFeatureFlag)
 	owner := ownerIdentity(t)
 
-	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/routines", validRoutineInput(), nil)
+	create := env.callRoutine(t, env.srv.createAgentRoutineTask, owner, "POST", "/api/v1/agent/restricted-routines", validRoutineInput(), nil)
 	if create.status != http.StatusOK {
 		t.Fatalf("owner 创建例行任务失败：%d %s", create.status, create.body)
 	}

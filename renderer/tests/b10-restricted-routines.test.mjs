@@ -23,15 +23,16 @@ test('RoutinesPanel：导出组件、走既有 API 封装、无批量执行文�
   const src = await readSource('pages/agent/RoutinesPanel.tsx');
   assert.match(src, /export function RoutinesPanel\(/);
   assert.match(src, /from '@\/lib\/api'/);
-  assert.ok(src.includes("get<RestrictedRoutine[]>('/agent/routines')"), '列表接口应为 /agent/routines');
-  assert.ok(src.includes('`/agent/routines/${routine.id}/runs`'), '单次运行接口应为 /agent/routines/:id/runs');
+  assert.ok(src.includes("get<RestrictedRoutine[]>('/agent/restricted-routines')"), '列表接口应为 /agent/restricted-routines');
+  assert.ok(src.includes('`/agent/restricted-routines/${routine.id}/runs`'), '单次运行接口应为 /agent/restricted-routines/:id/runs');
+  assert.ok(!src.includes("'/agent/routines") && !src.includes('`/agent/routines'), '不得占用既有 /agent/routines 命名空间');
 
   for (const phrase of forbiddenPhrases) {
     assert.ok(!src.includes(phrase), `面板出现禁用批量文案或处理器：${phrase}`);
   }
 
   // 引用的接口路径不得含发布 / 外发 / 导出类动词（JS 关键字 export 不计入）。
-  const endpoints = [...src.matchAll(/\/agent\/routines[^'`\s)]*/g)].map((match) => match[0]);
+  const endpoints = [...src.matchAll(/\/agent\/restricted-routines[^'`\s)]*/g)].map((match) => match[0]);
   assert.ok(endpoints.length > 0, '面板应引用受限任务接口');
   for (const endpoint of endpoints) {
     assert.ok(!/publish|submit-all|send|push|export/i.test(endpoint), `接口路径含禁用动词：${endpoint}`);

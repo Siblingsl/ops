@@ -259,9 +259,15 @@ func agentClassifiedRouteList() map[string]string {
 		"GET /api/v1/agent/shared-conversations",
 		"GET /api/v1/agent/conversations/{id}/export",
 		// UINT-W4：B-10 受限例行任务（只读/提案、写工具硬拒绝，页面管理入口，不进入智能体工具目录）。
-		"GET /api/v1/agent/routines/{id}/runs",
-		"POST /api/v1/agent/routines/{id}/runs",
-		"GET /api/v1/agent/routines/{id}/runs/{runId}",
+		// W7：迁移至独立命名空间 /api/v1/agent/restricted-routines，不再与既有 routines 的 /api/v1/agent/routines 冲突。
+		"GET /api/v1/agent/restricted-routines",
+		"POST /api/v1/agent/restricted-routines",
+		"GET /api/v1/agent/restricted-routines/{id}",
+		"PATCH /api/v1/agent/restricted-routines/{id}",
+		"DELETE /api/v1/agent/restricted-routines/{id}",
+		"GET /api/v1/agent/restricted-routines/{id}/runs",
+		"POST /api/v1/agent/restricted-routines/{id}/runs",
+		"GET /api/v1/agent/restricted-routines/{id}/runs/{runId}",
 		// UINT-W5：A-08 行业竞品分析（页面逐条操作/只读聚合，不进入智能体工具目录）。
 		"GET /api/v1/competitors/accounts",
 		"POST /api/v1/competitors/accounts",

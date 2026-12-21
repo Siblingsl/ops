@@ -86,7 +86,7 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
 
   const list = useQuery({
     queryKey: ['agent-routine-tasks'],
-    queryFn: () => get<RestrictedRoutine[]>('/agent/routines'),
+    queryFn: () => get<RestrictedRoutine[]>('/agent/restricted-routines'),
     staleTime: 0,
   })
 
@@ -133,8 +133,8 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
     setSaving(true)
     try {
       const payload = buildPayload()
-      if (editingID) await patch(`/agent/routines/${editingID}`, payload)
-      else await post('/agent/routines', payload)
+      if (editingID) await patch(`/agent/restricted-routines/${editingID}`, payload)
+      else await post('/agent/restricted-routines', payload)
       resetForm()
       await refresh()
     } catch (error) {
@@ -148,7 +148,7 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
     if (!canManage || saving) return
     setSaving(true)
     try {
-      await patch(`/agent/routines/${routine.id}`, { enabled: !routine.enabled })
+      await patch(`/agent/restricted-routines/${routine.id}`, { enabled: !routine.enabled })
       await refresh()
     } catch (error) {
       toast.error(errorMessage(error))
@@ -161,7 +161,7 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
     if (!canManage || saving) return
     setSaving(true)
     try {
-      await post(`/agent/routines/${routine.id}/runs`, {})
+      await post(`/agent/restricted-routines/${routine.id}/runs`, {})
       toast.success('已提交单次只读运行；结果将在执行记录中展示。')
       await refresh()
     } catch (error) {
@@ -175,7 +175,7 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
     if (!canManage || saving || !(await confirm({ title: `删除任务「${routine.name}」？`, desc: '历史运行记录将一并删除。', confirmText: '删除任务', danger: true }))) return
     setSaving(true)
     try {
-      await del(`/agent/routines/${routine.id}`, {})
+      await del(`/agent/restricted-routines/${routine.id}`, {})
       if (editingID === routine.id) resetForm()
       await refresh()
     } catch (error) {
@@ -302,7 +302,7 @@ export function RoutinesPanel({ canManage }: { canManage: boolean }) {
 function RoutineHistory({ routineID }: { routineID: string }) {
   const history = useQuery({
     queryKey: ['agent-routine-task-runs', routineID],
-    queryFn: () => get<RestrictedRun[]>(`/agent/routines/${routineID}/runs`),
+    queryFn: () => get<RestrictedRun[]>(`/agent/restricted-routines/${routineID}/runs`),
   })
   if (history.isLoading) return <p role="status" className="text-xs text-mist-500">正在读取执行记录…</p>
   if (history.isError) return <p role="alert" className="text-xs text-danger">执行记录读取失败：{errorMessage(history.error)}</p>

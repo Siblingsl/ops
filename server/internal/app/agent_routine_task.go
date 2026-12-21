@@ -94,15 +94,16 @@ type agentRoutineTaskInput struct {
 }
 
 // registerAgentRoutineRoutes 由 UINT-W4 在鉴权分组内调用，与既有 registerConversationShareRoutes 同构。
+// W7 修复：B-10 受限例行任务使用独立命名空间 /agent/restricted-routines，避免覆盖 agent.go 中既有 routines 的 /agent/routines。
 func (s *Server) registerAgentRoutineRoutes(r chi.Router) {
-	r.Get("/agent/routines", s.h(s.listAgentRoutineTasks))
-	r.Post("/agent/routines", s.h(s.createAgentRoutineTask))
-	r.Get("/agent/routines/{id}", s.h(s.getAgentRoutineTask))
-	r.Patch("/agent/routines/{id}", s.h(s.patchAgentRoutineTask))
-	r.Delete("/agent/routines/{id}", s.h(s.deleteAgentRoutineTask))
-	r.Get("/agent/routines/{id}/runs", s.h(s.listAgentRoutineTaskRuns))
-	r.Get("/agent/routines/{id}/runs/{runId}", s.h(s.getAgentRoutineTaskRun))
-	r.Post("/agent/routines/{id}/runs", s.h(s.startAgentRoutineTaskRun))
+	r.Get("/agent/restricted-routines", s.h(s.listAgentRoutineTasks))
+	r.Post("/agent/restricted-routines", s.h(s.createAgentRoutineTask))
+	r.Get("/agent/restricted-routines/{id}", s.h(s.getAgentRoutineTask))
+	r.Patch("/agent/restricted-routines/{id}", s.h(s.patchAgentRoutineTask))
+	r.Delete("/agent/restricted-routines/{id}", s.h(s.deleteAgentRoutineTask))
+	r.Get("/agent/restricted-routines/{id}/runs", s.h(s.listAgentRoutineTaskRuns))
+	r.Get("/agent/restricted-routines/{id}/runs/{runId}", s.h(s.getAgentRoutineTaskRun))
+	r.Post("/agent/restricted-routines/{id}/runs", s.h(s.startAgentRoutineTaskRun))
 }
 
 // agentRoutineMemberRole 重检目标用户在工作区的成员身份与角色；非 active 或非 owner/editor 视为无权。
