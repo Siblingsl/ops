@@ -26,7 +26,7 @@ export type EditorEvent =
   | { type: 'flush'; wait: Promise<unknown>[] }
   | { type: 'outline' }
 
-export type SidebarTab = 'materials' | 'copilot' | 'polish' | 'readthrough' | 'pending' | 'comments' | 'activity'
+export type SidebarTab = 'materials' | 'copilot' | 'polish' | 'naturalize' | 'readthrough' | 'pending' | 'comments' | 'activity'
 
 export function emitEditor(e: EditorEvent) {
   window.dispatchEvent(new CustomEvent<EditorEvent>('ops:editor', { detail: e }))

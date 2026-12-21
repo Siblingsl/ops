@@ -22,6 +22,7 @@ import { useCanWrite, useCurrentAccount, useInvalidate } from '@/lib/session'
 import { deleteWithUndo } from '@/lib/undo'
 import type { Account, InboxPage, Platform, Series, Topic, TopicPage, TopicStock, Work } from '@/lib/types'
 import { defaultFormat, formatDef } from '../../shared/platform-registry'
+import IntelligencePage from './intelligence/IntelligencePage'
 import './topics/topics-p03.css'
 
 // D-232：选题默认形态的偏好链——常用形态偏好首项 → 账号默认形态 → 平台默认形态。
@@ -636,14 +637,14 @@ function SeriesSuggestDrawer({ s, platform, accountId, onClose }: { s: Series; p
   )
 }
 
-type Tab = Topic['status'] | 'inbox' | 'series'
+type Tab = Topic['status'] | 'inbox' | 'series' | 'intelligence'
 
 export default function Topics() {
   const acc = useCurrentAccount()
   const canWrite = useCanWrite()
   const initialTopicFormat = preferredFormatFor(acc)
   const [params, setParams] = useSearchParams()
-  const tab: Tab = ['pending', 'adopted', 'dropped', 'inbox', 'series'].includes(params.get('tab') ?? '') ? params.get('tab') as Tab : 'pending'
+  const tab: Tab = ['pending', 'adopted', 'dropped', 'inbox', 'series', 'intelligence'].includes(params.get('tab') ?? '') ? params.get('tab') as Tab : 'pending'
   const setTab = (value: Tab) => {
     if (tab === value) return
     const next = new URLSearchParams(params)
@@ -788,6 +789,25 @@ export default function Topics() {
       setDetailBusy(false)
     }
   }
+  // UINT-W3：A-07 海外情报挂载为选题池子视图（不新建顶级导航）。
+  if (tab === 'intelligence') {
+    return (
+      <div className={cn('animate-fade-in', desktopPresentation && 'desktop-topics-page')}>
+        <PageHeader title="选题池" desc="海外情报雷达：把社区信号提炼成选题或素材，逐条确认，不批量执行。" />
+        <div className={cn('mb-5 flex flex-wrap items-center gap-3', desktopPresentation && 'desktop-topic-tabs')}>
+          <Tabs value={tab} onChange={setTab} items={[
+            { value: 'pending', label: '待定' },
+            { value: 'adopted', label: '已采用' },
+            { value: 'dropped', label: '已放弃' },
+            { value: 'inbox', label: '收件箱' },
+            { value: 'series', label: '系列' },
+            { value: 'intelligence', label: '海外情报' },
+          ]} />
+        </div>
+        <IntelligencePage />
+      </div>
+    )
+  }
   return (
     <div className={cn('animate-fade-in', desktopPresentation && 'desktop-topics-page')}>
       <PageHeader title="选题池" desc={desktopPresentation ? '先存下想法，再决定哪一条值得开始。' : '先把想法存下来，采用后再开始创作。'}
@@ -809,6 +829,7 @@ export default function Topics() {
           { value: 'dropped', label: '已放弃', count: desktopPresentation ? undefined : counts?.dropped },
           { value: 'inbox', label: desktopPresentation ? '收件箱' : <span className="inline-flex items-center gap-1"><Inbox className="size-3.5" />收件箱</span>, count: desktopPresentation ? undefined : inbox.data?.pages[0]?.total || undefined },
           { value: 'series', label: desktopPresentation ? '系列' : <span className="inline-flex items-center gap-1"><Layers className="size-3.5" />系列</span>, count: desktopPresentation ? undefined : series.data?.length || undefined },
+          { value: 'intelligence', label: desktopPresentation ? '海外情报' : <span className="inline-flex items-center gap-1"><Sparkles className="size-3.5" />海外情报</span> },
         ]} />
         {tab === 'pending' && !desktopPresentation && (
           <div className="ml-auto flex items-center gap-3">

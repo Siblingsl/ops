@@ -10,7 +10,7 @@ import (
 
 // D-01 / UD-01-2：媒体资产 API 权限、隔离、校验与去重。
 func TestMediaAssetCRUDAndValidation(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "媒体资产账号"), "媒体资产作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "媒体资产账号"), "媒体资产作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/media-assets"
 
 	// 合法本机资产登记：只登记元数据/哈希/规格，文件本体不经过服务端。
@@ -78,7 +78,7 @@ func TestMediaAssetCRUDAndValidation(t *testing.T) {
 
 // 客户端自报 passed 不被采信：服务端按规格重算预检结论。
 func TestMediaAssetPrecheckIgnoresClientSelfPass(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "预检账号"), "预检作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "预检账号"), "预检作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/media-assets"
 	body := map[string]any{
 		"role": "primary_video", "storage_mode": "desktop_local",
@@ -102,7 +102,7 @@ func TestMediaAssetPrecheckIgnoresClientSelfPass(t *testing.T) {
 
 // 工作区隔离：其他工作区访客读不到本作品资产。
 func TestMediaAssetWorkspaceIsolation(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "隔离账号"), "隔离作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "隔离账号"), "隔离作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/media-assets"
 	body := map[string]any{
 		"role": "primary_video", "storage_mode": "desktop_local", "local_path_hash": "p",
@@ -125,7 +125,7 @@ func TestMediaAssetWorkspaceIsolation(t *testing.T) {
 
 // viewer 角色对写操作 403。
 func TestMediaAssetViewerForbidden(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "访客账号"), "访客作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "访客账号"), "访客作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/media-assets"
 
 	var inv struct {

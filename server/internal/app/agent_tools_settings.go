@@ -7,7 +7,7 @@ var settingsModelTaskTypes = []string{
 	"default", "topic_suggest", "topic_hot_suggest", "outline", "section_draft", "section_edit", "title", "summary",
 	"fact_flag", "rewrite_plan", "section_rewrite", "review_analysis", "style_summary", "comic_storyboard",
 	"comic_panel_text", "comic_rewrite", "image_suggest", "image_gen", "organize_notes", "section_continue",
-	"hook_suggest", "outline_review", "copilot_chat", "read_through", "polish_check", "fix_suggest", "topic_score",
+	"hook_suggest", "outline_review", "copilot_chat", "naturalize_suggest", "read_through", "polish_check", "fix_suggest", "topic_score",
 	"profile_bootstrap", "account_positioning", "strategy_revise", "strategy_outline", "hot_relevance",
 	"daily_recommend", "reference_analyze", "material_extract", "material_tag", "inbox_triage", "memory_distill",
 	"tag_suggest", "review_attribution", "work_breakdown", "weekly_digest", "metric_screenshot", "layout_suggest",

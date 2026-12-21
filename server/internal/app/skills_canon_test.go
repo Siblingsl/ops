@@ -210,9 +210,9 @@ func mustSkillTime(t *testing.T, s string) time.Time {
 
 // T-SK-39（SK1 前置）：内置注册表 12 项、key/UUID 唯一、确定性 UUID 全实例一致。
 func TestSkillBuiltinRegistry(t *testing.T) {
-	// D-211：内置技能 12 + builtin:publish_flow = 13。
-	if len(builtinSkills) != 13 {
-		t.Fatalf("want 13 registered builtins (D-211), got %d", len(builtinSkills))
+	// D-211：内置技能 12 + builtin:publish_flow = 13；A-07：+ builtin:reddit_signal_synthesis = 14。
+	if len(builtinSkills) != 14 {
+		t.Fatalf("want 14 registered builtins (D-211 + A-07), got %d", len(builtinSkills))
 	}
 	seen := map[uuid.UUID]bool{}
 	for _, b := range builtinSkills {

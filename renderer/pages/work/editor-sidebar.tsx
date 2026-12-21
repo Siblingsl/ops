@@ -18,6 +18,7 @@ import { usePendingMemories, usePrefs, waitJob } from '@/lib/v3'
 import { usePageVisible } from '@/lib/visibility'
 import { emitEditor, scrollToSection, type SidebarTab, useEditorEvents } from './editor-tools'
 import { usePendingSections } from './editor-pending'
+import NaturalizePanel from './NaturalizePanel'
 
 interface Props {
   work: Work
@@ -41,6 +42,7 @@ const tabGroups: { label: string; tabs: TabDef[] }[] = [
   { label: '修改', tabs: [
     { id: 'readthrough', label: '通读', icon: <BookOpenCheck className="size-3.5" /> },
     { id: 'polish', label: '体检', icon: <Stethoscope className="size-3.5" /> },
+    { id: 'naturalize', label: '去AI腔', icon: <Sparkles className="size-3.5" /> },
   ] },
   { label: '协作', tabs: [
     { id: 'comments', label: '批注', icon: <MessageSquare className="size-3.5" /> },
@@ -101,6 +103,7 @@ export function EditorSidebar({ work, setWork, active, selection, tab, onTab: se
         {tab === 'materials' && <MaterialsTab work={work} setWork={setWork} active={active} />}
         {tab === 'copilot' && <CopilotTab work={work} active={active} selection={selection} />}
         {tab === 'polish' && <PolishTab work={work} />}
+        {tab === 'naturalize' && <NaturalizePanel work={work} active={active} />}
         {tab === 'readthrough' && <ReadThroughTab work={work} active={active} />}
         {tab === 'pending' && <PendingTab work={work} />}
         {tab === 'comments' && <CommentsTab work={work} active={active} selection={selection} list={commentList} refetch={() => { void comments.refetch() }} hasMore={comments.hasNextPage} loadingMore={comments.isFetchingNextPage} loadMore={() => { void comments.fetchNextPage() }} />}

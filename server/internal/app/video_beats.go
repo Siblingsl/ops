@@ -315,7 +315,8 @@ func validateBeatInputs(beats []beatInput) error {
 	var prevStart *float64
 	for i, b := range beats {
 		label := "第 " + strconv.Itoa(i+1) + " 拍"
-		if b.Position == nil || int(*b.Position) != i+1 {
+		// 位置可省略（服务端按顺序赋 1..N）；一旦显式给出，必须从 1 开始逐拍 +1 连续。
+		if b.Position != nil && *b.Position != float64(i+1) {
 			return validation(label + "位置必须从 1 连续编号")
 		}
 		if !beatTypes[b.BeatType] {

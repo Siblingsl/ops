@@ -8,7 +8,7 @@ import (
 
 // D-01 / UD-01-3：分镜 PUT/GET 校验与落库。
 func TestBeatsPutListAndValidate(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "分镜账号"), "分镜作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "分镜账号"), "分镜作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/beats"
 
 	beats := []map[string]any{
@@ -54,19 +54,13 @@ func TestBeatsPutListAndValidate(t *testing.T) {
 
 // HC-02：没有作者填写的核心观点，不得调模型生成分镜（409 human_step_required / H-02）。
 func TestBeatsGenerateRequiresViewpoint(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "观点前置账号"), "观点前置作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "观点前置账号"), "观点前置作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/beats/generate"
 
-	st, b := env.do("POST", base, map[string]any{})
-	if st != http.StatusConflict {
-		t.Fatalf("无观点生成 => %d %s，want 409", st, b)
-	}
-	var ae APIError
-	_ = json.Unmarshal(b, &ae)
-	if ae.Code != "human_step_required" {
-		t.Fatalf("错误码 = %s，want human_step_required", ae.Code)
-	}
-	detail, _ := ae.Detail.(map[string]any)
+	ae := env.expectErr(t, "POST", base, map[string]any{}, "human_step_required")
+	raw, _ := json.Marshal(ae.Error.Detail)
+	var detail map[string]any
+	_ = json.Unmarshal(raw, &detail)
 	if detail["checkpoint"] != "H-02" {
 		t.Fatalf("checkpoint = %v，want H-02", detail["checkpoint"])
 	}
@@ -100,7 +94,7 @@ func TestBeatsGenerateRequiresViewpoint(t *testing.T) {
 
 // SRT 反推：解析字幕生成草稿节拍，不落库；空/非法字幕 422。
 func TestBeatsFromSubtitle(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "字幕反推账号"), "字幕反推作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "字幕反推账号"), "字幕反推作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/beats/from-subtitle"
 
 	srt := "1\n00:00:01,000 --> 00:00:03,000\n第一句台词\n\n2\n00:00:03,500 --> 00:00:06,000\n第二句台词"
@@ -139,7 +133,7 @@ func TestBeatsFromSubtitle(t *testing.T) {
 
 // viewer 对分镜写操作 403。
 func TestBeatsViewerForbidden(t *testing.T) {
-	wk := drWork(t, drAccount(t, "xhs", "分镜访客账号"), "分镜访客作品", "draft", nil)
+	wk := drWork(t, drAccount(t, "xhs", "分镜访客账号"), "分镜访客作品", "drafting", nil)
 	base := "/api/v1/works/" + wk.ID.String() + "/beats"
 
 	var inv struct {

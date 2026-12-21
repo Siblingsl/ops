@@ -24,6 +24,8 @@ import { TitleCard } from './editor-title'
 import { ImagesCard } from './editor-images'
 import { WorkConflictDialog } from './section-save-dialogs'
 import { BuildPanel } from './BuildPanel'
+import { BeatsEditor } from './BeatsEditor'
+import { VideoAssetsPanel } from './VideoAssetsPanel'
 import { VisualPlanPanel } from './VisualPlanPanel'
 import { registerWorkFlush, useRegisterFlush, useSaveCoordinator, WorkSaveProvider, type WorkSaveCoordinator } from './work-save'
 import { activeCreationStep, creationSteps, creationProgress } from './work-progress'
@@ -796,7 +798,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
   const [position] = useState<{ sectionId?: string; tab?: SidebarTab }>(() => {
     try {
       const value = JSON.parse(localStorage.getItem(positionKey) || '{}')
-      const tabs: SidebarTab[] = ['materials', 'copilot', 'polish', 'readthrough', 'pending', 'comments', 'activity']
+      const tabs: SidebarTab[] = ['materials', 'copilot', 'polish', 'naturalize', 'readthrough', 'pending', 'comments', 'activity']
       return { sectionId: typeof value?.sectionId === 'string' ? value.sectionId : undefined, tab: tabs.includes(value?.tab) ? value.tab : undefined }
     } catch { return {} }
   })
@@ -1247,7 +1249,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {!focus && !readOnly && isBlankStart && !desktopPresentation && <QuickDraftModeCard work={work} setWork={setWorkStable} />}
         <article className={desktopPresentation ? cn('desktop-editor-paper space-y-5', isBlankStart && 'desktop-editor-blank') : 'contents'}>
         {resumedSection !== null && desktopPresentation && <div className="desktop-resume-notice" data-testid="resume-notice">
-          <span>已回到上次编辑的第 {resumedSection} 段 · 上次页签：{{ materials: '素材', copilot: '副驾驶', pending: '待核实', readthrough: '通读', polish: '体检', comments: '批注', activity: '动态' }[sideTab] ?? '素材'}</span>
+          <span>已回到上次编辑的第 {resumedSection} 段 · 上次页签：{{ materials: '素材', copilot: '副驾驶', pending: '待核实', readthrough: '通读', polish: '体检', naturalize: '去AI腔', comments: '批注', activity: '动态' }[sideTab] ?? '素材'}</span>
           <button type="button" aria-label="关闭位置提示" onClick={() => setResumedSection(null)}>×</button>
         </div>}
         {!focus && !readOnly && isBlankStart && desktopPresentation && (
@@ -1323,6 +1325,13 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {!desktopPresentation && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} hidden={focus} coordinator={coordinator} />}
         <ImagesCard work={work} setWork={setWorkStable} readOnly={readOnly} upload={upload} hidden={focus} />
         {work.platform === 'xhs' && <VisualPlanPanel work={work} canWrite={!readOnly} />}
+        {formatDef(work.platform, work.content_format)?.family === 'video' && (
+          <>
+            {/* UINT-W3：D-01 视频形态下的「媒体资产 / 分镜」面板壳（视频形态当前为 planned，可达后生效）。 */}
+            <VideoAssetsPanel work={work} canWrite={!readOnly} />
+            <BeatsEditor work={work} canWrite={!readOnly} />
+          </>
+        )}
         {work.platform === 'wechat_mp' && desktopPresentation && <div className="desktop-paper-build"><BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} /></div>}
         {desktopPresentation && <div className="desktop-paper-foot">作品末页 · 每个段落独立保存 · 上次保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</div>}
         </article>

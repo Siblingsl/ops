@@ -155,6 +155,8 @@ var builtinSkills = []builtinSkill{
 		},
 		Procedure: `[{"seq":1,"title":"确认平台与定位","action":"读作品与账号定位，确认目标平台与内容形态","tool":"","gate":"confirm"},{"seq":2,"title":"生成并校验 manifest","action":"构建发布 manifest 并校验字段完整性","tool":"","gate":"none"},{"seq":3,"title":"确认封面与文案","action":"核对封面素材与发布文案是否齐备","tool":"","gate":"confirm"},{"seq":4,"title":"填入后台并回读","action":"在平台后台填入内容并逐字段回读核对","tool":"","gate":"none"},{"seq":5,"title":"停在待你点发布","action":"回读一致后停在人机确认点，不代替用户点击发布","tool":"","gate":"confirm"},{"seq":6,"title":"登记已发布","action":"用户完成平台发布后登记链接与发布时间","tool":"","gate":"confirm"},{"seq":7,"title":"采集数据并复盘","action":"按节点采集数据并生成同龄对比复盘","tool":"","gate":"none"}]`,
 	},
+	// UINT-W3：A-07 内置「Reddit 信号提炼与改编」（docs/44 §8，第 14 项）。
+	BuiltinRedditSignal,
 }
 
 // skillBuiltinUUID 按第 13.1 节从完整 key 推导确定性 UUID（全实例一致）。
@@ -242,8 +244,9 @@ func checkBuiltinRegistry() error {
 	}
 	// D-211：REF41 A5 内置“发布流程”技能超出 D-156 十二个上限；上限放宽到 13，
 	// 仅容纳 builtin:publish_flow，其余 12 条正文/字段/版本不动。
-	if len(builtinSkills) > 13 {
-		return fmt.Errorf("D-211 内置技能总数不得超过 13 个")
+	// UINT-W3：A-07 增加 builtin:reddit_signal_synthesis（docs/44 §8），上限 14，既有 13 条不动。
+	if len(builtinSkills) > 14 {
+		return fmt.Errorf("D-211/UINT-W3 内置技能总数不得超过 14 个")
 	}
 	// Procedure 校验（D-211）：JSON 数组、≤12 步、每步 title/action/gate 合法、
 	// tool 必须存在于工具目录或为空。

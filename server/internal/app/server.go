@@ -447,6 +447,13 @@ func (s *Server) buildRouter() http.Handler {
 			s.registerFeishuRoutes(r)
 			// UINT-W2 接线：B-08 技能 A/B 只读实验统计（GET /api/v1/skills/experiment/ab）。
 			s.registerSkillExperimentRoutes(r)
+			// UINT-W3 接线：C-04 平台注册表、D-01 视频资产/分镜、D-02 视频复盘、A-07 情报、B-05 去 AI 味、B-06 对话共享/导出。
+			s.registerPlatformRegistryRoutes(r)
+			s.registerVideoAssetRoutes(r)
+			s.registerVideoReviewRoutes(r)
+			s.registerIntelligenceRoutes(r)
+			s.registerNaturalizeRoutes(r)
+			s.registerConversationShareRoutes(r)
 			r.Get("/parser-events/diagnostics", s.h(s.parserDiagnostics))
 			r.Post("/parser-recipes/{id}/verify", s.h(s.verifyParserRecipe))
 			r.Post("/parser-recipes/{id}/activate", s.h(s.activateParserRecipe))

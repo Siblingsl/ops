@@ -617,6 +617,7 @@ var taskTypes = []struct{ Type, Label string }{
 	{"hook_suggest", "开头钩子"},
 	{"outline_review", "大纲体检"},
 	{"copilot_chat", "副驾驶对话"},
+	{"naturalize_suggest", "去 AI 腔改写建议"},
 	{"read_through", "整篇通读"},
 	{"polish_check", "表达体检"},
 	{"fix_suggest", "检查项改法建议"},

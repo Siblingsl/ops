@@ -40,6 +40,7 @@ import { WorkflowTemplateDialog } from '@/pages/agent/workflow-dialog'
 import { RoutinePanel } from '@/pages/agent/RoutinePanel'
 import { AgentConversationList } from '@/pages/agent/ConversationList'
 import { ConversationHeader } from '@/pages/agent/ConversationHeader'
+import { ConversationShareExport } from '@/pages/agent/ConversationShareExport'
 import { addToLimitedList, COMMANDS, contextRefsPayload, deriveHeaderState, detectComposerTrigger, onboardingHint, removeComposerTrigger, shouldAutoOpenPanel, skillRequestsPayload } from '@/lib/agent-ui.js'
 import type { AgentCommand, ComposerTrigger } from '@/lib/agent-ui.js'
 import { modelKey, type PendingAgentMessage } from '@/pages/agent/MessageChrome'
@@ -1068,6 +1069,9 @@ ${draft.text}` : draft.text))
           ? <ConversationHeader state={headerState} editable={!!conversation && !bootstrapData.read_only} onRename={(title) => void renameConversation(title)}
             onTogglePanel={() => { setMobileListOpen(false); setWorkbenchPanelOpen((value) => !value) }} onOpenModels={() => navigate('/settings/models')}
             onPrivacySeen={() => savePrefs.mutate({ agent_privacy_notice_seen: true })}
+            shareAction={bootstrapData.features.conversation_share === true && conversation ? (
+              <ConversationShareExport conversationId={conversation.id} conversationTitle={conversation.title} canManage={!bootstrapData.read_only} />
+            ) : undefined}
             deviceAction={deviceDockEnabled ? (
               <IconButton label="手机设备" className="relative" data-testid="agent-device-toggle" aria-pressed={deviceDockOpen} onClick={() => setDeviceDockOpen((value) => !value)}>
                 <Smartphone className="size-4" />

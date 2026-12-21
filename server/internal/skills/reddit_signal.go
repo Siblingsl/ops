@@ -2,10 +2,10 @@ package skills
 
 // A-07 / UA-07-8：builtin:reddit_signal_synthesis 技能定义、四类改编模板与反洗稿规则。
 //
-// 接入说明（UINT-W3 接线）：本条目需追加进 builtinSkills 切片；
-// 当前内置计数守卫 13 位于 builtin.go checkBuiltinRegistry 与
-// skills/canon_test.go、app/skills_completeness_test.go、app/skills_canon_test.go，
-// 登记第 14 项时同步把计数基线 13→14（断言仍校验精确数量与唯一性，不放宽校验）。
+// 接入（UINT-W3 已登记）：A-07 已将本条目追加进 builtinSkills 切片（第 14 项）；
+// 计数守卫 13→14 位于 builtin.go checkBuiltinRegistry 与
+// skills/canon_test.go、app/skills_completeness_test.go、app/skills_canon_test.go。
+// TaskTypes 按 docs/44 §8 取允许清单内的 topic_suggest / organize_notes。
 
 // RedditAdaptTemplate 一类改编骨架。
 type RedditAdaptTemplate struct {
@@ -81,7 +81,7 @@ var BuiltinRedditSignal = Builtin{
 	Key: "builtin:reddit_signal_synthesis",
 	Fields: SkillFields{
 		Name:    "Reddit 信号提炼与改编",
-		Summary: "把海外社区信号提炼为共识 / 反对 / 痛点 / 线索，并落地为长文、短视频、图文、口播四类骨架；只使用结构化摘要与作者确认观点。",
+		Summary: "把海外社区信号提炼为共识/反对/痛点/线索，落地为四类改编骨架",
 		Triggers: "海外情报、Reddit 信号、社区趋势、痛点提炼、选题改编、信息差",
 		Instructions: "1. 输入只允许信号的结构化字段：标题、社区、关键词、结构化线索、用户已确认观点；不得读取或复述原帖长文。\n" +
 			"2. 先提炼核心共识、反对质疑、真实痛点与可跟进线索；区分“社区观点”与“已核实事实”，未核实项标注待核实。\n" +
@@ -89,9 +89,11 @@ var BuiltinRedditSignal = Builtin{
 			"4. 改编必须补本土观察与创作者个人观点，禁止单纯搬运。\n" +
 			"5. 按四类模板之一产出骨架：long_article / short_video / image_note / oral_script。\n" +
 			"6. 命中暴力、NSFW、政治、仇恨、灾害等风险标签的信号，先交人工复核，不直接成文。",
-		Platforms:      []string{"wechat_mp", "xhs", "toutiao", "douyin"},
-		ContentFormats: []string{"long_article", "image_note", "short_video", "oral_script"},
-		TaskTypes:      []string{"topic", "adapt"},
+		// UINT-W3 接线：平台取注册表当前 available 平台（wechat_mp/xhs/toutiao；planned 平台不可选），
+		// 形态留空表示不限（四类改编模板见 RedditAdaptTemplates）；TaskTypes 取允许清单内两项。
+		Platforms:      []string{"wechat_mp", "xhs", "toutiao"},
+		ContentFormats: []string{},
+		TaskTypes:      []string{"topic_suggest", "organize_notes"},
 		TaskEnabled:    true,
 		AgentEnabled:   true,
 		Status:         "active",

@@ -1486,7 +1486,13 @@
       "00141_parser_event_asset_fk.sql",
       "00142_account_format_unlock.sql",
       "00143_creation_template_platform.sql",
-      "00144_agent_device_connector.sql"
+      "00144_agent_device_connector.sql",
+      "00145_creation_template_enhance.sql",
+      "00146_skill_exclusion_log.sql",
+      "00147_intelligence_reddit.sql",
+      "00148_video_assets.sql",
+      "00149_conversation_share.sql",
+      "00150_video_metrics_review.sql"
     ],
     "shell": {
       "nav": [
@@ -1675,6 +1681,7 @@
         "computer_use",
         "context_refs",
         "conversation_organize",
+        "conversation_share",
         "device_connector",
         "document_parse",
         "event_resume",
@@ -1713,6 +1720,41 @@
   },
   "deltas": [
     {
+      "category": "flag_default_on",
+      "id": "agent_roles",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A6/A7 默认开登记（对应 flag added 的另一半）"
+    },
+    {
+      "category": "flag_default_on",
+      "id": "workflow_templates",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A6/A7 默认开登记（对应 flag added 的另一半）"
+    },
+    {
+      "category": "flag",
+      "id": "agent_roles",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A6/A7 角色 bot 与工作流模板开关（默认开，服务端数据面已核验；UI 接线需要）"
+    },
+    {
+      "category": "flag",
+      "id": "conversation_share",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "UINT-W2/W3 接线登记"
+    },
+    {
+      "category": "flag",
+      "id": "device_connector",
+      "change": "added",
+      "decision": "D-233",
+      "reason": "DEV-DC04-S5：device_connector 手机设备连接器开关（默认关）"
+    },
+    {
       "category": "flag",
       "id": "operations_directory",
       "change": "added",
@@ -1732,6 +1774,13 @@
       "change": "added",
       "decision": "D-190",
       "reason": "FN-11 今日运营默认关"
+    },
+    {
+      "category": "flag",
+      "id": "workflow_templates",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A6/A7 角色 bot 与工作流模板开关（默认开，服务端数据面已核验；UI 接线需要）"
     },
     {
       "category": "migration",
@@ -1769,55 +1818,6 @@
       "change": "added",
       "decision": "D-195",
       "reason": "REF41 P4 发布四态与平台能力矩阵；docs/41 原计划 00114_publish_channels.sql，因并行会话占用 00114/00115 顺延为 00116"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent/capabilities",
-      "change": "added",
-      "decision": "D-152",
-      "reason": "P1/TL-01 设置内只读能力清单；D-152 设计批准，§17.2 TL-01 A"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent/conversations/{id}/browser-grants",
-      "change": "added",
-      "decision": "D-190",
-      "reason": "BR-09 只读当前活动租约"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent/conversations/{id}/goal-runs",
-      "change": "added",
-      "decision": "D-152",
-      "reason": "FN-05 按运行迭代只读投影"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent/observability",
-      "change": "added",
-      "decision": "D-189",
-      "reason": "只读观测端点"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent/today-ops",
-      "change": "added",
-      "decision": "D-190",
-      "reason": "FN-11 今日运营只读聚合"
-    },
-    {
-      "category": "route",
-      "id": "POST /agent/conversations/{id}/browser-handback",
-      "change": "added",
-      "decision": "D-152",
-      "reason": "BR-08 交回 Agent，D-152 浏览器控制设计"
-    },
-    {
-      "category": "route",
-      "id": "POST /agent/conversations/{id}/browser-handoff",
-      "change": "added",
-      "decision": "D-152",
-      "reason": "BR-08 用户接管，D-152 浏览器控制设计"
     },
     {
       "category": "migration",
@@ -1890,32 +1890,11 @@
       "reason": "REF41 I7 UTM 链接、签名回传与转化归因；00125 已被 I6 使用，实际取下一可用号 00126；同作品同平台用 active 部分唯一索引保留 disabled 历史链接；D-208"
     },
     {
-      "category": "route",
-      "id": "GET /agent-capability-gaps",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A3 能力缺口台账所有者只读列表；D-209"
-    },
-    {
-      "category": "route",
-      "id": "PATCH /agent-capability-gaps/{id}",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A3 能力缺口状态标记；D-209"
-    },
-    {
       "category": "migration",
       "id": "00127_agent_capability_gap.sql",
       "change": "added",
       "decision": "D-209",
       "reason": "REF41 A3 能力缺口台账表；00126 已用，实际取下一可用号 00127；D-209"
-    },
-    {
-      "category": "route",
-      "id": "GET /agent-runs/{id}/cost",
-      "change": "added",
-      "decision": "D-210",
-      "reason": "REF41 A8 单 run 成本与 token 只读接口；按 workspace 限定，不返回跨工作区数据；D-210"
     },
     {
       "category": "migration",
@@ -1926,17 +1905,17 @@
     },
     {
       "category": "migration",
-      "id": "00130_skill_procedure.sql",
-      "change": "added",
-      "decision": "D-211",
-      "reason": "REF41 A5 skill.procedure/procedure_version/source_run_id/distill_confidence/replay_policy、origin 枚举扩 distilled/builtin、agent_run trigger 扩 skill_replay；docs/41 计划 00122_skill_procedure.sql 已被 I3 占用（D-203），00129 已被并发 A6 agent_roles 占用，实际取 00130；D-211"
-    },
-    {
-      "category": "migration",
       "id": "00129_agent_roles.sql",
       "change": "added",
       "decision": "D-201",
       "reason": "REF41 A6 角色 bot 与工具白名单；docs/41 计划 00123_agent_roles.sql 按台账 §1.1 顺延取实际下一可用号 00129；D-201"
+    },
+    {
+      "category": "migration",
+      "id": "00130_skill_procedure.sql",
+      "change": "added",
+      "decision": "D-211",
+      "reason": "REF41 A5 skill.procedure/procedure_version/source_run_id/distill_confidence/replay_policy、origin 枚举扩 distilled/builtin、agent_run trigger 扩 skill_replay；docs/41 计划 00122_skill_procedure.sql 已被 I3 占用（D-203），00129 已被并发 A6 agent_roles 占用，实际取 00130；D-211"
     },
     {
       "category": "migration",
@@ -1996,13 +1975,6 @@
     },
     {
       "category": "migration",
-      "id": "00140_browser_task_policy.sql",
-      "change": "added",
-      "decision": "D-208",
-      "reason": "REF41 F5 浏览器任务三道闸：browser_task_policy（五目的枚举/URL 白名单 1–20/allowed_actions/expires_at<=created_at+48h CHECK/status 三态）；docs/41 计划号 00132 顺延取实际下一可用号 00140"
-    },
-    {
-      "category": "migration",
       "id": "00139_parser_learning.sql",
       "change": "added",
       "decision": "D-214",
@@ -2010,46 +1982,17 @@
     },
     {
       "category": "migration",
+      "id": "00140_browser_task_policy.sql",
+      "change": "added",
+      "decision": "D-208",
+      "reason": "REF41 F5 浏览器任务三道闸：browser_task_policy（五目的枚举/URL 白名单 1–20/allowed_actions/expires_at<=created_at+48h CHECK/status 三态）；docs/41 计划号 00132 顺延取实际下一可用号 00140"
+    },
+    {
+      "category": "migration",
       "id": "00141_parser_event_asset_fk.sql",
       "change": "added",
       "decision": "D-217",
       "reason": "REF41 F4-N5 收口：parser_event.sample_asset_id 补 asset 外键（ON DELETE SET NULL NOT VALID，历史行不回写）"
-    },
-    {
-      "category": "flag",
-      "id": "agent_roles",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A6/A7 角色 bot 与工作流模板开关（默认开，服务端数据面已核验；UI 接线需要）"
-    },
-    {
-      "category": "flag",
-      "id": "workflow_templates",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A6/A7 角色 bot 与工作流模板开关（默认开，服务端数据面已核验；UI 接线需要）"
-    },
-    {
-      "category": "flag_default_on",
-      "id": "agent_roles",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A6/A7 默认开登记（对应 flag added 的另一半）"
-    },
-    {
-      "category": "flag_default_on",
-      "id": "workflow_templates",
-      "change": "added",
-      "decision": "D-209",
-      "reason": "REF41 A6/A7 默认开登记（对应 flag added 的另一半）"
-    },
-    {
-      "category": "shell",
-      "id": "desktopNavGroups",
-      "change": "changed",
-      "decision": "D-224",
-      "exception": false,
-      "reason": "OPT-U04：AI 对话上移主导航第一组，桌面侧栏收敛为 AI 助手/创作/资产与复盘三组（运营入口保留）"
     },
     {
       "category": "migration",
@@ -2066,27 +2009,6 @@
       "reason": "账号体系与平台形态重构：creation_template.platform + 索引"
     },
     {
-      "category": "route",
-      "id": "POST /accounts/{id}/format-suggest",
-      "change": "added",
-      "decision": "D-232",
-      "reason": "T12 AI 形态建议接口（只建议不落库，roleEditor）；D-232 平台独立形态 §4.10/§7.4"
-    },
-    {
-      "category": "route",
-      "id": "POST /accounts/{id}/profile-suggest",
-      "change": "added",
-      "decision": "D-232",
-      "reason": "T12 AI 账号画像识别建议接口（只建议不落库，roleEditor）；D-232 §4.10/§7.4"
-    },
-    {
-      "category": "flag",
-      "id": "device_connector",
-      "change": "added",
-      "decision": "D-233",
-      "reason": "DEV-DC04-S5：device_connector 手机设备连接器开关（默认关）"
-    },
-    {
       "category": "migration",
       "id": "00144_agent_device_connector.sql",
       "change": "added",
@@ -2094,11 +2016,81 @@
       "reason": "DEV-DC03-S1：安卓/iOS 设备连接器 5 表与索引"
     },
     {
+      "category": "migration",
+      "id": "00145_creation_template_enhance.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "B-07 创作模板增强（D-235）"
+    },
+    {
+      "category": "migration",
+      "id": "00146_skill_exclusion_log.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "B-08 技能系统收口（实验/排除日志）"
+    },
+    {
+      "category": "migration",
+      "id": "00147_intelligence_reddit.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "A-07 Reddit 情报引擎（D-240）"
+    },
+    {
+      "category": "migration",
+      "id": "00148_video_assets.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "D-01 视频资产底座（D-239 风险回退口径）"
+    },
+    {
+      "category": "migration",
+      "id": "00149_conversation_share.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "B-06 对话共享/导出（D-238）"
+    },
+    {
+      "category": "migration",
+      "id": "00150_video_metrics_review.sql",
+      "change": "added",
+      "decision": "D-245",
+      "reason": "D-02 视频数据复盘（docs/44 §5.1）"
+    },
+    {
       "category": "route",
       "id": "DELETE /agent/device-grants/{id}",
       "change": "added",
       "decision": "D-233",
       "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent-capability-gaps",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A3 能力缺口台账所有者只读列表；D-209"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent-runs/{id}/cost",
+      "change": "added",
+      "decision": "D-210",
+      "reason": "REF41 A8 单 run 成本与 token 只读接口；按 workspace 限定，不返回跨工作区数据；D-210"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/capabilities",
+      "change": "added",
+      "decision": "D-152",
+      "reason": "P1/TL-01 设置内只读能力清单；D-152 设计批准，§17.2 TL-01 A"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/conversations/{id}/browser-grants",
+      "change": "added",
+      "decision": "D-190",
+      "reason": "BR-09 只读当前活动租约"
     },
     {
       "category": "route",
@@ -2113,6 +2105,13 @@
       "change": "added",
       "decision": "D-233",
       "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/conversations/{id}/goal-runs",
+      "change": "added",
+      "decision": "D-152",
+      "reason": "FN-05 按运行迭代只读投影"
     },
     {
       "category": "route",
@@ -2155,6 +2154,55 @@
       "change": "added",
       "decision": "D-233",
       "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/observability",
+      "change": "added",
+      "decision": "D-189",
+      "reason": "只读观测端点"
+    },
+    {
+      "category": "route",
+      "id": "GET /agent/today-ops",
+      "change": "added",
+      "decision": "D-190",
+      "reason": "FN-11 今日运营只读聚合"
+    },
+    {
+      "category": "route",
+      "id": "PATCH /agent-capability-gaps/{id}",
+      "change": "added",
+      "decision": "D-209",
+      "reason": "REF41 A3 能力缺口状态标记；D-209"
+    },
+    {
+      "category": "route",
+      "id": "POST /accounts/{id}/format-suggest",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "T12 AI 形态建议接口（只建议不落库，roleEditor）；D-232 平台独立形态 §4.10/§7.4"
+    },
+    {
+      "category": "route",
+      "id": "POST /accounts/{id}/profile-suggest",
+      "change": "added",
+      "decision": "D-232",
+      "reason": "T12 AI 账号画像识别建议接口（只建议不落库，roleEditor）；D-232 §4.10/§7.4"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/conversations/{id}/browser-handback",
+      "change": "added",
+      "decision": "D-152",
+      "reason": "BR-08 交回 Agent，D-152 浏览器控制设计"
+    },
+    {
+      "category": "route",
+      "id": "POST /agent/conversations/{id}/browser-handoff",
+      "change": "added",
+      "decision": "D-152",
+      "reason": "BR-08 用户接管，D-152 浏览器控制设计"
     },
     {
       "category": "route",
@@ -2211,6 +2259,14 @@
       "change": "added",
       "decision": "D-233",
       "reason": "DEV-DC04-S5：docs/45 §5.1 设备连接器路由"
+    },
+    {
+      "category": "shell",
+      "id": "desktopNavGroups",
+      "change": "changed",
+      "decision": "D-224",
+      "exception": false,
+      "reason": "OPT-U04：AI 对话上移主导航第一组，桌面侧栏收敛为 AI 助手/创作/资产与复盘三组（运营入口保留）"
     }
   ],
   "exceptions": [
