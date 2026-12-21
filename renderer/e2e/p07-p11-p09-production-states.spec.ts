@@ -30,6 +30,27 @@ test('P07 图片库加载失败可重试且先显示 8 张骨架', async ({ page
   expect(calls).toBeGreaterThanOrEqual(2)
 })
 
+test('P07 作品列表读取失败显式提示，重试后恢复作品选项', async ({ page }) => {
+  await registerAccount(page)
+  let fail = true
+  await page.route(/\/api\/v1\/accounts\/[^/]+\/works/, async (route) => {
+    if (fail) {
+      await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: '作品列表暂时不可用' }) })
+      return
+    }
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ id: 'w-e01', title: 'E-01 恢复样本' }]) })
+  })
+  await page.route((url) => url.pathname === '/api/v1/assets', (route) => route.fulfill({ json: [] }))
+  await page.goto('/images')
+  const notice = page.getByTestId('works-error-notice')
+  await expect(notice).toBeVisible()
+  await expect(notice).toContainText('作品列表读取失败，当前仅显示已加载的作品')
+  fail = false
+  await notice.getByRole('button', { name: '重试', exact: true }).click()
+  // <option> 在下拉未展开时不可见，断言选项已回到作品筛选框即可。
+  await expect(page.locator('select[aria-label="按作品筛选"] option[value="w-e01"]')).toHaveCount(1)
+})
+
 test('P07 只读角色打开详情显示只读提示且没有编辑入口', async ({ page }) => {
   const account = await registerAccount(page)
   const me = await api(page, 'GET', '/auth/me')

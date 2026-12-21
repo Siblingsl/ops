@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, Empty, Input, PageHeader, PageState, Select, Skeleton, Textarea } from '@/components/ui'
+import { Button, Card, cn, Empty, Input, Notice, PageHeader, PageState, Select, Skeleton, Textarea } from '@/components/ui'
 import { errorMessage, get, patch, post, rawRequest } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
@@ -138,6 +138,14 @@ export default function ImagesPage() {
         </Select>}
         {!desktopPresentation && <span className="ml-auto text-[12px] text-mist-400">{fmtNum(visibleList.length)} 张</span>}
       </Card>
+      {worksQ.isError && (
+        <Notice tone="gamboge" role="alert" data-testid="works-error-notice" className="mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>作品列表读取失败，当前仅显示已加载的作品（含链接直达的 ?work= 作品）。</span>
+            <Button size="sm" variant="outline" loading={worksQ.isFetching} onClick={() => void worksQ.refetch()}>重试</Button>
+          </div>
+        </Notice>
+      )}
       {q.isError ? <PageState loading={false} error={q.error} retrying={q.isFetching} onRetry={() => void q.refetch()} />
         : q.isLoading ? (
         <div className={desktopPresentation ? 'desktop-image-grid' : 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'} data-testid="desktop-image-skeleton" aria-busy="true" aria-label="图片库加载中">
