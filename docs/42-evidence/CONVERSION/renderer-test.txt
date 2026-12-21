@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 矩阵版本与正向口径固定
+ok 1 - 矩阵版本与正向口径固定
+  ---
+  duration_ms: 1.6093
+  type: 'test'
+  ...
+# Subtest: planned 反向组合全部标 pending_owner_decision，不开放入口
+ok 2 - planned 反向组合全部标 pending_owner_decision，不开放入口
+  ---
+  duration_ms: 2.792
+  type: 'test'
+  ...
+# Subtest: delegated 组合不重复造，标注既有流程归属
+ok 3 - delegated 组合不重复造，标注既有流程归属
+  ---
+  duration_ms: 0.7917
+  type: 'test'
+  ...
+# Subtest: 来源形态：仅 long_article 与 script 进入首期矩阵
+ok 4 - 来源形态：仅 long_article 与 script 进入首期矩阵
+  ---
+  duration_ms: 0.2344
+  type: 'test'
+  ...
+# Subtest: conversionTargetsFor 仅返回同源规则；conversionRuleFor 命中 allowed 规则
+ok 5 - conversionTargetsFor 仅返回同源规则；conversionRuleFor 命中 allowed 规则
+  ---
+  duration_ms: 0.5062
+  type: 'test'
+  ...
+# Subtest: 面板：逐篇选择、单次确认、无批量/全部入口，flag 关闭时自隐藏
+ok 6 - 面板：逐篇选择、单次确认、无批量/全部入口，flag 关闭时自隐藏
+  ---
+  duration_ms: 39.2566
+  type: 'test'
+  ...
+# Subtest: 共享契约未侵入 types/api：面板直接引用 shared/content-conversion
+ok 7 - 共享契约未侵入 types/api：面板直接引用 shared/content-conversion
+  ---
+  duration_ms: 3.6155
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247.5938

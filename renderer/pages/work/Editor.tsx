@@ -26,6 +26,7 @@ import { WorkConflictDialog } from './section-save-dialogs'
 import { BuildPanel } from './BuildPanel'
 import { BeatsEditor } from './BeatsEditor'
 import { VideoAssetsPanel } from './VideoAssetsPanel'
+import ContentConversionPanel from './ContentConversionPanel'
 import { VisualPlanPanel } from './VisualPlanPanel'
 import { registerWorkFlush, useRegisterFlush, useSaveCoordinator, WorkSaveProvider, type WorkSaveCoordinator } from './work-save'
 import { activeCreationStep, creationSteps, creationProgress } from './work-progress'
@@ -1332,6 +1333,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             <BeatsEditor work={work} canWrite={!readOnly} />
           </>
         )}
+        <ContentConversionPanel work={work} canWrite={!readOnly} />
         {work.platform === 'wechat_mp' && desktopPresentation && <div className="desktop-paper-build"><BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} /></div>}
         {desktopPresentation && <div className="desktop-paper-foot">作品末页 · 每个段落独立保存 · 上次保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</div>}
         </article>
@@ -1386,3 +1388,4 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
     </WorkSaveProvider>
   )
 }
+

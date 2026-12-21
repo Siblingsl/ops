@@ -1,0 +1,170 @@
+/* B-14 / D-242：多形态逐篇转换面板。自有样式，随 ContentConversionPanel.tsx 引入。 */
+
+.conv-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.conv-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.conv-head h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.conv-head p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+  margin: 0;
+}
+
+.conv-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conv-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ops-text);
+}
+
+.conv-target:hover:not(:disabled) {
+  border-color: var(--ops-accent);
+}
+
+.conv-target.active {
+  border-color: var(--ops-accent);
+  background: var(--ops-accent-soft, #f2f6ff);
+}
+
+.conv-target:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.conv-target-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.conv-target-reason {
+  width: 100%;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.conv-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.conv-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.conv-preview-head h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.conv-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.conv-rule h5,
+.conv-outline h5,
+.conv-facts h5,
+.conv-history h5 {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.conv-rule ul,
+.conv-outline ul,
+.conv-facts ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ops-text);
+}
+
+.conv-diff {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ops-muted);
+}
+
+.conv-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.conv-result {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.conv-result p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0 0 6px;
+}
+
+.conv-history ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conv-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.conv-muted {
+  color: var(--ops-muted);
+}
