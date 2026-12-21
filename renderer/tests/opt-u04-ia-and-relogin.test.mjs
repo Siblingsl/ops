@@ -100,6 +100,7 @@ test('OPT-U04：settingsGroupOf 对 30 项逐一命中且无漏项，冻结项�
     '/settings/budget=AI 模型',
     '/settings/preferences=写作与风格',
     '/settings/skills=写作与风格',
+    '/settings/templates=写作与风格',
     '/settings/memory=写作与风格',
     '/settings/words=写作与风格',
     '/settings/hot-sources=写作与风格',
