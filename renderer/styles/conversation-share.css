@@ -1,0 +1,78 @@
+/* B-06 / D-238：对话共享抽屉与导出按钮样式。作用域限定 conversation-share-*，不改动全局样式表。 */
+
+.conversation-share-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conversation-share-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.conversation-share-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ops-text);
+}
+
+.conversation-share-field > span {
+  font-weight: 600;
+}
+
+.conversation-share-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+}
+
+.conversation-share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conversation-share-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ops-muted);
+  padding: 8px 0;
+}
+
+.conversation-share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border);
+  border-radius: 10px;
+  background: var(--ops-surface);
+}
+
+.conversation-share-row-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.conversation-share-username {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.conversation-share-expiry {
+  font-size: 12px;
+  color: var(--ops-muted);
+}

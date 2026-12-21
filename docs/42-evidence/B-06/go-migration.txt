@@ -1,0 +1,4 @@
+=== RUN   TestConversationShareMigrationDownGuard
+--- PASS: TestConversationShareMigrationDownGuard (9.90s)
+PASS
+ok  	ops/internal/db	9.967s

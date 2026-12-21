@@ -1,0 +1,2747 @@
+TAP version 13
+# Subtest: 引导文案定稿：明示需本人在官方客户端授权，不承诺代登录或自动读取
+ok 1 - 引导文案定稿：明示需本人在官方客户端授权，不承诺代登录或自动读取
+  ---
+  duration_ms: 1.9004
+  type: 'test'
+  ...
+# Subtest: 已连接分支回显评论授权阶段与失败原因（五态口径）
+ok 2 - 已连接分支回显评论授权阶段与失败原因（五态口径）
+  ---
+  duration_ms: 0.6567
+  type: 'test'
+  ...
+# Subtest: 受限/未授权原因如实回显，不把未核验连接标成已授权
+ok 3 - 受限/未授权原因如实回显，不把未核验连接标成已授权
+  ---
+  duration_ms: 1.1183
+  type: 'test'
+  ...
+# Subtest: AI27: 桌面端类型覆盖服务端登记的全部工作台特性
+ok 4 - AI27: 桌面端类型覆盖服务端登记的全部工作台特性
+  ---
+  duration_ms: 9.4085
+  type: 'test'
+  ...
+# Subtest: AI27: 桌面超管页面逐项列出全部工作台特性，无重复无越权名
+ok 5 - AI27: 桌面超管页面逐项列出全部工作台特性，无重复无越权名
+  ---
+  duration_ms: 4.5136
+  type: 'test'
+  ...
+# Subtest: AI27: 特性开关保持逐项开启，不提供一键全开
+ok 6 - AI27: 特性开关保持逐项开启，不提供一键全开
+  ---
+  duration_ms: 1.5402
+  type: 'test'
+  ...
+# Subtest: DV2-65: 空库默认口径固定为 13 开 / 12 关（概览 13 / 25）
+ok 7 - DV2-65: 空库默认口径固定为 13 开 / 12 关（概览 13 / 25）
+  ---
+  duration_ms: 1.2979
+  type: 'test'
+  ...
+# Subtest: FN-10 运营目录是 480 只读抽屉，五类资料逐条引用且不批量
+ok 8 - FN-10 运营目录是 480 只读抽屉，五类资料逐条引用且不批量
+  ---
+  duration_ms: 2.4262
+  type: 'test'
+  ...
+# Subtest: FN-10 仅在 operations_directory 开启时出现，并复用当前账号引用
+ok 9 - FN-10 仅在 operations_directory 开启时出现，并复用当前账号引用
+  ---
+  duration_ms: 3.2937
+  type: 'test'
+  ...
+# Subtest: FN-02：待处理中心只收集 pending 卡片与问题，过期可标记、空不渲染
+ok 10 - FN-02：待处理中心只收集 pending 卡片与问题，过期可标记、空不渲染
+  ---
+  duration_ms: 1.6545
+  type: 'test'
+  ...
+# Subtest: DV2-49：例行任务菜单项仅在 routinesEnabled 时渲染，复用 RoutinePanel
+ok 11 - DV2-49：例行任务菜单项仅在 routinesEnabled 时渲染，复用 RoutinePanel
+  ---
+  duration_ms: 3.105
+  type: 'test'
+  ...
+# Subtest: OT-04 埋点白名单只含约定事件与安全目标类型
+ok 12 - OT-04 埋点白名单只含约定事件与安全目标类型
+  ---
+  duration_ms: 3.6009
+  type: 'test'
+  ...
+# Subtest: OT-04 埋点接线不携带消息或提示词正文
+ok 13 - OT-04 埋点接线不携带消息或提示词正文
+  ---
+  duration_ms: 5.7578
+  type: 'test'
+  ...
+# Subtest: TL-05：能力中心单列外部工具，展示来源/权限/最近调用且不渲染 path/params
+ok 14 - TL-05：能力中心单列外部工具，展示来源/权限/最近调用且不渲染 path/params
+  ---
+  duration_ms: 3.1834
+  type: 'test'
+  ...
+# Subtest: TL-05：plugin_mcp 开启时添加菜单才出现插件入口，关闭时整项不渲染（D-224）
+ok 15 - TL-05：plugin_mcp 开启时添加菜单才出现插件入口，关闭时整项不渲染（D-224）
+  ---
+  duration_ms: 4.2122
+  type: 'test'
+  ...
+# Subtest: TL-06：添加菜单“并行协作”仅在 subagents 开启时条件渲染，提示 2 个只读子任务（D-224）
+ok 16 - TL-06：添加菜单“并行协作”仅在 subagents 开启时条件渲染，提示 2 个只读子任务（D-224）
+  ---
+  duration_ms: 3.2639
+  type: 'test'
+  ...
+# Subtest: TL-06：开启后显示 chip、发送 allow_subagents 并打开任务面板，切换会话重置
+ok 17 - TL-06：开启后显示 chip、发送 allow_subagents 并打开任务面板，切换会话重置
+  ---
+  duration_ms: 5.5156
+  type: 'test'
+  ...
+# Subtest: TL-06：任务面板展示每项范围/模型/耗用，不渲染子 run 内部字段
+ok 18 - TL-06：任务面板展示每项范围/模型/耗用，不渲染子 run 内部字段
+  ---
+  duration_ms: 4.1142
+  type: 'test'
+  ...
+# Subtest: UI-04：Agent 页面源码不再出现 10/10.5/11px 字号
+ok 19 - UI-04：Agent 页面源码不再出现 10/10.5/11px 字号
+  ---
+  duration_ms: 11.2361
+  type: 'test'
+  ...
+# Subtest: UI-04：工作区与消息流走 --ops-canvas，不再保留纯白阅读面
+ok 20 - UI-04：工作区与消息流走 --ops-canvas，不再保留纯白阅读面
+  ---
+  duration_ms: 4.1974
+  type: 'test'
+  ...
+# Subtest: UI-01：会话头 56px、隐私浮层、用量 chip、任务面板 aria
+ok 21 - UI-01：会话头 56px、隐私浮层、用量 chip、任务面板 aria
+  ---
+  duration_ms: 0.6379
+  type: 'test'
+  ...
+# Subtest: UI-02：空对话不打开面板、Workbench 有关闭按钮
+ok 22 - UI-02：空对话不打开面板、Workbench 有关闭按钮
+  ---
+  duration_ms: 0.3376
+  type: 'test'
+  ...
+# Subtest: UI-03：四个页签、键盘切换、aria-controls、无第五页签
+ok 23 - UI-03：四个页签、键盘切换、aria-controls、无第五页签
+  ---
+  duration_ms: 0.6454
+  type: 'test'
+  ...
+# Subtest: UI-06：三张运营卡只填输入框，摘要一行
+ok 24 - UI-06：三张运营卡只填输入框，摘要一行
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: UI-07 / FN-01：会话行 52px、状态词与账号优先、未读点独立
+ok 25 - UI-07 / FN-01：会话行 52px、状态词与账号优先、未读点独立
+  ---
+  duration_ms: 0.2381
+  type: 'test'
+  ...
+# Subtest: UI-10：空/加载/失败/禁用四态统一组件
+ok 26 - UI-10：空/加载/失败/禁用四态统一组件
+  ---
+  duration_ms: 0.5968
+  type: 'test'
+  ...
+# Subtest: FN-03：运行轨迹聚合业务步骤且不展示参数
+ok 27 - FN-03：运行轨迹聚合业务步骤且不展示参数
+  ---
+  duration_ms: 0.7226
+  type: 'test'
+  ...
+# Subtest: FN-04：消息卡片只读摘要，审阅抽屉唯一实例
+ok 28 - FN-04：消息卡片只读摘要，审阅抽屉唯一实例
+  ---
+  duration_ms: 1.377
+  type: 'test'
+  ...
+# Subtest: TL-03：执行只逐卡确认，无批量/全部执行入口，执行回调按单张卡片绑定
+ok 29 - TL-03：执行只逐卡确认，无批量/全部执行入口，执行回调按单张卡片绑定
+  ---
+  duration_ms: 1.3496
+  type: 'test'
+  ...
+# Subtest: IX-01/02/03：一个浮层三种触发器，组字中不打开
+ok 30 - IX-01/02/03：一个浮层三种触发器，组字中不打开
+  ---
+  duration_ms: 0.6006
+  type: 'test'
+  ...
+# Subtest: UI-08 / BR-01：应用内与 Chrome 协作分段，不叠加两个视图
+ok 31 - UI-08 / BR-01：应用内与 Chrome 协作分段，不叠加两个视图
+  ---
+  duration_ms: 0.8091
+  type: 'test'
+  ...
+# Subtest: BR-03：元素选择入口、结果面板与文本上下文，且只属于应用内
+ok 32 - BR-03：元素选择入口、结果面板与文本上下文，且只属于应用内
+  ---
+  duration_ms: 0.5362
+  type: 'test'
+  ...
+# Subtest: BR-11：选中元素 + 一句批注只生成输入台引用，不自动发送
+ok 33 - BR-11：选中元素 + 一句批注只生成输入台引用，不自动发送
+  ---
+  duration_ms: 0.467
+  type: 'test'
+  ...
+# Subtest: FN-08：版本 + 选段反馈引用 + 选区导出，不自动发送
+ok 34 - FN-08：版本 + 选段反馈引用 + 选区导出，不自动发送
+  ---
+  duration_ms: 0.3216
+  type: 'test'
+  ...
+# Subtest: BR-08：浏览器控制条 36 高，停止/接管/交回接真实租约
+ok 35 - BR-08：浏览器控制条 36 高，停止/接管/交回接真实租约
+  ---
+  duration_ms: 0.3427
+  type: 'test'
+  ...
+# Subtest: G-01：全局菜单分组与 AI 对话入口保持原样
+ok 36 - G-01：全局菜单分组与 AI 对话入口保持原样
+  ---
+  duration_ms: 0.2808
+  type: 'test'
+  ...
+# Subtest: UI-05：新对话样式只新增尺寸变量，不引入紫色或新强调色
+ok 37 - UI-05：新对话样式只新增尺寸变量，不引入紫色或新强调色
+  ---
+  duration_ms: 0.8793
+  type: 'test'
+  ...
+# Subtest: formatTokens 覆盖 0/999/1k/12.4k/1.2m
+ok 38 - formatTokens 覆盖 0/999/1k/12.4k/1.2m
+  ---
+  duration_ms: 3.0263
+  type: 'test'
+  ...
+# Subtest: deriveHeaderState：运行中优先级最高
+ok 39 - deriveHeaderState：运行中优先级最高
+  ---
+  duration_ms: 0.6443
+  type: 'test'
+  ...
+# Subtest: deriveHeaderState：待处理合并卡片与问题
+ok 40 - deriveHeaderState：待处理合并卡片与问题
+  ---
+  duration_ms: 0.3222
+  type: 'test'
+  ...
+# Subtest: deriveHeaderState：暂停/阻塞/预算/观察者/无模型
+ok 41 - deriveHeaderState：暂停/阻塞/预算/观察者/无模型
+  ---
+  duration_ms: 0.4152
+  type: 'test'
+  ...
+# Subtest: deriveHeaderState：空对话不显示待开始
+ok 42 - deriveHeaderState：空对话不显示待开始
+  ---
+  duration_ms: 0.4899
+  type: 'test'
+  ...
+# Subtest: deriveHeaderState：连接中断仍表示任务在运行
+ok 43 - deriveHeaderState：连接中断仍表示任务在运行
+  ---
+  duration_ms: 0.5892
+  type: 'test'
+  ...
+# Subtest: conversationRowState 优先级：运行 > 待处理 > 待回答 > 暂停 > 未读
+ok 44 - conversationRowState 优先级：运行 > 待处理 > 待回答 > 暂停 > 未读
+  ---
+  duration_ms: 0.493
+  type: 'test'
+  ...
+# Subtest: shouldAutoOpenPanel：空对话不恢复偏好，有内容才自动开
+ok 45 - shouldAutoOpenPanel：空对话不恢复偏好，有内容才自动开
+  ---
+  duration_ms: 0.2432
+  type: 'test'
+  ...
+# Subtest: tabCountLabel 只显示正数、封顶 99+
+ok 46 - tabCountLabel 只显示正数、封顶 99+
+  ---
+  duration_ms: 0.4766
+  type: 'test'
+  ...
+# Subtest: tabLabel：标题优先，空标题回退 host+path，超长截断
+ok 47 - tabLabel：标题优先，空标题回退 host+path，超长截断
+  ---
+  duration_ms: 2.6232
+  type: 'test'
+  ...
+# Subtest: detectComposerTrigger：@ / / / $，组字中不打开，邮箱与 https 不误触
+ok 48 - detectComposerTrigger：@ / / / $，组字中不打开，邮箱与 https 不误触
+  ---
+  duration_ms: 4.1753
+  type: 'test'
+  ...
+# Subtest: removeComposerTrigger 只删触发词，保留前后文与光标
+ok 49 - removeComposerTrigger 只删触发词，保留前后文与光标
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: IX-10：移除引用/技能后发送投影不再包含被删项
+ok 50 - IX-10：移除引用/技能后发送投影不再包含被删项
+  ---
+  duration_ms: 0.4462
+  type: 'test'
+  ...
+# Subtest: skillStateLabel：未装入 / 已请求 / 已加载 / 撤权四态不混淆
+ok 51 - skillStateLabel：未装入 / 已请求 / 已加载 / 撤权四态不混淆
+  ---
+  duration_ms: 0.1801
+  type: 'test'
+  ...
+# Subtest: addToLimitedList：去重与上限都返回原因
+ok 52 - addToLimitedList：去重与上限都返回原因
+  ---
+  duration_ms: 0.4779
+  type: 'test'
+  ...
+# Subtest: shouldPromptDraftSwitch：只在已有草稿且切到另一张卡时提示
+ok 53 - shouldPromptDraftSwitch：只在已有草稿且切到另一张卡时提示
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: formatDuration：极短耗时用 <0.1 秒，正常保留一位小数
+ok 54 - formatDuration：极短耗时用 <0.1 秒，正常保留一位小数
+  ---
+  duration_ms: 0.1426
+  type: 'test'
+  ...
+# Subtest: buildRunTimeline：全成功默认折叠，头行标题含总量与总用时
+ok 55 - buildRunTimeline：全成功默认折叠，头行标题含总量与总用时
+  ---
+  duration_ms: 0.7258
+  type: 'test'
+  ...
+# Subtest: buildRunTimeline：按 domain 聚合，失败展开、总量与耗时
+ok 56 - buildRunTimeline：按 domain 聚合，失败展开、总量与耗时
+  ---
+  duration_ms: 0.3713
+  type: 'test'
+  ...
+# Subtest: buildRunTimeline：计划步骤优先，等待用户默认展开
+ok 57 - buildRunTimeline：计划步骤优先，等待用户默认展开
+  ---
+  duration_ms: 0.48
+  type: 'test'
+  ...
+# Subtest: buildRunTimeline：没有活动时返回 null，不伪造步骤
+ok 58 - buildRunTimeline：没有活动时返回 null，不伪造步骤
+  ---
+  duration_ms: 0.1158
+  type: 'test'
+  ...
+# Subtest: mapAgentError：模型不支持/引用失效/权限/结果未知都给出恢复动作
+ok 59 - mapAgentError：模型不支持/引用失效/权限/结果未知都给出恢复动作
+  ---
+  duration_ms: 2.0346
+  type: 'test'
+  ...
+# Subtest: mergeAgentErrors：同一 run 去重、保留顺序、允许 3 条以上查看全部
+ok 60 - mergeAgentErrors：同一 run 去重、保留顺序、允许 3 条以上查看全部
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: pendingItems：只列待处理，合并卡片与问题
+ok 61 - pendingItems：只列待处理，合并卡片与问题
+  ---
+  duration_ms: 0.3929
+  type: 'test'
+  ...
+# Subtest: onboardingHint：只显示一条，只读优先
+ok 62 - onboardingHint：只显示一条，只读优先
+  ---
+  duration_ms: 0.2875
+  type: 'test'
+  ...
+# Subtest: browserModeSummary：应用内=仅本机，Chrome 三态不伪造已连接
+ok 63 - browserModeSummary：应用内=仅本机，Chrome 三态不伪造已连接
+  ---
+  duration_ms: 0.3915
+  type: 'test'
+  ...
+# Subtest: latestBrowserActivity：只取运行中的 browser_*，跳过 tab 选择与已结束调用
+ok 64 - latestBrowserActivity：只取运行中的 browser_*，跳过 tab 选择与已结束调用
+  ---
+  duration_ms: 0.5008
+  type: 'test'
+  ...
+# Subtest: modelRowMeta：供应商 + 工具/看图 + 自检状态，不显示推理强度
+ok 65 - modelRowMeta：供应商 + 工具/看图 + 自检状态，不显示推理强度
+  ---
+  duration_ms: 0.4286
+  type: 'test'
+  ...
+# Subtest: IX-06：模式说明与发送文案一一对应，执行明确逐卡确认
+ok 66 - IX-06：模式说明与发送文案一一对应，执行明确逐卡确认
+  ---
+  duration_ms: 0.3456
+  type: 'test'
+  ...
+# Subtest: OPT-A01 403/429/超时都归入模型失败并给出中文原因
+ok 67 - OPT-A01 403/429/超时都归入模型失败并给出中文原因
+  ---
+  duration_ms: 2.1511
+  type: 'test'
+  ...
+# Subtest: OPT-A01 没有备用模型时按钮直达模型配置
+ok 68 - OPT-A01 没有备用模型时按钮直达模型配置
+  ---
+  duration_ms: 1.1363
+  type: 'test'
+  ...
+# Subtest: DEV-P09 全链路：GET 连续 503 在上限内重试后成功
+ok 69 - DEV-P09 全链路：GET 连续 503 在上限内重试后成功
+  ---
+  duration_ms: 2735.8704
+  type: 'test'
+  ...
+# Subtest: DEV-P09 全链路：GET 耗尽重试后抛错且调用次数=1+GET_RETRY_MAX
+ok 70 - DEV-P09 全链路：GET 耗尽重试后抛错且调用次数=1+GET_RETRY_MAX
+  ---
+  duration_ms: 1864.284
+  type: 'test'
+  ...
+# Subtest: DEV-P09 全链路：POST 遇 503 不重试
+ok 71 - DEV-P09 全链路：POST 遇 503 不重试
+  ---
+  duration_ms: 1981.9388
+  type: 'test'
+  ...
+# Subtest: DEV-P09 全链路：GET 尊重 Retry-After 秒并仍成功
+ok 72 - DEV-P09 全链路：GET 尊重 Retry-After 秒并仍成功
+  ---
+  duration_ms: 1520.634
+  type: 'test'
+  ...
+# Subtest: DEV-P09 shouldRetryGet：仅 GET + 网关状态 + 上限内
+ok 73 - DEV-P09 shouldRetryGet：仅 GET + 网关状态 + 上限内
+  ---
+  duration_ms: 1.654
+  type: 'test'
+  ...
+# Subtest: DEV-P09 getRetryDelayMs：指数退避 + 抖动可观测
+ok 74 - DEV-P09 getRetryDelayMs：指数退避 + 抖动可观测
+  ---
+  duration_ms: 1.0481
+  type: 'test'
+  ...
+# Subtest: DEV-P09 getRetryDelayMs：Retry-After 秒与 HTTP-date
+ok 75 - DEV-P09 getRetryDelayMs：Retry-After 秒与 HTTP-date
+  ---
+  duration_ms: 0.3641
+  type: 'test'
+  ...
+# Subtest: C-09 未连接分支：登录入口按桌面形态 / 角色 / 账号状态 / 策略门禁开放
+ok 76 - C-09 未连接分支：登录入口按桌面形态 / 角色 / 账号状态 / 策略门禁开放
+  ---
+  duration_ms: 4.3129
+  type: 'test'
+  ...
+# Subtest: C-09 未连接分支：各类拦截原因都有可见文案，不静默隐藏
+ok 77 - C-09 未连接分支：各类拦截原因都有可见文案，不静默隐藏
+  ---
+  duration_ms: 0.9255
+  type: 'test'
+  ...
+# Subtest: C-09 已连接分支：同步/刷新原因分层覆盖，非保管人 / 暂停 / 未就绪 / 离线 / 未验收均有说明
+ok 78 - C-09 已连接分支：同步/刷新原因分层覆盖，非保管人 / 暂停 / 未就绪 / 离线 / 未验收均有说明
+  ---
+  duration_ms: 0.7831
+  type: 'test'
+  ...
+# Subtest: C-09 重登入口：文案随可用性切换，ready 打开后台 / 否则重新登录
+ok 79 - C-09 重登入口：文案随可用性切换，ready 打开后台 / 否则重新登录
+  ---
+  duration_ms: 0.9797
+  type: 'test'
+  ...
+# Subtest: C-09 红线：不出现批量/全部执行入口，登录与同步只走既有桥接
+ok 80 - C-09 红线：不出现批量/全部执行入口，登录与同步只走既有桥接
+  ---
+  duration_ms: 0.5816
+  type: 'test'
+  ...
+# Subtest: P5-3 类型：AgentAction 暴露电脑执行凭据
+ok 81 - P5-3 类型：AgentAction 暴露电脑执行凭据
+  ---
+  duration_ms: 5.0573
+  type: 'test'
+  ...
+# Subtest: P5-3 执行：电脑卡片走电脑命令入口，带 card_id + approval_hash
+ok 82 - P5-3 执行：电脑卡片走电脑命令入口，带 card_id + approval_hash
+  ---
+  duration_ms: 0.6365
+  type: 'test'
+  ...
+# Subtest: P5-3 单选：一次点击只发一条命令，无批量执行
+ok 83 - P5-3 单选：一次点击只发一条命令，无批量执行
+  ---
+  duration_ms: 2.0528
+  type: 'test'
+  ...
+# Subtest: P5-3 未知结果：提示人工核对且不出现重试入口
+ok 84 - P5-3 未知结果：提示人工核对且不出现重试入口
+  ---
+  duration_ms: 0.7591
+  type: 'test'
+  ...
+# Subtest: P5-1：错误码表恰好覆盖 §4.2 的 16 个码，且不含 unknown 兜底码
+ok 85 - P5-1：错误码表恰好覆盖 §4.2 的 16 个码，且不含 unknown 兜底码
+  ---
+  duration_ms: 4117.079
+  type: 'test'
+  ...
+# Subtest: P5-1：16 个码各有独立中文提示，不存在共用兜底句
+ok 86 - P5-1：16 个码各有独立中文提示，不存在共用兜底句
+  ---
+  duration_ms: 2232.158
+  type: 'test'
+  ...
+# Subtest: P5-1：computerErrorHint 已知码给中文提示，表外码原样透出服务端 message
+ok 87 - P5-1：computerErrorHint 已知码给中文提示，表外码原样透出服务端 message
+  ---
+  duration_ms: 1905.7098
+  type: 'test'
+  ...
+# Subtest: P5-1：错误策略表只声明重新观察与等待时长，不声明自动重试
+ok 88 - P5-1：错误策略表只声明重新观察与等待时长，不声明自动重试
+  ---
+  duration_ms: 1379.1357
+  type: 'test'
+  ...
+# Subtest: P5-1：无桌面桥时本机三意图如实报 computer_ui_unsupported，不抛错也不伪造成功
+ok 89 - P5-1：无桌面桥时本机三意图如实报 computer_ui_unsupported，不抛错也不伪造成功
+  ---
+  duration_ms: 997.397
+  type: 'test'
+  ...
+# Subtest: P5-1：本机三意图直通桌面桥，入参原样透传
+ok 90 - P5-1：本机三意图直通桌面桥，入参原样透传
+  ---
+  duration_ms: 1194.2267
+  type: 'test'
+  ...
+# Subtest: P5-1：服务端封装只用 §4.11 已登记路径
+ok 91 - P5-1：服务端封装只用 §4.11 已登记路径
+  ---
+  duration_ms: 1216.2355
+  type: 'test'
+  ...
+# Subtest: P5-1：客户端不暴露任何批量 / 全部执行入口（红线 1 的渲染器侧）
+ok 92 - P5-1：客户端不暴露任何批量 / 全部执行入口（红线 1 的渲染器侧）
+  ---
+  duration_ms: 981.885
+  type: 'test'
+  ...
+# Subtest: P5-4 七态齐全且顺序可派生
+ok 93 - P5-4 七态齐全且顺序可派生
+  ---
+  duration_ms: 1.8743
+  type: 'test'
+  ...
+# Subtest: P5-4 三个入口可达：接管 / 停止任务 / 返回聊天
+ok 94 - P5-4 三个入口可达：接管 / 停止任务 / 返回聊天
+  ---
+  duration_ms: 0.8128
+  type: 'test'
+  ...
+# Subtest: P5-4 unsupported 显示具体原因，不收缩为白名单应用
+ok 95 - P5-4 unsupported 显示具体原因，不收缩为白名单应用
+  ---
+  duration_ms: 1.8967
+  type: 'test'
+  ...
+# Subtest: P5-4 断线态：离线 / 锁屏 / 前台丢失都转 disconnected
+ok 96 - P5-4 断线态：离线 / 锁屏 / 前台丢失都转 disconnected
+  ---
+  duration_ms: 0.2768
+  type: 'test'
+  ...
+# Subtest: P5-4 页面接线：控制条随计算机特性挂载
+ok 97 - P5-4 页面接线：控制条随计算机特性挂载
+  ---
+  duration_ms: 0.3373
+  type: 'test'
+  ...
+# Subtest: P5-2 ① 授权成功即观察：ready 展示 snapshot_id / revision / ref_count
+ok 98 - P5-2 ① 授权成功即观察：ready 展示 snapshot_id / revision / ref_count
+  ---
+  duration_ms: 4.8939
+  type: 'test'
+  ...
+# Subtest: P5-2 ② 观察失败：中文提示 + 码 + 旧快照清空
+ok 99 - P5-2 ② 观察失败：中文提示 + 码 + 旧快照清空
+  ---
+  duration_ms: 1.1577
+  type: 'test'
+  ...
+# Subtest: P5-2 ③ 快照消费与修订：旧 ref 一律失效，重新观察后换新快照
+ok 100 - P5-2 ③ 快照消费与修订：旧 ref 一律失效，重新观察后换新快照
+  ---
+  duration_ms: 0.675
+  type: 'test'
+  ...
+# Subtest: P5-2 ④ 摘要只取白名单字段并截断，最多 8 项
+ok 101 - P5-2 ④ 摘要只取白名单字段并截断，最多 8 项
+  ---
+  duration_ms: 1.0274
+  type: 'test'
+  ...
+# Subtest: P5-2 选窗器：窗口项带 pid，授权后按 pid 调本机 observe
+ok 102 - P5-2 选窗器：窗口项带 pid，授权后按 pid 调本机 observe
+  ---
+  duration_ms: 2.098
+  type: 'test'
+  ...
+# Subtest: P5-2 选窗器：观察结果落状态机并展示快照三元组
+ok 103 - P5-2 选窗器：观察结果落状态机并展示快照三元组
+  ---
+  duration_ms: 0.491
+  type: 'test'
+  ...
+# Subtest: P5-2 选窗器：失败与快照消费都有「重新观察」入口
+ok 104 - P5-2 选窗器：失败与快照消费都有「重新观察」入口
+  ---
+  duration_ms: 4.3388
+  type: 'test'
+  ...
+# Subtest: P5-2 选窗器：上送服务端的只有单窗摘要
+ok 105 - P5-2 选窗器：上送服务端的只有单窗摘要
+  ---
+  duration_ms: 0.6453
+  type: 'test'
+  ...
+# Subtest: 导出文件名：保留中文与字母数字，其余折叠为连字符
+ok 106 - 导出文件名：保留中文与字母数字，其余折叠为连字符
+  ---
+  duration_ms: 4.5559
+  type: 'test'
+  ...
+# Subtest: 权限与导出格式标签覆盖全部契约取值
+ok 107 - 权限与导出格式标签覆盖全部契约取值
+  ---
+  duration_ms: 7.4514
+  type: 'test'
+  ...
+# Subtest: 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+ok 108 - 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+  ---
+  duration_ms: 0.788
+  type: 'test'
+  ...
+# Subtest: 共享表单仅本人可管理渲染；撤销操作逐条执行
+ok 109 - 共享表单仅本人可管理渲染；撤销操作逐条执行
+  ---
+  duration_ms: 0.6485
+  type: 'test'
+  ...
+# Subtest: CX02 规范 JSON 与 Go 共用附录 E 向量
+ok 110 - CX02 规范 JSON 与 Go 共用附录 E 向量
+  ---
+  duration_ms: 3392.3116
+  type: 'test'
+  ...
+# Subtest: 自定义主题对比度按原始值校验并拒绝非法颜色
+ok 111 - 自定义主题对比度按原始值校验并拒绝非法颜色
+  ---
+  duration_ms: 2317.9755
+  type: 'test'
+  ...
+# Subtest: 自定义斜体引用的文字在白底上达到 4.5:1
+ok 112 - 自定义斜体引用的文字在白底上达到 4.5:1
+  ---
+  duration_ms: 3022.4024
+  type: 'test'
+  ...
+# Subtest: 预览映射保留模板/比例/DNA/模板版本并采用 cards 为 options.cards
+ok 113 - 预览映射保留模板/比例/DNA/模板版本并采用 cards 为 options.cards
+  ---
+  duration_ms: 5317.7294
+  type: 'test'
+  ...
+# Subtest: 无报告引用时 options 不带 visual_plan 字段
+ok 114 - 无报告引用时 options 不带 visual_plan 字段
+  ---
+  duration_ms: 2070.4894
+  type: 'test'
+  ...
+# Subtest: 公众号 renderer contract 与八套内置主题 token 摘要匹配共享登记
+ok 115 - 公众号 renderer contract 与八套内置主题 token 摘要匹配共享登记
+  ---
+  duration_ms: 4654.8039
+  type: 'test'
+  ...
+# Subtest: CX07 八套内置主题保持历史 ID，所有主题文字对比度达到 4.5:1
+ok 116 - CX07 八套内置主题保持历史 ID，所有主题文字对比度达到 4.5:1
+  ---
+  duration_ms: 4795.7733
+  type: 'test'
+  ...
+# Subtest: CX11 本地标题规则按 Unicode 码点与固定版本口径精确计分
+ok 117 - CX11 本地标题规则按 Unicode 码点与固定版本口径精确计分
+  ---
+  duration_ms: 3639.9666
+  type: 'test'
+  ...
+# Subtest: D-227：isLoopbackHost 与 isLoopbackBaseUrl 准确识别回环与公网地址
+ok 118 - D-227：isLoopbackHost 与 isLoopbackBaseUrl 准确识别回环与公网地址
+  ---
+  duration_ms: 3.9905
+  type: 'test'
+  ...
+# Subtest: D-227：isRemoteApiOrigin 与 shouldWarnRemoteLoopback 仅在远程后端 + 回环地址时提醒
+ok 119 - D-227：isRemoteApiOrigin 与 shouldWarnRemoteLoopback 仅在远程后端 + 回环地址时提醒
+  ---
+  duration_ms: 0.9302
+  type: 'test'
+  ...
+# Subtest: D-227：Models 页与弹窗含执行位置切换、回环防呆与清草稿守卫
+ok 120 - D-227：Models 页与弹窗含执行位置切换、回环防呆与清草稿守卫
+  ---
+  duration_ms: 0.9845
+  type: 'test'
+  ...
+# Subtest: D-227：DesktopPolicy 页含跳转本机 AI 配置与系统管理入口
+ok 121 - D-227：DesktopPolicy 页含跳转本机 AI 配置与系统管理入口
+  ---
+  duration_ms: 0.2947
+  type: 'test'
+  ...
+# Subtest: 核查点名的共享 Token 在浅色/深色/暖陶三套主题均有定义
+ok 122 - 核查点名的共享 Token 在浅色/深色/暖陶三套主题均有定义
+  ---
+  duration_ms: 3.3521
+  type: 'test'
+  ...
+# Subtest: 共享 --ops Token 在浅色/深色/暖陶三套主题均有定义
+ok 123 - 共享 --ops Token 在浅色/深色/暖陶三套主题均有定义
+  ---
+  duration_ms: 1.3003
+  type: 'test'
+  ...
+# Subtest: 设计库引用不超出共享清单与页面私有白名单
+ok 124 - 设计库引用不超出共享清单与页面私有白名单
+  ---
+  duration_ms: 65.8363
+  type: 'test'
+  ...
+# Subtest: 共享别名不覆盖既有 --shadow-card / --shadow-pop 原值
+ok 125 - 共享别名不覆盖既有 --shadow-card / --shadow-pop 原值
+  ---
+  duration_ms: 0.6504
+  type: 'test'
+  ...
+# Subtest: desktop-creative.css：浅色与深色 :root 都提供 --ops-accent-ink 语义 alias
+ok 126 - desktop-creative.css：浅色与深色 :root 都提供 --ops-accent-ink 语义 alias
+  ---
+  duration_ms: 5.2598
+  type: 'test'
+  ...
+# Subtest: --ops-accent-ink 不得写成固定色值或与 --ops-accent 脱钩
+ok 127 - --ops-accent-ink 不得写成固定色值或与 --ops-accent 脱钩
+  ---
+  duration_ms: 0.8663
+  type: 'test'
+  ...
+# Subtest: 同步请求只接受本账号、本类型、本请求的回执，完成后清理监听和超时
+ok 128 - 同步请求只接受本账号、本类型、本请求的回执，完成后清理监听和超时
+  ---
+  duration_ms: 4.0712
+  type: 'test'
+  ...
+# Subtest: 继续同步额外核对 operationId，迟到的其他操作不会解除当前按钮等待
+ok 129 - 继续同步额外核对 operationId，迟到的其他操作不会解除当前按钮等待
+  ---
+  duration_ms: 1.6257
+  type: 'test'
+  ...
+# Subtest: 无回执超时后释放等待状态；迟到成功回执不会改写结果
+ok 130 - 无回执超时后释放等待状态；迟到成功回执不会改写结果
+  ---
+  duration_ms: 4.4567
+  type: 'test'
+  ...
+# Subtest: 失败回执、打开意图异常和桥缺失都明确失败并清理资源
+ok 131 - 失败回执、打开意图异常和桥缺失都明确失败并清理资源
+  ---
+  duration_ms: 4.1476
+  type: 'test'
+  ...
+# Subtest: 普通浏览器 UA 不启用 Electron 呈现或写入主题
+ok 132 - 普通浏览器 UA 不启用 Electron 呈现或写入主题
+  ---
+  duration_ms: 2.5307
+  type: 'test'
+  ...
+# Subtest: Electron UA 启用客户端呈现且无偏好时默认浅色
+ok 133 - Electron UA 启用客户端呈现且无偏好时默认浅色
+  ---
+  duration_ms: 0.7489
+  type: 'test'
+  ...
+# Subtest: Electron 主进程共享主题覆盖另一个窗口遗留的本地偏好
+ok 134 - Electron 主进程共享主题覆盖另一个窗口遗留的本地偏好
+  ---
+  duration_ms: 0.553
+  type: 'test'
+  ...
+# Subtest: Electron 主题偏好恢复深色并在切换后持久化
+ok 135 - Electron 主题偏好恢复深色并在切换后持久化
+  ---
+  duration_ms: 0.4397
+  type: 'test'
+  ...
+# Subtest: 手动减少动态效果会应用并持久化，系统偏好也会在无手动设置时生效
+ok 136 - 手动减少动态效果会应用并持久化，系统偏好也会在无手动设置时生效
+  ---
+  duration_ms: 0.3158
+  type: 'test'
+  ...
+# Subtest: Electron 初始主题通过被拦截的 UI 意图同步，不导航离开业务页面
+ok 137 - Electron 初始主题通过被拦截的 UI 意图同步，不导航离开业务页面
+  ---
+  duration_ms: 1.2785
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：状态机覆盖待确认/执行中/已执行/失败/已取消/已过期/结果未知
+ok 138 - R5 确认卡：状态机覆盖待确认/执行中/已执行/失败/已取消/已过期/结果未知
+  ---
+  duration_ms: 2.0796
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：testid 与既有契约一致（含后截图位）
+ok 139 - R5 确认卡：testid 与既有契约一致（含后截图位）
+  ---
+  duration_ms: 0.4572
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：无「全部/批量」入口，确认按钮唯一
+ok 140 - R5 确认卡：无「全部/批量」入口，确认按钮唯一
+  ---
+  duration_ms: 0.4468
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：取消调卡片取消接口，确认走设备命令入口
+ok 141 - R5 确认卡：取消调卡片取消接口，确认走设备命令入口
+  ---
+  duration_ms: 0.2584
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：确认体不含 grant_id；approval_hash 不进 DOM
+ok 142 - R5 确认卡：确认体不含 grant_id；approval_hash 不进 DOM
+  ---
+  duration_ms: 0.5938
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：缩略图 blob 拉取并在替换/卸载时释放
+ok 143 - R5 确认卡：缩略图 blob 拉取并在替换/卸载时释放
+  ---
+  duration_ms: 0.2815
+  type: 'test'
+  ...
+# Subtest: R5 确认卡：命令状态由 useDeviceCommands 按 card_id 匹配，不依赖父级传 props
+ok 144 - R5 确认卡：命令状态由 useDeviceCommands 按 card_id 匹配，不依赖父级传 props
+  ---
+  duration_ms: 0.2949
+  type: 'test'
+  ...
+# Subtest: R5 选择弹窗：设备来自本机 deviceList + 服务端列表，按 platform/short_id 匹配，只列在线
+ok 145 - R5 选择弹窗：设备来自本机 deviceList + 服务端列表，按 platform/short_id 匹配，只列在线
+  ---
+  duration_ms: 0.4266
+  type: 'test'
+  ...
+# Subtest: R5 选择弹窗：授权体只含 device_id/scope/run_id/request_id，不含 grant_id
+ok 146 - R5 选择弹窗：授权体只含 device_id/scope/run_id/request_id，不含 grant_id
+  ---
+  duration_ms: 3.4176
+  type: 'test'
+  ...
+# Subtest: R5 选择弹窗：首次知情勾选才可授权，勾选后写本地 aiConsent=true
+ok 147 - R5 选择弹窗：首次知情勾选才可授权，勾选后写本地 aiConsent=true
+  ---
+  duration_ms: 0.7639
+  type: 'test'
+  ...
+# Subtest: R5 选择弹窗：Esc 关闭；仅 target_request 触发才 dismiss，手动打开不调 dismiss
+ok 148 - R5 选择弹窗：Esc 关闭；仅 target_request 触发才 dismiss，手动打开不调 dismiss
+  ---
+  duration_ms: 0.879
+  type: 'test'
+  ...
+# Subtest: R5 选择弹窗：testid 与 §8.3.E 契约一致
+ok 149 - R5 选择弹窗：testid 与 §8.3.E 契约一致
+  ---
+  duration_ms: 0.2923
+  type: 'test'
+  ...
+# Subtest: R5 ActionCards：device_command 分支渲染确认卡，既有卡片分支不被破坏
+ok 150 - R5 ActionCards：device_command 分支渲染确认卡，既有卡片分支不被破坏
+  ---
+  duration_ms: 0.3348
+  type: 'test'
+  ...
+# Subtest: R0：错误码表恰好覆盖 §5.3 的 19 个码，且不含 unknown 兜底码
+ok 151 - R0：错误码表恰好覆盖 §5.3 的 19 个码，且不含 unknown 兜底码
+  ---
+  duration_ms: 3388.0272
+  type: 'test'
+  ...
+# Subtest: R0：19 个码各有独立中文提示，不存在共用兜底句
+ok 152 - R0：19 个码各有独立中文提示，不存在共用兜底句
+  ---
+  duration_ms: 1139.7243
+  type: 'test'
+  ...
+# Subtest: R0：deviceErrorHint 已知码给中文提示，表外码原样透出服务端 message
+ok 153 - R0：deviceErrorHint 已知码给中文提示，表外码原样透出服务端 message
+  ---
+  duration_ms: 1123.8695
+  type: 'test'
+  ...
+# Subtest: R0：轮询间隔常量与 §7.11.A 对照表一致
+ok 154 - R0：轮询间隔常量与 §7.11.A 对照表一致
+  ---
+  duration_ms: 1148.5838
+  type: 'test'
+  ...
+# Subtest: R0：服务端封装只用 §5.1 已登记路径，不调 /tools/device/*
+ok 155 - R0：服务端封装只用 §5.1 已登记路径，不调 /tools/device/*
+  ---
+  duration_ms: 1361.5596
+  type: 'test'
+  ...
+# Subtest: R0：客户端不暴露任何批量 / 全部执行入口（红线 1 的渲染器侧）
+ok 156 - R0：客户端不暴露任何批量 / 全部执行入口（红线 1 的渲染器侧）
+  ---
+  duration_ms: 1041.4216
+  type: 'test'
+  ...
+# Subtest: R0：fetchDeviceSnapshot 带鉴权拉私有截图并返回 Blob，objectURL 由调用方释放
+ok 157 - R0：fetchDeviceSnapshot 带鉴权拉私有截图并返回 Blob，objectURL 由调用方释放
+  ---
+  duration_ms: 920.0969
+  type: 'test'
+  ...
+# Subtest: R2：Android 可见键覆盖导航/音量/系统/辅助分组
+ok 158 - R2：Android 可见键覆盖导航/音量/系统/辅助分组
+  ---
+  duration_ms: 2620.8495
+  type: 'test'
+  ...
+# Subtest: R2：iOS 隐藏静音/旋转/通知栏/快捷设置，显示唤醒/粘贴/键盘
+ok 159 - R2：iOS 隐藏静音/旋转/通知栏/快捷设置，显示唤醒/粘贴/键盘
+  ---
+  duration_ms: 1060.6555
+  type: 'test'
+  ...
+# Subtest: R2：系统键映射 WS `{type:"key", name}`；辅助动作（文本/截图/全屏/刷新）不走此映射
+ok 160 - R2：系统键映射 WS `{type:"key", name}`；辅助动作（文本/截图/全屏/刷新）不走此映射
+  ---
+  duration_ms: 799.81
+  type: 'test'
+  ...
+# Subtest: R2：系统键全部在 R1 WS 动作白名单内；动作类型可被白名单校验通过
+ok 161 - R2：系统键全部在 R1 WS 动作白名单内；动作类型可被白名单校验通过
+  ---
+  duration_ms: 863.728
+  type: 'test'
+  ...
+# Subtest: R2：控制条 testid 与状态条契约齐全；无「全部/批量」入口
+ok 162 - R2：控制条 testid 与状态条契约齐全；无「全部/批量」入口
+  ---
+  duration_ms: 0.8959
+  type: 'test'
+  ...
+# Subtest: R2：图标映射覆盖全部登记键位，无缺项
+ok 163 - R2：图标映射覆盖全部登记键位，无缺项
+  ---
+  duration_ms: 1055.1825
+  type: 'test'
+  ...
+# Subtest: 坞开关：工具条 agent-device-toggle 与坞内 device-dock-toggle 接线，关闭时不渲染坞
+ok 164 - 坞开关：工具条 agent-device-toggle 与坞内 device-dock-toggle 接线，关闭时不渲染坞
+  ---
+  duration_ms: 2.9492
+  type: 'test'
+  ...
+# Subtest: 会话生命周期：useDeviceSession 按 grant 设备建立会话，卸载/切设备释放；切会话清零 lastUserAction
+ok 165 - 会话生命周期：useDeviceSession 按 grant 设备建立会话，卸载/切设备释放；切会话清零 lastUserAction
+  ---
+  duration_ms: 0.4824
+  type: 'test'
+  ...
+# Subtest: 自动弹 picker：pendingRequest 到达即打开 DevicePicker；sessionStorage 按 requestId 去重，不做重复轮询弹窗
+ok 166 - 自动弹 picker：pendingRequest 到达即打开 DevicePicker；sessionStorage 按 requestId 去重，不做重复轮询弹窗
+  ---
+  duration_ms: 0.3979
+  type: 'test'
+  ...
+# Subtest: 无批量/全部执行入口：坞与壳不出现“全部”批量按钮或接口
+ok 167 - 无批量/全部执行入口：坞与壳不出现“全部”批量按钮或接口
+  ---
+  duration_ms: 0.5863
+  type: 'test'
+  ...
+# Subtest: Web 端不显示：设备坞与 Picker 受桌面端 + device_connector 双闸门控制
+ok 168 - Web 端不显示：设备坞与 Picker 受桌面端 + device_connector 双闸门控制
+  ---
+  duration_ms: 0.4629
+  type: 'test'
+  ...
+# Subtest: 输入/按键/刷新走 deviceSendInput（主进程 WS 兜底），不直连 phone-beam 元素方法
+ok 169 - 输入/按键/刷新走 deviceSendInput（主进程 WS 兜底），不直连 phone-beam 元素方法
+  ---
+  duration_ms: 1.2929
+  type: 'test'
+  ...
+# Subtest: 轮询：grants / target requests 1.5s，仅在坞打开且页面可见且会话存在时启用，卸载清理定时器
+ok 170 - 轮询：grants / target requests 1.5s，仅在坞打开且页面可见且会话存在时启用，卸载清理定时器
+  ---
+  duration_ms: 0.6979
+  type: 'test'
+  ...
+# Subtest: URL 参数接线：?device=<short_id> 预选，&pick=1 自动打开 DevicePicker
+ok 171 - URL 参数接线：?device=<short_id> 预选，&pick=1 自动打开 DevicePicker
+  ---
+  duration_ms: 1.0347
+  type: 'test'
+  ...
+# Subtest: 关键 testid 与空态/断开/接管/停止入口齐全
+ok 172 - 关键 testid 与空态/断开/接管/停止入口齐全
+  ---
+  duration_ms: 0.8291
+  type: 'test'
+  ...
+# Subtest: 租约信息展示：设备名/平台/剩余倒计时；头部含重连与前往工作台入口
+ok 173 - 租约信息展示：设备名/平台/剩余倒计时；头部含重连与前往工作台入口
+  ---
+  duration_ms: 0.7219
+  type: 'test'
+  ...
+# Subtest: 样式：hex 字面量仅允许 \#0B0F17 与 \#3DDC84，其余消费 Studio v7 token
+ok 174 - 样式：hex 字面量仅允许 \#0B0F17 与 \#3DDC84，其余消费 Studio v7 token
+  ---
+  duration_ms: 0.4263
+  type: 'test'
+  ...
+# Subtest: R1：按键映射白名单：15 个键名逐一 → el.key(name)，非法键名不下发
+ok 175 - R1：按键映射白名单：15 个键名逐一 → el.key(name)，非法键名不下发
+  ---
+  duration_ms: 1554.3592
+  type: 'test'
+  ...
+# Subtest: R1：文本上限 200 字；空串/空白/超长/IME 组合态/非 ASCII 不可提交；下发前截断
+ok 176 - R1：文本上限 200 字；空串/空白/超长/IME 组合态/非 ASCII 不可提交；下发前截断
+  ---
+  duration_ms: 409.0435
+  type: 'test'
+  ...
+# Subtest: R1：刷新关键帧 → el.keyframe()
+ok 177 - R1：刷新关键帧 → el.keyframe()
+  ---
+  duration_ms: 949.0746
+  type: 'test'
+  ...
+# Subtest: R1：tap/swipe 坐标归一化 0..1（4 位小数），滑动时长 clamp 120–1500ms
+ok 178 - R1：tap/swipe 坐标归一化 0..1（4 位小数），滑动时长 clamp 120–1500ms
+  ---
+  duration_ms: 143.7552
+  type: 'test'
+  ...
+# Subtest: R1：后备方案动作类型白名单仅 tap/swipe/scroll/text/key/keyframe
+ok 179 - R1：后备方案动作类型白名单仅 tap/swipe/scroll/text/key/keyframe
+  ---
+  duration_ms: 267.2517
+  type: 'test'
+  ...
+# Subtest: R1：平台差异：rotate/mute/notifications/quick_settings 为 Android 独占；keyboard/wake/paste 为 iOS 键
+ok 180 - R1：平台差异：rotate/mute/notifications/quick_settings 为 Android 独占；keyboard/wake/paste 为 iOS 键
+  ---
+  duration_ms: 120.9721
+  type: 'test'
+  ...
+# Subtest: R1：DeviceTextInput 占位/Enter/Esc/IME/maxLength 契约
+ok 181 - R1：DeviceTextInput 占位/Enter/Esc/IME/maxLength 契约
+  ---
+  duration_ms: 3.144
+  type: 'test'
+  ...
+# Subtest: R1：embed.js 按 origin 去重加载，重复调用只注入一次 script，URL = ${origin}/embed.js
+ok 182 - R1：embed.js 按 origin 去重加载，重复调用只注入一次 script，URL = ${origin}/embed.js
+  ---
+  duration_ms: 1446.1719
+  type: 'test'
+  ...
+# Subtest: R1：script onerror 拒绝 embed_script_failed，失败后清缓存允许重试
+ok 183 - R1：script onerror 拒绝 embed_script_failed，失败后清缓存允许重试
+  ---
+  duration_ms: 159.573
+  type: 'test'
+  ...
+# Subtest: R1：8s 超时拒绝 embed_script_failed（不依赖真实定时器等待）
+ok 184 - R1：8s 超时拒绝 embed_script_failed（不依赖真实定时器等待）
+  ---
+  duration_ms: 78.3314
+  type: 'test'
+  ...
+# Subtest: R1：createPhoneBeamElement 挂 ws 属性、尺寸 100%、display block
+ok 185 - R1：createPhoneBeamElement 挂 ws 属性、尺寸 100%、display block
+  ---
+  duration_ms: 146.1301
+  type: 'test'
+  ...
+# Subtest: R1：DeviceEmbed 转发 ready/stats/ended/error 事件，卸载移除监听与元素
+ok 186 - R1：DeviceEmbed 转发 ready/stats/ended/error 事件，卸载移除监听与元素
+  ---
+  duration_ms: 2.9281
+  type: 'test'
+  ...
+# Subtest: R1：iframe 兜底模式渲染 <iframe src={embedUrl} allow="fullscreen">，不挂 <phone-beam>
+ok 187 - R1：iframe 兜底模式渲染 <iframe src={embedUrl} allow="fullscreen">，不挂 <phone-beam>
+  ---
+  duration_ms: 1.2205
+  type: 'test'
+  ...
+# Subtest: R1：DeviceScreen 宿主容器/占位/AI 遮罩契约（不穿透 Shadow DOM）
+ok 188 - R1：DeviceScreen 宿主容器/占位/AI 遮罩契约（不穿透 Shadow DOM）
+  ---
+  duration_ms: 0.8875
+  type: 'test'
+  ...
+# Subtest: R1：DeviceEmbed 默认 iframe；component 为保留可配置项
+ok 189 - R1：DeviceEmbed 默认 iframe；component 为保留可配置项
+  ---
+  duration_ms: 0.5233
+  type: 'test'
+  ...
+# Subtest: R0 ①：模型不能看图 → no_vision（最高优先级，覆盖 active 租约）
+ok 190 - R0 ①：模型不能看图 → no_vision（最高优先级，覆盖 active 租约）
+  ---
+  duration_ms: 2032.1914
+  type: 'test'
+  ...
+# Subtest: R0 ②：租约设备在本机找不到 → disconnected
+ok 191 - R0 ②：租约设备在本机找不到 → disconnected
+  ---
+  duration_ms: 1128.0623
+  type: 'test'
+  ...
+# Subtest: R0 ③：会话 disconnected/ended 且存在 pending/active 租约 → disconnected
+ok 192 - R0 ③：会话 disconnected/ended 且存在 pending/active 租约 → disconnected
+  ---
+  duration_ms: 1174.7315
+  type: 'test'
+  ...
+# Subtest: R0 ④：租约 revoking：stop → stopping；人工接管 → human_owned
+ok 193 - R0 ④：租约 revoking：stop → stopping；人工接管 → human_owned
+  ---
+  duration_ms: 1166.9639
+  type: 'test'
+  ...
+# Subtest: R0 ⑤：无 pending/active 租约：handoff 且会话 live → human_owned；否则空态
+ok 194 - R0 ⑤：无 pending/active 租约：handoff 且会话 live → human_owned；否则空态
+  ---
+  duration_ms: 1048.7501
+  type: 'test'
+  ...
+# Subtest: R0 ⑥：存在待确认卡 → waiting_confirmation
+ok 195 - R0 ⑥：存在待确认卡 → waiting_confirmation
+  ---
+  duration_ms: 1207.4369
+  type: 'test'
+  ...
+# Subtest: R0 ⑦：queued/dispatched/executing 命令 → acting；终态命令不挡 observing
+ok 196 - R0 ⑦：queued/dispatched/executing 命令 → acting；终态命令不挡 observing
+  ---
+  duration_ms: 852.8255
+  type: 'test'
+  ...
+# Subtest: R0 ⑧：租约 active 且无卡片/在途命令 → observing
+ok 197 - R0 ⑧：租约 active 且无卡片/在途命令 → observing
+  ---
+  duration_ms: 648.8831
+  type: 'test'
+  ...
+# Subtest: R0：七个 phase 的 label/detail/颜色 token 与 §8.3.C 表一致
+ok 198 - R0：七个 phase 的 label/detail/颜色 token 与 §8.3.C 表一致
+  ---
+  duration_ms: 452.4144
+  type: 'test'
+  ...
+# Subtest: R0：picker 去重键格式正确，同一 request_id 只记录一次
+ok 199 - R0：picker 去重键格式正确，同一 request_id 只记录一次
+  ---
+  duration_ms: 448.0436
+  type: 'test'
+  ...
+# Subtest: R0：卸载释放会话——空 sessionId 不调用桥；有 sessionId 调一次 deviceReleaseSession
+ok 200 - R0：卸载释放会话——空 sessionId 不调用桥；有 sessionId 调一次 deviceReleaseSession
+  ---
+  duration_ms: 418.8402
+  type: 'test'
+  ...
+# Subtest: R2：App.tsx 注册 /agent/devices 路由（复用 /agent 族 fullBleed 壳，不改 Shell）
+ok 201 - R2：App.tsx 注册 /agent/devices 路由（复用 /agent 族 fullBleed 壳，不改 Shell）
+  ---
+  duration_ms: 2.9957
+  type: 'test'
+  ...
+# Subtest: R2：工作台 testid 契约齐全（列表/舞台/会话信息/空态/关闭投屏/请 AI 操作）
+ok 202 - R2：工作台 testid 契约齐全（列表/舞台/会话信息/空态/关闭投屏/请 AI 操作）
+  ---
+  duration_ms: 0.7217
+  type: 'test'
+  ...
+# Subtest: R2：默认 embedMode=iframe（P0 实测兜底）；component 仅作可配置保留项
+ok 203 - R2：默认 embedMode=iframe（P0 实测兜底）；component 仅作可配置保留项
+  ---
+  duration_ms: 0.5553
+  type: 'test'
+  ...
+# Subtest: R2：会话建立/释放归 useDeviceSession（卸载/切设备由 hook 调 deviceReleaseSession）
+ok 204 - R2：会话建立/释放归 useDeviceSession（卸载/切设备由 hook 调 deviceReleaseSession）
+  ---
+  duration_ms: 0.2625
+  type: 'test'
+  ...
+# Subtest: R2：跳转 AI 对话 URL 只用 short_id，不暴露本机 deviceKey
+ok 205 - R2：跳转 AI 对话 URL 只用 short_id，不暴露本机 deviceKey
+  ---
+  duration_ms: 0.3371
+  type: 'test'
+  ...
+# Subtest: R2：无「全部/批量」入口（D-117 红线）
+ok 206 - R2：无「全部/批量」入口（D-117 红线）
+  ---
+  duration_ms: 0.311
+  type: 'test'
+  ...
+# Subtest: DEV-DC06 R-9：live 事件后重新获取会话信息，断线自愈换端口后刷新 embedUrl/wsUrl/healthUrl
+ok 207 - DEV-DC06 R-9：live 事件后重新获取会话信息，断线自愈换端口后刷新 embedUrl/wsUrl/healthUrl
+  ---
+  duration_ms: 0.6963
+  type: 'test'
+  ...
+# Subtest: R2：控制条/文本/刷新优先走主进程 deviceSendInput（WS 兜底）；截图走 deviceSaveScreenshot；关闭投屏走 deviceStopSession
+ok 208 - R2：控制条/文本/刷新优先走主进程 deviceSendInput（WS 兜底）；截图走 deviceSaveScreenshot；关闭投屏走 deviceStopSession
+  ---
+  duration_ms: 0.3254
+  type: 'test'
+  ...
+# Subtest: R2：工作台样式色值字面量仅允许 \#0B0F17 与 \#3DDC84（Studio v7 token 其余走 var()）
+ok 209 - R2：工作台样式色值字面量仅允许 \#0B0F17 与 \#3DDC84（Studio v7 token 其余走 var()）
+  ---
+  duration_ms: 1.3383
+  type: 'test'
+  ...
+# Subtest: R2：渲染器源码不引入 phonebeam npm 包、不拷贝 embed.js 源码
+ok 210 - R2：渲染器源码不引入 phonebeam npm 包、不拷贝 embed.js 源码
+  ---
+  duration_ms: 7.0544
+  type: 'test'
+  ...
+# Subtest: R2：工作台不依赖 `<phone-beam>` 元素方法才可用；不引用 Agent 页面壳/Shell
+ok 211 - R2：工作台不依赖 `<phone-beam>` 元素方法才可用；不引用 Agent 页面壳/Shell
+  ---
+  duration_ms: 0.8474
+  type: 'test'
+  ...
+# Subtest: DV2-93 S04T04 模板保存带 base_version，409 刷新后保留编辑内容
+ok 212 - DV2-93 S04T04 模板保存带 base_version，409 刷新后保留编辑内容
+  ---
+  duration_ms: 6.3322
+  type: 'test'
+  ...
+# Subtest: DV2-94 S04T07 成员变更要求密码确认并带 updated_at 乐观锁
+ok 213 - DV2-94 S04T07 成员变更要求密码确认并带 updated_at 乐观锁
+  ---
+  duration_ms: 5.2505
+  type: 'test'
+  ...
+# Subtest: E-01 Notice 组件从既有 ui 入口引入，未新增公共组件
+ok 214 - E-01 Notice 组件从既有 ui 入口引入，未新增公共组件
+  ---
+  duration_ms: 4.2477
+  type: 'test'
+  ...
+# Subtest: E-01 错误分支以 worksQ.isError 为条件，渲染 gamboge 提示条
+ok 215 - E-01 错误分支以 worksQ.isError 为条件，渲染 gamboge 提示条
+  ---
+  duration_ms: 0.8404
+  type: 'test'
+  ...
+# Subtest: E-01 重试按钮调用 worksQ.refetch()，加载态绑定 isFetching
+ok 216 - E-01 重试按钮调用 worksQ.refetch()，加载态绑定 isFetching
+  ---
+  duration_ms: 0.7725
+  type: 'test'
+  ...
+# Subtest: E-01 既有图库兜底（含深链 ?work= 作品）保持不变，worksQ 仍 retry:false
+ok 217 - E-01 既有图库兜底（含深链 ?work= 作品）保持不变，worksQ 仍 retry:false
+  ---
+  duration_ms: 2.4678
+  type: 'test'
+  ...
+# Subtest: E-02 Empty 组件从既有 ui 入口引入，未新增公共组件
+ok 218 - E-02 Empty 组件从既有 ui 入口引入，未新增公共组件
+  ---
+  duration_ms: 2.1876
+  type: 'test'
+  ...
+# Subtest: E-02 空态条件：账号为空且非加载、非错误、me 就绪
+ok 219 - E-02 空态条件：账号为空且非加载、非错误、me 就绪
+  ---
+  duration_ms: 0.4706
+  type: 'test'
+  ...
+# Subtest: E-02 空态文案与去添加账号入口走 SPA 路由
+ok 220 - E-02 空态文案与去添加账号入口走 SPA 路由
+  ---
+  duration_ms: 0.4155
+  type: 'test'
+  ...
+# Subtest: E-02 空态分支不挂载月网格交互，加载/错误既有分支保留
+ok 221 - E-02 空态分支不挂载月网格交互，加载/错误既有分支保留
+  ---
+  duration_ms: 0.8787
+  type: 'test'
+  ...
+# Subtest: E-06 卡片：只走平台桥，testid 完整，不直连原生桥
+ok 222 - E-06 卡片：只走平台桥，testid 完整，不直连原生桥
+  ---
+  duration_ms: 2.907
+  type: 'test'
+  ...
+# Subtest: E-06 缓存清理：先二次确认，失败如实提示，不冒充已清理
+ok 223 - E-06 缓存清理：先二次确认，失败如实提示，不冒充已清理
+  ---
+  duration_ms: 2.9945
+  type: 'test'
+  ...
+# Subtest: E-06 诊断导出：取消静默，错误态可见，刷新带防重入
+ok 224 - E-06 诊断导出：取消静默，错误态可见，刷新带防重入
+  ---
+  duration_ms: 0.8891
+  type: 'test'
+  ...
+# Subtest: E-06 Preferences：桌面分支挂载状态卡，既有诊断行保留
+ok 225 - E-06 Preferences：桌面分支挂载状态卡，既有诊断行保留
+  ---
+  duration_ms: 1.0787
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 不引用已废弃的 web/ 目录或 Web 端口
+ok 226 - 桌面 e2e 不引用已废弃的 web/ 目录或 Web 端口
+  ---
+  duration_ms: 116.7791
+  type: 'test'
+  ...
+# Subtest: 桌面 Playwright 配置的 testDir 指向自身 e2e
+ok 227 - 桌面 Playwright 配置的 testDir 指向自身 e2e
+  ---
+  duration_ms: 1.4517
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 产物路径按 renderer 深度解析，不得越出仓库根
+ok 228 - 桌面 e2e 产物路径按 renderer 深度解析，不得越出仓库根
+  ---
+  duration_ms: 77.0172
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 对 desktop 级依赖使用 ../desktop/ 前缀
+ok 229 - 桌面 e2e 对 desktop 级依赖使用 ../desktop/ 前缀
+  ---
+  duration_ms: 64.5798
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 目录保留完整用例集与独立辅助文件
+ok 230 - 桌面 e2e 目录保留完整用例集与独立辅助文件
+  ---
+  duration_ms: 2.8703
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 只写 output/ 下自己的子树
+ok 231 - 桌面 e2e 只写 output/ 下自己的子树
+  ---
+  duration_ms: 77.2544
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 不写入其他端的报告目录
+ok 232 - 桌面 e2e 不写入其他端的报告目录
+  ---
+  duration_ms: 74.8786
+  type: 'test'
+  ...
+# Subtest: FN-11 六块顺序固定，每块最多只展示 3 条
+ok 233 - FN-11 六块顺序固定，每块最多只展示 3 条
+  ---
+  duration_ms: 3.2157
+  type: 'test'
+  ...
+# Subtest: FN-11 欢迎摘要只在 today_ops 数据存在时显示，并优先提示风险
+ok 234 - FN-11 欢迎摘要只在 today_ops 数据存在时显示，并优先提示风险
+  ---
+  duration_ms: 0.6389
+  type: 'test'
+  ...
+# Subtest: FN-11 前端门控：today_ops 必须同时具备 workbench_ui，完整页不进入 Shell 一级导航
+ok 235 - FN-11 前端门控：today_ops 必须同时具备 workbench_ui，完整页不进入 Shell 一级导航
+  ---
+  duration_ms: 3.6779
+  type: 'test'
+  ...
+# Subtest: FN-11 只读：聚合组件和端点不得出现批量/写入动作
+ok 236 - FN-11 只读：聚合组件和端点不得出现批量/写入动作
+  ---
+  duration_ms: 1.5914
+  type: 'test'
+  ...
+# Subtest: FormatPicker 导出与 props 契约完整，选项来自平台注册表
+ok 237 - FormatPicker 导出与 props 契约完整，选项来自平台注册表
+  ---
+  duration_ms: 2.4376
+  type: 'test'
+  ...
+# Subtest: FormatPicker 支持单选/多选、AI 建议徽标、禁用态与空态文案
+ok 238 - FormatPicker 支持单选/多选、AI 建议徽标、禁用态与空态文案
+  ---
+  duration_ms: 0.6633
+  type: 'test'
+  ...
+# Subtest: FormatPicker 历史失效值只读展示与键盘操作
+ok 239 - FormatPicker 历史失效值只读展示与键盘操作
+  ---
+  duration_ms: 0.5438
+  type: 'test'
+  ...
+# Subtest: PreferredFormatsField 导出、L1 文案、chips 移除、清空与上限 8
+ok 240 - PreferredFormatsField 导出、L1 文案、chips 移除、清空与上限 8
+  ---
+  duration_ms: 0.974
+  type: 'test'
+  ...
+# Subtest: format-picker.tsx 不新增十六进制色值/紫色糖果色/新 CSS
+ok 241 - format-picker.tsx 不新增十六进制色值/紫色糖果色/新 CSS
+  ---
+  duration_ms: 0.915
+  type: 'test'
+  ...
+# Subtest: ui.tsx 兼容包装：platformLabelOf / platformFormatDefs / FormatBadge 与注册表派生
+ok 242 - ui.tsx 兼容包装：platformLabelOf / platformFormatDefs / FormatBadge 与注册表派生
+  ---
+  duration_ms: 0.6317
+  type: 'test'
+  ...
+# Subtest: platformFormatLabel 查注册表并删除头条特判；FormatBadge 用 gray 徽标
+ok 243 - platformFormatLabel 查注册表并删除头条特判；FormatBadge 用 gray 徽标
+  ---
+  duration_ms: 0.3778
+  type: 'test'
+  ...
+# Subtest: PlatformMark 读注册表 short_label 与 tone，旧三平台像素等价
+ok 244 - PlatformMark 读注册表 short_label 与 tone，旧三平台像素等价
+  ---
+  duration_ms: 0.3642
+  type: 'test'
+  ...
+# Subtest: shared/types.ts：Platform 开放、ContentFormat 字符串、新增偏好与家族字段
+ok 245 - shared/types.ts：Platform 开放、ContentFormat 字符串、新增偏好与家族字段
+  ---
+  duration_ms: 0.6896
+  type: 'test'
+  ...
+# Subtest: shared/skills.ts：skillPlatforms/skillFormats 由注册表派生，无手抄清单
+ok 246 - shared/skills.ts：skillPlatforms/skillFormats 由注册表派生，无手抄清单
+  ---
+  duration_ms: 0.7228
+  type: 'test'
+  ...
+# Subtest: G-02：基线 manifest 可由基线 commit 复算，最终工作树全部差异回链 docs/90
+not ok 247 - G-02：基线 manifest 可由基线 commit 复算，最终工作树全部差异回链 docs/90
+  ---
+  duration_ms: 2403.7151
+  type: 'test'
+  location: 'F:\\code\\project\\OPS\\renderer\\tests\\g02-structure-guard.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: '发现未登记结构增量：migration:00145_creation_template_enhance.sql:added'
+  code: 'UNREGISTERED_STRUCTURE'
+  name: 'GuardError'
+  stack: |-
+    evaluateGuard (file:///F:/code/project/OPS/scripts/g02-structure-guard.mjs:295:23)
+    runGuard (file:///F:/code/project/OPS/scripts/g02-structure-guard.mjs:351:10)
+    TestContext.<anonymous> (file:///F:/code/project/OPS/renderer/tests/g02-structure-guard.test.mjs:24:18)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: G-02：外部例外只允许 00112/00115 两个显式 WIP，不得静默忽略
+ok 248 - G-02：外部例外只允许 00112/00115 两个显式 WIP，不得静默忽略
+  ---
+  duration_ms: 2.4707
+  type: 'test'
+  ...
+# Subtest: G-02：新增未登记 Agent 路由会失败
+ok 249 - G-02：新增未登记 Agent 路由会失败
+  ---
+  duration_ms: 11.8718
+  type: 'test'
+  ...
+# Subtest: G-02：新增未登记数据库迁移会失败
+ok 250 - G-02：新增未登记数据库迁移会失败
+  ---
+  duration_ms: 4.8711
+  type: 'test'
+  ...
+# Subtest: G-02：新增未登记 feature flag 会失败
+ok 251 - G-02：新增未登记 feature flag 会失败
+  ---
+  duration_ms: 4.5999
+  type: 'test'
+  ...
+# Subtest: G-02：Shell 一级导航/分组变化会失败
+ok 252 - G-02：Shell 一级导航/分组变化会失败
+  ---
+  duration_ms: 7.3974
+  type: 'test'
+  ...
+# Subtest: G-02：delta 回链不存在的 docs/90 决策会失败
+ok 253 - G-02：delta 回链不存在的 docs/90 决策会失败
+  ---
+  duration_ms: 3.8158
+  type: 'test'
+  ...
+# Subtest: G-02：守卫 CLI 可在基线 commit 上运行
+ok 254 - G-02：守卫 CLI 可在基线 commit 上运行
+  ---
+  duration_ms: 1310.8805
+  type: 'test'
+  ...
+# Subtest: G-02：D-232 两条 AI 建议路由（server.go）被最小采集器追踪并受未登记守卫约束
+not ok 255 - G-02：D-232 两条 AI 建议路由（server.go）被最小采集器追踪并受未登记守卫约束
+  ---
+  duration_ms: 13.2194
+  type: 'test'
+  location: 'F:\\code\\project\\OPS\\renderer\\tests\\g02-structure-guard.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    GuardError: 发现未登记结构增量：migration:00145_creation_template_enhance.sql:added
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/code/project/OPS/renderer/tests/g02-structure-guard.test.mjs:163:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 渲染器源码中的平台 ID 引用全部已登记白名单（无新增平台特判回流）
+ok 256 - 渲染器源码中的平台 ID 引用全部已登记白名单（无新增平台特判回流）
+  ---
+  duration_ms: 147.4447
+  type: 'test'
+  ...
+# Subtest: 站点内部路径放行
+ok 257 - 站点内部路径放行
+  ---
+  duration_ms: 1.903
+  type: 'test'
+  ...
+# Subtest: 站外跳转与绕过一律拒绝
+ok 258 - 站外跳转与绕过一律拒绝
+  ---
+  duration_ms: 1.023
+  type: 'test'
+  ...
+# Subtest: 组件确实使用该判定（防止只有函数没接线）
+ok 259 - 组件确实使用该判定（防止只有函数没接线）
+  ---
+  duration_ms: 1.1326
+  type: 'test'
+  ...
+# Subtest: OT-03: HTTPS 外链新窗口必须带 noopener/noreferrer，危险标签被剥离
+ok 260 - OT-03: HTTPS 外链新窗口必须带 noopener/noreferrer，危险标签被剥离
+  ---
+  duration_ms: 0.5478
+  type: 'test'
+  ...
+# Subtest: UB-05-3：面板调用 analyze 与 suggest 两个端点
+ok 261 - UB-05-3：面板调用 analyze 与 suggest 两个端点
+  ---
+  duration_ms: 6.1861
+  type: 'test'
+  ...
+# Subtest: UB-05-3：采用走既有 apply 事件（段落保存对比闸门），面板不直接写段落
+ok 262 - UB-05-3：采用走既有 apply 事件（段落保存对比闸门），面板不直接写段落
+  ---
+  duration_ms: 0.4309
+  type: 'test'
+  ...
+# Subtest: UB-05-3：无批量/全部执行入口
+ok 263 - UB-05-3：无批量/全部执行入口
+  ---
+  duration_ms: 0.3119
+  type: 'test'
+  ...
+# Subtest: UB-05-3：文案不含规避检测/过 AI 检测/拟人化承诺
+ok 264 - UB-05-3：文案不含规避检测/过 AI 检测/拟人化承诺
+  ---
+  duration_ms: 0.2966
+  type: 'test'
+  ...
+# Subtest: UB-05-3：所有操作按钮为原生 type=button，键盘可达
+ok 265 - UB-05-3：所有操作按钮为原生 type=button，键盘可达
+  ---
+  duration_ms: 0.4506
+  type: 'test'
+  ...
+# Subtest: UB-05-3：本地台账统计包含命中/建议/采用/忽略
+ok 266 - UB-05-3：本地台账统计包含命中/建议/采用/忽略
+  ---
+  duration_ms: 0.2666
+  type: 'test'
+  ...
+# Subtest: UB-05-3：面板引入自有 CSS
+ok 267 - UB-05-3：面板引入自有 CSS
+  ---
+  duration_ms: 0.3189
+  type: 'test'
+  ...
+# Subtest: UB-05-3：自有 CSS 字号不低于 12px
+ok 268 - UB-05-3：自有 CSS 字号不低于 12px
+  ---
+  duration_ms: 0.446
+  type: 'test'
+  ...
+# Subtest: E-05：存在 next_cursor 时渲染「加载更早版本」按钮，按游标请求下一页
+ok 269 - E-05：存在 next_cursor 时渲染「加载更早版本」按钮，按游标请求下一页
+  ---
+  duration_ms: 3.5719
+  type: 'test'
+  ...
+# Subtest: E-05：加载更早版本时追加列表并更新游标；无更早版本后隐藏按钮
+ok 270 - E-05：加载更早版本时追加列表并更新游标；无更早版本后隐藏按钮
+  ---
+  duration_ms: 0.47
+  type: 'test'
+  ...
+# Subtest: E-05：加载失败展示错误态与重试按钮
+ok 271 - E-05：加载失败展示错误态与重试按钮
+  ---
+  duration_ms: 0.4075
+  type: 'test'
+  ...
+# Subtest: E-05：主查询刷新（保存/恢复/失效）后清空追加页并按新游标重建
+ok 272 - E-05：主查询刷新（保存/恢复/失效）后清空追加页并按新游标重建
+  ---
+  duration_ms: 0.2289
+  type: 'test'
+  ...
+# Subtest: OPT-A04 降级弹窗：固定文案、data-testid 与直达路径
+ok 273 - OPT-A04 降级弹窗：固定文案、data-testid 与直达路径
+  ---
+  duration_ms: 26.5079
+  type: 'test'
+  ...
+# Subtest: OPT-A04 工作区热点来源：预置模板一键填入与草稿移除
+ok 274 - OPT-A04 工作区热点来源：预置模板一键填入与草稿移除
+  ---
+  duration_ms: 1.1561
+  type: 'test'
+  ...
+# Subtest: OPT-A04 搜索来源表单：四种搜索方式与脱敏回显
+ok 275 - OPT-A04 搜索来源表单：四种搜索方式与脱敏回显
+  ---
+  duration_ms: 2.8571
+  type: 'test'
+  ...
+# Subtest: OPT-A04 搜索来源表单：baseUrl 不串用官方地址且按差值判脏
+ok 276 - OPT-A04 搜索来源表单：baseUrl 不串用官方地址且按差值判脏
+  ---
+  duration_ms: 1.9776
+  type: 'test'
+  ...
+# Subtest: OPT-A04 过期暂停：列表提示与弹窗数据都过滤失效时间
+ok 277 - OPT-A04 过期暂停：列表提示与弹窗数据都过滤失效时间
+  ---
+  duration_ms: 1.2318
+  type: 'test'
+  ...
+# Subtest: OPT-A04 来源异常入口：列表原因与试采失败都挂载降级弹窗
+ok 278 - OPT-A04 来源异常入口：列表原因与试采失败都挂载降级弹窗
+  ---
+  duration_ms: 2.9341
+  type: 'test'
+  ...
+# Subtest: OPT-A04 Ops：tab 参数切换、参考区平滑滚动与手动切 Tab 清理参数
+ok 279 - OPT-A04 Ops：tab 参数切换、参考区平滑滚动与手动切 Tab 清理参数
+  ---
+  duration_ms: 2.4809
+  type: 'test'
+  ...
+# Subtest: OPT-A04 对标参考：id、引导条与自动展开首条粘贴框
+ok 280 - OPT-A04 对标参考：id、引导条与自动展开首条粘贴框
+  ---
+  duration_ms: 0.8443
+  type: 'test'
+  ...
+# Subtest: OPT-A04 今日热点：source_issues 优先、旧数据回退、同一批异常只自动弹一次
+ok 281 - OPT-A04 今日热点：source_issues 优先、旧数据回退、同一批异常只自动弹一次
+  ---
+  duration_ms: 2.5131
+  type: 'test'
+  ...
+# Subtest: OPT-A04 共享类型：预置、异常与搜索配置字段
+ok 282 - OPT-A04 共享类型：预置、异常与搜索配置字段
+  ---
+  duration_ms: 3.0164
+  type: 'test'
+  ...
+# Subtest: OPT-A04 红线：不新增 HTTP 路由与 Agent 目录工具
+ok 283 - OPT-A04 红线：不新增 HTTP 路由与 Agent 目录工具
+  ---
+  duration_ms: 2.8542
+  type: 'test'
+  ...
+# Subtest: OPT-A04 今日热点禁用原因：shared 类型与 Hot 精准引导
+ok 284 - OPT-A04 今日热点禁用原因：shared 类型与 Hot 精准引导
+  ---
+  duration_ms: 1.7319
+  type: 'test'
+  ...
+# Subtest: OPT-E02 底栏：仅在新版本时插入温和提示，弹窗不自动打开
+ok 285 - OPT-E02 底栏：仅在新版本时插入温和提示，弹窗不自动打开
+  ---
+  duration_ms: 7.981
+  type: 'test'
+  ...
+# Subtest: OPT-E02 设置页：版本行在「本机客户端管理」之前，检查更新只走固定意图
+ok 286 - OPT-E02 设置页：版本行在「本机客户端管理」之前，检查更新只走固定意图
+  ---
+  duration_ms: 1.1925
+  type: 'test'
+  ...
+# Subtest: OPT-E02 更新弹窗：基于 Dialog，下载只走 openUpdateDownload
+ok 287 - OPT-E02 更新弹窗：基于 Dialog，下载只走 openUpdateDownload
+  ---
+  duration_ms: 0.6488
+  type: 'test'
+  ...
+# Subtest: OPT-E02 类型契约：window.opsDesktopUI 暴露 4 个更新方法，状态固定 9 键
+ok 288 - OPT-E02 类型契约：window.opsDesktopUI 暴露 4 个更新方法，状态固定 9 键
+  ---
+  duration_ms: 3.342
+  type: 'test'
+  ...
+# Subtest: OPT-S03：SettingsEntry 提供 frozenHidden 可选字段，未落库到类型必填项
+ok 289 - OPT-S03：SettingsEntry 提供 frozenHidden 可选字段，未落库到类型必填项
+  ---
+  duration_ms: 2.0948
+  type: 'test'
+  ...
+# Subtest: OPT-S03：仅 plugins 一个真实条目被标记软冻结（D-225 解冻 mail，D-226 解冻 crawl，D-227 解冻 desktop-ai）
+ok 290 - OPT-S03：仅 plugins 一个真实条目被标记软冻结（D-225 解冻 mail，D-226 解冻 crawl，D-227 解冻 desktop-ai）
+  ---
+  duration_ms: 1.0339
+  type: 'test'
+  ...
+# Subtest: OPT-S03：feishu / job-runs / parser-diagnostics 不进入设置菜单，但保留深链宿主
+ok 291 - OPT-S03：feishu / job-runs / parser-diagnostics 不进入设置菜单，但保留深链宿主
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  ...
+# Subtest: OPT-S03：plugins / export 是主窗口工具，设置窗不得再内嵌
+ok 292 - OPT-S03：plugins / export 是主窗口工具，设置窗不得再内嵌
+  ---
+  duration_ms: 0.4173
+  type: 'test'
+  ...
+# Subtest: OPT-S03：三处导航取数统一过滤 frozenHidden，深链查找保持原样
+ok 293 - OPT-S03：三处导航取数统一过滤 frozenHidden，深链查找保持原样
+  ---
+  duration_ms: 0.4157
+  type: 'test'
+  ...
+# Subtest: OPT-S03：desktopSettingsPanel 仍按 tool/desktopHidden 决定宿主，保留深链仍能打开设置窗
+ok 294 - OPT-S03：desktopSettingsPanel 仍按 tool/desktopHidden 决定宿主，保留深链仍能打开设置窗
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: OPT-S03：命令面板冻结项对管理员同样不下发
+ok 295 - OPT-S03：命令面板冻结项对管理员同样不下发
+  ---
+  duration_ms: 0.3645
+  type: 'test'
+  ...
+# Subtest: OPT-S03：BuildPanel 勾选列表仅展示三个核心交付目标
+ok 296 - OPT-S03：BuildPanel 勾选列表仅展示三个核心交付目标
+  ---
+  duration_ms: 1.4819
+  type: 'test'
+  ...
+# Subtest: OPT-S03：Office 模板版本与确定性说明提示块已从界面移除
+ok 297 - OPT-S03：Office 模板版本与确定性说明提示块已从界面移除
+  ---
+  duration_ms: 0.9799
+  type: 'test'
+  ...
+# Subtest: OPT-S03：历史兼容保留，旧 PPTX/DOCX 构建记录仍可显示与回读
+ok 298 - OPT-S03：历史兼容保留，旧 PPTX/DOCX 构建记录仍可显示与回读
+  ---
+  duration_ms: 1.1783
+  type: 'test'
+  ...
+# Subtest: S04T03：Export 主窗工具页在 PageHeader 内保留 BackToSettings
+ok 299 - S04T03：Export 主窗工具页在 PageHeader 内保留 BackToSettings
+  ---
+  duration_ms: 2.9195
+  type: 'test'
+  ...
+# Subtest: S04F01：Plugins 主窗工具页头部保留 BackToSettings
+ok 300 - S04F01：Plugins 主窗工具页头部保留 BackToSettings
+  ---
+  duration_ms: 6.4952
+  type: 'test'
+  ...
+# Subtest: 新建账号默认只突出公众号与小红书，头条折叠进更多实验平台
+ok 301 - 新建账号默认只突出公众号与小红书，头条折叠进更多实验平台
+  ---
+  duration_ms: 16.116
+  type: 'test'
+  ...
+# Subtest: 账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头条账号保持原全量 tab
+ok 302 - 账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头条账号保持原全量 tab
+  ---
+  duration_ms: 4.1754
+  type: 'test'
+  ...
+# Subtest: 已有头条账号的详情卡、默认形态与历史只读能力保持原样
+ok 303 - 已有头条账号的详情卡、默认形态与历史只读能力保持原样
+  ---
+  duration_ms: 3.8349
+  type: 'test'
+  ...
+# Subtest: OPT-U01 纯函数：示例账号 / 未配模型 / 0 作品时显示首启卡，手动收起后不再打扰
+ok 304 - OPT-U01 纯函数：示例账号 / 未配模型 / 0 作品时显示首启卡，手动收起后不再打扰
+  ---
+  duration_ms: 2.0986
+  type: 'test'
+  ...
+# Subtest: OPT-U01 纯函数：双示例账号可互切，真实号不参与示例切换
+ok 305 - OPT-U01 纯函数：双示例账号可互切，真实号不参与示例切换
+  ---
+  duration_ms: 0.598
+  type: 'test'
+  ...
+# Subtest: OPT-U01 纯函数：真实活跃账号与示例、停用号严格区分
+ok 306 - OPT-U01 纯函数：真实活跃账号与示例、停用号严格区分
+  ---
+  duration_ms: 0.2914
+  type: 'test'
+  ...
+# Subtest: OPT-U01 冷启动：Home 零活跃账号直接渲染 ColdStartWelcome，不再强制跳设置页
+ok 307 - OPT-U01 冷启动：Home 零活跃账号直接渲染 ColdStartWelcome，不再强制跳设置页
+  ---
+  duration_ms: 3.4669
+  type: 'test'
+  ...
+# Subtest: OPT-U01 欢迎页与示例提示条：显式文案、双示例互切、owner 确认清空
+ok 308 - OPT-U01 欢迎页与示例提示条：显式文案、双示例互切、owner 确认清空
+  ---
+  duration_ms: 1.215
+  type: 'test'
+  ...
+# Subtest: OPT-U01 工作台：示例提示条与 3 步首启卡在 creative-welcome 下方且不在折叠 <details> 内
+ok 309 - OPT-U01 工作台：示例提示条与 3 步首启卡在 creative-welcome 下方且不在折叠 <details> 内
+  ---
+  duration_ms: 1.3946
+  type: 'test'
+  ...
+# Subtest: OPT-U01 账号页：保留既有空态文案与“打开账号入口”，新增示例体验入口与示例徽标
+ok 310 - OPT-U01 账号页：保留既有空态文案与“打开账号入口”，新增示例体验入口与示例徽标
+  ---
+  duration_ms: 1.5177
+  type: 'test'
+  ...
+# Subtest: OPT-U01 账号切换：桌面与窄屏两处列表都对 is_demo 标注「示例」，导航数组不动
+ok 311 - OPT-U01 账号切换：桌面与窄屏两处列表都对 is_demo 标注「示例」，导航数组不动
+  ---
+  duration_ms: 1.1175
+  type: 'test'
+  ...
+# Subtest: 快写模式：空稿首屏双模式切换复用既有 organize-notes 合法链路
+ok 312 - 快写模式：空稿首屏双模式切换复用既有 organize-notes 合法链路
+  ---
+  duration_ms: 24.0042
+  type: 'test'
+  ...
+# Subtest: 快写模式不删旧入口：观点卡、大纲卡、H-03 闸门与顶栏口述事件监听保留
+ok 313 - 快写模式不删旧入口：观点卡、大纲卡、H-03 闸门与顶栏口述事件监听保留
+  ---
+  duration_ms: 5.5459
+  type: 'test'
+  ...
+# Subtest: 检查页 Q-14：网格 items-start + 桌面出口内滚动 + 操作条不再遮挡
+ok 314 - 检查页 Q-14：网格 items-start + 桌面出口内滚动 + 操作条不再遮挡
+  ---
+  duration_ms: 7.1178
+  type: 'test'
+  ...
+# Subtest: 检查页分级：必须处理汇总 + 已通过格式规则默认折叠 + 逐条确认红线不变
+ok 315 - 检查页分级：必须处理汇总 + 已通过格式规则默认折叠 + 逐条确认红线不变
+  ---
+  duration_ms: 4.7344
+  type: 'test'
+  ...
+# Subtest: E2E：Q-14 修复后恢复真实点击，注册流先展开实验平台再选头条
+ok 316 - E2E：Q-14 修复后恢复真实点击，注册流先展开实验平台再选头条
+  ---
+  duration_ms: 2.6746
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+ok 317 - OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+  ---
+  duration_ms: 2.2909
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+ok 318 - OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+  ---
+  duration_ms: 11.684
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+ok 319 - OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+  ---
+  duration_ms: 2.0777
+  type: 'test'
+  ...
+# Subtest: OPT-U03: Content-Type → 白名单扩展名
+ok 320 - OPT-U03: Content-Type → 白名单扩展名
+  ---
+  duration_ms: 0.4543
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+ok 321 - OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+  ---
+  duration_ms: 2.8
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+ok 322 - OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+  ---
+  duration_ms: 15.3622
+  type: 'test'
+  ...
+# Subtest: OPT-U04：桌面侧栏第一组为「AI 助手 → AI 对话」，三组顺序与成员确定
+ok 323 - OPT-U04：桌面侧栏第一组为「AI 助手 → AI 对话」，三组顺序与成员确定
+  ---
+  duration_ms: 79.8412
+  type: 'test'
+  ...
+# Subtest: OPT-U04：桌面底部不再重复渲染「AI 对话」，非桌面降级分支保留
+ok 324 - OPT-U04：桌面底部不再重复渲染「AI 对话」，非桌面降级分支保留
+  ---
+  duration_ms: 0.7043
+  type: 'test'
+  ...
+# Subtest: OPT-U04：设置分组常量为 5 大常用组 + 1 个折叠高级区，且顺序固定
+ok 325 - OPT-U04：设置分组常量为 5 大常用组 + 1 个折叠高级区，且顺序固定
+  ---
+  duration_ms: 0.6142
+  type: 'test'
+  ...
+# Subtest: OPT-U04：settingsGroupOf 对 29 项逐一命中且无漏项，冻结项与系统工具进高级区
+ok 326 - OPT-U04：settingsGroupOf 对 29 项逐一命中且无漏项，冻结项与系统工具进高级区
+  ---
+  duration_ms: 1.4553
+  type: 'test'
+  ...
+# Subtest: OPT-U04：DesktopSettingsHost 按固定顺序渲染 5+1 分组，高级区默认折叠
+ok 327 - OPT-U04：DesktopSettingsHost 按固定顺序渲染 5+1 分组，高级区默认折叠
+  ---
+  duration_ms: 0.5288
+  type: 'test'
+  ...
+# Subtest: OPT-U04：本机设置面板优先走固定 IPC，window.open 只保留旧宿主降级一处
+ok 328 - OPT-U04：本机设置面板优先走固定 IPC，window.open 只保留旧宿主降级一处
+  ---
+  duration_ms: 0.2866
+  type: 'test'
+  ...
+# Subtest: OPT-U04：平台重登 async 优先走 opsDesktopUI.openPlatformLogin，失败如实提示并保留旧宿主深链
+ok 329 - OPT-U04：平台重登 async 优先走 opsDesktopUI.openPlatformLogin，失败如实提示并保留旧宿主深链
+  ---
+  duration_ms: 0.6335
+  type: 'test'
+  ...
+# Subtest: OPT-U04：偏好设置「此电脑」卡片提供三个本机设置直达入口
+ok 330 - OPT-U04：偏好设置「此电脑」卡片提供三个本机设置直达入口
+  ---
+  duration_ms: 2.814
+  type: 'test'
+  ...
+# Subtest: 截图识图：dropzone 变体 + 拖拽事件 + 粘贴监听都是可选增强，既有按钮调用保持默认
+ok 331 - 截图识图：dropzone 变体 + 拖拽事件 + 粘贴监听都是可选增强，既有按钮调用保持默认
+  ---
+  duration_ms: 45.5715
+  type: 'test'
+  ...
+# Subtest: 截图识图：拖拽 / 粘贴 / 选文件共用同一套前置校验与文件过滤
+ok 332 - 截图识图：拖拽 / 粘贴 / 选文件共用同一套前置校验与文件过滤
+  ---
+  duration_ms: 5.8359
+  type: 'test'
+  ...
+# Subtest: 截图识图：window paste 只在显式开关下监听，输入框 / 弹窗内不抢占，纯文本不拦截
+ok 333 - 截图识图：window paste 只在显式开关下监听，输入框 / 弹窗内不抢占，纯文本不拦截
+  ---
+  duration_ms: 3.4271
+  type: 'test'
+  ...
+# Subtest: 截图识图：只走既有截图接口，逐行核对与「导入这一行」红线原样保留
+ok 334 - 截图识图：只走既有截图接口，逐行核对与「导入这一行」红线原样保留
+  ---
+  duration_ms: 6.5937
+  type: 'test'
+  ...
+# Subtest: 复盘页：无 datacube / 小红书 / 未开自动同步时置顶 dropzone，PageHeader 的「截图识别」不变
+ok 335 - 复盘页：无 datacube / 小红书 / 未开自动同步时置顶 dropzone，PageHeader 的「截图识别」不变
+  ---
+  duration_ms: 3.9442
+  type: 'test'
+  ...
+# Subtest: OPT-U06 纯函数：仅在 enabled === false 时返回原因，其余一律不误报
+ok 336 - OPT-U06 纯函数：仅在 enabled === false 时返回原因，其余一律不误报
+  ---
+  duration_ms: 2.4601
+  type: 'test'
+  ...
+# Subtest: OPT-U06 纯函数：环境变量关闭与 kill switch 各自透出后端 hint
+ok 337 - OPT-U06 纯函数：环境变量关闭与 kill switch 各自透出后端 hint
+  ---
+  duration_ms: 0.7306
+  type: 'test'
+  ...
+# Subtest: OPT-U06 纯函数：旧服务端 enabled=false 但没有 hint 时回落默认提示
+ok 338 - OPT-U06 纯函数：旧服务端 enabled=false 但没有 hint 时回落默认提示
+  ---
+  duration_ms: 0.6318
+  type: 'test'
+  ...
+# Subtest: OPT-U06 共享查询：固定缓存键、60s staleTime、不重试、只走既有 get
+ok 339 - OPT-U06 共享查询：固定缓存键、60s staleTime、不重试、只走既有 get
+  ---
+  duration_ms: 3.8834
+  type: 'test'
+  ...
+# Subtest: OPT-U06 账号连接卡：未连接与已连接两分支都挂载黄色提示条
+ok 340 - OPT-U06 账号连接卡：未连接与已连接两分支都挂载黄色提示条
+  ---
+  duration_ms: 1.8942
+  type: 'test'
+  ...
+# Subtest: OPT-U06 偏好设置：平台采集行显示「服务端已暂停采集」并挂载黄色提示条
+ok 341 - OPT-U06 偏好设置：平台采集行显示「服务端已暂停采集」并挂载黄色提示条
+  ---
+  duration_ms: 1.7212
+  type: 'test'
+  ...
+# Subtest: OPT-U06 边界：DesktopStatusBar 保持 UI-09 原样，不承载平台采集提示
+ok 342 - OPT-U06 边界：DesktopStatusBar 保持 UI-09 原样，不承载平台采集提示
+  ---
+  duration_ms: 1.1808
+  type: 'test'
+  ...
+# Subtest: P03-3 来源筛选补齐收件箱与运营大纲
+ok 343 - P03-3 来源筛选补齐收件箱与运营大纲
+  ---
+  duration_ms: 1.9233
+  type: 'test'
+  ...
+# Subtest: P03-4 收件箱整理出口使用 tab=adopted，不再发无效 adopted=1
+ok 344 - P03-4 收件箱整理出口使用 tab=adopted，不再发无效 adopted=1
+  ---
+  duration_ms: 0.7373
+  type: 'test'
+  ...
+# Subtest: P03-5 桌面页头有热点选题入口，且能打开热点抽屉
+ok 345 - P03-5 桌面页头有热点选题入口，且能打开热点抽屉
+  ---
+  duration_ms: 0.7252
+  type: 'test'
+  ...
+# Subtest: P03-6 收件箱/系列右栏保留说明文案
+ok 346 - P03-6 收件箱/系列右栏保留说明文案
+  ---
+  duration_ms: 0.3819
+  type: 'test'
+  ...
+# Subtest: P03-1 P03 页面与样式不再使用 10/11/11.5px 小字号
+ok 347 - P03-1 P03 页面与样式不再使用 10/11/11.5px 小字号
+  ---
+  duration_ms: 5.0667
+  type: 'test'
+  ...
+# Subtest: P05 账号调色板不含紫色且第 5 色保持原明度
+ok 348 - P05 账号调色板不含紫色且第 5 色保持原明度
+  ---
+  duration_ms: 2.4552
+  type: 'test'
+  ...
+# Subtest: P08-1 960 断点：1050px 起单列，aside 下沉且最大 480px
+ok 349 - P08-1 960 断点：1050px 起单列，aside 下沉且最大 480px
+  ---
+  duration_ms: 3.6507
+  type: 'test'
+  ...
+# Subtest: P08-2 对标链接前端硬上限 5 条，且输入时截断
+ok 350 - P08-2 对标链接前端硬上限 5 条，且输入时截断
+  ---
+  duration_ms: 0.4415
+  type: 'test'
+  ...
+# Subtest: P08-3 看板按 canWrite 隐藏重试/登记/立即提交，只保留状态与打开
+ok 351 - P08-3 看板按 canWrite 隐藏重试/登记/立即提交，只保留状态与打开
+  ---
+  duration_ms: 0.5045
+  type: 'test'
+  ...
+# Subtest: P08-4 热点“去选题池”跨页入口保留
+ok 352 - P08-4 热点“去选题池”跨页入口保留
+  ---
+  duration_ms: 0.2066
+  type: 'test'
+  ...
+# Subtest: P08-5 统计 total=0 仍保留表头并给零值提示
+ok 353 - P08-5 统计 total=0 仍保留表头并给零值提示
+  ---
+  duration_ms: 0.2163
+  type: 'test'
+  ...
+# Subtest: P08-6 E-05：版本历史按 next_cursor 分页，有更早版本时显示「加载更早版本」
+ok 354 - P08-6 E-05：版本历史按 next_cursor 分页，有更早版本时显示「加载更早版本」
+  ---
+  duration_ms: 0.2332
+  type: 'test'
+  ...
+# Subtest: P08-7 小红书人工包复制后出现“去登记已发布”
+ok 355 - P08-7 小红书人工包复制后出现“去登记已发布”
+  ---
+  duration_ms: 0.2179
+  type: 'test'
+  ...
+# Subtest: P08-8 已采用项“开始写”统一走 H-01，不再直接 start
+ok 356 - P08-8 已采用项“开始写”统一走 H-01，不再直接 start
+  ---
+  duration_ms: 0.4222
+  type: 'test'
+  ...
+# Subtest: P08-9 版本历史默认选中 v1
+ok 357 - P08-9 版本历史默认选中 v1
+  ---
+  duration_ms: 0.6927
+  type: 'test'
+  ...
+# Subtest: P08-10 采用槽位角度可空，确认只要求标题
+ok 358 - P08-10 采用槽位角度可空，确认只要求标题
+  ---
+  duration_ms: 0.7971
+  type: 'test'
+  ...
+# Subtest: DEV-P08：隐藏页无请求
+ok 359 - DEV-P08：隐藏页无请求
+  ---
+  duration_ms: 1.8066
+  type: 'test'
+  ...
+# Subtest: DEV-P08：可见时失败指数退避并封顶
+ok 360 - DEV-P08：可见时失败指数退避并封顶
+  ---
+  duration_ms: 0.6541
+  type: 'test'
+  ...
+# Subtest: DEV-P08：非法 base 不轮询
+ok 361 - DEV-P08：非法 base 不轮询
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: 页面硬编码色必须收敛到 Token 定义行
+ok 362 - 页面硬编码色必须收敛到 Token 定义行
+  ---
+  duration_ms: 188.0109
+  type: 'test'
+  ...
+# Subtest: 页面私有 Token 不得自引用（--x: var(--x) 会整条失效）
+ok 363 - 页面私有 Token 不得自引用（--x: var(--x) 会整条失效）
+  ---
+  duration_ms: 108.6084
+  type: 'test'
+  ...
+# Subtest: 平台品牌色不在页面内硬编码
+ok 364 - 平台品牌色不在页面内硬编码
+  ---
+  duration_ms: 132.6865
+  type: 'test'
+  ...
+# Subtest: POLISH-01 测试 1：window 不存在或桥缺失时全部探针/订阅/意图安全降级
+ok 365 - POLISH-01 测试 1：window 不存在或桥缺失时全部探针/订阅/意图安全降级
+  ---
+  duration_ms: 1372.0707
+  type: 'test'
+  ...
+# Subtest: POLISH-01 测试 2：注入模拟桥后探针准确、订阅可取消、代表性意图入参与返回值原样透传
+ok 366 - POLISH-01 测试 2：注入模拟桥后探针准确、订阅可取消、代表性意图入参与返回值原样透传
+  ---
+  duration_ms: 621.5292
+  type: 'test'
+  ...
+# Subtest: POLISH-01 测试 3：业务 UI 层零直接引用 opsDesktopUI（必须 100% 经 platform-bridge）
+ok 367 - POLISH-01 测试 3：业务 UI 层零直接引用 opsDesktopUI（必须 100% 经 platform-bridge）
+  ---
+  duration_ms: 117.839
+  type: 'test'
+  ...
+# Subtest: S05 平台登录五类状态的标题与主按钮文案齐备（未登录/登录中/已登录/失败/超时）
+ok 368 - S05 平台登录五类状态的标题与主按钮文案齐备（未登录/登录中/已登录/失败/超时）
+  ---
+  duration_ms: 3.2707
+  type: 'test'
+  ...
+# Subtest: S05 账号不符时禁止继续连接，并保留返回官方页的出口
+ok 369 - S05 账号不符时禁止继续连接，并保留返回官方页的出口
+  ---
+  duration_ms: 0.3116
+  type: 'test'
+  ...
+# Subtest: S05 失败态映射统一错误码，不显示未验证的「通过」
+ok 370 - S05 失败态映射统一错误码，不显示未验证的「通过」
+  ---
+  duration_ms: 0.4175
+  type: 'test'
+  ...
+# Subtest: S05 认证边界：设置页 DOM 不收集平台密码，二维码由官方页面提供
+ok 371 - S05 认证边界：设置页 DOM 不收集平台密码，二维码由官方页面提供
+  ---
+  duration_ms: 0.2632
+  type: 'test'
+  ...
+# Subtest: shared/platform-registry.ts 与黄金 JSON 逐字段一致
+ok 372 - shared/platform-registry.ts 与黄金 JSON 逐字段一致
+  ---
+  duration_ms: 4.7948
+  type: 'test'
+  ...
+# Subtest: 平台与形态数量、状态分布符合规格
+ok 373 - 平台与形态数量、状态分布符合规格
+  ---
+  duration_ms: 0.6328
+  type: 'test'
+  ...
+# Subtest: 注册表查询函数行为符合共享层契约
+ok 374 - 注册表查询函数行为符合共享层契约
+  ---
+  duration_ms: 0.6659
+  type: 'test'
+  ...
+# Subtest: 界面不存在批量采用/全部入库/全部绑定入口
+ok 375 - 界面不存在批量采用/全部入库/全部绑定入口
+  ---
+  duration_ms: 25.3051
+  type: 'test'
+  ...
+# Subtest: 确认观测只按单条 id 调用，没有列表级接口
+ok 376 - 确认观测只按单条 id 调用，没有列表级接口
+  ---
+  duration_ms: 4.4452
+  type: 'test'
+  ...
+# Subtest: 自动采用开关显示但禁用，并写明原因
+ok 377 - 自动采用开关显示但禁用，并写明原因
+  ---
+  duration_ms: 3.2023
+  type: 'test'
+  ...
+# Subtest: 在线状态按 90 秒 TTL 如实显示，不猜测
+ok 378 - 在线状态按 90 秒 TTL 如实显示，不猜测
+  ---
+  duration_ms: 2.4705
+  type: 'test'
+  ...
+# Subtest: 绑定冲突 409 逐条处理并给出跳转，不静默覆盖
+ok 379 - 绑定冲突 409 逐条处理并给出跳转，不静默覆盖
+  ---
+  duration_ms: 3.9992
+  type: 'test'
+  ...
+# Subtest: 口径不明时界面明确提示不计入统计，而不是显示成 0
+ok 380 - 口径不明时界面明确提示不计入统计，而不是显示成 0
+  ---
+  duration_ms: 4.046
+  type: 'test'
+  ...
+# Subtest: 头条可打开官方登录页，但不读取连接与采集接口
+ok 381 - 头条可打开官方登录页，但不读取连接与采集接口
+  ---
+  duration_ms: 5.5898
+  type: 'test'
+  ...
+# Subtest: 连接卡片通过共享封装调用固定平台意图，没有任意 URL 拼接
+ok 382 - 连接卡片通过共享封装调用固定平台意图，没有任意 URL 拼接
+  ---
+  duration_ms: 6.5724
+  type: 'test'
+  ...
+# Subtest: 平台作品详情只按明确选中的镜像 ID 请求单篇指标刷新
+ok 383 - 平台作品详情只按明确选中的镜像 ID 请求单篇指标刷新
+  ---
+  duration_ms: 6.7236
+  type: 'test'
+  ...
+# Subtest: 共享电脑与离线提示存在，关闭窗口等于暂停
+ok 384 - 共享电脑与离线提示存在，关闭窗口等于暂停
+  ---
+  duration_ms: 3.8612
+  type: 'test'
+  ...
+# Subtest: 熔断卡片：必须让用户手填新 mapping_version，不得静默自增
+ok 385 - 熔断卡片：必须让用户手填新 mapping_version，不得静默自增
+  ---
+  duration_ms: 3.4556
+  type: 'test'
+  ...
+# Subtest: 熔断卡片：明确告知恢复后不会自动重开自动采集
+ok 386 - 熔断卡片：明确告知恢复后不会自动重开自动采集
+  ---
+  duration_ms: 7.0127
+  type: 'test'
+  ...
+# Subtest: 工作区平台数据读取开关：owner 逐工作区提交并带授权版本
+ok 387 - 工作区平台数据读取开关：owner 逐工作区提交并带授权版本
+  ---
+  duration_ms: 4.6518
+  type: 'test'
+  ...
+# Subtest: 超管平台同步能力开关：按功能×平台逐项提交
+ok 388 - 超管平台同步能力开关：按功能×平台逐项提交
+  ---
+  duration_ms: 3.166
+  type: 'test'
+  ...
+# Subtest: POLISH-02 类型契约：两个无参方法签名与严格 16 键摘要
+ok 389 - POLISH-02 类型契约：两个无参方法签名与严格 16 键摘要
+  ---
+  duration_ms: 5.826
+  type: 'test'
+  ...
+# Subtest: POLISH-02 设置页：诊断行紧跟「本机客户端管理」，只经平台桥且 testid 完整
+ok 390 - POLISH-02 设置页：诊断行紧跟「本机客户端管理」，只经平台桥且 testid 完整
+  ---
+  duration_ms: 2.3158
+  type: 'test'
+  ...
+# Subtest: POLISH-02 桥接层：底层落到两个固定意图，window.opsDesktopUI 仍只读一处
+ok 391 - POLISH-02 桥接层：底层落到两个固定意图，window.opsDesktopUI 仍只读一处
+  ---
+  duration_ms: 1.3894
+  type: 'test'
+  ...
+# Subtest: D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+ok 392 - D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+  ---
+  duration_ms: 2.7593
+  type: 'test'
+  ...
+# Subtest: D8：同源开发态（apiBase 为空）回退 window.location.origin
+ok 393 - D8：同源开发态（apiBase 为空）回退 window.location.origin
+  ---
+  duration_ms: 1.4333
+  type: 'test'
+  ...
+# Subtest: D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+ok 394 - D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+  ---
+  duration_ms: 2.5431
+  type: 'test'
+  ...
+# Subtest: 桌面发布任务看板具备文档要求的列与逐条操作
+ok 395 - 桌面发布任务看板具备文档要求的列与逐条操作
+  ---
+  duration_ms: 1.9052
+  type: 'test'
+  ...
+# Subtest: 桌面看板与作品发布区不提供批量执行按钮
+ok 396 - 桌面看板与作品发布区不提供批量执行按钮
+  ---
+  duration_ms: 1.3034
+  type: 'test'
+  ...
+# Subtest: RC-21 499 是客户端取消，不是业务失败
+ok 397 - RC-21 499 是客户端取消，不是业务失败
+  ---
+  duration_ms: 1.3567
+  type: 'test'
+  ...
+# Subtest: RC-21 受理只在 499 上按幂等 request_id 重试，最多两次
+ok 398 - RC-21 受理只在 499 上按幂等 request_id 重试，最多两次
+  ---
+  duration_ms: 0.4993
+  type: 'test'
+  ...
+# Subtest: RC-21 空闲事件流延迟启动，活跃运行立即启动
+ok 399 - RC-21 空闲事件流延迟启动，活跃运行立即启动
+  ---
+  duration_ms: 0.3595
+  type: 'test'
+  ...
+# Subtest: RC-21 事件流把 499 走快照重连，不再抛成错误卡
+ok 400 - RC-21 事件流把 499 走快照重连，不再抛成错误卡
+  ---
+  duration_ms: 1.1583
+  type: 'test'
+  ...
+# Subtest: RC-21 消费端保留 request_id 重试并防止残留运行态
+ok 401 - RC-21 消费端保留 request_id 重试并防止残留运行态
+  ---
+  duration_ms: 1.1528
+  type: 'test'
+  ...
+# Subtest: RC-21 发送与事件刷新不得取消在途详情 GET（避免 499 取消风暴）
+ok 402 - RC-21 发送与事件刷新不得取消在途详情 GET（避免 499 取消风暴）
+  ---
+  duration_ms: 0.8104
+  type: 'test'
+  ...
+# Subtest: RC-25：postLong 以 streaming=true 走 90s 预算，普通 post 仍保留 30s
+ok 403 - RC-25：postLong 以 streaming=true 走 90s 预算，普通 post 仍保留 30s
+  ---
+  duration_ms: 1.8544
+  type: 'test'
+  ...
+# Subtest: RC-25：选题建议与热点选题使用 postLong，不再走 30s 的 post
+ok 404 - RC-25：选题建议与热点选题使用 postLong，不再走 30s 的 post
+  ---
+  duration_ms: 0.9095
+  type: 'test'
+  ...
+# Subtest: 桌面最近打开按用户和工作区隔离，并在切回工作区后恢复
+ok 405 - 桌面最近打开按用户和工作区隔离，并在切回工作区后恢复
+  ---
+  duration_ms: 3.1803
+  type: 'test'
+  ...
+# Subtest: 桌面未确认登录身份时不读也不写最近打开
+ok 406 - 桌面未确认登录身份时不读也不写最近打开
+  ---
+  duration_ms: 0.4343
+  type: 'test'
+  ...
+# Subtest: 桌面同一用户去重与 20 条上限
+ok 407 - 桌面同一用户去重与 20 条上限
+  ---
+  duration_ms: 1.6239
+  type: 'test'
+  ...
+# Subtest: 桌面复盘看板：非第 7 天/未知节点逐行标注，day7 行零多余提示
+ok 408 - 桌面复盘看板：非第 7 天/未知节点逐行标注，day7 行零多余提示
+  ---
+  duration_ms: 23.6839
+  type: 'test'
+  ...
+# Subtest: 桌面复盘看板：混合节点标题单行提示，全 day7 保持默认文案与 DOM
+ok 409 - 桌面复盘看板：混合节点标题单行提示，全 day7 保持默认文案与 DOM
+  ---
+  duration_ms: 8.0494
+  type: 'test'
+  ...
+# Subtest: 桌面看板节点标注样式：仅非第 7 天行预留右侧按钮空间，标题单行不换行
+ok 410 - 桌面看板节点标注样式：仅非第 7 天行预留右侧按钮空间，标题单行不换行
+  ---
+  duration_ms: 6.683
+  type: 'test'
+  ...
+# Subtest: P09 已忽略结论保留淡态标签，不再直接消失
+ok 411 - P09 已忽略结论保留淡态标签，不再直接消失
+  ---
+  duration_ms: 4.2812
+  type: 'test'
+  ...
+# Subtest: 指标导入：带格式错误且被强行选作品的行不得提交，预览展示采集时间
+ok 412 - 指标导入：带格式错误且被强行选作品的行不得提交，预览展示采集时间
+  ---
+  duration_ms: 3.3558
+  type: 'test'
+  ...
+# Subtest: 量级单位选项覆盖 个/万/千/%/未知，倍数与归一化口径冻结
+ok 413 - 量级单位选项覆盖 个/万/千/%/未知，倍数与归一化口径冻结
+  ---
+  duration_ms: 64.1039
+  type: 'test'
+  ...
+# Subtest: 截图校对表：OCR 量级预填、逐字段单位选择、归一化预览、确认带口径
+ok 414 - 截图校对表：OCR 量级预填、逐字段单位选择、归一化预览、确认带口径
+  ---
+  duration_ms: 8.2276
+  type: 'test'
+  ...
+# Subtest: 手工补录表单：口径选择 + 量级下拉 + 归一化预览，历史 unknown 给出说明
+ok 415 - 手工补录表单：口径选择 + 量级下拉 + 归一化预览，历史 unknown 给出说明
+  ---
+  duration_ms: 5.845
+  type: 'test'
+  ...
+# Subtest: S00 六组导航渲染每组条目数徽标，且徽标不进入可访问名称
+ok 416 - S00 六组导航渲染每组条目数徽标，且徽标不进入可访问名称
+  ---
+  duration_ms: 5.7252
+  type: 'test'
+  ...
+# Subtest: S04T02 最近调用与提示词回归都有加载/错误/空态
+ok 417 - S04T02 最近调用与提示词回归都有加载/错误/空态
+  ---
+  duration_ms: 1.3216
+  type: 'test'
+  ...
+# Subtest: S04T05 日志加载更多失败有可重试错误条
+ok 418 - S04T05 日志加载更多失败有可重试错误条
+  ---
+  duration_ms: 1.0468
+  type: 'test'
+  ...
+# Subtest: S04T07 管理页设计结构：概览四卡、九锚点页内定位、失败横幅与状态栏
+ok 419 - S04T07 管理页设计结构：概览四卡、九锚点页内定位、失败横幅与状态栏
+  ---
+  duration_ms: 2.264
+  type: 'test'
+  ...
+# Subtest: S04T06 回收站恢复/彻底删除在请求中禁用，避免双击重复提交
+ok 420 - S04T06 回收站恢复/彻底删除在请求中禁用，避免双击重复提交
+  ---
+  duration_ms: 0.7279
+  type: 'test'
+  ...
+# Subtest: S04F01 OAuth 桥不可用时显示“无法读取”并可重试
+ok 421 - S04F01 OAuth 桥不可用时显示“无法读取”并可重试
+  ---
+  duration_ms: 4.4943
+  type: 'test'
+  ...
+# Subtest: S04T01 智能体成本日期在客户端拦截非法区间
+ok 422 - S04T01 智能体成本日期在客户端拦截非法区间
+  ---
+  duration_ms: 1.1867
+  type: 'test'
+  ...
+# Subtest: S04T08 来源保存失败在行内保留错误，且全站关闭时禁用开启
+ok 423 - S04T08 来源保存失败在行内保留错误，且全站关闭时禁用开启
+  ---
+  duration_ms: 0.809
+  type: 'test'
+  ...
+# Subtest: S04T03 导出页账号读取失败有行内错误与重试入口
+ok 424 - S04T03 导出页账号读取失败有行内错误与重试入口
+  ---
+  duration_ms: 0.7446
+  type: 'test'
+  ...
+# Subtest: S04D01 飞书页机器人/绑定查询失败统一走 PageState 并保留空态
+ok 425 - S04D01 飞书页机器人/绑定查询失败统一走 PageState 并保留空态
+  ---
+  duration_ms: 0.8811
+  type: 'test'
+  ...
+# Subtest: S04D02 系统任务查询失败统一走 PageState 并保留空态
+ok 426 - S04D02 系统任务查询失败统一走 PageState 并保留空态
+  ---
+  duration_ms: 3.0721
+  type: 'test'
+  ...
+# Subtest: S04D03 采集诊断查询失败统一走 PageState 并保留空态
+ok 427 - S04D03 采集诊断查询失败统一走 PageState 并保留空态
+  ---
+  duration_ms: 0.7235
+  type: 'test'
+  ...
+# Subtest: S04T04 模板页错误/空态可恢复，保存用例有 in-flight 锁
+ok 428 - S04T04 模板页错误/空态可恢复，保存用例有 in-flight 锁
+  ---
+  duration_ms: 1.285
+  type: 'test'
+  ...
+# Subtest: DV2-91 S04T02 verdict 入口仅 owner，非 owner 显示只读说明
+ok 429 - DV2-91 S04T02 verdict 入口仅 owner，非 owner 显示只读说明
+  ---
+  duration_ms: 0.7281
+  type: 'test'
+  ...
+# Subtest: DV2-92 S04T06 彻底删除要求密码再验证，reauth_required 有重试提示
+ok 430 - DV2-92 S04T06 彻底删除要求密码再验证，reauth_required 有重试提示
+  ---
+  duration_ms: 0.7119
+  type: 'test'
+  ...
+# Subtest: 6.3 批2：renderer types/format 只 re-export shared
+ok 431 - 6.3 批2：renderer types/format 只 re-export shared
+  ---
+  duration_ms: 4.4184
+  type: 'test'
+  ...
+# Subtest: 6.3 批2：shared 核心类型与格式工具契约
+ok 432 - 6.3 批2：shared 核心类型与格式工具契约
+  ---
+  duration_ms: 21.3965
+  type: 'test'
+  ...
+# Subtest: 6.3 批3：renderer 纯模块只 re-export shared
+ok 433 - 6.3 批3：renderer 纯模块只 re-export shared
+  ---
+  duration_ms: 11.721
+  type: 'test'
+  ...
+# Subtest: 6.3 批3：renderer api/render 只 re-export shared
+ok 434 - 6.3 批3：renderer api/render 只 re-export shared
+  ---
+  duration_ms: 1.1168
+  type: 'test'
+  ...
+# Subtest: 6.3：renderer skill-canon 只 re-export shared
+ok 435 - 6.3：renderer skill-canon 只 re-export shared
+  ---
+  duration_ms: 1.5487
+  type: 'test'
+  ...
+# Subtest: 6.3 批4：renderer 纯 lib 只 re-export shared
+ok 436 - 6.3 批4：renderer 纯 lib 只 re-export shared
+  ---
+  duration_ms: 3.2237
+  type: 'test'
+  ...
+# Subtest: 6.3 批5：renderer 无依赖纯 lib 只 re-export shared
+ok 437 - 6.3 批5：renderer 无依赖纯 lib 只 re-export shared
+  ---
+  duration_ms: 5.1055
+  type: 'test'
+  ...
+# Subtest: 6.3 批6：renderer ai-error/undo 只 re-export shared
+ok 438 - 6.3 批6：renderer ai-error/undo 只 re-export shared
+  ---
+  duration_ms: 2.9419
+  type: 'test'
+  ...
+# Subtest: 6.3 批3：renderer ui.tsx 保留桌面 embedded 设置差异（故意不下沉）
+ok 439 - 6.3 批3：renderer ui.tsx 保留桌面 embedded 设置差异（故意不下沉）
+  ---
+  duration_ms: 4.4127
+  type: 'test'
+  ...
+# Subtest: skill-canon 与 Go 共用规范向量
+ok 440 - skill-canon 与 Go 共用规范向量
+  ---
+  duration_ms: 929.6817
+  type: 'test'
+  ...
+# Subtest: normalizeTags 去空白、去重、丢弃空标签
+ok 441 - normalizeTags 去空白、去重、丢弃空标签
+  ---
+  duration_ms: 2.5156
+  type: 'test'
+  ...
+# Subtest: tagHitCount 忽略大小写与空白统计命中
+ok 442 - tagHitCount 忽略大小写与空白统计命中
+  ---
+  duration_ms: 0.8209
+  type: 'test'
+  ...
+# Subtest: recommendScore 按标签 ×3、平台 ×2、形态 ×2 打分并给理由
+ok 443 - recommendScore 按标签 ×3、平台 ×2、形态 ×2 打分并给理由
+  ---
+  duration_ms: 0.7487
+  type: 'test'
+  ...
+# Subtest: copyTemplateName 追加副本并截断到 20 字
+ok 444 - copyTemplateName 追加副本并截断到 20 字
+  ---
+  duration_ms: 0.3718
+  type: 'test'
+  ...
+# Subtest: formatPassRate 无检查项返回占位，否则按百分比展示
+ok 445 - formatPassRate 无检查项返回占位，否则按百分比展示
+  ---
+  duration_ms: 0.2447
+  type: 'test'
+  ...
+# Subtest: UI-09：底栏无开发文案，连接态驱动三态与重试
+ok 446 - UI-09：底栏无开发文案，连接态驱动三态与重试
+  ---
+  duration_ms: 2.1506
+  type: 'test'
+  ...
+# Subtest: aspectRatioKey 识别常见封面/视频比例
+ok 447 - aspectRatioKey 识别常见封面/视频比例
+  ---
+  duration_ms: 1.7778
+  type: 'test'
+  ...
+# Subtest: coverSafeArea 双封面安全区矩形与遮挡带落在归一化范围内
+ok 448 - coverSafeArea 双封面安全区矩形与遮挡带落在归一化范围内
+  ---
+  duration_ms: 0.5733
+  type: 'test'
+  ...
+# Subtest: validateBeats：连续递增且类型合法时通过
+ok 449 - validateBeats：连续递增且类型合法时通过
+  ---
+  duration_ms: 1.2513
+  type: 'test'
+  ...
+# Subtest: validateBeats：位置缺口与时间码递减均报问题
+ok 450 - validateBeats：位置缺口与时间码递减均报问题
+  ---
+  duration_ms: 0.525
+  type: 'test'
+  ...
+# Subtest: parseSrt：解析序号、时间码与台词
+ok 451 - parseSrt：解析序号、时间码与台词
+  ---
+  duration_ms: 2.5094
+  type: 'test'
+  ...
+1..451
+# tests 451
+# suites 0
+# pass 449
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20648.5651

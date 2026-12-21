@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 导出文件名：保留中文与字母数字，其余折叠为连字符
+ok 1 - 导出文件名：保留中文与字母数字，其余折叠为连字符
+  ---
+  duration_ms: 3.1636
+  type: 'test'
+  ...
+# Subtest: 权限与导出格式标签覆盖全部契约取值
+ok 2 - 权限与导出格式标签覆盖全部契约取值
+  ---
+  duration_ms: 1.0579
+  type: 'test'
+  ...
+# Subtest: 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+ok 3 - 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+  ---
+  duration_ms: 0.4315
+  type: 'test'
+  ...
+# Subtest: 共享表单仅本人可管理渲染；撤销操作逐条执行
+ok 4 - 共享表单仅本人可管理渲染；撤销操作逐条执行
+  ---
+  duration_ms: 0.3258
+  type: 'test'
+  ...
+# Subtest: 页面硬编码色必须收敛到 Token 定义行
+ok 5 - 页面硬编码色必须收敛到 Token 定义行
+  ---
+  duration_ms: 66.1986
+  type: 'test'
+  ...
+# Subtest: 页面私有 Token 不得自引用（--x: var(--x) 会整条失效）
+ok 6 - 页面私有 Token 不得自引用（--x: var(--x) 会整条失效）
+  ---
+  duration_ms: 49.1294
+  type: 'test'
+  ...
+# Subtest: 平台品牌色不在页面内硬编码
+ok 7 - 平台品牌色不在页面内硬编码
+  ---
+  duration_ms: 91.0601
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 384.6544
