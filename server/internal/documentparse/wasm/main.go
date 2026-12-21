@@ -267,7 +267,7 @@ func parseDOCX(data []byte) (result, error) {
 			continue
 		}
 		partPath := path.Clean(file.Name)
-		if partPath != file.Name {
+		if partPath != file.Name || unsafePartPath(partPath) {
 			return result{}, invalid("docx_invalid")
 		}
 		name := strings.ToLower(partPath)
@@ -464,6 +464,19 @@ func hasPackageMainDocumentRelationship(data []byte) (bool, error) {
 			depth--
 		}
 	}
+}
+
+// unsafePartPath 拒绝绝对路径与含 .. 段的部件名（路径穿越 fail-closed）。
+func unsafePartPath(partPath string) bool {
+	if strings.HasPrefix(partPath, "/") {
+		return true
+	}
+	for _, segment := range strings.Split(partPath, "/") {
+		if segment == ".." {
+			return true
+		}
+	}
+	return false
 }
 
 func asciiLower(value string) string {
