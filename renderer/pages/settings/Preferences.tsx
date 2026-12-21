@@ -12,6 +12,7 @@ import { useSettingsDraft } from '@/lib/desktop-settings'
 import { isElectronDesktop, setDesktopMotion, type DesktopClientDiagnostics, type DesktopClientHealth, type DesktopUpdateStatus } from '@/lib/desktop-presentation.js'
 import { checkDesktopUpdate, exportDesktopClientDiagnostics, getDesktopClientDiagnostics, getDesktopUpdateStatus, hasDesktopBridgeMethod, invokeDesktopInBrowse, subscribeDesktopClientHealth, subscribeDesktopUpdateStatus } from '@/lib/platform-bridge'
 import DesktopUpdateDialog from '@/components/desktop-update-dialog'
+import ClientStatusCard from '@/pages/settings/ClientStatusCard'
 
 // POLISH-02（docs/43 §4 第 3.2 条）：诊断摘要的中文映射——只做展示，不改写任何状态的真实含义，
 // 读不到的状态一律如实显示「不可读」，绝不伪造成在线或健康。
@@ -251,6 +252,7 @@ export default function Preferences() {
           </div>
         </div>
       </Card>}
+      {desktop && <ClientStatusCard />}
       <Card className="mb-5">
         <CardHeader title="写作" desc="段落起草、续写与检查的默认行为" action={<Badge tone="ink">个人偏好</Badge>} />
         <div className="divide-y divide-mist-100">
