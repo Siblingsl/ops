@@ -3,7 +3,9 @@ package app
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"io"
+	"net/http"
 	"testing"
 	"time"
 
@@ -248,6 +250,36 @@ func TestCXBuildDownloadGateFormalFlagOnHealthyAllowsClear(t *testing.T) {
 	gate := cxBuildDownloadGate("built", &expires, manifestBytes, &sha, validation, []byte("[]"), uuid.New(), "editor", time.Now())
 	if !gateAllowed(gate) || gate["reason"] != "clear" {
 		t.Fatalf("flag on + healthy must allow: %#v", gate)
+	}
+}
+
+// WARN 未确认的下载门禁对外稳定码：privacy_ack_required → privacy_unacknowledged（409），
+// 内部细分原因保留在 detail.gate_reason；viewer / truncated 保留各自原码。
+func TestCXBuildDownloadGateErrorStablePrivacyCode(t *testing.T) {
+	editorGate := map[string]any{"allowed": false, "reason": "privacy_ack_required", "report_hash": "r"}
+	var ae *APIError
+	if !errors.As(cxDownloadGateError(editorGate), &ae) {
+		t.Fatal("门禁错误应是 *APIError")
+	}
+	if ae.Code != "privacy_unacknowledged" {
+		t.Fatalf("editor 未确认 WARN 稳定码应为 privacy_unacknowledged，实际 %q", ae.Code)
+	}
+	if ae.Status != http.StatusConflict {
+		t.Fatalf("WARN 门禁应回 409，实际 %d", ae.Status)
+	}
+	detail, _ := ae.Detail.(map[string]any)
+	if detail["gate_reason"] != "privacy_ack_required" {
+		t.Fatalf("detail.gate_reason 应保留内部原因，实际 %#v", ae.Detail)
+	}
+
+	for _, reason := range []string{"viewer_ack_unavailable", "privacy_findings_truncated"} {
+		var other *APIError
+		if !errors.As(cxDownloadGateError(map[string]any{"allowed": false, "reason": reason}), &other) {
+			t.Fatalf("%s 门禁错误应是 *APIError", reason)
+		}
+		if other.Code != reason {
+			t.Fatalf("%s 应保留原错误码，实际 %q", reason, other.Code)
+		}
 	}
 }
 

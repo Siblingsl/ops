@@ -1,9 +1,11 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 )
 
@@ -29,11 +31,15 @@ const (
 	exitParam      = 6
 )
 
+// 稳定门禁原因（docs/24 §5.5 / 1530）：WARN 未确认。CLI 不自行替人确认，只引导到 UI。
+const cliReasonPrivacyUnacknowledged = "privacy_unacknowledged"
+
 // cliError 携带稳定退出码；命令层在分类点包装，main 层只读取码，不重新判定业务语义。
 type cliError struct {
-	code  int
-	msg   string
-	cause error
+	code   int
+	reason string
+	msg    string
+	cause  error
 }
 
 func (e *cliError) Error() string {
@@ -47,8 +53,15 @@ func (e *cliError) Unwrap() error { return e.cause }
 
 func (e *cliError) ExitCode() int { return e.code }
 
+// Reason 返回稳定业务原因（如 privacy_unacknowledged）；无细分原因为空串。
+func (e *cliError) Reason() string { return e.reason }
+
 func newCLIError(code int, msg string, cause error) *cliError {
 	return &cliError{code: code, msg: msg, cause: cause}
+}
+
+func newCLIErrorReason(code int, reason, msg string, cause error) *cliError {
+	return &cliError{code: code, reason: reason, msg: msg, cause: cause}
 }
 
 // cliParamError 参数/用法/路径非法 → 6。
@@ -91,6 +104,39 @@ func classifyHTTPStatus(status int) int {
 	default:
 		return exitNetwork
 	}
+}
+
+// errorCodeFromCLIBody 从服务端错误体 {"error":{"code":...}} 取稳定错误码；解析失败返回空串。
+func errorCodeFromCLIBody(body []byte) string {
+	var envelope struct {
+		Error struct {
+			Code string `json:"code"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(body, &envelope); err != nil {
+		return ""
+	}
+	return strings.TrimSpace(envelope.Error.Code)
+}
+
+// privacyUnacknowledgedReason 把服务端 WARN 未确认家族原因归一到 CLI 稳定原因；
+// 旧内部原因 privacy_ack_required 兼容保留，viewer_ack_unavailable / truncated 归门禁但保留原原因。
+func privacyUnacknowledgedReason(code string) string {
+	switch code {
+	case "privacy_ack_required":
+		return cliReasonPrivacyUnacknowledged
+	default:
+		return code
+	}
+}
+
+// isPrivacyGateCode 判断是否属于「WARN 未确认 / 回执受限」门禁家族。
+func isPrivacyGateCode(code string) bool {
+	switch code {
+	case cliReasonPrivacyUnacknowledged, "privacy_ack_required", "viewer_ack_unavailable", "privacy_findings_truncated":
+		return true
+	}
+	return false
 }
 
 // sameOrigin 判断两个 URL 是否同源（scheme + host + port 一致）。

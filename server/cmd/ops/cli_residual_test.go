@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // TestVerifyCLIExitCodeMatrix：退出码 1/2/3/4/6 稳定映射 + 未分类错误归 1。
@@ -218,6 +219,147 @@ func TestVerifyRemoteCrossOriginRedirectNotFollowed(t *testing.T) {
 	}
 	if thirdPartyHit {
 		t.Fatal("客户端不应自动跟随跨源重定向到第三方")
+	}
+}
+
+// TestVerifyRemoteSessionExpiredMidSequenceMapsToGateCode2：会话在多请求序列中途失效
+// （清单已成功，后续产物/证据请求 401/403）→ 稳定退出码 2，中文失权提示，不按网络/校验差异归类。
+func TestVerifyRemoteSessionExpiredMidSequenceMapsToGateCode2(t *testing.T) {
+	for _, status := range []int{http.StatusUnauthorized, http.StatusForbidden} {
+		artifacts := map[string][]byte{"article.html": []byte("<html>remote</html>")}
+		manifest, _ := testManifest(t, artifacts)
+		var manifestHit, artifactHit bool
+		mux := http.NewServeMux()
+		mux.HandleFunc("/api/v1/builds/b1/manifest.json", func(w http.ResponseWriter, r *http.Request) {
+			manifestHit = true
+			_, _ = w.Write(manifest)
+		})
+		mux.HandleFunc("/api/v1/builds/b1/artifacts/", func(w http.ResponseWriter, r *http.Request) {
+			artifactHit = true
+			w.WriteHeader(status)
+			_, _ = w.Write([]byte(`{"error":{"code":"unauthorized"}}`))
+		})
+		mux.HandleFunc("/api/v1/builds/b1/evidence.csv", func(w http.ResponseWriter, r *http.Request) {
+			_, _ = w.Write([]byte("x\n"))
+		})
+		server := httptest.NewServer(mux)
+		_, err := verifyRemote(server.URL, "ops_session=test", "b1")
+		server.Close()
+		if err == nil {
+			t.Fatalf("status %d 中途失权应报错", status)
+		}
+		if !manifestHit || !artifactHit {
+			t.Fatal("用例须在清单之后的产物请求阶段失权")
+		}
+		if got := cliExitCode(err); got != exitGate {
+			t.Fatalf("中途失权退出码=%d，期望 %d（%v）", got, exitGate, err)
+		}
+		if !strings.Contains(err.Error(), "会话") && !strings.Contains(err.Error(), "401") && !strings.Contains(err.Error(), "403") {
+			t.Fatalf("错误应给出中文/失权提示：%v", err)
+		}
+	}
+}
+
+// TestExportBuildSessionExpiredMidSequenceCleansStaging：导出序列中途 403 → 退出码 2，
+// 目标目录不留半文件，父目录不留 staging 暂存目录。
+func TestExportBuildSessionExpiredMidSequenceCleansStaging(t *testing.T) {
+	artifacts := map[string][]byte{"article.html": []byte("<html>remote</html>")}
+	manifest, canonicalHash := testManifest(t, artifacts)
+	var artifactHit bool
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/v1/builds/b1/manifest.json", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write(manifest)
+	})
+	mux.HandleFunc("/api/v1/builds/b1/artifacts/", func(w http.ResponseWriter, r *http.Request) {
+		artifactHit = true
+		w.WriteHeader(http.StatusForbidden)
+	})
+	mux.HandleFunc("/api/v1/builds/b1/evidence.csv", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("x\n"))
+	})
+	server := httptest.NewServer(mux)
+	defer server.Close()
+
+	outDir := filepath.Join(t.TempDir(), "out")
+	report := verifyReport{Schema: "ops.verify-report/v1", Scope: "server_build", OK: true,
+		CanonicalManifestSHA256: canonicalHash}
+	err := exportBuild(server.URL, "ops_session=test", "b1", outDir, report, false)
+	if err == nil || !artifactHit {
+		t.Fatal("产物 403 应在中途失败")
+	}
+	if got := cliExitCode(err); got != exitGate {
+		t.Fatalf("中途失权退出码=%d，期望 %d（%v）", got, exitGate, err)
+	}
+	entries, err := os.ReadDir(outDir)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		names := make([]string, 0, len(entries))
+		for _, e := range entries {
+			names = append(names, e.Name())
+		}
+		t.Fatalf("失败后目标目录不应残留半文件：%v", names)
+	}
+	parentEntries, err := os.ReadDir(filepath.Dir(outDir))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range parentEntries {
+		if strings.HasPrefix(e.Name(), ".ops-export-stage-") {
+			t.Fatalf("暂存目录残留：%s", e.Name())
+		}
+	}
+}
+
+// TestVerifyRemotePrivacyUnacknowledgedMapsToGateCode2：WARN 未确认门禁（服务端稳定码
+// privacy_unacknowledged，兼容旧内部码 privacy_ack_required）→ 退出码 2、稳定原因
+// privacy_unacknowledged、引导 UI 文案；CLI 不代确认、不写入回执。
+func TestVerifyRemotePrivacyUnacknowledgedMapsToGateCode2(t *testing.T) {
+	for _, code := range []string{"privacy_unacknowledged", "privacy_ack_required"} {
+		mux := http.NewServeMux()
+		mux.HandleFunc("/api/v1/builds/b1/manifest.json", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusConflict)
+			_, _ = w.Write([]byte(`{"error":{"code":"` + code + `","message":"请先逐项确认当前隐私报告的 WARN 项"}}`))
+		})
+		server := httptest.NewServer(mux)
+		_, err := verifyRemote(server.URL, "ops_session=test", "b1")
+		server.Close()
+		if err == nil {
+			t.Fatalf("code=%s 应报错", code)
+		}
+		if got := cliExitCode(err); got != exitGate {
+			t.Fatalf("WARN 未确认退出码=%d，期望 %d（%v）", got, exitGate, err)
+		}
+		var ce *cliError
+		if !errors.As(err, &ce) || ce.Reason() != cliReasonPrivacyUnacknowledged {
+			t.Fatalf("稳定原因应为 privacy_unacknowledged：%v", err)
+		}
+		if !strings.Contains(err.Error(), "UI") {
+			t.Fatalf("应给出引导到 UI 确认的文案：%v", err)
+		}
+	}
+}
+
+// TestCLIHTTPGetIsReadOnlyAndDoesNotSendCSRFToken：httpGet 只构造 GET，且不携带
+// X-CSRF-Token（只读 CLI 不需要 CSRF token，见服务端 requireCSRF 仅校验非 GET/HEAD）。
+func TestCLIHTTPGetIsReadOnlyAndDoesNotSendCSRFToken(t *testing.T) {
+	var method, token string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		method = r.Method
+		token = r.Header.Get("X-CSRF-Token")
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	_, _, err := httpGet(newOpsHTTPClient(5*time.Second), srv.URL+"/x", "ops_session=test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if method != http.MethodGet {
+		t.Fatalf("只读 CLI 只能发 GET，实际 %s", method)
+	}
+	if token != "" {
+		t.Fatal("只读 CLI 不得携带 X-CSRF-Token")
 	}
 }
 

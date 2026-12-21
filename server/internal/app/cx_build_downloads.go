@@ -421,7 +421,18 @@ func cxDownloadGateError(gate map[string]any) error {
 	if message == "" {
 		message = "下载门禁未通过"
 	}
-	return apiErr(http.StatusConflict, reason, message).With(gate)
+	// 稳定对外错误码（docs/24 §5.5 / 1530）：built 但当前用户未确认全部 WARN 统一为
+	// privacy_unacknowledged；内部细分原因保留在 detail.gate_reason，供 UI 区分回执入口。
+	code := reason
+	if reason == "privacy_ack_required" {
+		code = "privacy_unacknowledged"
+	}
+	detail := map[string]any{}
+	for k, v := range gate {
+		detail[k] = v
+	}
+	detail["gate_reason"] = reason
+	return apiErr(http.StatusConflict, code, message).With(detail)
 }
 
 func gateAllowed(gate map[string]any) bool {

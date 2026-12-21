@@ -232,17 +232,30 @@ func verifyRemote(baseURL, cookie, buildID string) (verifyReport, error) {
 		report.OK = false
 		report.Warnings = append(report.Warnings, "清单无法规范化，不能确认摘要")
 	}
+	var fetchErr error
 	verifyManifest(&report, manifest, func(name string) ([]byte, error) {
 		artifactID, ok := artifactIDForName(manifest, name)
 		if !ok {
-			return nil, fmt.Errorf("清单中找不到产物 %s", name)
+			fetchErr = fmt.Errorf("清单中找不到产物 %s", name)
+			return nil, fetchErr
 		}
 		data, _, err := httpGet(client, endpoint+"/artifacts/"+artifactID, cookie)
+		if err != nil {
+			fetchErr = err
+		}
 		return data, err
 	}, func(name string) ([]byte, error) {
 		data, _, err := httpGet(client, endpoint+"/evidence.csv", cookie)
+		if err != nil {
+			fetchErr = err
+		}
 		return data, err
 	})
+	// 产物/证据请求失败（含中途失权 401/403、WARN 门禁）按其稳定分类码上抛，
+	// 不降级为“哈希不符”的校验差异（退出码 1）。
+	if fetchErr != nil {
+		return report, fetchErr
+	}
 	return report, nil
 }
 
@@ -394,6 +407,14 @@ func httpGet(client *http.Client, rawURL, cookie string) ([]byte, string, error)
 		return nil, "", cliNetworkError("读取响应失败", err)
 	}
 	if res.StatusCode != http.StatusOK {
+		bodyCode := errorCodeFromCLIBody(body)
+		if isPrivacyGateCode(bodyCode) {
+			// docs/24 §5.5：WARN 未确认 → 稳定原因 privacy_unacknowledged、退出码 2，引导 UI 确认；
+			// CLI 不代确认、不写入回执。
+			return nil, "", newCLIErrorReason(exitGate, privacyUnacknowledgedReason(bodyCode),
+				"隐私 WARN 尚未在工作台 UI 中逐项确认；请在浏览器/桌面端打开该构建并确认全部 WARN 项后再导出（CLI 不代确认、不写入回执）",
+				errors.New(truncate(string(body), 200)))
+		}
 		return nil, "", newCLIError(classifyHTTPStatus(res.StatusCode),
 			fmt.Sprintf("%s 返回 %d", rawURL, res.StatusCode), errors.New(truncate(string(body), 200)))
 	}
