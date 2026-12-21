@@ -1,0 +1,209 @@
+/* B-12 / D-235：组件化排版模板编辑器自有样式。仅使用既有 ops/mist token，不改动全局样式表。 */
+
+.lt-editor {
+  display: grid;
+  gap: 16px;
+}
+
+.lt-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .lt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lt-panel {
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
+  border-radius: 14px;
+  background: var(--mist-50, #f8fafc);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lt-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mist-700, #334155);
+  margin: 0;
+}
+
+.lt-block-library {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lt-library-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
+  background: #fff;
+  color: var(--mist-700, #334155);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.lt-library-item:hover {
+  background: var(--mist-100, #f1f5f9);
+}
+
+.lt-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 240px;
+}
+
+.lt-canvas-empty {
+  border: 1px dashed color-mix(in srgb, var(--mist-300, #cbd5e1) 80%, transparent);
+  border-radius: 12px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--mist-500, #64748b);
+  font-size: 13px;
+}
+
+.lt-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+}
+
+.lt-block[data-selected='true'] {
+  border-color: var(--ops-accent, #2563eb);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ops-accent, #2563eb) 30%, transparent);
+}
+
+.lt-block-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lt-block-label {
+  font-size: 11px;
+  color: var(--mist-500, #64748b);
+}
+
+.lt-block-text {
+  font-size: 14px;
+  color: var(--mist-800, #1e293b);
+  word-break: break-word;
+}
+
+.lt-block-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
+  background: var(--mist-50, #f8fafc);
+  color: var(--mist-600, #475569);
+  cursor: pointer;
+}
+
+.lt-icon-btn:hover {
+  background: var(--mist-100, #f1f5f9);
+}
+
+.lt-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lt-props {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lt-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lt-field-label {
+  font-size: 12px;
+  color: var(--mist-600, #475569);
+}
+
+.lt-token-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lt-preview-frame {
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.lt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lt-template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lt-template-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lt-template-item[data-active='true'] {
+  border-color: var(--ops-accent, #2563eb);
+}
+
+.lt-template-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--mist-800, #1e293b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

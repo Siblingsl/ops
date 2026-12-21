@@ -8,6 +8,11 @@
   },
   "entries": [
     {
+      "file": "renderer/pages/layout-templates/LayoutTemplatesPage.tsx",
+      "category": "deferred",
+      "reason": "B-12/D-235 排版模板目标平台枚举与标签映射；接线阶段随平台注册表通用化"
+    },
+    {
       "file": "server/internal/app/account_metrics.go",
       "category": "deferred",
       "reason": ""
