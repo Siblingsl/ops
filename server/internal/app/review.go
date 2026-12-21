@@ -217,6 +217,9 @@ type metricInput struct {
 	Shares        *int       `json:"shares"`
 	FollowsGained *int       `json:"follows_gained"`
 	Note          string     `json:"note"`
+	// 口径单位（B-16）：可选，缺省保持 unknown，不默认 count；取值受 schema CHECK 约束。
+	ReadUnit  *string `json:"read_unit"`
+	ShareUnit *string `json:"share_unit"`
 }
 
 func (in *metricInput) validate(platform string) error {
@@ -236,6 +239,16 @@ func (in *metricInput) validate(platform string) error {
 	}
 	if in.Reads == nil && in.Impressions == nil && in.Likes == nil && in.Wows == nil && in.Favorites == nil && in.Comments == nil && in.Shares == nil && in.FollowsGained == nil {
 		return validation("至少填写一项数据")
+	}
+	if in.ReadUnit != nil {
+		if err := validateMetricDBUnit(*in.ReadUnit); err != nil {
+			return validation(err.Error())
+		}
+	}
+	if in.ShareUnit != nil {
+		if err := validateMetricDBUnit(*in.ShareUnit); err != nil {
+			return validation(err.Error())
+		}
 	}
 	return nil
 }
@@ -269,7 +282,7 @@ func (s *Server) createMetric(w http.ResponseWriter, r *http.Request) error {
 		var err error
 		x, merged, err = s.upsertMetricWithAudit(r.Context(), tx, metricWrite{WorkID: m.ID, CapturedAt: at, Source: "manual",
 			Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows, Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
-			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note)})
+			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
 		return err
 	})
 	if err != nil {
@@ -306,12 +319,24 @@ func (s *Server) holdAutoAndWriteManual(ctx context.Context, tx pgx.Tx, workID u
 		return Metric{}, err
 	}
 	// 2) 同节点写 manual。captured_at 沿用原行，确保落在同一 day_offset。
+	// 口径单位：入参未显式提供时沿用原自动行的口径，避免人工更正后口径退化为 unknown。
 	dayOffset := before.DayOffset
+	readUnit := in.ReadUnit
+	if readUnit == nil && before.ReadUnit != "" {
+		u := before.ReadUnit
+		readUnit = &u
+	}
+	shareUnit := in.ShareUnit
+	if shareUnit == nil && before.ShareUnit != "" {
+		u := before.ShareUnit
+		shareUnit = &u
+	}
 	manual, _, err := s.upsertMetricWithAudit(ctx, tx, metricWrite{
 		WorkID: workID, CapturedAt: before.CapturedAt, Source: "manual", DayOffset: dayOffset,
 		Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows,
 		Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
 		FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note),
+		ReadUnit: readUnit, ShareUnit: shareUnit,
 	})
 	if err != nil {
 		return Metric{}, err

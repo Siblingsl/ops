@@ -16,7 +16,7 @@ import type { BoardRow, Metric, MetricSource, Platform, ReviewReport } from '@/l
 import { FollowersCard } from './review-followers'
 import { ConversionCard } from '@/components/conversion-link-card'
 import { AttributionCard, DigestsCard, TopWorksCard } from './review-insights'
-import { metricFields, type MetricKey, ScreenshotImport } from './review-screenshots'
+import { metricFields, MAGNITUDE_OPTIONS, normalizeCountValue, previewCountValue, type MagnitudeUnit, type MetricKey, ScreenshotImport } from './review-screenshots'
 import { ReviewPeerCompare } from './review-peer'
 import { PanelReviewCard } from './work/panel-review'
 import { ReviewCX21 } from './review-cx21'
@@ -273,31 +273,36 @@ function MetricForm({ workId, platform, editing, prefill, publishedAt, history, 
   const [at, setAt] = useState(toLocalInput(editing?.captured_at))
   const [vals, setVals] = useState<Record<string, string>>(() => Object.fromEntries(metricFields[platform].map((f) => [f.key,
     f.key === 'impressions' ? (base?.impressions_exact ?? base?.impressions?.toString() ?? '') : (base?.[f.key]?.toString() ?? '')])))
+  // 口径单位（B-16）：缺省 unknown，不默认计数；量级单位随字段选择。
+  const [readUnit, setReadUnit] = useState<string>(base?.read_unit || 'unknown')
+  const [shareUnit, setShareUnit] = useState<string>(base?.share_unit || 'unknown')
+  const [units, setUnits] = useState<Record<string, MagnitudeUnit>>(() =>
+    Object.fromEntries(metricFields[platform].map((f) => [f.key, 'count' as MagnitudeUnit])))
   const [note, setNote] = useState(editing?.note ?? '')
   const [busy, setBusy] = useState(false)
   const inputs = useRef<(HTMLInputElement | null)[]>([])
   useEffect(() => { inputs.current[0]?.focus() }, [])
   const warnings = metricWarnings(platform, vals, at, publishedAt, history, editing?.id)
   const save = async (next = false) => {
-    const body: Record<string, unknown> = { captured_at: new Date(at).toISOString(), note }
+    const body: Record<string, unknown> = { captured_at: new Date(at).toISOString(), note, read_unit: readUnit, share_unit: shareUnit }
     if (editing) body.base_revision = editing.revision
     for (const f of metricFields[platform]) {
-      if (vals[f.key] === '') body[f.key] = null
-      else if (f.key === 'impressions') {
+      if (vals[f.key] === '') { body[f.key] = null; continue }
+      if (f.key === 'impressions') {
         const n = Number(vals[f.key])
         if (!/^\d+$/.test(vals[f.key]) || !Number.isSafeInteger(n) || n < 0) {
           toast.error('展现量必须是 JavaScript 安全范围内的非负整数，请核对后再保存')
           return
         }
         body[f.key] = n
-      } else {
-        const n = Number(vals[f.key])
-        if (!Number.isSafeInteger(n) || n < 0) {
-          toast.error(`${f.label}必须是非负整数`)
-          return
-        }
-        body[f.key] = n
+        continue
       }
+      const normalized = normalizeCountValue(vals[f.key], units[f.key])
+      if (normalized.error || normalized.value == null) {
+        toast.error(`${f.label}：${normalized.error ?? '请核对数值与单位'}`)
+        return
+      }
+      body[f.key] = normalized.value
     }
     setBusy(true)
     try {
@@ -321,19 +326,48 @@ function MetricForm({ workId, platform, editing, prefill, publishedAt, history, 
       <Field label="数据采集时间" hint="按发布后第几天记录，例如第 1、3、7 天；同一天再次录入会合并到同一条"><Input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} /></Field>
       {!editing && prefill && <p className="text-[12px] text-mist-500">已预填上次录入的数值，改成平台后台的最新数字即可。</p>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {metricFields[platform].map((f, i) => (
-          <Field key={f.key} label={f.label}>
-            <Input ref={(el) => { inputs.current[i] = el }} type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" enterKeyHint={i === metricFields[platform].length - 1 ? 'done' : 'next'}
-              value={vals[f.key]} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })}
-              onKeyDown={(e) => {
-                if (!isEnterWithoutComposition(e.nativeEvent)) return
-                e.preventDefault()
-                const next = inputs.current[i + 1]
-                if (next) next.focus()
-                else void save()
-              }} />
-          </Field>
-        ))}
+        <Field label="阅读口径" hint="人数/次数/计数口径不一致时不参与率值比较">
+          <Select value={readUnit} onChange={(e) => setReadUnit(e.target.value)}>
+            <option value="users">阅读人数</option>
+            <option value="times">阅读次数</option>
+            <option value="count">计数</option>
+            <option value="unknown">未知</option>
+          </Select>
+        </Field>
+        <Field label="分享口径">
+          <Select value={shareUnit} onChange={(e) => setShareUnit(e.target.value)}>
+            <option value="times">次数</option>
+            <option value="count">计数</option>
+            <option value="unknown">未知</option>
+          </Select>
+        </Field>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {metricFields[platform].map((f, i) => {
+          const unit = units[f.key]
+          const normalized = normalizeCountValue(vals[f.key], unit)
+          return (
+            <Field key={f.key} label={f.label}>
+              <div className="flex gap-2">
+                <Input ref={(el) => { inputs.current[i] = el }} type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" enterKeyHint={i === metricFields[platform].length - 1 ? 'done' : 'next'}
+                  value={vals[f.key]} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })}
+                  onKeyDown={(e) => {
+                    if (!isEnterWithoutComposition(e.nativeEvent)) return
+                    e.preventDefault()
+                    const next = inputs.current[i + 1]
+                    if (next) next.focus()
+                    else void save()
+                  }} />
+                <Select aria-label={`${f.label}单位`} value={unit} onChange={(e) => setUnits({ ...units, [f.key]: e.target.value as MagnitudeUnit })}>
+                  {MAGNITUDE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                </Select>
+              </div>
+              {vals[f.key] !== '' && normalized.value != null && (
+                <span className="mt-1 block text-[11px] text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
+              )}
+            </Field>
+          )
+        })}
       </div>
       {platform === 'toutiao' && <p className="text-[12px] text-mist-500">展现量与阅读量分开记录；大于安全整数范围的数字请通过原始平台数据核对后再录入。</p>}
       {platform === 'toutiao' && <div className="rounded-lg bg-mist-50 px-3 py-2 text-[13px] text-mist-600">只读 CTR：{vals.reads !== '' && vals.impressions !== '' && Number(vals.impressions) > 0 ? ctrLabel(Number(vals.reads) / Number(vals.impressions)) : '—'}</div>}
@@ -405,6 +439,9 @@ function MetricsDrawer({ row, works, accountId, platform, node, onClose, onNext 
               ))}
             </div>
             {platform === 'toutiao' && <div className="mt-2 text-[12px] text-mist-500">CTR {ctrLabel(m.ctr)}</div>}
+            {(m.read_unit === 'unknown' || !m.read_unit) && (
+              <p className="mt-2 text-[11px] text-amber-700">口径单位未知：该条不参与收藏率 / 涨粉率 / 互动率计算，可编辑后选择口径。</p>
+            )}
             {m.note && <p className="mt-2 text-xs text-mist-500">{m.note}</p>}
           </div>
         ))}

@@ -78,9 +78,11 @@ type metricShotRow struct {
 	FollowsGained       *int       `json:"follows_gained"`
 	Estimated           bool       `json:"estimated"`
 	RawText             string     `json:"raw_text"`
-	Dropped             []string   `json:"dropped"`
-	Status              string     `json:"status"` // pending | confirmed
-	MetricID            *uuid.UUID `json:"metric_id,omitempty"`
+	// RawUnits 按指标键记录识别到的数量量级 token（count/wan/qian/percent），供前端预填与校对。
+	RawUnits map[string]string `json:"raw_units,omitempty"`
+	Dropped  []string          `json:"dropped"`
+	Status   string            `json:"status"` // pending | confirmed
+	MetricID *uuid.UUID        `json:"metric_id,omitempty"`
 }
 
 func (r *metricShotRow) field(key string) **int {
@@ -199,6 +201,32 @@ func shotValue(raw json.RawMessage) (int, bool, bool) {
 		return 0, false, false
 	}
 	return v, estimated, true
+}
+
+// metricTokenFromRaw 从模型给出的原始数值文本提取数量量级 token（wan/qian/percent/count）。
+// 无法识别时返回 count（纯计数，倍数 1）；空文本返回 unknown，由前端要求用户选择。
+func metricTokenFromRaw(raw json.RawMessage) string {
+	var s string
+	if err := json.Unmarshal(raw, &s); err != nil {
+		return metricTokenCount
+	}
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return metricTokenUnknown
+	}
+	_, token, ratio, err := normalizeMetricCountCell(s)
+	if err != nil {
+		return metricTokenCount
+	}
+	if ratio {
+		return metricTokenPercent
+	}
+	switch token {
+	case metricTokenWan, metricTokenQian, metricTokenCount:
+		return token
+	default:
+		return metricTokenCount
+	}
 }
 
 func shotValue64(raw json.RawMessage) (int64, bool, bool) {
@@ -386,6 +414,7 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 			DayHint: strings.TrimSpace(m.DayHint), RawText: strings.TrimSpace(m.RawText), Status: "pending", Dropped: []string{}, MatchType: "none"}
 		row.IntervalHint = hasMetricIntervalHint(row.DayHint, row.RawText)
 		row.AccountFollowerHint = a.Platform == "toutiao" && accountFollowerMetricRe.MatchString(row.RawText)
+		row.RawUnits = map[string]string{}
 		// D-232：所有平台统一——模型给出的形态须为该平台合法形态才采纳，空值表示未判断，不参与过滤。
 		if candidateFormat := strings.TrimSpace(m.ContentFormat); candidateFormat != "" && validFormat(a.Platform, candidateFormat) {
 			row.ContentFormat = candidateFormat
@@ -403,6 +432,7 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 			if !ok {
 				continue
 			}
+			row.RawUnits[k] = metricTokenFromRaw(v)
 			if k == "impressions" {
 				n, estimated, valid := shotValue64(v)
 				if !valid {
@@ -548,7 +578,7 @@ func (s *Server) confirmMetricScreenshotRow(w http.ResponseWriter, r *http.Reque
 		}
 		m, mg, err := s.upsertMetricWithAudit(ctx, tx, metricWrite{WorkID: okID, CapturedAt: at, Source: "screenshot",
 			Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows, Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
-			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note)})
+			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
 		if err != nil {
 			return err
 		}

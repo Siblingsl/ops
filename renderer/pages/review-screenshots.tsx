@@ -10,6 +10,57 @@ import type { Metric, Platform } from '@/lib/types'
 import { useAIStatus } from '@/lib/v3'
 
 export type MetricKey = 'impressions' | 'reads' | 'likes' | 'wows' | 'favorites' | 'comments' | 'shares' | 'follows_gained'
+
+// 数量量级单位（B-16）：个/万/千 为计数类，% 为比率类（计数字段不接受），unknown 需用户选择。
+export type MagnitudeUnit = 'count' | 'wan' | 'qian' | 'percent' | 'unknown'
+
+export const MAGNITUDE_OPTIONS: { value: MagnitudeUnit; label: string }[] = [
+  { value: 'count', label: '个' },
+  { value: 'wan', label: '万' },
+  { value: 'qian', label: '千' },
+  { value: 'percent', label: '%' },
+  { value: 'unknown', label: '未知' },
+]
+
+const MAGNITUDE_MULTIPLIER: Record<'count' | 'wan' | 'qian', number> = { count: 1, wan: 10000, qian: 1000 }
+
+// 从原始单元格文本识别量级 token（"1.2万" → wan、"3千" → qian、"4.5%" → percent）。
+export function parseMagnitudeToken(raw: string): MagnitudeUnit {
+  const t = String(raw ?? '').trim().replace(/[，,]/g, '')
+  if (!t) return 'unknown'
+  if (t.endsWith('%')) return 'percent'
+  if (t.endsWith('万') || /[wW]$/.test(t)) return 'wan'
+  if (t.endsWith('千')) return 'qian'
+  return 'count'
+}
+
+// 按声明量级把单元格归一化为整数计数值；比率类/未选单位/非法数字返回 error。
+export function normalizeCountValue(raw: string, unit: MagnitudeUnit): { value: number | null; ratio: boolean; error?: string } {
+  const t = String(raw ?? '').trim().replace(/[，,]/g, '').replace(/\+$/, '')
+  if (!t) return { value: null, ratio: false }
+  if (unit === 'percent') return { value: null, ratio: true, error: '比率单位（%）不适用于计数字段，请核对后再保存' }
+  if (unit === 'unknown') return { value: null, ratio: false, error: '请为有数值的字段选择单位' }
+  const num = Number(t.replace(/[万千%wW]/g, ''))
+  if (!Number.isFinite(num) || num < 0) return { value: null, ratio: false, error: '不是有效非负数字' }
+  const mult = MAGNITUDE_MULTIPLIER[unit as 'count' | 'wan' | 'qian'] ?? 1
+  const value = Math.round(num * mult)
+  if (!Number.isSafeInteger(value)) return { value: null, ratio: false, error: '超出安全整数范围' }
+  return { value, ratio: false }
+}
+
+// 量级 token 对应的预览文案（仅展示，不改写入库值）。
+export function previewCountValue(value: number | null, unit: MagnitudeUnit): string {
+  if (value == null) return ''
+  if (unit === 'wan' && value % 10000 === 0) return `${value / 10000}万`
+  if (unit === 'qian' && value % 1000 === 0) return `${value / 1000}千`
+  return String(value)
+}
+
+// 计数量级归一化后落库的 DB 口径单位（count 为 schema 允许值；users/times 由人工口径选择给出）。
+export function magnitudeToDBUnit(unit: MagnitudeUnit): string | null {
+  if (unit === 'count' || unit === 'wan' || unit === 'qian') return 'count'
+  return null
+}
 export const metricFields: Record<Platform, { key: MetricKey; label: string }[]> = {
   wechat_mp: [
     { key: 'reads', label: '阅读' }, { key: 'likes', label: '点赞' }, { key: 'wows', label: '在看' },
@@ -31,9 +82,13 @@ type ShotRow = {
   work_id: string | null; match_type: 'exact' | 'fuzzy' | 'hint' | 'none'; similarity: number
   impressions_exact?: string | null
   estimated: boolean; raw_text: string; dropped: string[]; status: 'pending' | 'confirmed'
+  raw_units?: Record<string, MagnitudeUnit>
 } & Record<MetricKey, number | null>
 
-type Draft = { work_id: string; vals: Record<MetricKey, string>; cumulativeConfirmed: boolean; done: boolean }
+type Draft = {
+  work_id: string; vals: Record<MetricKey, string>; units: Record<MetricKey, MagnitudeUnit>
+  cumulativeConfirmed: boolean; done: boolean
+}
 
 const MAX_SHOTS = 9
 export const MAX_SHOT_BYTES = 5 * 1024 * 1024
@@ -111,6 +166,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       setDrafts(data.rows.map((r) => ({
         work_id: r.work_id ?? '',
         vals: Object.fromEntries(fields.map((f) => [f.key, f.key === 'impressions' ? (r.impressions_exact ?? r[f.key]?.toString() ?? '') : (r[f.key]?.toString() ?? '')])) as Record<MetricKey, string>,
+        units: Object.fromEntries(fields.map((f) => [f.key, (r.raw_units?.[f.key] ?? 'unknown') as MagnitudeUnit])) as Record<MetricKey, MagnitudeUnit>,
         cumulativeConfirmed: false,
         done: r.status === 'confirmed',
       })))
@@ -228,17 +284,32 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       return
     }
     const body: Record<string, unknown> = { work_id: d.work_id, cumulative_confirmed: d.cumulativeConfirmed }
+    let readUnit: string | null = null
+    let shareUnit: string | null = null
     for (const f of fields) {
-      if (d.vals[f.key] === '') body[f.key] = null
-      else if (f.key === 'impressions') {
-        const n = Number(d.vals[f.key])
-        if (!/^\d+$/.test(d.vals[f.key]) || !Number.isSafeInteger(n) || n < 0) {
+      const raw = d.vals[f.key]
+      if (raw === '') { body[f.key] = null; continue }
+      if (f.key === 'impressions') {
+        const n = Number(raw)
+        if (!/^\d+$/.test(raw) || !Number.isSafeInteger(n) || n < 0) {
           toast.error('展现量必须是 JavaScript 安全范围内的非负整数，请核对原始截图')
           return
         }
         body[f.key] = n
-      } else body[f.key] = Number(d.vals[f.key])
+        continue
+      }
+      const normalized = normalizeCountValue(raw, d.units[f.key])
+      if (normalized.error || normalized.value == null) {
+        toast.error(`${f.label}：${normalized.error ?? '请核对数值与单位'}`)
+        return
+      }
+      body[f.key] = normalized.value
+      const dbUnit = magnitudeToDBUnit(d.units[f.key])
+      if (f.key === 'reads') readUnit = dbUnit
+      if (f.key === 'shares') shareUnit = dbUnit
     }
+    if (readUnit) body.read_unit = readUnit
+    if (shareUnit) body.share_unit = shareUnit
     setSaving(i)
     try {
       const res = await post<Metric & { merged: boolean }>(`/metrics/screenshots/${upload.id}/rows/${i}/confirm`, body)
@@ -324,13 +395,37 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                     </div>
                   )}
                   <div className="mt-2 grid grid-cols-3 gap-2 min-[961px]:grid-cols-6">
-                    {fields.map((f) => (
-                      <label key={f.key} className="text-[12px] text-mist-500">
-                        {f.label}
-                        <Input type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" disabled={d.done} value={d.vals[f.key]}
-                          onChange={(e) => edit(i, { vals: { ...d.vals, [f.key]: e.target.value } })} />
-                      </label>
-                    ))}
+                    {fields.map((f) => {
+                      const unit = d.units[f.key]
+                      const normalized = normalizeCountValue(d.vals[f.key], unit)
+                      const ocrUnit = r.raw_units?.[f.key]
+                      const ocrDetected = ocrUnit === 'wan' || ocrUnit === 'qian' || ocrUnit === 'percent'
+                      const ocrLabel = MAGNITUDE_OPTIONS.find((o) => o.value === ocrUnit)?.label
+                      return (
+                        <label key={f.key} className="text-[12px] text-mist-500">
+                          {f.label}
+                          <Input type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" disabled={d.done} value={d.vals[f.key]}
+                            onChange={(e) => edit(i, { vals: { ...d.vals, [f.key]: e.target.value } })} />
+                          <Select
+                            aria-label={`${f.label}单位`}
+                            disabled={d.done}
+                            value={unit}
+                            className={ocrDetected ? 'border-amber-400 ring-2 ring-amber-100' : undefined}
+                            onChange={(e) => edit(i, { units: { ...d.units, [f.key]: e.target.value as MagnitudeUnit } })}
+                          >
+                            {MAGNITUDE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                          </Select>
+                          {ocrDetected && (
+                            <span className="mt-0.5 inline-flex items-center gap-1 text-[10.5px] text-amber-700">
+                              <span className="size-1 rounded-full bg-amber-500" /> OCR 识别：{ocrLabel}，可修正
+                            </span>
+                          )}
+                          {d.vals[f.key] !== '' && normalized.value != null && (
+                            <span className="mt-0.5 block text-[11px] text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
+                          )}
+                        </label>
+                      )
+                    })}
                   </div>
                   {r.estimated && <div className="mt-2"><Badge>含「10万+」等估计值，按下限计入</Badge></div>}
                   {r.dropped.length > 0 && (
