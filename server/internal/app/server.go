@@ -462,6 +462,8 @@ func (s *Server) buildRouter() http.Handler {
 			registerWechatChannelsRoutes(r, s)
 			registerBilibiliRoutes(r, s)
 			s.registerCompetitorRoutes(r)
+			// UINT-W6 接线：D-05 视频形态跨平台派生（派生目标建议、beats↔口播稿预览、切片清单、同题复盘只读）。
+			registerVideoDeriveRoutes(r, s)
 			r.Get("/parser-events/diagnostics", s.h(s.parserDiagnostics))
 			r.Post("/parser-recipes/{id}/verify", s.h(s.verifyParserRecipe))
 			r.Post("/parser-recipes/{id}/activate", s.h(s.activateParserRecipe))

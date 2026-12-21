@@ -27,6 +27,7 @@ import { BuildPanel } from './BuildPanel'
 import { BeatsEditor } from './BeatsEditor'
 import { VideoAssetsPanel } from './VideoAssetsPanel'
 import ContentConversionPanel from './ContentConversionPanel'
+import VideoDerivePanel from './VideoDerivePanel'
 import { VisualPlanPanel } from './VisualPlanPanel'
 import { registerWorkFlush, useRegisterFlush, useSaveCoordinator, WorkSaveProvider, type WorkSaveCoordinator } from './work-save'
 import { activeCreationStep, creationSteps, creationProgress } from './work-progress'
@@ -1334,6 +1335,8 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           </>
         )}
         <ContentConversionPanel work={work} canWrite={!readOnly} />
+        {/* UINT-W6 接线：D-05 视频形态跨平台派生（派生建议 / 脚本互转预览 / 切片清单 / 同题复盘只读）。 */}
+        <VideoDerivePanel work={work} canWrite={!readOnly} />
         {work.platform === 'wechat_mp' && desktopPresentation && <div className="desktop-paper-build"><BuildPanel work={work} coordinator={coordinator} setWork={setWorkStable} canWrite={!readOnly} /></div>}
         {desktopPresentation && <div className="desktop-paper-foot">作品末页 · 每个段落独立保存 · 上次保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</div>}
         </article>

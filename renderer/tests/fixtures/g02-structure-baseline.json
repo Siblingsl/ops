@@ -1498,7 +1498,8 @@
       "00153_layout_template.sql",
       "00154_work_conversion.sql",
       "00155_agent_routine.sql",
-      "00156_account_ecosystem_link.sql"
+      "00156_account_ecosystem_link.sql",
+      "00157_video_slice_list.sql"
     ],
     "shell": {
       "nav": [
@@ -2128,6 +2129,13 @@
       "change": "added",
       "decision": "D-246",
       "reason": "C-05 视频号生态绑定"
+    },
+    {
+      "category": "migration",
+      "id": "00157_video_slice_list.sql",
+      "change": "added",
+      "decision": "D-247",
+      "reason": "D-05 视频形态跨平台派生切片清单（D-247）"
     },
     {
       "category": "route",
