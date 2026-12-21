@@ -255,7 +255,7 @@ func (s *Server) scheduleConnection(ctx context.Context, connectionID, workspace
 				(connection_id, workspace_id, account_id, trigger, task_kind, status,
 				 authorization_revision, workspace_authorization_revision, adapter_version, mapping_version, browser_version,
 				 budget_query_count)
-				VALUES ($1,$2,$3,'daily','probe','queued',$4,$5,$6,$7,$8,100)`,
+				VALUES ($1,$2,$3,'daily','probe','queued',$4,$5,$6,$7,$8,0)`,
 				connectionID, workspaceID, accountID, connRev, policyRev, adapter, mapping, browser)
 			return err
 		}
@@ -267,9 +267,9 @@ func (s *Server) scheduleConnection(ctx context.Context, connectionID, workspace
 			(connection_id, workspace_id, account_id, trigger, task_kind, status,
 			 authorization_revision, workspace_authorization_revision, adapter_version, mapping_version,
 			 browser_version, binding_snapshot, deadline_at,budget_query_count,budget_work_attempts)
-			VALUES ($1,$2,$3,'daily','collect','queued',$4,$5,$6,$7,$8,$9,$10,100,$11)`,
+			VALUES ($1,$2,$3,'daily','collect','queued',$4,$5,$6,$7,$8,$9,$10,0,0)`,
 			connectionID, workspaceID, accountID, connRev, policyRev, adapter, mapping, browser, body,
-			now.Add(24*time.Hour), len(snapshot))
+			now.Add(24*time.Hour))
 		return err
 	})
 }
@@ -750,10 +750,10 @@ func (s *Server) requestPlatformSync(w http.ResponseWriter, r *http.Request) err
 			  coalesce((SELECT capabilities->>'adapterVersion' FROM platform_connection WHERE id=$1),''),
 			  coalesce((SELECT (capabilities->>'mappingVersion')::int FROM platform_connection WHERE id=$1),1),
 			  coalesce((SELECT capabilities->>'browserVersion' FROM platform_connection WHERE id=$1),''),
-			  $7,$8,100,$9)
+			  $7,$8,0,0)
 			RETURNING id`,
 			c.ID, id.WorkspaceID, accountID, id.UserID, c.AuthorizationRevision, policyRev, binding,
-			now.Add(24*time.Hour), len(targets)).Scan(&runID)
+			now.Add(24*time.Hour)).Scan(&runID)
 	})
 	if err != nil {
 		return err
@@ -884,6 +884,7 @@ func (s *Server) submitPlatformResults(ctx context.Context, runID, deviceID uuid
 	id := ident(ctx)
 	hash := batchBodyHash(rawBody)
 	var receipt platformReceipt
+	var blocked *budgetBlocked
 	err := s.withTx(ctx, func(tx pgx.Tx) error {
 		var status, platform, operationStage, adapterVersion, browserVersion, externalAccountKey, taskKind, operationKind string
 		var connID uuid.UUID
@@ -956,6 +957,24 @@ func (s *Server) submitPlatformResults(ctx context.Context, runID, deviceID uuid
 		}
 		if !connActive {
 			return apiErr(403, "platform_authorization_changed", "连接已撤销或暂停")
+		}
+		// 预算闸门：数据批次入库前申请查询/作品额度。超限不写入观测；停止原因与
+		// waiting_budget 状态在事务提交后落库（见 withTx 之后的 blocked 分支），
+		// 沿用既有 stop_reason 枚举与表结构，不新增迁移。control 阶段回执不是读取，
+		// 不占用查询/作品额度。
+		isControl := batch.ProtocolVersion == 2 && batch.ResultType == "control"
+		// 账号快照是账号级回读，不计查询页、不受翻页节奏约束；其余数据批次计一次查询。
+		isAccountSnapshot := batch.ProtocolVersion == 2 && batch.ResultType == "account_snapshot"
+		if !isControl {
+			budget, err := s.reservePlatformCollectionBatchTx(ctx, tx, runID, deviceID, batch.LeaseGeneration,
+				platformBatchWorkRows(batch), !isAccountSnapshot)
+			if err != nil {
+				return err
+			}
+			if !budget.Allowed {
+				blocked = &budgetBlocked{Decision: budget, OperationID: operationID}
+				return nil
+			}
 		}
 		if batch.ProtocolVersion == 2 {
 			if operationID == nil || *operationID == uuid.Nil || operationStage == "" || operationKind == "" || !s.platformSyncFeatureEnabled(ctx, operationKind, platform) {
@@ -1030,7 +1049,53 @@ func (s *Server) submitPlatformResults(ctx context.Context, runID, deviceID uuid
 		receipt = v1Receipt
 		return nil
 	})
-	return receipt, err
+	if err != nil {
+		return receipt, err
+	}
+	if blocked != nil {
+		s.persistPlatformBudgetBlocked(ctx, runID, blocked)
+		return platformReceipt{}, apiErr(http.StatusTooManyRequests, "platform_budget_exhausted",
+			"平台读取预算已用尽，请按 next_allowed_at 退避").
+			With(map[string]any{"next_allowed_at": blocked.Decision.NextAllowedAt, "reason": blocked.Decision.Reason})
+	}
+	return receipt, nil
+}
+
+// budgetBlocked 携带预算闸门拒绝原因与关联操作，供事务提交后落库。
+type budgetBlocked struct {
+	Decision    platformBudgetDecision
+	OperationID *uuid.UUID
+}
+
+// persistPlatformBudgetBlocked 在被拒批次事务提交后落库停止原因；日预算耗尽时把
+// 操作退回 waiting_budget 等待下一窗口。不新增表结构，沿用既有枚举与字段。
+func (s *Server) persistPlatformBudgetBlocked(ctx context.Context, runID uuid.UUID, blocked *budgetBlocked) {
+	now := s.now()
+	stopReason := platformBudgetStopReason(blocked.Decision.Reason)
+	if _, err := s.db.Exec(ctx, `UPDATE platform_sync_run SET stop_reason=$2,
+		counters=CASE WHEN $3::text='' THEN counters ELSE counters || jsonb_build_object('stop_reason_raw',$3::text) END,
+		finished_at=COALESCE(finished_at, now()) WHERE id=$1`,
+		runID, stopReason, blocked.Decision.Reason); err != nil {
+		s.observeFailure(ctx, slog.LevelError, "平台采集预算拒绝原因落库失败", observeFields{
+			Action: "platform_sync_budget_blocked", TargetType: "platform_sync_run", TargetID: runID.String(),
+			ErrorCode: "platform_budget_blocked_persist_failed", Route: "internal/platform_sync/results",
+			Extras: map[string]any{"reason": blocked.Decision.Reason, "err": err.Error()},
+		})
+		return
+	}
+	if blocked.Decision.Reason == "platform_budget_exhausted" && blocked.OperationID != nil &&
+		*blocked.OperationID != uuid.Nil {
+		if _, err := s.db.Exec(ctx, `UPDATE platform_sync_operation SET status='waiting_budget',
+			next_allowed_at=$2,pause_reason='budget',revision=revision+1,updated_at=$3
+			WHERE id=$1 AND status IN ('queued','running')`, *blocked.OperationID, blocked.Decision.NextAllowedAt, now); err != nil {
+			s.observeFailure(ctx, slog.LevelError, "平台采集等待预算状态落库失败", observeFields{
+				Action: "platform_sync_operation_waiting_budget", TargetType: "platform_sync_operation",
+				TargetID: blocked.OperationID.String(),
+				ErrorCode: "platform_budget_waiting_persist_failed", Route: "internal/platform_sync/results",
+				Extras: map[string]any{"reason": blocked.Decision.Reason, "err": err.Error()},
+			})
+		}
+	}
 }
 
 // checkRunTarget 确认作品观测指向本次 run 冻结的目标，且绑定/发布修订未被改动。

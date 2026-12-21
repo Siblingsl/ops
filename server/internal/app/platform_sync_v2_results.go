@@ -1213,11 +1213,23 @@ func (s *Server) finishPlatformV2RunTx(ctx context.Context, tx pgx.Tx, write pla
 		slog.Warn("平台采集 v2：客户端上报的停止原因不在登记枚举内，按空值存库",
 			"run_id", write.RunID, "stop_reason", rawStopReason)
 	}
+	// 与 v1 终批对齐：把操作上的 coverage 快照带进 run 诊断字段，否则 v2 run 记录
+	// 里只有 stop_reason_raw，界面拿不到「读了多少、为什么停」的覆盖信息。
+	var coverageRaw []byte
+	if err := tx.QueryRow(ctx, `SELECT coverage FROM platform_sync_operation WHERE id=$1`,
+		write.OperationID).Scan(&coverageRaw); err != nil {
+		return err
+	}
+	coverageJSON := ""
+	if len(coverageRaw) > 0 {
+		coverageJSON = string(coverageRaw)
+	}
 	if _, err := tx.Exec(ctx, `UPDATE platform_sync_run SET status=$2,stop_reason=$3,error_code=$4,
 		counters=CASE WHEN $5::text='' THEN counters
-			ELSE counters || jsonb_build_object('stop_reason_raw',$5::text) END,
+			ELSE counters || jsonb_build_object('stop_reason_raw',$5::text) END
+			|| CASE WHEN $6::text='' THEN '{}'::jsonb ELSE jsonb_build_object('coverage',$6::jsonb) END,
 		finished_at=now()
-		WHERE id=$1`, write.RunID, nextStatus, stopReason, batch.ErrorCode, rawStopReason); err != nil {
+		WHERE id=$1`, write.RunID, nextStatus, stopReason, batch.ErrorCode, rawStopReason, coverageJSON); err != nil {
 		return err
 	}
 	if nextStatus == platformRunStatusSuccess || nextStatus == platformRunStatusPartial {

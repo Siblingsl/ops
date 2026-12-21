@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"time"
 
 	"github.com/google/uuid"
@@ -15,6 +16,9 @@ const (
 	platformQueryPacing               = 5 * time.Second
 	platformRunStaticRequests         = 500
 	platformRunStaticBytes      int64 = 50 << 20
+	// 单 run 闸门：一次采集运行最多读取的查询数与作品尝试数（20 文档 §13.3）。
+	platformRunDataQueriesPerRun  = 100
+	platformRunWorkAttemptsPerRun = 20
 )
 
 type platformBudgetDecision struct {
@@ -88,11 +92,11 @@ func platformBudgetNextWindow(now time.Time) time.Time {
 	return today.AddDate(0, 0, 1)
 }
 
-// platformCanReserveRun 是**当前唯一真正生效**的预算闸门：每主体（platform +
+// platformCanReserveRun 是建单前的 run 数闸门：每主体（platform +
 // external_account_key）每天的 run 数上限，取 `min(硬常量, 工作区策略)`。
 //
-// 另一层 `reservePlatformRunQuery` 里的查询/作品预算尚未接线（客户端从不发
-// budget_request），不要以为那里也在把关。详见 docs/21 十七点三十七。
+// 查询/作品闸门由 `reservePlatformCollectionBatchTx` 在批次入库前把关；
+// 静态资源闸门仍走心跳 `reservePlatformBudget`。
 func (s *Server) platformCanReserveRun(ctx context.Context, tx pgx.Tx, workspaceID uuid.UUID, platform, externalAccountKey string, now time.Time) (bool, time.Time, error) {
 	var dailyRunLimit int
 	if err := tx.QueryRow(ctx, `SELECT daily_run_limit FROM platform_collection_policy WHERE workspace_id=$1`, workspaceID).Scan(&dailyRunLimit); err != nil {
@@ -111,20 +115,16 @@ func (s *Server) platformCanReserveRun(ctx context.Context, tx pgx.Tx, workspace
 	return true, time.Time{}, nil
 }
 
-// reservePlatformRunQuery 是**当前未接线**的预算校验（20 文档 §13.3）。
+// reservePlatformRunQuery 是心跳预算申请（20 文档 §13.3）。
 //
-// ⚠️ 这里面的六道闸门（单 run 100 查询 / 20 作品 / 500 静态请求 / 50MB 静态字节，
-// 以及按主体的日 300 查询 / 60 作品）**目前一道都不生效**：
-// 调用链是 reservePlatformRunQuery ← reservePlatformBudget ← 心跳 handler
-// （且被 `in.BudgetRequest != nil` 门控），而桌面端客户端从不发送 budget_request
-// （`desktop/src` 全仓搜索零命中，心跳 payload 只有 lease_generation）。
+// 查询/作品闸门有两条生效路径：
+//  1. 心跳 `budget_request`（本函数 ← reservePlatformBudget ← 心跳 handler，
+//     被 `in.BudgetRequest != nil` 门控）；
+//  2. 结果批次入库前的 `reservePlatformCollectionBatchTx`（服务端在观测写入前
+//     申请额度，不依赖客户端是否上报 budget_request）。
 //
-// 连带后果：`budget_query_count` 是建 run 时**预扣**的 100，不会随真实读取累加，
-// 所以日查询量账本与平台侧真实请求量完全脱节。当前实际生效的只有
-// `platformCanReserveRun` 的"每主体每天 N 个 run"加 09:00–21:00 读取窗口。
-//
-// 因此：**不要**把这里的判断当成已在起作用的保护。接线需要客户端改造与
-// D-129 决策，详见 `docs/21-平台采集技术债处理记录.md` 十七点三十七。
+// 静态资源闸门（500 请求 / 50MB）仍只由心跳路径申请；采集观测链路不计静态资源。
+// 日查询/作品账本按主体真实累加，不再由建 run 时预扣。
 func (s *Server) reservePlatformRunQuery(ctx context.Context, tx pgx.Tx, runID, deviceID uuid.UUID, generation int64,
 	workAttempt bool, staticRequests int, staticBytes int64, now time.Time) (platformBudgetDecision, error) {
 	decision := platformBudgetDecision{Allowed: false}
@@ -169,11 +169,11 @@ func (s *Server) reservePlatformRunQuery(ctx context.Context, tx pgx.Tx, runID, 
 		decision.Allowed = true
 		return decision, nil
 	}
-	if workAttempt && workCount >= 20 {
+	if workAttempt && workCount >= platformRunWorkAttemptsPerRun {
 		decision.Reason = "run_work_budget_exhausted"
 		return decision, nil
 	}
-	if queryCount >= 100 {
+	if queryCount >= platformRunDataQueriesPerRun {
 		decision.Reason = "run_query_budget_exhausted"
 		return decision, nil
 	}
@@ -209,6 +209,139 @@ func (s *Server) reservePlatformRunQuery(ctx context.Context, tx pgx.Tx, runID, 
 	}
 	decision.Allowed = true
 	return decision, nil
+}
+
+// reservePlatformCollectionBatchTx 在结果批次入库前申请本 run 的查询/作品额度。
+//
+// 与心跳预算共用同一套闸门与账本：chargeQuery=true 的批次（作品目录/内容/指标页与
+// v1 观测）计一次查询并受 5 秒节奏约束；workRows 为该批次去重后计入的作品观测数。
+// 账号快照是账号级回读，不计查询页、不占作品额度。被拒时不写入任何观测；超限原因
+// 沿用既有 stop_reason 枚举（budget）与 operation 的 waiting_budget /
+// pause_reason='budget' 字段，不新增表结构。
+//
+// 闸门顺序：租约/身份 → 读取窗口 → 单 run 作品上限 → 单 run 查询上限 → 查询节奏 →
+// 按主体日查询/作品上限。任一不满足即返回既有停止原因，不放行下一页。
+func (s *Server) reservePlatformCollectionBatchTx(ctx context.Context, tx pgx.Tx,
+	runID, deviceID uuid.UUID, generation int64, workRows int, chargeQuery bool) (platformBudgetDecision, error) {
+	decision := platformBudgetDecision{Allowed: false}
+	var platform, externalAccountKey, status string
+	var workspaceID uuid.UUID
+	var currentGeneration int64
+	var queryCount, workCount int
+	var lastQuery *time.Time
+	if err := tx.QueryRow(ctx, `SELECT c.platform,c.external_account_key,r.status,c.workspace_id,
+		r.lease_generation,r.budget_query_count,r.budget_work_attempts,r.last_data_query_at
+		FROM platform_sync_run r JOIN platform_connection c ON c.id=r.connection_id
+		WHERE r.id=$1 AND r.workspace_id=$2 AND c.user_id=$3 AND c.device_id=$4 FOR UPDATE OF r`,
+		runID, ident(ctx).WorkspaceID, ident(ctx).UserID, deviceID).Scan(
+		&platform, &externalAccountKey, &status, &workspaceID, &currentGeneration,
+		&queryCount, &workCount, &lastQuery); err != nil {
+		return decision, err
+	}
+	if generation != currentGeneration || (status != platformRunStatusLeased && status != platformRunStatusRunning) {
+		return decision, apiErr(409, "platform_lease_stale", "该任务已结束或已由新执行替代")
+	}
+	if err := platformSubjectLock(ctx, tx, platform, externalAccountKey); err != nil {
+		return decision, err
+	}
+	now := s.now()
+	if !platformWithinDailyWindow(now, s.loc) {
+		next := platformBudgetNextWindow(now)
+		decision.Reason = "daily_window"
+		decision.NextAllowedAt = &next
+		return decision, nil
+	}
+	if workRows > 0 && workCount+workRows > platformRunWorkAttemptsPerRun {
+		decision.Reason = "run_work_budget_exhausted"
+		return decision, nil
+	}
+	if chargeQuery && queryCount >= platformRunDataQueriesPerRun {
+		decision.Reason = "run_query_budget_exhausted"
+		return decision, nil
+	}
+	if chargeQuery && lastQuery != nil && now.Before(lastQuery.Add(platformQueryPacing)) {
+		next := lastQuery.Add(platformQueryPacing)
+		decision.Reason = "query_pacing"
+		decision.NextAllowedAt = &next
+		return decision, nil
+	}
+	_, dailyQueries, dailyWorks, err := s.platformSubjectDailyUsage(ctx, tx, platform, externalAccountKey, now)
+	if err != nil {
+		return decision, err
+	}
+	var dailyWorkLimit int
+	if err := tx.QueryRow(ctx, `SELECT daily_work_limit FROM platform_collection_policy WHERE workspace_id=$1`,
+		workspaceID).Scan(&dailyWorkLimit); err != nil {
+		return decision, err
+	}
+	if (chargeQuery && dailyQueries >= platformDailyDataQueries) ||
+		(workRows > 0 && dailyWorks+workRows >= minInt(platformDailyWorkAttempts, dailyWorkLimit)) {
+		next := platformBudgetNextWindow(now)
+		decision.Reason = "platform_budget_exhausted"
+		decision.NextAllowedAt = &next
+		return decision, nil
+	}
+	queryDelta := 0
+	if chargeQuery {
+		queryDelta = 1
+	}
+	if _, err := tx.Exec(ctx, `UPDATE platform_sync_run SET budget_query_count=budget_query_count+$2,
+		budget_work_attempts=budget_work_attempts+$3,
+		last_data_query_at=CASE WHEN $2=1 THEN $4 ELSE last_data_query_at END WHERE id=$1`,
+		runID, queryDelta, workRows, now); err != nil {
+		return decision, err
+	}
+	decision.Allowed = true
+	return decision, nil
+}
+
+// platformBudgetStopReason 把预算闸门原因映射到 `platform_sync_run.stop_reason`
+// 登记枚举；节奏/窗口类原因不构成预算耗尽，保持空值，原值留在 counters.stop_reason_raw。
+func platformBudgetStopReason(reason string) *string {
+	switch reason {
+	case "run_query_budget_exhausted", "run_work_budget_exhausted", "platform_budget_exhausted":
+		v := "budget"
+		return &v
+	}
+	return nil
+}
+
+// platformBatchWorkRows 统计一个批次去重前将计入的作品观测数。重复行（同外部编号
+// 重发）在入库路径内仍会被标 duplicate，不重复消耗作品额度；批次重试（同批次号
+// + 同 body 哈希）在入库前幂等返回，不进入本统计。
+func platformBatchWorkRows(batch platformResultBatch) int {
+	if batch.ProtocolVersion == 1 {
+		n := 0
+		for _, row := range batch.Observations {
+			if row.Scope == observationScopeWork {
+				n++
+			}
+		}
+		return n
+	}
+	switch batch.ResultType {
+	case "work_catalog", "work_content":
+		var payload struct {
+			Items []json.RawMessage `json:"items"`
+		}
+		if json.Unmarshal(batch.Data, &payload) == nil {
+			return len(payload.Items)
+		}
+	case "metrics":
+		var payload struct {
+			Observations []platformResultRow `json:"observations"`
+		}
+		if json.Unmarshal(batch.Data, &payload) == nil {
+			n := 0
+			for _, row := range payload.Observations {
+				if row.Scope == observationScopeWork {
+					n++
+				}
+			}
+			return n
+		}
+	}
+	return 0
 }
 
 func minInt(a, b int) int {
