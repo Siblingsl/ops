@@ -4,7 +4,7 @@
   "adapter_version": "xhs-1",
   "publish_adapter_version": "xhs-fill-v1",
   "mapping_version": 1,
-  "updated_at": "2026-11-25T00:00:00Z",
+  "updated_at": "2026-12-21T00:00:00Z",
   "urls": {
     "creator_origin": "https://creator.xiaohongshu.com",
     "main_origin": "https://www.xiaohongshu.com",
@@ -40,6 +40,7 @@
       "input[placeholder*=\"标题\"]",
       "textarea[placeholder*=\"标题\"]",
       "input[placeholder*=\"填写标题\"]",
+      "input.d-text[type=\"text\"]",
       "input[name=\"title\"]",
       ".title-input input",
       ".post-title input"
@@ -47,6 +48,7 @@
     "editor": [
       ".ql-editor",
       ".ProseMirror",
+      "div.tiptap.ProseMirror[contenteditable=\"true\"]",
       "[contenteditable=\"true\"]",
       "[role=\"textbox\"][contenteditable=\"true\"]"
     ],

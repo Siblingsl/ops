@@ -158,6 +158,79 @@ test('RC-05 小红书：草稿保存失败必须如实失败，不能冒充已�
   assert.notEqual(result.evidence.draft_saved, true);
 });
 
+test('C-10 UC-10-2：执行器如实转发草稿保存失败归因码，不冒充已保存', async () => {
+  const manifest = {
+    fields: { title: '草稿标题', body_text: '草稿正文', tags: [], schedule_at: '' },
+    assets: [{ role: 'cover', width: 900, height: 1200 }]
+  };
+  const adapter = createXhsPublishAdapter(page({
+    fillFields: async () => {},
+    readbackFields: async () => ({
+      title: '草稿标题', body: '草稿正文', tags: [], cover: { present: true, ratio: 0.75 }, schedule: ''
+    }),
+    captureScreenshot: async () => 'AAAA',
+    saveDraft: async () => { throw new Error('未找到暂存离开'); }
+  }));
+  const observed = [];
+  const result = await runDesktopPublishTask({
+    claim: async () => request({ manifest }),
+    heartbeat: async () => {},
+    result: async (taskId, payload) => { observed.push([taskId, payload]); },
+    registry: { get: () => adapter }
+  });
+  assert.equal(result.state, 'failed');
+  assert.equal(result.errorCode, 'draft_save_failed');
+  assert.notEqual(result.evidence.draft_saved, true);
+  assert.equal(observed.length, 1);
+});
+
+test('C-10 UC-10-2：xhs 填充→回读→存草稿成功，显式 submit-now 也不调用发布', async () => {
+  let saves = 0;
+  let submits = 0;
+  const manifest = {
+    fields: { title: '草稿标题', body_text: '草稿正文', tags: [], schedule_at: '' },
+    assets: [{ role: 'cover', width: 900, height: 1200 }]
+  };
+  const adapter = createXhsPublishAdapter(page({
+    fillFields: async () => {},
+    readbackFields: async () => ({
+      title: '草稿标题', body: '草稿正文', tags: [], cover: { present: true, ratio: 0.75 }, schedule: ''
+    }),
+    captureScreenshot: async () => 'AAAA',
+    saveDraft: async () => { saves += 1; },
+    submitNow: async () => { submits += 1; }
+  }));
+  const observed = [];
+  const result = await runDesktopPublishTask({
+    claim: async () => request({ manifest, explicitSubmitNow: true }),
+    heartbeat: async () => {},
+    result: async (taskId, payload) => { observed.push([taskId, payload]); },
+    registry: { get: () => adapter },
+    explicitSubmitNow: true
+  });
+  assert.equal(result.state, 'awaiting_user');
+  assert.equal(result.evidence.draft_saved, true);
+  assert.equal(saves, 1);
+  assert.equal(submits, 0, '小红书不得点击发布');
+  assert.equal(observed.length, 1);
+});
+
+test('C-10 UC-10-2：preflight 稳定错误码原样进入执行器结果', async () => {
+  const adapter = createXhsPublishAdapter(page({
+    hasAnchor: async (anchor) => anchor !== 'xhs-upload'
+  }));
+  const observed = [];
+  const result = await runDesktopPublishTask({
+    claim: async () => request(),
+    heartbeat: async () => {},
+    result: async (taskId, payload) => { observed.push([taskId, payload]); },
+    registry: { get: () => adapter }
+  });
+  assert.equal(result.state, 'failed');
+  assert.equal(result.errorCode, 'anchor_missing');
+  assert.equal(observed.length, 1);
+});
+
 test('RC-05 桌面执行器：xhs 收到 submit intent 直接拒绝，不 preflight/readback/点击', async () => {
   let preflights = 0;
   let readbacks = 0;

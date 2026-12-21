@@ -83,6 +83,36 @@ test('内置 xhs.default.json 存在、通过校验且深度冻结', () => {
   assert.equal(first, second, '内置规则必须缓存为同一冻结对象');
 });
 
+// C-10 UC-10-2：RulePack 选择器/文案不变量守卫。
+// 选择器只在真实页面匹配时生效；这里锁住「非空、括号配平、不含发布词」，
+// 并钉住当前兜底选择器（标题 d-text / 正文 tiptap ProseMirror），防止后续误删。
+test('RulePack 选择器非空、括号配平且不含发布词，兜底选择器在位', () => {
+  const pack = loadDefaultXhsRulePack();
+  const selectorGroups = ['title', 'editor', 'tag_input', 'tag_chips', 'note_card', 'shadow_save_host', 'shadow_save_button_class', 'image_tab_container'];
+  for (const group of selectorGroups) {
+    const value = pack.selectors[group];
+    const entries = Array.isArray(value) ? value : [value];
+    assert.ok(entries.length > 0, `selectors.${group} 不得为空`);
+    for (const entry of entries) {
+      assert.equal(typeof entry, 'string', `selectors.${group} 必须是字符串`);
+      assert.ok(entry.trim().length > 0, `selectors.${group} 不得为空串`);
+      assert.ok(!entry.includes('发布'), `selectors.${group} 不得含发布词（D-222）`);
+      assert.equal(entry.split('[').length, entry.split(']').length, `选择器方括号不配平: ${entry}`);
+      assert.equal(entry.split('(').length, entry.split(')').length, `选择器圆括号不配平: ${entry}`);
+    }
+  }
+  // 草稿保存文案同样受 D-222 红线约束（loader 已校验，这里重复钉住证据链）。
+  for (const text of pack.selectors.draft_save_texts) {
+    assert.ok(!text.includes('发布'), `草稿保存文案不得含发布词: ${text}`);
+  }
+  assert.ok(pack.selectors.title.includes('input.d-text[type="text"]'), '标题兜底选择器 d-text 必须在位');
+  assert.ok(pack.selectors.editor.includes('div.tiptap.ProseMirror[contenteditable="true"]'), '正文兜底选择器 tiptap ProseMirror 必须在位');
+  assert.ok(pack.anchors.prefill.length > 0, 'prefill 锚点不得为空');
+  for (const key of ['note_body_keys', 'comment_id_keys', 'comment_body_keys', 'comment_time_keys']) {
+    assert.ok(pack.readback[key].length > 0, `readback.${key} 不得为空`);
+  }
+});
+
 test('合法热更新缓存优先加载，且按优先级覆盖 overrideDir 与环境变量', () => withTemp((dir) => {
   const explicit = clone();
   explicit.updated_at = '2026-11-26T00:00:00Z';
