@@ -101,6 +101,7 @@ export function VisualPlanPanel({ work, canWrite }: { work: Work; canWrite: bool
   const [history, setHistory] = useState<VisualPlanReport[]>([])
   const [cards, setCards] = useState<VisualPlanCard[]>([])
   const [buildPreview, setBuildPreview] = useState<VisualPlanBuildPreview | null>(null)
+  const [manualPreview, setManualPreview] = useState<VisualPlanBuildPreview | null>(null)
   const [manualOpen, setManualOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -362,7 +363,9 @@ export function VisualPlanPanel({ work, canWrite }: { work: Work; canWrite: bool
 
         {error && <div className="px-4 pb-3"><Notice tone="red">{error}</Notice></div>}
         {manualOpen && <ManualVisualCards work={work} selectedSections={work.sections.filter((section) => selectedSections.includes(section.id))}
-          selectedAssets={selectedAssets} canWrite={canWrite} template={template} ratio={ratio} dnaVersion={selectedDNAVersion} />}
+          selectedAssets={selectedAssets} canWrite={canWrite} template={template} ratio={ratio} dnaVersion={selectedDNAVersion}
+          preview={manualPreview} onPreviewChange={setManualPreview} />}
+        {manualPreview && <CardsBuildPanel preview={manualPreview} work={work} canWrite={canWrite} />}
         {report && <div className="space-y-3 border-t border-mist-100 p-4" data-testid="visual-plan-report">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-[13px] font-semibold text-mist-800">卡片计划</h3>

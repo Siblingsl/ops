@@ -29,6 +29,26 @@ export type RenderedCXVisualCard = {
   overflow: string[]
 }
 
+// CardsBuildOptionsInput 是创建组图构建时采用的冻结预览（AI 计划或手工计划同形）。
+export type CardsBuildOptionsInput = CXVisualCardPreview & {
+  source_hash: string
+  template_version: string
+  visual_plan?: { diagnosis_id: string; input_hash: string; result_revision: number } | null
+}
+
+// cxBuildCardsOptions 把已确认预览映射为创建构建接口的 options.cards 等字段；
+// AI 计划的报告引用原样回传，保证服务端 params_hash 与预览对齐。
+export function cxBuildCardsOptions(preview: CardsBuildOptionsInput) {
+  return {
+    template: preview.template,
+    ratio: preview.ratio,
+    dna_version: preview.dna_version,
+    cards: preview.cards,
+    template_version: preview.template_version,
+    ...(preview.visual_plan ? { visual_plan: preview.visual_plan } : {}),
+  }
+}
+
 const cardDimensions: Record<CXVisualCardPreview['ratio'], { width: 1080; height: number }> = {
   '1:1': { width: 1080, height: 1080 },
   '3:4': { width: 1080, height: 1440 },

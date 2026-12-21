@@ -4,7 +4,7 @@ import { Button, Notice } from '@/components/ui'
 import { ApiError, errorMessage, get, post, rawRequest } from '@/lib/api'
 import type { Work } from '@/lib/types'
 import { dataURLBytes, zipStore } from '@/lib/zip'
-import { renderCXVisualCards, type CXVisualCardPreview } from './cx-visual-cards-render'
+import { renderCXVisualCards, cxBuildCardsOptions, type CXVisualCardPreview } from './cx-visual-cards-render'
 
 // 构建预览比本机预览多出冻结摘要与模板版本；其余字段与渲染器输入一致。
 export type CardsBuildPreview = CXVisualCardPreview & {
@@ -61,9 +61,7 @@ export function CardsBuildPanel({ preview, work, canWrite }: { preview: CardsBui
 
       setStage('正在创建构建')
       // AI 计划预览会带报告引用；必须原样回传，服务端才能算出与预览相同的 params_hash。
-      const options = { template: preview.template, ratio: preview.ratio, dna_version: preview.dna_version,
-        cards: preview.cards, template_version: preview.template_version,
-        ...(preview.visual_plan ? { visual_plan: preview.visual_plan } : {}) }
+      const options = cxBuildCardsOptions(preview)
       const created = await post<{ build_id: string; status: string; source_hash: string; params_hash: string; reused: boolean }>(
         `/works/${work.id}/builds`, {
           basis_revision: work.revision, targets: ['xhs_cards'],

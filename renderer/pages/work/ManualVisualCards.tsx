@@ -124,6 +124,7 @@ function freshCard(sections: Section[]): ManualCard | null {
 
 export function ManualVisualCards({
   work, selectedSections, selectedAssets, canWrite, template, ratio, dnaVersion,
+  preview, onPreviewChange,
 }: {
   work: Work
   selectedSections: Section[]
@@ -132,22 +133,23 @@ export function ManualVisualCards({
   template: 'editorial' | 'swiss'
   ratio: '1:1' | '3:4' | '9:16'
   dnaVersion: number | null
+  preview: ManualPreview | null
+  onPreviewChange: (preview: ManualPreview | null) => void
 }) {
   const [basisRevision, setBasisRevision] = useState(work.revision)
   const [cards, setCards] = useState(() => initialCards(selectedSections, work, selectedAssets))
-  const [preview, setPreview] = useState<ManualPreview | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const stale = basisRevision !== work.revision
   const assetCount = new Set(cards.flatMap((card) => card.asset_ids)).size
   const allConfirmed = cards.length >= 3 && cards.length <= 9 && cards.every((card) => card.confirmed && !cardIssue(card, work, selectedSections))
 
-  useEffect(() => { setPreview(null) }, [template, ratio, dnaVersion])
-  useEffect(() => { if (stale) setPreview(null) }, [stale])
+  useEffect(() => { onPreviewChange(null) }, [template, ratio, dnaVersion])
+  useEffect(() => { if (stale) onPreviewChange(null) }, [stale])
 
   const editCard = (index: number, change: (card: ManualCard) => ManualCard) => {
     setCards((items) => items.map((card, cardIndex) => cardIndex === index ? { ...change(card), confirmed: false } : card))
-    setPreview(null)
+    onPreviewChange(null)
   }
 
   const moveCard = (index: number, offset: -1 | 1) => {
@@ -157,7 +159,7 @@ export function ManualVisualCards({
     const [moved] = next.splice(index, 1)
     next.splice(destination, 0, { ...moved, confirmed: false })
     setCards(next)
-    setPreview(null)
+    onPreviewChange(null)
   }
 
   const addCard = () => {
@@ -165,14 +167,14 @@ export function ManualVisualCards({
     const card = freshCard(selectedSections)
     if (!card) return
     setCards((items) => [...items.slice(0, -1), card, items[items.length - 1]])
-    setPreview(null)
+    onPreviewChange(null)
   }
 
   const previewManual = async () => {
     if (!canWrite || busy || stale || !allConfirmed) return
     setBusy(true)
     setError('')
-    setPreview(null)
+    onPreviewChange(null)
     try {
       const result = await post<ManualPreview>(`/works/${work.id}/cards/preview`, {
         basis_revision: basisRevision,
@@ -184,7 +186,7 @@ export function ManualVisualCards({
       if (result.basis_revision !== basisRevision || result.template !== template || result.ratio !== ratio || result.dna_version !== dnaVersion) {
         throw new Error('作品或组图参数已变化，未显示过期的手工预览。')
       }
-      setPreview(result)
+      onPreviewChange(result)
     } catch (reason) {
       setError(errorMessage(reason))
     } finally {
@@ -195,7 +197,7 @@ export function ManualVisualCards({
   const reset = () => {
     setCards(initialCards(selectedSections, work, selectedAssets))
     setBasisRevision(work.revision)
-    setPreview(null)
+    onPreviewChange(null)
     setError('')
   }
 
@@ -229,7 +231,7 @@ export function ManualVisualCards({
           {card.type !== 'cover' && card.type !== 'end' && <>
             <Button size="sm" variant="ghost" icon={<ArrowUp className="size-3.5" />} aria-label="上移卡片" disabled={!canWrite || busy || index <= 1} onClick={() => moveCard(index, -1)} />
             <Button size="sm" variant="ghost" icon={<ArrowDown className="size-3.5" />} aria-label="下移卡片" disabled={!canWrite || busy || index >= cards.length - 2} onClick={() => moveCard(index, 1)} />
-            <Button size="sm" variant="ghost" icon={<Trash2 className="size-3.5" />} aria-label="删除卡片" disabled={!canWrite || busy || cards.length <= 3} onClick={() => { setCards((items) => items.filter((_, cardIndex) => cardIndex !== index)); setPreview(null) }} />
+            <Button size="sm" variant="ghost" icon={<Trash2 className="size-3.5" />} aria-label="删除卡片" disabled={!canWrite || busy || cards.length <= 3} onClick={() => { setCards((items) => items.filter((_, cardIndex) => cardIndex !== index)); onPreviewChange(null) }} />
           </>}
         </div>
         {card.type !== 'cover' && card.type !== 'end' && <label className="mb-2 block text-[10px] font-medium text-mist-500">卡片类型
