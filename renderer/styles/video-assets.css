@@ -1,0 +1,67 @@
+/* D-01 / UD-01-5：媒体资产面板、分镜编辑器与双封面安全区预览样式。 */
+
+.va-panel {
+  margin-top: 1.5rem;
+}
+
+.va-asset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  background: #fff;
+}
+
+.va-asset__cover {
+  display: flex;
+  justify-content: center;
+}
+
+.va-asset__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.va-asset__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.va-beat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.875rem;
+  background: #fff;
+}
+
+.cover-safe-area {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, #e8eef5, #f6f8fb);
+  border: 1px solid #dbe4ee;
+}
+
+.cover-safe-area__frame {
+  position: absolute;
+  border: 1.5px dashed #4c7df0;
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+.cover-safe-area__occlusion {
+  position: absolute;
+  background: rgba(214, 69, 69, 0.16);
+  border: 1px dashed rgba(214, 69, 69, 0.4);
+  border-radius: 0.375rem;
+  pointer-events: none;
+}
