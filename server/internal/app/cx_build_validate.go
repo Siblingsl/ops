@@ -321,7 +321,9 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 	privacyArtifacts := append(append([]cxBuildArtifact(nil), artifacts...), csvArtifact)
 	privacy, ready := cxScanBuildArtifacts(snapshot, sections, privacyArtifacts)
 	validation["privacy"] = privacy
-	if !ready {
+	// 双条件解除：扫描器自检通过（健康模型）且 cx_formal_downloads 开关开启，才置 built。
+	// 任一不满足都按 scanner_unverified 失败，不写入 built，正式下载保持关闭。
+	if !ready || !cxFormalDownloadsEnabled() || !cxPrivacyScannerHealthOK() {
 		detail := map[string]any{"validation": validation}
 		if err := cxFailBuild(ctx, tx, buildID, "scanner_unverified", detail); err != nil {
 			return err

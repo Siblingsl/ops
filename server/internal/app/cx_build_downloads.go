@@ -50,6 +50,10 @@ func cxBuildDownloadGate(status string, expires *time.Time, manifest json.RawMes
 	if !reportOK || !privacy.ScannerOK || !privacy.PolicyReady {
 		return deny("scanner_unverified")
 	}
+	// 双条件解除：cx_formal_downloads 开关开启且扫描器健康模型通过，才解除 scanner_unverified。
+	if !cxFormalDownloadsEnabled() || !cxPrivacyScannerHealthOK() {
+		return deny("scanner_unverified")
+	}
 	if privacy.Errors > 0 || privacy.Level == "block" {
 		return deny("privacy_block")
 	}
@@ -175,6 +179,9 @@ func (s *Server) ackCXBuildPrivacy(w http.ResponseWriter, r *http.Request) error
 	if !reportOK || !privacy.ScannerOK || !privacy.PolicyReady {
 		return apiErr(http.StatusServiceUnavailable, "scanner_unverified", "隐私扫描器尚未达到确认条件")
 	}
+	if !cxFormalDownloadsEnabled() || !cxPrivacyScannerHealthOK() {
+		return apiErr(http.StatusServiceUnavailable, "scanner_unverified", "隐私扫描器尚未达到确认条件")
+	}
 	if privacy.Errors > 0 || privacy.Level == "block" {
 		return apiErr(http.StatusConflict, "privacy_block", "存在不可确认放行的隐私错误")
 	}
@@ -248,6 +255,12 @@ func (s *Server) downloadCXBuildArtifact(w http.ResponseWriter, r *http.Request)
 	if selected == nil || !cxManifestContainsArtifact(build.Manifest, *selected) {
 		return errNotFound
 	}
+	s.audit(r.Context(), "work_build_download", "work_build", buildID.String(), "ok", map[string]any{
+		"artifact_id":   selected.ID.String(),
+		"artifact_name": selected.Name,
+		"kind":          selected.Kind,
+		"sha256":        selected.SHA256,
+	})
 	return cxWriteBuildDownload(w, selected.Name, selected.MIME, selected.Data)
 }
 
@@ -282,6 +295,11 @@ func (s *Server) downloadCXBuildEvidenceCSV(w http.ResponseWriter, r *http.Reque
 	if err := json.Unmarshal(build.Manifest, &manifest); err != nil || manifest.EvidenceCSV.Name != "evidence.csv" || manifest.EvidenceCSV.MIME != "text/csv; charset=utf-8" || manifest.EvidenceCSV.Bytes != int64(len(data)) || manifest.EvidenceCSV.SHA256 != cxSHA256(data) {
 		return apiErr(http.StatusConflict, "artifact_hash_mismatch", "图片证据 CSV 与不可变构建清单不一致")
 	}
+	s.audit(r.Context(), "work_build_download", "work_build", buildID.String(), "ok", map[string]any{
+		"artifact_name": manifest.EvidenceCSV.Name,
+		"kind":          "csv",
+		"sha256":        manifest.EvidenceCSV.SHA256,
+	})
 	return cxWriteBuildDownload(w, manifest.EvidenceCSV.Name, manifest.EvidenceCSV.MIME, data)
 }
 
@@ -305,6 +323,11 @@ func (s *Server) downloadCXBuildManifest(w http.ResponseWriter, r *http.Request)
 	if err != nil || cxSHA256(data) != valueOrEmpty(build.ManifestSHA) {
 		return apiErr(http.StatusConflict, "manifest_invalid", "构建清单摘要校验失败")
 	}
+	s.audit(r.Context(), "work_build_download", "work_build", buildID.String(), "ok", map[string]any{
+		"artifact_name": "manifest.json",
+		"kind":          "manifest",
+		"sha256":        valueOrEmpty(build.ManifestSHA),
+	})
 	return cxWriteBuildDownload(w, "manifest.json", "application/json; charset=utf-8", data)
 }
 

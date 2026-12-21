@@ -377,6 +377,8 @@ func agentClassifiedRouteList() map[string]string {
 		"GET /api/v1/builds/{id}/manifest.json",
 		"GET /api/v1/builds/{id}/evidence.csv",
 		"POST /api/v1/builds/{id}/privacy-ack",
+		// B-02：隐私扫描器健康模型只读自检，只由工作区页面/诊断调用，不进入智能体工具目录。
+		"GET /api/v1/cx/privacy-scanner/health",
 		"GET /api/v1/agent/bootstrap",
 		"GET /api/v1/agent/conversations",
 		"POST /api/v1/agent/conversations",

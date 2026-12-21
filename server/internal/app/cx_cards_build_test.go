@@ -134,6 +134,7 @@ func cxTestCompleteCardsBuild(t *testing.T, buildID, artifactID, artifactName st
 }
 
 func TestCX09CardsBuildUsesPreviewHashesAndValidatesZIP(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).xhs
 	work := env.draftedWork(t, account, "组图构建输入验收")
 	preview := cxTestPreviewCards(t, work, cxTestManualCards(work), nil)

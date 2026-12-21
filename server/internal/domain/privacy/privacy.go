@@ -63,6 +63,14 @@ var rules = []Rule{
 	{ID: "internal_hostname", Severity: "warn", Pattern: internalHost},
 }
 
+// ActiveRules 返回当前活跃规则的只读快照（拷贝）。应用层健康模型用它核对每条
+// 活跃 ERROR/WARN 规则是否具备阳性/阴性 canary 覆盖；本函数不修改任何规则。
+func ActiveRules() []Rule {
+	out := make([]Rule, len(rules))
+	copy(out, rules)
+	return out
+}
+
 // Finding is one masked privacy finding.
 type Finding struct {
 	ID            string `json:"id"`

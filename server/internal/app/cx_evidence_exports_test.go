@@ -70,6 +70,7 @@ func cxEvidenceSeedWork(t *testing.T, title string) (Work, []uuid.UUID) {
 }
 
 func TestCX03EvidenceCSVEndToEndAndManifestBinding(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	work, expectedOrder := cxEvidenceSeedWork(t, "证据表端到端")
 	_, build := cxBuildCreateForTest(t, work.ID.String(), work.Revision, []string{"wechat_html"})
 
@@ -368,6 +369,7 @@ func cxEvidenceMatrixHTML(sections []Section, refs [][]uuid.UUID, externalURL st
 // 封面/logo 不混入正文计数；替换为另一张同数量图仍失败（顺序校验非仅数量）；
 // 外链构建阻断；正文数量不符给出顺序定位。
 func TestCX03EvidenceMatrixCoverSwapExternalAndCountMismatch(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	work, assets := cxEvidenceMatrixSeed(t, "证据矩阵封面与外链")
 	var current Work
 	env.mustJSON(t, "GET", "/api/v1/works/"+work.ID.String(), nil, &current)

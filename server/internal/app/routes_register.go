@@ -52,6 +52,7 @@ func (s *Server) registerDesktopRoutes(r chi.Router) {
 }
 
 func (s *Server) registerCXRoutes(r chi.Router) {
+	r.Get("/cx/privacy-scanner/health", s.h(s.getCXPrivacyScannerHealth))
 	r.Post("/works/{id}/builds", s.h(s.createCXBuild))
 	r.Get("/works/{id}/builds", s.h(s.listCXBuilds))
 	r.Get("/builds/{id}", s.h(s.getCXBuild))

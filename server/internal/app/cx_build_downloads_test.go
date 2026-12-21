@@ -13,6 +13,8 @@ import (
 )
 
 func TestCXBuildDownloadGateBindsCurrentUserReportAndEveryWarning(t *testing.T) {
+	// 双条件门禁：开放路径测试需要 cx_formal_downloads 开启（健康模型基线通过）。
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	manifest := map[string]any{"schema": "ops.build-manifest/v1"}
 	manifestBytes, err := json.Marshal(manifest)
 	if err != nil {
@@ -84,6 +86,7 @@ func TestCXBuildOutputSelectionExcludesIntermediateHTML(t *testing.T) {
 }
 
 func TestCXBuildManifestDownloadUsesCanonicalBytesAndSharedGate(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	var work Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+account.ID.String()+"/works", map[string]string{"title": "清单下载"}, &work)
@@ -122,6 +125,7 @@ func TestCXBuildManifestDownloadUsesCanonicalBytesAndSharedGate(t *testing.T) {
 
 // CF-CX-04：漏确认 / 错 report_hash 必须拒绝；逐项齐全后才放行下载（不得批量一键绕过）。
 func TestCXBuildPrivacyAckRejectsIncompleteAndStaleReport(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	var work Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+account.ID.String()+"/works", map[string]string{"title": "隐私回执负例"}, &work)
@@ -192,5 +196,85 @@ func TestCXBuildPrivacyAckRejectsIncompleteAndStaleReport(t *testing.T) {
 	})
 	if status != 200 || !bytes.Contains(body, []byte(`"reused":true`)) {
 		t.Fatalf("repeat ack should reuse: status=%d body=%s", status, body)
+	}
+}
+
+func cxGateManifestFixture(t *testing.T) ([]byte, string) {
+	t.Helper()
+	manifest := map[string]any{"schema": "ops.build-manifest/v1"}
+	manifestBytes, err := json.Marshal(manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifestValue, err := cxcanonicaljson.Parse(manifestBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifestHash, err := cxcanonicaljson.Hash(manifestValue)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return manifestBytes, manifestHash
+}
+
+// 双条件对照：flag 关，即使报告 ScannerOK/PolicyReady 且健康模型基线通过，正式下载仍保持关闭。
+func TestCXBuildDownloadGateFormalFlagOffDeniesScannerUnverified(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "0")
+	manifestBytes, sha := cxGateManifestFixture(t)
+	validation, err := json.Marshal(map[string]any{"privacy": cxPrivacyReport{
+		ReportHash: "r", ScannerOK: true, PolicyReady: true, Level: "clear", Findings: []cxPrivacyFinding{},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expires := time.Now().Add(time.Hour)
+	gate := cxBuildDownloadGate("built", &expires, manifestBytes, &sha, validation, []byte("[]"), uuid.New(), "editor", time.Now())
+	if gateAllowed(gate) || gate["reason"] != "scanner_unverified" {
+		t.Fatalf("flag off must deny with scanner_unverified: %#v", gate)
+	}
+}
+
+// 双条件开放：flag 开 + 健康模型通过，纯净报告放行。
+func TestCXBuildDownloadGateFormalFlagOnHealthyAllowsClear(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
+	manifestBytes, sha := cxGateManifestFixture(t)
+	validation, err := json.Marshal(map[string]any{"privacy": cxPrivacyReport{
+		ReportHash: "r", ScannerOK: true, PolicyReady: true, Level: "clear", Errors: 0, Warnings: 0, Findings: []cxPrivacyFinding{},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expires := time.Now().Add(time.Hour)
+	gate := cxBuildDownloadGate("built", &expires, manifestBytes, &sha, validation, []byte("[]"), uuid.New(), "editor", time.Now())
+	if !gateAllowed(gate) || gate["reason"] != "clear" {
+		t.Fatalf("flag on + healthy must allow: %#v", gate)
+	}
+}
+
+// 健康失败不放行：flag 虽开，扫描器健康模型失败时仍 scanner_unverified。
+func TestCXBuildDownloadGateHealthFailureDeniesScannerUnverified(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
+	cxPrivacyHealthState.mu.Lock()
+	cxPrivacyHealthState.key = cxPrivacyScannerVersion + "/" + cxPrivacyCanaryVersion
+	cxPrivacyHealthState.report = cxPrivacyHealthReport{ScannerOK: false, PolicyReady: true, Healthy: false, Failures: []string{"canary_miss:email_candidate"}, CheckedAt: time.Now().UTC()}
+	cxPrivacyHealthState.mu.Unlock()
+	defer func() {
+		cxPrivacyHealthState.mu.Lock()
+		cxPrivacyHealthState.key = ""
+		cxPrivacyHealthState.mu.Unlock()
+		cxPrivacyScannerHealth()
+	}()
+
+	manifestBytes, sha := cxGateManifestFixture(t)
+	validation, err := json.Marshal(map[string]any{"privacy": cxPrivacyReport{
+		ReportHash: "r", ScannerOK: true, PolicyReady: true, Level: "clear", Findings: []cxPrivacyFinding{},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expires := time.Now().Add(time.Hour)
+	gate := cxBuildDownloadGate("built", &expires, manifestBytes, &sha, validation, []byte("[]"), uuid.New(), "editor", time.Now())
+	if gateAllowed(gate) || gate["reason"] != "scanner_unverified" {
+		t.Fatalf("health failure must deny with scanner_unverified: %#v", gate)
 	}
 }

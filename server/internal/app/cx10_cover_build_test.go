@@ -55,6 +55,7 @@ func cxTestCoverWork(t *testing.T, account Account, title string) Work {
 }
 
 func TestCX10CoverBuildPresetsPixelsAndPrivacyGate(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	work := cxTestCoverWork(t, account, "封面比例矩阵验收")
 	created := cxTestCreateCoverBuild(t, work, []string{"wechat_235", "wechat_square"})
@@ -149,6 +150,7 @@ func TestCX10CoverBuildPresetsPixelsAndPrivacyGate(t *testing.T) {
 }
 
 func TestCX10CoverBuildRejectsInvalidPresetsAndMissingCover(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	work := env.draftedWork(t, account, "封面构建拒绝验收")
 	create := func(presets []string, options map[string]any, contract string) (int, []byte) {

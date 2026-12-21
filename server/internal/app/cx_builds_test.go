@@ -332,6 +332,7 @@ func TestCX02BuildArtifactUploadIsPrivateIdempotentAndConflictFailsBuild(t *test
 }
 
 func TestCX03CompleteChecksFrozenDOMAndBuildsCleanArtifacts(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	var work Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+account.ID.String()+"/works", map[string]string{"title": "服务端完整性校验"}, &work)
@@ -784,6 +785,7 @@ func TestDEEP01BuildReuseForceReusedFromAndWorkspaceScope(t *testing.T) {
 // CF-CX-02：complete 正式路径——错 source/params hash、产物集合不匹配须整次失败且全禁下载；
 // 成功路径须 built + canonical manifest + downloadable + download_gate clear。
 func TestCX02CompleteInputMismatchKeepsDownloadsClosedAndSuccessOpensGate(t *testing.T) {
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	account := env.accounts(t).wechat
 	var work Work
 	env.mustJSON(t, "POST", "/api/v1/accounts/"+account.ID.String()+"/works", map[string]string{"title": "CF-CX-02 complete 闸门"}, &work)
