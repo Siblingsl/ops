@@ -8,6 +8,36 @@
   },
   "entries": [
     {
+      "file": "desktop/src/platforms/channels.ts",
+      "category": "deferred",
+      "reason": "C-05 微信视频号受控采集只读解析骨架（planned 平台），待平台注册表通用化迁移"
+    },
+    {
+      "file": "desktop/src/publish/bilibili.ts",
+      "category": "compat",
+      "reason": "C-06 Bilibili 桌面发布适配器（只存草稿/人工确认，真实账号 RC-MP-04 待验；随 C-07 适配收口）"
+    },
+    {
+      "file": "desktop/src/publish/channels.ts",
+      "category": "compat",
+      "reason": "C-05 微信视频号桌面发布适配器（只存草稿，拒绝 submit；随平台适配收口）"
+    },
+    {
+      "file": "server/internal/app/conversion_matrix.go",
+      "category": "deferred",
+      "reason": "B-14 多形态转换矩阵（D-242 正向逐篇，平台 ID 字面量），待平台/形态注册表通用化"
+    },
+    {
+      "file": "server/internal/app/wechat_channels.go",
+      "category": "deferred",
+      "reason": "C-05 视频号服务端校验与 direct_submit_not_supported 兜底（planned 平台未进注册表时按平台 ID 拒绝）"
+    },
+    {
+      "file": "server/internal/app/ecosystem_link.go",
+      "category": "deferred",
+      "reason": "C-05 公众号↔视频号生态绑定 API（平台 ID 用于绑定类型校验），待平台注册表通用化"
+    },
+    {
       "file": "renderer/pages/layout-templates/LayoutTemplatesPage.tsx",
       "category": "deferred",
       "reason": "B-12/D-235 排版模板目标平台枚举与标签映射；接线阶段随平台注册表通用化"

@@ -55,6 +55,10 @@ var metricReadAllowlist = map[string]string{
 	// percentile_cont(0.5) 聚合；metric_node_public 是按作品的逐条读取，账号级聚合无法表达。
 	"cx_topic_score_http.go": "I4 六维评分 demand 维需账号级 30 天评论中位数聚合（percentile_cont）；metric_node_public 为按作品逐条读取，无法表达账号级聚合。",
 	"video_review.go": "D-02 复盘分桶是账号+形态级跨作品聚合（完播率/平均观看时长/互动量/观看总时长的 avg 与 sum）；metric_node_public 为单作品逐条返回，无法表达跨作品分桶聚合。",
+	// D-05（D-247）：同题复盘跨 source_work_id 家族/同 topic 多篇作品聚合，并需 00150 视频留存三列
+	// （completion_rate_bp/avg_view_duration_sec/watch_time_sec）；metric_node_d7_public_all 目前不含这三列，
+	// 且 work_metric_d7 视图已含 approved 过滤、来源排序与单位字段，故按既有跨作品聚合消费点先登记。
+	"video_topic_review.go": "D-05 同题横向复盘为家族/同 topic 跨作品聚合且需 00150 视频留存三列（completion_rate_bp/avg_view_duration_sec/watch_time_sec）；metric_node_d7_public_all 未暴露这三列，metric_node_public 为单作品逐条返回。",
 }
 
 // TestMetricReadsStayInsideStorageLayer 检查指标底层表只被存储/投影层与已登记旧消费点直查。

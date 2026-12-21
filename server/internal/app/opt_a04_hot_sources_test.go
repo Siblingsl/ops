@@ -45,7 +45,8 @@ func TestOPTA04HotSourcesExposePresets(t *testing.T) {
 		Selected []string             `json:"selected"`
 	}
 	env.mustJSON(t, "GET", "/api/v1/hot-sources", nil, &view)
-	if len(view.Presets) != 5 {
+	// A-01 公开预设扩充后为 14 个（原 OPT-A04 为 5 个）；仍保持只读不落库。
+	if len(view.Presets) != 14 {
 		t.Fatalf("presets = %d", len(view.Presets))
 	}
 	for _, p := range view.Presets {
