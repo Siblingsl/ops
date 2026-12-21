@@ -1,6 +1,5 @@
 // E-06 / UE-06-1（docs/46 E-06）：客户端连接状态、本地缓存占用与二次确认清理、诊断导出入口。
 // 只经 @/lib/platform-bridge 既有固定意图；桥或方法缺失时如实降级，不伪造在线、健康或延迟。
-// 延迟测量当前客户端尚未提供对应 IPC：缺口列入 UINT-W2 接线请求，前端按不可用如实展示。
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Button, Card, CardHeader, cn, Notice } from '@/components/ui'
@@ -20,12 +19,18 @@ const channelLabels = { disconnected: '未连接', connecting: '连接中', read
 
 type Reachability = keyof typeof reachabilityLabels
 
-type CacheStats = { cacheBytes: number | null; cookiesCount: number | null }
+type CacheStats = { cacheBytes: number | null; fileCount: number | null }
 
-// 延迟通道是预留接线点：现有桥类型未声明 getServerLatency，此处只做可选探测，
+// 固定意图是可选探测点：旧宿主可能整桥存在但缺少下面三个方法，按方法判断而不是按桥判断。
 // 缺失时走降级文案，不向主进程猜测任何通道名。
 type ServerLatencyResult = { ok: boolean; latencyMs?: number; message?: string }
-type BridgeWithOptionalLatency = { getServerLatency?: () => Promise<ServerLatencyResult> }
+type LocalCacheStatsResult = { ok: boolean; cacheBytes?: number; fileCount?: number; message?: string }
+type LocalCacheClearResult = { ok: boolean; cacheBytes?: number; fileCount?: number; message?: string }
+type BridgeWithOptionalStatus = {
+  getServerLatency?: () => Promise<ServerLatencyResult>
+  getLocalCacheStats?: () => Promise<LocalCacheStatsResult>
+  clearLocalCache?: () => Promise<LocalCacheClearResult>
+}
 
 function formatBytes(n: number | null): string {
   if (n === null) return '未知'
@@ -78,11 +83,25 @@ export default function ClientStatusCard() {
   }, [])
 
   const refreshCache = useCallback(async () => {
+    const bridge = getDesktopBridge() as BridgeWithOptionalStatus | null
+    // 优先走客户端自有缓存目录的固定 IPC；旧宿主缺方法时回退既有内置浏览统计。
+    if (bridge?.getLocalCacheStats) {
+      try {
+        const result = await bridge.getLocalCacheStats()
+        if (result.ok && typeof result.cacheBytes === 'number') {
+          setCache({ cacheBytes: result.cacheBytes, fileCount: typeof result.fileCount === 'number' ? result.fileCount : null })
+        }
+        return
+      } catch {
+        // 固定通道不可用：落到内置浏览统计，占用保持未知，不冒充 0。
+      }
+    }
     if (!hasDesktopBridgeMethod('invokeInBrowse')) return
     try {
       const result = await invokeDesktopInBrowse('inbrowse:data-stats')
       if (result.ok && result.data && typeof result.data === 'object') {
-        setCache(result.data as CacheStats)
+        const legacy = result.data as { cacheBytes: number | null; cookiesCount?: number | null }
+        setCache({ cacheBytes: legacy.cacheBytes, fileCount: null })
       }
     } catch {
       // 旧宿主或分区不可用：占用保持未知，不冒充 0。
@@ -93,7 +112,7 @@ export default function ClientStatusCard() {
     const unsubscribe = subscribeDesktopClientHealth(setHealth)
     void refreshDiagnostics()
     void refreshCache()
-    const bridge = getDesktopBridge() as BridgeWithOptionalLatency | null
+    const bridge = getDesktopBridge() as BridgeWithOptionalStatus | null
     if (!bridge?.getServerLatency) {
       setLatencyMs(null)
       return unsubscribe
@@ -115,19 +134,31 @@ export default function ClientStatusCard() {
     : '读取中…'
 
   const clearCache = async () => {
-    if (!hasDesktopBridgeMethod('invokeInBrowse')) {
-      toast.info('当前环境不支持清理浏览缓存')
-      return
-    }
+    const bridge = getDesktopBridge() as BridgeWithOptionalStatus | null
     const confirmed = await confirm({
-      title: '清理浏览缓存？',
-      desc: '只会清理内置浏览页签的 HTTP 缓存，不影响登录状态。',
+      title: '清理本机缓存？',
+      desc: '只会清理客户端自有缓存目录，不影响登录状态与内置浏览页签。',
       confirmText: '清理缓存',
       danger: true,
     })
     if (!confirmed) return
     setCacheBusy(true)
     try {
+      // 优先走固定目录清理 IPC；旧宿主缺方法时回退既有内置浏览缓存清理。
+      if (bridge?.clearLocalCache) {
+        const result = await bridge.clearLocalCache()
+        if (!result.ok) {
+          toast.error(result.message)
+          return
+        }
+        toast.success('已清理本机缓存', { duration: 1600 })
+        await refreshCache()
+        return
+      }
+      if (!hasDesktopBridgeMethod('invokeInBrowse')) {
+        toast.info('当前环境不支持清理本机缓存')
+        return
+      }
       const result = await invokeDesktopInBrowse('inbrowse:clear-data', 'cache')
       if (!result.ok) {
         toast.error(result.message)
@@ -183,7 +214,7 @@ export default function ClientStatusCard() {
         <Row title="当前模式" desc={channelText}>
           <span className="text-sm">{modeText}</span>
         </Row>
-        <Row title="本地缓存" desc={`内置浏览页签缓存，当前 ${cache ? formatBytes(cache.cacheBytes) : '读取中'}。清理不影响登录状态。`}>
+        <Row title="本地缓存" desc={`客户端自有缓存，当前 ${cache ? `${formatBytes(cache.cacheBytes)}${cache.fileCount != null ? ` · ${cache.fileCount} 个文件` : ''}` : '读取中'}。清理不影响登录状态。`}>
           <Button size="sm" variant="secondary" disabled={cacheBusy} onClick={() => void clearCache()}
             data-testid="client-status-clear-cache-btn">清理缓存</Button>
         </Row>

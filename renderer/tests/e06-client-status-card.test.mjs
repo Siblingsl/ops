@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url'
 //    不自行 fetch 或 window.open；
 // 2) 能力缺失时如实降级（延迟未测量、缓存未知、诊断错误态），不伪造在线/健康/占用；
 // 3) 缓存清理必须先二次确认；导出取消静默返回；错误态如实提示；
-// 4) Preferences 桌面分支挂载该卡片，既有诊断行不被删改。
+// 4) 优先走固定 IPC（getServerLatency / getLocalCacheStats / clearLocalCache），
+//    旧宿主缺方法时回退既有内置浏览通道；Preferences 桌面分支挂载该卡片，既有诊断行不被删改。
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const rendererRoot = path.resolve(here, '..')
@@ -43,33 +44,39 @@ test('E-06 卡片：只走平台桥，testid 完整，不直连原生桥', () =>
   assert.match(source, /const reachabilityLabels = \{ online: '已连接', offline: '离线', unknown: '状态未知', error: '连接异常' \} as const/)
   assert.match(source, /const reachability: Reachability = health\?\.presence\.status \?\? diagnostics\?\.connectionState \?\? 'unknown'/)
 
-  // 延迟通道尚未接线：缺失时显示降级文案，不伪造毫秒数。
+  // 延迟通道：固定意图可选探测，缺失时显示降级文案，不伪造毫秒数。
   assert.match(source, /当前客户端未提供延迟测量，升级客户端后显示。/)
   assert.match(source, /latencyMs === null \? '未测量' : `\$\{latencyMs\} ms`/)
+  assert.match(source, /getServerLatency\?/)
 })
 
-test('E-06 缓存清理：先二次确认，失败如实提示，不冒充已清理', () => {
+test('E-06 缓存：优先固定 IPC，先二次确认，失败如实提示，不冒充已清理', () => {
   const source = read('pages/settings/ClientStatusCard.tsx')
 
-  // 清理入口走既有内置浏览通道；确认框在调用之前出现。
-  const clearIndex = source.indexOf('const clearCache = async () => {')
-  const confirmIndex = source.indexOf('await confirm({')
-  const invokeIndex = source.indexOf("invokeDesktopInBrowse('inbrowse:clear-data', 'cache')")
-  assert.ok(clearIndex >= 0 && confirmIndex > clearIndex && invokeIndex > confirmIndex, '确认必须在清理调用之前')
+  // 固定意图：统计与清理都经桥侧可选方法；旧宿主回退既有内置浏览通道。
+  assert.match(source, /getLocalCacheStats\?/)
+  assert.match(source, /clearLocalCache\?/)
+  assert.match(source, /invokeDesktopInBrowse\('inbrowse:data-stats'\)/)
+  assert.match(source, /invokeDesktopInBrowse\('inbrowse:clear-data', 'cache'\)/)
 
-  assert.match(source, /title: '清理浏览缓存？'/)
-  assert.match(source, /desc: '只会清理内置浏览页签的 HTTP 缓存，不影响登录状态。'/)
+  // 确认框在清理调用之前出现。
+  const confirmIndex = source.indexOf('await confirm({')
+  const clearIndex = source.indexOf('const clearCache = async () => {')
+  assert.ok(clearIndex >= 0 && confirmIndex > clearIndex, '确认必须在清理调用之前')
+
+  assert.match(source, /title: '清理本机缓存？'/)
+  assert.match(source, /desc: '只会清理客户端自有缓存目录，不影响登录状态与内置浏览页签。'/)
   assert.match(source, /confirmText: '清理缓存'/)
   assert.match(source, /danger: true/)
 
   // 取消不执行；失败 toast 如实带回主进程消息；成功后刷新占用。
   assert.match(source, /if \(!confirmed\) return/)
   assert.match(source, /if \(!result\.ok\) \{\s*toast\.error\(result\.message\)/)
-  assert.match(source, /toast\.success\('已清理浏览缓存'/)
+  assert.match(source, /toast\.success\('已清理本机缓存'/)
   assert.match(source, /await refreshCache\(\)/)
 
   // 占用读不到保持未知，不显示成 0。
-  assert.match(source, /if \(result\.ok && result\.data && typeof result\.data === 'object'\)/)
+  assert.match(source, /typeof result\.cacheBytes === 'number'/)
 })
 
 test('E-06 诊断导出：取消静默，错误态可见，刷新带防重入', () => {

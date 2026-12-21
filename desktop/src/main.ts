@@ -35,6 +35,8 @@ import { registerDesktopUpdateIpcHandlers, DESKTOP_UI_UPDATE_STATUS_CHANNEL } fr
 import { createDesktopUpdateChecker, type DesktopUpdateChecker } from './update-check';
 // POLISH-02（docs/43 §4 第 3.2 条）：本机连接/运行/版本诊断——只读 16 键摘要与脱敏导出。
 import { registerClientDiagnosticsIpcHandlers } from './ipc/client-diagnostics';
+// E-06 / UE-06-1（docs/46 E-06）：客户端状态卡三通道——服务端延迟实测、本机缓存占用统计与固定目录清理。
+import { registerClientStatusIpcHandlers } from './ipc/client-status';
 import { registerInBrowseIpcHandlers } from './ipc/inbrowse';
 import { registerConversationShareIpcHandlers } from './ipc/conversation-share';
 import { registerMediaLocalVideoIpcHandlers } from './ipc/media-local-video';
@@ -949,6 +951,15 @@ function registerIpcHandlers(): void {
       await fs.writeFile(filePath, content, { encoding: 'utf8' });
       return { canceled: false };
     },
+  });
+  // E-06 / UE-06-1：延迟实测 / 本机缓存统计 / 固定目录清理。缓存目录固定在 userData 下，
+  // 主进程拒绝任意路径入参；二次确认由前端负责。
+  registerClientStatusIpcHandlers({
+    ipcHandle,
+    businessWindow: () => businessWindow,
+    isBusinessUrl,
+    getApiOrigin: () => apiOrigin,
+    clientCacheDir: () => path.join(app.getPath('userData'), 'client-cache'),
   });
   // DT-08 片 10：settings:* 28 通道 + local-state 事件拆至 ipc/settings.ts（确认弹窗
   // 文案与防线校验逐字节搬移；跨域依赖经 SettingsIpcDeps 注入）。

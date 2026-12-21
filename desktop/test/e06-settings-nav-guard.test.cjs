@@ -18,9 +18,12 @@ const settingsScript = fs.readFileSync(path.join(settingsDir, 'settings.js'), 'u
 
 // S05 必须保留的原生能力控件（id 列表）。任一缺失即视为误删原生入口。
 const RETAINED_NATIVE_CONTROLS = [
-  // 平台专用登录窗口（D-131/S05）
+  // 平台专用登录窗口（D-131/S05；d131 驱动的对话框与步骤控件逐项锁定）
   'platform-login-dialog', 'platform-login-start', 'platform-login-status',
-  'login-flow-primary', 'login-flow-cancel', 'login-flow-heading',
+  'login-flow-primary', 'login-flow-secondary', 'login-flow-cancel', 'login-flow-heading',
+  'login-flow-browser', 'login-flow-identity', 'login-flow-result', 'login-flow-message',
+  'login-flow-account-name', 'login-flow-display-name', 'login-flow-external-key',
+  'login-flow-target', 'login-flow-deadline',
   // 账号与设备 / 重新认证
   'account', 'reauth-state', 'storage-state', 'device-state', 'channel-state',
   'clear-account-data', 'password', 'reauth', 'device-list', 'device-status',
@@ -79,4 +82,29 @@ test('E-06 原生六标签页与面板一一对应，平台登录/设备入口�
   for (const id of ['device-list', 'reauth', 'platform-orphan-check', 'detect-platform-browser']) {
     assert.match(accountPanel, new RegExp(`id="${id}"`), `账号与设备面板缺少：${id}`);
   }
+});
+
+const srcDir = path.join(__dirname, '..', 'src');
+const mainSource = fs.readFileSync(path.join(srcDir, 'main.ts'), 'utf8');
+const preloadSource = fs.readFileSync(path.join(srcDir, 'business-ui-preload.ts'), 'utf8');
+const clientStatusSource = fs.readFileSync(path.join(srcDir, 'ipc', 'client-status.ts'), 'utf8');
+
+test('E-06 三通道：主进程注册、preload 白名单暴露固定意图，清理不接受任意路径', () => {
+  const channels = [
+    'desktop-ui:server-latency',
+    'desktop-ui:local-cache-stats',
+    'desktop-ui:local-cache-clear',
+  ];
+  for (const channel of channels) {
+    assert.match(clientStatusSource, new RegExp(channel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `client-status.ts 缺少通道 ${channel}`);
+    assert.match(preloadSource, new RegExp(channel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `preload 缺少通道 ${channel}`);
+  }
+  // main.ts 注册三通道 handler；preload 只暴露三个固定方法。
+  assert.match(mainSource, /registerClientStatusIpcHandlers\(/);
+  for (const method of ['getServerLatency', 'getLocalCacheStats', 'clearLocalCache']) {
+    assert.match(preloadSource, new RegExp(`async ${method}\\(`), `preload 缺少固定意图 ${method}`);
+  }
+  // 清理通道只吃固定目录：handler 签名不接收路径入参，不按渲染器入参拼接目录。
+  assert.match(clientStatusSource, /DESKTOP_UI_LOCAL_CACHE_CLEAR_CHANNEL, async \(event\)/);
+  assert.doesNotMatch(clientStatusSource, /clientCacheDir\([^)]*\)\s*\+/);
 });

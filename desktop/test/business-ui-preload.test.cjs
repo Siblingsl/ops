@@ -39,6 +39,7 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
     'actComputerUIA',
     'captureLongImage',
     'checkUpdate',
+    'clearLocalCache',
     'confirmBrowserPairing',
     'deviceGetLicense',
     'deviceGetSettings',
@@ -58,7 +59,9 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
     'focusBrowserTab',
     'getBrowserPairingState',
     'getClientDiagnostics',
+    'getLocalCacheStats',
     'getMcpOAuthStatus',
+    'getServerLatency',
     'getUpdateStatus',
     'invalidateComputerUIA',
     'invokeComputerUIA',
@@ -91,12 +94,12 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
   // DEV-AI27-A3：MCP 验证与 OAuth 生命周期为独立固定意图（握手/授权在本机，秘密不进 IPC）。
   // DT-04（W17c）：UIA 读/调用同口径独立固定意图（C09 白名单逐控件校验）。
   assert.deepEqual(Object.keys(exposed.opsDesktopUI).filter((key) => !key.startsWith('on')).sort(),
-    ['actComputerUIA', 'captureLongImage', 'checkUpdate', 'confirmBrowserPairing',
+    ['actComputerUIA', 'captureLongImage', 'checkUpdate', 'clearLocalCache', 'confirmBrowserPairing',
      'deviceGetLicense', 'deviceGetSettings', 'deviceList', 'deviceLocalAudit', 'deviceOnSessionEvent', 'devicePickRuntimeExe',
      'deviceReleaseSession', 'deviceRuntimeStatus', 'deviceSaveScreenshot', 'deviceSendInput', 'deviceSessionState', 'deviceSetSettings',
      'deviceStartSession', 'deviceStopSession',
      'exportClientDiagnostics', 'focusBrowserTab', 'getBrowserPairingState',
-     'getClientDiagnostics', 'getMcpOAuthStatus', 'getUpdateStatus', 'invalidateComputerUIA', 'invokeComputerUIA', 'invokeInBrowse',
+     'getClientDiagnostics', 'getLocalCacheStats', 'getMcpOAuthStatus', 'getServerLatency', 'getUpdateStatus', 'invalidateComputerUIA', 'invokeComputerUIA', 'invokeInBrowse',
      'listBrowserTabs', 'listComputerWindows', 'observeComputerUIA', 'openPlatformLogin', 'openUpdateDownload', 'openXhsManualImageFolder',
      'readComputerUIA', 'revokeMcpOAuth', 'setLocalSettingsPanel', 'startMcpOAuth', 'validateMcpConnection']);
   const buildId = '00000008-1111-4111-8111-111111111111';
@@ -1280,6 +1283,58 @@ test('POLISH-02: 诊断两通道 invoke 抛错压成 desktop_diagnostics_unavail
   });
   assert.deepEqual(await exposed.opsDesktopUI.exportClientDiagnostics(), {
     ok: false, code: 'desktop_diagnostics_unavailable', message: '本机诊断信息导出暂不可用，请重试。',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// E-06 / UE-06-1（docs/46 E-06）：客户端状态卡三固定通道——延迟实测、缓存统计、固定目录清理。
+// 均为无参固定意图，不走通用透传；非法结果整份拒绝，invoke 抛错压成 unavailable。
+// ---------------------------------------------------------------------------
+
+function loadStatusPreload(respond) {
+  const exposed = {};
+  const invokes = [];
+  const ipcRenderer = {
+    on() {},
+    removeListener() {},
+    invoke(channel, payload) {
+      invokes.push({ channel, payload });
+      return Promise.resolve(respond(channel));
+    },
+  };
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposed[n] = v; } }, ipcRenderer });
+  return { exposed, invokes };
+}
+
+test('E-06: 延迟 / 缓存统计 / 缓存清理走固定通道，合法透传且无参', async () => {
+  const { exposed, invokes } = loadStatusPreload((channel) => {
+    if (channel === 'desktop-ui:server-latency') return { ok: true, latencyMs: 42 };
+    if (channel === 'desktop-ui:local-cache-stats') return { ok: true, cacheBytes: 2048, fileCount: 3 };
+    return { ok: true, cacheBytes: 0, fileCount: 0 };
+  });
+  assert.deepEqual(await exposed.opsDesktopUI.getServerLatency(), { ok: true, latencyMs: 42 });
+  assert.deepEqual(await exposed.opsDesktopUI.getLocalCacheStats(), { ok: true, cacheBytes: 2048, fileCount: 3 });
+  assert.deepEqual(await exposed.opsDesktopUI.clearLocalCache(), { ok: true, cacheBytes: 0, fileCount: 0 });
+  for (const channel of ['desktop-ui:server-latency', 'desktop-ui:local-cache-stats', 'desktop-ui:local-cache-clear']) {
+    assert.ok(invokes.some((item) => item.channel === channel && item.payload === undefined), `缺少固定通道 ${channel}`);
+  }
+});
+
+test('E-06: 延迟 / 缓存非法结果整份拒绝，invoke 抛错压成 unavailable', async () => {
+  const invalidLatency = loadStatusPreload(() => ({ ok: true, latencyMs: -1 }));
+  assert.deepEqual(await invalidLatency.exposed.opsDesktopUI.getServerLatency(), {
+    ok: false, code: 'desktop_latency_invalid', message: 'Electron 返回的延迟结果无效。',
+  });
+  const invalidCache = loadStatusPreload(() => ({ ok: true, cacheBytes: 'big', fileCount: 2 }));
+  assert.deepEqual(await invalidCache.exposed.opsDesktopUI.getLocalCacheStats(), {
+    ok: false, code: 'desktop_cache_invalid', message: 'Electron 返回的缓存占用结果无效。',
+  });
+  const thrower = loadStatusPreload(() => { throw new Error('No handler registered for desktop-ui:local-cache-stats'); });
+  assert.deepEqual(await thrower.exposed.opsDesktopUI.getLocalCacheStats(), {
+    ok: false, code: 'desktop_cache_unavailable', message: '本机缓存占用暂不可用，请重试。',
+  });
+  assert.deepEqual(await thrower.exposed.opsDesktopUI.clearLocalCache(), {
+    ok: false, code: 'desktop_cache_unavailable', message: '本机缓存清理暂不可用，请重试。',
   });
 });
 

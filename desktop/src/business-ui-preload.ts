@@ -22,6 +22,10 @@ const DESKTOP_UI_OPEN_UPDATE_DOWNLOAD_CHANNEL = 'desktop-ui:open-update-download
 // POLISH-02（docs/43 §4 第 3.2 条）：本机连接/运行/版本诊断——只读摘要 + 脱敏导出（均无参）。
 const DESKTOP_UI_GET_CLIENT_DIAGNOSTICS_CHANNEL = 'desktop-ui:get-client-diagnostics';
 const DESKTOP_UI_EXPORT_CLIENT_DIAGNOSTICS_CHANNEL = 'desktop-ui:export-client-diagnostics';
+// E-06 / UE-06-1（docs/46 E-06）：客户端状态卡——服务端延迟实测、本机缓存统计与固定目录清理（均无参）。
+const DESKTOP_UI_SERVER_LATENCY_CHANNEL = 'desktop-ui:server-latency';
+const DESKTOP_UI_LOCAL_CACHE_STATS_CHANNEL = 'desktop-ui:local-cache-stats';
+const DESKTOP_UI_LOCAL_CACHE_CLEAR_CHANNEL = 'desktop-ui:local-cache-clear';
 // DEV-DC02-R0 / DEV-DC04-D6（docs/45 §7.8）：手机设备连接器固定意图白名单通道。
 // 只暴露契约方法，禁止通用透传；通道名与主进程 ipc/device.ts 逐字对齐。
 const DEVICE_GET_SETTINGS_CHANNEL = 'device:get-settings';
@@ -125,6 +129,16 @@ type DesktopClientDiagnosticsResult =
 type DesktopClientDiagnosticsExportResult =
   | { ok: false; code: string; message: string }
   | { ok: true; canceled: boolean };
+// E-06 / UE-06-1：延迟只回往返毫秒；缓存统计/清理只回占用字节与文件数，本机路径不进渲染器。
+type ServerLatencyResult =
+  | { ok: false; code: string; message: string }
+  | { ok: true; latencyMs: number };
+type LocalCacheStatsResult =
+  | { ok: false; code: string; message: string }
+  | { ok: true; cacheBytes: number; fileCount: number };
+type LocalCacheClearResult =
+  | { ok: false; code: string; message: string }
+  | { ok: true; cacheBytes: number; fileCount: number };
 type DesktopUpdateStatusListener = (status: DesktopUpdateStatus) => void;
 type CXLongImageCaptureResult =
   | { ok: false; code: string; message: string }
@@ -620,6 +634,40 @@ function parseDesktopClientDiagnosticsExportResult(raw: unknown): DesktopClientD
   }
   if (Object.keys(value).sort().join(',') !== 'canceled,ok') return null;
   return typeof value.canceled === 'boolean' ? { ok: true, canceled: value.canceled } : null;
+}
+
+function parseOkFailure(raw: unknown): { ok: false; code: string; message: string } | null {
+  const value = asRecord(raw);
+  if (!value || typeof value.ok !== 'boolean') return null;
+  if (!value.ok) {
+    return typeof value.code === 'string' && value.code.length <= 40
+      && typeof value.message === 'string' && value.message.length <= 200
+      ? { ok: false, code: value.code, message: value.message }
+      : null;
+  }
+  return null;
+}
+
+function parseServerLatencyResult(raw: unknown): ServerLatencyResult | null {
+  const value = asRecord(raw);
+  if (!value || typeof value.ok !== 'boolean') return null;
+  if (!value.ok) return parseOkFailure(raw);
+  if (Object.keys(value).sort().join(',') !== 'latencyMs,ok') return null;
+  const latencyMs = value.latencyMs;
+  if (typeof latencyMs !== 'number' || !Number.isFinite(latencyMs) || latencyMs < 0) return null;
+  return { ok: true, latencyMs: Math.round(latencyMs) };
+}
+
+function parseLocalCacheStatsResult(raw: unknown): LocalCacheStatsResult | null {
+  const value = asRecord(raw);
+  if (!value || typeof value.ok !== 'boolean') return null;
+  if (!value.ok) return parseOkFailure(raw);
+  if (Object.keys(value).sort().join(',') !== 'cacheBytes,fileCount,ok') return null;
+  const cacheBytes = value.cacheBytes;
+  const fileCount = value.fileCount;
+  if (typeof cacheBytes !== 'number' || !Number.isFinite(cacheBytes) || cacheBytes < 0) return null;
+  if (typeof fileCount !== 'number' || !Number.isInteger(fileCount) || fileCount < 0) return null;
+  return { ok: true, cacheBytes: Math.round(cacheBytes), fileCount };
 }
 
 // OPT-U04：平台登录入参本机校验（非法即回 invalid_argument 且不发 IPC）。
@@ -1176,6 +1224,38 @@ contextBridge.exposeInMainWorld('opsDesktopUI', {
     }
     return parseDesktopClientDiagnosticsExportResult(raw)
       ?? { ok: false, code: 'desktop_diagnostics_invalid', message: 'Electron 返回的诊断导出结果无效。' };
+  },
+  // E-06 / UE-06-1：延迟实测 / 缓存统计 / 固定目录清理。均为无参固定意图，不接受路径入参；
+  // 主进程失败已收敛为 { ok:false, code, message }，本侧再做键集合与类型白名单收敛。
+  async getServerLatency(): Promise<ServerLatencyResult> {
+    let raw: unknown;
+    try {
+      raw = await ipcRenderer.invoke(DESKTOP_UI_SERVER_LATENCY_CHANNEL);
+    } catch {
+      return { ok: false, code: 'desktop_latency_unavailable', message: '本机服务端延迟暂不可用，请重试。' };
+    }
+    return parseServerLatencyResult(raw)
+      ?? { ok: false, code: 'desktop_latency_invalid', message: 'Electron 返回的延迟结果无效。' };
+  },
+  async getLocalCacheStats(): Promise<LocalCacheStatsResult> {
+    let raw: unknown;
+    try {
+      raw = await ipcRenderer.invoke(DESKTOP_UI_LOCAL_CACHE_STATS_CHANNEL);
+    } catch {
+      return { ok: false, code: 'desktop_cache_unavailable', message: '本机缓存占用暂不可用，请重试。' };
+    }
+    return parseLocalCacheStatsResult(raw)
+      ?? { ok: false, code: 'desktop_cache_invalid', message: 'Electron 返回的缓存占用结果无效。' };
+  },
+  async clearLocalCache(): Promise<LocalCacheClearResult> {
+    let raw: unknown;
+    try {
+      raw = await ipcRenderer.invoke(DESKTOP_UI_LOCAL_CACHE_CLEAR_CHANNEL);
+    } catch {
+      return { ok: false, code: 'desktop_cache_unavailable', message: '本机缓存清理暂不可用，请重试。' };
+    }
+    return parseLocalCacheStatsResult(raw)
+      ?? { ok: false, code: 'desktop_cache_invalid', message: 'Electron 返回的缓存清理结果无效。' };
   },
   async captureLongImage(buildId: string): Promise<CXLongImageCaptureResult> {
     if (!isUuid(buildId)) return { ok: false, code: 'invalid_input', message: '长图构建参数无效。' };
