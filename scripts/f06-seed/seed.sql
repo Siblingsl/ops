@@ -130,3 +130,63 @@ BEGIN
     CROSS JOIN generate_series(1, 180) AS gs(n)
     WHERE a.id IN (v_acc_wechat, v_acc_xhs);
 END $$;
+
+-- F-06 补充：为 dev mock 模型写入「工具自检可用」记录（仅隔离 dev 库；不改产品默认值、不改生产开关）。
+-- SeedDevModel 只写 model_provider / model_route，不写 model_capability；agentModels 要求
+-- capability.tools_ok=true 才把模型列为可用，否则对话 422 agent_model_unsupported。
+-- 本块幂等：对超管工作区下已存在的 server provider 补 mock-writer 能力记录，并显式补齐 agent_chat 路由。
+-- 前置：先以 OPS_DEV=1 启动一次 serve，由 SeedDevModel 写出 provider/route；provider 缺失时跳过并 NOTICE。
+DO $$
+DECLARE
+    v_admin    uuid;
+    v_ws       uuid;
+    v_provider uuid;
+    v_revision bigint;
+BEGIN
+    SELECT id INTO v_admin
+    FROM app_user
+    WHERE is_system_admin = true
+    ORDER BY created_at
+    LIMIT 1;
+
+    IF v_admin IS NULL THEN
+        RAISE EXCEPTION '未找到永久超管：请先设置 OPS_SYSTEM_ADMIN_PASSWORD 启动一次 serve';
+    END IF;
+
+    SELECT id INTO v_ws
+    FROM workspace
+    WHERE created_by_user_id = v_admin
+    ORDER BY created_at
+    LIMIT 1;
+
+    IF v_ws IS NULL THEN
+        RAISE NOTICE '未找到超管工作区，跳过 mock 模型能力种子';
+        RETURN;
+    END IF;
+
+    SELECT id, desktop_config_revision INTO v_provider, v_revision
+    FROM model_provider
+    WHERE workspace_id = v_ws AND execution_location = 'server' AND status = 'active'
+    ORDER BY created_at
+    LIMIT 1;
+
+    IF v_provider IS NULL THEN
+        RAISE NOTICE '未找到 dev mock provider（需先 OPS_DEV=1 启动一次 serve），跳过 capability 种子';
+        RETURN;
+    END IF;
+
+    INSERT INTO model_capability (provider_id, model, workspace_id, tools_ok, vision_ok, detail, tested_at, config_revision)
+    VALUES (v_provider, 'mock-writer', v_ws, true, true,
+            '{"text_ok":true,"json_ok":true,"tools_ok":true,"vision_ok":true,"note":"F06 隔离 dev mock 基线种子；不代表真实模型通过自检"}'::jsonb,
+            now(), v_revision)
+    ON CONFLICT (provider_id, model) DO UPDATE SET
+        tools_ok = excluded.tools_ok,
+        vision_ok = excluded.vision_ok,
+        detail = excluded.detail,
+        tested_at = excluded.tested_at,
+        config_revision = excluded.config_revision;
+
+    INSERT INTO model_route (workspace_id, task_type, provider_id, model)
+    VALUES (v_ws, 'agent_chat', v_provider, 'mock-writer')
+    ON CONFLICT (workspace_id, task_type) DO NOTHING;
+END $$;

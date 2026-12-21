@@ -1,0 +1,268 @@
+{
+  "mode": "electron_cold_start",
+  "generated_at": "2026-12-21T12:58:54.749Z",
+  "environment": {
+    "vite_url": "http://127.0.0.1:5290",
+    "electron_exe": "desktop/node_modules/electron/dist/electron.exe",
+    "main_js": "desktop/.build/main.js",
+    "node": "v22.22.1",
+    "platform": "win32 10.0.26300",
+    "arch": "x64"
+  },
+  "dataset": {
+    "account_id": "5d8474c5-8832-4a7a-80d8-02e04332ecfb"
+  },
+  "samples": {
+    "requested": 8,
+    "warmup": 2,
+    "measured": 8
+  },
+  "first_screen_ms": {
+    "n": 8,
+    "min": 2030.58,
+    "p50": 2125.15,
+    "p95": 2238.74,
+    "p99": 2238.74,
+    "max": 2238.74
+  },
+  "launch_to_window_ms": {
+    "n": 8,
+    "min": 730.23,
+    "p50": 776.29,
+    "p95": 832.31,
+    "p99": 832.31,
+    "max": 832.31
+  },
+  "fps": {
+    "n": 8,
+    "avg": 65.04,
+    "min": 62.67,
+    "max": 68
+  },
+  "js_heap": {
+    "n": 8,
+    "avg_used_mb": 29.35,
+    "min_used_mb": 28.23,
+    "max_used_mb": 29.96
+  },
+  "console_errors_total": 8,
+  "page_errors_total": 0,
+  "per_sample": [
+    {
+      "index": 1,
+      "warmup": true,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 787.32,
+      "first_screen_ms": 2223.95,
+      "fps": 68.33,
+      "frames": 205,
+      "heap_used_mb": 29.76,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "warmup": true,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 889.95,
+      "first_screen_ms": 2362.43,
+      "fps": 66,
+      "frames": 198,
+      "heap_used_mb": 29.47,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 827.29,
+      "first_screen_ms": 2110.44,
+      "fps": 63.67,
+      "frames": 191,
+      "heap_used_mb": 29.64,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 832.31,
+      "first_screen_ms": 2215.55,
+      "fps": 66.33,
+      "frames": 199,
+      "heap_used_mb": 29.72,
+      "heap_total_mb": 40.04,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 796.91,
+      "first_screen_ms": 2078.47,
+      "fps": 62.67,
+      "frames": 188,
+      "heap_used_mb": 28.23,
+      "heap_total_mb": 38.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 776.29,
+      "first_screen_ms": 2125.15,
+      "fps": 63.67,
+      "frames": 191,
+      "heap_used_mb": 29.52,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 730.23,
+      "first_screen_ms": 2149.05,
+      "fps": 68,
+      "frames": 204,
+      "heap_used_mb": 29.93,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 750.72,
+      "first_screen_ms": 2191.25,
+      "fps": 65,
+      "frames": 195,
+      "heap_used_mb": 28.44,
+      "heap_total_mb": 38.04,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 772.9,
+      "first_screen_ms": 2030.58,
+      "fps": 63.33,
+      "frames": 190,
+      "heap_used_mb": 29.39,
+      "heap_total_mb": 39.79,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "warmup": false,
+      "user_data_dir": "<temp>",
+      "launch_to_window_ms": 783.18,
+      "first_screen_ms": 2238.74,
+      "fps": 67.67,
+      "frames": 203,
+      "heap_used_mb": 29.96,
+      "heap_total_mb": 40.04,
+      "console_errors": 1,
+      "page_errors": 0,
+      "error_samples": [
+        {
+          "kind": "console",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "status": "ok",
+      "note": ""
+    }
+  ],
+  "disclaimer": [
+    "每轮全新临时 user-data-dir；会话在页内登录建立，未模拟生产「已登录热会话冷启动」。",
+    "首屏计时含应用壳启动、路由与首屏渲染，不是单条 SQL 往返；本机 dev/隔离库口径，不代表生产性能。",
+    "FPS 为 works 页 3 秒 rAF 帧计数；JS Heap 取自 renderer performance.memory.usedJSHeapSize。",
+    "未在真实打包 .exe 上测量；未采集主进程 RSS/私有内存（如需要另接 app.getAppMetrics）。"
+  ]
+}

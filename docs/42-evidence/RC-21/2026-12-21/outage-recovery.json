@@ -1,10 +1,51 @@
 {
   "mode": "outage",
-  "generated_at": "2026-12-21T11:10:41.303Z",
+  "generated_at": "2026-12-21T12:38:01.600Z",
   "hold_seconds": 65,
   "scaled_down": false,
   "healthz_before": 200,
-  "server_pid_before": null,
-  "framework_only": true,
-  "note": "未提供 --pid 与 --restart-cmd，仅交付停服→探测→重启→恢复框架；本次未执行真实停服。"
+  "server_pid_before": 30956,
+  "framework_only": false,
+  "outage_series": [
+    {
+      "phase": "before",
+      "ts": "2026-12-21T12:38:01.601Z",
+      "elapsed_ms": 0,
+      "healthz_status": 200
+    },
+    {
+      "phase": "down",
+      "ts": "2026-12-21T12:38:01.964Z",
+      "elapsed_ms": 363,
+      "healthz_status": 0
+    },
+    {
+      "phase": "hold_end",
+      "ts": "2026-12-21T12:39:06.966Z",
+      "elapsed_ms": 65365,
+      "healthz_status": 0
+    },
+    {
+      "phase": "recover_probe",
+      "ts": "2026-12-21T12:39:08.514Z",
+      "elapsed_ms": 66913,
+      "healthz_status": 0
+    },
+    {
+      "phase": "recover_probe",
+      "ts": "2026-12-21T12:39:09.530Z",
+      "elapsed_ms": 67929,
+      "healthz_status": 200
+    }
+  ],
+  "stop_confirmed_down": true,
+  "down_health_status": 0,
+  "restart_ok": true,
+  "restart_error": null,
+  "healthz_recovery_ms": 1018.68,
+  "healthz_status_after_recovery": 200,
+  "auth_me_after": 200,
+  "works_after": 200,
+  "works_recovery_ms": 25.38,
+  "route_note": "作品列表真实路由为 /accounts/{accountId}/works（不存在 /works 列表路由，对齐 RC-21 探针偏差披露）。"
 }

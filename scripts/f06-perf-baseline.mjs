@@ -378,21 +378,34 @@ async function runOutageMode() {
     healthz_before: pre.status,
     server_pid_before: pid,
     framework_only: frameworkOnly,
+    outage_series: [],
   };
+  const startedAt = Date.now();
+  const tick = (phase, status) => {
+    record.outage_series.push({
+      phase,
+      ts: new Date().toISOString(),
+      elapsed_ms: Number((Date.now() - startedAt).toFixed(2)),
+      healthz_status: status,
+    });
+  };
+  tick('before', pre.status);
 
   if (frameworkOnly) {
     record.note = '未提供 --pid 与 --restart-cmd，仅交付停服→探测→重启→恢复框架；本次未执行真实停服。';
     return record;
   }
 
-  // 1) 停服并确认下线
+  // 1) 停服并确认下线（逐秒采样，记录下线状态序列）
   await stopPid(pid);
   const down = await probeDown(pid, 15000);
   record.stop_confirmed_down = down.down;
   record.down_health_status = down.lastStatus;
+  tick('down', down.lastStatus);
 
-  // 2) 保持缩比时长
+  // 2) 保持断服时长（缩比时在证据注明）
   await sleep(HOLD_SEC);
+  tick('hold_end', record.down_health_status);
 
   // 3) 重启（由外部命令拉起隔离服务端）
   let restartOk = false;
@@ -406,12 +419,13 @@ async function runOutageMode() {
   record.restart_ok = restartOk;
   record.restart_error = restartError;
 
-  // 4) 探测恢复
+  // 4) 探测恢复：healthz 200 后再探业务 API（作品列表）
   const recoverStart = performance.now();
   let after = { status: 0 };
   const deadline = Date.now() + 120000;
   while (Date.now() < deadline) {
     after = await call('GET', '/healthz');
+    tick('recover_probe', after.status);
     if (after.status === 200) break;
     await sleep(1);
   }
@@ -423,6 +437,7 @@ async function runOutageMode() {
   const accountId = await pickAccount();
   const works = await call('GET', `${API_PREFIX}/accounts/${accountId}/works?limit=1`);
   record.works_after = works.status;
+  record.works_recovery_ms = Number(works.ms.toFixed(2));
   record.route_note = '作品列表真实路由为 /accounts/{accountId}/works（不存在 /works 列表路由，对齐 RC-21 探针偏差披露）。';
   return record;
 }
