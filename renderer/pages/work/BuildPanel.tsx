@@ -54,7 +54,7 @@ type BuildDetail = {
   artifacts: BuildArtifact[]
   manifest?: Record<string, unknown>
   manifest_sha256?: string
-  validation?: { privacy?: { report_hash: string; scanner_ok: boolean; policy_ready: boolean; errors: number; warnings: number; level: string; blocked_by: string[]; findings: PrivacyFinding[]; truncated: boolean }; [key: string]: unknown }
+  validation?: { privacy?: { report_hash: string; scanner_ok: boolean; policy_ready: boolean; errors: number; warnings: number; level: string; blocked_by: string[]; findings: PrivacyFinding[]; truncated: boolean; coverage?: Record<string, string> }; [key: string]: unknown }
   download_gate: { allowed: boolean; reason: string; report_hash?: string }
 }
 type UploadedArtifact = { artifact_id: string; kind: string; name: string }
@@ -67,6 +67,18 @@ const visibleBuildTargets: BuildTarget[] = ['wechat_html', 'stable_html', 'long_
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
+}
+
+function imageMetaLabel(status?: string): string {
+  switch (status) {
+    case 'checked': return '已检查并清理元数据'
+    case 'failed': return '检查失败，未通过隐私门禁'
+    default: return '未检查'
+  }
+}
+
+function visibleTextLabel(status?: string): string {
+  return status === 'checked' ? '已扫描' : '未扫描'
 }
 
 function snapshotFrom(value: string | BuildSnapshot): BuildSnapshot {
@@ -395,7 +407,12 @@ export function BuildPanel({ work, coordinator, setWork, canWrite }: { work: Wor
       {detail.error_code === 'scanner_unverified' && <Notice tone="gamboge">校验报告已保存。产物包含阻断级隐私发现（ERROR），构建未完成，请修改内容后重新构建。</Notice>}
       {privacy && <div className="rounded-lg border border-mist-200 bg-mist-50/60 p-3 text-xs">
         <div className="flex items-center gap-2 font-medium"><AlertTriangle className="size-3.5" />隐私扫描：{privacy.level} · ERROR {privacy.errors} · WARN {privacy.warnings}</div>
-        {!privacy.policy_ready && <p className="mt-1 text-mist-600">未发布的规则决策：{privacy.blocked_by.join('、') || '扫描策略未就绪'}。未扫描图片二进制、EXIF 和图像内可见文字。</p>}
+        {privacy.coverage && (
+          <p className="mt-1 text-mist-600">
+            图片元数据：{imageMetaLabel(privacy.coverage.image_metadata)}；图内可见文字：{visibleTextLabel(privacy.coverage.visible_text)}。未扫描项不代表文件无泄漏。
+          </p>
+        )}
+        {!privacy.policy_ready && <p className="mt-1 text-mist-600">未发布的规则决策：{privacy.blocked_by.join('、') || '扫描策略未就绪'}。</p>}
         {findings.map(finding => <label key={finding.id} className="mt-2 flex items-start gap-2 rounded-md bg-white p-2">
           {finding.severity === 'warn' && privacy.policy_ready && <input type="checkbox" checked={acknowledged.includes(finding.id)} onChange={event => setAcknowledged(current => event.target.checked ? [...current, finding.id] : current.filter(id => id !== finding.id))} />}
           <span><strong>{finding.severity.toUpperCase()} · {finding.field}</strong> · {finding.rule}<span className="block text-mist-500">{finding.masked_excerpt}</span></span>

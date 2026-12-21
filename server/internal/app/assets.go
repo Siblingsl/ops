@@ -23,6 +23,7 @@ import (
 	xdraw "golang.org/x/image/draw"
 	_ "golang.org/x/image/webp"
 
+	"ops/internal/domain/privacy/imagemeta"
 	"ops/internal/secure"
 )
 
@@ -254,7 +255,13 @@ func processImage(raw []byte) ([]byte, string, int, int, error) {
 		}
 	}
 	if format == "jpeg" && len(raw) <= maxStoredBytes && img.Bounds() == b {
-		return raw, "image/jpeg", b.Dx(), b.Dy(), nil
+		// B-01：原样保留 JPEG 像素的同时剥离 EXIF/XMP/IPTC/评论段；无法安全
+		// 剥离时失败关闭，不把带元数据的原图静默入库。
+		cleaned, err := imagemeta.Sanitize(raw)
+		if err != nil {
+			return nil, "", 0, 0, validation("图片元数据无法安全清理，请更换图片后重试")
+		}
+		return cleaned.Sanitized, "image/jpeg", b.Dx(), b.Dy(), nil
 	}
 	img = flatten(img)
 	for attempt := 0; attempt < 12; attempt++ {
@@ -300,6 +307,8 @@ func (s *Server) uploadAsset(w http.ResponseWriter, r *http.Request) error {
 	if len(raw) > maxUploadBytes {
 		return validation("图片超过 20MB")
 	}
+	// 原始上传哈希单独留痕：入库的是剥离元数据后的字节，原 hash 记录在审计中。
+	sourceDigest := secure.SHA256Hex(raw)
 	data, mime, width, height, err := processImage(raw)
 	if err != nil {
 		return err
@@ -346,6 +355,12 @@ func (s *Server) uploadAsset(w http.ResponseWriter, r *http.Request) error {
 		removeAssetFiles(s.cfg.DataDir, filepath.ToSlash(rel))
 		return err
 	}
+	s.audit(ctx, "work_asset_upload", "work_asset", id.String(), "ok", map[string]any{
+		"work_id":           m.ID.String(),
+		"source_sha256":     sourceDigest,
+		"sha256":            digest,
+		"metadata_stripped": sourceDigest != digest,
+	})
 	list, err := s.loadAssets(ctx, m.ID)
 	if err != nil {
 		return err

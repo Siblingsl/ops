@@ -21,6 +21,7 @@ import (
 
 	"ops/internal/cxbuildvalidate"
 	"ops/internal/cxcanonicaljson"
+	"ops/internal/domain/privacy/imagemeta"
 )
 
 const (
@@ -91,6 +92,23 @@ type Report struct {
 	BlockedBy      []string          `json:"blocked_by"`
 }
 
+// VisibleTextCoverage reports whether visible text inside images was scanned.
+// This build has no wired OCR/vision route, so it stays "not_scanned"; callers
+// must not claim the file is leak-free. When a vision scanner is wired in,
+// return "checked" here only after an actual scan.
+func VisibleTextCoverage() string { return "not_scanned" }
+
+// legacyImageExifCoverage mirrors the new image_metadata status onto the older
+// image_bytes_exif key kept for backward compatibility.
+func legacyImageExifCoverage(status string) string {
+	switch status {
+	case "checked", "failed":
+		return status
+	default:
+		return "not_scanned"
+	}
+}
+
 // Input is one text span submitted to the scanner.
 type Input struct {
 	Field     string
@@ -148,6 +166,27 @@ func ScanBuildArtifacts(snapshot map[string]any, sections []cxbuildvalidate.Sect
 			}
 		}
 	}
+	// Image metadata coverage: directly submitted image artifacts are checked
+	// with the metadata stripper. A parse failure fails closed ("failed")
+	// instead of silently passing the image through. Images nested inside
+	// ZIP/Office artifacts are not inspected here and remain covered by the
+	// text rules only.
+	imageMetaStatus := "not_scanned"
+	imageMetaFailed := false
+	for _, artifact := range artifacts {
+		if !imagemeta.IsImage(artifact.Data) {
+			continue
+		}
+		if _, err := imagemeta.Sanitize(artifact.Data); err != nil {
+			imageMetaFailed = true
+			continue
+		}
+		imageMetaStatus = "checked"
+	}
+	if imageMetaFailed {
+		imageMetaStatus = "failed"
+		canariesOK = false
+	}
 	all := []Finding{}
 	for _, input := range inputs {
 		all = append(all, ScanText(input)...)
@@ -168,8 +207,18 @@ func ScanBuildArtifacts(snapshot map[string]any, sections []cxbuildvalidate.Sect
 	}
 	report := Report{
 		InputHash: inputHash, ScannerVersion: ScannerVersion, CanaryVersion: CanaryVersion, ScannerOK: canariesOK,
-		Coverage: map[string]string{"text": "scanned", "html_dom_attributes_css": "scanned", "image_bytes_exif": "not_scanned", "image_visible_text": "not_scanned", "zip_text_items": "not_applicable"},
-		Level:    "pass", Findings: []Finding{},
+		Coverage: map[string]string{
+			"text":                    "scanned",
+			"html_dom_attributes_css": "scanned",
+			"image_metadata":          imageMetaStatus,
+			"visible_text":            VisibleTextCoverage(),
+			// Legacy keys retained for older clients and historical reports;
+			// they mirror the new image_metadata status.
+			"image_bytes_exif":   legacyImageExifCoverage(imageMetaStatus),
+			"image_visible_text": VisibleTextCoverage(),
+			"zip_text_items":     "not_applicable",
+		},
+		Level: "pass", Findings: []Finding{},
 		Total: len(all), Truncated: len(all) > MaxFindings, PolicyReady: policyResolved, BlockedBy: []string{},
 	}
 	if !report.PolicyReady {

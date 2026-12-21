@@ -1,7 +1,10 @@
 package app
 
 import (
+	"bytes"
 	"encoding/json"
+	"image"
+	"image/png"
 	"strings"
 	"testing"
 
@@ -54,5 +57,51 @@ func TestCXPrivacyReportMasksFindingsAndWarnRequiresAcknowledgement(t *testing.T
 	}
 	if !strings.Contains(string(warnEncoded), `"level":"warn"`) || !strings.Contains(string(warnEncoded), `"errors":0`) {
 		t.Fatalf("warn-only report must stay at warn level: %s", string(warnEncoded))
+	}
+}
+
+// B-01：隐私报告必须如实给出图片元数据与可见文字覆盖口径；无法安全清理的
+// 图片失败关闭，不得静默放行。
+func TestPrivacyImageMetadataCoverage(t *testing.T) {
+	snapshot := map[string]any{"work": map[string]any{"title": "标题", "summary": "摘要"}}
+	sections := []cxbuildvalidate.Section{}
+
+	// HTML-only 构建：没有图片产物 → image_metadata 为 not_scanned。
+	htmlArtifacts := []cxBuildArtifact{{Kind: "html", Name: "report.html", Data: []byte("<p>正文</p>")}}
+	result, _ := cxScanBuildArtifacts(snapshot, sections, htmlArtifacts)
+	coverage, _ := result["coverage"].(map[string]any)
+	if got := coverage["image_metadata"]; got != "not_scanned" {
+		t.Fatalf("image_metadata = %v, want not_scanned", got)
+	}
+	if got := coverage["visible_text"]; got != "not_scanned" {
+		t.Fatalf("visible_text = %v, want not_scanned", got)
+	}
+
+	// 干净 PNG 产物 → checked，扫描器保持就绪。
+	var pngBuf bytes.Buffer
+	img := image.NewRGBA(image.Rect(0, 0, 4, 4))
+	if err := png.Encode(&pngBuf, img); err != nil {
+		t.Fatal(err)
+	}
+	pngArtifacts := []cxBuildArtifact{{Kind: "png", Name: "long.png", Data: pngBuf.Bytes()}}
+	pngResult, pngReady := cxScanBuildArtifacts(snapshot, sections, pngArtifacts)
+	pngCoverage, _ := pngResult["coverage"].(map[string]any)
+	if got := pngCoverage["image_metadata"]; got != "checked" {
+		t.Fatalf("image_metadata = %v, want checked", got)
+	}
+	if !pngReady {
+		t.Fatal("clean PNG must keep the scanner ready")
+	}
+
+	// 畸形 PNG → failed 并失败关闭（ready=false）。
+	badPNG := []byte{0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n', 0x00, 0x00, 0x00, 0x20, 'I', 'H', 'D', 'R'}
+	badArtifacts := []cxBuildArtifact{{Kind: "png", Name: "bad.png", Data: badPNG}}
+	badResult, badReady := cxScanBuildArtifacts(snapshot, sections, badArtifacts)
+	badCoverage, _ := badResult["coverage"].(map[string]any)
+	if got := badCoverage["image_metadata"]; got != "failed" {
+		t.Fatalf("image_metadata = %v, want failed", got)
+	}
+	if badReady {
+		t.Fatal("malformed image must fail closed instead of being marked ready")
 	}
 }

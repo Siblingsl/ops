@@ -22,6 +22,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+
+	"ops/internal/domain/privacy/imagemeta"
 )
 
 const (
@@ -98,9 +100,21 @@ func (s *Server) uploadCXBuildArtifact(w http.ResponseWriter, r *http.Request) e
 	if kind == "stable_html" && len(data) > cxStableHTMLMaxBytes {
 		return s.rejectCXBuildArtifact(ctx, workspaceID, buildID, http.StatusUnprocessableEntity, "stable_html_too_large", "稳定版 HTML 超过 8 MiB")
 	}
+	// B-01：PNG 产物入库前剥离 EXIF/XMP/文本块；无法安全剥离时失败关闭，
+	// 不把带元数据的原图静默放行。原始上传哈希单独留痕。
+	sourceData := data
+	if kind == "png" {
+		cleaned, err := imagemeta.Sanitize(data)
+		if err != nil {
+			return s.rejectCXBuildArtifact(ctx, workspaceID, buildID, http.StatusUnprocessableEntity, "image_metadata_failed", "图片元数据无法安全清理，请更换图片后重试")
+		}
+		data = cleaned.Sanitized
+	}
 	hashBytes := sha256.Sum256(data)
 	hash := hex.EncodeToString(hashBytes[:])
-	if claimed := strings.TrimSpace(r.FormValue("sha256")); claimed != "" && claimed != hash {
+	sourceSum := sha256.Sum256(sourceData)
+	sourceHash := hex.EncodeToString(sourceSum[:])
+	if claimed := strings.TrimSpace(r.FormValue("sha256")); claimed != "" && claimed != sourceHash {
 		return s.rejectCXBuildArtifact(ctx, workspaceID, buildID, http.StatusUnprocessableEntity, "artifact_hash_mismatch", "上传摘要与服务端计算结果不一致")
 	}
 	if claimedWidth, claimedHeight, err := cxParseClaimedDimensions(r); err != nil {
@@ -208,7 +222,13 @@ func (s *Server) uploadCXBuildArtifact(w http.ResponseWriter, r *http.Request) e
 		_ = os.Remove(filepath.Join(s.cfg.DataDir, filepath.FromSlash(rel)))
 		return err
 	}
-	s.audit(ctx, "work_build_artifact_upload", "work_build", buildID.String(), "ok", map[string]any{"artifact_id": artifactID.String(), "kind": kind})
+	s.audit(ctx, "work_build_artifact_upload", "work_build", buildID.String(), "ok", map[string]any{
+		"artifact_id":       artifactID.String(),
+		"kind":              kind,
+		"source_sha256":     sourceHash,
+		"sha256":            hash,
+		"metadata_stripped": sourceHash != hash,
+	})
 	return ok(w, map[string]any{"artifact_id": artifactID, "sha256": hash, "bytes": len(data)})
 }
 
