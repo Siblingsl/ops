@@ -43,10 +43,10 @@ test('P08-5 统计 total=0 仍保留表头并给零值提示', () => {
   assert.match(dailyStats, /还没有推荐记录/)
 })
 
-test('P08-6 版本历史上限 30 明示，后端分页不在前端硬改', () => {
-  assert.match(ops, /仅显示最近 30 个版本/)
-  assert.match(ops, /strategy-version-limit/)
-  assert.doesNotMatch(ops, /versions\?limit=|cursor=/)
+test('P08-6 E-05：版本历史按 next_cursor 分页，有更早版本时显示「加载更早版本」', () => {
+  assert.match(ops, /加载更早版本/)
+  assert.match(ops, /strategy-load-earlier/)
+  assert.match(ops, /\/strategy\?cursor=/)
 })
 
 test('P08-7 小红书人工包复制后出现“去登记已发布”', () => {

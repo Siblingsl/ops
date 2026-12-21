@@ -269,6 +269,9 @@ func (s *Server) activeStrategy(ctx context.Context, accountID uuid.UUID) (*Stra
 	return scanStrategy(rows)
 }
 
+// strategyDefaultPageSize 是版本历史无参请求时的默认条数，保持向后兼容。
+const strategyDefaultPageSize = 30
+
 func (s *Server) getStrategy(w http.ResponseWriter, r *http.Request) error {
 	a, err := s.accountFromPath(r)
 	if err != nil {
@@ -279,7 +282,30 @@ func (s *Server) getStrategy(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	rows, err := s.db.Query(ctx, `SELECT `+strategyCols+` FROM account_strategy WHERE account_id=$1 ORDER BY version DESC LIMIT 30`, a.ID)
+	limit := strategyDefaultPageSize
+	if raw := strings.TrimSpace(r.URL.Query().Get("limit")); raw != "" {
+		limit, err = strconv.Atoi(raw)
+		if err != nil || limit < 1 || limit > strategyDefaultPageSize {
+			return validation("limit 必须为 1 到 30")
+		}
+	}
+	var cursor *int
+	if raw := strings.TrimSpace(r.URL.Query().Get("cursor")); raw != "" {
+		v, err := strconv.Atoi(raw)
+		if err != nil {
+			return validation("cursor 格式不正确")
+		}
+		cursor = &v
+	}
+	q := `SELECT ` + strategyCols + ` FROM account_strategy WHERE account_id=$1`
+	args := []any{a.ID}
+	if cursor != nil {
+		q += ` AND version < $2`
+		args = append(args, *cursor)
+	}
+	q += ` ORDER BY version DESC LIMIT $` + strconv.Itoa(len(args)+1)
+	args = append(args, limit+1)
+	rows, err := s.db.Query(ctx, q, args...)
 	if err != nil {
 		return err
 	}
@@ -292,7 +318,13 @@ func (s *Server) getStrategy(w http.ResponseWriter, r *http.Request) error {
 		}
 		versions = append(versions, st)
 	}
-	return ok(w, map[string]any{"active": active, "versions": versions})
+	var nextCursor *int
+	if len(versions) > limit {
+		c := versions[limit-1].Version
+		nextCursor = &c
+		versions = versions[:limit]
+	}
+	return ok(w, map[string]any{"active": active, "versions": versions, "next_cursor": nextCursor})
 }
 
 // saveStrategyVersion archives the current active version and enables f as a new version (方案版本历史).

@@ -73,6 +73,9 @@ const labels = {
 const cloneFields = (s: StrategyFields): StrategyFields => structuredClone(s)
 const showValue = (value: unknown): string => (typeof value === 'string' ? value : JSON.stringify(value, null, 2))
 
+// E-05：版本历史 cursor 分页；next_cursor 为下一页游标，null 表示没有更早版本。
+type StrategyPage = StrategyResult & { next_cursor: number | null }
+
 function StrategySummary({ strategy, platform }: { strategy: StrategyFields; platform: Account['platform'] }) {
   return (
     <div className="space-y-3 text-sm text-mist-700">
@@ -426,7 +429,7 @@ function StrategyEditor({
 function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account: Account; desktopView?: 'current' | 'history'; onDesktopViewChange?: (view: 'current' | 'history') => void }) {
   const canWrite = useCanWrite()
   const inv = useInvalidate()
-  const query = useQuery({ queryKey: ['strategy', account.id], queryFn: () => get<StrategyResult>(`/accounts/${account.id}/strategy`) })
+  const query = useQuery({ queryKey: ['strategy', account.id], queryFn: () => get<StrategyPage>(`/accounts/${account.id}/strategy`) })
   const [question, setQuestion] = useState({
     domain: '',
     experiences: '',
@@ -449,11 +452,21 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
   const [note, setNote] = useState('')
   const [revision, setRevision] = useState<StrategyRevision | null>(null)
   const [decisions, setDecisions] = useState<Record<number, 'accept' | 'ignore'>>({})
+  const [earlierVersions, setEarlierVersions] = useState<Strategy[]>([])
+  const [earlierCursor, setEarlierCursor] = useState<number | null>(null)
+  const [loadingEarlier, setLoadingEarlier] = useState(false)
+  const [earlierError, setEarlierError] = useState<string | null>(null)
   const abort = useRef<AbortController | null>(null)
   useEffect(() => () => abort.current?.abort(), [])
   useEffect(() => {
     if (desktopView) setHistory(desktopView === 'history')
   }, [desktopView])
+  // 主查询刷新（保存/恢复/失效）后清空追加页，按新响应重建游标。
+  useEffect(() => {
+    setEarlierVersions([])
+    setEarlierCursor(query.data?.next_cursor ?? null)
+    setEarlierError(null)
+  }, [query.data])
   // P08 §11.1-9：进入历史视图时默认选中 v1，避免右侧详情空白。
   useEffect(() => {
     if (!history || selectedVersion) return
@@ -462,6 +475,20 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
     setSelectedVersion(versions.find((version) => version.version === 1) ?? versions[versions.length - 1])
   }, [history, query.data?.versions, selectedVersion])
   const active = query.data?.active
+  const loadEarlier = async () => {
+    if (earlierCursor == null || loadingEarlier) return
+    setLoadingEarlier(true)
+    setEarlierError(null)
+    try {
+      const page = await get<StrategyPage>(`/accounts/${account.id}/strategy?cursor=${earlierCursor}&limit=30`)
+      setEarlierVersions((prev) => [...prev, ...(page.versions ?? [])])
+      setEarlierCursor(page.next_cursor ?? null)
+    } catch (e) {
+      setEarlierError(errorMessage(e))
+    } finally {
+      setLoadingEarlier(false)
+    }
+  }
   const generate = async () => {
     setBusy(true)
     setStreamText('')
@@ -626,14 +653,22 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
             {history ? (
               <>
                 <div className="flex flex-wrap gap-2">
-                  {(query.data?.versions ?? []).map((v) => (
+                  {[...(query.data?.versions ?? []), ...earlierVersions].map((v) => (
                     <Button key={v.id} size="sm" disabled={busy} onClick={() => setSelectedVersion(v)}>
                       v{v.version} · {v.status === 'active' ? '使用中' : new Date(v.created_at).toLocaleDateString('zh-CN')}
                     </Button>
                   ))}
                 </div>
-                {(query.data?.versions ?? []).length >= 30 && (
-                  <p className="text-[11.5px] text-mist-500" data-testid="strategy-version-limit">仅显示最近 30 个版本；更早版本需服务端分页。</p>
+                {earlierCursor != null && (
+                  <Button size="sm" variant="secondary" data-testid="strategy-load-earlier" loading={loadingEarlier} onClick={loadEarlier}>
+                    加载更早版本
+                  </Button>
+                )}
+                {earlierError && (
+                  <Notice tone="red">
+                    {earlierError}
+                    <Button size="sm" onClick={loadEarlier}>重试</Button>
+                  </Notice>
                 )}
                 {selectedVersion && (
                   <div data-testid="strategy-version-summary">
