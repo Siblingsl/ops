@@ -273,6 +273,8 @@ export default defineConfig({
         'device-workspace.spec.ts',
         'device-ai-loop.spec.ts',
         'device-redline.spec.ts',
+        // W7（B-02/B-13 收口补齐）：真实 Electron 端隐私 WARN 回执 + manifest/evidence.csv 专用用例。
+        'b13-desktop-privacy-warn-receipt.spec.ts',
       ],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
     },
