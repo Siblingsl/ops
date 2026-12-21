@@ -444,10 +444,11 @@ func (s *Server) updateMetric(w http.ResponseWriter, r *http.Request) error {
 			avg_view_duration_sec=coalesce($12, avg_view_duration_sec),
 			completion_rate_bp=coalesce($13, completion_rate_bp),
 			watch_time_sec=coalesce($14, watch_time_sec),
+			read_unit=coalesce($15, read_unit), share_unit=coalesce($16, share_unit),
 			note=CASE WHEN $11<>'' THEN $11 ELSE note END
 			WHERE id=$1 RETURNING `+metricCols,
 			id, in.CapturedAt, in.Reads, in.Impressions, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, strings.TrimSpace(in.Note),
-			in.AvgViewDurationSec, in.CompletionRateBP, in.WatchTimeSec))
+			in.AvgViewDurationSec, in.CompletionRateBP, in.WatchTimeSec, in.ReadUnit, in.ShareUnit))
 		if isUniqueViolation(err) {
 			return validation("这篇作品在该发布天数已经有一条同来源的数据，请直接编辑那一条")
 		}

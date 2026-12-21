@@ -22,10 +22,11 @@ import (
 // 只有真正投影带 count 的 shares 时才炸。因此这里做**结构性校验**：
 // 遍历注册表，任何 shares 规则的 Unit 越界就失败，不依赖某个平台的偶然数据。
 func TestMetricMappingShareUnitAllowedBySchema(t *testing.T) {
-	// 与迁移 00050 的 CHECK 保持一致：share_unit IN ('users','times','unknown')。
+	// 与迁移 00079 的 CHECK 保持一致：share_unit IN ('users','times','count','unknown')。
 	allowed := map[string]bool{
 		metricUnitUsers:   true,
 		metricUnitTimes:   true,
+		metricUnitCount:   true,
 		metricUnitUnknown: true,
 	}
 	checked := 0
@@ -36,7 +37,7 @@ func TestMetricMappingShareUnitAllowedBySchema(t *testing.T) {
 			}
 			checked++
 			if !allowed[rule.Unit] {
-				t.Errorf("%s/%s 字段 %s 的 Unit=%q 不在 share_unit 允许值内（users/times/unknown），"+
+				t.Errorf("%s/%s 字段 %s 的 Unit=%q 不在 share_unit 允许值内（users/times/count/unknown），"+
 					"投影时会让 metric_snapshot 插入抛 23514",
 					mapping.Platform, mapping.AdapterVersion, key, rule.Unit)
 			}

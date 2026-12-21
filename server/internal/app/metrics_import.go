@@ -525,6 +525,8 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 				AvgViewDurationSec *int   `json:"avg_view_duration_sec"`
 				CompletionRateBP   *int   `json:"completion_rate_bp"`
 				WatchTimeSec       *int64 `json:"watch_time_sec"`
+				ReadUnit  *string `json:"read_unit"`
+				ShareUnit *string `json:"share_unit"`
 			} `json:"rows"`
 		}
 		if err := decode(r, &in); err != nil {
@@ -579,6 +581,16 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 				if row.Impressions != nil && platform != "toutiao" {
 					return validation(fmt.Sprintf("第 %d 行的展现量仅适用于今日头条作品", i+1))
 				}
+				if row.ReadUnit != nil {
+					if err := validateMetricDBUnit(*row.ReadUnit); err != nil {
+						return validation(fmt.Sprintf("第 %d 行：%s", i+1, err.Error()))
+					}
+				}
+				if row.ShareUnit != nil {
+					if err := validateMetricDBUnit(*row.ShareUnit); err != nil {
+						return validation(fmt.Sprintf("第 %d 行：%s", i+1, err.Error()))
+					}
+				}
 				okID := id
 				capturedAt := s.now()
 				if row.CapturedAt != "" {
@@ -590,7 +602,8 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 				if _, _, err := s.upsertMetricWithAudit(r.Context(), tx, metricWrite{WorkID: okID, CapturedAt: capturedAt, Source: source,
 					Reads: row.Reads, Impressions: row.Impressions, Likes: row.Likes, Wows: row.Wows, Favorites: row.Favorites, Comments: row.Comments,
 					Shares: row.Shares, FollowsGained: row.FollowsGained,
-					AvgViewDurationSec: row.AvgViewDurationSec, CompletionRateBP: row.CompletionRateBP, WatchTimeSec: row.WatchTimeSec}); err != nil {
+					AvgViewDurationSec: row.AvgViewDurationSec, CompletionRateBP: row.CompletionRateBP, WatchTimeSec: row.WatchTimeSec,
+					ReadUnit: row.ReadUnit, ShareUnit: row.ShareUnit}); err != nil {
 					return err
 				}
 				n++
