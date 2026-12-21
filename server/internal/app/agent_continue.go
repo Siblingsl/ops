@@ -186,6 +186,23 @@ func (s *Server) postAgentMessages(w http.ResponseWriter, r *http.Request) error
 			return nil
 		}
 	}
+	// W7（AG05 全量 429 根因）：角色校验必须在 agentPrepareRun 受理事务之前。若先在事务里提交 queued run
+	// 再因角色禁用返回 409，这条从未被派发的孤儿 run 会永久占用账号并发配额，污染共享账号的后续用例与请求。
+	var resolvedRole *AgentRole
+	if roleIDRaw := strings.TrimSpace(req.RoleID); roleIDRaw != "" {
+		roleUUID, err := uuid.Parse(roleIDRaw)
+		if err != nil {
+			return apiErr(http.StatusBadRequest, "invalid_role_id", "角色 ID 不合法")
+		}
+		role, err := s.agentRoleOf(ctx, ident(ctx).WorkspaceID, roleUUID)
+		if err != nil {
+			return err
+		}
+		if role.Status != "active" {
+			return apiErr(http.StatusConflict, "agent_role_disabled", "该角色已停用，请先启用或选择其他角色")
+		}
+		resolvedRole = role
+	}
 	selected := *conv
 	if err := s.agentSelectConversationOverride(ctx, &selected, req); err != nil {
 		return err
@@ -265,23 +282,10 @@ func (s *Server) postAgentMessages(w http.ResponseWriter, r *http.Request) error
 	if req.AllowSubagents && prepared.State != nil {
 		prepared.State.AllowSubagents = true
 	}
-	// REF41 A6：角色 bot——解析 role_id 并注入 run 状态（禁用/越权角色拒绝）。
-	if roleIDRaw := strings.TrimSpace(req.RoleID); roleIDRaw != "" {
-		roleUUID, err := uuid.Parse(roleIDRaw)
-		if err != nil {
-			return apiErr(http.StatusBadRequest, "invalid_role_id", "角色 ID 不合法")
-		}
-		role, err := s.agentRoleOf(ctx, ident(ctx).WorkspaceID, roleUUID)
-		if err != nil {
-			return err
-		}
-		if role.Status != "active" {
-			return apiErr(http.StatusConflict, "agent_role_disabled", "该角色已停用，请先启用或选择其他角色")
-		}
-		if prepared.State != nil {
-			prepared.State.RoleID = role.ID.String()
-			prepared.State.Role = role
-		}
+	// REF41 A6：角色 bot——把受理前校验通过的角色注入 run 状态。
+	if resolvedRole != nil && prepared.State != nil {
+		prepared.State.RoleID = resolvedRole.ID.String()
+		prepared.State.Role = resolvedRole
 	}
 	return s.agentStreamPreparedRun(w, r, conv, protocol, prepared)
 }

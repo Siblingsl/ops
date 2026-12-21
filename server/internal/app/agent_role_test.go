@@ -146,8 +146,7 @@ func TestA6RoleCRUDAndCrossWorkspace(t *testing.T) {
 }
 
 func TestA6DisabledRoleBlocksRunStart(t *testing.T) {
-	// A6-A3：禁用角色的 run 启动被拒 agent_role_disabled（run 受理先解析角色再选模型？——
-	// 实际顺序是先选模型后解析角色，故需先 ensureToolModel 配置可用模型）。
+	// A6-A3：禁用角色的 run 启动被拒 agent_role_disabled；且拒绝发生在受理事务之前，不得遗留 queued/running run。
 	env.ensureToolModel(t)
 	a := drAccount(t, "xhs", "A6 禁用小红书")
 	_ = a
@@ -163,9 +162,28 @@ func TestA6DisabledRoleBlocksRunStart(t *testing.T) {
 		ID string `json:"id"`
 	}
 	env.mustJSON(t, "POST", "/api/v1/agent/conversations", map[string]any{}, &conv)
+	convUUID := uuid.MustParse(conv.ID)
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM agent_conversation WHERE id=$1`, convUUID)
+	})
 	env.mustJSONStatus(t, "POST", "/api/v1/agent/conversations/"+conv.ID+"/messages",
 		map[string]any{"request_id": uuid.NewString(), "text": "开始", "protocol_version": 2,
 			"role_id": created.Role.ID.String()}, nil, http.StatusConflict)
+	var lingering int
+	if err := env.srv.db.QueryRow(t.Context(),
+		`SELECT count(*) FROM agent_run WHERE conversation_id=$1 AND status IN ('queued','running')`, convUUID).Scan(&lingering); err != nil {
+		t.Fatal(err)
+	}
+	if lingering != 0 {
+		t.Fatalf("禁用角色被拒后遗留 %d 条在途 run（应为 0）", lingering)
+	}
+	if err := env.srv.db.QueryRow(t.Context(),
+		`SELECT count(*) FROM agent_message WHERE conversation_id=$1`, convUUID).Scan(&lingering); err != nil {
+		t.Fatal(err)
+	}
+	if lingering != 0 {
+		t.Fatalf("禁用角色被拒后遗留 %d 条用户消息（应为 0）", lingering)
+	}
 }
 
 func TestA6BuiltinAllowlistDenyPublishWrite(t *testing.T) {
