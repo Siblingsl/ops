@@ -64,8 +64,10 @@ func TestCreationTemplatePlatformMigration(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "cannot roll back 00143: 1 templates have explicit platform") {
 		t.Fatalf("down with platform template must be rejected with count, got %v", err)
 	}
-	if version, err := goose.GetDBVersion(database); err != nil || version != latestMigrationVersion(t) {
-		t.Fatalf("version after refused down: got %d, err=%v", version, err)
+	// UINT-W3：00144+ 后续迁移（空库可回滚）已先被回滚，00143 的 Down 被拒绝后版本停在 143，
+	// 即被拒绝的迁移本身保持已应用；列与数据保持不变。
+	if version, err := goose.GetDBVersion(database); err != nil || version != 143 {
+		t.Fatalf("version after refused down: got %d, want 143, err=%v", version, err)
 	}
 	if _, err := database.Exec(`SELECT platform FROM creation_template WHERE id=$1`, legacyID); err != nil {
 		t.Fatalf("platform column lost after refused down: %v", err)
