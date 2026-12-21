@@ -11,6 +11,7 @@ const {
   SIGNED_PATH_TRIGGERS
 } = require('../.build/platform-login.js');
 const { PlatformBrowserError } = require('../.build/platform-worker.js');
+const { buildXhsProfileSnapshot } = require('../.build/main/platform-collect.js');
 
 function fakeSession(handler) {
   const calls = [];
@@ -183,4 +184,54 @@ test('P0-1 宿主注入详情/评论只读源，未登记契约时按缺失处�
   assert.equal(detail, null, '未登记平台详情读取必须回 null，让适配器记 detail_source_missing');
   const comments = await source.fetchComments('6f0000000000000000000001');
   assert.equal(comments, null, '未登记平台评论读取必须回 null，不冒充已授权读取');
+});
+
+// E-07 / UE-07-1：account_snapshot 信封映射。取不到的字段不写值，verified_type
+// 未核验时不进快照值；field_states 原样保留供服务端逐字段合并。
+test('profile 快照信封：present 字段写值，unknown 字段省略，主体键与观测时间齐全', () => {
+  const observedAt = '2026-12-21T10:00:00.000Z';
+  const snapshot = buildXhsProfileSnapshot({
+    externalAccountKey: 'xhs_user_id:fixture-self',
+    observedAt,
+    profile: {
+      displayName: '虚构巡检号',
+      publicAccountId: 'fx_1001',
+      avatarRef: 'https://sns-avatar-qc.xhscdn.com/avatar.png',
+      bio: '虚构简介',
+      verifiedType: 'unknown',
+      remoteAccountType: null,
+      fieldStates: {
+        display_name: 'present', public_account_id: 'present', avatar_ref: 'present',
+        bio: 'present', verified_type: 'unknown', remote_account_type: 'unknown'
+      }
+    }
+  });
+  assert.equal(snapshot.identity_external_account_key, 'xhs_user_id:fixture-self');
+  assert.equal(snapshot.observed_at, observedAt);
+  assert.equal(snapshot.display_name, '虚构巡检号');
+  assert.equal(snapshot.public_account_id, 'fx_1001');
+  assert.equal(snapshot.avatar_ref, 'https://sns-avatar-qc.xhscdn.com/avatar.png');
+  assert.equal(snapshot.bio, '虚构简介');
+  assert.equal('verified_type' in snapshot, false, '未核验的 verified_type 不进快照值');
+  assert.equal('remote_account_type' in snapshot, false, '缺失的 remote_account_type 不写空串');
+  assert.deepEqual(snapshot.field_states, {
+    display_name: 'present', public_account_id: 'present', avatar_ref: 'present',
+    bio: 'present', verified_type: 'unknown', remote_account_type: 'unknown'
+  });
+});
+
+test('profile 快照信封：全缺字段时只带主体键、field_states 与观测时间，不补默认值', () => {
+  const snapshot = buildXhsProfileSnapshot({
+    externalAccountKey: 'xhs_user_id:fixture-self',
+    observedAt: '2026-12-21T10:00:00.000Z',
+    profile: {
+      displayName: null, publicAccountId: null, avatarRef: null, bio: null,
+      verifiedType: 'unknown', remoteAccountType: null,
+      fieldStates: {
+        display_name: 'unknown', public_account_id: 'unknown', avatar_ref: 'unknown',
+        bio: 'unknown', verified_type: 'unknown', remote_account_type: 'unknown'
+      }
+    }
+  });
+  assert.deepEqual(Object.keys(snapshot).sort(), ['field_states', 'identity_external_account_key', 'observed_at']);
 });

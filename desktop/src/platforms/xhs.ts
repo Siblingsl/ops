@@ -62,6 +62,25 @@ export interface XhsIdentity {
   redId: string;
 }
 
+// 账号资料快照字段，与服务端 platform_account_snapshot 列对齐（display_name /
+// public_account_id / avatar_ref / bio / verified_type / remote_account_type）。
+// 取不到的字段保持 null + field_states=unknown，不猜值；头像不合规时降为 unknown，
+// 不因此让整个 profile 失败（S05 RUNBOOK §7.3）。
+export interface XhsProfile {
+  displayName: string | null;
+  publicAccountId: string | null;
+  avatarRef: string | null;
+  bio: string | null;
+  verifiedType: string;
+  remoteAccountType: string | null;
+  fieldStates: Record<string, string>;
+}
+
+export interface XhsProfileIdentity {
+  externalAccountKey: string;
+  profile: XhsProfile;
+}
+
 // 一次签名列表请求能核验出的两项能力。分开报告，便于只提升确实核验过的那一项。
 export interface XhsListCapabilities {
   listReadable: boolean;
@@ -266,6 +285,65 @@ export function parseIdentity(payload: unknown): XhsIdentity {
   }
   const redId = typeof d.redId === 'string' ? d.redId.trim() : '';
   return { externalAccountKey: `xhs_user_id:${userId}`, redId };
+}
+
+// 头像白名单与服务端 validPlatformPublicURL(xhs) 对齐：仅 HTTPS 公开地址，
+// 拒绝凭据、片段、非 443 端口与携带 token/sign/auth 等敏感查询串的地址。
+// 与服务端一致：creator.xiaohongshu.com 或 *.xhscdn.com / xhscdn.com。
+const XHS_AVATAR_SENSITIVE_QUERY = /token|sign|auth|ticket|secret|cookie|session|credential|key/i;
+
+function isValidXhsAvatarUrl(raw: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.hash !== '') return false;
+  if (url.port !== '' && url.port !== '443') return false;
+  for (const key of url.searchParams.keys()) {
+    if (XHS_AVATAR_SENSITIVE_QUERY.test(key)) return false;
+  }
+  const host = url.hostname.toLowerCase();
+  return host === 'creator.xiaohongshu.com' || host === 'xhscdn.com' || host.endsWith('.xhscdn.com');
+}
+
+// parseXhsProfile 在已登录的 user/info 响应上解析公开可见资料；身份校验口径与
+// parseIdentity 一致。响应缺失 / 无稳定 userId 时抛稳定错误码，不返回空快照冒充成功。
+export function parseXhsProfile(payload: unknown): XhsProfileIdentity {
+  const data = (payload as { data?: unknown })?.data;
+  if (!data || typeof data !== 'object') {
+    throw new XhsAdapterError('platform_login_required', '创作中心未返回账号身份');
+  }
+  const d = data as Record<string, unknown>;
+  const userId = typeof d.userId === 'string' ? d.userId.trim() : '';
+  if (!userId) {
+    throw new XhsAdapterError('platform_identity_mismatch', '无法取得小红书的稳定账号标识');
+  }
+  const redId = typeof d.redId === 'string' ? d.redId.trim() : '';
+  const userName = typeof d.userName === 'string' ? d.userName.trim() : '';
+  const userAvatar = typeof d.userAvatar === 'string' ? d.userAvatar.trim() : '';
+  const userDesc = typeof d.userDesc === 'string' ? d.userDesc.trim() : '';
+  const role = typeof d.role === 'string' ? d.role.trim() : '';
+  const avatarRef = userAvatar !== '' && isValidXhsAvatarUrl(userAvatar) ? userAvatar : null;
+  const verifiedType = d.realNameVerified === true ? 'real_name_verified' : 'unknown';
+  const profile: XhsProfile = {
+    displayName: userName !== '' ? userName : null,
+    publicAccountId: redId !== '' ? redId : null,
+    avatarRef,
+    bio: userDesc !== '' ? userDesc : null,
+    verifiedType,
+    remoteAccountType: role !== '' ? role : null,
+    fieldStates: {
+      display_name: userName !== '' ? 'present' : 'unknown',
+      public_account_id: redId !== '' ? 'present' : 'unknown',
+      avatar_ref: avatarRef !== null ? 'present' : 'unknown',
+      bio: userDesc !== '' ? 'present' : 'unknown',
+      verified_type: d.realNameVerified === true ? 'present' : 'unknown',
+      remote_account_type: role !== '' ? 'present' : 'unknown'
+    }
+  };
+  return { externalAccountKey: `xhs_user_id:${userId}`, profile };
 }
 
 // probeCapabilities 分别判定主站与创作中心登录态：主站可用但创作中心不可用时，

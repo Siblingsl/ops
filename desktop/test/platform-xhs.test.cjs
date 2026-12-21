@@ -16,6 +16,7 @@ const {
   parseCount,
   parseIdentity,
   parseNoteBody,
+  parseXhsProfile,
   parsePostedNotesPage,
   probeCapabilities,
   probeNoteContent,
@@ -70,6 +71,73 @@ test('身份解析必须有稳定 userId，昵称不能代替', () => {
   assert.equal(id.redId, 'fx_1001');
   assert.throws(() => parseIdentity({ data: { nickname: '只有昵称' } }), (e) => e.code === 'platform_identity_mismatch');
   assert.throws(() => parseIdentity({}), (e) => e.code === 'platform_login_required');
+});
+
+// E-07 / UE-07-1：profile 阶段账号资料映射（S05 RUNBOOK §7.3）。样本全部虚构。
+test('profile 解析：公开可见字段映射到快照字段，逐字段给 present/unknown', () => {
+  const fixture = {
+    data: {
+      userId: 'fixture-self',
+      redId: 'fx_1001',
+      userName: '虚构巡检号',
+      userAvatar: 'https://sns-avatar-qc.xhscdn.com/avatar.png',
+      userDesc: '虚构简介：记录日常',
+      role: 'creator',
+      realNameVerified: true
+    }
+  };
+  const { externalAccountKey, profile } = parseXhsProfile(fixture);
+  assert.equal(externalAccountKey, 'xhs_user_id:fixture-self');
+  assert.equal(profile.displayName, '虚构巡检号');
+  assert.equal(profile.publicAccountId, 'fx_1001');
+  assert.equal(profile.avatarRef, 'https://sns-avatar-qc.xhscdn.com/avatar.png');
+  assert.equal(profile.bio, '虚构简介：记录日常');
+  assert.equal(profile.verifiedType, 'real_name_verified');
+  assert.equal(profile.remoteAccountType, 'creator');
+  assert.deepEqual(profile.fieldStates, {
+    display_name: 'present', public_account_id: 'present', avatar_ref: 'present',
+    bio: 'present', verified_type: 'present', remote_account_type: 'present'
+  });
+});
+
+test('profile 解析：缺字段写 unknown 而不是空串，头像不合规降为 unknown', () => {
+  const { profile } = parseXhsProfile({
+    data: {
+      userId: 'fixture-self',
+      // 其余字段缺失；头像 http、外域、带 token 查询串都必须拒绝。
+      userAvatar: 'http://xhscdn.com/a.png',
+      role: '',
+      realNameVerified: false
+    }
+  });
+  assert.equal(profile.displayName, null);
+  assert.equal(profile.publicAccountId, null);
+  assert.equal(profile.avatarRef, null);
+  assert.equal(profile.bio, null);
+  assert.equal(profile.verifiedType, 'unknown');
+  assert.equal(profile.remoteAccountType, null);
+  assert.deepEqual(profile.fieldStates, {
+    display_name: 'unknown', public_account_id: 'unknown', avatar_ref: 'unknown',
+    bio: 'unknown', verified_type: 'unknown', remote_account_type: 'unknown'
+  });
+
+  const unsafe = [
+    'https://evil.example.com/avatar.png',
+    'https://xhscdn.com/avatar.png?token=abc',
+    'https://creator.xiaohongshu.com:8080/a.png',
+    'not-a-url'
+  ];
+  for (const avatar of unsafe) {
+    const { profile: p } = parseXhsProfile({ data: { userId: 'fixture-self', userAvatar: avatar } });
+    assert.equal(p.avatarRef, null, `头像必须被拒: ${avatar}`);
+    assert.equal(p.fieldStates.avatar_ref, 'unknown');
+  }
+});
+
+test('profile 解析：响应缺失或无稳定 userId 抛稳定错误码，不返回空快照', () => {
+  assert.throws(() => parseXhsProfile({}), (e) => e.code === 'platform_login_required');
+  assert.throws(() => parseXhsProfile({ data: { userName: '只有昵称' } }), (e) => e.code === 'platform_identity_mismatch');
+  assert.throws(() => parseXhsProfile(null), (e) => e.code === 'platform_login_required');
 });
 
 test('PS-T03：主站登录但创作中心未登录时只报告可读范围', () => {

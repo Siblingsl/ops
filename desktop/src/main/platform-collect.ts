@@ -41,7 +41,7 @@ import { appendLoginChallengeEvidence } from '../platform-login-evidence';
 import { challengeErrorMessage, type ChallengeOutcome } from '../platforms/challenge-detect';
 import { connectionProfileDir, buildProfileMeta, profileMetaPath, removeConnectionNamespace, orphanConnections } from '../platform-profile';
 import { maybeCapturePlatformBaseline } from '../platforms/baseline-capture';
-import { parseIdentity as parseXhsIdentity, probeCapabilities as probeXhsCapabilities, collectPostedNotes, noteToObservation, normalizeXhsNoteTime, readNoteBody, readCommentFacts, toCommentResult, readFollowerTotal, XHS_API, XhsAdapterError } from '../platforms/xhs';
+import { parseIdentity as parseXhsIdentity, probeCapabilities as probeXhsCapabilities, collectPostedNotes, noteToObservation, normalizeXhsNoteTime, readNoteBody, readCommentFacts, toCommentResult, readFollowerTotal, parseXhsProfile, XHS_API, XhsAdapterError, type XhsProfile, type XhsProfileIdentity } from '../platforms/xhs';
 import { parseIdentity as parseWechatIdentity, probeCapabilities as probeWechatCapabilities, collectPublishedArticles, articleToObservation, normalizeWechatSentAt, WECHAT_MP_API, WechatAdapterError } from '../platforms/wechat-mp';
 import { buildPlatformCatalogCompletion, platformV1CoverageStopReason, PlatformClient, type PlatformObservationDraft, type PlatformClaimedRun } from '../platform-client';
 import { PlatformLoginFlow, type LoginAction } from '../platform-login-flow';
@@ -921,6 +921,10 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
     const targets = parsePlatformV2Targets(run.binding_snapshot);
     const expectedMetrics = new Set([...targets.local.keys(), ...targets.mirrors.keys()]);
     if (run.task_kind === 'account_sync' && stage === 'profile') {
+      if (platform === 'xhs') {
+        return runXhsProfileStage(client, run, source, externalAccountKey, observedAt);
+      }
+      // 公众号账号资料采集尚未实现：保持原 stub 行为，不伪造字段。
       return submitV2Control(client, run, {
         state: 'unknown', reason: 'profile_capability_unverified', observed_at: observedAt
       }, 'partial');
@@ -1218,6 +1222,66 @@ async function submitV2Control(client: PlatformClient, run: PlatformClaimedRun, 
   const receipt = await client.submitV2('control', data, { status, stopReason: typeof data.reason === 'string' ? data.reason : null });
   return { performed: true, runId: run.id, runStatus: receipt.run_status, accepted: receipt.accepted, rejected: receipt.rejected,
     stopReason: typeof data.reason === 'string' ? data.reason : null, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null };
+}
+
+// buildXhsProfileSnapshot 把适配器解析出的账号资料映射到 account_snapshot 信封。
+// 取不到的字段不写值、field_states 标 unknown；头像不合规 HTTPS 公开地址时已在适配器
+// 降为 unknown，这里不再二次推断。verified_type 未核验时不进快照值。
+export function buildXhsProfileSnapshot(input: {
+  externalAccountKey: string;
+  profile: XhsProfile;
+  observedAt: string;
+}): Record<string, unknown> {
+  const { externalAccountKey, profile, observedAt } = input;
+  const data: Record<string, unknown> = {
+    identity_external_account_key: externalAccountKey,
+    field_states: profile.fieldStates,
+    observed_at: observedAt
+  };
+  if (profile.displayName !== null) data.display_name = profile.displayName;
+  if (profile.publicAccountId !== null) data.public_account_id = profile.publicAccountId;
+  if (profile.avatarRef !== null) data.avatar_ref = profile.avatarRef;
+  if (profile.bio !== null) data.bio = profile.bio;
+  if (profile.remoteAccountType !== null) data.remote_account_type = profile.remoteAccountType;
+  if (profile.verifiedType !== 'unknown') data.verified_type = profile.verifiedType;
+  return data;
+}
+
+// runXhsProfileStage 走已登录会话的既有只读响应源读取小红书公开资料：
+// 复用既有桌面会话与域名白名单，不新增外部请求域；失败按错误码收敛，不伪造快照。
+// 核心字段（昵称 + 红号）齐全置 complete；部分缺失置 partial 并在 field_states 逐项说明。
+async function runXhsProfileStage(
+  client: PlatformClient,
+  run: PlatformClaimedRun,
+  source: ReturnType<typeof createPageResponseSource>,
+  externalAccountKey: string,
+  observedAt: string
+): Promise<PlatformCollectOutcome> {
+  let parsed: XhsProfileIdentity;
+  try {
+    parsed = parseXhsProfile(await source.fetchJSON(XHS_API.userInfo));
+  } catch (error) {
+    const code = platformCollectErrorCode(error);
+    return submitV2ControlFailure(client, run, code, code);
+  }
+  if (parsed.externalAccountKey !== externalAccountKey) {
+    return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
+  }
+  const snapshot = buildXhsProfileSnapshot({ externalAccountKey, profile: parsed.profile, observedAt });
+  await client.submitV2('account_snapshot', snapshot);
+  const states = parsed.profile.fieldStates;
+  const corePresent = states.display_name === 'present' && states.public_account_id === 'present';
+  const state = corePresent ? 'complete' : 'partial';
+  const reason = corePresent ? null : 'temporarily_unavailable';
+  const receipt = await client.submitV2('control', {
+    state,
+    ...(reason ? { reason } : {}),
+    observed_at: observedAt
+  }, { status: corePresent ? 'succeeded' : 'partial', stopReason: reason });
+  return {
+    performed: true, runId: run.id, runStatus: receipt.run_status, accepted: receipt.accepted, rejected: receipt.rejected,
+    stopReason: reason, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null
+  };
 }
 
 async function submitV2ControlFailure(client: PlatformClient, run: PlatformClaimedRun, errorCode: string, reasonCode: string): Promise<PlatformCollectOutcome> {
