@@ -785,7 +785,7 @@ export interface PeerCompareAll {
 }
 
 
-export type MetricUnit = 'users' | 'times' | 'unknown'
+export type MetricUnit = 'users' | 'times' | 'count' | 'unknown'
 
 export type MetricSource = 'manual' | 'paste' | 'file' | 'wechat_api' | 'screenshot' | 'wechat_browser' | 'xhs_browser'
 
