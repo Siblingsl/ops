@@ -1,0 +1,86 @@
+/* B-08 / UB-08-4：技能效果看板（只读）自有样式；不改动全局样式与既有 token。 */
+
+.skills-impact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skills-impact__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .skills-impact__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skills-impact__stat {
+  border: 1px solid var(--ops-border, #e5e7eb);
+  border-radius: 10px;
+  background: var(--ops-subtle, #f8fafc);
+  padding: 10px 12px;
+}
+
+.skills-impact__stat-label {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.skills-impact__stat-value {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.skills-impact__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.skills-impact__table th,
+.skills-impact__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ops-border, #eef2f7);
+  text-align: left;
+}
+
+.skills-impact__table th {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.skills-impact__warning {
+  border: 1px solid var(--ops-border, #e5e7eb);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skills-impact__warning-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.skills-impact__warning-reason {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.skills-impact__hint {
+  font-size: 11.5px;
+  color: #6b7280;
+}

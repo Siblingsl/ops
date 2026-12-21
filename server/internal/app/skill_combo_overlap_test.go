@@ -188,3 +188,53 @@ func TestDEEP03ComboOverlapImpactAndResolveCardinality(t *testing.T) {
 		t.Fatalf("cardinality must stay ≤%d, got %d", skillEffectiveLimit, len(res.Selected))
 	}
 }
+
+// UB-08-1：类别判定纯函数——同任务冲突在高重叠 + 共享任务类型时命中。
+func TestComboCategoriesSameTaskConflict(t *testing.T) {
+	shared := strings.Repeat("标题先抛冲突再给三步解法并引用真实案例验证效果。", 10)
+	self := skillComboPeer{ID: uuid.New(), Name: "甲", Instructions: shared + "甲收尾。", TaskTypes: []string{"title", "summary"}}
+	peer := skillComboPeer{ID: uuid.New(), Name: "乙", Instructions: shared + "乙收尾。", TaskTypes: []string{"title"}}
+	score := skillInstructionOverlapScore(self.Instructions, peer.Instructions)
+	cats := evaluateComboCategories(self, peer, score)
+	if !containsComboCategory(cats, comboCategoryOverlap) {
+		t.Fatalf("high overlap must be flagged: %v", cats)
+	}
+	if !containsComboCategory(cats, comboCategorySameTask) {
+		t.Fatalf("shared task title must be flagged as same_task_conflict: %v", cats)
+	}
+	if containsComboCategory(cats, comboCategoryContradiction) {
+		t.Fatalf("aligned instructions must not be contradiction: %v", cats)
+	}
+}
+
+// UB-08-1：指令矛盾——同一任务上一条偏约束/禁止、另一条偏允许/建议。
+func TestComboCategoriesInstructionContradiction(t *testing.T) {
+	self := skillComboPeer{ID: uuid.New(), Name: "约束", Instructions: "禁止使用夸张标题，不得编造数据，不得夸大效果。", TaskTypes: []string{"title"}}
+	peer := skillComboPeer{ID: uuid.New(), Name: "宽松", Instructions: "可以适当美化表达，建议加入吸引读者的案例，不妨多用感叹号。", TaskTypes: []string{"title"}}
+	cats := evaluateComboCategories(self, peer, 0.1)
+	if !containsComboCategory(cats, comboCategoryContradiction) {
+		t.Fatalf("opposite polarity on shared task must be contradiction: %v", cats)
+	}
+	if containsComboCategory(cats, comboCategorySameTask) {
+		t.Fatalf("low overlap must not be same_task_conflict: %v", cats)
+	}
+}
+
+// UB-08-1：平台/形态不匹配——两条技能面向互不相交的平台。
+func TestComboCategoriesPlatformFormatMismatch(t *testing.T) {
+	self := skillComboPeer{ID: uuid.New(), Name: "公众号", Instructions: "围绕读者痛点组织三段式正文。", Platforms: []string{"wechat_mp"}, ContentFormats: []string{"long_article"}, TaskTypes: []string{"title"}}
+	peer := skillComboPeer{ID: uuid.New(), Name: "小红书", Instructions: "按话题标签铺陈短笔记。", Platforms: []string{"xhs"}, ContentFormats: []string{"image_note"}, TaskTypes: []string{"title"}}
+	cats := evaluateComboCategories(self, peer, 0.1)
+	if !containsComboCategory(cats, comboCategoryPlatformFormat) {
+		t.Fatalf("disjoint platform/format must be flagged: %v", cats)
+	}
+}
+
+func containsComboCategory(cats []string, want string) bool {
+	for _, c := range cats {
+		if c == want {
+			return true
+		}
+	}
+	return false
+}

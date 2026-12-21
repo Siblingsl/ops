@@ -6,9 +6,10 @@ import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
 import { Badge, Button, Card, CardHeader, Empty, FormatBadge, Input, Notice, PageHeader, PageState, platformLabelOf, Tabs } from '@/components/ui'
 import { api, errorMessage, get, rawRequest } from '@/lib/api'
-import { emptySkillForm, skillFields, skillScopeLabel, type SkillDefinition, type SkillForm, type SkillImpact, type SkillList } from '@/lib/skills'
+import { emptySkillForm, skillFields, skillScopeLabel, type SkillComboWarning, type SkillDefinition, type SkillForm, type SkillImpact, type SkillList } from '@/lib/skills'
 import { useAccounts, useMe } from '@/lib/session'
 import SkillEditor from './SkillEditor'
+import '@/styles/skills-impact.css'
 
 /** D-224 / OPT-W02：桌面端直接渲染技能库，CRUD、另存副本、导入导出均在同一页面完成。 */
 export default function Skills() {
@@ -162,6 +163,7 @@ function SkillDefinitionDialog({ id, mode, onClose, onCopy, onSaved }: {
         <h3 className="text-[13px] font-semibold text-ink-800">完整指令（只读）</h3>
         <pre className="mt-2 whitespace-pre-wrap break-words rounded-lg bg-mist-50 p-3 font-sans text-[13px] leading-relaxed text-mist-700">{def.instructions}</pre>
       </section>
+      <SkillImpactPanel skillId={def.id} />
       {(def.procedure?.length ?? 0) > 0 && <SkillProcedureTimeline skill={def} />}
       <p className="rounded-lg bg-mist-50 px-3 py-2 text-[12.5px] text-mist-500">{def.task_enabled ? '生成入口已开启' : '生成入口已关闭'}；{def.agent_enabled ? '智能体入口已开启' : '智能体入口已关闭'}</p>
     </div>
@@ -200,6 +202,78 @@ function DeleteSkillButton({ skill, onDeleted }: { skill: SkillDefinition; onDel
  * A5（D-211）：procedure 步骤时间线。每步显示序号、标题、动作、门禁与工具；
  * gate=confirm 标注“需确认”。只展示，不执行。
  */
+type ImpactComboWarning = SkillComboWarning & { category?: string }
+type SkillImpactView = Omit<SkillImpact, 'combo_warnings'> & { combo_warnings?: ImpactComboWarning[] }
+
+const comboCategoryLabel: Record<string, string> = {
+  instruction_overlap: '指令重叠',
+  same_task_conflict: '同任务冲突',
+  instruction_contradiction: '指令矛盾',
+  platform_format_mismatch: '平台/形态不匹配',
+  budget_exceeded: '预算超限',
+}
+
+function adoptRateText(rate: number) {
+  return `${Math.round((Number.isFinite(rate) ? rate : 0) * 100)}%`
+}
+
+/**
+ * UB-08-4：技能效果看板（只读）。基于既有 /skills/{id}/impact 的 history 与 combo_warnings，
+ * 展示采用率/效果对比与组合体检提示；不提供任何写入或批量切换入口。
+ */
+function SkillImpactPanel({ skillId }: { skillId: string }) {
+  const me = useMe()
+  const impact = useQuery({
+    queryKey: ['skill-impact', me.data?.user_id, me.data?.workspace.id, skillId],
+    queryFn: ({ signal }) => get<SkillImpactView>(`/skills/${skillId}/impact?action=update`, { signal }),
+    staleTime: 0,
+    refetchOnWindowFocus: false,
+  })
+  if (impact.error) {
+    return <section className="rounded-xl border border-mist-100 bg-white p-4"><p className="text-[12.5px] text-mist-500">无权限读取该技能的效果数据。</p></section>
+  }
+  const history = impact.data?.history
+  const warnings = impact.data?.combo_warnings ?? []
+  return (
+    <section className="rounded-xl border border-mist-100 bg-white p-4">
+      <h3 className="text-[13px] font-semibold text-ink-800">效果与组合体检（只读）</h3>
+      {(!history || history.uses === 0) && <p className="mt-1 text-[12.5px] text-mist-500">暂无历史采样数据。</p>}
+      {history && history.uses > 0 && (
+        <div className="skills-impact mt-2">
+          <div className="skills-impact__stats">
+            <div className="skills-impact__stat"><span className="skills-impact__stat-label">已使用</span><span className="skills-impact__stat-value">{history.uses}</span></div>
+            <div className="skills-impact__stat"><span className="skills-impact__stat-label">已采用</span><span className="skills-impact__stat-value">{history.adopted}</span></div>
+            <div className="skills-impact__stat"><span className="skills-impact__stat-label">已发布</span><span className="skills-impact__stat-value">{history.published}</span></div>
+            <div className="skills-impact__stat"><span className="skills-impact__stat-label">采用率</span><span className="skills-impact__stat-value">{adoptRateText(history.adopt_rate)}</span></div>
+          </div>
+          {history.by_task.length > 0 && (
+            <table className="skills-impact__table">
+              <thead><tr><th>任务</th><th>使用</th><th>采用</th><th>采用率</th></tr></thead>
+              <tbody>{history.by_task.map(t => (
+                <tr key={t.task_type}><td>{t.task_type}</td><td>{t.uses}</td><td>{t.adopted}</td><td>{adoptRateText(t.adopt_rate)}</td></tr>
+              ))}</tbody>
+            </table>
+          )}
+        </div>
+      )}
+      {warnings.length > 0 && (
+        <div className="mt-3 space-y-2">
+          {warnings.map((w, i) => (
+            <div key={`${w.other_skill_id}-${i}`} className="skills-impact__warning">
+              <div className="skills-impact__warning-head">
+                <Badge tone="gamboge">{comboCategoryLabel[w.category ?? ''] ?? '组合提示'}</Badge>
+                <span>{w.other_name || '账号内组合'}</span>
+              </div>
+              <p className="skills-impact__warning-reason">{w.reason}</p>
+              {w.suggested_exclude_skill_id && <p className="skills-impact__hint">建议较弱项：{w.other_name || w.suggested_exclude_skill_id}（仅提示，需逐项确认停用）</p>}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
 function SkillProcedureTimeline({ skill }: { skill: SkillDefinition }) {
   return <div data-testid="skill-procedure-timeline" className="rounded-xl border border-mist-100 bg-white p-4">
     <p className="text-[13px] font-semibold text-ink-800">流程步骤（v{skill.procedure_version ?? 1}）</p>

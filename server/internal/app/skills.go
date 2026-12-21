@@ -192,6 +192,9 @@ func (s *Server) resolveSkillSetQ(ctx context.Context, q skillQuerier, in SkillR
 		res.Items = append(res.Items, item)
 	}
 
+	// B-08 / UB-08-2：旁路记录被过滤的公共技能及原因（只读建议，不自动切换技能；个人技能不记录）。
+	s.recordSkillExclusions(ctx, buildExclusionRecords(in, res.Items))
+
 	// 排序（6.1 节第 5 项 + DEEP-03）：层→priority 升序→历史有效性权重降序→绑定创建时间→技能 UUID。
 	// 权重只作同层同 priority 的次级键；入选上限仍为 20（基数不变），不改变过滤集合。
 	weightIDs := make([]uuid.UUID, 0, len(res.Items))
