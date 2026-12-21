@@ -34,7 +34,7 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
     Module._load = originalLoad;
   }
 
-  assert.deepEqual(Object.keys(exposed), ['opsDesktopUI']);
+  assert.deepEqual(Object.keys(exposed).sort(), ['conversationShare', 'desktopMedia', 'opsDesktopUI']);
   assert.deepEqual(Object.keys(exposed.opsDesktopUI).sort(), [
     'actComputerUIA',
     'captureLongImage',
@@ -1280,5 +1280,96 @@ test('POLISH-02: 诊断两通道 invoke 抛错压成 desktop_diagnostics_unavail
   });
   assert.deepEqual(await exposed.opsDesktopUI.exportClientDiagnostics(), {
     ok: false, code: 'desktop_diagnostics_unavailable', message: '本机诊断信息导出暂不可用，请重试。',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// B-06 / D-238：对话导出 PDF 桥（window.conversationShare.exportPdf）。
+// ---------------------------------------------------------------------------
+
+test('B-06: conversationShare.exportPdf 转发固定通道并收敛结果', async () => {
+  const exposed = {};
+  const invokes = [];
+  const ipcRenderer = {
+    on() {}, removeListener() {},
+    invoke(channel, payload) { invokes.push({ channel, payload }); return Promise.resolve({ ok: true, path: 'C:\\Users\\me\\demo.pdf' }); },
+  };
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposed[n] = v; } }, ipcRenderer });
+  const result = await exposed.conversationShare.exportPdf({ title: '我的 对话', html: '<h1>hi</h1>' });
+  assert.deepEqual(result, { ok: true, path: 'C:\\Users\\me\\demo.pdf' });
+  assert.equal(invokes.length, 1);
+  assert.equal(invokes[0].channel, 'conversation-share:export-pdf');
+  assert.equal(invokes[0].payload.title, '我的 对话');
+  assert.equal(invokes[0].payload.html, '<h1>hi</h1>');
+
+  // 空 HTML 本地拦截，不发 IPC。
+  await exposed.conversationShare.exportPdf({ title: 'x', html: '' });
+  assert.equal(invokes.length, 1);
+
+  // invoke 抛错压成固定不可用码。
+  const exposedThrow = {};
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposedThrow[n] = v; } },
+    ipcRenderer: { on() {}, removeListener() {}, invoke: async () => { throw new Error('no handler'); } } });
+  assert.deepEqual(await exposedThrow.conversationShare.exportPdf({ title: 'x', html: '<p>y</p>' }), {
+    ok: false, code: 'conversation_share_unavailable', message: '本机对话导出暂不可用，请重试。',
+  });
+});
+
+// ---------------------------------------------------------------------------
+// D-01 / UD-01-4：本机视频导入桥（window.desktopMedia.importLocalVideo）。
+// ---------------------------------------------------------------------------
+
+test('D-01: desktopMedia.importLocalVideo 参数本机拦截，合法入参只透传白名单键', async () => {
+  const exposed = {};
+  const invokes = [];
+  const ipcRenderer = {
+    on() {}, removeListener() {},
+    invoke(channel, payload) { invokes.push({ channel, payload }); return Promise.resolve({
+      ok: true, assetId: 'asset-1', role: 'primary_video', fileName: 'demo.mp4', storageMode: 'desktop_local',
+      sha256: 'abc', durationMs: 120000, width: 1080, height: 1920, fps: 30,
+      degraded: false, warning: '', frames: [{ index: 1, dataUrl: 'data:image/jpeg;base64,AAA', width: 1080, height: 1920 }],
+      duplicate: false,
+    }); },
+  };
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposed[n] = v; } }, ipcRenderer });
+
+  for (const bad of [null, '', 'not-a-id/../x', { workId: '' }, { workId: 'x'.repeat(65) }]) {
+    const result = await exposed.desktopMedia.importLocalVideo(bad);
+    assert.equal(result.ok, false);
+    assert.equal(result.code, 'invalid_argument');
+  }
+  assert.equal(invokes.length, 0, '非法 workId 不得发起 IPC');
+
+  const result = await exposed.desktopMedia.importLocalVideo('work_1', { role: 'cover_landscape', languageCode: 'zh-CN', frameCount: 3 });
+  assert.equal(result.ok, true);
+  assert.equal(invokes.length, 1);
+  assert.equal(invokes[0].channel, 'media-local-video:import');
+  assert.deepEqual(invokes[0].payload, { workId: 'work_1', role: 'cover_landscape', languageCode: 'zh-CN', frameCount: 3 });
+  assert.equal(result.frames.length, 1);
+  assert.equal(result.frames[0].dataUrl, 'data:image/jpeg;base64,AAA');
+
+  // 关键帧数量 3–5 之外本地拦截。
+  await exposed.desktopMedia.importLocalVideo('work_1', { frameCount: 6 });
+  assert.equal(invokes.length, 1);
+});
+
+test('D-01: 返回值夹带本机路径不进渲染器；invoke 抛错压不可用', async () => {
+  const exposed = {};
+  const ipcRenderer = {
+    on() {}, removeListener() {},
+    invoke() { return Promise.resolve({ ok: true, assetId: 'asset-1', localPath: 'C:\\Users\\me\\demo.mp4', fileName: 'demo.mp4' }); },
+  };
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposed[n] = v; } }, ipcRenderer });
+  const result = await exposed.desktopMedia.importLocalVideo('work_1');
+  // localPath 不在白名单，收敛后不出现；assetId 原样透出。
+  assert.equal(result.ok, true);
+  assert.equal('localPath' in result, false);
+  assert.equal(result.assetId, 'asset-1');
+
+  const exposedThrow = {};
+  loadPreload({ contextBridge: { exposeInMainWorld(n, v) { exposedThrow[n] = v; } },
+    ipcRenderer: { on() {}, removeListener() {}, invoke: async () => { throw new Error('no handler'); } } });
+  assert.deepEqual(await exposedThrow.desktopMedia.importLocalVideo('work_1'), {
+    ok: false, code: 'media_local_video_unavailable', message: '本机视频导入暂不可用，请重试。',
   });
 });

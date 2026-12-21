@@ -39,15 +39,53 @@ function specBadge(asset: MediaAsset) {
 interface VideoAssetsPanelProps {
   work: Work
   canWrite: boolean
-  // 本机导入由桌面 preload/IPC 接线提供（UINT-W3）；接线前按钮置灰提示。
+  // 本机导入由桌面 preload/IPC（window.desktopMedia.importLocalVideo）接线；显式传入时优先使用。
   onImportLocal?: () => void
+}
+
+type DesktopLocalVideoResult =
+  | { ok: true; fileName?: string; warning?: string; duplicate?: boolean }
+  | { ok: false; code?: string; message?: string }
+
+function desktopMediaBridge(): { importLocalVideo?: (workId: string, opts?: { role?: string }) => Promise<DesktopLocalVideoResult> } | undefined {
+  return (window as unknown as { desktopMedia?: { importLocalVideo?: (workId: string, opts?: { role?: string }) => Promise<DesktopLocalVideoResult> } }).desktopMedia
 }
 
 export function VideoAssetsPanel({ work, canWrite, onImportLocal }: VideoAssetsPanelProps) {
   const [assets, setAssets] = useState<MediaAsset[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [importing, setImporting] = useState(false)
   const [removing, setRemoving] = useState<string | null>(null)
+  const desktopImport = typeof desktopMediaBridge()?.importLocalVideo === 'function'
+  const canImportLocal = Boolean(onImportLocal) || desktopImport
+
+  const importFromLocal = async () => {
+    if (importing) return
+    if (onImportLocal) {
+      onImportLocal()
+      return
+    }
+    const bridge = desktopMediaBridge()
+    if (!bridge?.importLocalVideo) return
+    setImporting(true)
+    setError('')
+    setNotice('')
+    try {
+      const result = await bridge.importLocalVideo(work.id, { role: 'primary_video' })
+      if (!result.ok) {
+        if (result.code !== 'canceled') setError(result.message || '本机视频导入失败')
+        return
+      }
+      if (result.warning) setNotice(result.warning)
+      await load()
+    } catch (reason) {
+      setError(errorMessage(reason))
+    } finally {
+      setImporting(false)
+    }
+  }
 
   const load = async () => {
     setLoading(true)
@@ -95,17 +133,18 @@ export function VideoAssetsPanel({ work, canWrite, onImportLocal }: VideoAssetsP
             </p>
           </div>
           {canWrite && (
-            <Button size="sm" variant="secondary" disabled={!onImportLocal} onClick={() => onImportLocal?.()}>
-              导入本机视频
+            <Button size="sm" variant="secondary" disabled={!canImportLocal || importing} onClick={() => void importFromLocal()}>
+              {importing ? '导入中…' : '导入本机视频'}
             </Button>
           )}
         </div>
 
-        {!onImportLocal && (
+        {!canImportLocal && (
           <div className="px-4 pt-3">
-            <Notice tone="gamboge">本机文件选择与探测由桌面端 preload/IPC 接线提供；接线前可先在本机准备文件，登记元数据后在此查看。</Notice>
+            <Notice tone="gamboge">本机文件选择与探测仅桌面客户端提供；当前环境不支持本机导入，可先在本机准备文件，登记元数据后在此查看。</Notice>
           </div>
         )}
+        {notice && <div className="px-4 pt-3"><Notice tone="gamboge">{notice}</Notice></div>}
         {error && <div className="px-4 pt-3"><Notice tone="red">{error}</Notice></div>}
 
         <div className="p-4">

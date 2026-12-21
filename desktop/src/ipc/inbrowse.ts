@@ -84,6 +84,13 @@ export function registerInBrowseIpcHandlers(deps: {
     requireInBrowse(event).clearPickedElement();
     return null;
   });
+  // A-07 / UA-07-6：只读摘取活动 Reddit 帖子的结构化信号草稿（标题/社区/可见分数/Top5 评论）。
+  // 主进程不自动提交；预览确认后由渲染器单条 POST /intelligence/signals/desktop-capture（会话鉴权）。
+  ipcHandle('inbrowse:capture-reddit-signal', (event, raw) => {
+    const controller = requireInBrowse(event);
+    const tabID = typeof raw === 'string' && raw ? raw : undefined;
+    return controller.captureRedditSignal(tabID);
+  });
   // DEV-AI27-08g（27 §14.5）：浏览数据管理——只读统计与受控清理，仅 persist:ops-inbrowse。
   ipcHandle('inbrowse:data-stats', () => inBrowseDataStats());
   ipcHandle('inbrowse:clear-data', (event, raw) => {

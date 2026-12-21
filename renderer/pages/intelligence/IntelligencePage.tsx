@@ -5,6 +5,7 @@ import {
   Badge, Button, Card, cn, Empty, Field, Input, Notice, PageHeader, Select, Switch, Tabs,
 } from '@/components/ui'
 import { errorMessage, get, patch, post } from '@/lib/api'
+import { invokeDesktopInBrowse } from '@/lib/platform-bridge'
 import { useCanWrite, useCurrentAccount } from '@/lib/session'
 import type { Account } from '@/lib/types'
 import type {
@@ -41,8 +42,19 @@ const gapTone: Record<IntelligenceGap, 'red' | 'gamboge' | 'green' | 'gray'> = {
   unknown: 'gray',
 }
 
+type DesktopSignalDraft = {
+  url: string
+  subreddit: string
+  title: string
+  score: number | null
+  num_comments: number | null
+  comments: string[]
+}
+
 export default function IntelligencePage() {
   const [tab, setTab] = useState<'signals' | 'sources'>('signals')
+  const [desktopDraft, setDesktopDraft] = useState<DesktopSignalDraft | null>(null)
+  const [capturing, setCapturing] = useState(false)
   const canWrite = useCanWrite()
   const current = useCurrentAccount()
   const qc = useQueryClient()
@@ -123,6 +135,48 @@ export default function IntelligencePage() {
     onError: (e) => toast.error(errorMessage(e)),
   })
 
+  // A-07 Tier 2B：桌面内置浏览只读摘取当前 Reddit 帖 → 预览确认后单条入库（不自动提交）。
+  const desktopCaptureMutation = useMutation({
+    mutationFn: (draft: DesktopSignalDraft) =>
+      post('/intelligence/signals/desktop-capture', {
+        url: draft.url,
+        title: draft.title,
+        subreddit: draft.subreddit,
+        score: draft.score ?? undefined,
+        num_comments: draft.num_comments ?? undefined,
+        comments: draft.comments,
+      }),
+    onSuccess: () => {
+      toast.success('已存为情报信号')
+      setDesktopDraft(null)
+      invalidate()
+    },
+    onError: (e) => toast.error(errorMessage(e)),
+  })
+
+  const captureFromDesktop = async () => {
+    if (capturing) return
+    setCapturing(true)
+    try {
+      const res = await invokeDesktopInBrowse('inbrowse:capture-reddit-signal')
+      if (!res.ok) {
+        toast.error(res.message || '当前环境不支持桌面浏览摘取')
+        return
+      }
+      const outer = res.data as { ok?: boolean; reason?: string; data?: DesktopSignalDraft } | null
+      if (!outer?.ok || !outer.data) {
+        toast.error(outer?.reason || '未读取到当前 Reddit 帖子内容（请先在内置浏览打开帖子页）')
+        return
+      }
+      setDesktopDraft(outer.data)
+      toast.success('已读取当前帖子，请核对预览后确认保存')
+    } catch (e) {
+      toast.error(errorMessage(e))
+    } finally {
+      setCapturing(false)
+    }
+  }
+
   return (
     <div className="intelligence-page">
       <PageHeader
@@ -137,6 +191,34 @@ export default function IntelligencePage() {
           { value: 'sources', label: '雷达来源', count: sourcesQuery.data?.length ?? 0 },
         ]}
       />
+      {tab === 'signals' && (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {canWrite && (
+            <Button size="sm" variant="secondary" disabled={capturing} onClick={() => void captureFromDesktop()}>
+              {capturing ? '读取中…' : '从桌面浏览摘取本帖'}
+            </Button>
+          )}
+          <span className="text-[11px] text-mist-400">仅读取内置浏览当前打开的 Reddit 帖子可见内容，预览确认后单条保存。</span>
+        </div>
+      )}
+      {desktopDraft && (
+        <Card className="mb-3 p-4" data-testid="intelligence-desktop-draft">
+          <p className="text-[13px] font-semibold text-mist-900">预览：确认后保存为情报信号</p>
+          <p className="mt-1 text-[12px] text-mist-700">r/{desktopDraft.subreddit} · {desktopDraft.title}</p>
+          <p className="mt-0.5 text-[11px] text-mist-500">
+            {desktopDraft.url} · 分数 {desktopDraft.score ?? '未知'} · 评论 {desktopDraft.num_comments ?? '未知'}
+          </p>
+          {desktopDraft.comments.length > 0 && (
+            <ul className="mt-1 list-disc pl-4 text-[11px] text-mist-600">
+              {desktopDraft.comments.slice(0, 5).map((item, idx) => <li key={idx}>{item}</li>)}
+            </ul>
+          )}
+          <div className="mt-2 flex gap-2">
+            <Button size="sm" disabled={desktopCaptureMutation.isPending} onClick={() => desktopCaptureMutation.mutate(desktopDraft)}>确认保存为情报</Button>
+            <Button size="sm" variant="ghost" onClick={() => setDesktopDraft(null)}>取消</Button>
+          </div>
+        </Card>
+      )}
       {tab === 'signals' ? (
         <SignalList
           signals={signalsQuery.data ?? []}

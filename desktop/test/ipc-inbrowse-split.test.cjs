@@ -14,7 +14,8 @@ test('DT-08-8: ipc/inbrowse.ts 存在且承载全部 14 个 inbrowse 通道', ()
   const inbrowseSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'ipc', 'inbrowse.ts'), 'utf8');
   for (const channel of ['inbrowse:set-bounds', 'inbrowse:navigate', 'inbrowse:back', 'inbrowse:forward',
     'inbrowse:reload', 'inbrowse:stop', 'inbrowse:open-tab', 'inbrowse:switch-tab', 'inbrowse:reorder-tab',
-    'inbrowse:close-tab', 'inbrowse:close', 'inbrowse:snapshot', 'inbrowse:data-stats', 'inbrowse:clear-data']) {
+    'inbrowse:close-tab', 'inbrowse:close', 'inbrowse:snapshot', 'inbrowse:capture-reddit-signal',
+    'inbrowse:data-stats', 'inbrowse:clear-data']) {
     assert.ok(inbrowseSource.includes(`ipcHandle('${channel}'`), `inbrowse.ts 应注册 ${channel}`);
   }
 });

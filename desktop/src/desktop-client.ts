@@ -495,6 +495,16 @@ export class DesktopClient extends ConfigMixin(PlatformMixin(ModelsMixin(Channel
     return { userId: auth.user_id, username: auth.username };
   }
 
+  /** D-01 / UD-01-4：以当前会话登记作品本机视频媒体资产（desktop_local）。大文件本体不上送，只登记元数据/哈希/规格。 */
+  async registerWorkMediaAsset(workId: string, payload: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const auth = await this.getAuthInfo();
+    return this.request<Record<string, unknown>>(`/works/${encodeURIComponent(workId)}/media-assets`, {
+      method: 'POST',
+      headers: { 'X-CSRF-Token': auth.csrf_token },
+      body: JSON.stringify(payload),
+    });
+  }
+
   // 命令执行器的写请求由主进程发起，没有页面里的 CSRF 注入；这里按当前会话补一次。
   private async commandMutationHeaders(): Promise<Record<string, string>> {
     try {

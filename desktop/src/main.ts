@@ -9,6 +9,7 @@ import {
   nativeTheme,
   powerMonitor,
   protocol,
+  safeStorage,
   session,
   shell,
   WebContentsView,
@@ -17,6 +18,7 @@ import {
   type WebContents
 } from 'electron';
 import fs from 'node:fs/promises';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ensureProductBridge, startBrowserBridgeDiagnostics, stopActiveBridge } from './browser-bridge';
@@ -34,6 +36,9 @@ import { createDesktopUpdateChecker, type DesktopUpdateChecker } from './update-
 // POLISH-02（docs/43 §4 第 3.2 条）：本机连接/运行/版本诊断——只读 16 键摘要与脱敏导出。
 import { registerClientDiagnosticsIpcHandlers } from './ipc/client-diagnostics';
 import { registerInBrowseIpcHandlers } from './ipc/inbrowse';
+import { registerConversationShareIpcHandlers } from './ipc/conversation-share';
+import { registerMediaLocalVideoIpcHandlers } from './ipc/media-local-video';
+import { LocalVideoImporter, encryptedFileIndexStore } from './media/local-video';
 import { registerBrowserIpcHandlers } from './ipc/browser';
 import { registerSettingsIpcHandlers } from './ipc/settings';
 import { ComputerWorkerHost } from './computer-worker-host';
@@ -835,6 +840,35 @@ function registerIpcHandlers(): void {
   // OPT-U03（docs/43 §4）：小红书人工接管包的图片有序导出——通道整体在 ipc/publish-pack.ts，
   // 落盘根目录/大小上限/业务窗口守卫都在该模块内；main.ts 不内联通道。
   registerPublishPackIpcHandlers({ ipcHandle, businessWindow: () => businessWindow, isBusinessUrl });
+  // B-06 / D-238：对话导出 PDF——通道整体在 ipc/conversation-share.ts；业务窗口守卫在该模块内，
+  // preload 桥（window.conversationShare）并入 business-ui-preload（Electron 单业务窗口单 preload）。
+  registerConversationShareIpcHandlers({ ipcHandle, businessWindow: () => businessWindow, isBusinessUrl });
+  // D-01 / UD-01-4：本机视频导入——探测/哈希/关键帧/云端登记/本机加密索引整体在
+  // ipc/media-local-video.ts 与 media/local-video.ts；网关走当前会话鉴权 REST，大文件本体不上送。
+  const mediaLocalIndexPath = path.join(app.getPath('userData'), 'media-local-index.bin');
+  const mediaLocalVideoImporter = new LocalVideoImporter({
+    storage: encryptedFileIndexStore(
+      (plaintext) => safeStorage.encryptString(plaintext),
+      (blob) => safeStorage.decryptString(blob),
+      () => {
+        try { return readFileSync(mediaLocalIndexPath); } catch { return null; }
+      },
+      (data) => {
+        mkdirSync(path.dirname(mediaLocalIndexPath), { recursive: true });
+        writeFileSync(mediaLocalIndexPath, data);
+      },
+    ),
+  });
+  registerMediaLocalVideoIpcHandlers({
+    ipcHandle,
+    businessWindow: () => businessWindow,
+    isBusinessUrl,
+    importer: mediaLocalVideoImporter,
+    registerAsset: async (workId, payload) => {
+      if (!desktopClient) throw new Error('桌面客户端尚未登录，请先登录后再导入本机视频。');
+      return desktopClient.registerWorkMediaAsset(workId, payload);
+    },
+  });
   // OPT-U04（docs/43 §4）：平台重登与本机设置面板的固定 IPC——通道与校验都在 ipc/desktop-ui.ts，
   // 业务页不再依赖会被拦截的 window.open；原 setWindowOpenHandler 的 ops-desktop://ui/* 兼容保留。
   registerDesktopUiIpcHandlers({ ipcHandle, businessWindow: () => businessWindow, isBusinessUrl, applyIntent: applyDesktopUiIntent });

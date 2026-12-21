@@ -7,6 +7,10 @@ const PLATFORM_INTENT_RESULT_CHANNEL = 'desktop-ui:platform-intent-result';
 const CX_LONG_IMAGE_CAPTURE_CHANNEL = 'cx-long-image:capture';
 // OPT-U03（docs/43 §4）：小红书人工接管包的有序图片导出通道（参数与结果都在本侧先校验）。
 const PUBLISH_PACK_XHS_IMAGES_CHANNEL = 'publish-pack:open-xhs-images';
+// B-06 / D-238：对话导出 PDF 通道（主进程 webContents.printToPDF 落盘；只读离线 HTML）。
+const CONVERSATION_EXPORT_PDF_CHANNEL = 'conversation-share:export-pdf';
+// D-01 / UD-01-4：本机视频导入通道（选文件→探测→哈希→关键帧→云端登记元数据→本机加密索引）。
+const LOCAL_VIDEO_IMPORT_CHANNEL = 'media-local-video:import';
 // OPT-U04（docs/43 §4）：平台重登与本机设置面板的固定意图通道（不再依赖 window.open）。
 const DESKTOP_UI_OPEN_PLATFORM_LOGIN_CHANNEL = 'desktop-ui:open-platform-login';
 const DESKTOP_UI_SETTINGS_PANEL_CHANNEL = 'desktop-ui:settings-panel';
@@ -40,6 +44,41 @@ type SettingsOpenListener = () => void;
 type LocalSettingsStateListener = (state: LocalSettingsState) => void;
 type PlatformIntentResultListener = (result: PlatformIntentResult) => void;
 type ClientHealthListener = (health: DesktopClientHealth) => void;
+
+// B-06 / D-238：对话导出 PDF 入参/结果（与 ipc/conversation-share.ts 契约一致）。
+type ConversationExportPdfInput = { title: string; html: string };
+type ConversationExportPdfResult = {
+  ok: boolean;
+  path?: string;
+  code?: string;
+  message?: string;
+};
+
+// D-01 / UD-01-4：本机视频导入结果（与 ipc/media-local-video.ts 契约一致；本机路径不进渲染器）。
+type LocalVideoImportFrame = {
+  index: number;
+  dataUrl: string;
+  width: number | null;
+  height: number | null;
+};
+type LocalVideoImportResult =
+  | { ok: false; code: string; message: string }
+  | {
+      ok: true;
+      assetId: string;
+      role: string;
+      fileName: string;
+      storageMode: 'desktop_local';
+      sha256: string | null;
+      durationMs: number | null;
+      width: number | null;
+      height: number | null;
+      fps: number | null;
+      degraded: boolean;
+      warning: string;
+      frames: LocalVideoImportFrame[];
+      duplicate: boolean;
+    };
 
 // OPT-E02（docs/43 §5）：更新状态固定 9 键。preload 对推送与 invoke 返回值都做
 // 键集合 + 类型白名单收敛，多余键整份拒绝；渲染器拿不到未校验的下载地址。
@@ -379,6 +418,46 @@ function parseXhsManualImageExportResult(raw: unknown): XhsManualImageExportResu
     fileNames.push(name);
   }
   return { ok: true, count, fileNames };
+}
+
+// D-01 / UD-01-4：本机视频导入结果白名单收敛——只接受固定字段；本机绝对路径/内部键不进渲染器。
+function parseLocalVideoImportFrame(raw: unknown): LocalVideoImportFrame | null {
+  const v = asRecord(raw);
+  if (!v || typeof v.index !== 'number' || typeof v.dataUrl !== 'string') return null;
+  const num = (x: unknown): number | null => typeof x === 'number' && Number.isFinite(x) ? x : null;
+  return { index: Math.round(v.index), dataUrl: v.dataUrl.slice(0, 1_000_000), width: num(v.width), height: num(v.height) };
+}
+
+function parseLocalVideoImportResult(raw: unknown): LocalVideoImportResult | null {
+  const value = asRecord(raw);
+  if (!value || typeof value.ok !== 'boolean') return null;
+  if (!value.ok) {
+    return typeof value.code === 'string' && value.code.length <= 40
+      && typeof value.message === 'string' && value.message.length <= 200
+      ? { ok: false, code: value.code, message: value.message }
+      : null;
+  }
+  if (typeof value.assetId !== 'string' || !value.assetId) return null;
+  const frames = Array.isArray(value.frames)
+    ? value.frames.map(parseLocalVideoImportFrame).filter((f): f is LocalVideoImportFrame => f !== null)
+    : [];
+  const numOrNull = (x: unknown): number | null => typeof x === 'number' && Number.isFinite(x) ? x : null;
+  return {
+    ok: true,
+    assetId: value.assetId,
+    role: typeof value.role === 'string' ? value.role : 'primary_video',
+    fileName: typeof value.fileName === 'string' ? value.fileName : '',
+    storageMode: 'desktop_local',
+    sha256: typeof value.sha256 === 'string' ? value.sha256 : null,
+    durationMs: numOrNull(value.durationMs),
+    width: numOrNull(value.width),
+    height: numOrNull(value.height),
+    fps: numOrNull(value.fps),
+    degraded: value.degraded === true,
+    warning: typeof value.warning === 'string' ? value.warning : '',
+    frames,
+    duplicate: value.duplicate === true,
+  };
 }
 
 // OPT-U04：返回值白名单收敛——只允许 {ok:true} 或 {ok:false,code,message}，多余键整份拒绝。
@@ -1266,7 +1345,7 @@ contextBridge.exposeInMainWorld('opsDesktopUI', {
   },
   // DEV-AI27-08（W08）：内置浏览视图固定意图（白名单通道；渲染器无 view 对象）。
   async invokeInBrowse(channel: string, payload?: unknown): Promise<unknown> {
-    const allowed = ['inbrowse:snapshot', 'inbrowse:set-bounds', 'inbrowse:navigate', 'inbrowse:back', 'inbrowse:forward', 'inbrowse:reload', 'inbrowse:stop', 'inbrowse:close', 'inbrowse:open-tab', 'inbrowse:switch-tab', 'inbrowse:close-tab', 'inbrowse:reorder-tab', 'inbrowse:visibility', 'inbrowse:screenshot', 'inbrowse:rebuild', 'inbrowse:pick-element', 'inbrowse:pick-cancel', 'inbrowse:pick-clear', 'inbrowse:data-stats', 'inbrowse:clear-data', 'voice:realtime-status', 'voice:realtime-start', 'voice:realtime-append', 'voice:realtime-commit', 'voice:realtime-interrupt', 'voice:realtime-stop'];
+    const allowed = ['inbrowse:snapshot', 'inbrowse:set-bounds', 'inbrowse:navigate', 'inbrowse:back', 'inbrowse:forward', 'inbrowse:reload', 'inbrowse:stop', 'inbrowse:close', 'inbrowse:open-tab', 'inbrowse:switch-tab', 'inbrowse:close-tab', 'inbrowse:reorder-tab', 'inbrowse:visibility', 'inbrowse:screenshot', 'inbrowse:rebuild', 'inbrowse:pick-element', 'inbrowse:pick-cancel', 'inbrowse:pick-clear', 'inbrowse:capture-reddit-signal', 'inbrowse:data-stats', 'inbrowse:clear-data', 'voice:realtime-status', 'voice:realtime-start', 'voice:realtime-append', 'voice:realtime-commit', 'voice:realtime-interrupt', 'voice:realtime-stop'];
     if (!allowed.includes(channel)) throw new Error(`不允许的内置浏览意图：${channel}`);
     return ipcRenderer.invoke(channel, payload);
   },
@@ -1416,4 +1495,65 @@ contextBridge.exposeInMainWorld('opsDesktopUI', {
       return { ok: false, code: 'device_unavailable', message: '设备连接器暂不可用，请重试。' };
     }
   }
+});
+
+// B-06 / D-238：对话共享/导出桌面桥。Electron 业务窗口只能挂一个 preload，故该桥并入本文件；
+// 独立的 conversation-share-preload.ts 仅作留存参考，业务窗口不再引用。只暴露固定意图，禁止通用 IPC 透传。
+contextBridge.exposeInMainWorld('conversationShare', {
+  exportPdf(input: ConversationExportPdfInput): Promise<ConversationExportPdfResult> {
+    if (!input || typeof input.html !== 'string' || input.html.length === 0) {
+      return Promise.resolve({ ok: false, code: 'invalid_input', message: '导出内容无效。' });
+    }
+    const payload: ConversationExportPdfInput = {
+      title: typeof input.title === 'string' ? input.title.slice(0, 120) : '',
+      html: input.html,
+    };
+    return ipcRenderer.invoke(CONVERSATION_EXPORT_PDF_CHANNEL, payload).catch(() => ({
+      ok: false,
+      code: 'conversation_share_unavailable',
+      message: '本机对话导出暂不可用，请重试。',
+    }));
+  },
+});
+
+// D-01 / UD-01-4：本机视频导入桌面桥。固定意图：选文件→探测→哈希→关键帧→云端登记元数据→本机加密索引；
+// 大文件本体不上送，本机绝对路径不进渲染器。invoke 抛错压成 media_local_video_unavailable。
+contextBridge.exposeInMainWorld('desktopMedia', {
+  async importLocalVideo(
+    workId: string,
+    opts?: { role?: string; languageCode?: string; frameCount?: number },
+  ): Promise<LocalVideoImportResult> {
+    if (typeof workId !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(workId)) {
+      return { ok: false, code: 'invalid_argument', message: '作品标识无效。' };
+    }
+    const payload: Record<string, unknown> = { workId };
+    if (opts?.role !== undefined) {
+      if (typeof opts.role !== 'string' || opts.role.length === 0) {
+        return { ok: false, code: 'invalid_argument', message: '资产角色无效。' };
+      }
+      payload.role = opts.role;
+    }
+    if (opts?.languageCode !== undefined) {
+      if (typeof opts.languageCode !== 'string' || opts.languageCode.trim().length === 0
+        || opts.languageCode.trim().length > 16) {
+        return { ok: false, code: 'invalid_argument', message: '语言代码无效。' };
+      }
+      payload.languageCode = opts.languageCode.trim();
+    }
+    if (opts?.frameCount !== undefined) {
+      if (typeof opts.frameCount !== 'number' || !Number.isInteger(opts.frameCount)
+        || opts.frameCount < 3 || opts.frameCount > 5) {
+        return { ok: false, code: 'invalid_argument', message: '关键帧数量无效（3–5）。' };
+      }
+      payload.frameCount = opts.frameCount;
+    }
+    let raw: unknown;
+    try {
+      raw = await ipcRenderer.invoke(LOCAL_VIDEO_IMPORT_CHANNEL, payload);
+    } catch {
+      return { ok: false, code: 'media_local_video_unavailable', message: '本机视频导入暂不可用，请重试。' };
+    }
+    return parseLocalVideoImportResult(raw)
+      ?? { ok: false, code: 'media_local_video_invalid', message: 'Electron 返回的本机视频导入结果无效。' };
+  },
 });
