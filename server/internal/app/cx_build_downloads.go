@@ -255,6 +255,12 @@ func (s *Server) downloadCXBuildArtifact(w http.ResponseWriter, r *http.Request)
 	if selected == nil || !cxManifestContainsArtifact(build.Manifest, *selected) {
 		return errNotFound
 	}
+	if selected.Kind == "zip" {
+		// B-04：按归档清单逐文件复算摘要并核对名称/字节；清单缺记录的历史归档放行（整包哈希已校验）。
+		if ok, reason := cxManifestZipEntriesMatch(build.Manifest, selected.ID.String(), selected.Data); !ok {
+			return apiErr(http.StatusConflict, "manifest_invalid", "ZIP 交付包与构建清单不一致: "+reason)
+		}
+	}
 	s.audit(r.Context(), "work_build_download", "work_build", buildID.String(), "ok", map[string]any{
 		"artifact_id":   selected.ID.String(),
 		"artifact_name": selected.Name,
@@ -352,6 +358,30 @@ func (s *Server) cxLoadDownloadBuild(ctx context.Context, buildID uuid.UUID) (cx
 	build.Validation = cxValidationDetailJSON(errorDetail)
 	gate := cxBuildDownloadGate(build.Status, build.ExpiresAt, build.Manifest, build.ManifestSHA, build.Validation, build.Acknowledges, ident(ctx).UserID, ident(ctx).Role, s.now())
 	return build, gate, nil
+}
+
+// cxManifestZipEntriesMatch 按构建清单中的 per-file 条目复算 ZIP 摘要并核对名称/字节/摘要；
+// 无清单记录的历史归档放行。返回是否通过与失败原因。
+func cxManifestZipEntriesMatch(manifest json.RawMessage, artifactID string, data []byte) (bool, string) {
+	var value struct {
+		ZipManifest []struct {
+			ArtifactID string                `json:"artifact_id"`
+			Entries    []cxZipManifestEntry  `json:"entries"`
+		} `json:"zip_manifest"`
+	}
+	if json.Unmarshal(manifest, &value) != nil {
+		return false, "manifest_invalid"
+	}
+	for _, record := range value.ZipManifest {
+		if record.ArtifactID != artifactID {
+			continue
+		}
+		if len(record.Entries) == 0 {
+			return false, "entry_count_mismatch"
+		}
+		return cxVerifyZipManifestEntries(data, record.Entries)
+	}
+	return true, "ok"
 }
 
 func cxManifestContainsArtifact(manifest json.RawMessage, artifact cxBuildArtifact) bool {

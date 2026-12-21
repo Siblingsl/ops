@@ -207,9 +207,30 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 	if selectionError != nil {
 		return cxFailAndCommit(ctx, tx, buildID, selectionError)
 	}
+	// B-03：长图产物在 complete 链路二次解码，并把回执分片数量/拼装高度与实际 PNG 尺寸交叉复核；
+	// 校验失败 fail-closed，不写入 built。
+	if cxTargetSelected(targets, "long_image") {
+		pngArtifacts := cxArtifactsOfKind(artifacts, "png")
+		if len(pngArtifacts) != 1 {
+			return cxFailAndCommit(ctx, tx, buildID, apiErr(http.StatusUnprocessableEntity, "build_artifacts_missing", "长图构建缺少唯一的 PNG 产物"))
+		}
+		_, actualHeight, verr := ValidateLongImagePNG(pngArtifacts[0].Name, pngArtifacts[0].Data)
+		if verr != nil {
+			return cxFailAndCommit(ctx, tx, buildID, cxBuildValidationAPIError(verr))
+		}
+		if receiptErr := ValidateLongImageReceiptSegments(input.RendererReceipt.LongImage, actualHeight); receiptErr != nil {
+			return cxFailAndCommit(ctx, tx, buildID, cxBuildValidationAPIError(receiptErr))
+		}
+	}
 	sections, allAssets, work, err := cxBuildSnapshotInputs(snapshot)
 	if err != nil {
 		return cxFailAndCommit(ctx, tx, buildID, apiErr(http.StatusConflict, "build_snapshot_invalid", "构建来源快照缺少必需字段"))
+	}
+	// B-04：解析渲染参数并记录 DNA 版本/令牌摘要/参数摘要 provenance，供归档复现与对照；
+	// 版本不存在或历史摘要失效时 fail-closed，不用近似版本代替。
+	provenance, perr := cxResolveBuildProvenance(ctx, tx, work.accountID, cardsOptions.DNAVersion)
+	if perr != nil {
+		return cxFailAndCommit(ctx, tx, buildID, perr)
 	}
 	imageIDs, err := cxbuildvalidate.ReferencedImageIDs(sections)
 	if err != nil {
@@ -243,6 +264,7 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 	validation := map[string]any{"validator_version": cxbuildvalidate.ValidatorVersion, "image_evidence": []any{}, "unused_asset_ids": []string{}}
 	imageEvidence := []cxbuildvalidate.ImageEvidence{}
 	var artifactFingerprint string
+	zipManifestRecords := []map[string]any{}
 	if cxTargetSelected(targets, "xhs_cards") {
 		zips := cxArtifactsOfKind(artifacts, "zip")
 		if len(zips) != 1 {
@@ -252,10 +274,21 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 		if err != nil {
 			return cxFailAndCommit(ctx, tx, buildID, err)
 		}
+		// B-04：逐文件 sha256 + 卡片来源清单；构建完成后即时复算核验，归档下载可按清单离线复核。
+		cardsManifest, apiErrValue := cxBuildCardsZipManifest(zips[0].Data, cardsOptions)
+		if apiErrValue != nil {
+			return cxFailAndCommit(ctx, tx, buildID, apiErrValue)
+		}
+		if ok, reason := cxVerifyCardsZipManifest(zips[0].Data, cardsOptions, cardsManifest); !ok {
+			return cxFailAndCommit(ctx, tx, buildID, apiErr(http.StatusUnprocessableEntity, "zip_manifest_invalid", "组图交付包清单校验失败: "+reason))
+		}
 		validation["cards"] = map[string]any{
 			"template": cardsOptions.Template, "ratio": cardsOptions.Ratio, "template_version": cardsOptions.TemplateVersion,
-			"count": len(entries), "entries": entries,
+			"count": len(entries), "entries": entries, "manifest": cardsManifest,
 		}
+		zipManifestRecords = append(zipManifestRecords, map[string]any{
+			"artifact_id": zips[0].ID.String(), "kind": "xhs_cards", "entries": cardsManifest,
+		})
 	}
 	if cxTargetSelected(targets, "cover_images") {
 		zips := cxArtifactsOfKind(artifacts, "zip")
@@ -266,10 +299,30 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 		if err != nil {
 			return cxFailAndCommit(ctx, tx, buildID, err)
 		}
+		orderedCover, presetErr := cxCoverPresetsCanonical(coverOptions.Presets)
+		if presetErr != nil {
+			var presetAPIErr *APIError
+			if !errors.As(presetErr, &presetAPIErr) {
+				presetAPIErr = apiErr(http.StatusUnprocessableEntity, "build_input_mismatch", "冻结的封面预设集合无效")
+			}
+			return cxFailAndCommit(ctx, tx, buildID, presetAPIErr)
+		}
+		coverManifest := make([]cxZipManifestEntry, 0, len(entries))
+		for index, entry := range entries {
+			coverManifest = append(coverManifest, cxZipManifestEntry{
+				Name:   entry.Name,
+				Bytes:  entry.Bytes,
+				SHA256: entry.SHA256,
+				Source: cxZipCardSource{CardID: orderedCover[index], Type: "cover_preset"},
+			})
+		}
 		// 逐预设像素与文件名（平台+像素）写入 validation，manifest 引用同一份摘要。
 		validation["covers"] = map[string]any{
-			"template_version": cxCoverTemplateVersion, "count": len(entries), "entries": entries,
+			"template_version": cxCoverTemplateVersion, "count": len(entries), "entries": entries, "manifest": coverManifest,
 		}
+		zipManifestRecords = append(zipManifestRecords, map[string]any{
+			"artifact_id": zips[0].ID.String(), "kind": "cover_images", "entries": coverManifest,
+		})
 	}
 	// C3：Office 产物确定性断言——上传已复核 AIGC；这里把已选产物哈希写进 manifest。
 	// 单目标沿用该产物 SHA256；pptx+docx 双选时用按 pptx→docx 固定顺序拼接的
@@ -356,6 +409,8 @@ func (s *Server) completeCXBuildValidated(w http.ResponseWriter, r *http.Request
 		"office":           validation["office"],
 		"privacy_report":   privacy,
 		"renderer_receipt": rendererReceipt,
+		"render_provenance": provenance,
+		"zip_manifest":      zipManifestRecords,
 	}
 	if artifactFingerprint != "" {
 		manifest["artifact_fingerprint"] = artifactFingerprint
@@ -525,6 +580,11 @@ func cxReadBuildArtifacts(ctx context.Context, tx pgx.Tx, dataDir string, buildI
 		}
 		mimeType, width, height, inspectErr := cxInspectBuildArtifact(artifact.Kind, artifact.Name, artifact.Data)
 		if inspectErr != nil || mimeType != artifact.MIME || (artifact.Width != nil && width != *artifact.Width) || (artifact.Height != nil && height != *artifact.Height) {
+			var apiErrValue *APIError
+			if errors.As(inspectErr, &apiErrValue) {
+				detail, _ := apiErrValue.Detail.(map[string]any)
+				return nil, &cxBuildValidationError{Status: apiErrValue.Status, Code: apiErrValue.Code, Message: apiErrValue.Message, Detail: detail}
+			}
 			return nil, &cxBuildValidationError{Status: http.StatusUnprocessableEntity, Code: "artifact_invalid", Message: "产物格式或服务端解码尺寸不一致"}
 		}
 		out = append(out, artifact)

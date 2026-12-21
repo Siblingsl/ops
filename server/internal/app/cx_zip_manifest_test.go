@@ -91,11 +91,12 @@ func TestCXBuildArtifactZipManifestDetectsTamperAndSourceMismatch(t *testing.T) 
 	options := cxBuildCardsOptions{Template: "editorial", Ratio: "3:4", Cards: cards, TemplateVersion: cxCardsTemplateVersion}
 	manifest, _ := cxBuildCardsZipManifest(archive, options)
 
-	// 篡改中间条目负载：替换一张不同配色的卡片 PNG 后，摘要复算必须失败。
+	// 篡改中间条目负载：替换一张不同配色的卡片 PNG 后，完整性复算必须失败
+	//（字节数或摘要任一不一致即拒绝；压缩长度差先触发字节比对，摘要复核随后兜底）。
 	altFiles := [][]byte{files[0], cxTestManifestGrayPNG(t, 1080, 1440), files[2]}
 	tampered := cxTestCardsZIP(t, names, altFiles)
-	if ok, reason := cxVerifyCardsZipManifest(tampered, options, manifest); ok || reason != "entry_sha256_mismatch" {
-		t.Fatalf("tampered archive must fail sha256 check: ok=%v reason=%s", ok, reason)
+	if ok, reason := cxVerifyCardsZipManifest(tampered, options, manifest); ok || (reason != "entry_bytes_mismatch" && reason != "entry_sha256_mismatch") {
+		t.Fatalf("tampered archive must fail integrity check: ok=%v reason=%s", ok, reason)
 	}
 
 	// 来源错位：把首条来源卡片 ID 改写成另一个值，必须识别为 source mismatch。

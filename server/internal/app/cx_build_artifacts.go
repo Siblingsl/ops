@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"image/png"
 	"io"
 	"net/http"
 	"os"
@@ -349,42 +348,13 @@ func cxInspectBuildArtifact(kind, name string, data []byte) (string, int, int, e
 		return "text/html; charset=utf-8", 0, 0, nil
 	}
 	if kind == "png" {
-		if extension != ".png" || len(data) < 8 || !bytes.Equal(data[:8], []byte("\x89PNG\r\n\x1a\n")) {
-			return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "PNG 产物格式无效")
+		// B-03：长图校验收拢到 cx_artifact_validate.go（尺寸边界 / 完整解码 / 非空非纯色 / 分片回执），
+		// 上传与 complete 复核共用同一套 fail-closed 判定与可读错误码。
+		width, height, verr := ValidateLongImagePNG(name, data)
+		if verr != nil {
+			return "", 0, 0, cxBuildValidationAPIError(verr)
 		}
-		config, err := png.DecodeConfig(bytes.NewReader(data))
-		if err != nil || config.Width < 1 || config.Height < 1 || int64(config.Width)*int64(config.Height) > 46_800_000 {
-			return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "long_image_invalid", "PNG 尺寸无法解码或超过像素预算")
-		}
-		if config.Width != 780 || config.Height > 60_000 {
-			return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "long_image_invalid", "长图必须为 780px 宽且高度不超过 60000px")
-		}
-		decoded, err := png.Decode(bytes.NewReader(data))
-		if err != nil {
-			return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "long_image_invalid", "PNG 图像数据无法完整解码")
-		}
-		bounds := decoded.Bounds()
-		first := decoded.At(bounds.Min.X, bounds.Min.Y)
-		firstR, firstG, firstB, firstA := first.RGBA()
-		varies, visible := false, false
-		for y := bounds.Min.Y; y < bounds.Max.Y && (!varies || !visible); y++ {
-			for x := bounds.Min.X; x < bounds.Max.X; x++ {
-				r, g, b, a := decoded.At(x, y).RGBA()
-				if r != firstR || g != firstG || b != firstB || a != firstA {
-					varies = true
-				}
-				if a > 0 {
-					visible = true
-				}
-				if varies && visible {
-					break
-				}
-			}
-		}
-		if !visible || !varies {
-			return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "long_image_invalid", "长图没有可辨识的非空图像内容")
-		}
-		return "image/png", config.Width, config.Height, nil
+		return "image/png", width, height, nil
 	}
 	if kind == "zip" {
 		if extension != ".zip" || len(data) < 4 || !bytes.Equal(data[:4], []byte("PK\x03\x04")) {
@@ -420,6 +390,11 @@ func cxInspectBuildArtifact(kind, name string, data []byte) (string, int, int, e
 		return "", 0, 0, apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "CSV 产物格式无效")
 	}
 	return "text/csv; charset=utf-8", 0, 0, nil
+}
+
+func cxBuildValidationAPIError(verr *cxBuildValidationError) *APIError {
+	detail, _ := verr.Detail.(map[string]any)
+	return apiErr(verr.Status, verr.Code, verr.Message).With(detail)
 }
 
 func cxParseClaimedDimensions(r *http.Request) (*int, *int, error) {

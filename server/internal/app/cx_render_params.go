@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"net/http"
 
 	"github.com/google/uuid"
@@ -130,4 +131,18 @@ func cxResolveRenderParams(ctx context.Context, q pgx.Tx, accountID uuid.UUID, v
 		ParamsHash: paramsHash,
 	}
 	return params, provenance, nil
+}
+
+// cxResolveBuildProvenance 解析渲染参数并返回服务端核验过的 DNA provenance；
+// 失败时返回 *APIError，供 complete 链路 fail-closed。
+func cxResolveBuildProvenance(ctx context.Context, q pgx.Tx, accountID uuid.UUID, dnaVersion *int64) (cxRenderParamsProvenance, *APIError) {
+	_, provenance, err := cxResolveRenderParams(ctx, q, accountID, dnaVersion)
+	if err != nil {
+		var apiErrValue *APIError
+		if !errors.As(err, &apiErrValue) {
+			apiErrValue = apiErr(http.StatusInternalServerError, "visual_dna_invalid_history", "渲染参数解析失败")
+		}
+		return cxRenderParamsProvenance{}, apiErrValue
+	}
+	return provenance, nil
 }

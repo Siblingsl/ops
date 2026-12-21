@@ -57,18 +57,19 @@ func cxBuildCardsZipManifest(data []byte, options cxBuildCardsOptions) ([]cxZipM
 	return manifest, nil
 }
 
-// cxVerifyCardsZipManifest 重新解压 ZIP，逐条复算 SHA-256，并核对文件名、字节数与
-// 卡片来源映射（卡片 ID/类型/段落/图片/引用）。返回是否通过与失败原因；通过时原因为 "ok"。
-func cxVerifyCardsZipManifest(data []byte, options cxBuildCardsOptions, manifest []cxZipManifestEntry) (bool, string) {
+// cxVerifyZipManifestEntries 重新解压 ZIP，逐条复算 SHA-256，并核对文件名、字节数与摘要；
+// 不校验来源映射（来源清单由构建时服务端写入，下载路径按归档清单复算哈希即可）。
+// 返回是否通过与失败原因；通过时原因为 "ok"。
+func cxVerifyZipManifestEntries(data []byte, entries []cxZipManifestEntry) (bool, string) {
 	reader, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
 		return false, "zip_unreadable"
 	}
-	if len(reader.File) != len(manifest) {
+	if len(reader.File) != len(entries) {
 		return false, "entry_count_mismatch"
 	}
 	for index, file := range reader.File {
-		entry := manifest[index]
+		entry := entries[index]
 		if file.Name != entry.Name {
 			return false, "entry_name_mismatch"
 		}
@@ -83,6 +84,23 @@ func cxVerifyCardsZipManifest(data []byte, options cxBuildCardsOptions, manifest
 		if hex.EncodeToString(sum[:]) != entry.SHA256 {
 			return false, "entry_sha256_mismatch"
 		}
+	}
+	return true, "ok"
+}
+
+// cxVerifyCardsZipManifest 重新解压 ZIP，逐条复算 SHA-256，并核对文件名、字节数、
+// 卡片来源映射（卡片 ID/类型/段落/图片/引用）。返回是否通过与失败原因；通过时原因为 "ok"。
+func cxVerifyCardsZipManifest(data []byte, options cxBuildCardsOptions, manifest []cxZipManifestEntry) (bool, string) {
+	if ok, reason := cxVerifyZipManifestEntries(data, manifest); !ok {
+		return false, reason
+	}
+	reader, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return false, "zip_unreadable"
+	}
+	for index, file := range reader.File {
+		entry := manifest[index]
+		_ = file
 		card := options.Cards[index]
 		expectedSource := cxZipCardSource{
 			CardID:     card.CardID,
