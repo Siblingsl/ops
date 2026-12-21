@@ -58,11 +58,11 @@ func main() {
 		err = documentparse.RunWorker()
 	default:
 		fmt.Fprintf(os.Stderr, "用法：ops [serve|migrate|reset-password <username>|grant-admin <username>|revoke-admin <username>|check-formats|verify|export|registry export|version]\n")
-		os.Exit(2)
+		os.Exit(exitParam)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "错误：", err)
-		os.Exit(1)
+		os.Exit(cliExitCode(err))
 	}
 }
 

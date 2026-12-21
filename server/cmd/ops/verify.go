@@ -126,10 +126,10 @@ func verifyCommand() error {
 	exportDir := fs.String("export", "", "同时导出清单与产物到该目录（仅 --build）")
 	overwrite := fs.Bool("overwrite", false, "导出到非空目录时允许覆盖（仅 --export）")
 	if err := fs.Parse(os.Args[2:]); err != nil {
-		return err
+		return cliParamError("命令行参数解析失败", err)
 	}
 	if (*dir == "") == (*build == "") {
-		return errors.New("--dir 与 --build 必须二选一")
+		return cliParamError("--dir 与 --build 必须二选一", nil)
 	}
 	var report verifyReport
 	var err error
@@ -141,7 +141,7 @@ func verifyCommand() error {
 			c = os.Getenv("OPS_SESSION_COOKIE")
 		}
 		if c == "" {
-			return errors.New("--build 需要 --cookie 或 OPS_SESSION_COOKIE（复用现有会话，不发明长效令牌）")
+			return cliGateError("--build 需要 --cookie 或 OPS_SESSION_COOKIE（复用现有会话，不发明长效令牌）", nil)
 		}
 		report, err = verifyRemote(*baseURL, c, *build)
 		if err == nil && *exportDir != "" {
@@ -159,7 +159,7 @@ func verifyCommand() error {
 	}
 	data = append(data, '\n')
 	if *out != "" {
-		if err := os.WriteFile(*out, data, 0o600); err != nil {
+		if err := writeExportFile(*out, data, false); err != nil {
 			return err
 		}
 	} else {
@@ -177,7 +177,7 @@ func verifyLocalDir(dir string) (verifyReport, error) {
 	report := newVerifyReport("local_integrity")
 	raw, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
-		return report, fmt.Errorf("读取 manifest.json 失败：%w", err)
+		return report, cliBuildError("读取 manifest.json 失败", err)
 	}
 	rawHash := sha256Hex(raw)
 	report.ManifestSHA256 = rawHash
@@ -204,10 +204,10 @@ func verifyLocalDir(dir string) (verifyReport, error) {
 func verifyRemote(baseURL, cookie, buildID string) (verifyReport, error) {
 	report := newVerifyReport("server_build")
 	if err := validateCLIBaseURL(baseURL); err != nil {
-		return report, err
+		return report, cliParamError("--base-url 不合规", err)
 	}
 	base := strings.TrimRight(baseURL, "/")
-	client := &http.Client{Timeout: 60 * time.Second}
+	client := newOpsHTTPClient(60 * time.Second)
 	endpoint := base + "/api/v1/builds/" + buildID
 
 	body, headerHash, err := httpGet(client, endpoint+"/manifest.json", cookie)
@@ -386,15 +386,16 @@ func httpGet(client *http.Client, rawURL, cookie string) ([]byte, string, error)
 	}
 	res, err := client.Do(req)
 	if err != nil {
-		return nil, "", err
+		return nil, "", cliNetworkError("请求失败（连接/超时/重定向未跟随）", err)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(res.Body, 256<<20))
 	if err != nil {
-		return nil, "", err
+		return nil, "", cliNetworkError("读取响应失败", err)
 	}
 	if res.StatusCode != http.StatusOK {
-		return nil, "", fmt.Errorf("%s 返回 %d：%s", rawURL, res.StatusCode, truncate(string(body), 200))
+		return nil, "", newCLIError(classifyHTTPStatus(res.StatusCode),
+			fmt.Sprintf("%s 返回 %d", rawURL, res.StatusCode), errors.New(truncate(string(body), 200)))
 	}
 	return body, strings.TrimSpace(res.Header.Get("X-Content-SHA256")), nil
 }
@@ -440,16 +441,25 @@ func exportBuild(baseURL, cookie, buildID, dir string, report verifyReport, over
 	}
 	base := strings.TrimRight(baseURL, "/")
 	endpoint := base + "/api/v1/builds/" + buildID
-	client := &http.Client{Timeout: 120 * time.Second}
+	client := newOpsHTTPClient(120 * time.Second)
+
+	// 同卷临时暂存目录：清单/产物先全部写入 staging，逐项 fsync 后再原子 rename 到目标；
+	// 中途失败只清理 staging，目标目录不留下半文件或残留临时目录。
+	staging, err := os.MkdirTemp(filepath.Dir(dir), ".ops-export-stage-*")
+	if err != nil {
+		return cliGateError("创建导出暂存目录失败", err)
+	}
+	defer os.RemoveAll(staging)
+
 	manifestRaw, _, err := httpGet(client, endpoint+"/manifest.json", cookie)
 	if err != nil {
 		return err
 	}
-	if err := writeExportFile(filepath.Join(dir, "manifest.json"), manifestRaw, overwrite); err != nil {
+	if err := writeExportFile(filepath.Join(staging, "manifest.json"), manifestRaw, overwrite); err != nil {
 		return err
 	}
 	if report.CanonicalManifestSHA256 != "" {
-		if err := writeExportFile(filepath.Join(dir, "manifest.sha256"),
+		if err := writeExportFile(filepath.Join(staging, "manifest.sha256"),
 			[]byte(report.CanonicalManifestSHA256+"\n"), overwrite); err != nil {
 			return err
 		}
@@ -460,8 +470,7 @@ func exportBuild(baseURL, cookie, buildID, dir string, report verifyReport, over
 		if err != nil {
 			return fmt.Errorf("导出产物 %s 失败：%w", artifact.Name, err)
 		}
-		target := filepath.Join(dir, exportSafeName(artifact.Name))
-		if err := writeExportFile(target, data, overwrite); err != nil {
+		if err := writeExportFile(filepath.Join(staging, exportSafeName(artifact.Name)), data, overwrite); err != nil {
 			return err
 		}
 	}
@@ -470,8 +479,20 @@ func exportBuild(baseURL, cookie, buildID, dir string, report verifyReport, over
 		if err != nil {
 			return fmt.Errorf("导出 evidence.csv 失败：%w", err)
 		}
-		if err := writeExportFile(filepath.Join(dir, exportSafeName(manifest.Evidence.Name)), data, overwrite); err != nil {
+		if err := writeExportFile(filepath.Join(staging, exportSafeName(manifest.Evidence.Name)), data, overwrite); err != nil {
 			return err
+		}
+	}
+	// 全部写盘成功：逐条原子 rename 到目标目录（同卷，os.Rename 为原子操作）。
+	entries, err := os.ReadDir(staging)
+	if err != nil {
+		return cliGateError("读取暂存目录失败", err)
+	}
+	for _, entry := range entries {
+		from := filepath.Join(staging, entry.Name())
+		to := filepath.Join(dir, entry.Name())
+		if err := os.Rename(from, to); err != nil {
+			return cliGateError(fmt.Sprintf("导出文件 %s 落盘失败", entry.Name()), err)
 		}
 	}
 	return nil
@@ -491,36 +512,70 @@ func exportSafeName(name string) string {
 func ensureExportDir(dir string, overwrite bool) error {
 	info, err := os.Stat(dir)
 	if errors.Is(err, os.ErrNotExist) {
-		return os.MkdirAll(dir, 0o700)
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			return cliGateError("创建导出目录失败", err)
+		}
+		return nil
 	}
 	if err != nil {
-		return err
+		return cliGateError("检查导出目录失败", err)
 	}
 	if !info.IsDir() {
-		return fmt.Errorf("导出目标不是目录：%s", dir)
+		return cliGateError(fmt.Sprintf("导出目标不是目录：%s", dir), nil)
 	}
 	if overwrite {
 		return nil
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		return err
+		return cliGateError("读取导出目录失败", err)
 	}
 	if len(entries) > 0 {
-		return errors.New("目标目录非空；如需覆盖请显式传入 --overwrite")
+		return cliGateError("目标目录非空；如需覆盖请显式传入 --overwrite", nil)
 	}
 	return nil
 }
 
-func writeExportFile(path string, data []byte, overwrite bool) error {
+// writeExportFile：先写同卷临时文件 → fsync → 原子 rename 到目标；失败清理临时文件，
+// 目标位置不留半文件。overwrite=false 时已存在文件拒绝覆盖。
+func writeExportFile(target string, data []byte, overwrite bool) error {
 	if !overwrite {
-		if _, err := os.Stat(path); err == nil {
-			return fmt.Errorf("文件已存在且未指定 --overwrite：%s", path)
+		if _, err := os.Stat(target); err == nil {
+			return cliGateError(fmt.Sprintf("文件已存在且未指定 --overwrite：%s", target), nil)
 		} else if !errors.Is(err, os.ErrNotExist) {
-			return err
+			return cliGateError("检查目标文件失败", err)
 		}
 	}
-	return os.WriteFile(path, data, 0o600)
+	tmp, err := os.CreateTemp(filepath.Dir(target), ".ops-export-*")
+	if err != nil {
+		return cliGateError("创建临时文件失败", err)
+	}
+	tmpName := tmp.Name()
+	removed := false
+	defer func() {
+		if !removed {
+			_ = os.Remove(tmpName)
+		}
+	}()
+	if _, err := tmp.Write(data); err != nil {
+		_ = tmp.Close()
+		return cliGateError("写入临时文件失败", err)
+	}
+	if err := tmp.Sync(); err != nil {
+		_ = tmp.Close()
+		return cliGateError("fsync 临时文件失败", err)
+	}
+	if err := tmp.Close(); err != nil {
+		return cliGateError("关闭临时文件失败", err)
+	}
+	if err := os.Chmod(tmpName, 0o600); err != nil {
+		return cliGateError("设置临时文件权限失败", err)
+	}
+	if err := os.Rename(tmpName, target); err != nil {
+		return cliGateError("原子写入目标文件失败", err)
+	}
+	removed = true
+	return nil
 }
 
 func newVerifyReport(scope string) verifyReport {
@@ -560,17 +615,17 @@ func exportCommand() error {
 	dir := fs.String("out", "", "导出目录")
 	overwrite := fs.Bool("overwrite", false, "允许覆盖目标目录中已有文件")
 	if err := fs.Parse(os.Args[2:]); err != nil {
-		return err
+		return cliParamError("命令行参数解析失败", err)
 	}
 	if *build == "" || *dir == "" {
-		return errors.New("export 需要 --build 与 --out")
+		return cliParamError("export 需要 --build 与 --out", nil)
 	}
 	c := *cookie
 	if c == "" {
 		c = os.Getenv("OPS_SESSION_COOKIE")
 	}
 	if c == "" {
-		return errors.New("export 需要 --cookie 或 OPS_SESSION_COOKIE（复用现有会话，不发明长效令牌）")
+		return cliGateError("export 需要 --cookie 或 OPS_SESSION_COOKIE（复用现有会话，不发明长效令牌）", nil)
 	}
 	report, err := verifyRemote(*baseURL, c, *build)
 	if err != nil {
