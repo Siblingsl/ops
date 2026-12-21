@@ -20,6 +20,7 @@ import { metricFields, MAGNITUDE_OPTIONS, normalizeCountValue, previewCountValue
 import { ReviewPeerCompare } from './review-peer'
 import { PanelReviewCard } from './work/panel-review'
 import { ReviewCX21 } from './review-cx21'
+import { VideoReviewPanel } from './review/VideoReviewPanel'
 import './review/review-p09.css'
 
 const metricSourceLabel: Record<MetricSource, string> = {
@@ -967,6 +968,7 @@ export default function Review() {
       </div>}
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-followers" className="mt-6 space-y-6 scroll-mt-24">
         <FollowersCard accountId={acc.id} platform={acc.platform} canManage={canWrite} />
+        <VideoReviewPanel accountId={acc.id} />
         <div className="[&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px] [&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-[9.5px] [&_th]:p-[6px] [&_td]:p-[6px]"><DailyStatsCard accountId={acc.id} contentFormat={boardFormat || undefined} /></div>
         <div id="desktop-review-insights" className="scroll-mt-24"><AttributionCard accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} /></div>
         <div className="grid gap-[13px] min-[1101px]:grid-cols-2">

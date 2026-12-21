@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/csv"
 	"fmt"
+	"math"
 	"math/big"
 	"net/http"
 	"net/url"
@@ -38,6 +39,9 @@ var metricColumnAliases = []struct {
 	{"comments", []string{"comments", "评论", "留言"}},
 	{"shares", []string{"shares", "分享"}},
 	{"follows_gained", []string{"follows_gained", "涨粉", "新增关注"}},
+	{"avg_view_duration_sec", []string{"avg_view_duration_sec", "平均观看时长", "平均观看时长秒"}},
+	{"completion_rate_bp", []string{"completion_rate_bp", "完播率", "完播率基点"}},
+	{"watch_time_sec", []string{"watch_time_sec", "观看总时长", "累计观看时长", "观看时长秒"}},
 }
 
 var metricSep = regexp.MustCompile(`\t+|\s{2,}|\|+`)
@@ -64,6 +68,9 @@ type metricPreviewRow struct {
 	Comments         *int       `json:"comments"`
 	Shares           *int       `json:"shares"`
 	FollowsGained    *int       `json:"follows_gained"`
+	AvgViewDurationSec *int     `json:"avg_view_duration_sec,omitempty"`
+	CompletionRateBP   *int     `json:"completion_rate_bp,omitempty"`
+	WatchTimeSec       *int64   `json:"watch_time_sec,omitempty"`
 	Error            string     `json:"error"`
 	Raw              []string   `json:"raw,omitempty"`
 }
@@ -121,6 +128,29 @@ func parseCount64(cell string) (int64, bool, error) {
 		return 0, false, fmt.Errorf("「%s」不是有效的展现量整数", cell)
 	}
 	return value.Num().Int64(), estimated, nil
+}
+
+// parseCompletionBP 解析完播率单元格：带 % 按百分比换算为基点（42.35% → 4235），
+// 不带 % 直接视为基点；结果必须落在 0..10000（docs/44 §5.1）。
+func parseCompletionBP(cell string) (int, error) {
+	t := strings.TrimSpace(cell)
+	percent := false
+	if strings.HasSuffix(t, "%") {
+		percent = true
+		t = strings.TrimSuffix(t, "%")
+	}
+	rat, _, _, err := parseMetricNumber(t)
+	if err != nil {
+		return 0, err
+	}
+	bpFloat, _ := rat.Float64()
+	if percent {
+		bpFloat *= 100
+	}
+	if bpFloat < 0 || bpFloat > 10000 {
+		return 0, fmt.Errorf("完播率基点必须在 0..10000 之间：%s", cell)
+	}
+	return int(math.Round(bpFloat)), nil
 }
 
 // matchWork resolves a pasted title to a work of the account: exact first, then trgm fuzzy ≥ 0.4.
@@ -317,6 +347,25 @@ func fillMetricRow(cells []string, colByKey map[string]int, row *metricPreviewRo
 			row.Estimated = row.Estimated || estimated
 			continue
 		}
+		if def.Key == "completion_rate_bp" {
+			bp, err := parseCompletionBP(cell)
+			if err != nil {
+				row.Error = fmt.Sprintf("「%s」列无法解析：%s", def.Names[0], cell)
+				continue
+			}
+			row.CompletionRateBP = &bp
+			continue
+		}
+		if def.Key == "watch_time_sec" {
+			w, estimated, err := parseCount64(cell)
+			if err != nil {
+				row.Error = fmt.Sprintf("「%s」列无法解析：%s", def.Names[0], cell)
+				continue
+			}
+			row.WatchTimeSec = &w
+			row.Estimated = row.Estimated || estimated
+			continue
+		}
 		v, estimated, err := parseCount(cell)
 		if err != nil {
 			row.Error = fmt.Sprintf("「%s」列无法解析：%s", def.Names[0], cell)
@@ -326,6 +375,8 @@ func fillMetricRow(cells []string, colByKey map[string]int, row *metricPreviewRo
 		switch def.Key {
 		case "reads":
 			row.Reads = &pv
+		case "avg_view_duration_sec":
+			row.AvgViewDurationSec = &pv
 		case "likes":
 			row.Likes = &pv
 		case "wows":
@@ -471,6 +522,9 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 				Shares        *int   `json:"shares"`
 				FollowsGained *int   `json:"follows_gained"`
 				Impressions   *int64 `json:"impressions"`
+				AvgViewDurationSec *int   `json:"avg_view_duration_sec"`
+				CompletionRateBP   *int   `json:"completion_rate_bp"`
+				WatchTimeSec       *int64 `json:"watch_time_sec"`
 			} `json:"rows"`
 		}
 		if err := decode(r, &in); err != nil {
@@ -535,7 +589,8 @@ func (s *Server) importMetrics(w http.ResponseWriter, r *http.Request) error {
 				}
 				if _, _, err := s.upsertMetricWithAudit(r.Context(), tx, metricWrite{WorkID: okID, CapturedAt: capturedAt, Source: source,
 					Reads: row.Reads, Impressions: row.Impressions, Likes: row.Likes, Wows: row.Wows, Favorites: row.Favorites, Comments: row.Comments,
-					Shares: row.Shares, FollowsGained: row.FollowsGained}); err != nil {
+					Shares: row.Shares, FollowsGained: row.FollowsGained,
+					AvgViewDurationSec: row.AvgViewDurationSec, CompletionRateBP: row.CompletionRateBP, WatchTimeSec: row.WatchTimeSec}); err != nil {
 					return err
 				}
 				n++

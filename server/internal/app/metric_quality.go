@@ -40,6 +40,9 @@ type metricWrite struct {
 	Comments      *int
 	Shares        *int
 	FollowsGained *int
+	AvgViewDurationSec *int
+	CompletionRateBP   *int
+	WatchTimeSec       *int64
 	Note          string
 	// 口径单位（20 文档 §9.1）：官方路径必须显式给出，不得留 unknown 让下游猜。
 	ReadUnit  *string
@@ -65,23 +68,27 @@ func upsertMetric(ctx context.Context, q dbtx, in metricWrite) (m Metric, merged
 			reads=coalesce($4, reads), impressions=coalesce($5, impressions), likes=coalesce($6, likes), wows=coalesce($7, wows),
 			favorites=coalesce($8, favorites), comments=coalesce($9, comments), shares=coalesce($10, shares),
 			follows_gained=coalesce($11, follows_gained),
+			avg_view_duration_sec=coalesce($15, avg_view_duration_sec),
+			completion_rate_bp=coalesce($16, completion_rate_bp),
+			watch_time_sec=coalesce($17, watch_time_sec),
 			read_unit=coalesce($13, read_unit), share_unit=coalesce($14, share_unit),
 			note=CASE WHEN $12<>'' THEN $12 ELSE note END
 			WHERE id=$1 RETURNING `+metricCols, existing.ID, in.CapturedAt, in.ExternalID,
 			in.Reads, in.Impressions, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, in.Note,
-			in.ReadUnit, in.ShareUnit))
+			in.ReadUnit, in.ShareUnit, in.AvgViewDurationSec, in.CompletionRateBP, in.WatchTimeSec))
 		return m, merged, err
 	}
 	if err != pgx.ErrNoRows {
 		return Metric{}, false, err
 	}
 	m, err = scanMetric(q.QueryRow(ctx, `INSERT INTO metric_snapshot (work_id, captured_at, source, day_offset, external_id,
-		reads, impressions, likes, wows, favorites, comments, shares, follows_gained, note, read_unit, share_unit)
+		reads, impressions, likes, wows, favorites, comments, shares, follows_gained, note, read_unit, share_unit,
+		avg_view_duration_sec, completion_rate_bp, watch_time_sec)
 		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,
-		  coalesce($15,'unknown'), coalesce($16,'unknown')) RETURNING `+metricCols,
+		  coalesce($15,'unknown'), coalesce($16,'unknown'), $17,$18,$19) RETURNING `+metricCols,
 		in.WorkID, in.CapturedAt, in.Source, in.DayOffset, in.ExternalID,
 		in.Reads, in.Impressions, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, in.Note,
-		in.ReadUnit, in.ShareUnit))
+		in.ReadUnit, in.ShareUnit, in.AvgViewDurationSec, in.CompletionRateBP, in.WatchTimeSec))
 	return m, false, err
 }
 
@@ -166,6 +173,9 @@ func metricAuditValues(m Metric) map[string]any {
 		"comments":       intValue(m.Comments),
 		"shares":         intValue(m.Shares),
 		"follows_gained": intValue(m.FollowsGained),
+		"avg_view_duration_sec": intValue(m.AvgViewDurationSec),
+		"completion_rate_bp":    intValue(m.CompletionRateBP),
+		"watch_time_sec":        int64Value(m.WatchTimeSec),
 		"note":           m.Note,
 		"source":         m.Source,
 		"day_offset":     dayOffset,

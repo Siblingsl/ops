@@ -54,6 +54,7 @@ var metricReadAllowlist = map[string]string{
 	// REF41 I4-A3（已独立核验）：六维评分 demand 维的"互动指标中位评论数"是账号级 30 天
 	// percentile_cont(0.5) 聚合；metric_node_public 是按作品的逐条读取，账号级聚合无法表达。
 	"cx_topic_score_http.go": "I4 六维评分 demand 维需账号级 30 天评论中位数聚合（percentile_cont）；metric_node_public 为按作品逐条读取，无法表达账号级聚合。",
+	"video_review.go": "D-02 复盘分桶是账号+形态级跨作品聚合（完播率/平均观看时长/互动量/观看总时长的 avg 与 sum）；metric_node_public 为单作品逐条返回，无法表达跨作品分桶聚合。",
 }
 
 // TestMetricReadsStayInsideStorageLayer 检查指标底层表只被存储/投影层与已登记旧消费点直查。

@@ -30,6 +30,9 @@ type Metric struct {
 	Comments         *int      `json:"comments"`
 	Shares           *int      `json:"shares"`
 	FollowsGained    *int      `json:"follows_gained"`
+	AvgViewDurationSec *int    `json:"avg_view_duration_sec,omitempty"`
+	CompletionRateBP    *int    `json:"completion_rate_bp,omitempty"`
+	WatchTimeSec        *int64  `json:"watch_time_sec,omitempty"`
 	Note             string    `json:"note"`
 	Source           string    `json:"source"`
 	DayOffset        *int      `json:"day_offset"`
@@ -47,11 +50,13 @@ type Metric struct {
 }
 
 const metricCols = `id, work_id, captured_at, reads, impressions, likes, wows, favorites, comments, shares, follows_gained, note, source, day_offset, external_id, revision,
-	read_unit, share_unit, quality_state, observation_id, observed_at, as_of_at, metric_meta`
+	read_unit, share_unit, quality_state, observation_id, observed_at, as_of_at, metric_meta,
+	avg_view_duration_sec, completion_rate_bp, watch_time_sec`
 
 func metricDest(m *Metric) []any {
 	return []any{&m.ID, &m.WorkID, &m.CapturedAt, &m.Reads, &m.Impressions, &m.Likes, &m.Wows, &m.Favorites, &m.Comments, &m.Shares, &m.FollowsGained, &m.Note, &m.Source, &m.DayOffset, &m.ExternalID, &m.Revision,
-		&m.ReadUnit, &m.ShareUnit, &m.QualityState, &m.ObservationID, &m.ObservedAt, &m.AsOfAt, &m.MetricMeta}
+		&m.ReadUnit, &m.ShareUnit, &m.QualityState, &m.ObservationID, &m.ObservedAt, &m.AsOfAt, &m.MetricMeta,
+		&m.AvgViewDurationSec, &m.CompletionRateBP, &m.WatchTimeSec}
 }
 
 // metricCTR 按 §9.1 派生点击率。规则按来源区分：
@@ -216,6 +221,9 @@ type metricInput struct {
 	Comments      *int       `json:"comments"`
 	Shares        *int       `json:"shares"`
 	FollowsGained *int       `json:"follows_gained"`
+	AvgViewDurationSec *int `json:"avg_view_duration_sec"`
+	CompletionRateBP   *int `json:"completion_rate_bp"`
+	WatchTimeSec       *int64 `json:"watch_time_sec"`
 	Note          string     `json:"note"`
 	// 口径单位（B-16）：可选，缺省保持 unknown，不默认 count；取值受 schema CHECK 约束。
 	ReadUnit  *string `json:"read_unit"`
@@ -226,10 +234,16 @@ func (in *metricInput) validate(platform string) error {
 	if in.BaseRevision != nil && *in.BaseRevision < 1 {
 		return validation("数据修订号无效")
 	}
-	for _, v := range []*int{in.Reads, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained} {
+	for _, v := range []*int{in.Reads, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, in.AvgViewDurationSec, in.CompletionRateBP} {
 		if v != nil && *v < 0 {
 			return validation("数据不能为负数")
 		}
+	}
+	if in.WatchTimeSec != nil && *in.WatchTimeSec < 0 {
+		return validation("观看总时长不能为负数")
+	}
+	if in.CompletionRateBP != nil && (*in.CompletionRateBP < 0 || *in.CompletionRateBP > 10000) {
+		return validation("完播率基点必须在 0..10000 之间")
 	}
 	if in.Impressions != nil && *in.Impressions < 0 {
 		return validation("展现量不能为负数")
@@ -282,7 +296,8 @@ func (s *Server) createMetric(w http.ResponseWriter, r *http.Request) error {
 		var err error
 		x, merged, err = s.upsertMetricWithAudit(r.Context(), tx, metricWrite{WorkID: m.ID, CapturedAt: at, Source: "manual",
 			Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows, Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
-			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
+			FollowsGained: in.FollowsGained, AvgViewDurationSec: in.AvgViewDurationSec, CompletionRateBP: in.CompletionRateBP, WatchTimeSec: in.WatchTimeSec,
+			Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
 		return err
 	})
 	if err != nil {
@@ -335,7 +350,8 @@ func (s *Server) holdAutoAndWriteManual(ctx context.Context, tx pgx.Tx, workID u
 		WorkID: workID, CapturedAt: before.CapturedAt, Source: "manual", DayOffset: dayOffset,
 		Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows,
 		Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
-		FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note),
+		FollowsGained: in.FollowsGained, AvgViewDurationSec: in.AvgViewDurationSec, CompletionRateBP: in.CompletionRateBP, WatchTimeSec: in.WatchTimeSec,
+		Note: strings.TrimSpace(in.Note),
 		ReadUnit: readUnit, ShareUnit: shareUnit,
 	})
 	if err != nil {
@@ -425,9 +441,13 @@ func (s *Server) updateMetric(w http.ResponseWriter, r *http.Request) error {
 			reads=coalesce($3, reads), impressions=coalesce($4, impressions), likes=coalesce($5, likes),
 			wows=coalesce($6, wows), favorites=coalesce($7, favorites), comments=coalesce($8, comments),
 			shares=coalesce($9, shares), follows_gained=coalesce($10, follows_gained),
+			avg_view_duration_sec=coalesce($12, avg_view_duration_sec),
+			completion_rate_bp=coalesce($13, completion_rate_bp),
+			watch_time_sec=coalesce($14, watch_time_sec),
 			note=CASE WHEN $11<>'' THEN $11 ELSE note END
 			WHERE id=$1 RETURNING `+metricCols,
-			id, in.CapturedAt, in.Reads, in.Impressions, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, strings.TrimSpace(in.Note)))
+			id, in.CapturedAt, in.Reads, in.Impressions, in.Likes, in.Wows, in.Favorites, in.Comments, in.Shares, in.FollowsGained, strings.TrimSpace(in.Note),
+			in.AvgViewDurationSec, in.CompletionRateBP, in.WatchTimeSec))
 		if isUniqueViolation(err) {
 			return validation("这篇作品在该发布天数已经有一条同来源的数据，请直接编辑那一条")
 		}

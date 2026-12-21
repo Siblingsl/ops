@@ -32,7 +32,8 @@ const (
 	metricUploadDays     = 7
 )
 
-var metricShotKeys = []string{"impressions", "reads", "likes", "wows", "favorites", "comments", "shares", "follows_gained"}
+var metricShotKeys = []string{"impressions", "reads", "likes", "wows", "favorites", "comments", "shares", "follows_gained",
+	"avg_view_duration_sec", "completion_rate_bp", "watch_time_sec"}
 
 // metricShotKeysFor keeps recognition aligned with the platform prompt. A model may
 // hallucinate a field from another platform; only fields the prompt asked for are
@@ -51,7 +52,7 @@ func metricShotKeysFor(platform string) []string {
 var metricShotLabels = map[string]string{
 	"reads": "阅读/观看", "likes": "点赞", "wows": "在看", "favorites": "收藏",
 	"comments": "评论/留言", "shares": "分享", "follows_gained": "涨粉/新增关注",
-	"impressions": "展现量",
+	"impressions": "展现量", "avg_view_duration_sec": "平均观看时长", "completion_rate_bp": "完播率", "watch_time_sec": "观看总时长",
 }
 
 type metricShotRow struct {
@@ -76,6 +77,9 @@ type metricShotRow struct {
 	Comments            *int       `json:"comments"`
 	Shares              *int       `json:"shares"`
 	FollowsGained       *int       `json:"follows_gained"`
+	AvgViewDurationSec  *int       `json:"avg_view_duration_sec,omitempty"`
+	CompletionRateBP    *int       `json:"completion_rate_bp,omitempty"`
+	WatchTimeSec        *int64     `json:"watch_time_sec,omitempty"`
 	Estimated           bool       `json:"estimated"`
 	RawText             string     `json:"raw_text"`
 	// RawUnits 按指标键记录识别到的数量量级 token（count/wan/qian/percent），供前端预填与校对。
@@ -101,6 +105,10 @@ func (r *metricShotRow) field(key string) **int {
 		return &r.Shares
 	case "follows_gained":
 		return &r.FollowsGained
+	case "avg_view_duration_sec":
+		return &r.AvgViewDurationSec
+	case "completion_rate_bp":
+		return &r.CompletionRateBP
 	}
 	return nil
 }
@@ -108,6 +116,9 @@ func (r *metricShotRow) field(key string) **int {
 func (r *metricShotRow) field64(key string) **int64 {
 	if key == "impressions" {
 		return &r.Impressions
+	}
+	if key == "watch_time_sec" {
+		return &r.WatchTimeSec
 	}
 	return nil
 }
@@ -249,6 +260,27 @@ func shotValue64(raw json.RawMessage) (int64, bool, bool) {
 	return v, estimated, true
 }
 
+// shotValueBP 识别完播率：带 % 换算基点，不带 % 视为基点；越界/不可解析返回 invalid。
+func shotValueBP(raw json.RawMessage) (int, bool, bool) {
+	var s string
+	if err := json.Unmarshal(raw, &s); err != nil {
+		var f float64
+		if err := json.Unmarshal(raw, &f); err != nil {
+			return 0, false, false
+		}
+		s = strconv.FormatFloat(f, 'f', -1, 64)
+	}
+	s = shotNormalizer.Replace(s)
+	if s == "" {
+		return 0, false, false
+	}
+	bp, err := parseCompletionBP(s)
+	if err != nil {
+		return 0, false, false
+	}
+	return bp, false, true
+}
+
 func metricShotPrompt(platform string, works []recentWork) string {
 	var b strings.Builder
 	b.WriteString("## 本账号近期的作品（帮助对应截图里的作品，标题以截图为准）\n")
@@ -266,7 +298,7 @@ func metricShotPrompt(platform string, works []recentWork) string {
 		}
 		b.WriteString("\n")
 	}
-	fields := "reads=阅读，likes=点赞，wows=在看，favorites=收藏，shares=分享，comments=留言，follows_gained=新增关注"
+	fields := "reads=阅读，likes=点赞，wows=在看，favorites=收藏，shares=分享，comments=留言，follows_gained=新增关注，avg_view_duration_sec=平均观看时长（秒），completion_rate_bp=完播率（可带百分号），watch_time_sec=观看总时长（秒）"
 	if platform == "xhs" {
 		fields = "reads=观看/浏览，likes=点赞，favorites=收藏，comments=评论，shares=分享，follows_gained=涨粉"
 	} else if platform == "toutiao" {
@@ -450,6 +482,29 @@ func (s *Server) recognizeMetricScreenshots(w http.ResponseWriter, r *http.Reque
 				found = true
 				continue
 			}
+			if k == "completion_rate_bp" {
+				bp, _, valid := shotValueBP(v)
+				if !valid {
+					continue
+				}
+				row.CompletionRateBP = &bp
+				found = true
+				continue
+			}
+			if k == "watch_time_sec" {
+				w, estimated, valid := shotValue64(v)
+				if !valid {
+					continue
+				}
+				if !seen64[w] {
+					row.Dropped = append(row.Dropped, metricShotLabels[k])
+					continue
+				}
+				row.WatchTimeSec = &w
+				row.Estimated = row.Estimated || estimated
+				found = true
+				continue
+			}
 			n, estimated, valid := shotValue(v)
 			if !valid {
 				continue
@@ -578,7 +633,8 @@ func (s *Server) confirmMetricScreenshotRow(w http.ResponseWriter, r *http.Reque
 		}
 		m, mg, err := s.upsertMetricWithAudit(ctx, tx, metricWrite{WorkID: okID, CapturedAt: at, Source: "screenshot",
 			Reads: in.Reads, Impressions: in.Impressions, Likes: in.Likes, Wows: in.Wows, Favorites: in.Favorites, Comments: in.Comments, Shares: in.Shares,
-			FollowsGained: in.FollowsGained, Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
+			FollowsGained: in.FollowsGained, AvgViewDurationSec: in.AvgViewDurationSec, CompletionRateBP: in.CompletionRateBP, WatchTimeSec: in.WatchTimeSec,
+			Note: strings.TrimSpace(in.Note), ReadUnit: in.ReadUnit, ShareUnit: in.ShareUnit})
 		if err != nil {
 			return err
 		}

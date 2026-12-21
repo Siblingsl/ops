@@ -450,7 +450,8 @@ func (s *Server) metricNodeD7Public(ctx context.Context, workIDs []uuid.UUID) ([
 		  follows_gained, ''::text, source, day_offset, null::text, 0,
 		  coalesce(read_unit,'unknown'), coalesce(share_unit,'unknown'), coalesce(quality_state,'approved'),
 		  observation_id, observed_at, as_of_at,
-		  coalesce(metric_meta,'{}'::jsonb) || jsonb_build_object('missing_fields', to_jsonb(missing_fields))
+		  coalesce(metric_meta,'{}'::jsonb) || jsonb_build_object('missing_fields', to_jsonb(missing_fields)),
+		  null::int, null::int, null::bigint
 		FROM metric_node_d7_public_all($1)
 		ORDER BY work_id, metric_source_rank(source)`, workIDs)
 	if err != nil {
@@ -487,7 +488,8 @@ func (s *Server) metricNodePublic(ctx context.Context, workID uuid.UUID, node *i
 		  follows_gained, ''::text, source, day_offset, null::text, 0,
 		  coalesce(read_unit,'unknown'), coalesce(share_unit,'unknown'), coalesce(quality_state,'approved'),
 		  observation_id, observed_at, as_of_at,
-		  coalesce(metric_meta,'{}'::jsonb) || jsonb_build_object('missing_fields', to_jsonb(missing_fields))
+		  coalesce(metric_meta,'{}'::jsonb) || jsonb_build_object('missing_fields', to_jsonb(missing_fields)),
+		  null::int, null::int, null::bigint
 		FROM metric_node_public($1, $2)
 		ORDER BY metric_source_rank(source)`, workID, nodeArg)
 	if err != nil {

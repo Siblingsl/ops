@@ -1,0 +1,113 @@
+/* D-02 / UD-02-4：视频形态复盘面板样式。仅补 Tailwind 不便表达的分桶网格与漏斗条。 */
+
+.video-review-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.video-review-loading {
+  height: 120px;
+  border-radius: 12px;
+}
+
+.video-review-buckets {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.video-review-bucket {
+  border: 1px solid var(--mist-100, #eceef1);
+  border-radius: 14px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-review-bucket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.video-review-bucket-works {
+  font-size: 12px;
+  color: var(--mist-500, #6b7280);
+}
+
+.video-review-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.video-review-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.video-review-stat-label {
+  font-size: 11.5px;
+  color: var(--mist-400, #9aa1ab);
+}
+
+.video-review-stat-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mist-900, #1f2430);
+}
+
+.video-review-funnel {
+  margin-top: 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mist-100, #eceef1);
+  overflow: hidden;
+}
+
+.video-review-funnel-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink-700, #333a45);
+}
+
+.video-review-samples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid var(--mist-100, #eceef1);
+  padding-top: 10px;
+}
+
+.video-review-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.video-review-sample-title {
+  font-size: 12.5px;
+  color: var(--mist-800, #2b303a);
+}
+
+.video-review-sample-meta {
+  font-size: 11px;
+  color: var(--mist-400, #9aa1ab);
+}
+
+.video-review-retry {
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-700, #333a45);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
