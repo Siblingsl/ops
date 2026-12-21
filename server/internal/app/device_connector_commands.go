@@ -942,6 +942,16 @@ var deviceSensitiveTextRe = regexp.MustCompile(`(?i)支付密码|银行卡|卡�
 // deviceControlCharRe 拒绝 C0/C1 控制符（\t\n\r 除外），与既有 computerTextRe 同标准。
 var deviceControlCharRe = regexp.MustCompile(`^[^\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]*$`)
 
+// deviceASCIIOnly 判断字符串是否全部为 ASCII（rune ≤ 0x7F）。设备文本输入仅 ASCII 可用。
+func deviceASCIIOnly(s string) bool {
+	for _, r := range s {
+		if r > 0x7F {
+			return false
+		}
+	}
+	return true
+}
+
 func payloadFloat(payload map[string]any, key string) (float64, bool) {
 	v, ok := payload[key]
 	if !ok || v == nil {
@@ -1042,6 +1052,11 @@ func validateDeviceActionArgs(action string, payload map[string]any) error {
 		}
 		if !deviceControlCharRe.MatchString(text) {
 			return deviceErr(DeviceInvalidArgs, "文本包含无法保存的控制字符")
+		}
+		// E-13R UE-13-1：上游 phonebeam HID 仅 US ASCII，非 ASCII（中文/emoji/全角标点等）不会落字，
+		// 在服务端明确拒绝（错误码稳定为 device_invalid_args，422），不静默放宽。
+		if !deviceASCIIOnly(text) {
+			return deviceErr(DeviceInvalidArgs, "文本仅支持 ASCII；中文、emoji、全角标点等非 ASCII 字符无法落到手机，请人工粘贴到手机")
 		}
 	case "key":
 		name := payloadString(payload, "name")

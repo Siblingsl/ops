@@ -153,6 +153,19 @@
   box-shadow: var(--shadow-pop);
 }
 
+.device-text-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.device-text-hint {
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ops-danger);
+}
+
 .device-text-input-field {
   flex: 1;
   min-width: 0;

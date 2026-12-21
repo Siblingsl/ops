@@ -239,10 +239,20 @@ export function clipDeviceText(text: string): string {
 
 /**
  * 是否可提交：IME 组合态（compositionstart..end）不提交；
- * 去空白后为空或超过 200 字禁用发送。
+ * 去空白后为空或超过 200 字禁用发送；非 ASCII（中文/emoji/全角标点等）拒绝提交
+ * （E-13R UE-13-1：上游 HID 仅 US ASCII，非 ASCII 不会落字，须人工粘贴到手机）。
  */
 export function isDeviceTextSubmittable(text: string, composing: boolean): boolean {
   if (composing) return false
   const trimmed = text.trim()
-  return trimmed.length > 0 && trimmed.length <= DEVICE_TEXT_MAX_LENGTH
+  if (trimmed.length === 0 || trimmed.length > DEVICE_TEXT_MAX_LENGTH) return false
+  return isDeviceASCIIOnly(trimmed)
+}
+
+/** 是否全部为 ASCII（码位 ≤ 0x7F）。设备文本输入仅 ASCII 可用。 */
+export function isDeviceASCIIOnly(text: string): boolean {
+  for (const ch of text) {
+    if (ch.codePointAt(0)! > 0x7f) return false
+  }
+  return true
 }

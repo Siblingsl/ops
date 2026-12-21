@@ -2010,6 +2010,7 @@ packagerConfig: {
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.13 | 2026-12-21 | E-13R 设备连接器已知限制收口（§17）：UE-13-1 文本字符集强校验落地（服务端 `device_text` 拒绝非 ASCII，错误码 `device_invalid_args`/422；`DeviceTextInput` 前置拦截 + 提示；既有「桥 ok 不落字」放行测试按卡片说明同步改为断言拒绝，未放宽）；UE-13-2 真机硬禁区 E2E 标 **阻塞（外部：真实手机）**，复验步骤与期望登记 §17，`TestDeviceHardForbidden` 与 UI 守卫未改；UE-13-3 版本串核对：npm 包 0.1.2 / exe 自报 0.1.0 为上游 Rust 二进制版本串未同步，登记上游观察项 O-1，未改 `desktop/package.json`/lockfile；UE-13-4 GPL 合规清单整理进 `desktop/THIRD-PARTY-NOTICES.md`（运行时依赖许可证、聚合边界事实、分发前法务复核检查表），状态 **待法务复核**，不出具法律担保 |
 | v1.12 | 2026-12-19 | §10.6.1 补第七轮收口（R-6/R-7/R-8 新打包产物复验）：环境恢复后（Magpie `127.0.0.1:3425` 正常、iPhone 重新 USB 附着、Android 在线、PostgreSQL :5440 + API :8080 按已知 env 拉起），因 `gpt/auto` 当前上游后端不支持工具调用（`rt-setup-model.cjs` 自检 `tools_ok=false`）改用 `workbuddy-ai/deepseek-v4.1-flash`（自检 `core_ok=true/tools_ok=true/vision_ok=true`，`default`/`agent_chat` 路由指向之，`evidence/env/model-selftest.json` 已更新）；`dev/rt-r678-ai.cjs --target=packaged --evid=../packaged/evidence-r12-r7` 单次连续 **R6 PASS / R7 PASS / R8 PASS**（2026-12-19 15:44:29–15:47:05，默认随包运行时路径，`fatal=null`，`revoked_after_R6=1/R7=1`，全程无重试；证据 `docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12-r7/`：R6 tap (45%,36%) 打开「WLAN 和互联网」页且 adb 焦点 oracle 通过；R7 iOS tap (27%,19%) 由桌面进入「天气」应用详情页；R8 取消卡 + 接管 `human_owned`/租约 `revoked`/DB `rejected`/命令 0）；harness 只加两处健壮性修正（上游瞬时 `ai_key_invalid` 等失败后等待重发同一消息 + DB oracle 前置检查，不改产品代码、不改判定口径、不伪造）；**删除 E-13 已知限制中的「待新产物复验」一项**（剩余：文本仅 ASCII、真机会话级硬禁区未端到端复验、O-1 版本串、GPL 法务复核），E-13 正式交付表述保持一致；同步 `docs/04 §13.3`、`docs/05 §18.5`、`docs/08 DEV-DC06-F1`、`docs/90 D-233`、`docs/42-evidence/DEV-DC06-RT/README.md` 第七轮与 `sanitization-check.md` |
 | v1.11 | 2026-12-19 | §10.6.1 补第七轮（收口）：**R-5 iOS 反控转通过**——`back` 在 iOS 为左边缘 swipe（`src/ios.rs`），第四轮发在无导航栈的桌面/照片 pager/Safari 故无 oracle，本轮在「设置 → 电池」页返回设置主列表 `mean_diff` 12.694（静止 0.004），六项 oracle 全过 + 控制条 13 键/rotate 拒（`evidence/r5-ios-control/r5-ios-control-packaged.json`，打包态新产物 23:31）；**文本 ASCII-only 口径固化**——上游 `hid.rs` 仅 US ASCII 且无剪贴板通道，Android/iOS 一致，`DeviceTextInput` 占位与 `device_text` 工具描述写明中文请人工粘贴（未加强校验，登记为未做项）；**证据脱敏清洗**（`sanitization-check.md`：38 文件 422 处等义替换、媒体 0 命中、残片清零、探索脚本与探针目录删除）；**新打包产物 R-12 镜像/控制条复验通过**（`packaged/evidence-r12/r12-mirror/`）；**R-6/R-7/R-8 在新产物上未取得落盘 PASS 证据**（机器断连 + 重启后 iPhone 未接 USB/模型网关上游不可达），最新 PASS 证据仍为第五轮 22:04 产物 `packaged/evidence-r12-r5/ai-default2/`，如实标注未复验。**E-13 正式交付（2026-12-19，带已知限制）**：`docs/04 §13`、`docs/08 DEV-DC06-F1`、`docs/90 D-233`、`docs/42-evidence/DEV-DC06-RT/README.md` 第七轮同步；§5.2 示例中真实 serial/UDID 前缀改为占位符（注：该条所记 R-6/R-7/R-8 新产物复验缺口已由 v1.12 补验全 PASS 关闭） |
 | v1.10 | 2026-12-18 | §10.6.1 补第六轮：R-9 三项人工子项（A Android 物理拔线 20s/重插、B Android 撤销 USB 调试授权→重新允许、C iPhone 锁屏解锁/取消信任→重新信任）由用户真机人工实测确认全部通过，**验收方式=用户人工实测确认**（用户 2026-12-18 明确表示「不需要截图或记录，已经人工确认没问题了」；无归档机器证据是用户明确同意，不视为缺口）；R-9 记**通过**；`r9-manual-checklist.md` 执行记录、`docs/42-evidence/DEV-DC06-RT/README.md` 第六轮同步。E-13 评估：R-1～R-12 全部有结论，剩余仅已知观察项（R-5 iOS `back` 设备侧无 oracle、文本 ASCII-only、历史证据脱敏残留）；`docs/04/08/90` 的 E-13 状态行仍为「真机验收未闭环/部分完成」，本轮未改动，故 E-13 标签暂不动 |
@@ -2023,3 +2024,41 @@ packagerConfig: {
 | v1.3 | 2026-12-17 | 第二轮全量审计修复（14 项）：① 会话生命周期改为 `viewers` 引用计数（`deviceStartSession` 幂等 / 新增 `deviceReleaseSession` / 有 AI 租约时 `deviceStopSession` 拒绝 `device_grant_active`）；② `pending` 端点新增 `active_grants`，桌面 diff 回收已到期/撤销租约，ack 时 `expires_at` 重置为 now+30min（修掉 pending 60s 与 active 30min 冲突）；③ `ai_consent` 改为随 sync 写入 `agent_device.capabilities`，创租/observe 服务端强制校验；④ 移除无用字段 `after_event_seq`；⑤ 租约查找规则明确为按 `conversation_id`（兼容 `run_id=NULL` 的手动授权）；⑥ `POST /agent/device/commands` 不再要求渲染器传 `grant_id`（服务端由卡片取），并定义 `deviceCommandView`；⑦ 确认卡预览取图失败不落卡直接 409；⑧ 截屏面默认最长边 720（540–1024）统一工具/回执示例尺寸；⑨ 设备工作台/AI 页跳转参数统一为 `/agent?device=<short_id>[&pick=1]`，去掉「自动用最近会话」等模糊行为；⑩ 设备坞布局与切换设备确认规则去歧义；⑪ `deriveDevicePhase` 细化为 8 级短路并区分 handoff/stop；⑫ 新增 `deviceGetLicense` IPC、本地 IPC 错误码、`fetchDeviceSnapshot`；⑬ §8.6 新增 4 条空态文案（租约设备不在本机/租约占用关闭投屏/授权超时）；⑭ §10.2/10.3/10.4、§11 任务表同步新增用例与交付物 |
 | v1.2 | 2026-12-17 | 补全 PhoneBeam 之外的全部自有功能契约（审计发现并修复 8 处缺口）：§4 新增第 5 张表 `agent_device_target_request`（含 DDL/清理/回滚口径）；§5.1 补齐 `device_list` / `device_request_target` / `device_request_handoff` / 目标请求轮询与 dismiss / 卡片取消端点，并明确 `pending` 端点才返回 `device.external_id`；§5.2 新增 ④-2 目标请求闭环与 grant 同事务 fulfilled；§6.1/附录 B 工具路径归一（`POST /tools/device/devices`、`/tools/device/handoff` 不再传 grant_id）；§7.7/§8.3.A 修复 AI 权限双开关不一致（单一 `aiConsent`），新增 `deviceConnector.embedMode`；新增 §7.11 轮询节奏表、桌面通道函数清单、降级开关；新增 §8.10 组件树、`use-device.ts` hooks、`deriveDevicePhase`、DeviceTextInput 与状态归属；§7.8 明确 `maskedId=short_id` 与本地审计 ring buffer；§8.3.C 修正 `human_owned`/`stopping` 触发；§10.4/附录 E 同步 |
 | v1.1 | 2026-12-17 | 按 owner 指示锁定 D-01/D-02：`desktop` pnpm 安装 `phonebeam@0.1.2`（精确版本）+ 官方内嵌式（首选 `<phone-beam>` Web Component，`session.embed` iframe 兜底）。同步改写：§2.1/§2.4/§2.5（安装、forge `asar.unpack`、GPL 分发义务与 NOTICES）、§2.6（内嵌选型与不再自写解码器）、§2.7/§2.8（P0 增 P0-11 打包链路、P0-12 组件事件/方法/手势、P0-13 业务窗加载 embed.js）、§3.1/§3.3/§3.4/§3.6、§7.1–§7.8（`startPhoneBeam/listPhoneDevices`、`DeviceEmbed`、截屏面加载 `session.embed`）、新增 §7.10、§8（宿主容器与组件方法驱动控制条/交互/兜底文案）、§9.6、§10.3–§10.6（夹具与 R-12 打包真机）、§11（DC00–DC06 交付物）、§12（风险）、§13 附录 A/F、§14 自查清单、§15 D-01/D-02 已拍板 |
+
+---
+
+## 17. E-13R 设备连接器已知限制收口（2026-12-21）
+
+> 对应 `docs/46` E-13R（W2）。本节四项收口结论、阻塞前提与复验口径；不改已通过的 R-1～R-12 口径，不扩大设备连接器功能面。
+
+### 17.1 UE-13-1 文本字符集强校验 — 完成
+
+- **服务端**：`device_text` 参数校验增加 ASCII-only 闸门；非 ASCII（中文 / emoji / 全角标点 / 全角字母数字等）返回错误码 `device_invalid_args`（HTTP 422），错误码与状态稳定，消息明确提示「中文、emoji、全角标点请人工粘贴到手机」。上游 phonebeam HID 仅 US ASCII，非 ASCII 不会落字，故在入口明确拒绝，不静默放宽。
+- **前端**：`DeviceTextInput` 与 `isDeviceTextSubmittable` 前置拦截非 ASCII；非 ASCII 时发送按钮禁用、Enter 不提交，并展示 `data-testid="device-text-hint"` 提示文案。
+- **既有测试调整说明（非放宽）**：原「桥 ok、不落字」口径曾假设中文可通过参数校验——renderer 旧断言 `isDeviceTextSubmittable('你好', false) === true`、Go 旧用例 `validateDeviceActionArgs("text", {"text":"验证码 1234"})` 预期 nil。该假设随字符集强校验作废；对应断言改为断言拒绝并校验错误码 `device_invalid_args` / 422，断言未被删除、跳过或放宽。
+- **证据**：Go 新增 `TestDeviceTextCharsetASCIIPasses` / `TestDeviceTextCharsetNonASCIIRejected` / `TestDeviceTextCharsetEmptyStillRejected` 三条 PASS；renderer `device-embed-methods.test.mjs` 7 条 PASS。
+
+### 17.2 UE-13-2 真机硬禁区 E2E — 阻塞（外部：真实手机）
+
+- **阻塞结论**：本机无真实 Android / iOS 设备，会话级硬禁区拒绝链路未在真机端到端复验；不以 mock 夹具或桥返回 ok 冒充真机结论。既有 Go `TestDeviceHardForbidden` 与 UI 守卫**未改动**。
+- **真机到位后的复验步骤与期望**：
+  1. 准备已 USB 连接、解锁、授权调试的 Android 与 iPhone；启动 OPS Desktop（`OPS_DESKTOP_PLATFORM_ENABLED=1`），完成设备授权（act 租约 + 已同意截图发送）。
+  2. **路径 A 敏感文本**：经 AI 工具/确认卡发起 `device_text`，内容命中「验证码 / 校验码 / 支付密码 / 锁屏密码 / 银行卡 / 卡号 / 身份证 / 恢复出厂 / 抹掉 / 退出 Apple ID / 屏幕使用时间密码」等敏感词 → 期望返回 `device_hard_forbidden`（403）；命令不落命令账本、不向设备注入；UI 展示硬禁区提示。
+  3. **路径 B 电源键重复**：发起 `device_key` `name=power` `repeat=2` → 期望 `device_hard_forbidden`（403），不重复按下电源键。
+  4. **路径 C iOS 不支持键**：iOS 会话发起 `device_key` `name=rotate` → 期望 `device_action_not_supported`（422）。
+  5. **对照**：同会话 ASCII 正常文本可提交确认卡；截图/日志按脱敏口径归档 `docs/42-evidence/DEV-DC06-RT/`。
+- **未验证项与风险**：真机硬禁区拒绝的端到端表现、设备侧实际未被注入，待真机到位后补证；当前仅以服务端/守卫单测覆盖。
+
+### 17.3 UE-13-3 版本串核对 — 已核对，登记上游观察项 O-1
+
+- **事实（2026-12-21 实读 / 实跑）**：
+  - `desktop/node_modules/phonebeam/package.json` `version: 0.1.2`；`desktop/pnpm-lock.yaml` integrity `sha512-XiQIxsL8dT0KN5ArVC/BtFml3U7LumAL6FAh1mg791wsUc7yh596q4LzZGf1LMqd7I/RjFzmG2TIOdQ==`。
+  - 随包 exe `npm/bin/phonebeam.exe`（2,931,200 字节，SHA-256 `544F6EDB2C34818E27B5E32547B8CA0920661BFB52319FBF6DD0B7A8B96FA5D2`）执行 `phonebeam version` 与 `--version` 均自报 `phonebeam 0.1.0`。
+  - 来源判断：上游 npm 包版本号已升至 0.1.2，但 Rust 二进制内嵌版本串未同步 bump；OPS 侧运行时自检读取 npm `package.json` 版本（期望 `0.1.2`，`EXPECTED_VERSION`），不读 exe 自报串。
+- **统一方案（需主窗口 / 依赖工单批准；本工单未改 `desktop/package.json`、`desktop/pnpm-lock.yaml`）**：跟进上游发布版本串已对齐 0.1.2 的 phonebeam 版本后升级依赖；或从上游源码构建并替换随包 exe（属供应链变更，需单独验收与哈希复核）。升级前，许可页/对外说明注明「npm 包 0.1.2；exe 自报 0.1.0，为上游版本串未同步」。
+- **跟踪**：上游仓库 https://github.com/Siblingsl/phonebeam ；观察项编号沿用 O-1。
+
+### 17.4 UE-13-4 GPL 合规清单 — 完成（待法务复核）
+
+- 整理 `desktop/THIRD-PARTY-NOTICES.md`：运行时依赖许可证清单（phonebeam GPL-3.0-only；ws 8.23.1 MIT；pngjs 7.0.0 MIT；electron-squirrel-startup 1.0.1 Apache-2.0）、GPL 聚合分发边界事实、对外分发前法务复核检查表（8 项）。
+- **结论口径**：当前状态 **待法务复核**；本项目不对 GPL 聚合/衍生定性与随包分发义务（源码提供、许可继承等）出具法律结论或担保。对外商业发布前必须逐项完成检查表，并将法务书面意见回写本节与 `docs/90` 决策记录；若法务不接受当前随包分发边界，按 §2.5 备选切回「外部可选运行时」。

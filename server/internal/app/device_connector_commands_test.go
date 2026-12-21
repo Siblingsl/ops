@@ -177,10 +177,11 @@ func TestDeviceWriteRequiresCard(t *testing.T) {
 
 // TestDeviceHardForbidden：敏感文本 / 电源键重复 / iOS 不支持键 / 未知动作全部被拒。
 func TestDeviceHardForbidden(t *testing.T) {
+	// E-13R UE-13-1：非 ASCII（中文/emoji/全角标点）在字符集闸门先被拒 → 422 device_invalid_args。
+	// 原「桥 ok 不落字」用例曾假设中文可通过参数校验；该假设随字符集强校验作废，断言未被放宽。
+	assertDeviceErr(t, validateDeviceActionArgs("text", map[string]any{"text": "验证码 1234"}), DeviceInvalidArgs)
+
 	// 敏感文本 → 403 device_hard_forbidden。
-	if err := validateDeviceActionArgs("text", map[string]any{"text": "验证码 1234"}); err != nil {
-		t.Fatal(err)
-	}
 	assertDeviceErr(t, deviceHardForbidden("text", map[string]any{"text": "请输入验证码"}, "android"), DeviceHardForbidden)
 
 	// 电源键重复 → 403。

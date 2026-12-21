@@ -2,7 +2,7 @@
 // 宽 260、高 40；Enter 发送、Esc 取消；IME 组合态（compositionstart..end）期间不提交；
 // 上限 200 字；空串禁用发送；发送后调 onSend(text) 并关闭。
 import { useEffect, useRef, useState } from 'react'
-import { isDeviceTextSubmittable } from '@/lib/device-embed'
+import { isDeviceASCIIOnly, isDeviceTextSubmittable } from '@/lib/device-embed'
 import '@/styles/device-embed.css'
 
 export type DeviceTextInputProps = {
@@ -24,10 +24,12 @@ export function DeviceTextInput({ onSend, onCancel, disabled = false, autoFocus 
   }, [autoFocus])
 
   const submittable = isDeviceTextSubmittable(value, composingRef.current)
+  const trimmed = value.trim()
+  // E-13R UE-13-1：非 ASCII（中文/emoji/全角标点等）前置拦截，不提交并给出提示。
+  const hasNonASCII = trimmed !== '' && !isDeviceASCIIOnly(trimmed)
 
   const submit = () => {
     if (disabled || !submittable) return
-    const trimmed = value.trim()
     onSend(trimmed)
     setValue('')
     onCancel?.()
@@ -39,7 +41,8 @@ export function DeviceTextInput({ onSend, onCancel, disabled = false, autoFocus 
   }
 
   return (
-    <div className="device-text-input-panel" data-testid="device-text-input">
+    <div className="device-text-input-wrap">
+      <div className="device-text-input-panel" data-testid="device-text-input">
       <input
         ref={inputRef}
         className="device-text-input-field"
@@ -85,6 +88,12 @@ export function DeviceTextInput({ onSend, onCancel, disabled = false, autoFocus 
       >
         发送
       </button>
+      </div>
+      {hasNonASCII && (
+        <span className="device-text-hint" data-testid="device-text-hint">
+          仅支持 ASCII 文本；中文、emoji、全角标点请人工粘贴到手机
+        </span>
+      )}
     </div>
   )
 }

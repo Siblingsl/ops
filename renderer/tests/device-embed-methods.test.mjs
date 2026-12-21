@@ -56,7 +56,7 @@ test('R1：按键映射白名单：15 个键名逐一 → el.key(name)，非法�
   })
 })
 
-test('R1：文本上限 200 字；空串/空白/超长/IME 组合态不可提交；下发前截断', async () => {
+test('R1：文本上限 200 字；空串/空白/超长/IME 组合态/非 ASCII 不可提交；下发前截断', async () => {
   await withDeviceEmbed((mod) => {
     const long = 'a'.repeat(201)
     assert.equal(mod.clipDeviceText(long).length, 200)
@@ -64,7 +64,14 @@ test('R1：文本上限 200 字；空串/空白/超长/IME 组合态不可提交
     assert.equal(mod.isDeviceTextSubmittable('   ', false), false)
     assert.equal(mod.isDeviceTextSubmittable(long, false), false)
     assert.equal(mod.isDeviceTextSubmittable('你好', true), false)
-    assert.equal(mod.isDeviceTextSubmittable('你好', false), true)
+    // E-13R UE-13-1：非 ASCII（中文/emoji/全角标点）前置拦截，不可提交；ASCII 通过。
+    assert.equal(mod.isDeviceTextSubmittable('你好', false), false)
+    assert.equal(mod.isDeviceTextSubmittable('hello 🎉', false), false)
+    assert.equal(mod.isDeviceTextSubmittable('你好，世界！', false), false)
+    assert.equal(mod.isDeviceTextSubmittable('ＡＢＣ１２３', false), false)
+    assert.equal(mod.isDeviceTextSubmittable('hello, World! 1234', false), true)
+    assert.equal(mod.isDeviceASCIIOnly('hello, World! 1234'), true)
+    assert.equal(mod.isDeviceASCIIOnly('你好'), false)
     assert.equal(mod.DEVICE_TEXT_MAX_LENGTH, 200)
 
     const el = makeFakeElement()
@@ -138,4 +145,8 @@ test('R1：DeviceTextInput 占位/Enter/Esc/IME/maxLength 契约', () => {
   assert.match(src, /event.key === 'Escape'/)
   assert.match(src, /event.key === 'Enter' && !composingRef\.current/)
   assert.match(src, /isDeviceTextSubmittable\(value, composingRef\.current\)/)
+  // E-13R UE-13-1：非 ASCII 前置拦截与提示。
+  assert.match(src, /data-testid="device-text-hint"/)
+  assert.match(src, /isDeviceASCIIOnly\(trimmed\)/)
+  assert.match(src, /仅支持 ASCII 文本；中文、emoji、全角标点请人工粘贴到手机/)
 })
