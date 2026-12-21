@@ -396,18 +396,30 @@ func TestPlatformProofWhitelistRejectsWildcards(t *testing.T) {
 			len(platformOperations), len(accepted))
 	}
 	for op, opDef := range desktopOperations {
-		if opDef.Scope == desktopProofAIScope {
+		switch opDef.Scope {
+		case desktopProofAIScope:
 			continue
-		}
-		if !strings.HasPrefix(opDef.Path, "/api/v1/desktop/platform/") &&
-			opDef.Path != "/api/v1/accounts/{uuid}/platform-account-sync" &&
-			opDef.Path != "/api/v1/accounts/{uuid}/platform-metrics-refresh" &&
-			opDef.Path != "/api/v1/accounts/{uuid}/platform-sync-operations/{uuid}/actions" &&
-			// REF41 I1（已独立核验）：竞对观测 claim/heartbeat/results 走 /desktop/benchmark/tasks 专属面，
-			// 与 /desktop/platform/ 平行；REF41 F4（已独立核验）：解析器样本上报走 /desktop/parser-events。
-			!strings.HasPrefix(opDef.Path, "/api/v1/desktop/benchmark/tasks/") &&
-			opDef.Path != "/api/v1/desktop/parser-events" {
-			t.Errorf("平台操作 %s 的路径 %s 不在 /desktop/platform/ 下", op, opDef.Path)
+		case desktopProofDeviceScope:
+			// D-233（docs/45 §5.1）：设备连接器持证通道独立于桌面 AI 与平台采集，
+			// 路径只允许落在已登记的设备表面；方法+路径逐条绑定、禁通配由 matches() 强制。
+			if !strings.HasPrefix(opDef.Path, "/api/v1/desktop/device-connectors/") &&
+				opDef.Path != "/api/v1/desktop/devices" &&
+				!strings.HasPrefix(opDef.Path, "/api/v1/agent/device-grants/") &&
+				!strings.HasPrefix(opDef.Path, "/api/v1/agent/device/commands/") &&
+				!strings.HasPrefix(opDef.Path, "/api/v1/agent/conversations/") {
+				t.Errorf("设备连接器操作 %s 的路径 %s 不在已登记设备表面下", op, opDef.Path)
+			}
+		default:
+			if !strings.HasPrefix(opDef.Path, "/api/v1/desktop/platform/") &&
+				opDef.Path != "/api/v1/accounts/{uuid}/platform-account-sync" &&
+				opDef.Path != "/api/v1/accounts/{uuid}/platform-metrics-refresh" &&
+				opDef.Path != "/api/v1/accounts/{uuid}/platform-sync-operations/{uuid}/actions" &&
+				// REF41 I1（已独立核验）：竞对观测 claim/heartbeat/results 走 /desktop/benchmark/tasks 专属面，
+				// 与 /desktop/platform/ 平行；REF41 F4（已独立核验）：解析器样本上报走 /desktop/parser-events。
+				!strings.HasPrefix(opDef.Path, "/api/v1/desktop/benchmark/tasks/") &&
+				opDef.Path != "/api/v1/desktop/parser-events" {
+				t.Errorf("平台操作 %s 的路径 %s 不在 /desktop/platform/ 下", op, opDef.Path)
+			}
 		}
 	}
 
