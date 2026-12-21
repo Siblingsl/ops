@@ -1,0 +1,174 @@
+/* A-02 / UA-02-4：设置 → 外部数据来源页面样式。
+ * 消费 Studio v7 --ops-* token；字号 ≥12px；卡片间距 16px。 */
+
+.ds-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-top: 4px;
+}
+
+.ds-notice {
+  margin: 0;
+}
+
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ds-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ds-mapping {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ds-mapping-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ops-text);
+}
+
+.ds-mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ds-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ds-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.ds-error-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-error-row {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-danger, #c0392b);
+}
+
+.ds-table-wrap {
+  overflow-x: auto;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ds-table th,
+.ds-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--ops-border, #e6e8eb);
+  vertical-align: top;
+}
+
+.ds-table th {
+  color: var(--ops-muted);
+  font-weight: 600;
+}
+
+.ds-cell-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ds-cell-metrics {
+  color: var(--ops-muted);
+}
+
+.ds-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.ds-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ds-history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ops-border, #e6e8eb);
+}
+
+.ds-history-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ops-text);
+}
+
+.ds-history-name {
+  font-weight: 500;
+}
+
+.ds-history-count {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.ds-history-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.ds-sources {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ds-sources-title {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+@media (max-width: 720px) {
+  .ds-form-grid,
+  .ds-mapping-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
