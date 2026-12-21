@@ -84,7 +84,7 @@ test('OPT-U04：设置分组常量为 5 大常用组 + 1 个折叠高级区，�
 
 test('OPT-U04：settingsGroupOf 对 30 项逐一命中且无漏项，冻结项与系统工具进高级区', () => {
   const entries = Array.from(registry.settingsEntries)
-  assert.equal(entries.length, 30, 'settingsEntries 仍应为 30 项（D-245 新增 /settings/templates）')
+  assert.equal(entries.length, 33, 'settingsEntries 应为 33 项（D-245 新增 /settings/templates；D-246 新增 /settings/data-sources、/settings/layout-templates、/settings/competitors）')
   const order = new Set(Array.from(registry.SETTINGS_GROUP_ORDER))
   for (const entry of entries) {
     const group = registry.settingsGroupOf(entry)
@@ -101,6 +101,9 @@ test('OPT-U04：settingsGroupOf 对 30 项逐一命中且无漏项，冻结项�
     '/settings/preferences=写作与风格',
     '/settings/skills=写作与风格',
     '/settings/templates=写作与风格',
+    '/settings/data-sources=写作与风格',
+    '/settings/layout-templates=写作与风格',
+    '/settings/competitors=写作与风格',
     '/settings/memory=写作与风格',
     '/settings/words=写作与风格',
     '/settings/hot-sources=写作与风格',

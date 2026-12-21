@@ -62,10 +62,11 @@ func TestSkillBuiltinRegistryMatchesDocument(t *testing.T) {
 			t.Fatalf("%s version/UUID differs from v0.3", cols[1])
 		}
 	}
-	// D-211：docs/23 第 13 节仍固定 12 条正文；注册表多出的 builtin:publish_flow
-	// 由 D-211 显式登记（REF41 A5），其字段在该测试下方单独核对。
-	if len(names) != 12 || len(seen) != 12 {
-		t.Fatalf("document count: %d/%d", len(seen), len(names))
+	// D-211：docs/23 第 13 节首版固定 12 条正文；注册表多出的三枚内置（builtin:publish_flow
+	// 由 D-211 显式登记、builtin:reddit_signal_synthesis 由 A-07 登记、builtin:wechat_channels_hook
+	// 由 C-05 登记）中后两枚已写入 13 节/13.1 表，publish_flow 在其下方单独核对。
+	if len(names) != 14 || len(seen) != 14 {
+		t.Fatalf("document count: %d/%d (want 14: 12 首版 + reddit_signal_synthesis + wechat_channels_hook)", len(seen), len(names))
 	}
 	if len(builtinSkills) != 15 {
 		t.Fatalf("registry count: %d, want 15 (D-211 + A-07 + C-05)", len(builtinSkills))
@@ -89,9 +90,10 @@ func TestD156BuiltinSkillsApplyOnlyToTheirDeclaredTasks(t *testing.T) {
 			SourceKey string    `json:"source_key"`
 		} `json:"items"`
 	}
-	env.mustJSON(t, "GET", "/api/v1/skills?scope=builtin&limit=12", nil, &library)
+	// 列表 API 单页上限固定为 12（skills_api.go limit>12 收敛回 12）；内置现 15 项，首页返回 12 条。
+	env.mustJSON(t, "GET", "/api/v1/skills?scope=builtin&limit=100", nil, &library)
 	if len(library.Items) != 12 {
-		t.Fatalf("builtin library should expose all 12 registered entries, got %d", len(library.Items))
+		t.Fatalf("builtin library first page should expose 12 entries (API page cap of %d registered), got %d", len(builtinSkills), len(library.Items))
 	}
 	listed := make(map[string]bool, len(library.Items))
 	for _, item := range library.Items {

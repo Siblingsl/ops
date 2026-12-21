@@ -24,6 +24,8 @@ func (s *Server) RunJobs(ctx context.Context) {
 			s.runJobsOnce(ctx)
 		case <-ct.C:
 			s.runAgentRoutines(ctx)
+			// UINT-W4 接线（B-10 / D-237 第一阶段）：受限例行任务每分钟 tick（只读+提案，写工具硬拒绝）。
+			s.runAgentRoutineTasks(ctx)
 			s.schedulePlatformOperations(ctx, s.now())
 			s.collectHot(ctx)
 			s.collectReferences(ctx)
@@ -49,6 +51,8 @@ func (s *Server) RunJobs(ctx context.Context) {
 
 func (s *Server) runJobsOnce(ctx context.Context) {
 	s.runAgentRoutines(ctx)
+	// UINT-W4 接线（B-10）：启动时补跑一次受限例行任务 tick。
+	s.runAgentRoutineTasks(ctx)
 	// DEV-A13：委派组恢复 sweep（幂等；不建 run、不重放工具）。
 	s.sweepDelegationGroups(ctx)
 	// DEV-CU P4-6：电脑命令超时扫描（dispatched 超 deadline+2s → unknown_outcome；不重放）。

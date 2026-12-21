@@ -511,6 +511,11 @@ const Plugins = lazy(() => import('./pages/settings/Plugins'))
 const Skills = lazy(() => import('./pages/settings/Skills'))
 // UINT-W2：B-07 创作模板库（/settings/templates）。
 const TemplateLibrary = lazy(() => import('./pages/settings/Templates'))
+// UINT-W4：A-02 数据源导入（/settings/data-sources）、B-12 排版模板（/settings/layout-templates）。
+const DataSources = lazy(() => import('./pages/settings/DataSources'))
+const LayoutTemplatesPage = lazy(() => import('./pages/layout-templates/LayoutTemplatesPage'))
+// UINT-W5：A-08 行业竞品分析（/settings/competitors）。
+const CompetitorPage = lazy(() => import('./pages/CompetitorPage'))
 const Feishu = lazy(() => import('./pages/settings/Feishu'))
 const JobRuns = lazy(() => import('./pages/settings/JobRuns'))
 const ParserDiagnostics = lazy(() => import('./pages/settings/ParserDiagnostics'))
@@ -683,6 +688,9 @@ function Authed() {
           <Route path="capabilities" element={<S><CapabilitiesSettings /></S>} />
           <Route path="skills" element={<S><Skills /></S>} />
           <Route path="templates" element={<S><TemplateLibrary /></S>} />
+          <Route path="data-sources" element={<S><DataSources /></S>} />
+          <Route path="layout-templates" element={<S><LayoutTemplatesPage /></S>} />
+          <Route path="competitors" element={<S><CompetitorPage /></S>} />
           <Route path="feishu" element={<S><Feishu /></S>} />
           <Route path="job-runs" element={<S><JobRuns /></S>} />
           <Route path="parser-diagnostics" element={<S><ParserDiagnostics /></S>} />

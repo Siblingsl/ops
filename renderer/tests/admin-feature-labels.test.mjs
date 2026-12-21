@@ -63,10 +63,10 @@ test('AI27: 特性开关保持逐项开启，不提供一键全开', () => {
   assert.match(src, /saveAgentFeature\(item\.name, v\)/, '每项开关应逐项提交 name/enabled')
 })
 
-test('DV2-65: 空库默认口径固定为 13 开 / 13 关（概览 13 / 26；D-245 新增 conversation_share 默认关）', () => {
+test('DV2-65: 空库默认口径固定为 13 开 / 16 关（概览 13 / 29；D-245 新增 conversation_share，D-246 新增 content_conversion / agent_routines / external_provider_sync，均默认关）', () => {
   const all = serverFeatureNames()
   const on = serverDefaultOnNames()
-  assert.equal(all.length, 26, `工作台特性总数应为 26，当前 ${all.length}`)
+  assert.equal(all.length, 29, `工作台特性总数应为 29，当前 ${all.length}`)
   assert.equal(on.length, 13, `默认开启应为 13，当前 ${on.length}`)
   assert.equal(new Set(on).size, on.length, '默认开启名单存在重复项')
   assert.deepEqual(on.filter((name) => !all.includes(name)), [], '默认开启名单含未登记特性')

@@ -217,9 +217,10 @@ func TestSkillBuiltinImmutableAndCopy(t *testing.T) {
 	var list struct {
 		Items []map[string]any `json:"items"`
 	}
-	env.mustJSON(t, "GET", "/api/v1/skills?view=library&scope=builtin&limit=12", nil, &list)
+	// 列表 API 单页上限固定为 12（skills_api.go limit>12 收敛回 12）；内置现 15 项，首页返回 12 条。
+	env.mustJSON(t, "GET", "/api/v1/skills?view=library&scope=builtin&limit=100", nil, &list)
 	if len(list.Items) != 12 {
-		t.Fatalf("want 12 builtins in library, got %d", len(list.Items))
+		t.Fatalf("want 12 builtins on the first library page (API page cap), got %d", len(list.Items))
 	}
 	env.mustJSON(t, "GET", "/api/v1/skills/"+id.String(), nil, nil)
 

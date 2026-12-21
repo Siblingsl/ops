@@ -1005,6 +1005,12 @@ export type AgentWorkbenchFeatureName =
   | 'workflow_templates'
   // D-245（B-06 接线）：对话共享/导出，默认关闭（D-238 口径）。
   | 'conversation_share'
+  // D-246（UINT-W4）：多形态内容转换（B-14，默认关闭，D-242 逐篇确认口径）。
+  | 'content_conversion'
+  // D-246（UINT-W4）：智能体受限例行任务（B-10，默认关闭，D-237 第一阶段：只读/提案、禁外部写入）。
+  | 'agent_routines'
+  // D-246（UINT-W4）：外部数据 Provider 自动同步（A-06，默认关闭，D-236：无官方 API/书面授权前仅用手动导入）。
+  | 'external_provider_sync'
 
 export interface SystemSettings {
   registration_open: boolean

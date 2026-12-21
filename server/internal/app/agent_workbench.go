@@ -44,6 +44,12 @@ var agentWorkbenchFeatureNames = []string{
 	"agent_roles", "workflow_templates",
 	// D-245（B-06 接线）：对话共享/导出开关，默认关闭（D-238 口径）。
 	"conversation_share",
+	// D-246（W4 接线）：多形态内容转换开关，默认关闭（D-242 逐篇确认口径）。
+	"content_conversion",
+	// D-246（W4 接线）：智能体受限例行任务开关，默认关闭（D-237 第一阶段口径：只读/提案，禁外部写入）。
+	"agent_routines",
+	// D-246（W4 接线）：外部数据 Provider 自动同步开关，默认关闭（D-236 合规口径：无官方 API/书面授权前保持关闭，仅用 A-02 手动导入）。
+	"external_provider_sync",
 }
 
 // agentFeatureDefaultOn 是 D-187 已批准的 A 档 11 项：未配置 env / DB 时默认开。

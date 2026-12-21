@@ -316,6 +316,13 @@ func (s *Server) publishTaskSubmitNow(w http.ResponseWriter, r *http.Request) er
 	if task.Platform == "xhs" {
 		return apiErr(http.StatusConflict, "direct_submit_not_supported", "小红书不允许由 OPS 直接点击发布；请在 OPS 填入后到小红书草稿箱人工发布")
 	}
+	// UINT-W4 接线（C-05 / C-06）：视频号（wechat_channels）与 B 站（bilibili）一律只存草稿，服务端第三层拒绝代点发布。
+	if task.Platform == "wechat_channels" {
+		return ChannelsSubmitNotSupported()
+	}
+	if task.Platform == "bilibili" {
+		return apiErr(http.StatusConflict, "direct_submit_not_supported", "B 站不允许由 OPS 直接点击发布；请在 OPS 填入后到 B 站创作中心草稿箱人工发布")
+	}
 	// 示例账号任务不得进入真实提交通道（服务端硬闸门）。
 	if demo, err := s.accountIsDemo(r.Context(), task.AccountID); err != nil {
 		return err

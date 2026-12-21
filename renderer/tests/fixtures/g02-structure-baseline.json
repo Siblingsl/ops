@@ -1492,7 +1492,13 @@
       "00147_intelligence_reddit.sql",
       "00148_video_assets.sql",
       "00149_conversation_share.sql",
-      "00150_video_metrics_review.sql"
+      "00150_video_metrics_review.sql",
+      "00151_external_data.sql",
+      "00152_competitor_analytics.sql",
+      "00153_layout_template.sql",
+      "00154_work_conversion.sql",
+      "00155_agent_routine.sql",
+      "00156_account_ecosystem_link.sql"
     ],
     "shell": {
       "nav": [
@@ -1675,16 +1681,19 @@
     "flags": {
       "names": [
         "agent_roles",
+        "agent_routines",
         "artifacts",
         "browser_workspace",
         "chrome_connect",
         "computer_use",
+        "content_conversion",
         "context_refs",
         "conversation_organize",
         "conversation_share",
         "device_connector",
         "document_parse",
         "event_resume",
+        "external_provider_sync",
         "goals",
         "operations_directory",
         "personal_memories",
@@ -1742,6 +1751,20 @@
     },
     {
       "category": "flag",
+      "id": "agent_routines",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "D-246：B-10 受限例行任务 flag 默认关（D-237 第一阶段只读/提案）"
+    },
+    {
+      "category": "flag",
+      "id": "content_conversion",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "D-246：B-14 多形态内容转换 flag 默认关（D-242 逐篇确认）"
+    },
+    {
+      "category": "flag",
       "id": "conversation_share",
       "change": "added",
       "decision": "D-245",
@@ -1753,6 +1776,13 @@
       "change": "added",
       "decision": "D-233",
       "reason": "DEV-DC04-S5：device_connector 手机设备连接器开关（默认关）"
+    },
+    {
+      "category": "flag",
+      "id": "external_provider_sync",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "D-246：A-06 外部数据 Provider 同步 flag 默认关（D-236 合规口径）"
     },
     {
       "category": "flag",
@@ -2056,6 +2086,48 @@
       "change": "added",
       "decision": "D-245",
       "reason": "D-02 视频数据复盘（docs/44 §5.1）"
+    },
+    {
+      "category": "migration",
+      "id": "00151_external_data.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "A-02 外部数据导入（D-236）"
+    },
+    {
+      "category": "migration",
+      "id": "00152_competitor_analytics.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "A-08 行业竞品分析（D-236）"
+    },
+    {
+      "category": "migration",
+      "id": "00153_layout_template.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "B-12 组件化排版模板（D-235）"
+    },
+    {
+      "category": "migration",
+      "id": "00154_work_conversion.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "B-14 多形态内容转换（D-242 正向逐篇）"
+    },
+    {
+      "category": "migration",
+      "id": "00155_agent_routine.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "B-10 受限例行任务（D-237 第一阶段）"
+    },
+    {
+      "category": "migration",
+      "id": "00156_account_ecosystem_link.sql",
+      "change": "added",
+      "decision": "D-246",
+      "reason": "C-05 视频号生态绑定"
     },
     {
       "category": "route",

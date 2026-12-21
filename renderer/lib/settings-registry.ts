@@ -48,6 +48,10 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/skills', label: '写作技能', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '技能 写作方法 指令包 导入 导出 AI 起草' },
   // D-245（B-07 接线）：创作模板库（标签筛选/复制/版本/归因/推荐）。
   { path: '/settings/templates', label: '创作模板库', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '模板 标签 复制 版本 推荐' },
+  // D-246（UINT-W4/W5）：A-02 数据源导入（千瓜/蝉妈妈/灰豚导出报表 CSV/链接文本）、B-12 组件化排版模板、A-08 竞品分析。
+  { path: '/settings/data-sources', label: '数据源导入', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '千瓜 蝉妈妈 灰豚 外部数据 导入 CSV 报表 数据源' },
+  { path: '/settings/layout-templates', label: '排版模板', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '排版 区块 主题 Token 模板 公众号 HTML 组件化' },
+  { path: '/settings/competitors', label: '竞品分析', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '竞品 对标 榜单 对比 趋势 机会 行业分析 快照' },
   { path: '/settings/budget', label: 'AI 用量与成本', group: '工作区设置', scope: '工作区', icon: Gauge, keywords: '每日 token 上限 调用 费用', webHidden: true },
   { path: '/settings/usage', label: 'AI 用量与成本', desktopLabel: '完整用量报表', group: '数据与工具', scope: '工作区', icon: Gauge, keywords: 'token 每日 上限 费用', tool: true },
   { path: '/settings/quality', label: 'AI 质量看板', group: '数据与工具', scope: '工作区', icon: Activity, keywords: '独立工具', tool: true },
@@ -124,6 +128,9 @@ const SETTINGS_GROUP_BY_PATH: Record<string, SettingsGroupName> = {
   '/settings/preferences': '写作与风格',
   '/settings/skills': '写作与风格',
   '/settings/templates': '写作与风格',
+  '/settings/data-sources': '写作与风格',
+  '/settings/layout-templates': '写作与风格',
+  '/settings/competitors': '写作与风格',
   '/settings/memory': '写作与风格',
   '/settings/words': '写作与风格',
   '/settings/hot-sources': '写作与风格',

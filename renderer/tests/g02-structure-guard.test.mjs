@@ -27,10 +27,11 @@ test('G-02：基线 manifest 可由基线 commit 复算，最终工作树全部�
   // D-232：T12 新增两条 AI 建议路由（server.go，非 /agent 前缀）已由最小扩展采集器追踪并登记，121 -> 123、50 -> 52。
   // D-233（docs/45）：设备连接器新增 17 条 /agent 路由与迁移 00144、flag device_connector，123 -> 140、143 -> 144、52 -> 71。
   // D-245（UINT-W2/W3）：W2/W3 接线新增迁移 00145–00150 与 flag conversation_share，144 -> 150、71 -> 78（路由 140 不变）。
+  // D-246（UINT-W4）：W4 接线新增迁移 00151–00156 与 flag content_conversion / agent_routines / external_provider_sync，150 -> 156、78 -> 87（路由 140 不变）。
   assert.equal(result.checkpointRoutes, 140)
   assert.equal(result.baselineMigrations, 111)
-  assert.equal(result.checkpointMigrations, 150)
-  assert.equal(result.deltas, 78)
+  assert.equal(result.checkpointMigrations, 156)
+  assert.equal(result.deltas, 87)
   assert.equal(result.exceptions, 2)
 
   const computed = collectDeltas(BASE, CURRENT)

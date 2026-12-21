@@ -83,12 +83,7 @@ var BuiltinRedditSignal = Builtin{
 		Name:    "Reddit 信号提炼与改编",
 		Summary: "把海外社区信号提炼为共识/反对/痛点/线索，落地为四类改编骨架",
 		Triggers: "海外情报、Reddit 信号、社区趋势、痛点提炼、选题改编、信息差",
-		Instructions: "1. 输入只允许信号的结构化字段：标题、社区、关键词、结构化线索、用户已确认观点；不得读取或复述原帖长文。\n" +
-			"2. 先提炼核心共识、反对质疑、真实痛点与可跟进线索；区分“社区观点”与“已核实事实”，未核实项标注待核实。\n" +
-			"3. 反洗稿：禁止连续 16 字照搬原帖；引用必须改写句式。\n" +
-			"4. 改编必须补本土观察与创作者个人观点，禁止单纯搬运。\n" +
-			"5. 按四类模板之一产出骨架：long_article / short_video / image_note / oral_script。\n" +
-			"6. 命中暴力、NSFW、政治、仇恨、灾害等风险标签的信号，先交人工复核，不直接成文。",
+		Instructions: "1. 输入只允许信号的结构化字段：标题、社区、关键词、结构化线索、用户已确认观点；不得读取或复述原帖长文。2. 先提炼核心共识、反对质疑、真实痛点与可跟进线索；区分“社区观点”与“已核实事实”，未核实项标注待核实。3. 反洗稿：禁止连续 16 字照搬原帖；引用必须改写句式。4. 改编必须补本土观察与创作者个人观点，禁止单纯搬运。5. 按四类模板之一产出骨架：long_article / short_video / image_note / oral_script。6. 命中暴力、NSFW、政治、仇恨、灾害等风险标签的信号，先交人工复核，不直接成文。",
 		// UINT-W3 接线：平台取注册表当前 available 平台（wechat_mp/xhs/toutiao；planned 平台不可选），
 		// 形态留空表示不限（四类改编模板见 RedditAdaptTemplates）；TaskTypes 取允许清单内两项。
 		Platforms:      []string{"wechat_mp", "xhs", "toutiao"},

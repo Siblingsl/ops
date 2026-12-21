@@ -164,6 +164,11 @@ const sharedScenarios = [
   'tpl-library.spec.ts',
   'cx19-formal-download-journey.spec.ts',
   'ub04-manual-cards-build.spec.ts',
+  // UINT-W4 接线：B-10 受限例行任务、B-12 排版模板、B-14 多形态转换、B-16 指标单位 count。
+  'b10-restricted-routines.spec.ts',
+  'b12-layout-templates.spec.ts',
+  'b14-content-conversion.spec.ts',
+  'b16-metric-unit.spec.ts',
 ]
 
 const apiFeatures = 'workbench_ui,conversation_organize,context_refs,skill_requests,artifacts,run_control,event_resume,plans,goals,routines,document_parse,chrome_connect,browser_workspace,plugin_mcp,personal_memories,operations_directory,side_chat,subagents,today_ops,agent_roles,workflow_templates,device_connector'

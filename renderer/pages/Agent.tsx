@@ -41,6 +41,7 @@ import { RoutinePanel } from '@/pages/agent/RoutinePanel'
 import { AgentConversationList } from '@/pages/agent/ConversationList'
 import { ConversationHeader } from '@/pages/agent/ConversationHeader'
 import { ConversationShareExport } from '@/pages/agent/ConversationShareExport'
+import { RoutinesPanel } from '@/pages/agent/RoutinesPanel'
 import { addToLimitedList, COMMANDS, contextRefsPayload, deriveHeaderState, detectComposerTrigger, onboardingHint, removeComposerTrigger, shouldAutoOpenPanel, skillRequestsPayload } from '@/lib/agent-ui.js'
 import type { AgentCommand, ComposerTrigger } from '@/lib/agent-ui.js'
 import { modelKey, type PendingAgentMessage } from '@/pages/agent/MessageChrome'
@@ -1119,6 +1120,13 @@ ${draft.text}` : draft.text))
           {/* DEV-A13：协作任务（子任务进度、单项停止、汇总结果）；D-224 软冻结：subagents 关闭时彻底不挂载。 */}
           {conversation && bootstrapData.features.subagents === true && <div className="mx-auto max-w-3xl px-3">
             <DelegationPanel conversationId={conversation.id} onNavigateArtifact={bootstrapData.features.artifacts === true ? () => setArtifactsOpen(true) : undefined} />
+          </div>}
+          {/* UINT-W4（B-10 / D-237 第一阶段）：受限例行任务管理，仅 agent_routines 开启时挂载；写工具与外部写入由服务端硬拒绝。 */}
+          {bootstrapData.features.agent_routines === true && <div className="mx-auto max-w-3xl px-3">
+            <details className="rounded-xl border border-mist-200 bg-white/70 p-3">
+              <summary className="cursor-pointer text-sm font-medium text-mist-700">例行任务（只读 / 待确认建议）</summary>
+              <div className="mt-3"><RoutinesPanel canManage={canWrite} /></div>
+            </details>
           </div>}
         </>}
         composer={<AgentComposer view={composerView} />}

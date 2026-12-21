@@ -241,7 +241,7 @@ func (s *Server) bilibiliValidateHandler(w http.ResponseWriter, r *http.Request)
 }
 
 // registerBilibiliRoutes 供 UINT 接线：在认证 + editor 组内挂接 Bilibili 校验端点。
-// 路由名不含 draft/batch/bulk/all/schedule/cron/publish-all/submit-all/freepublish/mass/send 等禁词。
+// 路由名不含 draft/batch/bulk/all/schedule/cron 等禁用词。
 // 当前未挂入 buildRouter（server.go 为共享独占文件），运行期不产生新路由。
 func registerBilibiliRoutes(r chi.Router, s *Server) {
 	r.Post("/works/{id}/bilibili/validate", s.h(s.bilibiliValidateHandler))

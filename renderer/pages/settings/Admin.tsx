@@ -44,6 +44,10 @@ const AGENT_FEATURE_LABELS: { name: AgentWorkbenchFeatureName; label: string; hi
   { name: 'workflow_templates', label: '工作流模板', hint: '内置三模板启动只建计划，逐步确认执行' },
   // D-245（B-06 接线）：对话共享/导出，默认关闭（D-238：默认不共享，管理员不可查看未共享对话）。
   { name: 'conversation_share', label: '对话共享与导出', hint: '工作区内显式共享（只读/可评论）与脱敏导出；默认关闭，默认不共享', reason: '依赖工作台 UI；仅成员显式共享后可见' },
+  // D-246（UINT-W4）：B-14 多形态内容转换 / B-10 受限例行任务 / A-06 外部 Provider 同步，默认关闭。
+  { name: 'content_conversion', label: '多形态内容转换', hint: '逐篇预览→确认→生成新作品（保留原作品）；不批量、不自动转换', reason: '默认关闭；真实模型抽检未验，反向矩阵待 owner D-242 拍板' },
+  { name: 'agent_routines', label: '智能体例行任务', hint: '受限定时任务：只读采集/生成建议/待确认卡片，写工具与外部写入由服务端硬拒绝', reason: 'D-237 第一阶段默认关闭；真实运行产出待确认卡片待验' },
+  { name: 'external_provider_sync', label: '外部数据自动同步', hint: '千瓜/蝉妈妈/灰豚官方 API 或书面授权后的增量同步；无授权时保持手动导入', reason: 'D-236：无官方 API 凭据/书面授权前保持关闭，仅用 A-02 手动导入' },
 ]
 
 // CF-GATE-03（D-187 P3）：B 档「前往设置」跳转目标；未列出的 B 档项留在本页开启即可。
