@@ -96,7 +96,26 @@ func agentRedactText(s string, secrets []string) string {
 		}
 	}
 	s = agentCookieValueRe.ReplaceAllString(s, "$1"+agentHidden)
-	return agentPhoneRe.ReplaceAllString(s, agentHidden)
+	return agentMaskOutsideUUIDs(s, func(part string) string {
+		return agentPhoneRe.ReplaceAllString(part, agentHidden)
+	})
+}
+
+// agentMaskOutsideUUIDs 仅在 UUID 之外的片段执行替换，避免把 UUID 末段中的连续数字误脱敏。
+func agentMaskOutsideUUIDs(s string, transform func(string) string) string {
+	locs := agentUUIDRe.FindAllStringIndex(s, -1)
+	if len(locs) == 0 {
+		return transform(s)
+	}
+	var b strings.Builder
+	last := 0
+	for _, loc := range locs {
+		b.WriteString(transform(s[last:loc[0]]))
+		b.WriteString(s[loc[0]:loc[1]])
+		last = loc[1]
+	}
+	b.WriteString(transform(s[last:]))
+	return b.String()
 }
 
 // agentRedactJSONBytes 脱敏一段 JSON 文本；解析失败时按纯文本处理。
@@ -172,8 +191,12 @@ var agentSecretKeywordRe = regexp.MustCompile(
 var agentSecretSkRe = regexp.MustCompile(`sk-[A-Za-z0-9]{20,}`)
 
 // agentPhoneRe 命中中国大陆手机号（TL-07：手机号不落工具事件/错误/证据）。
-// RE2 无环视；用「非数字边界 + 手机段 + 非数字边界」的字符组等价表达。
-var agentPhoneRe = regexp.MustCompile(`(?:^|\D)(1[3-9]\d{9})(?:\D|$)`)
+// RE2 无环视；用「非 ASCII 字母数字边界 + 手机段 + 非 ASCII 字母数字边界」的字符组等价表达，
+// 避免在 UUID/长十六进制标识符等连续字母数字 token 中误伤。
+var agentPhoneRe = regexp.MustCompile(`(?:^|[^0-9A-Za-z])(1[3-9]\d{9})(?:[^0-9A-Za-z]|$)`)
+
+// agentUUIDRe 命中标准 UUID（8-4-4-4-12 十六进制）。
+var agentUUIDRe = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 
 // agentCookieValueRe 命中「cookie/bearer/token 等键词后的短赋值」（TL-07：登录态值长度不定，
 // 不适用 16 位阈值）；键词与值之间允许空格/等号/冒号，值最多 64 个非空白字符替换为占位。
@@ -181,5 +204,6 @@ var agentCookieValueRe = regexp.MustCompile(
 	`(?i)((?:set-?cookie|cookie|session-?id|sessionid|authorization|bearer|token)\s*[=: ]\s*)[^\s;,}]{1,64}`)
 
 func agentSecretLikePattern(text string) bool {
-	return agentSecretKeywordRe.MatchString(text) || agentSecretSkRe.MatchString(text) || agentPhoneRe.MatchString(text)
+	phoneText := agentUUIDRe.ReplaceAllString(text, " ")
+	return agentSecretKeywordRe.MatchString(text) || agentSecretSkRe.MatchString(text) || agentPhoneRe.MatchString(phoneText)
 }

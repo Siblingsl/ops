@@ -30,6 +30,14 @@ func TestTL07Redaction(t *testing.T) {
 		if agentContainsSecret("编号 20261116 共 13 位", nil) {
 			t.Fatal("普通长数字被误判为手机号")
 		}
+		// UUID 末段随机出现手机段形态（11 位连续数字）时不得误判或误脱敏。
+		uuidLike := "12345678-1234-4123-8123-13912345678a"
+		if agentContainsSecret("作品 "+uuidLike+" 已生成", nil) {
+			t.Fatal("UUID 中的手机段形态被误判为手机号/敏感信息")
+		}
+		if got := agentRedactText("作品 "+uuidLike+" 已生成", nil); !strings.Contains(got, uuidLike) {
+			t.Fatalf("UUID 被手机号规则误脱敏：%s", got)
+		}
 	})
 	t.Run("tool.ended 事件不含 cookie/手机号", func(t *testing.T) {
 		rec := agentToolRecord{
