@@ -132,9 +132,9 @@ func TestWritingQualityAddons_Integrity(t *testing.T) {
 	forbidden := []string{"批量", "一键", "全部确认", "自动发布", "定时", "群发", "publish-all"}
 	required := map[string][]string{
 		"UB-15-2/1": {"逐项交代", "自检", "缺失"},
-		"UB-15-2/2": {"分别交代", "两端", "【待核实"},
-		"UB-15-2/3": {"每个要点至少 1 句", "动作", "【待核实"},
-		"UB-15-2/4": {"一级标题", "提纲式骨架", "完整句子"},
+		"UB-15-2/2": {"分别交代", "两端", "不得补写", "可见占位符"},
+		"UB-15-2/3": {"每个要点至少 1 句", "动作", "不得补写", "可见占位符"},
+		"UB-15-2/4": {"一级标题", "提纲式骨架", "完整句子", "否定短句"},
 	}
 	for _, a := range addons {
 		if a.ID == "" || a.Title == "" || strings.TrimSpace(a.Prompt) == "" {

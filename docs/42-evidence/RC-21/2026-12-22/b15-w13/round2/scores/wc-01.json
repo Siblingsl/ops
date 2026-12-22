@@ -1,0 +1,46 @@
+{
+  "key": "wc-01",
+  "evaluated_at": "2026-12-22T07:55:38.919Z",
+  "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+  "source": "generated",
+  "source_archive": "docs/42-evidence/RC-08/writing-real/wc-01.md",
+  "checks": {
+    "chars": 2461,
+    "sections": 4,
+    "placeholder_hits": 0,
+    "flavor_hits": 0,
+    "flavor_words": [],
+    "uncovered_points": [],
+    "shallow_points": [],
+    "h1_leak": false,
+    "outline_skeleton": false,
+    "skeleton_reasons": [],
+    "missing_persona_keywords": []
+  },
+  "scores": {
+    "structure": 5,
+    "ai_flavor": 5,
+    "persona": 5,
+    "fact_restraint": 5,
+    "edit_ratio": 5,
+    "total": 25
+  },
+  "pass": true,
+  "baseline": {
+    "structure": 5,
+    "ai_flavor": 4,
+    "persona": 4,
+    "fact_restraint": 4,
+    "edit_ratio": 5,
+    "total": 22,
+    "edit_ratio_estimate": "2.2%",
+    "pass": true,
+    "placeholder_hits": 0,
+    "outline_skeleton": false,
+    "h1_in_body": false,
+    "uncovered_points": []
+  },
+  "notes": [
+    "人工修改率为规则代理估计，口径见 docs/42-evidence/RC-08/regression/README.md；不替代第三方盲签。"
+  ]
+}

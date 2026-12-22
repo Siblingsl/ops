@@ -1,0 +1,695 @@
+{
+  "generated_at": "2026-12-22T07:55:38.733Z",
+  "results": [
+    {
+      "key": "wc-01",
+      "platform": "wechat_mp",
+      "mode": "structured_4_sections",
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:51:18.224Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 8151,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 5860,
+          "ttft_ms": 2339,
+          "chars": 556,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 8502,
+          "ttft_ms": 2925,
+          "chars": 656,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 6473,
+          "ttft_ms": 2874,
+          "chars": 556,
+          "done_status": null
+        },
+        {
+          "step": "draft_4",
+          "ms": 6029,
+          "ttft_ms": 2129,
+          "chars": 623,
+          "done_status": null
+        }
+      ],
+      "work_id": "5949cdaa-4be6-4e21-bfb9-f091f272b821",
+      "title": "读书会运营：把读书会从“打卡”变回“聊天”：我们试了三个月",
+      "sections": [
+        {
+          "heading": "一、打卡感从哪里来：当读书会变成任务，聊天就少了",
+          "chars": 556
+        },
+        {
+          "heading": "二、把提问换一个方向：从检查阅读进度转向交流真实想法",
+          "chars": 656
+        },
+        {
+          "heading": "三、让“没读懂”被说出来：给不确定和不同理解留出空间",
+          "chars": 556
+        },
+        {
+          "heading": "四、三个月后的运营结论：用持续交流代替完成任务的证明",
+          "chars": 623
+        }
+      ],
+      "total_chars": 2391,
+      "ok": true,
+      "finished_at": "2026-12-22T07:51:53.377Z"
+    },
+    {
+      "key": "wc-02",
+      "platform": "wechat_mp",
+      "mode": "structured_4_sections",
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:51:53.378Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 6589,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 6636,
+          "ttft_ms": 3743,
+          "chars": 432,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 5496,
+          "ttft_ms": 2174,
+          "chars": 556,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 5914,
+          "ttft_ms": 2482,
+          "chars": 478,
+          "done_status": null
+        },
+        {
+          "step": "draft_4",
+          "ms": 7119,
+          "ttft_ms": 3665,
+          "chars": 535,
+          "done_status": null
+        }
+      ],
+      "work_id": "e46bc3e1-7cb1-480c-bd70-147d95042751",
+      "title": "阅读方法：一周只读二十页，为什么反而记得住",
+      "sections": [
+        {
+          "heading": "从标题里的反问说起：为什么一周只读二十页，反而记得住？",
+          "chars": 432
+        },
+        {
+          "heading": "翻过不等于读过：阅读页数不代表真正吸收",
+          "chars": 556
+        },
+        {
+          "heading": "二十页给复述留出位置：从输入转向真正理解",
+          "chars": 478
+        },
+        {
+          "heading": "联想不是跑题：把书中的内容连接到实际问题",
+          "chars": 535
+        }
+      ],
+      "total_chars": 2001,
+      "ok": true,
+      "finished_at": "2026-12-22T07:52:25.249Z"
+    },
+    {
+      "key": "wc-03",
+      "platform": "wechat_mp",
+      "mode": "structured_4_sections",
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:52:25.250Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 7371,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 6641,
+          "ttft_ms": 2696,
+          "chars": 515,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 6685,
+          "ttft_ms": 3317,
+          "chars": 560,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 5506,
+          "ttft_ms": 1967,
+          "chars": 564,
+          "done_status": null
+        },
+        {
+          "step": "draft_4",
+          "ms": 6231,
+          "ttft_ms": 2341,
+          "chars": 579,
+          "done_status": null
+        }
+      ],
+      "work_id": "17cf15c5-2ec1-4290-ab92-f4a1a4e93e60",
+      "title": "线下活动筹备：在青岛办一场海边读书会，需要准备什么",
+      "sections": [
+        {
+          "heading": "先别急着选海景：先明确读书会要解决什么问题",
+          "chars": 515
+        },
+        {
+          "heading": "场地：能围坐，也能挡一点风",
+          "chars": 560
+        },
+        {
+          "heading": "人数与座位：让沉默的人不容易被漏掉",
+          "chars": 564
+        },
+        {
+          "heading": "文本：选一段能带进现场的短段落",
+          "chars": 579
+        }
+      ],
+      "total_chars": 2218,
+      "ok": true,
+      "finished_at": "2026-12-22T07:52:57.802Z"
+    },
+    {
+      "key": "xhs-02",
+      "platform": "xhs",
+      "mode": "structured_3_sections",
+      "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:52:57.803Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 7238,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 3663,
+          "ttft_ms": 2163,
+          "chars": 154,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 4198,
+          "ttft_ms": 2391,
+          "chars": 167,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 5378,
+          "ttft_ms": 3292,
+          "chars": 154,
+          "done_status": null
+        }
+      ],
+      "work_id": "0b6d84a3-ba34-41da-8783-cfe4d4691c0b",
+      "title": "阅读习惯：打工人重启阅读：每天 10 页的笨办法",
+      "sections": [
+        {
+          "heading": "1. 先说结论：打工人重启阅读，不用等有大块时间",
+          "chars": 154
+        },
+        {
+          "heading": "2. 目标只设 10 页：别一上来给自己太大压力",
+          "chars": 167
+        },
+        {
+          "heading": "3. 把书塞进日常动作：让阅读自然发生",
+          "chars": 154
+        }
+      ],
+      "total_chars": 475,
+      "ok": true,
+      "finished_at": "2026-12-22T07:53:18.377Z"
+    },
+    {
+      "key": "xhs-03",
+      "platform": "xhs",
+      "mode": "structured_3_sections",
+      "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:53:18.378Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 5102,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 4464,
+          "ttft_ms": 2758,
+          "chars": 135,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 4705,
+          "ttft_ms": 3121,
+          "chars": 156,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 3649,
+          "ttft_ms": 2068,
+          "chars": 155,
+          "done_status": null
+        }
+      ],
+      "work_id": "7acd77e7-1900-4dfd-993a-9b6215fd67d6",
+      "title": "活动清单：海边读书会清单｜不晒不累，坐一下午",
+      "sections": [
+        {
+          "heading": "1. 先给结论：别先忙布置",
+          "chars": 135
+        },
+        {
+          "heading": "2. 到场先看晒不晒",
+          "chars": 156
+        },
+        {
+          "heading": "3. 坐垫先铺，再拿书",
+          "chars": 155
+        }
+      ],
+      "total_chars": 446,
+      "ok": true,
+      "finished_at": "2026-12-22T07:53:36.404Z"
+    },
+    {
+      "key": "xhs-04",
+      "platform": "xhs",
+      "mode": "structured_3_sections",
+      "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:53:36.404Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 5684,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 6026,
+          "ttft_ms": 4494,
+          "chars": 145,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 3625,
+          "ttft_ms": 2361,
+          "chars": 156,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 4226,
+          "ttft_ms": 2290,
+          "chars": 168,
+          "done_status": null
+        }
+      ],
+      "work_id": "3bb0fece-81f8-4e52-b0fe-25023e16dec1",
+      "title": "城市空间选择：在青岛找读书角落，我只看这三件事",
+      "sections": [
+        {
+          "heading": "1. 先给结论：我选读书角落，先算这笔日常消费账",
+          "chars": 145
+        },
+        {
+          "heading": "2. 不赶人：能安心坐下来，才适合日常读书",
+          "chars": 156
+        },
+        {
+          "heading": "3. 能背风，也避开反光：坐得舒服才能看得进去",
+          "chars": 168
+        }
+      ],
+      "total_chars": 469,
+      "ok": true,
+      "finished_at": "2026-12-22T07:53:56.098Z"
+    },
+    {
+      "key": "wc-04",
+      "platform": "wechat_mp",
+      "mode": "structured_4_sections",
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:53:56.099Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 7535,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 6889,
+          "ttft_ms": 2940,
+          "chars": 621,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 7379,
+          "ttft_ms": 2808,
+          "chars": 625,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 7855,
+          "ttft_ms": 3782,
+          "chars": 705,
+          "done_status": null
+        },
+        {
+          "step": "draft_4",
+          "ms": 6979,
+          "ttft_ms": 2698,
+          "chars": 620,
+          "done_status": null
+        }
+      ],
+      "work_id": "a5790ad0-bac0-457a-ac3f-1ad9a56cf21b",
+      "title": "团队管理 / 周报：周报写满三页却没人看，不是大家不认真，而是模板逼着人汇报过程而不",
+      "sections": [
+        {
+          "heading": "栏目一：本周完成，不再罗列过程，而是写清结论与状态",
+          "chars": 621
+        },
+        {
+          "heading": "栏目二：下周计划，从任务清单转向明确的下一步行动",
+          "chars": 625
+        },
+        {
+          "heading": "栏目三：个人心得，少写感想，多写可复用的判断",
+          "chars": 705
+        },
+        {
+          "heading": "栏目四：风险与待拍板，把真正需要管理者决策的事情摆出来",
+          "chars": 620
+        }
+      ],
+      "total_chars": 2571,
+      "ok": true,
+      "finished_at": "2026-12-22T07:54:33.017Z"
+    },
+    {
+      "key": "wc-05",
+      "platform": "wechat_mp",
+      "mode": "structured_4_sections",
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:54:33.019Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 7844,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 6995,
+          "ttft_ms": 3113,
+          "chars": 502,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 7276,
+          "ttft_ms": 4046,
+          "chars": 517,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 5894,
+          "ttft_ms": 2425,
+          "chars": 520,
+          "done_status": null
+        },
+        {
+          "step": "draft_4",
+          "ms": 8154,
+          "ttft_ms": 2943,
+          "chars": 647,
+          "done_status": null
+        }
+      ],
+      "work_id": "57525619-5b37-421e-add5-88c261146d31",
+      "title": "跨平台内容运营：公众号靠逻辑推进留住人，小红书靠第一屏结论和具体动作留住人；一鱼两吃",
+      "sections": [
+        {
+          "heading": "公众号版：按判断推进，用逻辑承接读者的阅读过程",
+          "chars": 502
+        },
+        {
+          "heading": "小红书版：结论与动作前置，让读者第一屏就知道重点",
+          "chars": 517
+        },
+        {
+          "heading": "一鱼两吃：复用底层观点和素材，不复制同一套行文结构",
+          "chars": 520
+        },
+        {
+          "heading": "跨平台改写：分别检查逻辑推进与第一屏信息是否到位",
+          "chars": 647
+        }
+      ],
+      "total_chars": 2186,
+      "ok": true,
+      "finished_at": "2026-12-22T07:55:09.432Z"
+    },
+    {
+      "key": "xhs-05",
+      "platform": "xhs",
+      "mode": "structured_3_sections",
+      "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:55:09.433Z",
+      "steps": [
+        {
+          "step": "outline_generate",
+          "ms": 7000,
+          "status": 200
+        },
+        {
+          "step": "draft_1",
+          "ms": 4308,
+          "ttft_ms": 2465,
+          "chars": 143,
+          "done_status": null
+        },
+        {
+          "step": "draft_2",
+          "ms": 5747,
+          "ttft_ms": 3978,
+          "chars": 158,
+          "done_status": null
+        },
+        {
+          "step": "draft_3",
+          "ms": 3783,
+          "ttft_ms": 2165,
+          "chars": 154,
+          "done_status": null
+        }
+      ],
+      "work_id": "bab3942d-339d-4073-bbaa-976383209e1a",
+      "title": "租房桌面改造：租房书桌想好用，别买一堆装饰摆件；300 块预算全花在台灯光源、桌面理",
+      "sections": [
+        {
+          "heading": "台灯光源：先把桌面照明的钱花对",
+          "chars": 143
+        },
+        {
+          "heading": "桌面理线：花小钱告别杂乱桌面",
+          "chars": 158
+        },
+        {
+          "heading": "增高支架：让桌面空间用得更顺手",
+          "chars": 154
+        }
+      ],
+      "total_chars": 455,
+      "ok": true,
+      "finished_at": "2026-12-22T07:55:30.415Z"
+    },
+    {
+      "key": "xhs-06",
+      "platform": "xhs",
+      "mode": "quick（OPT-U02 organize-notes → apply）",
+      "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+      "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+      "started_at": "2026-12-22T07:55:30.416Z",
+      "steps": [
+        {
+          "step": "organize_notes",
+          "ms": 8151,
+          "ttft_ms": 2798,
+          "chars": 683,
+          "done": {
+            "ai_call_id": "6d0313ed-5622-4b42-a5b6-a14ab22842e6",
+            "cx_basis": null,
+            "fallback_used": false,
+            "job_id": "8850eb56-1e11-47a5-b1d7-18b44d23617a",
+            "refs": {
+              "latency_ms": 8083,
+              "memories": 0,
+              "model": "W13 本机网关（文本+工具+生图） / gpt/auto",
+              "profile": true,
+              "prompt_version": 1,
+              "skills": {
+                "allowed_set_version": "sk-c0.18-c1.7-v1",
+                "assembled_chars": null,
+                "budget": 3600,
+                "context": {
+                  "account_id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+                  "actor_kind": "user",
+                  "surface": "task",
+                  "target_format": "image_note",
+                  "task_type": "organize_notes",
+                  "work_id": "0ad9efd8-1ab0-4df9-a4cc-0042d761b434"
+                },
+                "items": [],
+                "personal_used_count": 0
+              },
+              "slots": [
+                {
+                  "name": "rules",
+                  "label": "系统规则",
+                  "chars": 297,
+                  "budget": 0,
+                  "truncated": false,
+                  "items": []
+                },
+                {
+                  "name": "platform",
+                  "label": "平台与形态",
+                  "chars": 191,
+                  "budget": 500,
+                  "truncated": false,
+                  "items": [
+                    {
+                      "label": "平台与形态",
+                      "chars": 191,
+                      "used": true
+                    }
+                  ]
+                },
+                {
+                  "name": "profile",
+                  "label": "定位档案",
+                  "chars": 45,
+                  "budget": 900,
+                  "truncated": false,
+                  "items": [
+                    {
+                      "id": "5a23ea1d-67da-44fe-a9fc-124bf798314c",
+                      "label": "定位与表达档案",
+                      "chars": 45,
+                      "used": true
+                    }
+                  ]
+                },
+                {
+                  "name": "style",
+                  "label": "风格参考",
+                  "chars": 0,
+                  "budget": 1500,
+                  "truncated": false,
+                  "items": []
+                },
+                {
+                  "name": "work_brief",
+                  "label": "当前作品",
+                  "chars": 111,
+                  "budget": 500,
+                  "truncated": false,
+                  "items": [
+                    {
+                      "label": "当前作品",
+                      "chars": 111,
+                      "used": true
+                    }
+                  ]
+                }
+              ],
+              "status": "ok",
+              "style_samples": 0,
+              "style_summary": false,
+              "task_type": "organize_notes",
+              "tokens": 1631
+            },
+            "result": null,
+            "text": "## 抽屉一：听到的原话\n\n我每天通勤 40 分钟，慢慢发现，路上的时间其实可以用来收集写作素材。\n\n比如坐车的时候，听到一句让自己有感觉的话，我会顺手记下来。可能是别人随口说的一句话，也可能是聊天时听到的某个表达。\n\n我会把这些内容放进第一个抽屉：**听到的原话**。\n\n先保留原本的表达，不急着加工。等以后写东西时，再回头看看这些话能不能带来新的灵感。\n\n## 抽屉二：遇到的卡点\n\n通勤路上，我也会留意自己遇到的各种小卡点。\n\n比如在路上突然想到一个问题，或者发现某件事做起来没有想象中顺手，我都会随手记下来。\n\n这些就是第二个抽屉：**遇到的卡点**。\n\n我不会要求自己当场想出解决办法，只需要把问题记清楚。那些一闪而过的困惑，之后也许能成为一篇内容的切入口。\n\n## 抽屉三：顺手拍的细节\n\n第三个抽屉，专门留给**顺手拍的细节**。\n\n通勤的时候，我会留意身边值得记录的小画面。看到有感觉的细节，就顺手拍下来。\n\n有时候，一张照片比一大段文字更容易留下当时的观察。\n\n我会把这些照片和当天的感受放在一起，慢慢积累。以后需要写内容时，也能重新翻出来看看。\n\n## 周末怎么用：挑最痛的一条\n\n平时通勤，我只负责收集素材，把听到的原话、遇到的卡点、顺手拍的细节分别放进三个抽屉。\n\n到了周末，再把这三个抽屉里的内容翻一遍。\n\n我会从中挑出**自己感受最深、最有痛点的一条**，作为这周写作的主题。\n\n不用每条素材都写成内容，也不用每天逼自己产出。平时随手记，周末集中挑选，把最值得展开的那条认真写出来。\n\n这就是我目前的通勤素材积累方式：每天记录，周末筛选。",
+            "usage": {
+              "prompt_tokens": 1176,
+              "completion_tokens": 455
+            }
+          }
+        }
+      ],
+      "work_id": "0ad9efd8-1ab0-4df9-a4cc-0042d761b434",
+      "quick_markdown": "## 抽屉一：听到的原话\n\n我每天通勤 40 分钟，慢慢发现，路上的时间其实可以用来收集写作素材。\n\n比如坐车的时候，听到一句让自己有感觉的话，我会顺手记下来。可能是别人随口说的一句话，也可能是聊天时听到的某个表达。\n\n我会把这些内容放进第一个抽屉：**听到的原话**。\n\n先保留原本的表达，不急着加工。等以后写东西时，再回头看看这些话能不能带来新的灵感。\n\n## 抽屉二：遇到的卡点\n\n通勤路上，我也会留意自己遇到的各种小卡点。\n\n比如在路上突然想到一个问题，或者发现某件事做起来没有想象中顺手，我都会随手记下来。\n\n这些就是第二个抽屉：**遇到的卡点**。\n\n我不会要求自己当场想出解决办法，只需要把问题记清楚。那些一闪而过的困惑，之后也许能成为一篇内容的切入口。\n\n## 抽屉三：顺手拍的细节\n\n第三个抽屉，专门留给**顺手拍的细节**。\n\n通勤的时候，我会留意身边值得记录的小画面。看到有感觉的细节，就顺手拍下来。\n\n有时候，一张照片比一大段文字更容易留下当时的观察。\n\n我会把这些照片和当天的感受放在一起，慢慢积累。以后需要写内容时，也能重新翻出来看看。\n\n## 周末怎么用：挑最痛的一条\n\n平时通勤，我只负责收集素材，把听到的原话、遇到的卡点、顺手拍的细节分别放进三个抽屉。\n\n到了周末，再把这三个抽屉里的内容翻一遍。\n\n我会从中挑出**自己感受最深、最有痛点的一条**，作为这周写作的主题。\n\n不用每条素材都写成内容，也不用每天逼自己产出。平时随手记，周末集中挑选，把最值得展开的那条认真写出来。\n\n这就是我目前的通勤素材积累方式：每天记录，周末筛选。",
+      "title": "通勤选题方法：每天通勤 40 分钟，按“听到的原话、遇到的卡点、顺手拍的细节”三个抽",
+      "sections": [
+        {
+          "heading": "抽屉一：听到的原话",
+          "chars": 164
+        },
+        {
+          "heading": "抽屉二：遇到的卡点",
+          "chars": 140
+        },
+        {
+          "heading": "抽屉三：顺手拍的细节",
+          "chars": 131
+        },
+        {
+          "heading": "周末怎么用：挑最痛的一条",
+          "chars": 182
+        }
+      ],
+      "total_chars": 617,
+      "ok": true,
+      "finished_at": "2026-12-22T07:55:38.733Z"
+    }
+  ]
+}

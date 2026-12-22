@@ -105,6 +105,18 @@ function slugTitle(c) {
   return base.length > 42 ? base.slice(0, 42) : base;
 }
 
+// B-15 夹具的 required_points/persona 是作者给定要求；W11 只传 viewpoint 导致评分别名不可达、
+// 占位符与骨架规则无输入约束。W13 起把夹具中的必备要点与账号人设明确写进作品核心观点，
+// 不修改夹具、不改变评分阈值，让生成与评分使用同一份公开输入。
+function authorBrief(c) {
+  const points = (c.required_points || []).map((p, i) => `${i + 1}. ${p.key}`).join('；');
+  const persona = c.persona
+    ? `账号人设：${c.persona.note || ''}；行文中自然体现关键词：${(c.persona.keywords || []).join('、')}。`
+    : '';
+  const n = c.expected_sections || (c.required_points || []).length;
+  return `${c.viewpoint}\n作者要求：全文只分 ${n} 个部分，严格与以下 ${n} 个必备要点一一对应（按顺序，每个要点单独成一部分；不要额外增加开头、结尾或总述段，也不要合并省略）；每部分正文必须明确出现该要点的关键词或同义短语，不能只写在小标题里。必备要点：${points}。${persona}`;
+}
+
 (async () => {
   if (!PASSWORD) throw new Error('缺少 OPS_W11_PASS 环境变量');
   fs.mkdirSync(GENERATED, { recursive: true });
@@ -135,10 +147,11 @@ function slugTitle(c) {
       const created = expectOk(await req('POST', `/accounts/${account.id}/works`, { title, content_format: fmt }, {}), `create ${c.key}`);
       const wid = created.json.id;
       r.work_id = wid;
-      expectOk(await req('PATCH', `/works/${wid}`, { viewpoint: c.viewpoint }, {}), `viewpoint ${c.key}`);
+      const brief = authorBrief(c);
+      expectOk(await req('PATCH', `/works/${wid}`, { viewpoint: brief }, {}), `viewpoint ${c.key}`);
       let finalWork;
       if (c.mode.startsWith('quick')) {
-        const notes = `${c.viewpoint}\n\n补充要点：通勤 40 分钟；三个抽屉分别是听到的原话、遇到的卡点、顺手拍的细节；周末挑最痛的一条写。`;
+        const notes = `${brief}\n\n补充要求：直接用二级标题（##）分节成段成文；不要输出一级标题（#），不要提纲式短句，不要连续以“不”或“别”开头，不要输出【待核实】等占位符；每个抽屉写出具体通勤动作或场景，结尾写清周末怎么挑选最痛的一条。`;
         const s = await sse(`/works/${wid}/organize-notes`, 'organize-notes', { notes });
         r.steps.push({ step: 'organize_notes', ms: s.ms, ttft_ms: s.ttft_ms, chars: s.chars, done: s.done });
         const md = s.done.markdown || s.done.text || s.done.content || s.text;

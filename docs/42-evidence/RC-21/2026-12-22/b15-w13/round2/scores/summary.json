@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-22T07:55:40.506Z",
+  "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+  "cases_total": 10,
+  "evaluated": 10,
+  "baseline_pass_count": 6,
+  "rule_pass_count": 10,
+  "skeleton_count": 0,
+  "median_rule_total": 25,
+  "scoring_note": "baseline_* 为归档人工盲评（冻结口径）；rule_* 为本脚本规则代理复算，只作信号提示，不替代人工/真实模型评审，不作为 ≥8/10 达标依据。",
+  "threshold": {
+    "edit_ratio": "≤20%",
+    "skeleton": 0,
+    "target_pass": "≥8/10"
+  },
+  "per_case": [
+    {
+      "key": "wc-01",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-02",
+      "baseline_total": 23,
+      "baseline_pass": true,
+      "rule_total": 24,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-04",
+      "baseline_total": 14,
+      "baseline_pass": false,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-05",
+      "baseline_total": 17,
+      "baseline_pass": false,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-02",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-04",
+      "baseline_total": 20,
+      "baseline_pass": true,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-05",
+      "baseline_total": 15,
+      "baseline_pass": false,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-06",
+      "baseline_total": 13,
+      "baseline_pass": false,
+      "rule_total": 25,
+      "rule_pass": true,
+      "skeleton": false,
+      "source": "generated"
+    }
+  ],
+  "blocked": null
+}

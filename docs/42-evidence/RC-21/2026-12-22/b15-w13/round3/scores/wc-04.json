@@ -1,0 +1,50 @@
+{
+  "key": "wc-04",
+  "evaluated_at": "2026-12-22T07:59:55.197Z",
+  "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+  "source": "generated",
+  "source_archive": "docs/42-evidence/RC-08/writing-real/wc-04.md",
+  "checks": {
+    "chars": 2564,
+    "sections": 4,
+    "placeholder_hits": 0,
+    "flavor_hits": 0,
+    "flavor_words": [],
+    "uncovered_points": [],
+    "shallow_points": [],
+    "h1_leak": false,
+    "outline_skeleton": false,
+    "skeleton_reasons": [],
+    "missing_persona_keywords": []
+  },
+  "scores": {
+    "structure": 5,
+    "ai_flavor": 5,
+    "persona": 5,
+    "fact_restraint": 5,
+    "edit_ratio": 5,
+    "total": 25
+  },
+  "pass": true,
+  "baseline": {
+    "structure": 2,
+    "ai_flavor": 3,
+    "persona": 4,
+    "fact_restraint": 4,
+    "edit_ratio": 1,
+    "total": 14,
+    "edit_ratio_estimate": ">=50%",
+    "pass": false,
+    "placeholder_hits": 0,
+    "outline_skeleton": false,
+    "h1_in_body": false,
+    "uncovered_points": [
+      "栏目二：下周计划",
+      "栏目三：个人心得",
+      "栏目四：风险与待拍板"
+    ]
+  },
+  "notes": [
+    "人工修改率为规则代理估计，口径见 docs/42-evidence/RC-08/regression/README.md；不替代第三方盲签。"
+  ]
+}

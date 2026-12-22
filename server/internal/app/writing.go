@@ -197,7 +197,8 @@ func (s *Server) generateOutline(w http.ResponseWriter, r *http.Request) error {
 %s
 
 ## 输出格式
-只输出 JSON：{"items":[{"heading":"小标题","key_point":"本段要点","material_ids":[]}]}`, outlineRange, structure, outlineQuality)
+只输出 JSON：{"items":[{"heading":"小标题","key_point":"本段要点","material_ids":[]}]}
+大纲必须覆盖作者提供的全部必备要点：每个要点对应一个小标题，小标题直接包含要点关键词，不得漏项或合并省略；正文成稿不要输出【待核实】/TODO/TBD 等可见占位符，素材缺失的具体数据用定性限定或略去。`, outlineRange, structure, outlineQuality)
 	var out struct {
 		Items []OutlineItem `json:"items"`
 	}
