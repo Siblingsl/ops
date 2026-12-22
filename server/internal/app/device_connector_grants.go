@@ -538,7 +538,7 @@ func (s *Server) createDeviceTargetRequest(ctx context.Context, id *identity, co
 	var targetExpires string
 	txErr := s.withTx(ctx, func(tx pgx.Tx) error {
 		// 已有活动租约（run 匹配优先，其次会话级）→ 直接返回租约摘要。
-		active, err := deviceGrantActiveForConversation(ctx, tx, conversationID, runID)
+		active, err := deviceGrantActiveForConversation(ctx, tx, id, conversationID, runID)
 		if err != nil {
 			return err
 		}

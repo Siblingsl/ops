@@ -224,19 +224,24 @@ type deviceGrantActive struct {
 
 // deviceGrantActiveForConversation 按 §4.4 规则查找会话活动租约：
 // 优先 run_id 等于当前 run；其次 run_id IS NULL 的会话级租约（DevicePicker 手动授权）。
-// 只取 state='active' 且未过期的行；无活动租约返回 (nil, nil)。
-func deviceGrantActiveForConversation(ctx context.Context, tx pgx.Tx, conversationID, runID uuid.UUID) (*deviceGrantActive, error) {
+// 只取 state='active' 且未过期的行；查询必带 workspace_id=$ AND user_id=$（docs/45 §838），
+// 跨工作区/用户不命中；无活动租约返回 (nil, nil)。
+func deviceGrantActiveForConversation(ctx context.Context, tx pgx.Tx, id *identity, conversationID, runID uuid.UUID) (*deviceGrantActive, error) {
+	if id == nil {
+		return nil, errUnauthenticated
+	}
 	var g deviceGrantActive
 	var runIDPtr *uuid.UUID
 	err := tx.QueryRow(ctx, `
 		SELECT id, workspace_id, user_id, conversation_id, run_id, device_id,
 		       scope, state, generation, request_id, expires_at
 		FROM agent_device_grant
-		WHERE conversation_id = $1 AND state = 'active'
+		WHERE conversation_id = $1 AND workspace_id = $2 AND user_id = $3
+		  AND state = 'active'
 		  AND (expires_at IS NULL OR expires_at > now())
-		ORDER BY CASE WHEN run_id = $2 THEN 0 WHEN run_id IS NULL THEN 1 ELSE 2 END,
+		ORDER BY CASE WHEN run_id = $4 THEN 0 WHEN run_id IS NULL THEN 1 ELSE 2 END,
 		         created_at DESC
-		LIMIT 1`, conversationID, runID).
+		LIMIT 1`, conversationID, id.WorkspaceID, id.UserID, runID).
 		Scan(&g.ID, &g.WorkspaceID, &g.UserID, &g.ConversationID, &runIDPtr,
 			&g.DeviceID, &g.Scope, &g.State, &g.Generation, &g.RequestID, &g.ExpiresAt)
 	if err == pgx.ErrNoRows {

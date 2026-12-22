@@ -183,8 +183,12 @@ func deviceErr(code, msg string) *APIError {
 }
 
 // loadActiveDeviceGrant 按 §4.4 规则找会话活动租约：优先 run_id 匹配，其次 run_id IS NULL。
-// 无活动租约返回 (nil, nil)；跨工作区/用户不泄露存在性。
-func (s *Server) loadActiveDeviceGrant(ctx context.Context, conversationID, runID uuid.UUID) (*deviceGrantRecord, error) {
+// 无活动租约返回 (nil, nil)；查询必带 workspace_id=$ AND user_id=$（docs/45 §838），
+// 跨工作区/用户一律不命中，不泄露存在性。
+func (s *Server) loadActiveDeviceGrant(ctx context.Context, id *identity, conversationID, runID uuid.UUID) (*deviceGrantRecord, error) {
+	if id == nil {
+		return nil, errUnauthenticated
+	}
 	var g deviceGrantRecord
 	var grantRunID uuid.UUID
 	err := s.db.QueryRow(ctx, `
@@ -193,10 +197,11 @@ func (s *Server) loadActiveDeviceGrant(ctx context.Context, conversationID, runI
 		       d.platform, d.external_id, d.name, d.online,
 		       COALESCE((d.capabilities->>'ai_consent') = 'true', false)
 		FROM agent_device_grant g JOIN agent_device d ON d.id=g.device_id
-		WHERE g.conversation_id=$1 AND g.state='active' AND g.expires_at > now()
-		ORDER BY CASE WHEN g.run_id = $2 THEN 0 WHEN g.run_id IS NULL THEN 1 ELSE 2 END,
+		WHERE g.conversation_id=$1 AND g.workspace_id=$2 AND g.user_id=$3
+		  AND g.state='active' AND g.expires_at > now()
+		ORDER BY CASE WHEN g.run_id = $4 THEN 0 WHEN g.run_id IS NULL THEN 1 ELSE 2 END,
 		         g.created_at DESC
-		LIMIT 1`, conversationID, runID).
+		LIMIT 1`, conversationID, id.WorkspaceID, id.UserID, runID).
 		Scan(&g.ID, &g.WorkspaceID, &g.UserID, &g.ConversationID, &grantRunID,
 			&g.DeviceID, &g.Scope, &g.State, &g.Generation, &g.RequestID, &g.ExpiresAt,
 			&g.Platform, &g.ExternalID, &g.Name, &g.Online, &g.AIConsent)
@@ -324,28 +329,18 @@ func (s *Server) handleToolDeviceCommand(w http.ResponseWriter, r *http.Request)
 	if in.Payload == nil {
 		in.Payload = map[string]any{}
 	}
+	// 与 computer 工具链同口径：会话/run 全部服务端自查，模型不持租约句柄、
+	// 不可指定归属（docs/45 §6.1、§4.4）；body 不带 conversation_id/run_id 归属。
 	principal := agentPrincipalOf(r.Context())
-	if principal != nil {
-		in.ConversationID = principal.ConversationID
-		in.RunID = principal.RunID
+	if principal == nil || principal.ConversationID == uuid.Nil {
+		return deviceErr(DeviceInvalidArgs, "该接口只能由会话任务内的工具调用发起")
 	}
-	if body.ConversationID != "" {
-		if cid, err := uuid.Parse(body.ConversationID); err == nil {
-			in.ConversationID = cid
-		}
-	}
-	if body.RunID != "" {
-		if rid, err := uuid.Parse(body.RunID); err == nil {
-			in.RunID = rid
-		}
-	}
+	in.ConversationID = principal.ConversationID
+	in.RunID = principal.RunID
 	if body.RequestID != "" {
 		if rid, err := uuid.Parse(body.RequestID); err == nil {
 			in.RequestID = rid
 		}
-	}
-	if in.ConversationID == uuid.Nil {
-		return deviceErr(DeviceInvalidArgs, "缺少会话上下文")
 	}
 	out, err := s.runDeviceCommand(r.Context(), in)
 	if err != nil {
@@ -367,7 +362,7 @@ func (s *Server) deviceCommandRun(ctx context.Context, in deviceCommandInput) (m
 	if err := validateDeviceActionArgs(in.Action, in.Payload); err != nil {
 		return nil, err
 	}
-	grant, err := s.loadActiveDeviceGrant(ctx, in.ConversationID, in.RunID)
+	grant, err := s.loadActiveDeviceGrant(ctx, ident(ctx), in.ConversationID, in.RunID)
 	if err != nil {
 		return nil, err
 	}

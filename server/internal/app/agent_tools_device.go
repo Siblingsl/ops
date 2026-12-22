@@ -137,7 +137,7 @@ func (s *Server) handleToolDeviceHandoff(w http.ResponseWriter, r *http.Request)
 	var active *deviceGrantActive
 	txErr := s.withTx(r.Context(), func(tx pgx.Tx) error {
 		var err error
-		active, err = deviceGrantActiveForConversation(r.Context(), tx, principal.ConversationID, principal.RunID)
+		active, err = deviceGrantActiveForConversation(r.Context(), tx, id, principal.ConversationID, principal.RunID)
 		return err
 	})
 	if txErr != nil {
