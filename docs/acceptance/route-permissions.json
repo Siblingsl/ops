@@ -1,11 +1,11 @@
 {
   "schema": "ops.route-permissions/1",
   "generated_by": "scripts/check-route-permissions.mjs（自动生成；静态扫描有假阳/阴，人工复核列由评审承担，不当作已证明隔离正确）",
-  "route_count": 652,
+  "route_count": 677,
   "suspect_counts": {
-    "no_guard_detected": 387,
-    "no_workspace_filter_detected": 314,
-    "no_audit_detected": 501,
+    "no_guard_detected": 405,
+    "no_workspace_filter_detected": 333,
+    "no_audit_detected": 520,
     "handler_body_not_found": 0
   },
   "routes": [
@@ -513,6 +513,23 @@
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/format-suggest",
+      "handler": "s.formatSuggest",
+      "file": "server.go",
+      "guard_file": "suggest.go",
+      "guards": [
+        "requireEditor",
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
         "no_audit_detected"
       ]
     },
@@ -1037,6 +1054,7 @@
       "file": "server.go",
       "guard_file": "memory.go",
       "guards": [
+        "requireEditor",
         "accountFromPath"
       ],
       "workspace_filter_detected": false,
@@ -1073,6 +1091,23 @@
       "suspects": [
         "no_guard_detected",
         "no_workspace_filter_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/accounts/{accountId}/profile-suggest",
+      "handler": "s.profileSuggest",
+      "file": "server.go",
+      "guard_file": "suggest.go",
+      "guards": [
+        "requireEditor",
+        "accountFromPath"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
       ]
     },
     {
@@ -3028,6 +3063,51 @@
     },
     {
       "method": "GET",
+      "path": "/agent/conversations/{id}/device-grants",
+      "handler": "s.handleListDeviceGrants",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/conversations/{id}/device-grants",
+      "handler": "s.handleCreateDeviceGrant",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/conversations/{id}/device-target-requests",
+      "handler": "s.handleListDeviceTargetRequests",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
       "path": "/agent/conversations/{id}/events",
       "handler": "s.getAgentConversationEvents",
       "file": "agent.go",
@@ -3324,6 +3404,213 @@
       "workspace_filter_detected": true,
       "audit_detected": false,
       "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/agent/device-grants/{id}",
+      "handler": "s.handleRevokeDeviceGrant",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device-grants/{id}/device-ack",
+      "handler": "s.handleDesktopDeviceGrantAck",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device-grants/{id}/handoff",
+      "handler": "s.handleHandoffDeviceGrant",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/device-grants/pending",
+      "handler": "s.handleDesktopDeviceGrantsPending",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [
+        "desktopReadAndVerifyProof"
+      ],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device-target-requests/{id}/dismiss",
+      "handler": "s.handleDismissDeviceTargetRequest",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/device/capabilities",
+      "handler": "s.handleDeviceCapabilities",
+      "file": "agent.go",
+      "guard_file": "agent_device_capabilities.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device/cards/{card_id}/cancel",
+      "handler": "s.cancelDeviceCard",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/device/commands",
+      "handler": "s.listDeviceCommands",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device/commands",
+      "handler": "s.confirmDeviceCommand",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device/commands/{id}/dispatch",
+      "handler": "s.dispatchDeviceCommand",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/agent/device/commands/{id}/receipt",
+      "handler": "s.receiptDeviceCommand",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/device/commands/pending",
+      "handler": "s.pendingDeviceCommands",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/device/snapshots/{id}",
+      "handler": "s.getDeviceSnapshot",
+      "file": "agent.go",
+      "guard_file": "device_connector_snapshots.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/agent/devices",
+      "handler": "s.handleListAgentDevices",
+      "file": "agent.go",
+      "guard_file": "agent_device_capabilities.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
         "no_audit_detected"
       ]
     },
@@ -4565,11 +4852,10 @@
       "guard_file": "cx_build_downloads.go",
       "guards": [],
       "workspace_filter_detected": false,
-      "audit_detected": false,
+      "audit_detected": true,
       "suspects": [
         "no_guard_detected",
-        "no_workspace_filter_detected",
-        "no_audit_detected"
+        "no_workspace_filter_detected"
       ]
     },
     {
@@ -4610,11 +4896,10 @@
       "guard_file": "cx_build_downloads.go",
       "guards": [],
       "workspace_filter_detected": false,
-      "audit_detected": false,
+      "audit_detected": true,
       "suspects": [
         "no_guard_detected",
-        "no_workspace_filter_detected",
-        "no_audit_detected"
+        "no_workspace_filter_detected"
       ]
     },
     {
@@ -4625,11 +4910,10 @@
       "guard_file": "cx_build_downloads.go",
       "guards": [],
       "workspace_filter_detected": false,
-      "audit_detected": false,
+      "audit_detected": true,
       "suspects": [
         "no_guard_detected",
-        "no_workspace_filter_detected",
-        "no_audit_detected"
+        "no_workspace_filter_detected"
       ]
     },
     {
@@ -5047,12 +5331,12 @@
       "handler": "s.createCreationTemplate",
       "file": "server.go",
       "guard_file": "creation_template.go",
-      "guards": [],
+      "guards": [
+        "requireEditor"
+      ],
       "workspace_filter_detected": true,
       "audit_detected": true,
-      "suspects": [
-        "no_guard_detected"
-      ]
+      "suspects": []
     },
     {
       "method": "DELETE",
@@ -5060,12 +5344,12 @@
       "handler": "s.deleteCreationTemplate",
       "file": "server.go",
       "guard_file": "creation_template.go",
-      "guards": [],
+      "guards": [
+        "requireEditor"
+      ],
       "workspace_filter_detected": true,
       "audit_detected": true,
-      "suspects": [
-        "no_guard_detected"
-      ]
+      "suspects": []
     },
     {
       "method": "PUT",
@@ -5073,11 +5357,25 @@
       "handler": "s.updateCreationTemplate",
       "file": "server.go",
       "guard_file": "creation_template.go",
-      "guards": [],
+      "guards": [
+        "requireEditor"
+      ],
       "workspace_filter_detected": true,
       "audit_detected": true,
+      "suspects": []
+    },
+    {
+      "method": "GET",
+      "path": "/cx/privacy-scanner/health",
+      "handler": "s.getCXPrivacyScannerHealth",
+      "file": "routes_register.go",
+      "guard_file": "cx_privacy_health.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": true,
       "suspects": [
-        "no_guard_detected"
+        "no_guard_detected",
+        "no_workspace_filter_detected"
       ]
     },
     {
@@ -5208,6 +5506,19 @@
       "audit_detected": false,
       "suspects": [
         "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/desktop/device-connectors/sync",
+      "handler": "s.handleDesktopDeviceConnectorSync",
+      "file": "agent.go",
+      "guard_file": "device_connector_sync.go",
+      "guards": [],
+      "workspace_filter_detected": true,
+      "audit_detected": true,
+      "suspects": [
+        "no_guard_detected"
       ]
     },
     {
@@ -7646,6 +7957,66 @@
     },
     {
       "method": "POST",
+      "path": "/tools/device/commands",
+      "handler": "s.handleToolDeviceCommand",
+      "file": "agent.go",
+      "guard_file": "device_connector_commands.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/tools/device/devices",
+      "handler": "s.handleToolDeviceList",
+      "file": "agent.go",
+      "guard_file": "agent_tools_device.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/tools/device/handoff",
+      "handler": "s.handleToolDeviceHandoff",
+      "file": "agent.go",
+      "guard_file": "agent_tools_device.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/tools/device/target-requests",
+      "handler": "s.handleToolDeviceTargetRequestsCreate",
+      "file": "agent.go",
+      "guard_file": "device_connector_grants.go",
+      "guards": [],
+      "workspace_filter_detected": false,
+      "audit_detected": false,
+      "suspects": [
+        "no_guard_detected",
+        "no_workspace_filter_detected",
+        "no_audit_detected"
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/tools/mcp/calls",
       "handler": "s.runPluginMCPCall",
       "file": "agent.go",
@@ -8050,10 +8421,9 @@
       "guard_file": "assets.go",
       "guards": [],
       "workspace_filter_detected": true,
-      "audit_detected": false,
+      "audit_detected": true,
       "suspects": [
-        "no_guard_detected",
-        "no_audit_detected"
+        "no_guard_detected"
       ]
     },
     {
