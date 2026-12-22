@@ -596,3 +596,24 @@ func waitForIdleAgentRuns(t *testing.T) {
 		time.Sleep(50 * time.Millisecond)
 	}
 }
+
+// freezeServerLocalClock 将 Server 时钟固定到“当前本地自然日”的指定时分（秒为 0），
+// 供依赖自然日窗口/跨午夜边界的用例注入确定性时间锚点，避免真实跑测时钟接近 00:00/24:00 时抖动。
+// 测试结束由 t.Cleanup 恢复原时钟；调用方需用返回值为本用例内写入的时间列赋值，保证独立于真实时间。
+func freezeServerLocalClock(t *testing.T, hour, minute int) time.Time {
+	t.Helper()
+	original := env.srv.now
+	base := original().In(env.srv.loc)
+	fixed := time.Date(base.Year(), base.Month(), base.Day(), hour, minute, 0, 0, env.srv.loc)
+	env.srv.now = func() time.Time { return fixed }
+	t.Cleanup(func() { env.srv.now = original })
+	return fixed
+}
+
+// resetMockLLMQueue 隔离共享 mock LLM 的全局固定回复队列：开始前清空上一用例遗留回复，
+// 结束后再次清空本用例可能残留的排队回复，避免影响依赖真实探针行为的用例。
+func resetMockLLMQueue(t *testing.T) {
+	t.Helper()
+	env.llm.ResetReplies()
+	t.Cleanup(env.llm.ResetReplies)
+}

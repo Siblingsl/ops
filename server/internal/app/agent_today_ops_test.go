@@ -13,6 +13,7 @@ import (
 // FN-11 必检 2：唯一只读聚合入口的六块数据、工作区/账号/用户/角色隔离。
 func TestFN11TodayOpsAggregateAndIsolation(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, "workbench_ui,context_refs,event_resume,run_control,plans,goals,routines,artifacts,today_ops")
+	anchor := freezeServerLocalClock(t, 10, 0)
 	pid := env.ensureToolModel(t)
 	me := env.me(t)
 	workspaceID, err := uuid.Parse(me.Workspace.ID)
@@ -28,6 +29,14 @@ func TestFN11TodayOpsAggregateAndIsolation(t *testing.T) {
 
 	workReady := createTodayOpsWork(t, account.ID.String(), "FN11 待发布作品")
 	workRisk := createTodayOpsWork(t, account.ID.String(), "FN11 失败作品")
+	workIDs := []uuid.UUID{workReady.ID, workRisk.ID}
+	t.Cleanup(func() {
+		ctx := context.Background()
+		_, _ = env.srv.db.Exec(ctx, `DELETE FROM publish_task WHERE work_id = ANY($1)`, workIDs)
+		_, _ = env.srv.db.Exec(ctx, `DELETE FROM metric_snapshot WHERE work_id = ANY($1)`, workIDs)
+		_, _ = env.srv.db.Exec(ctx, `DELETE FROM comment_inbox WHERE work_id = ANY($1)`, workIDs)
+		_, _ = env.srv.db.Exec(ctx, `DELETE FROM work WHERE id = ANY($1)`, workIDs)
+	})
 	ownerID, err := uuid.Parse(me.UserID)
 	if err != nil {
 		t.Fatal(err)
@@ -46,25 +55,29 @@ func TestFN11TodayOpsAggregateAndIsolation(t *testing.T) {
 	}
 	if _, err := env.srv.db.Exec(t.Context(), `INSERT INTO metric_snapshot
 		(work_id,captured_at,reads,likes,comments,favorites,source,quality_state)
-		VALUES($1,now(),120,9,4,7,'manual','approved')`, workReady.ID); err != nil {
+		VALUES($1,$2,120,9,4,7,'manual','approved')`, workReady.ID, anchor); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := env.srv.db.Exec(t.Context(), `INSERT INTO comment_inbox
 		(workspace_id,account_id,work_id,author_alias,content,captured_at,category,reply_status,created_by)
-		VALUES($1,$2,$3,'小读者','这篇什么时候更新？',now(),'question','none',$4)`,
-		workspaceID, account.ID, workReady.ID, ownerID); err != nil {
+		VALUES($1,$2,$3,'小读者','这篇什么时候更新？',$4,'question','none',$5)`,
+		workspaceID, account.ID, workReady.ID, anchor, ownerID); err != nil {
 		t.Fatal(err)
 	}
 	providerID, err := uuid.Parse(pid)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := env.srv.db.Exec(t.Context(), `INSERT INTO agent_routine
+	var routineID uuid.UUID
+	if err := env.srv.db.QueryRow(t.Context(), `INSERT INTO agent_routine
 		(workspace_id,user_id,account_id,name,prompt,cadence,time_of_day,timezone,destination,model_provider_id,model,status,next_due_at)
-		VALUES($1,$2,$3,'FN11 每日选题','整理今天可写的选题。','daily','09:00','Asia/Shanghai','new',$4,'mock-writer','enabled',now()+interval '10 minutes')`,
-		workspaceID, userID, account.ID, providerID); err != nil {
+		VALUES($1,$2,$3,'FN11 每日选题','整理今天可写的选题。','daily','09:00','Asia/Shanghai','new',$4,'mock-writer','enabled',$5) RETURNING id`,
+		workspaceID, userID, account.ID, providerID, anchor.Add(10*time.Minute)).Scan(&routineID); err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM agent_routine WHERE id=$1`, routineID)
+	})
 	conv := env.createConversation(t, map[string]any{"account_id": account.ID})
 	t.Cleanup(func() { deleteConversations(t, conv.ID) })
 	runID := uuid.New()
@@ -75,8 +88,8 @@ func TestFN11TodayOpsAggregateAndIsolation(t *testing.T) {
 	}
 	if _, err := env.srv.db.Exec(t.Context(), `INSERT INTO agent_action
 		(conversation_id,run_id,batch_id,workspace_id,user_id,tool_call_id,tool_name,kind,target_type,target_id,target_key,status,params,expires_at)
-		VALUES($1,$2,$3,$4,$5,'fn11-call','works__update','W','work',$6,$7,'pending','{}',now()+interval '1 hour')`,
-		conv.ID, runID, uuid.New(), workspaceID, userID, workReady.ID.String(), uuid.NewString()); err != nil {
+		VALUES($1,$2,$3,$4,$5,'fn11-call','works__update','W','work',$6,$7,'pending','{}',$8)`,
+		conv.ID, runID, uuid.New(), workspaceID, userID, workReady.ID.String(), uuid.NewString(), anchor.Add(24*time.Hour)); err != nil {
 		t.Fatal(err)
 	}
 
@@ -155,6 +168,59 @@ func TestFN11TodayOpsAggregateAndIsolation(t *testing.T) {
 	// 依赖门：today_ops 不能绕过 workbench_ui。
 	t.Setenv(agentWorkbenchFeatureEnv, "today_ops")
 	env.expectErr(t, http.MethodGet, "/api/v1/agent/today-ops?account_id="+account.ID.String(), nil, "agent_feature_unavailable")
+}
+
+// FN-11 跨午夜边界（W7 收口）：固定本地 23:55 时间锚点，next_due_at=23:57 的当日例行必须出现，
+// next_due_at=次日 00:05 的例行不属于“今日”，不得混入；不依赖真实跑测时刻。
+func TestFN11TodayOpsRoutinesAcrossMidnightBoundary(t *testing.T) {
+	t.Setenv(agentWorkbenchFeatureEnv, "workbench_ui,context_refs,event_resume,run_control,plans,goals,routines,artifacts,today_ops")
+	anchor := freezeServerLocalClock(t, 23, 55)
+	pid := env.ensureToolModel(t)
+	me := env.me(t)
+	workspaceID, err := uuid.Parse(me.Workspace.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	userID, err := uuid.Parse(me.UserID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	providerID, err := uuid.Parse(pid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	account := env.accounts(t).xhs
+	insertRoutine := func(name string, due time.Time) uuid.UUID {
+		t.Helper()
+		var id uuid.UUID
+		if err := env.srv.db.QueryRow(t.Context(), `INSERT INTO agent_routine
+			(workspace_id,user_id,account_id,name,prompt,cadence,time_of_day,timezone,destination,model_provider_id,model,status,next_due_at)
+			VALUES($1,$2,$3,$4,'只读例行','daily','09:00','Asia/Shanghai','new',$5,'mock-writer','enabled',$6) RETURNING id`,
+			workspaceID, userID, account.ID, name, providerID, due).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM agent_routine WHERE id=$1`, id)
+		})
+		return id
+	}
+	insertRoutine("FN11 当日 23:57 例行", anchor.Add(2*time.Minute))
+	insertRoutine("FN11 次日 00:05 例行", anchor.Add(10*time.Minute))
+
+	var view agentTodayOpsView
+	env.mustJSON(t, http.MethodGet, "/api/v1/agent/today-ops?account_id="+account.ID.String()+"&block=routines", nil, &view)
+	if len(view.Blocks) != 1 || view.Blocks[0].Key != "routines" {
+		t.Fatalf("routines 单块响应错误：%+v", view.Blocks)
+	}
+	block := view.Blocks[0]
+	if block.Count != 1 || len(block.Items) != 1 || block.Items[0].Title != "FN11 当日 23:57 例行" {
+		t.Fatalf("跨午夜边界今日例行应只含 23:57 项（Count=1），实际：%+v", block)
+	}
+	for _, item := range block.Items {
+		if strings.Contains(item.Title, "次日") {
+			t.Fatalf("次日 00:05 例行不得计入今日：%+v", item)
+		}
+	}
 }
 
 func createTodayOpsWork(t *testing.T, accountID, title string) Work {

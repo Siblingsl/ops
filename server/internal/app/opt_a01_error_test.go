@@ -48,6 +48,7 @@ func TestOPTA01UpstreamFailureMapping(t *testing.T) {
 // OPT-A01：自检响应必须单独给出 chat/tools/vision 三项核心结论，供桌面端三槽位展示。
 func TestOPTA01SelftestCoreFlags(t *testing.T) {
 	env.reauth(t)
+	resetMockLLMQueue(t)
 	var created Provider
 	env.mustJSON(t, "POST", "/api/v1/model-providers", map[string]any{
 		"name": "OPT-A01 核心自检", "base_url": env.mock.URL + "/v1", "api_key": "local-dev-key",
@@ -72,6 +73,11 @@ func TestOPTA01SelftestCoreFlags(t *testing.T) {
 // 写作/智能体/识图供应商标成“测试未通过”（2026-11-24 WorkBuddy 真实自检回归）。
 func TestOPTA01SelftestOptionalProbeFailureNotCoreFailure(t *testing.T) {
 	env.reauth(t)
+	// W7 收口：共享 mock LLM 的全局固定回复队列可能残留前序用例未消费的回复；自检依赖真实探针
+	// 返回 tool_calls（ops_probe_echo），必须隔离队列后再跑，否则会被陈旧回复顶掉导致 ToolsOK=false。
+	// 这里主动塞一条陈旧回复模拟“上一用例遗留”，验证隔离后仍能拿到真实探针结果（不重置则本例必失败）。
+	env.llm.PushReplies("上一用例遗留的陈旧排队回复（未隔离会顶掉 tools 探针）")
+	resetMockLLMQueue(t)
 	target, err := url.Parse(env.mock.URL)
 	if err != nil {
 		t.Fatal(err)

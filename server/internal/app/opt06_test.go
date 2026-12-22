@@ -148,6 +148,8 @@ func TestOPT06ReservationExpiryAndHumanChecks(t *testing.T) {
 	env.confirmChecks(t, wk.ID.String())
 	env.mustJSON(t, "GET", "/api/v1/works/"+wk.ID.String(), nil, &wk)
 	ctx := context.Background()
+	// W7 收口：时间锚定到本地 12:00，避免真实跑测在 00:00–00:11 时“10 分钟前”跨出本地自然日造成 Count 3≠4。
+	fixed := freezeServerLocalClock(t, 12, 0)
 	m := &workMeta{ID: wk.ID, Account: &a}
 	in := pushInput{Revision: wk.Revision}
 	checkError := func(err error, code string) {
@@ -157,12 +159,17 @@ func TestOPT06ReservationExpiryAndHumanChecks(t *testing.T) {
 			t.Fatalf("want %s, got %v", code, err)
 		}
 	}
-	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status,created_at) VALUES($1,$2,'newspic','running',$3)`, wk.ID, a.ID, env.srv.now().Add(-10*time.Minute-time.Second)); err != nil {
+	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status,created_at) VALUES($1,$2,'newspic','running',$3)`, wk.ID, a.ID, fixed.Add(-10*time.Minute-time.Second)); err != nil {
 		t.Fatal(err)
 	}
 	record, err := env.srv.reserveWechatPush(ctx, m, &wk, in, "newspic")
 	if err != nil {
 		t.Fatalf("expired running record blocks retry: %v", err)
+	}
+	// 冻结时钟为 12:00 时，刚插入记录默认的 DB now() 会早于“时钟 10 分钟前”而被误判过期；
+	// 显式把该记录 created_at 对齐到冻结时钟，真实模拟“刚刚受理、仍在 10 分钟锁内”。
+	if _, err := env.srv.db.Exec(ctx, `UPDATE push_record SET created_at=$2 WHERE id=$1`, record.ID, fixed); err != nil {
+		t.Fatal(err)
 	}
 	_, err = env.srv.reserveWechatPush(ctx, m, &wk, in, "newspic")
 	checkError(err, "wechat_push_running")
@@ -185,7 +192,7 @@ func TestOPT06ReservationExpiryAndHumanChecks(t *testing.T) {
 	env.confirmChecks(t, wk.ID.String())
 	env.mustJSON(t, "GET", "/api/v1/works/"+wk.ID.String(), nil, &wk)
 	in.Revision = wk.Revision
-	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status) SELECT $1,$2,'newspic','ok' FROM generate_series(1,$3)`, wk.ID, a.ID, a.DailyPushLimit); err != nil {
+	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status,created_at) SELECT $1,$2,'newspic','ok',$4 FROM generate_series(1,$3)`, wk.ID, a.ID, a.DailyPushLimit, fixed.Add(time.Second)); err != nil {
 		t.Fatal(err)
 	}
 	_, err = env.srv.reserveWechatPush(ctx, m, &wk, in, "newspic")
@@ -199,6 +206,29 @@ func TestOPT06ReservationExpiryAndHumanChecks(t *testing.T) {
 	}
 	if _, err := env.srv.db.Exec(ctx, `UPDATE push_record SET status='failed' WHERE id=$1`, record.ID); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// W7 收口跨午夜边界：固定本地 00:05 时间锚点，前一日 23:54:59 的过期 running 仍会拦“10 分钟内”重试，
+// 但按本地自然日窗口不应占今日额度；今日 3 条 ok 已到上限，确认超限后 Count 应为 3 而非 4。
+func TestOPT06ExpiredRunningBeforeMidnightDoesNotConsumeTodayQuota(t *testing.T) {
+	a, wk := buildCardWork(t, "wechat_mp")
+	env.confirmChecks(t, wk.ID.String())
+	env.mustJSON(t, "GET", "/api/v1/works/"+wk.ID.String(), nil, &wk)
+	ctx := context.Background()
+	fixed := freezeServerLocalClock(t, 0, 5)
+	m := &workMeta{ID: wk.ID, Account: &a}
+	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status,created_at) VALUES($1,$2,'newspic','running',$3)`,
+		wk.ID, a.ID, fixed.Add(-10*time.Minute-time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.srv.db.Exec(ctx, `INSERT INTO push_record(work_id,account_id,action,status,created_at) SELECT $1,$2,'newspic','ok',$4 FROM generate_series(1,$3)`,
+		wk.ID, a.ID, a.DailyPushLimit, fixed.Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	record, err := env.srv.reserveWechatPush(ctx, m, &wk, pushInput{Revision: wk.Revision, ConfirmOverLimit: true}, "newspic")
+	if err != nil || !record.OverLimit || record.Count != a.DailyPushLimit {
+		t.Fatalf("跨午夜昨日过期 running 不应占今日额度：want Count=%d OverLimit=true, got %+v %v", a.DailyPushLimit, record, err)
 	}
 }
 
@@ -296,7 +326,9 @@ func TestOPT21CreateAccountHonorsDailyPushLimit(t *testing.T) {
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]any{
 		"platform": "wechat_mp", "name": "OPT21 显式限额", "content_format": "long_article", "daily_push_limit": 5,
 	}, &explicit)
-	t.Cleanup(func() { _, _ = env.srv.db.Exec(context.Background(), `DELETE FROM platform_account WHERE id=$1`, explicit.ID) })
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM platform_account WHERE id=$1`, explicit.ID)
+	})
 	if explicit.DailyPushLimit != 5 {
 		t.Fatalf("create 传 daily_push_limit=5 回读 %d", explicit.DailyPushLimit)
 	}
@@ -304,7 +336,9 @@ func TestOPT21CreateAccountHonorsDailyPushLimit(t *testing.T) {
 	env.mustJSON(t, "POST", "/api/v1/accounts", map[string]string{
 		"platform": "wechat_mp", "name": "OPT21 默认限额", "content_format": "long_article",
 	}, &fallback)
-	t.Cleanup(func() { _, _ = env.srv.db.Exec(context.Background(), `DELETE FROM platform_account WHERE id=$1`, fallback.ID) })
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM platform_account WHERE id=$1`, fallback.ID)
+	})
 	if fallback.DailyPushLimit != 3 {
 		t.Fatalf("未传 daily_push_limit 应回读默认 3，得到 %d", fallback.DailyPushLimit)
 	}
