@@ -38,6 +38,14 @@ function adminLabelNames() {
   return [...block.matchAll(/name: '([a-z_]+)'/g)].map((m) => m[1])
 }
 
+function adminDefaultOnNames() {
+  const src = read('../pages/settings/Admin.tsx')
+  const start = src.indexOf('const AGENT_FEATURE_DEFAULT_ON = new Set')
+  assert.ok(start >= 0, '未找到 AGENT_FEATURE_DEFAULT_ON')
+  const block = src.slice(start).split('])')[0]
+  return [...block.matchAll(/'([a-z_]+)'/g)].map((m) => m[1])
+}
+
 test('AI27: 桌面端类型覆盖服务端登记的全部工作台特性', () => {
   const server = serverFeatureNames()
   const types = typeFeatureNames()
@@ -70,4 +78,15 @@ test('DV2-65: 空库默认口径固定为 13 开 / 16 关（概览 13 / 29；D-2
   assert.equal(on.length, 13, `默认开启应为 13，当前 ${on.length}`)
   assert.equal(new Set(on).size, on.length, '默认开启名单存在重复项')
   assert.deepEqual(on.filter((name) => !all.includes(name)), [], '默认开启名单含未登记特性')
+})
+
+test('AI27: 管理页默认开名单与服务端一致，卡片计数不硬编码旧总数/默认关数', () => {
+  const uiOn = adminDefaultOnNames()
+  const serverOn = serverDefaultOnNames()
+  assert.deepEqual([...uiOn].sort(), [...serverOn].sort(), '前端默认开名单与服务端 agentFeatureDefaultOn 不一致')
+  const src = read('../pages/settings/Admin.tsx')
+  assert.doesNotMatch(src, /\/ 24 开|24 项只读|11 项默认关/, '卡片仍硬编码旧特性总数/默认关数')
+  assert.match(src, /AGENT_FEATURE_LABELS\.length\} 项只读/)
+  assert.match(src, /AGENT_FEATURE_LABELS\.length\} 开/)
+  assert.match(src, /AGENT_FEATURE_DEFAULT_OFF_COUNT\} 项默认关/)
 })

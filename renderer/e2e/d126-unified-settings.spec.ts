@@ -74,7 +74,7 @@ test('D-136 Electron 设置窗按 OPT-U04 5+1 分组折叠导航并展开搜索�
   const settings = windowFor(page)
   const nav = settings.getByRole('navigation', { name: '设置分类' })
   const groups = ['账号与平台', 'AI 模型', '写作与风格', '团队与工作区', '本机客户端']
-  const groupCounts = new Map([['账号与平台', 2], ['AI 模型', 5], ['写作与风格', 6], ['团队与工作区', 4], ['本机客户端', 4], ['高级与诊断', 4]])
+  const groupCounts = new Map([['账号与平台', 2], ['AI 模型', 5], ['写作与风格', 10], ['团队与工作区', 4], ['本机客户端', 5], ['高级与诊断', 4]])
   await expect(nav.locator('.desktop-settings-group-label')).toHaveCount(groups.length + 1)
   for (const name of groups) await expect(nav.getByRole('button', { name, exact: true })).toBeVisible()
   for (const [name, count] of groupCounts) await expect(nav.getByTestId(`desktop-settings-group-count-${name}`)).toHaveText(String(count))

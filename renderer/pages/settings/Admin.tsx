@@ -50,6 +50,14 @@ const AGENT_FEATURE_LABELS: { name: AgentWorkbenchFeatureName; label: string; hi
   { name: 'external_provider_sync', label: '外部数据自动同步', hint: '千瓜/蝉妈妈/灰豚官方 API 或书面授权后的增量同步；无授权时保持手动导入', reason: 'D-236：无官方 API 凭据/书面授权前保持关闭，仅用 A-02 手动导入' },
 ]
 
+// 与服务端 agentFeatureDefaultOn 保持一致（由 renderer/tests/admin-feature-labels.test.mjs 逐项核对）。
+const AGENT_FEATURE_DEFAULT_ON = new Set<AgentWorkbenchFeatureName>([
+  'workbench_ui', 'conversation_organize', 'context_refs', 'skill_requests', 'artifacts',
+  'run_control', 'event_resume', 'plans', 'goals', 'routines', 'document_parse',
+  'agent_roles', 'workflow_templates',
+])
+const AGENT_FEATURE_DEFAULT_OFF_COUNT = AGENT_FEATURE_LABELS.length - AGENT_FEATURE_DEFAULT_ON.size
+
 // CF-GATE-03（D-187 P3）：B 档「前往设置」跳转目标；未列出的 B 档项留在本页开启即可。
 // P1-1（docs/37）：补齐其余 B 档项跳转——chrome_connect / browser_workspace 的前置是
 // 本机扩展加载（无设置页，留本页开启），plugin_mcp 的连接管理在 /plugins，
@@ -919,12 +927,12 @@ export default function SettingsAdmin() {
               {settings.data?.agent_features_env_blocked ? (
                 <>
                   <MetaPill tone="danger">部署锁定</MetaPill>
-                  <MetaPill>24 项只读</MetaPill>
+                  <MetaPill>{AGENT_FEATURE_LABELS.length} 项只读</MetaPill>
                 </>
               ) : (
                 <>
-                  <MetaPill tone="success">{settings.data ? `${enabledFeatureCount} / 24 开` : '— / 24 开'}</MetaPill>
-                  <MetaPill>11 项默认关</MetaPill>
+                  <MetaPill tone="success">{settings.data ? `${enabledFeatureCount} / ${AGENT_FEATURE_LABELS.length} 开` : `— / ${AGENT_FEATURE_LABELS.length} 开`}</MetaPill>
+                  <MetaPill>{AGENT_FEATURE_DEFAULT_OFF_COUNT} 项默认关</MetaPill>
                   <MetaPill>不提供一键全开</MetaPill>
                 </>
               )}
