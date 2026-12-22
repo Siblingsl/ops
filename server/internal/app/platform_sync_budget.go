@@ -275,7 +275,7 @@ func (s *Server) reservePlatformCollectionBatchTx(ctx context.Context, tx pgx.Tx
 		return decision, err
 	}
 	if (chargeQuery && dailyQueries >= platformDailyDataQueries) ||
-		(workRows > 0 && dailyWorks+workRows >= minInt(platformDailyWorkAttempts, dailyWorkLimit)) {
+		(workRows > 0 && dailyWorks+workRows > minInt(platformDailyWorkAttempts, dailyWorkLimit)) {
 		next := platformBudgetNextWindow(now)
 		decision.Reason = "platform_budget_exhausted"
 		decision.NextAllowedAt = &next

@@ -4,9 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 )
 
 // A-03（W1）采集预算/限速/证据留存补齐的定向测试。
@@ -244,5 +247,163 @@ func TestEvidenceRetentionExpiryCleanup(t *testing.T) {
 	}
 	if !platformEvidenceExists(t, annotated) {
 		t.Fatal("被批注引用的到期证据应保留")
+	}
+}
+
+// reserveCollectBatchForTest 直接走结果批次入库前的预算闸门，避免依赖客户端心跳。
+func reserveCollectBatchForTest(ctx context.Context, runID, deviceID uuid.UUID, generation int64, workRows int, chargeQuery bool) (platformBudgetDecision, error) {
+	var decision platformBudgetDecision
+	err := env.srv.withTx(ctx, func(tx pgx.Tx) error {
+		var err error
+		decision, err = env.srv.reservePlatformCollectionBatchTx(ctx, tx, runID, deviceID, generation, workRows, chargeQuery)
+		return err
+	})
+	return decision, err
+}
+
+// TestCollectBatchBudgetConcurrentReservationRespectsCaps 本地并发模拟：同一 run 仅剩
+// 3 个作品额度时，5 个并发批次各自申请 2 个作品，只能有 1 个放行（累计 19/20），
+// 不得超扣，也不得把已放行的账本覆盖丢回更低值。
+func TestCollectBatchBudgetConcurrentReservationRespectsCaps(t *testing.T) {
+	f := newPlatformRunFixture(t, "xhs", "xhs_user_id:fixture-self")
+	f.bindWork(t, "并发预算样本", "6f0000000000000000000023")
+	env.srv.schedulePlatformRuns(context.Background())
+	runID, gen, ok := f.claimWith(t)
+	if !ok {
+		t.Fatal("应能领到任务")
+	}
+	// 预算计费不累计，直接设置到 17/20；使用 chargeQuery=false 避免 5 秒节奏把并发
+	// 场景退化成节奏拒绝，验证的是作品额度并发记账本身。
+	if _, err := env.srv.db.Exec(context.Background(),
+		`UPDATE platform_sync_run SET budget_work_attempts=17 WHERE id=$1`, runID); err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.WithValue(context.Background(), ctxMember, &identity{WorkspaceID: f.Workspace, UserID: f.UserID})
+	const workers = 5
+	start := make(chan struct{})
+	decisions := make([]platformBudgetDecision, workers)
+	errs := make([]error, workers)
+	var wg sync.WaitGroup
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func(idx int) {
+			defer wg.Done()
+			<-start
+			decisions[idx], errs[idx] = reserveCollectBatchForTest(ctx, runID, f.DeviceID, gen, 2, false)
+		}(i)
+	}
+	close(start)
+	wg.Wait()
+	allowed := 0
+	for i := 0; i < workers; i++ {
+		if errs[i] != nil {
+			t.Fatalf("并发预算申请 %d 返回错误：%v", i, errs[i])
+		}
+		if decisions[i].Allowed {
+			allowed++
+		} else if decisions[i].Reason != "run_work_budget_exhausted" {
+			t.Fatalf("被拒批次应明确返回 run_work_budget_exhausted，实际 %q", decisions[i].Reason)
+		}
+	}
+	if allowed != 1 {
+		t.Fatalf("仅剩 3 个作品额度时并发 5×2 只能放行 1 个，实际 %d 个", allowed)
+	}
+	st := platformRunBudgetState(t, runID)
+	if st.WorkCount != 19 {
+		t.Fatalf("并发后作品账本应为 19/20，实际 %d", st.WorkCount)
+	}
+}
+
+// TestCollectDailyWorkBudgetAllowsExactCapThenBlocks 钉住主体每日作品预算边界：
+// 当天累计 + 本批次恰好达到上限时应放行，下一批次才拒绝（此前 >= 判断会提前拒绝
+// 最后一条，使策略上限实际少 1）。
+func TestCollectDailyWorkBudgetAllowsExactCapThenBlocks(t *testing.T) {
+	f := newPlatformRunFixture(t, "xhs", "xhs_user_id:fixture-self")
+	f.bindWork(t, "每日作品上限边界样本", "6f0000000000000000000024")
+	if _, err := env.srv.db.Exec(context.Background(),
+		`UPDATE platform_collection_policy SET daily_work_limit=3 WHERE workspace_id=$1`, f.Workspace); err != nil {
+		t.Fatal(err)
+	}
+	env.srv.schedulePlatformRuns(context.Background())
+	runID, gen, ok := f.claimWith(t)
+	if !ok {
+		t.Fatal("应能领到任务")
+	}
+	ctx := context.WithValue(context.Background(), ctxMember, &identity{WorkspaceID: f.Workspace, UserID: f.UserID})
+	first, err := reserveCollectBatchForTest(ctx, runID, f.DeviceID, gen, 2, false)
+	if err != nil || !first.Allowed {
+		t.Fatalf("首批 2 个作品应放行：%+v err=%v", first, err)
+	}
+	second, err := reserveCollectBatchForTest(ctx, runID, f.DeviceID, gen, 1, false)
+	if err != nil || !second.Allowed {
+		t.Fatalf("恰好达到每日上限（2+1=3）应放行，实际 %+v err=%v", second, err)
+	}
+	third, err := reserveCollectBatchForTest(ctx, runID, f.DeviceID, gen, 1, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if third.Allowed || third.Reason != "platform_budget_exhausted" {
+		t.Fatalf("超过每日上限应拒绝 platform_budget_exhausted，实际 %+v", third)
+	}
+	st := platformRunBudgetState(t, runID)
+	if st.WorkCount != 3 {
+		t.Fatalf("达到上限后作品账本应保持 3，实际 %d", st.WorkCount)
+	}
+}
+
+// TestPlatformBudgetMultiDaySimulation 本地跨天循环模拟：连续 7 天每天最多 3 个 run，
+// 当天用满后 next_allowed_at 指向次日 09:00，跨天后额度恢复；不依赖真实长跑时钟。
+func TestPlatformBudgetMultiDaySimulation(t *testing.T) {
+	const externalKey = "xhs_user_id:fixture-budget-longrun"
+	f := newPlatformRunFixture(t, "xhs", externalKey)
+	ctx := context.Background()
+	shanghai, err := time.LoadLocation("Asia/Shanghai")
+	if err != nil {
+		t.Fatal(err)
+	}
+	previousLoc := env.srv.loc
+	env.srv.loc = shanghai
+	t.Cleanup(func() { env.srv.loc = previousLoc })
+
+	base := time.Date(2026, 11, 1, 10, 0, 0, 0, shanghai)
+	for day := 0; day < 7; day++ {
+		now := base.AddDate(0, 0, day)
+		for i := 0; i < platformDailyRunsPerSubject; i++ {
+			if _, err := env.srv.db.Exec(ctx, `INSERT INTO platform_sync_run
+				(connection_id, workspace_id, account_id, trigger, task_kind, status,
+				 authorization_revision, workspace_authorization_revision, created_at, finished_at)
+				VALUES ($1,$2,$3,'daily','collect','succeeded',1,1,$4,$4)`,
+				f.Connection, f.Workspace, f.Account.ID, now.Add(-time.Duration(i+1)*time.Minute)); err != nil {
+				t.Fatal(err)
+			}
+		}
+		var allowed bool
+		var next time.Time
+		if err := env.srv.withTx(ctx, func(tx pgx.Tx) error {
+			var err error
+			allowed, next, err = env.srv.platformCanReserveRun(ctx, tx, f.Workspace, "xhs", externalKey, now)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if allowed {
+			t.Fatalf("第 %d 天已用满 %d 个 run 仍被放行", day+1, platformDailyRunsPerSubject)
+		}
+		wantNext := time.Date(now.Year(), now.Month(), now.Day(), 9, 0, 0, 0, shanghai).AddDate(0, 0, 1)
+		if !next.Equal(wantNext) {
+			t.Fatalf("第 %d 天 next_allowed_at 应为 %s，实际 %s", day+1, wantNext.Format(time.RFC3339), next.Format(time.RFC3339))
+		}
+		// 次日 09:00 应重新放行（前一天的 3 个 run 不再计入当日额度）。
+		nextDay := wantNext.Add(time.Hour)
+		if err := env.srv.withTx(ctx, func(tx pgx.Tx) error {
+			var err error
+			allowed, next, err = env.srv.platformCanReserveRun(ctx, tx, f.Workspace, "xhs", externalKey, nextDay)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if !allowed {
+			t.Fatalf("第 %d 天次日上午应恢复额度，实际被挡到 %s", day+1, next.Format(time.RFC3339))
+		}
 	}
 }
