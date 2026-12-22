@@ -1,0 +1,28 @@
+{
+  "action": "stop_soak_on_user_exemption",
+  "user_decision": "W14: 不再验证真实 >=8h 长跑与真实平台采集；F-06 >=8h soak 与 A-03 >=8h 长跑/真实平台采集按用户明确豁免验收处理，不得写成已验证通过",
+  "pid": 15508,
+  "started_at": "2026-12-22T15:52:30.4047153+08:00",
+  "stop_method": "Stop-Process graceful (no -Force)",
+  "stopped_at": "2026-12-22T16:56:26.1192538+08:00",
+  "alive_after_stop": false,
+  "last_sample": {
+    "ts": "2026-12-22T08:54:24.2Z",
+    "elapsed_min": 61.89,
+    "healthz_status": 200,
+    "healthz_ms": 6.66,
+    "server_rss_mb": 19.09,
+    "cumulative_errors": 1,
+    "status_counts": {
+      "200": 62,
+      "503": 1
+    }
+  },
+  "retained_files": [
+    "docs/42-evidence/RC-21/2026-12-22/soak-w13/pid.txt",
+    "docs/42-evidence/RC-21/2026-12-22/soak-w13/samples.jsonl",
+    "docs/42-evidence/RC-21/2026-12-22/soak-w13/soak.out.log",
+    "docs/42-evidence/RC-21/2026-12-22/soak-w13/soak.err.log"
+  ],
+  "note": "样本中累计 errors=1/status 503 一次，仅作为停止前真实样本保留，不代表通过；未满 8h"
+}
