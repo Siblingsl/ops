@@ -21,9 +21,11 @@ export function FormOrchestrationDialog({
     onClose()
     const base = `/works/${work.id}`
     if (location.pathname !== base) nav(base)
-    requestAnimationFrame(() => {
+    // Dialog 退出动画 180ms 结束时会恢复触发按钮焦点（顶部「多形态」），会把立即执行的滚动拉回顶部；
+    // 等弹窗卸载并完成焦点恢复后再滚动到组图计划，避免同稿产物入口点击后仍停在页首。
+    window.setTimeout(() => {
       document.getElementById('visual-plan')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
+    }, 220)
   }
   const openDerive = () => {
     onClose()
