@@ -1,0 +1,46 @@
+{
+  "probed_at": "2026-12-22T15:53:06.5325735+08:00",
+  "note": "W13 A-01 public RSS probe (no real account/platform writes)",
+  "results": [
+    {
+      "key": "preset:rss:sspai",
+      "url": "https://sspai.com/feed",
+      "status": 200,
+      "bytes": 6690,
+      "ms": 412.0,
+      "error": null
+    },
+    {
+      "key": "preset:rss:ruanyifeng",
+      "url": "https://www.ruanyifeng.com/blog/atom.xml",
+      "status": 200,
+      "bytes": 71103,
+      "ms": 580.0,
+      "error": null
+    },
+    {
+      "key": "preset:rss:v2ex",
+      "url": "https://www.v2ex.com/index.xml",
+      "status": 200,
+      "bytes": 126713,
+      "ms": 470.0,
+      "error": null
+    },
+    {
+      "key": "preset:rss:hn",
+      "url": "https://news.ycombinator.com/rss",
+      "status": 200,
+      "bytes": 11273,
+      "ms": 457.0,
+      "error": null
+    },
+    {
+      "key": "preset:rss:solidot",
+      "url": "https://www.solidot.org/index.rss",
+      "status": 200,
+      "bytes": 19257,
+      "ms": 153.0,
+      "error": null
+    }
+  ]
+}
