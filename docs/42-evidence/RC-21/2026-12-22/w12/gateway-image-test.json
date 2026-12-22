@@ -1,0 +1,20 @@
+{
+  "requested_at": "2026-12-22T06:40:05.088Z",
+  "endpoint": "http://127.0.0.1:3425/v1/images/generations",
+  "model": "gpt/gpt-image-2.6",
+  "http_status": 200,
+  "elapsed_ms": 26398,
+  "response_keys": [
+    "created",
+    "data",
+    "model",
+    "usage"
+  ],
+  "data_len": 1,
+  "has_b64": true,
+  "has_url": false,
+  "image_path": "docs/42-evidence/RC-21/2026-12-22/w12/gateway-image-raw.png",
+  "image_bytes": 2499799,
+  "image_magic_hex": "89504e470d0a1a0a",
+  "image_sha256": "8e2b03a241b50661220687967601b484056afb48c1732e51d3750e430aa8a16d"
+}

@@ -1,0 +1,27 @@
+{
+  "model": "本机网关 127.0.0.1:3425 / gpt/gpt-image-2.6（非外部官方 API）",
+  "endpoint": "POST /api/v1/works/{id}/generate-image",
+  "account_id": "5123cbb9-9333-4e11-b287-2a5099c6f752",
+  "work_id": "cd9ac066-5629-4533-9406-2a170e15d295",
+  "prompt": "一只戴耳机在窗边看书的橘猫，温暖插画风格，适合作为文章封面",
+  "generate_http_status": 200,
+  "generate_elapsed_ms": 24157,
+  "asset": {
+    "id": "8c75d74c-d7e4-4e25-b5fc-dba609cbbe27",
+    "mime": "image/jpeg",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 310649,
+    "ai_generated": true,
+    "url": "/api/v1/assets/8c75d74c-d7e4-4e25-b5fc-dba609cbbe27/file"
+  },
+  "asset_file": {
+    "http_status": 200,
+    "content_type": "image/jpeg",
+    "saved_bytes": 310649,
+    "sha256": "95b91762b75021897e7c6c563366c54a8c691926cd9a5eece9dd640539063c98",
+    "magic_hex": "ffd8ffdb00840004",
+    "saved_path": "docs/42-evidence/RC-21/2026-12-22/w12/ops-generated-cover.jpg"
+  },
+  "ok": true
+}

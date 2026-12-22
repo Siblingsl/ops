@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-12-22T06:44:53.343Z",
+  "gateway_kind": "本机网关 127.0.0.1:3425（非外部官方 API）",
+  "exe_path": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+  "exe_size_bytes": 246588416,
+  "exe_sha256": "dee73a7b7f4c0458a482b4617e198490347e1698f4b20819ee1c90e422437076",
+  "api_base": "http://localhost:18066",
+  "account_id": "5123cbb9-9333-4e11-b287-2a5099c6f752",
+  "user_data_dir": "每轮 mkdtemp，用后删除",
+  "note": "真实 UI 登录；--disable-features=ThirdPartyCookieBlocking 仅用于 ops-desktop://business → http://localhost 的本地测试 harness，不绕过认证",
+  "steps": {
+    "launch_to_window_ms": 904.77,
+    "auth_me_status": 200,
+    "login_ok": true,
+    "works_nav_ms": 530.27,
+    "first_screen_ms": 4203.3,
+    "works_page_ok": true,
+    "title": "AI 内容运营助手",
+    "fps": {
+      "fps": 141.67,
+      "frames": 425,
+      "heap_used_mb": 13.82
+    },
+    "main_process_rss_mb": 124.27,
+    "agent_chat": {
+      "http": 200,
+      "conv_create_http": 200,
+      "ttft_ms": 6788.6,
+      "total_ms": 7775.3,
+      "done_status": "done",
+      "event_count": 9,
+      "assistant_text": "冬夜炉火正暖，捧一本书，字里行间都是春天。\n\n如果您想把这句话用于某篇作品（如标题、开篇或配文），请告诉我具体是哪篇作品，我可以帮您写入。"
+    },
+    "agent_chat_model": "workbuddy-ai/deepseek-v4.1-flash",
+    "selftests": [
+      {
+        "http": 200,
+        "ok": false,
+        "summary": "自检完成：4/6 项通过（模型 gpt/auto）",
+        "tools_ok": false,
+        "vision_ok": true,
+        "results": [
+          {
+            "key": "chat",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3180,
+            "detail": "回复：连接正常"
+          },
+          {
+            "key": "json",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2818,
+            "detail": "JSON 输出可解析"
+          },
+          {
+            "key": "stream",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3848,
+            "detail": "收到 4 个流式分块"
+          },
+          {
+            "key": "image",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 238,
+            "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"gptimg-api.88813888.xyz: 400 Bad Request: unsupported image model,supported models: codex-g"
+          },
+          {
+            "key": "search",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 2709,
+            "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+          },
+          {
+            "key": "vision",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3076,
+            "detail": "识别到红色"
+          }
+        ],
+        "model": "gpt/auto",
+        "elapsed_ms": 15911.28
+      },
+      {
+        "http": 200,
+        "ok": true,
+        "summary": "核心 3 项通过（对话/工具/看图）；可选探针 5/6（模型 workbuddy-ai/deepseek-v4.1-flash）",
+        "tools_ok": true,
+        "vision_ok": true,
+        "results": [
+          {
+            "key": "chat",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1029,
+            "detail": "回复：连接正常"
+          },
+          {
+            "key": "json",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1556,
+            "detail": "JSON 输出可解析"
+          },
+          {
+            "key": "stream",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2704,
+            "detail": "收到 39 个流式分块"
+          },
+          {
+            "key": "image",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 413,
+            "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"workbuddy-ai: 400 Bad Request: Create image failed with error: model [deepseek-v4.1-flash] "
+          },
+          {
+            "key": "search",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2490,
+            "detail": "工具调用与结果回传正常"
+          },
+          {
+            "key": "vision",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1379,
+            "detail": "识别到红色"
+          }
+        ],
+        "model": "workbuddy-ai/deepseek-v4.1-flash",
+        "elapsed_ms": 9605.8
+      },
+      {
+        "http": 200,
+        "ok": false,
+        "summary": "自检完成：2/6 项通过（模型 gpt/gpt-image-2.6）",
+        "tools_ok": false,
+        "vision_ok": false,
+        "results": [
+          {
+            "key": "chat",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 23943,
+            "detail": "回复：{\"prompt\":null,\"size\":\"256x256\",\"n\":1,\"t…"
+          },
+          {
+            "key": "json",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 5070,
+            "detail": "输出不是可解析的 JSON（任务需要 JSON 输出，请检查模型是否支持 JSON 模式）："
+          },
+          {
+            "key": "stream",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 6646,
+            "detail": "没有收到分块的流式输出（收到 0 块），逐段起草的实时显示会退化"
+          },
+          {
+            "key": "image",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 17759,
+            "detail": "返回图片 754562 字节（image/png）"
+          },
+          {
+            "key": "search",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 10789,
+            "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+          },
+          {
+            "key": "vision",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 6544,
+            "detail": "模型没有识别出红色（回复：）"
+          }
+        ],
+        "model": "gpt/gpt-image-2.6",
+        "elapsed_ms": 70782.2
+      }
+    ],
+    "image_gen": {
+      "ok": true,
+      "work_id": "11b478c6-5501-4cfe-8f1f-2eb1a1a04043",
+      "generate_http": 200,
+      "elapsed_ms": 25802.9,
+      "asset": {
+        "id": "1344ad35-2dbf-40e0-a51a-50d98880efbe",
+        "mime": "image/jpeg",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 290114,
+        "ai_generated": true,
+        "url": "/api/v1/assets/1344ad35-2dbf-40e0-a51a-50d98880efbe/file"
+      },
+      "file": {
+        "http": 200,
+        "content_type": "image/jpeg",
+        "bytes": 290114,
+        "saved_path": "docs/42-evidence/RC-21/2026-12-22/w12/packaged-real-cover.jpg",
+        "saved_bytes": 290114,
+        "sha256": "2ec30ceeea1b22814251ec8ccbd988e5dad2a474ddc2b5136e5b5d92f93a7bc6",
+        "magic_hex": "ffd8ffdb00840004",
+        "format_ok": true
+      }
+    }
+  },
+  "close_cleanup": {
+    "residual_process_count": 0
+  },
+  "console_errors": 2,
+  "page_errors": 0,
+  "failed_requests": 0,
+  "failed_request_samples": [],
+  "console_error_samples": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}

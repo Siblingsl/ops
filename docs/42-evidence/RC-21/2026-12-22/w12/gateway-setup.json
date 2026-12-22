@@ -1,0 +1,816 @@
+{
+  "configured_at": "2026-12-22T06:43:03.083Z",
+  "gateway_note": "本机网关 127.0.0.1:3425，OpenAI 兼容；非外部官方 API",
+  "provider": {
+    "id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+    "name": "W12 本机网关（文本+工具+生图）",
+    "base_url": "http://127.0.0.1:3425/v1",
+    "models": [
+      "gpt/auto",
+      "workbuddy-ai/deepseek-v4.1-flash",
+      "gpt/gpt-image-2.6"
+    ],
+    "capabilities": [
+      {
+        "model": "gpt/auto",
+        "tools_ok": false,
+        "vision_ok": true,
+        "tested_at": "2026-12-22T14:41:56.142368+08:00"
+      },
+      {
+        "model": "gpt/gpt-image-2.6",
+        "tools_ok": false,
+        "vision_ok": false,
+        "tested_at": "2026-12-22T14:43:02.982742+08:00"
+      },
+      {
+        "model": "workbuddy-ai/deepseek-v4.1-flash",
+        "tools_ok": true,
+        "vision_ok": true,
+        "tested_at": "2026-12-22T14:42:05.725048+08:00"
+      }
+    ]
+  },
+  "selftests": [
+    {
+      "model": "gpt/auto",
+      "status": 200,
+      "elapsed_ms": 17206,
+      "payload": {
+        "chat_ok": true,
+        "core_ok": false,
+        "model": "gpt/auto",
+        "ok": false,
+        "results": [
+          {
+            "key": "chat",
+            "label": "对话连通",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3695,
+            "detail": "回复：连接正常"
+          },
+          {
+            "key": "json",
+            "label": "JSON 模式",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3003,
+            "detail": "JSON 输出可解析"
+          },
+          {
+            "key": "stream",
+            "label": "流式输出",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 3717,
+            "detail": "收到 4 个流式分块"
+          },
+          {
+            "key": "image",
+            "label": "文生图",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 461,
+            "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"gptimg-api.88813888.xyz: 400 Bad Request: unsupported image model,supported models: codex-gpt-image-2, gpt-image-2, gpt-image-2.5, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2.6, gpt-image-2.6-flare, gpt-image-2.6-sunburst, plus-codex-gpt-…"
+          },
+          {
+            "key": "search",
+            "label": "原生联网搜索",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "label": "工具调用",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 3457,
+            "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+          },
+          {
+            "key": "vision",
+            "label": "看图",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2848,
+            "detail": "识别到红色"
+          }
+        ],
+        "summary": "自检完成：4/6 项通过（模型 gpt/auto）",
+        "tools_ok": false,
+        "vision_ok": true
+      }
+    },
+    {
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
+      "status": 200,
+      "elapsed_ms": 9578,
+      "payload": {
+        "chat_ok": true,
+        "core_ok": true,
+        "model": "workbuddy-ai/deepseek-v4.1-flash",
+        "ok": true,
+        "results": [
+          {
+            "key": "chat",
+            "label": "对话连通",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1165,
+            "detail": "回复：连接正常"
+          },
+          {
+            "key": "json",
+            "label": "JSON 模式",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1590,
+            "detail": "JSON 输出可解析"
+          },
+          {
+            "key": "stream",
+            "label": "流式输出",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2109,
+            "detail": "收到 32 个流式分块"
+          },
+          {
+            "key": "image",
+            "label": "文生图",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 427,
+            "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"workbuddy-ai: 400 Bad Request: Create image failed with error: model [deepseek-v4.1-flash] is not supported on image endpoint (14401)\",\"param\":null,\"type\":\"invalid_request_error\"}}"
+          },
+          {
+            "key": "search",
+            "label": "原生联网搜索",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "label": "工具调用",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 2865,
+            "detail": "工具调用与结果回传正常"
+          },
+          {
+            "key": "vision",
+            "label": "看图",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 1392,
+            "detail": "识别到红色"
+          }
+        ],
+        "summary": "核心 3 项通过（对话/工具/看图）；可选探针 5/6（模型 workbuddy-ai/deepseek-v4.1-flash）",
+        "tools_ok": true,
+        "vision_ok": true
+      }
+    },
+    {
+      "model": "gpt/gpt-image-2.6",
+      "status": 200,
+      "elapsed_ms": 57272,
+      "payload": {
+        "chat_ok": true,
+        "core_ok": false,
+        "model": "gpt/gpt-image-2.6",
+        "ok": false,
+        "results": [
+          {
+            "key": "chat",
+            "label": "对话连通",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 5338,
+            "detail": "回复："
+          },
+          {
+            "key": "json",
+            "label": "JSON 模式",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 5066,
+            "detail": "输出不是可解析的 JSON（任务需要 JSON 输出，请检查模型是否支持 JSON 模式）："
+          },
+          {
+            "key": "stream",
+            "label": "流式输出",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 5911,
+            "detail": "没有收到分块的流式输出（收到 0 块），逐段起草的实时显示会退化"
+          },
+          {
+            "key": "image",
+            "label": "文生图",
+            "ok": true,
+            "skipped": false,
+            "latency_ms": 24578,
+            "detail": "返回图片 727701 字节（image/png）"
+          },
+          {
+            "key": "search",
+            "label": "原生联网搜索",
+            "ok": false,
+            "skipped": true,
+            "latency_ms": 0,
+            "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+          },
+          {
+            "key": "tools",
+            "label": "工具调用",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 10736,
+            "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+          },
+          {
+            "key": "vision",
+            "label": "看图",
+            "ok": false,
+            "skipped": false,
+            "latency_ms": 5620,
+            "detail": "模型没有识别出红色（回复：）"
+          }
+        ],
+        "summary": "自检完成：2/6 项通过（模型 gpt/gpt-image-2.6）",
+        "tools_ok": false,
+        "vision_ok": false
+      }
+    }
+  ],
+  "routes": [
+    {
+      "task_type": "default",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "agent_chat",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "workbuddy-ai/deepseek-v4.1-flash"
+    },
+    {
+      "task_type": "metric_screenshot",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "title",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "outline",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "section_draft",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "organize_notes",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto"
+    },
+    {
+      "task_type": "image_gen",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/gpt-image-2.6"
+    }
+  ],
+  "route_list_after": [
+    {
+      "task_type": "default",
+      "label": "默认模型",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "topic_suggest",
+      "label": "选题建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "topic_hot_suggest",
+      "label": "热点选题",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "outline",
+      "label": "大纲生成",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "section_draft",
+      "label": "分段起稿",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "section_edit",
+      "label": "改写 / 扩写 / 缩写",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "title",
+      "label": "标题候选",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "summary",
+      "label": "摘要生成",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "fact_flag",
+      "label": "事实核查标注",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "rewrite_plan",
+      "label": "改写规划",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "section_rewrite",
+      "label": "分段改写",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "review_analysis",
+      "label": "AI 复盘",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "style_summary",
+      "label": "风格摘要",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "comic_storyboard",
+      "label": "漫画分镜",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "comic_panel_text",
+      "label": "漫画逐格文案",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "comic_rewrite",
+      "label": "漫画派生改写",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "image_suggest",
+      "label": "配图建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "image_gen",
+      "label": "AI 出图",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/gpt-image-2.6",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "organize_notes",
+      "label": "要点整理",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "section_continue",
+      "label": "行内续写",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "hook_suggest",
+      "label": "开头钩子",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "outline_review",
+      "label": "大纲体检",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "copilot_chat",
+      "label": "副驾驶对话",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "naturalize_suggest",
+      "label": "去 AI 腔改写建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "read_through",
+      "label": "整篇通读",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "polish_check",
+      "label": "表达体检",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "fix_suggest",
+      "label": "检查项改法建议",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "topic_score",
+      "label": "选题评分",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "profile_bootstrap",
+      "label": "智能建档",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "account_positioning",
+      "label": "账号运营方案",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "strategy_revise",
+      "label": "运营方案调整",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "strategy_outline",
+      "label": "内容大纲建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_account_analyze",
+      "label": "账号内容分析",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_topic_diagnose",
+      "label": "选题体检",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_title_diagnose",
+      "label": "标题与正文诊断",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_visual_plan",
+      "label": "社交组图计划",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_profile_simulate",
+      "label": "主页三秒印象模拟",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_structure_extract",
+      "label": "结构拆解",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "benchmark_decompose",
+      "label": "竞对拆解",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_rewrite_compare",
+      "label": "改写度比对",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "cx_comment_reply",
+      "label": "评论回复拟稿",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "hot_relevance",
+      "label": "热点相关度",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "daily_recommend",
+      "label": "每日推荐",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "reference_analyze",
+      "label": "参考方法提炼",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "material_extract",
+      "label": "素材提炼",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "material_tag",
+      "label": "素材标签",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "inbox_triage",
+      "label": "收件箱整理",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "memory_distill",
+      "label": "记忆提炼",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "tag_suggest",
+      "label": "话题推荐",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-fast",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "review_attribution",
+      "label": "归因解读",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "work_breakdown",
+      "label": "作品拆解",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "weekly_digest",
+      "label": "周报",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "metric_screenshot",
+      "label": "数据截图识别（需选支持图片输入的模型）",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "gpt/auto",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "layout_suggest",
+      "label": "排版建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "skill_draft",
+      "label": "技能草拟",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "agent_chat",
+      "label": "智能体对话",
+      "provider_id": "f6673bb7-2eaa-425f-a271-7aaa41062249",
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "agent_summary",
+      "label": "智能体摘要",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "embedding",
+      "label": "向量检索（embedding）",
+      "provider_id": "86e19b9f-394b-4952-a1eb-8927fc7b6e1d",
+      "model": "mock-embed",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "tier_economy",
+      "label": "经济档（覆盖各任务）",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "tier_quality",
+      "label": "质量档（覆盖各任务）",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "asr",
+      "label": "ASR 语音转写",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "tts",
+      "label": "TTS 语音合成",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "realtime",
+      "label": "实时语音（双向音频）",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "format_suggest",
+      "label": "形态建议",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    },
+    {
+      "task_type": "profile_suggest",
+      "label": "账号风格识别",
+      "provider_id": null,
+      "model": "",
+      "fallback_provider_id": null,
+      "fallback_model": ""
+    }
+  ]
+}

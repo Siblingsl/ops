@@ -1,0 +1,3 @@
+[selftest] gpt/auto HTTP 200 17206ms
+[selftest] workbuddy-ai/deepseek-v4.1-flash HTTP 200 9578ms
+[selftest] gpt/gpt-image-2.6 HTTP 200 57272ms
