@@ -13,7 +13,7 @@ test('B-07 模板库：标签筛选、复制另存、版本查看与推荐区', 
   const account = await registerAccount(page, '长图文', 'wechat_mp', `tpl-library-${Date.now()}`)
 
   // 播种一个带标签的工作区模板，便于断言筛选与复制。
-  const seeded = await api(page, 'POST', '/api/v1/creation-templates', {
+  const seeded = await api(page, 'POST', '/creation-templates', {
     platform: 'wechat_mp',
     content_format: 'long_article',
     name: 'E2E 模板',
@@ -29,7 +29,7 @@ test('B-07 模板库：标签筛选、复制另存、版本查看与推荐区', 
   await expect(page.getByTestId('tpl-library')).toBeVisible()
 
   // 标签筛选：点「清单」只保留含该标签的卡片。
-  const chip = page.getByTestId('tpl-filter-chip', { hasText: '清单' })
+  const chip = page.getByTestId('tpl-filter-chip').filter({ hasText: '清单' })
   await expect(chip).toBeVisible()
   await chip.click()
   const cards = page.getByTestId('tpl-template-card')
@@ -47,6 +47,6 @@ test('B-07 模板库：标签筛选、复制另存、版本查看与推荐区', 
   await expect(detail.getByText(`v${seeded.revision}`).first()).toBeVisible()
 
   // 推荐区：按账号画像返回打分建议，仅展示不自动套用。
-  const recommend = page.getByTestId('tpl-recommend-list')
+  const recommend = page.getByTestId('tpl-recommended-list')
   await expect(recommend).toBeAttached()
 })
