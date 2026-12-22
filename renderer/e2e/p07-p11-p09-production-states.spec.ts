@@ -167,12 +167,14 @@ test('P09 公众号截图识别展示 7 列并真实导入收藏值', async ({ p
   await page.locator('input[type="file"][accept="image/png,image/jpeg"]').first().setInputFiles({ name: 'p09.png', mimeType: 'image/png', buffer: Buffer.from('p09') })
   const dialog = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '核对截图识别结果' }) })
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByText('收藏', { exact: true })).toBeVisible()
-  await expect(dialog.getByLabel('收藏')).toHaveValue('12')
+  await expect(dialog.getByRole('spinbutton').nth(3)).toHaveValue('12')
   await dialog.locator('select').first().selectOption(work.id)
+  // B-16 起有数值字段必须显式确认量级（unknown 会被拒绝），逐个选择“个”。
+  const wechatUnits = dialog.locator('select[aria-label$="单位"]')
+  for (let i = 0; i < await wechatUnits.count(); i++) await wechatUnits.nth(i).selectOption('count')
   await dialog.getByRole('button', { name: '导入这一行' }).click()
   await expect(dialog.getByText('已导入', { exact: true })).toBeVisible()
-  expect(confirmBody).toMatchObject({ work_id: work.id, favorites: 12 })
+  expect(confirmBody).toMatchObject({ work_id: work.id, favorites: 12, read_unit: 'count', share_unit: 'count' })
 })
 
 test('P09 头条区间截图必须勾选累计值确认后才能导入', async ({ page }) => {
@@ -214,6 +216,8 @@ test('P09 头条区间截图必须勾选累计值确认后才能导入', async (
   await expect(dialog).toBeVisible()
   await expect(dialog.getByText('截图中显示的是区间统计')).toBeVisible()
   await dialog.locator('select').first().selectOption(work.id)
+  const toutiaoUnits = dialog.locator('select[aria-label$="单位"]')
+  for (let i = 0; i < await toutiaoUnits.count(); i++) await toutiaoUnits.nth(i).selectOption('count')
   const importButton = dialog.getByRole('button', { name: '导入这一行' })
   await expect(importButton).toBeDisabled()
   await dialog.getByLabel('我已核对，并将本行数值改为截至采集时间的累计值').check()
