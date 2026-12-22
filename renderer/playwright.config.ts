@@ -104,6 +104,7 @@ const desktopOnly = [
   'desktop-agent-restoration.spec.ts',
   'desktop-materials-restoration.spec.ts',
   'desktop-review-restoration.spec.ts',
+  'd02-video-review.spec.ts',
   'd122-preferences-electron.spec.ts',
   'desktop-toutiao-stats.spec.ts',
   'desktop-creative-restoration.spec.ts',

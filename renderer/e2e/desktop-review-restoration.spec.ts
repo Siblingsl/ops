@@ -65,6 +65,9 @@ test('Electron 复盘页按原型布局并逐项点击数据入口', async ({ pa
   await page.getByRole('button', { name: '截图识别', exact: true }).click()
   await (await chooserPromise).setFiles({ name: 'metrics.png', mimeType: 'image/png', buffer: image })
   await expect(page.getByRole('dialog').getByRole('heading', { name: '核对截图识别结果' })).toBeVisible()
+  // B-16 后识别弹窗的 count 单位需显式选择，否则保存会被拦截；这里与 P09 保持同一口径。
+  const unitSelects = page.getByRole('dialog').locator('select[aria-label$="单位"]')
+  for (let i = 0; i < await unitSelects.count(); i++) await unitSelects.nth(i).selectOption('count')
   await page.getByRole('button', { name: '导入这一行' }).click()
   await expect(page.getByText('已导入', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: '完成', exact: true }).click()

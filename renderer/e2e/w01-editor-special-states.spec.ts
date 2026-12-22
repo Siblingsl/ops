@@ -122,7 +122,7 @@ test('漫画：五步左栏、纸面标题与格数、扁平分镜列表、深�
   await shot(page, 'comic-storyboard')
 })
 
-test('七个右栏页签：顺序、分组与激活态', async ({ page }) => {
+test('八个右栏页签：顺序、分组与激活态', async ({ page }) => {
   test.setTimeout(180_000)
   await registerAccount(page, '长图文', 'wechat_mp')
   await electron(page)
@@ -133,10 +133,10 @@ test('七个右栏页签：顺序、分组与激活态', async ({ page }) => {
   const primary = page.locator('[role="tablist"][aria-label="写作"] [role="tab"]')
   const secondary = page.locator('[role="tablist"][aria-label="修改与协作"] [role="tab"]')
   await expect(primary).toHaveCount(3)
-  await expect(secondary).toHaveCount(4)
+  await expect(secondary).toHaveCount(5)
   for (const [name, label, group] of [
     ['materials', '素材', '写作'], ['copilot', '副驾驶', '写作'], ['pending', '待核实', '写作'],
-    ['readthrough', '通读', '修改与协作'], ['polish', '体检', '修改与协作'],
+    ['readthrough', '通读', '修改与协作'], ['polish', '体检', '修改与协作'], ['naturalize', '去AI腔', '修改与协作'],
     ['comments', '批注', '修改与协作'], ['activity', '动态', '修改与协作'],
   ] as const) {
     const scoped = (group === '写作' ? primary : secondary).filter({ hasText: new RegExp(`^${label}`) }).first()
