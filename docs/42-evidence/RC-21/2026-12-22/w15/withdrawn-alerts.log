@@ -1,0 +1,22 @@
+# W15-B Dependabot withdrawn alert probe (2026-12-22, gh 2.102.0, repo Siblingsl/ops)
+# missing numbers in 1..51: 3, 4, 7, 14, 48
+#3 exit=1
+gh: Alert number 3 has been withdrawn (HTTP 410)
+gh: This API operation needs the "admin:repo_hook" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook
+{"message":"Alert number 3 has been withdrawn","documentation_url":"https://docs.github.com/rest/dependabot/alerts#get-a-dependabot-alert","status":"410"}
+#4 exit=1
+gh: Alert number 4 has been withdrawn (HTTP 410)
+gh: This API operation needs the "admin:repo_hook" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook
+{"message":"Alert number 4 has been withdrawn","documentation_url":"https://docs.github.com/rest/dependabot/alerts#get-a-dependabot-alert","status":"410"}
+#7 exit=1
+gh: Alert number 7 has been withdrawn (HTTP 410)
+gh: This API operation needs the "admin:repo_hook" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook
+{"message":"Alert number 7 has been withdrawn","documentation_url":"https://docs.github.com/rest/dependabot/alerts#get-a-dependabot-alert","status":"410"}
+#14 exit=1
+gh: Alert number 14 has been withdrawn (HTTP 410)
+gh: This API operation needs the "admin:repo_hook" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook
+{"message":"Alert number 14 has been withdrawn","documentation_url":"https://docs.github.com/rest/dependabot/alerts#get-a-dependabot-alert","status":"410"}
+#48 exit=1
+gh: Alert number 48 has been withdrawn (HTTP 410)
+gh: This API operation needs the "admin:repo_hook" scope. To request it, run:  gh auth refresh -h github.com -s admin:repo_hook
+{"message":"Alert number 48 has been withdrawn","documentation_url":"https://docs.github.com/rest/dependabot/alerts#get-a-dependabot-alert","status":"410"}
