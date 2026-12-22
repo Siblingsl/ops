@@ -1,0 +1,187 @@
+{
+  "sampled_at": "2026-12-22T08:41:06.433Z",
+  "base": "http://127.0.0.1:18067/api/v1",
+  "gateway_note": "本机网关 127.0.0.1:3425 / 文本 gpt/auto / agent_chat workbuddy-ai/deepseek-v4.1-flash（非外部官方 API）",
+  "items": {
+    "source_work": {
+      "work_id": "aef97e47-51e7-4bb8-b0ea-8e59c5ea8b5a",
+      "title": "W13 P1 源作品 mxygfc3w",
+      "sections": 3,
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2"
+    },
+    "B-05": {
+      "status": 200,
+      "elapsed_ms": 4022,
+      "analyze_status": 200,
+      "finding_count": 6,
+      "rule_id": "transition_overload",
+      "excerpt": "首先",
+      "suggestion_count": 2,
+      "ai_call_id": "5307b1e4-a72f-4026-97eb-057a9413b1f8",
+      "first_suggestion": {
+        "label": "自然衔接",
+        "text": "新媒体的发展让我们更加重视内容质量。与此同时，AI 工具确实能够提升写作效率，但效率的提升并不意味着可以省略人工确认。人工确认仍然是内容生产中的重要环节。",
+        "note": "减少程式化连接词，让观点之间的衔接更自然。"
+      }
+    },
+    "B-14": {
+      "status": 200,
+      "preview_id": "0ca67b70-6aa1-48a0-bc58-9ae5bff2d89f",
+      "target_platform": "wechat_mp",
+      "target_format": "qa_article",
+      "elapsed_ms": 12563,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "6b44c7d7-71aa-4e67-bcb0-59c2ec0b16c9",
+        "title": "AI 写作工具的三个实际限制：事实边界、风格一致与人工确认",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "response_has_placeholder": false,
+      "target_work": {
+        "status": 200,
+        "title": "AI 写作工具的三个实际限制：事实边界、风格一致与人工确认",
+        "sections": 1,
+        "content_sample": "四、内容团队如何把握 AI 写作的使用边界:综合来看，AI 写作工具在内容生产中有三个需要明确的限制。\n\n第一，事实不能越界。模型不能补写材料里没有的数据和案例，假设示例也不能当作真实依据。\n\n第二，风格不能被替代。工具可以提供提示和候选表达，但应保留作者原有的短句、具体表达和个人口吻。\n\n第三，人工确认不能省略。每一次写入都要逐段确认，定时任务只进行只读采集和",
+        "has_placeholder": false
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"0ca67b70-6aa1-48a0-bc58-9ae5bff2d89f\",\"source_work_id\":\"aef97e47-51e7-4bb8-b0ea-8e59c5ea8b5a\",\"target_work_id\":\"6b44c7d7-71aa-4e67-bcb0-59c2ec0b16c9\",\"target_platform\":\"wechat_mp\",\"target_format\":\"qa_article\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"29b79c89046ce10c26f938d09642145c11d7c0dec62b5991fc11152be8031c3e\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:41:10.89828+08:00\"},\"target_title\":\"AI 写作工具的三个实际限制：事实边界、风格一致与人工确认\",\"target_work_id\":\"6b44c7d7-71aa-4e67-bcb0-59c2ec0b16c9\"}"
+    },
+    "D-05": {
+      "status": 200,
+      "preview_id": "870f1483-8e73-4433-9fc4-1695949d8774",
+      "target_platform": "wechat_mp",
+      "target_format": "script",
+      "elapsed_ms": 12832,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "88ef3627-7570-4aca-bd88-9af4307e5b72",
+        "title": "AI写作工具的三个边界：事实、风格与人工确认",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "response_has_placeholder": false,
+      "target_work": {
+        "status": 200,
+        "title": "AI写作工具的三个边界：事实、风格与人工确认",
+        "sections": 5,
+        "content_sample": "开场：AI能辅助写作，但不能代替作者判断:如果你负责内容团队，使用AI写作工具时，需要关注三个实际限制：事实边界、风格一致，以及人工确认。\n\nAI可以参与内容生产，提供写作提示和候选表达，但不能因为它生成了一段完整文字，就默认内容准确、符合账号风格，或者可以直接发布。\n\n今天重点讲清楚这三个边界，以及内容团队在使用AI时需要保留哪些审核环节。 | 一、事实边界：材料里没有的内容，AI不能自行补齐:使用AI写作时，首先要明确事实边界：材料里没有的数据和案例，不能让模型自行补写。\n\n例如，原始材料中出现了一个关于内容生产的数字示例，但它被明确标注为假设示例，不应作为真实数据使用。\n\n这意味着，内容团队在使用AI生成文章时，需要区分已有事实、假设示例和未经核实的信息。不能因为数字出现在生成文本里，就把它当成可靠依据。 | 二、风格一致：去掉AI味，要保留作者原有口吻:内容质量不只取决于信息是否完整，也取决于表达是否符合作者原有风格。\n\n原始材料指出，作者原有口吻常常更短、更具体。去AI味，不是简单地把句子改得更复杂，也不是把每个观点都扩展成一段完整论述。\n\n工具应该提供提示和候选表达，让作者决定是否采用。\n\n尤其要避免三种情况：把句子写得过满、把观点说得过于绝对，以及生成材料中不存 | 三、人工确认：每一次写入都要逐段检查:第三个边界是人工确认。\n\n每一次写入，都必须由作者逐段确认。不能因为工具已经生成内容，就默认它可以直接进入正式稿件。\n\n对于内容团队来说，这意味着需要把人工审核保留在内容生产流程中：逐段检查内容是否准确，表达是否符合原有口吻，以及是否出现了材料之外的信息。\n\n自动化任务也需要明确权限边界。定时任务可以承担只读采集和建议 | 四、总结：把AI放在辅助位置，把确认权留给作者:回到开头，AI写作工具能够提升写作效率，但效率提升不意味着可以取消内容审核。\n\n内容团队可以用三个问题检查AI参与的稿件：\n\n- **事实是否有依据？** 材料中没有的数据和案例，不应被补写成事实。\n- **表达是否像作者？** 保留原有口吻，工具只提供提示和候选。\n- **写入是否经过确认？** 每次写入逐段审核，定",
+        "has_placeholder": false
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"870f1483-8e73-4433-9fc4-1695949d8774\",\"source_work_id\":\"aef97e47-51e7-4bb8-b0ea-8e59c5ea8b5a\",\"target_work_id\":\"88ef3627-7570-4aca-bd88-9af4307e5b72\",\"target_platform\":\"wechat_mp\",\"target_format\":\"script\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"29b79c89046ce10c26f938d09642145c11d7c0dec62b5991fc11152be8031c3e\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:41:23.505622+08:00\"},\"target_title\":\"AI写作工具的三个边界：事实、风格与人工确认\",\"target_work_id\":\"88ef3627-7570-4aca-bd88-9af4307e5b72\"}",
+      "derive_targets": {
+        "status": 200,
+        "targets": [
+          {
+            "platform": "xhs",
+            "format": "image_note"
+          },
+          {
+            "platform": "toutiao",
+            "format": "long_article"
+          },
+          {
+            "platform": "toutiao",
+            "format": "micro_post"
+          },
+          {
+            "platform": "bilibili",
+            "format": "long_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "long_video"
+          },
+          {
+            "platform": "wechat_channels",
+            "format": "short_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "short_video"
+          }
+        ]
+      }
+    },
+    "B-07": {
+      "template": {
+        "id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+        "name": "观点文",
+        "platform": "",
+        "content_format": "long_article",
+        "builtin": true,
+        "prompt_addon_chars": 28
+      },
+      "work_id": "1374b873-863c-41e5-b6c4-34054d5d6de4",
+      "work_template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "outline_status": 200,
+      "elapsed_ms": 7677,
+      "outline_items": 5,
+      "outline_sample": [
+        {
+          "heading": "提出观点：内容团队使用 AI 写作工具，应先明确辅助边界",
+          "key_point": "核心观点是谨慎使用 AI 写作工具。文章从内容团队的实际工作出发，说明 AI 可以参与资料整理、初稿辅助和表达优化，但不能代替团队完成观点判断、事实核验与最终内容审核。"
+        },
+        {
+          "heading": "论据一：AI 生成内容需要经过事实核验",
+          "key_point": "AI 生成的文字不等于已经核实的信息。结合内容团队撰写公众号文章、整理行业资料或制作选题内容的场景，分析未经核验的事实、数据和出处可能带来的问题，提出发布前逐项核对事实来源的要求。具体案例和数据需由作者补充。"
+        }
+      ]
+    },
+    "B-06": {
+      "conversation_id": "7dfde488-5f41-4688-b0f6-9a872c74f669",
+      "provider_selftest": {
+        "provider_id": "f0309340-68fb-4a18-817d-b0f9eb560d3a",
+        "provider_name": "W13 本机网关（文本+工具+生图）",
+        "model": "workbuddy-ai/deepseek-v4.1-flash",
+        "status": 200,
+        "elapsed_ms": 9453,
+        "tools_probe": {
+          "key": "tools",
+          "label": "工具调用",
+          "ok": true,
+          "skipped": false,
+          "latency_ms": 2226,
+          "detail": "工具调用与结果回传正常"
+        },
+        "raw_sample": "{\"chat_ok\":true,\"core_ok\":true,\"model\":\"workbuddy-ai/deepseek-v4.1-flash\",\"ok\":true,\"results\":[{\"key\":\"chat\",\"label\":\"对话连通\",\"ok\":true,\"skipped\":false,\"latency_ms\":1716,\"detail\":\"回复：连接正常\"},{\"key\":\"json\",\"label\":\"JSON 模式\",\"ok\":true,\"skipped\":false,\"latency_ms\":1685,\"detail\":\"JSON 输出可解析\"},{\"key\":\"stream\",\"label\":\"流式输出\",\"ok\":true,\"skipped\":false,\"latency_ms\":2092,\"detail\":\"收到 34 个流式分块\"},{\"key\":\"image\",\"label\":\"文生图\",\"ok\":false,\"skipped\":false,\"latency_ms\":390,\"detail\":\"模型服务返回 HTTP 400：{\\\"error\\\":{\\\"code\\\":null,\\\"message\\\":\\\"workbuddy-ai: 400 Bad Request: Create image failed with error: model [deepseek-v4.1-flash] is not supported on image endpoint (14401)\\\",\\\"param\\\":null,\\\"type\\\":\\\"invalid_request_error\\\"}}\"},{\"key\":\"search\",\"label\":\"原生联网搜索\",\"ok\":false,\"skipped\":true,\"latency_ms\":0,\"detail\":\"该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过\"},{\"key\":\"tools\",\"label\":\"工具调用\",\"ok\":true,\"skipped\":f"
+      },
+      "editor_workspace_id": "78eb04b5-deed-4a4b-87b3-7c0279fd1be7",
+      "editor_joined_owner_workspace": true,
+      "send_http_status": 200,
+      "send_ttft_ms": 92,
+      "send_total_ms": 2754,
+      "sse_bytes": 386,
+      "sse_sample": "event: run\ndata: {\"run_id\":\"0f07eb35-3bc5-4650-8240-085084c510c4\",\"status\":\"running\"}\n\nevent: stage\ndata: {\"stage\":\"thinking\"}\n\nevent: delta\ndata: {\"text\":\"你好，这是\"}\n\nevent: delta\ndata: {\"text\":\" W13 B-06 真实模型消息。\"}\n\nevent: done\ndata: {\"pending_actions\":0,\"reason\":\"\",\"stage\":\"completed\",\"status\":\"completed\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":3366}}\n\n",
+      "run_finished": true,
+      "editor_username": "w13-editor-mxygfc3w",
+      "shared_before": 0,
+      "denied_before_status": 404,
+      "share_status": 200,
+      "share_id": "34a7553e-6854-4493-a1dc-21ba1302152f",
+      "shared_permission": "readonly",
+      "export_markdown_status": 200,
+      "export_markdown_has_reply": true,
+      "export_markdown_sample": "# W13 P1 共享旅程 mxygfc3w\n\n## 你\n\n请只回答一句中文：你好，这是 W13 B-06 真实模型消息。不要调用工具。\n\n## 助手\n\n你好，这是 W13 B-06 真实模型消息。\n\n",
+      "export_json_status": 200,
+      "export_json_messages": 2,
+      "export_json_sample": "{\"attachments_redacted\":true,\"exported_at\":\"2026-12-22T16:41:56+08:00\",\"format\":\"json\",\"messages\":[{\"role\":\"user\",\"content\":\"请只回答一句中文：你好，这是 W13 B-06 真实模型消息。不要调用工具。\"},{\"role\":\"assistant\",\"content\":\"你好，这是 W13 B-06 真实模型消息。\"}],\"title\":\"W13 P1 共享旅程 mxygfc3w\"}\n",
+      "revoke_status": 200,
+      "denied_after_status": 404
+    }
+  },
+  "workspace_id": "78eb04b5-deed-4a4b-87b3-7c0279fd1be7",
+  "user_id": "265396ab-e846-4cf7-af63-06bec797ce1e"
+}

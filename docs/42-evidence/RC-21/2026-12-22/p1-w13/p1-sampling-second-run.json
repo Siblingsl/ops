@@ -1,0 +1,188 @@
+{
+  "sampled_at": "2026-12-22T08:39:43.527Z",
+  "base": "http://127.0.0.1:18067/api/v1",
+  "gateway_note": "本机网关 127.0.0.1:3425 / 文本 gpt/auto / agent_chat workbuddy-ai/deepseek-v4.1-flash（非外部官方 API）",
+  "items": {
+    "source_work": {
+      "work_id": "c1c1da83-3847-4f41-b40b-b47360c4d765",
+      "title": "W13 P1 源作品 mxygdk7h",
+      "sections": 3,
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2"
+    },
+    "B-05": {
+      "status": 200,
+      "elapsed_ms": 4775,
+      "analyze_status": 200,
+      "finding_count": 6,
+      "rule_id": "transition_overload",
+      "excerpt": "首先",
+      "suggestion_count": 2,
+      "ai_call_id": "d09194a3-739b-45a0-aac6-161d3f1e22f4",
+      "first_suggestion": {
+        "label": "自然流畅",
+        "text": "新媒体的发展让我们更加重视内容质量。AI 工具能够提升写作效率，这一点已经得到广泛认可。但在内容生产过程中，人工确认仍然是不可缺少的环节。",
+        "note": "减少连接词，让句子之间的逻辑衔接更自然。"
+      }
+    },
+    "B-14": {
+      "status": 200,
+      "preview_id": "4083d8b3-992f-4e3c-a709-9890c87d4aa0",
+      "target_platform": "wechat_mp",
+      "target_format": "qa_article",
+      "elapsed_ms": 11233,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "f2d86b37-1db5-4c10-9e45-01d6fc6b3892",
+        "title": "AI 写作工具的三个实际限制：事实、风格与人工确认",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "response_has_placeholder": false,
+      "target_work": {
+        "status": 200,
+        "title": "AI 写作工具的三个实际限制：事实、风格与人工确认",
+        "sections": 4,
+        "content_sample": "一、事实边界：AI 不能补写材料中没有的信息:对内容团队负责人来说，使用 AI 写作工具时，需要先明确事实边界。\n\nAI 工具能够提升写作效率，但效率提升不意味着事实可以由模型自行补全。材料中没有提供的数据和案例，不应通过模型生成后直接写入文章。\n\n例如，来源材料中出现的“42%”只是一个假设示例，并不构成真实数据，不能作为事实引用。\n\n因此，AI 写作应以已有材 | 二、风格一致：去 AI 味，要保留作者原有口吻:内容质量不仅取决于信息是否准确，也与作者的表达风格有关。\n\n来源材料指出，作者原有口吻常常更短、更具体。为了保持风格一致，AI 工具不应把原本简洁的句子写得过满，也不应把表达变得过于绝对。\n\n工具可以提供修改建议和备选表达，但最终采用什么措辞，应由作者决定。\n\n尤其需要注意，不能为了让文章显得完整，就加入材料中没有的数 | 三、人工确认：每一次写入都需要逐段审核:人工确认是 AI 辅助内容生产中的必要环节。\n\n每一次内容写入，都需要由作者逐段确认。审核时应重点检查事实是否有材料依据、表达是否符合原有口吻，以及是否出现未经确认的新增信息。\n\n对于定时任务，来源材料明确限定了执行范围：只进行只读采集和建议，不执行外部发布。\n\n这意味着，内容采集、写作建议和最终发布应保持清晰的边界。 | 四、内容团队如何划定 AI 写作的使用边界:结合以上三个限制，内容团队可以把 AI 写作工具的使用边界归纳为三个方面：\n\n- **事实方面：** 只使用已有材料支持的信息，不让模型补造数据和案例。\n- **风格方面：** 保留作者原有口吻，让工具提供提示和候选，不替作者写满句子或把话说绝。\n- **流程方面：** 每次写入由作者逐段确认，定时任务仅进行只读采集和",
+        "has_placeholder": false
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"4083d8b3-992f-4e3c-a709-9890c87d4aa0\",\"source_work_id\":\"c1c1da83-3847-4f41-b40b-b47360c4d765\",\"target_work_id\":\"f2d86b37-1db5-4c10-9e45-01d6fc6b3892\",\"target_platform\":\"wechat_mp\",\"target_format\":\"qa_article\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"6972351fccd253a863f1e275aa88ccb6b0367d6d1771284452617ac4e184610c\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:39:48.835894+08:00\"},\"target_title\":\"AI 写作工具的三个实际限制：事实、风格与人工确认\",\"target_work_id\":\"f2d86b37-1db5-4c10-9e45-01d6fc6b3892\"}"
+    },
+    "D-05": {
+      "status": 200,
+      "preview_id": "3c90309f-269c-46e5-8a23-1460e3b6bae5",
+      "target_platform": "wechat_mp",
+      "target_format": "script",
+      "elapsed_ms": 12749,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "33128564-2086-4948-9c5e-01091a6a0d6f",
+        "title": "AI 写作工具的三个实际限制：事实、风格与人工确认",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "response_has_placeholder": false,
+      "target_work": {
+        "status": 200,
+        "title": "AI 写作工具的三个实际限制：事实、风格与人工确认",
+        "sections": 4,
+        "content_sample": "一、事实边界：材料没有的内容，AI 不应该补写:【口播】\n\n先说第一个限制：事实边界。\n\nAI 写作工具能够帮助内容团队提升写作效率，但效率提升不等于事实可以自动补全。\n\n如果原始材料里没有某个数据、案例，工具就不应该自行添加，更不能通过看起来合理的表达，把未经确认的信息包装成事实。\n\n比如，来源材料中出现的“42%”，明确只是一个假设示例，不能作为真实数据引用。\n | 二、风格一致：去 AI 味，不是把作者的话写满:【口播】\n\n第二个限制，是风格一致。\n\n去 AI 味，并不是简单地调整几个词，而是要保留作者原本的表达习惯。\n\n作者原有的口吻，常常更短，也更具体。AI 工具如果习惯把句子写得很完整、把观点说得很满，反而可能改变原文的表达特点。\n\n因此，工具更适合提供修改提示和表达候选，而不是替作者把每句话都扩写一遍。\n\n尤其要注意， | 三、人工确认：每一次写入都要逐段审核:【口播】\n\n第三个限制，是人工确认。\n\nAI 生成的内容不能未经审核就直接进入正式作品。每一次写入，都需要由作者逐段确认。\n\n这不仅是对事实的检查，也是对表达风格和内容立场的确认。\n\n此外，定时任务的权限也需要明确：可以进行只读采集，可以提供内容建议，但不能直接执行外部发布。\n\n换句话说，AI 可以帮助团队完成采集、整 | 四、总结：把 AI 放在辅助位置，把确认权留给作者:【口播】\n\n最后总结一下。\n\n对于内容团队来说，使用 AI 写作工具，需要关注三个实际限制。\n\n第一，事实有边界。材料里没有的数据和案例，AI 不能自行补写。\n\n第二，风格要一致。工具应该保留作者原有口吻，提供提示和候选，而不是替作者把句子写满、把话说绝。\n\n第三，写入要确认。每次写入都要由作者逐段审核，定时任务只做只",
+        "has_placeholder": false
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"3c90309f-269c-46e5-8a23-1460e3b6bae5\",\"source_work_id\":\"c1c1da83-3847-4f41-b40b-b47360c4d765\",\"target_work_id\":\"33128564-2086-4948-9c5e-01091a6a0d6f\",\"target_platform\":\"wechat_mp\",\"target_format\":\"script\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"6972351fccd253a863f1e275aa88ccb6b0367d6d1771284452617ac4e184610c\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:40:00.109236+08:00\"},\"target_title\":\"AI 写作工具的三个实际限制：事实、风格与人工确认\",\"target_work_id\":\"33128564-2086-4948-9c5e-01091a6a0d6f\"}",
+      "derive_targets": {
+        "status": 200,
+        "targets": [
+          {
+            "platform": "xhs",
+            "format": "image_note"
+          },
+          {
+            "platform": "toutiao",
+            "format": "long_article"
+          },
+          {
+            "platform": "toutiao",
+            "format": "micro_post"
+          },
+          {
+            "platform": "bilibili",
+            "format": "long_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "long_video"
+          },
+          {
+            "platform": "wechat_channels",
+            "format": "short_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "short_video"
+          }
+        ]
+      }
+    },
+    "B-07": {
+      "template": {
+        "id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+        "name": "观点文",
+        "platform": "",
+        "content_format": "long_article",
+        "builtin": true,
+        "prompt_addon_chars": 28
+      },
+      "work_id": "9692cf94-88ac-48df-afc9-0fcd79fa31ad",
+      "work_template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "outline_status": 200,
+      "elapsed_ms": 7782,
+      "outline_items": 5,
+      "outline_sample": [
+        {
+          "heading": "提出观点：内容团队使用 AI 写作工具，应先明确边界",
+          "key_point": "AI 可以辅助内容团队完成资料整理、初稿生成和文字润色，但不能代替作者判断内容是否准确、观点是否成立以及表达是否符合账号定位。使用前应明确哪些环节可以交给 AI，哪些环节必须由人负责。"
+        },
+        {
+          "heading": "论据一：AI 生成内容需要经过事实核查",
+          "key_point": "在选题资料整理、行业信息归纳和文章初稿生成等场景中，AI 可能给出看似完整但缺少依据的信息。内容团队应逐项核对数据、案例、引语和机构名称，对无法确认的内容不直接采用，避免未经核实的信息进入正式稿件。"
+        }
+      ]
+    },
+    "B-06": {
+      "conversation_id": "76718ee4-0a83-47f2-b342-9cd33fe708c7",
+      "provider_selftest": {
+        "provider_id": "f0309340-68fb-4a18-817d-b0f9eb560d3a",
+        "provider_name": "W13 本机网关（文本+工具+生图）",
+        "status": 200,
+        "elapsed_ms": 17641,
+        "response": [
+          "chat_ok",
+          "core_ok",
+          "model",
+          "ok",
+          "results",
+          "summary",
+          "tools_ok",
+          "vision_ok"
+        ],
+        "raw_sample": "{\"chat_ok\":true,\"core_ok\":false,\"model\":\"gpt/auto\",\"ok\":false,\"results\":[{\"key\":\"chat\",\"label\":\"对话连通\",\"ok\":true,\"skipped\":false,\"latency_ms\":2912,\"detail\":\"回复：连接正常\"},{\"key\":\"json\",\"label\":\"JSON 模式\",\"ok\":true,\"skipped\":false,\"latency_ms\":4537,\"detail\":\"JSON 输出可解析\"},{\"key\":\"stream\",\"label\":\"流式输出\",\"ok\":true,\"skipped\":false,\"latency_ms\":3115,\"detail\":\"收到 4 个流式分块\"},{\"key\":\"image\",\"label\":\"文生图\",\"ok\":false,\"skipped\":false,\"latency_ms\":516,\"detail\":\"模型服务返回 HTTP 400：{\\\"error\\\":{\\\"code\\\":null,\\\"message\\\":"
+      },
+      "editor_workspace_id": "78eb04b5-deed-4a4b-87b3-7c0279fd1be7",
+      "editor_joined_owner_workspace": true,
+      "send_http_status": 422,
+      "send_ttft_ms": 52,
+      "send_total_ms": 53,
+      "sse_bytes": 177,
+      "sse_sample": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/l41ctKCKUP-000033\"}}\n",
+      "run_finished": true,
+      "editor_username": "w13-editor-mxygdk7h",
+      "shared_before": 0,
+      "denied_before_status": 404,
+      "share_status": 200,
+      "share_id": "79dc3ba2-7a6c-4bc4-a07d-324b2928c4c7",
+      "shared_permission": "readonly",
+      "export_markdown_status": 200,
+      "export_markdown_has_reply": true,
+      "export_markdown_sample": "# W13 P1 共享旅程 mxygdk7h\n\n",
+      "export_json_status": 200,
+      "export_json_messages": 0,
+      "revoke_status": 200,
+      "denied_after_status": 404,
+      "error": "non-2xx in flow"
+    }
+  },
+  "workspace_id": "78eb04b5-deed-4a4b-87b3-7c0279fd1be7",
+  "user_id": "265396ab-e846-4cf7-af63-06bec797ce1e"
+}

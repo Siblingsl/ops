@@ -1,0 +1,153 @@
+{
+  "sampled_at": "2026-12-22T08:34:28.490Z",
+  "base": "http://localhost:18067/api/v1",
+  "gateway_note": "本机网关 127.0.0.1:3425 / 文本 gpt/auto / agent_chat workbuddy-ai/deepseek-v4.1-flash（非外部官方 API）",
+  "items": {
+    "source_work": {
+      "work_id": "693476a1-141a-4da3-b2e9-0089dee400af",
+      "title": "W13 P1 源作品 mxyg6t5h",
+      "sections": 3,
+      "account_id": "0b7ae727-9bfd-4757-a1fa-dc5c4216e3f2"
+    },
+    "B-05": {
+      "status": 200,
+      "elapsed_ms": 11705,
+      "analyze_status": 200,
+      "finding_count": 6,
+      "rule_id": "transition_overload",
+      "excerpt": "首先",
+      "suggestion_count": 2,
+      "ai_call_id": "29fe439d-b662-4898-8497-4c55af6f5ab8",
+      "first_suggestion": {
+        "label": "自然流畅",
+        "text": "随着新媒体的发展，我们越来越重视内容质量。AI 工具能够提升写作效率，这一点是明确的。不过，内容生产仍然离不开人工确认。",
+        "note": "减少连接词堆砌，让观点之间的衔接更自然。"
+      }
+    },
+    "B-14": {
+      "status": 200,
+      "preview_id": "78000fa8-465c-4a9f-ba90-5dfb67f7579b",
+      "target_platform": "wechat_mp",
+      "target_format": "qa_article",
+      "elapsed_ms": 3744,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "b63cf23d-34f6-4e05-bfb5-60326ad6d8a3",
+        "title": "【待补充：来源作品标题】",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"78000fa8-465c-4a9f-ba90-5dfb67f7579b\",\"source_work_id\":\"693476a1-141a-4da3-b2e9-0089dee400af\",\"target_work_id\":\"b63cf23d-34f6-4e05-bfb5-60326ad6d8a3\",\"target_platform\":\"wechat_mp\",\"target_format\":\"qa_article\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"a0bf9768ed6534e69c52bfd57a2e6cfe54ae864e618deba9356001a1a9ea7c01\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:34:40.90923+08:00\"},\"target_title\":\"【待补充：来源作品标题】\",\"target_work_id\":\"b63cf23d-34f6-4e05-bfb5-60326ad6d8a3\"}"
+    },
+    "D-05": {
+      "status": 200,
+      "preview_id": "5abb5a3f-e12f-4dc1-9e1d-423c2370aaa8",
+      "target_platform": "wechat_mp",
+      "target_format": "script",
+      "elapsed_ms": 4272,
+      "result": {
+        "conversion_id": null,
+        "target_work_id": "9ff6c6f0-9a0a-4c77-a4e0-ee533450d225",
+        "title": "【待补充：来源作品标题】",
+        "sections": 0,
+        "fidelity": null,
+        "status_field": null
+      },
+      "raw_keys": [
+        "conversion",
+        "target_title",
+        "target_work_id"
+      ],
+      "body_sample": "{\"conversion\":{\"id\":\"5abb5a3f-e12f-4dc1-9e1d-423c2370aaa8\",\"source_work_id\":\"693476a1-141a-4da3-b2e9-0089dee400af\",\"target_work_id\":\"9ff6c6f0-9a0a-4c77-a4e0-ee533450d225\",\"target_platform\":\"wechat_mp\",\"target_format\":\"script\",\"matrix_version\":\"matrix-v1\",\"prompt_version\":\"prompt-v1\",\"input_hash\":\"a0bf9768ed6534e69c52bfd57a2e6cfe54ae864e618deba9356001a1a9ea7c01\",\"status\":\"created\",\"needs_review\":false,\"unverified\":null,\"error_code\":\"\",\"error_text\":\"\",\"created_at\":\"2026-12-22T16:34:44.703322+08:00\"},\"target_title\":\"【待补充：来源作品标题】\",\"target_work_id\":\"9ff6c6f0-9a0a-4c77-a4e0-ee533450d225\"}",
+      "derive_targets": {
+        "status": 200,
+        "targets": [
+          {
+            "platform": "xhs",
+            "format": "image_note"
+          },
+          {
+            "platform": "toutiao",
+            "format": "long_article"
+          },
+          {
+            "platform": "toutiao",
+            "format": "micro_post"
+          },
+          {
+            "platform": "bilibili",
+            "format": "long_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "long_video"
+          },
+          {
+            "platform": "wechat_channels",
+            "format": "short_video"
+          },
+          {
+            "platform": "youtube",
+            "format": "short_video"
+          }
+        ]
+      }
+    },
+    "B-07": {
+      "template": {
+        "id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+        "name": "观点文",
+        "platform": "",
+        "content_format": "long_article",
+        "builtin": true,
+        "prompt_addon_chars": 28
+      },
+      "work_id": "610650c6-fa2b-4375-abd3-6fa6c5ca8514",
+      "work_template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "outline_status": 200,
+      "elapsed_ms": 8571,
+      "outline_items": 5,
+      "outline_sample": [
+        {
+          "heading": "内容团队为什么要谨慎使用 AI 写作工具？",
+          "key_point": "提出核心观点：AI 写作工具可以辅助内容生产，但不能代替团队的事实判断、内容决策和最终审核。文章先明确讨论范围，再说明谨慎使用的必要性。"
+        },
+        {
+          "heading": "论据一：AI 生成内容需要经过事实核查",
+          "key_point": "从内容团队撰写文章、整理资料等具体场景切入，说明 AI 生成的内容不能直接视为事实。团队需要核对数据、案例、人物、机构和引语，素材不足时不应自行补全。"
+        }
+      ]
+    },
+    "B-06": {
+      "conversation_id": "c5ef8332-fea9-4dda-a993-b7f5a873b50a",
+      "send_http_status": 422,
+      "send_ttft_ms": 40,
+      "send_total_ms": 41,
+      "sse_bytes": 177,
+      "sse_sample": "{\"error\":{\"code\":\"agent_model_unsupported\",\"message\":\"还没有可用的模型，请先到模型配置中为智能体对话选择模型\",\"request_id\":\"ASUS/dy2BmRwDCP-000029\"}}\n",
+      "run_finished": true,
+      "editor_username": "w13-editor-mxyg6t5h",
+      "shared_before": 0,
+      "denied_before_status": 404,
+      "share_status": 200,
+      "share_id": "5549f319-ff37-4fee-aa95-9515b043abc6",
+      "shared_permission": null,
+      "export_markdown_status": 404,
+      "export_markdown_has_reply": false,
+      "export_markdown_sample": "{\"error\":{\"code\":\"not_found\",\"message\":\"内容不存在或已删除\",\"request_id\":\"ASUS/dy2BmRwDCP-000039\"}}\n",
+      "export_json_status": 404,
+      "export_json_messages": 0,
+      "revoke_status": 200,
+      "denied_after_status": 404,
+      "error": "non-2xx in flow"
+    }
+  },
+  "workspace_id": "78eb04b5-deed-4a4b-87b3-7c0279fd1be7",
+  "user_id": "265396ab-e846-4cf7-af63-06bec797ce1e"
+}
