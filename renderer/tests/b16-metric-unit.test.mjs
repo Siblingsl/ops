@@ -60,3 +60,11 @@ test('归一化倍数冻结：1.2 万 → 12000、3 千 → 3000，量级下拉�
   assert.match(src, /qian: 1000/);
   assert.match(src, /MAGNITUDE_OPTIONS\.map\(/);
 });
+
+test('手工补录数值与单位下拉不共用一个 label：数值输入可访问名精确为字段名，单位保留独立名称', async () => {
+  const review = await readSource('pages/Review.tsx');
+  const block = review.match(/<Field key=\{f\.key\} label=\{f\.label\}[^>]*>[\s\S]*?<\/Field>/)?.[0] ?? '';
+  assert.match(block, /<Field key=\{f\.key\} label=\{f\.label\} plain>/, '多控件字段未使用 plain 容器，label 会把单位选项文案并入数值输入名');
+  assert.match(block, /aria-label=\{f\.label\}/, '数值输入缺少与字段名一致的显式可访问名');
+  assert.match(block, /aria-label=\{`\$\{f\.label\}单位`\}/, '单位下拉缺少独立可访问名');
+});

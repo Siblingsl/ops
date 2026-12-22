@@ -348,9 +348,10 @@ function MetricForm({ workId, platform, editing, prefill, publishedAt, history, 
           const unit = units[f.key]
           const normalized = normalizeCountValue(vals[f.key], unit)
           return (
-            <Field key={f.key} label={f.label}>
+            <Field key={f.key} label={f.label} plain>
               <div className="flex gap-2">
                 <Input ref={(el) => { inputs.current[i] = el }} type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" enterKeyHint={i === metricFields[platform].length - 1 ? 'done' : 'next'}
+                  aria-label={f.label}
                   value={vals[f.key]} onChange={(e) => setVals({ ...vals, [f.key]: e.target.value })}
                   onKeyDown={(e) => {
                     if (!isEnterWithoutComposition(e.nativeEvent)) return
