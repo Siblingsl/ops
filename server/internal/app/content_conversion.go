@@ -208,7 +208,6 @@ func conversionDecodeBody(r *http.Request, dst any) error {
 	return nil
 }
 
-
 func conversionNilIfEmpty(n string) *string {
 	if n == "" {
 		return nil
@@ -419,7 +418,7 @@ func (s *Server) contentConversionCreate(w http.ResponseWriter, r *http.Request)
 	}
 
 	out := conversionAIOutput{}
-	if _, err := s.runAIJSON(ctx, aiTask{Type: conversionTaskType, Account: m.Account, WorkID: &m.ID, User: conversionPrompt(m, row)}, &out, func() error {
+	if _, err := s.runAIJSON(ctx, aiTask{Type: conversionTaskType, Account: m.Account, WorkID: &m.ID, User: conversionPrompt(m, row, secs)}, &out, func() error {
 		if len(out.Sections) == 0 {
 			return errors.New("转换结果缺少段落")
 		}
@@ -480,10 +479,13 @@ func (s *Server) markConversionFailed(ctx context.Context, row *conversionRow, c
 	row.Status = conversionStatusFailed
 }
 
-func conversionPrompt(m *workMeta, row *conversionRow) string {
+func conversionPrompt(m *workMeta, row *conversionRow, secs []Section) string {
+	source := truncateRunes(conversionSourceText(m.Title, m.Viewpoint, secs), 12000)
 	return strings.Join([]string{
 		"你是内容形态转换助手。请把来源作品转换为目标形态：" + platformfmt.PlatformLabel(row.TargetPlatform) + " / " + row.TargetFormat + "。",
 		"必须保留：事实与关键数字、引用来源与出处、立场与核心结论；不得新增案例、数据、引语、人物或机构。",
+		"标题、段落和 retained_facts 必须基于下方来源作品实际内容重写；不得输出【待补充】、TODO、TBD 等占位符，也不得假设来源为空。来源没有的细节用概括表述或写入 retained_facts 标注待核实。",
+		"## 来源作品\n" + source,
 		"输出 JSON：{\"title\":\"标题\",\"sections\":[{\"heading\":\"小标题\",\"key_point\":\"要点\",\"content_md\":\"正文\"}],\"retained_facts\":[\"保留事实\"]}。",
 	}, "\n")
 }
@@ -519,5 +521,3 @@ func (s *Server) contentConversionList(w http.ResponseWriter, r *http.Request) e
 	writeJSON(w, http.StatusOK, list)
 	return nil
 }
-
-

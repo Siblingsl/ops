@@ -219,9 +219,9 @@ func TestContentConversionPreviewAllowed(t *testing.T) {
 		t.Fatalf("preview 应 200, got %d %s", st, body)
 	}
 	var preview struct {
-		PreviewID   string `json:"preview_id"`
-		InputHash   string `json:"input_hash"`
-		Rule        struct {
+		PreviewID string `json:"preview_id"`
+		InputHash string `json:"input_hash"`
+		Rule      struct {
 			Retain []string `json:"retain"`
 		} `json:"rule"`
 		RetainedFacts []string `json:"retained_facts"`
@@ -493,3 +493,14 @@ func TestContentConversionRouteAndTableGuard(t *testing.T) {
 	}
 }
 
+func TestContentConversionPromptIncludesSourceContent(t *testing.T) {
+	m := &workMeta{Title: "真实来源标题", Viewpoint: "真实来源观点"}
+	row := &conversionRow{TargetPlatform: "wechat_mp", TargetFormat: "qa_article"}
+	secs := []Section{{Heading: "来源小标题", KeyPoint: "来源要点", ContentMD: "来源正文 42% 事实"}}
+	prompt := conversionPrompt(m, row, secs)
+	for _, want := range []string{"真实来源标题", "真实来源观点", "来源小标题", "来源要点", "来源正文 42% 事实", "不得输出【待补充】"} {
+		if !strings.Contains(prompt, want) {
+			t.Fatalf("conversionPrompt 缺少来源内容或约束 %q: %s", want, prompt)
+		}
+	}
+}
