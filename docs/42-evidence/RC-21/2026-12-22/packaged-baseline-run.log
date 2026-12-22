@@ -1,0 +1,459 @@
+[f06-packaged] round#1 launch:start
+[f06-packaged] round#1 first-window:900.59ms
+[f06-packaged] round#1 goto-login
+[f06-packaged] round#1 logged-in
+[f06-packaged] round#1 goto-works
+[f06-packaged] round#1 works-visible
+[f06-packaged] round#2 launch:start
+[f06-packaged] round#2 first-window:636.73ms
+[f06-packaged] round#2 goto-login
+[f06-packaged] round#2 logged-in
+[f06-packaged] round#2 goto-works
+[f06-packaged] round#2 works-visible
+[f06-packaged] round#2 ai:start
+[f06-packaged] round#2 ai:done ttft=11251.2
+[f06-packaged] round#3 launch:start
+[f06-packaged] round#3 first-window:605.43ms
+[f06-packaged] round#3 goto-login
+[f06-packaged] round#3 logged-in
+[f06-packaged] round#3 goto-works
+[f06-packaged] round#3 works-visible
+[f06-packaged] round#4 launch:start
+[f06-packaged] round#4 first-window:563.56ms
+[f06-packaged] round#4 goto-login
+[f06-packaged] round#4 logged-in
+[f06-packaged] round#4 goto-works
+[f06-packaged] round#4 works-visible
+F06 打包态基线已写入 docs\42-evidence\RC-21\2026-12-22\packaged-baseline.json
+{
+  "mode": "packaged_electron_cold_start",
+  "generated_at": "2026-12-22T06:09:55.791Z",
+  "environment": {
+    "exe_path": "F:\\code\\project\\OPS\\desktop\\out\\OPS Desktop-win32-x64\\OPS Desktop.exe",
+    "exe_size_bytes": 246588416,
+    "api_base": "http://localhost:18066",
+    "business_origin": "ops-desktop://business",
+    "node": "v22.23.2",
+    "platform": "win32 10.0.26300",
+    "arch": "x64",
+    "third_party_cookie_flag": "--disable-features=ThirdPartyCookieBlocking（仅本机跨 scheme→localhost 测试 harness；不绕过登录）"
+  },
+  "dataset": {
+    "account_id": "67ef9c96-b50b-43c5-a515-33ee0eaeb664"
+  },
+  "samples": {
+    "requested": 3,
+    "warmup": 1,
+    "measured": 3,
+    "failed": 0
+  },
+  "first_screen_ms": {
+    "n": 3,
+    "min": 3750.86,
+    "p50": 3758.56,
+    "p95": 3945.04,
+    "p99": 3945.04,
+    "max": 3945.04
+  },
+  "launch_to_window_ms": {
+    "n": 3,
+    "min": 563.56,
+    "p50": 605.43,
+    "p95": 636.73,
+    "p99": 636.73,
+    "max": 636.73
+  },
+  "works_nav_ms": {
+    "n": 3,
+    "min": 394.18,
+    "p50": 436.01,
+    "p95": 548.3,
+    "p99": 548.3,
+    "max": 548.3
+  },
+  "fps": {
+    "n": 3,
+    "avg": 132.33,
+    "min": 129.33,
+    "max": 135
+  },
+  "js_heap": {
+    "n": 3,
+    "avg_used_mb": 13.73,
+    "min_used_mb": 13.54,
+    "max_used_mb": 13.88
+  },
+  "main_process_rss_mb": {
+    "n": 3,
+    "avg": 125.52,
+    "min": 124.48,
+    "max": 127.32
+  },
+  "residual_process_after_close_total": 0,
+  "console_errors_total": 3,
+  "page_errors_total": 0,
+  "ai_round": {
+    "started_at": "2026-12-22T06:09:09.161Z",
+    "gateway_kind": "本机网关（非外部官方 API）",
+    "base_url": "http://127.0.0.1:3425/v1",
+    "selftest": {
+      "http": 200,
+      "ok": false,
+      "summary": "自检完成：4/6 项通过（模型 gpt/auto）",
+      "tools_ok": false,
+      "vision_ok": true,
+      "checks": [
+        {
+          "key": "chat",
+          "ok": true,
+          "skipped": false,
+          "latency_ms": 2956,
+          "detail": "回复：连接正常"
+        },
+        {
+          "key": "json",
+          "ok": true,
+          "skipped": false,
+          "latency_ms": 3241,
+          "detail": "JSON 输出可解析"
+        },
+        {
+          "key": "stream",
+          "ok": true,
+          "skipped": false,
+          "latency_ms": 3215,
+          "detail": "收到 4 个流式分块"
+        },
+        {
+          "key": "image",
+          "ok": false,
+          "skipped": false,
+          "latency_ms": 317,
+          "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"gptimg-api.88813888.xyz: 400 Bad Request: unsupport"
+        },
+        {
+          "key": "search",
+          "ok": false,
+          "skipped": true,
+          "latency_ms": 0,
+          "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+        },
+        {
+          "key": "tools",
+          "ok": false,
+          "skipped": false,
+          "latency_ms": 3060,
+          "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+        },
+        {
+          "key": "vision",
+          "ok": true,
+          "skipped": false,
+          "latency_ms": 3064,
+          "detail": "识别到红色"
+        }
+      ]
+    },
+    "selftest_elapsed_ms": 15923.4,
+    "selftest_model": "gpt/auto",
+    "chat": {
+      "create_http": 200,
+      "conv_id": "9ee66f06-432e-4601-9d99-fc6edefbebee",
+      "http": 200,
+      "ttft_ms": 11251.2,
+      "total_ms": 11870.6,
+      "done_status": "done",
+      "event_count": 15,
+      "assistant_text": "冬天读书，窗外越冷，纸页上的字越暖。\n\n如果想换换口味，也可以看看这两句：\n- 冬天读书，像给自己生一盆不灭的小火。\n- 雪落无声，正好翻页。\n\n如果想把其中哪一句写进作品，告诉我是哪篇作品，我再用写作工具生成候选，并把它写进对应的段落。",
+      "done_payload_keys": [
+        "pending_actions",
+        "reason",
+        "stage",
+        "status",
+        "usage"
+      ],
+      "done_status_value": "completed"
+    },
+    "chat_model": "workbuddy-ai/deepseek-v4.1-flash",
+    "note": "selftest 走 default/metric_screenshot 路由模型 gpt/auto；agent_chat 路由使用支持工具调用的 workbuddy-ai/deepseek-v4.1-flash（gpt/auto 实测不支持 tools）。两者均为本机 127.0.0.1:3425 网关，不冒充外部官方 API。"
+  },
+  "per_sample": [
+    {
+      "index": 1,
+      "warmup": true,
+      "launch_to_window_ms": 900.59,
+      "first_screen_ms": 4431.04,
+      "works_nav_ms": 605.08,
+      "fps": 132,
+      "frames": 396,
+      "heap_used_mb": 13.75,
+      "heap_total_mb": 19.57,
+      "main_rss_mb": 124.47,
+      "main_private_mb": 87.71,
+      "app_metrics": [
+        {
+          "type": "Browser",
+          "pid": 27356,
+          "working_set_mb": 124.47,
+          "private_mb": 88.07
+        },
+        {
+          "type": "GPU",
+          "pid": 7296,
+          "working_set_mb": 199.85,
+          "private_mb": 167.32
+        },
+        {
+          "type": "Utility",
+          "pid": 9560,
+          "working_set_mb": 59.05,
+          "private_mb": 15.34
+        },
+        {
+          "type": "Tab",
+          "pid": 15540,
+          "working_set_mb": 154.37,
+          "private_mb": 87.7
+        }
+      ],
+      "console_errors": 2,
+      "page_errors": 0,
+      "failed_requests": 0,
+      "residual_process_count": 0,
+      "status": "ok",
+      "note": "",
+      "failed_request_samples": []
+    },
+    {
+      "index": 2,
+      "warmup": false,
+      "launch_to_window_ms": 636.73,
+      "first_screen_ms": 3945.04,
+      "works_nav_ms": 548.3,
+      "fps": 129.33,
+      "frames": 388,
+      "heap_used_mb": 13.88,
+      "heap_total_mb": 19.75,
+      "main_rss_mb": 127.32,
+      "main_private_mb": 90.32,
+      "app_metrics": [
+        {
+          "type": "Browser",
+          "pid": 2884,
+          "working_set_mb": 127.32,
+          "private_mb": 90.65
+        },
+        {
+          "type": "GPU",
+          "pid": 27844,
+          "working_set_mb": 192.84,
+          "private_mb": 160.48
+        },
+        {
+          "type": "Utility",
+          "pid": 10308,
+          "working_set_mb": 58.53,
+          "private_mb": 15.27
+        },
+        {
+          "type": "Tab",
+          "pid": 27008,
+          "working_set_mb": 151.69,
+          "private_mb": 82.81
+        }
+      ],
+      "console_errors": 1,
+      "page_errors": 0,
+      "failed_requests": 0,
+      "residual_process_count": 0,
+      "status": "ok",
+      "note": "",
+      "ai": {
+        "started_at": "2026-12-22T06:09:09.161Z",
+        "gateway_kind": "本机网关（非外部官方 API）",
+        "base_url": "http://127.0.0.1:3425/v1",
+        "selftest": {
+          "http": 200,
+          "ok": false,
+          "summary": "自检完成：4/6 项通过（模型 gpt/auto）",
+          "tools_ok": false,
+          "vision_ok": true,
+          "checks": [
+            {
+              "key": "chat",
+              "ok": true,
+              "skipped": false,
+              "latency_ms": 2956,
+              "detail": "回复：连接正常"
+            },
+            {
+              "key": "json",
+              "ok": true,
+              "skipped": false,
+              "latency_ms": 3241,
+              "detail": "JSON 输出可解析"
+            },
+            {
+              "key": "stream",
+              "ok": true,
+              "skipped": false,
+              "latency_ms": 3215,
+              "detail": "收到 4 个流式分块"
+            },
+            {
+              "key": "image",
+              "ok": false,
+              "skipped": false,
+              "latency_ms": 317,
+              "detail": "模型服务返回 HTTP 400：{\"error\":{\"code\":null,\"message\":\"gptimg-api.88813888.xyz: 400 Bad Request: unsupport"
+            },
+            {
+              "key": "search",
+              "ok": false,
+              "skipped": true,
+              "latency_ms": 0,
+              "detail": "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"
+            },
+            {
+              "key": "tools",
+              "ok": false,
+              "skipped": false,
+              "latency_ms": 3060,
+              "detail": "模型没有调用 ops_probe_echo（本轮返回 0 个工具调用）"
+            },
+            {
+              "key": "vision",
+              "ok": true,
+              "skipped": false,
+              "latency_ms": 3064,
+              "detail": "识别到红色"
+            }
+          ]
+        },
+        "selftest_elapsed_ms": 15923.4,
+        "selftest_model": "gpt/auto",
+        "chat": {
+          "create_http": 200,
+          "conv_id": "9ee66f06-432e-4601-9d99-fc6edefbebee",
+          "http": 200,
+          "ttft_ms": 11251.2,
+          "total_ms": 11870.6,
+          "done_status": "done",
+          "event_count": 15,
+          "assistant_text": "冬天读书，窗外越冷，纸页上的字越暖。\n\n如果想换换口味，也可以看看这两句：\n- 冬天读书，像给自己生一盆不灭的小火。\n- 雪落无声，正好翻页。\n\n如果想把其中哪一句写进作品，告诉我是哪篇作品，我再用写作工具生成候选，并把它写进对应的段落。",
+          "done_payload_keys": [
+            "pending_actions",
+            "reason",
+            "stage",
+            "status",
+            "usage"
+          ],
+          "done_status_value": "completed"
+        },
+        "chat_model": "workbuddy-ai/deepseek-v4.1-flash",
+        "note": "selftest 走 default/metric_screenshot 路由模型 gpt/auto；agent_chat 路由使用支持工具调用的 workbuddy-ai/deepseek-v4.1-flash（gpt/auto 实测不支持 tools）。两者均为本机 127.0.0.1:3425 网关，不冒充外部官方 API。"
+      },
+      "failed_request_samples": []
+    },
+    {
+      "index": 3,
+      "warmup": false,
+      "launch_to_window_ms": 605.43,
+      "first_screen_ms": 3758.56,
+      "works_nav_ms": 394.18,
+      "fps": 135,
+      "frames": 405,
+      "heap_used_mb": 13.54,
+      "heap_total_mb": 18.96,
+      "main_rss_mb": 124.76,
+      "main_private_mb": 87.32,
+      "app_metrics": [
+        {
+          "type": "Browser",
+          "pid": 21864,
+          "working_set_mb": 124.76,
+          "private_mb": 87.67
+        },
+        {
+          "type": "GPU",
+          "pid": 14308,
+          "working_set_mb": 213.16,
+          "private_mb": 181.21
+        },
+        {
+          "type": "Utility",
+          "pid": 18196,
+          "working_set_mb": 58.06,
+          "private_mb": 14.75
+        },
+        {
+          "type": "Tab",
+          "pid": 2252,
+          "working_set_mb": 154.07,
+          "private_mb": 85.25
+        }
+      ],
+      "console_errors": 1,
+      "page_errors": 0,
+      "failed_requests": 0,
+      "residual_process_count": 0,
+      "status": "ok",
+      "note": "",
+      "failed_request_samples": []
+    },
+    {
+      "index": 4,
+      "warmup": false,
+      "launch_to_window_ms": 563.56,
+      "first_screen_ms": 3750.86,
+      "works_nav_ms": 436.01,
+      "fps": 132.67,
+      "frames": 398,
+      "heap_used_mb": 13.78,
+      "heap_total_mb": 19.57,
+      "main_rss_mb": 124.48,
+      "main_private_mb": 87.7,
+      "app_metrics": [
+        {
+          "type": "Browser",
+          "pid": 28396,
+          "working_set_mb": 124.48,
+          "private_mb": 88.03
+        },
+        {
+          "type": "GPU",
+          "pid": 29288,
+          "working_set_mb": 207.51,
+          "private_mb": 175.14
+        },
+        {
+          "type": "Utility",
+          "pid": 29692,
+          "working_set_mb": 58.58,
+          "private_mb": 15.38
+        },
+        {
+          "type": "Tab",
+          "pid": 18252,
+          "working_set_mb": 154.33,
+          "private_mb": 86.95
+        }
+      ],
+      "console_errors": 1,
+      "page_errors": 0,
+      "failed_requests": 0,
+      "residual_process_count": 0,
+      "status": "ok",
+      "note": "",
+      "failed_request_samples": []
+    }
+  ],
+  "disclaimer": [
+    "每轮全新临时 user-data-dir；页内真实登录建立会话，未注入或伪造会话 Cookie。",
+    "首屏计时含打包壳启动、UI 登录与路由跳转到 /a/{id}/works 首屏可见，不是单条 SQL 往返。",
+    "打包态为本地隔离库 + 本机 API 口径；不是生产性能或真实外部平台结论。",
+    "AI 自检/对话走本机网关 127.0.0.1:3425（非外部官方 API）；gpt/auto 实测不支持工具调用、文生图；agent_chat 使用支持工具的 workbuddy-ai/deepseek-v4.1-flash。",
+    "本机测试 harness 传 --disable-features=ThirdPartyCookieBlocking 让跨 scheme→localhost 的真实会话 Cookie 正常发送；生产 HTTPS 域名的三方 Cookie 行为需另行真实环境验收。",
+    "≥8h 长跑仍未执行；本轮仅连续启动稳定性采样。"
+  ]
+}

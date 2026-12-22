@@ -1,0 +1,153 @@
+2026/12/22 14:27:05 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/22 14:27:05 INFO 已添加本地模拟模型（仅开发模式） workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=96.9937 workspace_id=""
+2026/12/22 14:27:05 INFO 已添加本地模拟模型（仅开发模式） workspace_id=4252752f-3981-4103-8f10-4ab4b1a06a45
+2026/12/22 14:27:05 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=7.4633 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+=== RUN   TestAW13Journey1PlanClarifyExecuteReal
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000003 method=POST route=/api/v1/auth/login status=200 duration_ms=40.6123 workspace_id=""
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=5.818 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=7.5117 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000006 method=POST route=/api/v1/accounts status=200 duration_ms=19.0848 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000007 method=POST route=/api/v1/accounts status=200 duration_ms=11.8938 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000008 method=POST route=/api/v1/auth/reauth status=200 duration_ms=41.5476 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000009 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=14.193 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000010 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.3945 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000011 method=POST route=/api/v1/agent/conversations status=200 duration_ms=38.6262 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000012 method=PATCH route=/api/v1/agent/conversations/{id} status=200 duration_ms=23.1701 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:05 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000013 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=104.505 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:191: run 2a625d4a-d43b-41c5-9c76-7f0aaa072c1a 终态 status=failed stage=failed reason= error=ai_timeout/模型服务响应超时（R 旅程真实供应商（运行时注入）），请换一个更快的模型或缩短素材/上下文后重试。你的内容没有被改动。
+2026/12/22 14:27:22 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000014 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=39.3311 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:193: J1 第 1 次真实运行 run=2a625d4a-d43b-41c5-9c76-7f0aaa072c1a status=failed 文本=""
+2026/12/22 14:27:22 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000015 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=24.9068 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:22 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000016 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=29.8788 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:22 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000017 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=17.2573 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:22 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000018 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=78.2244 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:247: run db4278af-236b-4967-8e48-f12bdd2e4b7b 终态 status=failed stage=failed reason= error=ai_timeout/模型服务响应超时（R 旅程真实供应商（运行时注入）），请换一个更快的模型或缩短素材/上下文后重试。你的内容没有被改动。
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000019 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=22.7751 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000020 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=19.3403 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:188: J1 第 1 次检查未过：has_output
+--- FAIL: TestAW13Journey1PlanClarifyExecuteReal (34.75s)
+=== RUN   TestAW13Journey2SkillMaterialCardConfirmReal
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000021 method=POST route=/api/v1/auth/login status=200 duration_ms=50.2299 workspace_id=""
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=5.1724 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.652 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000024 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.9115 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000025 method=PATCH route=/api/v1/agent/conversations/{id} status=200 duration_ms=7.1205 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000026 method=POST route=/api/v1/agent/attachments status=200 duration_ms=12.1851 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:40 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000027 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=57.1907 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:275: run e174a151-c35f-4a2a-bb93-742927bf7551 终态 status=failed stage=failed reason= error=ai_timeout/模型服务响应超时（R 旅程真实供应商（运行时注入）），请换一个更快的模型或缩短素材/上下文后重试。你的内容没有被改动。
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000028 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=15.0093 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000029 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=14.0689 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000030 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=14.167 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:289: J2 第 1 次：status=failed cards=0 tools=[] attachment=text/ready/26 text="" user_msg="素材来源：用户上传的 journey2-1.txt。请先调用 load_tool_domain 加载 materials 域，再调用 materials__create 工具提交一条素材卡片：account_id 使用当前会话账号，kind=experience，content 逐字复制附件原文（不要改写），source 直接使用“用户上传的 journey2-1.txt”。不要反问，不要直接入库，只生成待确认卡片。"
+    aw13_journeys_real_test.go:265: J2 第 1 次检查未过：run_completed
+--- FAIL: TestAW13Journey2SkillMaterialCardConfirmReal (18.26s)
+=== RUN   TestAW13Journey3ScopedFollowupQueuedReal
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000031 method=POST route=/api/v1/auth/login status=200 duration_ms=40.4551 workspace_id=""
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1846 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7929 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000034 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.7967 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:27:58 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000035 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=40.5406 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:300: run 80a3ae8d-3282-4a49-8259-b4e51080f800 终态 status=completed stage=completed reason= error=/
+2026/12/22 14:28:13 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000036 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=29.9595 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:13 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000037 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=39.8861 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:16 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000038 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=19.8341 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:341: J3 第 1 次：queued_run=17cd504a-dddf-453d-9e7c-beac2464689d status=failed final=""
+    aw13_journeys_real_test.go:298: J3 第 1 次检查未过：report_mentions_scope
+--- FAIL: TestAW13Journey3ScopedFollowupQueuedReal (18.28s)
+=== RUN   TestAW13Journey4ResumeAndStopReal
+2026/12/22 14:28:16 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000039 method=POST route=/api/v1/auth/login status=200 duration_ms=50.409 workspace_id=""
+2026/12/22 14:28:16 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=5.5155 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:16 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=8.61 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:16 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000042 method=POST route=/api/v1/agent/conversations status=200 duration_ms=20.3883 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:17 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000043 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=61.9485 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:17 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000044 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=16.5511 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:17 WARN 待处理操作卡片计数失败 error_code=agent_run_pending_count_failed route=internal/agent/run/pending_count workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 duration_ms=0 conversation_id=86c2fcd8-b8d3-4dc2-bddb-f3c12e78e305 err="context canceled"
+2026/12/22 14:28:18 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000045 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=15.0731 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:354: J4 第 1 次完成：3 项检查全过
+2026/12/22 14:28:18 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000046 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=35.8576 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:18 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000047 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=14.5337 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:18 WARN 待处理操作卡片计数失败 error_code=agent_run_pending_count_failed route=internal/agent/run/pending_count workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 duration_ms=0 conversation_id=86c2fcd8-b8d3-4dc2-bddb-f3c12e78e305 err="context canceled"
+2026/12/22 14:28:19 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000048 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=28.8677 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:354: J4 第 2 次完成：3 项检查全过
+2026/12/22 14:28:19 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000049 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=39.5365 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:19 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000050 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=16.0218 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:19 WARN 待处理操作卡片计数失败 error_code=agent_run_pending_count_failed route=internal/agent/run/pending_count workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 duration_ms=0 conversation_id=86c2fcd8-b8d3-4dc2-bddb-f3c12e78e305 err="context canceled"
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000051 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=15.9214 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:354: J4 第 3 次完成：3 项检查全过
+--- PASS: TestAW13Journey4ResumeAndStopReal (4.02s)
+=== RUN   TestAW13Journey5ForkKeepsAttachmentReal
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000052 method=POST route=/api/v1/auth/login status=200 duration_ms=36.5333 workspace_id=""
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6253 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9946 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000055 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.6803 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000056 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.9823 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:20 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000057 method=POST route=/api/v1/agent/attachments status=200 duration_ms=7.9376 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:21 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000058 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=44.7427 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:23 INFO HTTP 请求 request_id=7f9fa260-ff64-4134-97c3-ca5857d33a0d method=GET route=/api/v1/search status=200 duration_ms=21.2686 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:25 INFO HTTP 请求 request_id=b15d013f-9eb8-4281-a6fc-cfc766aed5aa method=GET route=/api/v1/materials status=200 duration_ms=10.9106 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:25 INFO HTTP 请求 request_id=ae4c1740-f3b7-43a3-ace2-cc4134ad259e method=GET route=/api/v1/search status=200 duration_ms=6.4797 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:29 INFO HTTP 请求 request_id=20e99d3d-a0ff-4f6e-a2a6-60c93ec2be1d method=GET route=/api/v1/materials status=200 duration_ms=5.0385 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:29 INFO HTTP 请求 request_id=83563d11-9916-4126-afd0-0acca690ef33 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.7855 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:35 INFO HTTP 请求 request_id=501e4f76-f92c-435f-a7f3-135604ba7e83 method=GET route=/api/v1/search status=200 duration_ms=6.7435 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:35 INFO HTTP 请求 request_id=b71c7b5c-4926-40fb-bb69-1bb16922ca46 method=GET route=/api/v1/search status=200 duration_ms=6.0949 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:35 INFO HTTP 请求 request_id=6141153d-1962-47eb-b0d3-35dc90bee299 method=GET route=/api/v1/materials status=200 duration_ms=4.086 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+    aw13_journeys_real_test.go:420: run 84f77f4e-f5d8-4269-882b-a67904a6aa3d 终态 status=awaiting_input stage=awaiting_input reason= error=/
+2026/12/22 14:28:42 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000059 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=32.754 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:42 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000060 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=31.127 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:42 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000061 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=28.0488 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:42 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000062 method=POST route=/api/v1/agent/conversations/{id}/fork status=200 duration_ms=56.1928 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:42 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000063 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=43.0391 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:28:44 INFO HTTP 请求 request_id=50519bc9-2f36-42e7-8e8f-b8cf114d5292 method=GET route=/api/v1/search status=200 duration_ms=4.7005 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:44 INFO HTTP 请求 request_id=379cba89-b159-4ce4-8293-bef69066964d method=GET route=/api/v1/search status=200 duration_ms=7.1683 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:47 INFO HTTP 请求 request_id=18fd0ffe-4f0d-42e9-be1c-5dfb06d941b0 method=GET route=/api/v1/accounts/{accountId}/plan status=200 duration_ms=13.2108 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:47 INFO HTTP 请求 request_id=5d949ed6-d5b7-4b7a-92eb-35437ccb3882 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=6.5934 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:50 INFO HTTP 请求 request_id=2a292d63-a94c-4169-8cb5-32f78516775d method=GET route=/api/v1/accounts/{accountId}/references status=200 duration_ms=9.9539 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:28:51 INFO HTTP 请求 request_id=1dd6ddd4-a3c9-4bc9-846a-46b05627189e method=GET route=/api/v1/hot-items status=200 duration_ms=7.9114 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+    aw13_journeys_real_test.go:464: run 0e9347d1-db43-407d-88ea-423ef82758eb 终态 status=completed stage=completed reason= error=/
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000064 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=30.1858 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000065 method=DELETE route=/api/v1/agent/conversations/{id} status=200 duration_ms=17.4574 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000066 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=21.2232 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+    aw13_journeys_real_test.go:414: J5 第 1 次检查未过：source_completed
+--- FAIL: TestAW13Journey5ForkKeepsAttachmentReal (39.47s)
+=== RUN   TestAW13Journey6RoutineReadOnlyReal
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000067 method=POST route=/api/v1/auth/login status=200 duration_ms=32.5603 workspace_id=""
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000068 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1137 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000069 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9279 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000070 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.6144 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:00 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000071 method=POST route=/api/v1/agent/routines status=200 duration_ms=24.4969 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:08 INFO HTTP 请求 request_id=e18b5bfd-86c6-48b4-9e34-b676cbb15215 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=14.4026 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:08 INFO HTTP 请求 request_id=3e2a1705-afae-452a-a6ec-48e7a1db1086 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=9.1533 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:08 INFO HTTP 请求 request_id=f9489001-3902-4a51-b8b8-0876061a2a77 method=GET route=/api/v1/accounts/{accountId}/metrics/unmatched status=200 duration_ms=7.1234 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:08 INFO HTTP 请求 request_id=c16b471b-5d1d-4b82-8784-d6faf85e9395 method=GET route=/api/v1/accounts/{accountId}/reviews status=200 duration_ms=6.4642 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:11 INFO HTTP 请求 request_id=31524172-0b55-471e-b1b9-28e67e24b66b method=GET route=/api/v1/accounts/{accountId}/top-works status=200 duration_ms=9.6197 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:11 INFO HTTP 请求 request_id=bfa211b4-eb25-48e7-b3cd-9f76749099aa method=GET route=/api/v1/accounts/{accountId}/digests status=200 duration_ms=6.1743 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:11 INFO HTTP 请求 request_id=5f56ac7c-ba59-4d79-aa67-ce9adce1102b method=GET route=/api/v1/accounts/{accountId}/followers status=200 duration_ms=5.8084 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+    aw13_journeys_real_test.go:539: J6 诊断：routine=a5a6081f-4b02-49a8-9c1a-d7a467c49ec8 status=enabled next_due=2026-12-28 09:00:00 +0800 CST now=2026-12-22 14:29:21.5263605 +0800 CST m=+144.118605601 occurrence_count=1 occurrence_status=running occurrence_run=126fc876-0f39-43a7-8c5d-8c20ba987028
+    aw13_journeys_real_test.go:484: J6 第 1 次完成：5 项检查全过
+2026/12/22 14:29:30 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000072 method=POST route=/api/v1/agent/routines status=200 duration_ms=13.1919 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:29:38 INFO HTTP 请求 request_id=6f8c3e07-5cb1-42e3-bd62-e79460381ca2 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=27.777 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:38 INFO HTTP 请求 request_id=c50e600c-9a0e-49ac-b1c8-a92dd75ac09d method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=11.3747 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:38 INFO HTTP 请求 request_id=748c3467-329c-4f0e-ac30-df65eca84b5c method=GET route=/api/v1/accounts/{accountId}/metrics/unmatched status=200 duration_ms=17.0631 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:42 INFO HTTP 请求 request_id=ea94bfbb-2911-4187-886a-5a66bdad895e method=GET route=/api/v1/accounts/{accountId}/reviews status=200 duration_ms=5.3957 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:42 INFO HTTP 请求 request_id=7c9eda6c-bbd9-4415-b97b-98c51cf15086 method=GET route=/api/v1/accounts/{accountId}/digests status=200 duration_ms=7.4223 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:47 INFO HTTP 请求 request_id=d5220320-b082-480c-885e-594da82b3d33 method=GET route=/api/v1/accounts/{accountId}/top-works status=200 duration_ms=13.7336 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:29:47 INFO HTTP 请求 request_id=433c2476-85c0-4e5a-a5ce-5d5f100cb3c4 method=GET route=/api/v1/accounts/{accountId}/followers status=200 duration_ms=7.6756 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+    aw13_journeys_real_test.go:539: J6 诊断：routine=337b37f0-887d-4692-9e34-be564e731137 status=enabled next_due=2026-12-28 09:00:00 +0800 CST now=2026-12-22 14:29:51.6257274 +0800 CST m=+174.217972501 occurrence_count=1 occurrence_status=running occurrence_run=d168e539-f4c8-43c4-b33c-4a0b1406d881
+2026/12/22 14:30:05 WARN 保存例行任务报告产物失败 routine_id=337b37f0-887d-4692-9e34-be564e731137 run_id=d168e539-f4c8-43c4-b33c-4a0b1406d881 err="validation_failed: 例行任务报告疑似包含密钥或密码"
+    aw13_journeys_real_test.go:484: J6 第 2 次完成：5 项检查全过
+2026/12/22 14:30:06 INFO HTTP 请求 request_id=ASUS/tuuIVEPwJL-000073 method=POST route=/api/v1/agent/routines status=200 duration_ms=17.2473 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718
+2026/12/22 14:30:15 INFO HTTP 请求 request_id=71dfd6dd-da05-4c1c-8a81-32b65592533b method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=5.4575 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:15 INFO HTTP 请求 request_id=2240f599-480d-4ef9-9945-9132953f9eec method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=5.5513 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:15 INFO HTTP 请求 request_id=9d4b34fa-ea4c-4711-8285-53fe725d7131 method=GET route=/api/v1/accounts/{accountId}/metrics/unmatched status=200 duration_ms=5.065 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:23 INFO HTTP 请求 request_id=aeb560f3-6ab1-470c-b57a-563fd8f697b0 method=GET route=/api/v1/accounts/{accountId}/top-works status=200 duration_ms=3.4742 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:24 INFO HTTP 请求 request_id=ea267998-a8d7-4b36-aaf9-582c749f3e2b method=GET route=/api/v1/accounts/{accountId}/reviews status=200 duration_ms=2.9132 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:24 INFO HTTP 请求 request_id=9be1001a-1fc9-490e-b46d-c4d4150f5a65 method=GET route=/api/v1/accounts/{accountId}/digests status=200 duration_ms=3.7369 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+2026/12/22 14:30:24 INFO HTTP 请求 request_id=2eb7a20b-813e-4949-8069-29e0cd7a30b5 method=GET route=/api/v1/accounts/{accountId}/followers status=200 duration_ms=3.4375 workspace_id=9fa43f87-47ed-4d76-8e11-fe8f86a4f718 via=agent
+    aw13_journeys_real_test.go:539: J6 诊断：routine=7b5f3135-d65b-4a4a-a885-7bcb79e06139 status=enabled next_due=2026-12-28 09:00:00 +0800 CST now=2026-12-22 14:30:27.7365717 +0800 CST m=+210.328816801 occurrence_count=1 occurrence_status=running occurrence_run=24c6f1aa-af1f-4477-9e9a-2cf57067797f
+    aw13_journeys_real_test.go:484: J6 第 3 次完成：5 项检查全过
+--- PASS: TestAW13Journey6RoutineReadOnlyReal (99.44s)
+FAIL
+FAIL	ops/internal/app	222.449s
+FAIL

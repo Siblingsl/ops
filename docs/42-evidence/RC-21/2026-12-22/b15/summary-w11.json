@@ -1,0 +1,176 @@
+{
+  "gateway": "本机网关 127.0.0.1:3425（非外部官方 API）",
+  "model": "gpt/auto",
+  "generated": "10/10",
+  "total_chars": 14507,
+  "model_steps": {
+    "outline": 9,
+    "drafts": 32,
+    "organize_notes": 1
+  },
+  "ttft_ms": {
+    "n": 33,
+    "min": 1939,
+    "p50": 2794,
+    "p95": 3955,
+    "max": 4639
+  },
+  "stream_ms": {
+    "n": 33,
+    "min": 4740,
+    "p50": 6199,
+    "p95": 7417,
+    "max": 9773
+  },
+  "cases": [
+    {
+      "key": "wc-01",
+      "ok": true,
+      "chars": 2300
+    },
+    {
+      "key": "wc-02",
+      "ok": true,
+      "chars": 2103
+    },
+    {
+      "key": "wc-03",
+      "ok": true,
+      "chars": 2455
+    },
+    {
+      "key": "xhs-02",
+      "ok": true,
+      "chars": 516
+    },
+    {
+      "key": "xhs-03",
+      "ok": true,
+      "chars": 491
+    },
+    {
+      "key": "xhs-04",
+      "ok": true,
+      "chars": 510
+    },
+    {
+      "key": "wc-04",
+      "ok": true,
+      "chars": 2625
+    },
+    {
+      "key": "wc-05",
+      "ok": true,
+      "chars": 2358
+    },
+    {
+      "key": "xhs-05",
+      "ok": true,
+      "chars": 548
+    },
+    {
+      "key": "xhs-06",
+      "ok": true,
+      "chars": 601
+    }
+  ],
+  "rule_eval": {
+    "baseline_pass_count": 6,
+    "rule_pass_count": 0,
+    "skeleton_count": 2,
+    "median_rule_total": 17,
+    "threshold": "≥8/10 ≤20% 且 0 骨架；规则代理非官方达标依据"
+  },
+  "per_case": [
+    {
+      "key": "wc-01",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 17,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-02",
+      "baseline_total": 23,
+      "baseline_pass": true,
+      "rule_total": 17,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 17,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-04",
+      "baseline_total": 14,
+      "baseline_pass": false,
+      "rule_total": 16,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "wc-05",
+      "baseline_total": 17,
+      "baseline_pass": false,
+      "rule_total": 22,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-02",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 16,
+      "rule_pass": false,
+      "skeleton": true,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-03",
+      "baseline_total": 22,
+      "baseline_pass": true,
+      "rule_total": 16,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-04",
+      "baseline_total": 20,
+      "baseline_pass": true,
+      "rule_total": 18,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-05",
+      "baseline_total": 15,
+      "baseline_pass": false,
+      "rule_total": 22,
+      "rule_pass": false,
+      "skeleton": false,
+      "source": "generated"
+    },
+    {
+      "key": "xhs-06",
+      "baseline_total": 13,
+      "baseline_pass": false,
+      "rule_total": 22,
+      "rule_pass": false,
+      "skeleton": true,
+      "source": "generated"
+    }
+  ]
+}

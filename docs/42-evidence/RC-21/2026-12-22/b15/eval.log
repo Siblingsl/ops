@@ -1,0 +1,11 @@
+wc-01: total=17 pass=false skeleton=false
+wc-02: total=17 pass=false skeleton=false
+wc-03: total=17 pass=false skeleton=false
+xhs-02: total=16 pass=false skeleton=true
+xhs-03: total=16 pass=false skeleton=false
+xhs-04: total=18 pass=false skeleton=false
+wc-04: total=16 pass=false skeleton=false
+wc-05: total=22 pass=false skeleton=false
+xhs-05: total=22 pass=false skeleton=false
+xhs-06: total=22 pass=false skeleton=true
+summary: baseline=6/10 rule=0/10 skeleton=2 median_rule=17

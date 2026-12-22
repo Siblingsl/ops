@@ -1,0 +1,48 @@
+{
+  "key": "xhs-06",
+  "evaluated_at": "2026-12-22T06:26:18.695Z",
+  "model": "本机网关 127.0.0.1:3425 / gpt/auto",
+  "source": "generated",
+  "source_archive": "docs/42-evidence/RC-08/writing-real/xhs-06.md",
+  "checks": {
+    "chars": 539,
+    "sections": 1,
+    "placeholder_hits": 0,
+    "flavor_hits": 0,
+    "flavor_words": [],
+    "uncovered_points": [],
+    "shallow_points": [],
+    "h1_leak": false,
+    "outline_skeleton": true,
+    "skeleton_reasons": [
+      "连续否定短句复读（不展开／不补逻辑／不写一类）"
+    ],
+    "missing_persona_keywords": []
+  },
+  "scores": {
+    "structure": 3,
+    "ai_flavor": 4,
+    "persona": 5,
+    "fact_restraint": 5,
+    "edit_ratio": 5,
+    "total": 22
+  },
+  "pass": false,
+  "baseline": {
+    "structure": 2,
+    "ai_flavor": 2,
+    "persona": 3,
+    "fact_restraint": 5,
+    "edit_ratio": 1,
+    "total": 13,
+    "edit_ratio_estimate": ">=60%",
+    "pass": false,
+    "placeholder_hits": 0,
+    "outline_skeleton": true,
+    "h1_in_body": true,
+    "uncovered_points": []
+  },
+  "notes": [
+    "人工修改率为规则代理估计，口径见 docs/42-evidence/RC-08/regression/README.md；不替代第三方盲签。"
+  ]
+}

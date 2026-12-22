@@ -1,0 +1,6 @@
+[verify-package] 打包产物目录：F:\code\project\OPS\desktop\out\OPS Desktop-win32-x64
+[verify-package] phonebeam.exe 大小：2931200 字节
+[verify-package] phonebeam.exe SHA-256（随包）：544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2
+[verify-package] phonebeam.exe SHA-256（开发态）：544f6edb2c34818e27b5e32547b8ca0920661bfb52319fbf6dd0b7a8b96fa5d2
+[verify-package] LICENSE 大小：35825 字节
+[verify-package] 全部通过：phonebeam 0.1.2 运行时已随包解包，exe 哈希一致，LICENSE 随包。

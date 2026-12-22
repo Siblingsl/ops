@@ -1,0 +1,84 @@
+{
+  "captured_at": "2026-12-22T14:27:15.3495214+08:00",
+  "note": "G7-09 用量统计真实模型落库核对：隔离 F06 库 ai_call 聚合，含 4000 条种子 mock draft 与真实网关调用；不含提示词/密钥",
+  "gateway": "本机网关 127.0.0.1:3425（非外部官方 API）",
+  "ai_call_by_type_model_status": [
+    {
+      "task_type": "draft",
+      "model": "mock-local",
+      "status": "ok",
+      "calls": 4000,
+      "prompt_tokens": 480000,
+      "completion_tokens": 960000,
+      "avg_latency_ms": 40,
+      "first_at": "2026-12-19T19:20:10.40582+08:00",
+      "last_at": "2026-12-22T13:59:10.40582+08:00"
+    },
+    {
+      "task_type": "agent_chat",
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
+      "status": "ok",
+      "calls": 4,
+      "prompt_tokens": 17998,
+      "completion_tokens": 1305,
+      "avg_latency_ms": 0,
+      "first_at": "2026-12-22T14:08:04.397197+08:00",
+      "last_at": "2026-12-22T14:09:36.945897+08:00"
+    },
+    {
+      "task_type": "outline",
+      "model": "gpt/auto",
+      "status": "ok",
+      "calls": 9,
+      "prompt_tokens": 8685,
+      "completion_tokens": 8537,
+      "avg_latency_ms": 9652,
+      "first_at": "2026-12-22T14:21:02.529326+08:00",
+      "last_at": "2026-12-22T14:25:21.364739+08:00"
+    },
+    {
+      "task_type": "section_draft",
+      "model": "gpt/auto",
+      "status": "ok",
+      "calls": 32,
+      "prompt_tokens": 50550,
+      "completion_tokens": 9248,
+      "avg_latency_ms": 6108,
+      "first_at": "2026-12-22T14:21:08.724806+08:00",
+      "last_at": "2026-12-22T14:25:37.400101+08:00"
+    },
+    {
+      "task_type": "organize_notes",
+      "model": "gpt/auto",
+      "status": "ok",
+      "calls": 1,
+      "prompt_tokens": 853,
+      "completion_tokens": 417,
+      "avg_latency_ms": 7274,
+      "first_at": "2026-12-22T14:25:44.791532+08:00",
+      "last_at": "2026-12-22T14:25:44.791532+08:00"
+    }
+  ],
+  "accounts_for_reference": [
+    {
+      "name": "F06 公众号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    },
+    {
+      "name": "F06 小红书",
+      "platform": "xhs",
+      "content_format": "image_note"
+    },
+    {
+      "name": "B15 公众号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    },
+    {
+      "name": "B15 小红书",
+      "platform": "xhs",
+      "content_format": "image_note"
+    }
+  ]
+}

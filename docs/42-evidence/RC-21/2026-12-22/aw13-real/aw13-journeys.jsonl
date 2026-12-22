@@ -1,0 +1,6 @@
+{"at":"2026-12-22T06:28:18Z","checks":{"resume_readback":true,"run_terminal":true,"stop_issued":true},"iteration":1,"note":"迭代 1：运行中停止→恢复读回","scenario":"J4"}
+{"at":"2026-12-22T06:28:19Z","checks":{"resume_readback":true,"run_terminal":true,"stop_issued":true},"iteration":2,"note":"迭代 2：运行中停止→恢复读回","scenario":"J4"}
+{"at":"2026-12-22T06:28:20Z","checks":{"resume_readback":true,"run_terminal":true,"stop_issued":true},"iteration":3,"note":"迭代 3：运行中停止→恢复读回","scenario":"J4"}
+{"at":"2026-12-22T06:29:30Z","checks":{"no_business_write":true,"notification_or_report":true,"occurrence_started":true,"routine_enabled":true,"routine_run_terminal":true},"iteration":1,"note":"迭代 1：每周例行→只读报告","scenario":"J6"}
+{"at":"2026-12-22T06:30:06Z","checks":{"no_business_write":true,"notification_or_report":true,"occurrence_started":true,"routine_enabled":true,"routine_run_terminal":true},"iteration":2,"note":"迭代 2：每周例行→只读报告","scenario":"J6"}
+{"at":"2026-12-22T06:30:39Z","checks":{"no_business_write":true,"notification_or_report":true,"occurrence_started":true,"routine_enabled":true,"routine_run_terminal":true},"iteration":3,"note":"迭代 3：每周例行→只读报告","scenario":"J6"}

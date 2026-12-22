@@ -1,0 +1,313 @@
+2026/12/22 14:10:46 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/22 14:10:46 INFO 已添加本地模拟模型（仅开发模式） workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:46 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=111.4757 workspace_id=""
+2026/12/22 14:10:46 INFO 已添加本地模拟模型（仅开发模式） workspace_id=babb9b30-6706-4f56-9c41-4bbc36e73ca8
+2026/12/22 14:10:46 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/22 14:10:46 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.6479 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance
+2026/12/22 14:10:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000003 method=POST route=/api/v1/model-providers status=200 duration_ms=10.9625 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000004 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=10120.2543 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000005 method=GET route=/api/v1/model-providers status=200 duration_ms=11.9256 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000006 method=PUT route=/api/v1/model-routes status=200 duration_ms=27.1051 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_1/task
+=== RUN   TestSkillRealModelAcceptance/scene_1/task/repeat_1
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000007 method=POST route=/api/v1/accounts status=200 duration_ms=31.7812 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000008 method=POST route=/api/v1/accounts status=200 duration_ms=9.6356 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000009 method=POST route=/api/v1/auth/reauth status=200 duration_ms=42.2658 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000010 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=20.1064 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000011 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=25.9812 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=5.5354 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000013 method=POST route=/api/v1/skills status=200 duration_ms=29.1647 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:10:58 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=1080.6644 prefetch_ms=1063.645 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_1/task/repeat_2
+2026/12/22 14:11:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=10.4286 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000015 method=POST route=/api/v1/skills status=200 duration_ms=27.2965 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:02 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=19.0915 prefetch_ms=9.8354 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_1/task/repeat_3
+2026/12/22 14:11:05 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=7.475 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:05 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000017 method=POST route=/api/v1/skills status=200 duration_ms=19.4108 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:05 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=8.6808 prefetch_ms=7.1254 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_1/agent
+=== RUN   TestSkillRealModelAcceptance/scene_1/agent/repeat_1
+2026/12/22 14:11:09 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=5.7626 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:09 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000019 method=POST route=/api/v1/skills status=200 duration_ms=10.7945 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:09 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000020 method=POST route=/api/v1/agent/conversations status=200 duration_ms=29.556 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:16 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000021 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=6679.7606 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:16 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2372 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_1/agent/repeat_2
+2026/12/22 14:11:16 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6908 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:16 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000024 method=POST route=/api/v1/skills status=200 duration_ms=10.4938 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:16 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000025 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.4383 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:24 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000026 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=8343.6499 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:24 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5687 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_1/agent/repeat_3
+2026/12/22 14:11:24 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2578 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:24 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000029 method=POST route=/api/v1/skills status=200 duration_ms=9.1773 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:24 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000030 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.2813 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:33 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000031 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=9132.9159 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0518 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_2/task
+=== RUN   TestSkillRealModelAcceptance/scene_2/task/repeat_1
+2026/12/22 14:11:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1895 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000034 method=POST route=/api/v1/skills status=200 duration_ms=10.1308 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000035 method=POST route=/api/v1/skills status=200 duration_ms=8.5926 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:34 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=8.778 prefetch_ms=3.1309 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_2/task/repeat_2
+2026/12/22 14:11:37 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2659 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:37 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000037 method=POST route=/api/v1/skills status=200 duration_ms=11.1849 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:37 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000038 method=POST route=/api/v1/skills status=200 duration_ms=8.0505 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:37 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=8.9626 prefetch_ms=7.4233 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_2/task/repeat_3
+2026/12/22 14:11:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=5.9595 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000040 method=POST route=/api/v1/skills status=200 duration_ms=9.5295 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000041 method=POST route=/api/v1/skills status=200 duration_ms=8.7543 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:40 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=13.5064 prefetch_ms=6.5075 cache_hit=false cache_hits=0 cache_misses=6 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_2/agent
+=== RUN   TestSkillRealModelAcceptance/scene_2/agent/repeat_1
+2026/12/22 14:11:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=10.3567 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000043 method=POST route=/api/v1/skills status=200 duration_ms=22.0836 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000044 method=POST route=/api/v1/skills status=200 duration_ms=10.3188 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000045 method=POST route=/api/v1/skills status=200 duration_ms=12.7086 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000046 method=POST route=/api/v1/agent/conversations status=200 duration_ms=31.3314 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000047 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=4276.3904 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=10.7321 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_2/agent/repeat_2
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8914 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000050 method=POST route=/api/v1/skills status=200 duration_ms=14.6609 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000051 method=POST route=/api/v1/skills status=200 duration_ms=10.1148 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000052 method=POST route=/api/v1/skills status=200 duration_ms=9.6882 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000053 method=POST route=/api/v1/agent/conversations status=200 duration_ms=18.6732 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000054 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=4337.8881 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2512 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_2/agent/repeat_3
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000056 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2028 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000057 method=POST route=/api/v1/skills status=200 duration_ms=11.0736 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000058 method=POST route=/api/v1/skills status=200 duration_ms=12.5419 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000059 method=POST route=/api/v1/skills status=200 duration_ms=10.5721 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000060 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.0569 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000061 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=5168.0086 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000062 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0495 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/task
+=== RUN   TestSkillRealModelAcceptance/scene_3/task/repeat_1
+2026/12/22 14:11:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000063 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8771 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000064 method=POST route=/api/v1/skills status=200 duration_ms=11.8184 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0072 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000066 method=POST route=/api/v1/skills status=200 duration_ms=8.0479 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:11:57 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=11.365 prefetch_ms=6.6348 cache_hit=false cache_hits=0 cache_misses=7 cache_size=1 bare=false
+2026/12/22 14:12:01 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000067 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=5.0067 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/task/repeat_2
+2026/12/22 14:12:01 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000068 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7475 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:01 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000069 method=POST route=/api/v1/skills status=200 duration_ms=10.1403 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:01 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000070 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3418 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:01 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000071 method=POST route=/api/v1/skills status=200 duration_ms=7.9428 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:01 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=6.4145 prefetch_ms=5.1737 cache_hit=false cache_hits=0 cache_misses=8 cache_size=1 bare=false
+2026/12/22 14:12:06 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000072 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=4.6725 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/task/repeat_3
+2026/12/22 14:12:06 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000073 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6035 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:06 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000074 method=POST route=/api/v1/skills status=200 duration_ms=10.1048 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:06 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000075 method=GET route=/api/v1/auth/me status=200 duration_ms=3.212 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:06 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000076 method=POST route=/api/v1/skills status=200 duration_ms=8.039 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:06 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=5.4513 prefetch_ms=3.8286 cache_hit=false cache_hits=0 cache_misses=9 cache_size=1 bare=false
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000077 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=5.4994 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/agent
+=== RUN   TestSkillRealModelAcceptance/scene_3/agent/repeat_1
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000078 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5069 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000079 method=POST route=/api/v1/skills status=200 duration_ms=11.6074 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000080 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3958 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000081 method=POST route=/api/v1/skills status=200 duration_ms=8.571 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000082 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.7575 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000083 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=7733.9196 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000084 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5656 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000085 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.3785 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/agent/repeat_2
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000086 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9525 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000087 method=POST route=/api/v1/skills status=200 duration_ms=8.3608 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000088 method=GET route=/api/v1/auth/me status=200 duration_ms=3.684 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000089 method=POST route=/api/v1/skills status=200 duration_ms=7.7885 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:19 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000090 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.6359 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000091 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=12491.0526 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000092 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1265 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000093 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.4963 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_3/agent/repeat_3
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000094 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5874 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000095 method=POST route=/api/v1/skills status=200 duration_ms=8.7925 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000096 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9734 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000097 method=POST route=/api/v1/skills status=200 duration_ms=8.9071 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000098 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.1564 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:40 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000099 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=8679.6301 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000100 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9183 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000101 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=2.5989 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_4/task
+=== RUN   TestSkillRealModelAcceptance/scene_4/task/repeat_1
+2026/12/22 14:12:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000102 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1216 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:40 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000103 method=POST route=/api/v1/skills status=200 duration_ms=7.3729 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:40 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=8.6736 prefetch_ms=5.1095 cache_hit=false cache_hits=0 cache_misses=10 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_4/task/repeat_2
+2026/12/22 14:12:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000104 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4483 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000105 method=POST route=/api/v1/skills status=200 duration_ms=9.3994 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:43 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=5.3483 prefetch_ms=4.1228 cache_hit=false cache_hits=0 cache_misses=11 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_4/task/repeat_3
+2026/12/22 14:12:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000106 method=GET route=/api/v1/auth/me status=200 duration_ms=6.7338 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:47 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000107 method=POST route=/api/v1/skills status=200 duration_ms=10.5027 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:47 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=3.5337 prefetch_ms=1.8472 cache_hit=false cache_hits=0 cache_misses=12 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_4/agent
+=== RUN   TestSkillRealModelAcceptance/scene_4/agent/repeat_1
+2026/12/22 14:12:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000108 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0994 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000109 method=POST route=/api/v1/skills status=200 duration_ms=8.8944 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:12:52 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000110 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8846 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:02 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000111 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=10283.8971 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000112 method=GET route=/api/v1/auth/me status=200 duration_ms=3.278 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_4/agent/repeat_2
+2026/12/22 14:13:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000113 method=GET route=/api/v1/auth/me status=200 duration_ms=2.727 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000114 method=POST route=/api/v1/skills status=200 duration_ms=9.9027 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:02 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000115 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4682 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:12 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000116 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=9742.2365 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:12 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000117 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5146 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_4/agent/repeat_3
+2026/12/22 14:13:12 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000118 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6321 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:12 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000119 method=POST route=/api/v1/skills status=200 duration_ms=6.9 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:12 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000120 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.4358 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:21 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000121 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=9705.9659 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:21 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000122 method=GET route=/api/v1/auth/me status=200 duration_ms=4.086 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_5/task
+=== RUN   TestSkillRealModelAcceptance/scene_5/task/repeat_1
+2026/12/22 14:13:21 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000123 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3549 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:21 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000124 method=POST route=/api/v1/skills status=200 duration_ms=8.4002 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:22 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=5.3162 prefetch_ms=1.8612 cache_hit=false cache_hits=0 cache_misses=13 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_5/task/repeat_2
+2026/12/22 14:13:25 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000125 method=GET route=/api/v1/auth/me status=200 duration_ms=4.7684 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:25 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000126 method=POST route=/api/v1/skills status=200 duration_ms=14.7661 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:25 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=4.2786 prefetch_ms=2.0659 cache_hit=false cache_hits=0 cache_misses=14 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_5/task/repeat_3
+2026/12/22 14:13:29 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000127 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3018 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:29 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000128 method=POST route=/api/v1/skills status=200 duration_ms=9.9662 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:29 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=5.2692 prefetch_ms=2.7241 cache_hit=false cache_hits=0 cache_misses=15 cache_size=1 bare=false
+=== RUN   TestSkillRealModelAcceptance/scene_5/agent
+=== RUN   TestSkillRealModelAcceptance/scene_5/agent/repeat_1
+2026/12/22 14:13:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000129 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2798 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000130 method=POST route=/api/v1/skills status=200 duration_ms=9.0947 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:33 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000131 method=POST route=/api/v1/agent/conversations status=200 duration_ms=21.6127 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:43 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000132 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=10372.215 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000133 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4888 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_5/agent/repeat_2
+2026/12/22 14:13:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000134 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2944 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000135 method=POST route=/api/v1/skills status=200 duration_ms=9.3663 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:43 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000136 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.2019 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:50 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000137 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=6947.18 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:50 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000138 method=GET route=/api/v1/auth/me status=200 duration_ms=7.6297 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_5/agent/repeat_3
+2026/12/22 14:13:50 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000139 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9481 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:50 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000140 method=POST route=/api/v1/skills status=200 duration_ms=10.7963 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:13:50 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000141 method=POST route=/api/v1/agent/conversations status=200 duration_ms=14.4744 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:00 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000142 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=9256.6241 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:00 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000143 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4864 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/task
+=== RUN   TestSkillRealModelAcceptance/scene_6/task/repeat_1
+2026/12/22 14:14:00 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000144 method=GET route=/api/v1/auth/me status=200 duration_ms=2.83 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:00 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000145 method=POST route=/api/v1/skills status=200 duration_ms=7.7067 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:00 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000146 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2246 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:00 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=4.2305 prefetch_ms=2.0679 cache_hit=false cache_hits=0 cache_misses=16 cache_size=1 bare=false
+2026/12/22 14:14:05 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000147 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.2023 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:05 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000148 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6556 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:05 INFO context pack assemble task_type=outline workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=9.0267 prefetch_ms=1.3 cache_hit=false cache_hits=0 cache_misses=17 cache_size=1 bare=false
+2026/12/22 14:14:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000149 method=POST route=/api/v1/prompt-eval/cases status=409 duration_ms=2.6109 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000150 method=POST route=/api/v1/skills status=409 duration_ms=3.2199 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/task/repeat_2
+2026/12/22 14:14:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000151 method=GET route=/api/v1/auth/me status=200 duration_ms=2.162 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000152 method=POST route=/api/v1/skills status=200 duration_ms=9.3486 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:11 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000153 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3907 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:11 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=3.4994 prefetch_ms=1.8679 cache_hit=false cache_hits=0 cache_misses=18 cache_size=1 bare=false
+2026/12/22 14:14:15 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000154 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.7673 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:15 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000155 method=GET route=/api/v1/auth/me status=200 duration_ms=2.645 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:15 INFO context pack assemble task_type=outline workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=4.9063 prefetch_ms=1.5799 cache_hit=false cache_hits=0 cache_misses=19 cache_size=1 bare=false
+2026/12/22 14:14:22 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000156 method=POST route=/api/v1/prompt-eval/cases status=409 duration_ms=1.5979 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:22 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000157 method=POST route=/api/v1/skills status=409 duration_ms=3.8046 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/task/repeat_3
+2026/12/22 14:14:22 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000158 method=GET route=/api/v1/auth/me status=200 duration_ms=4.42 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:22 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000159 method=POST route=/api/v1/skills status=200 duration_ms=8.2448 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:22 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000160 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8171 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:22 INFO context pack assemble task_type=title workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=3.9582 prefetch_ms=2.2529 cache_hit=false cache_hits=0 cache_misses=20 cache_size=1 bare=false
+2026/12/22 14:14:26 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000161 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.9444 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:26 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000162 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0076 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:26 INFO context pack assemble task_type=outline workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9 account_id=6956d444-4acc-4ff4-893f-87f92fa931aa duration_ms=9.0847 prefetch_ms=2.6658 cache_hit=false cache_hits=0 cache_misses=21 cache_size=1 bare=false
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000163 method=POST route=/api/v1/prompt-eval/cases status=409 duration_ms=3.2265 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000164 method=POST route=/api/v1/skills status=409 duration_ms=3.7564 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/agent
+=== RUN   TestSkillRealModelAcceptance/scene_6/agent/repeat_1
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000165 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2318 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000166 method=POST route=/api/v1/skills status=200 duration_ms=10.7249 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000167 method=GET route=/api/v1/auth/me status=200 duration_ms=3.212 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:31 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000168 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.7886 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000169 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=14081.1259 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000170 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0625 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000171 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.7268 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000172 method=POST route=/api/v1/skills status=409 duration_ms=1.6023 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/agent/repeat_2
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000173 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6514 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000174 method=POST route=/api/v1/skills status=200 duration_ms=8.9886 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000175 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2296 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:45 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000176 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.4454 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000177 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=12927.2012 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000178 method=GET route=/api/v1/auth/me status=200 duration_ms=4.9115 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000179 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.1672 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000180 method=POST route=/api/v1/skills status=409 duration_ms=2.6139 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+=== RUN   TestSkillRealModelAcceptance/scene_6/agent/repeat_3
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000181 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1063 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000182 method=POST route=/api/v1/skills status=200 duration_ms=7.5604 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000183 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4516 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:14:58 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000184 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.2378 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:15:18 WARN HTTP 请求 request_id=ASUS/kmDCBgFDs5-000185 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=19594.3291 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:15:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000186 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5683 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:15:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000187 method=GET route=/api/v1/ai-calls/{id}/skill-context status=200 duration_ms=3.4521 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+2026/12/22 14:15:18 INFO HTTP 请求 request_id=ASUS/kmDCBgFDs5-000188 method=POST route=/api/v1/skills status=409 duration_ms=2.4675 workspace_id=5e535555-09b3-496c-a3f5-6079ab03f0f9
+--- PASS: TestSkillRealModelAcceptance (271.74s)
+    --- PASS: TestSkillRealModelAcceptance/scene_1/task (11.92s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/task/repeat_1 (4.38s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/task/repeat_2 (3.70s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/task/repeat_3 (3.84s)
+    --- PASS: TestSkillRealModelAcceptance/scene_1/agent (24.36s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/agent/repeat_1 (6.79s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/agent/repeat_2 (8.39s)
+        --- PASS: TestSkillRealModelAcceptance/scene_1/agent/repeat_3 (9.18s)
+    --- PASS: TestSkillRealModelAcceptance/scene_2/task (9.24s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/task/repeat_1 (3.53s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/task/repeat_2 (2.74s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/task/repeat_3 (2.98s)
+    --- PASS: TestSkillRealModelAcceptance/scene_2/agent (14.10s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/agent/repeat_1 (4.42s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/agent/repeat_2 (4.43s)
+        --- PASS: TestSkillRealModelAcceptance/scene_2/agent/repeat_3 (5.25s)
+    --- PASS: TestSkillRealModelAcceptance/scene_3/task (13.85s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/task/repeat_1 (4.38s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/task/repeat_2 (4.56s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/task/repeat_3 (4.90s)
+    --- PASS: TestSkillRealModelAcceptance/scene_3/agent (29.12s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/agent/repeat_1 (7.82s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/agent/repeat_2 (12.56s)
+        --- PASS: TestSkillRealModelAcceptance/scene_3/agent/repeat_3 (8.74s)
+    --- PASS: TestSkillRealModelAcceptance/scene_4/task (11.84s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/task/repeat_1 (3.22s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/task/repeat_2 (4.45s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/task/repeat_3 (4.17s)
+    --- PASS: TestSkillRealModelAcceptance/scene_4/agent (29.86s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/agent/repeat_1 (10.33s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/agent/repeat_2 (9.79s)
+        --- PASS: TestSkillRealModelAcceptance/scene_4/agent/repeat_3 (9.75s)
+    --- PASS: TestSkillRealModelAcceptance/scene_5/task (11.39s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/task/repeat_1 (3.61s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/task/repeat_2 (3.88s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/task/repeat_3 (3.90s)
+    --- PASS: TestSkillRealModelAcceptance/scene_5/agent (26.77s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/agent/repeat_1 (10.45s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/agent/repeat_2 (7.02s)
+        --- PASS: TestSkillRealModelAcceptance/scene_5/agent/repeat_3 (9.31s)
+    --- PASS: TestSkillRealModelAcceptance/scene_6/task (31.23s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/task/repeat_1 (10.92s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/task/repeat_2 (11.29s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/task/repeat_3 (9.03s)
+    --- PASS: TestSkillRealModelAcceptance/scene_6/agent (46.77s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/agent/repeat_1 (14.14s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/agent/repeat_2 (12.98s)
+        --- PASS: TestSkillRealModelAcceptance/scene_6/agent/repeat_3 (19.65s)
+PASS
+ok  	ops/internal/app	281.098s

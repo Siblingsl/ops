@@ -1,0 +1,39 @@
+2026/12/22 14:16:49 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/22 14:16:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=95.0737 workspace_id=""
+2026/12/22 14:16:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=05869ba4-a6e9-4f2b-bd07-2d41fe5f5579
+2026/12/22 14:16:49 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=9.7549 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+=== RUN   TestCXEF05CommentReplyRealSampling
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000003 method=POST route=/api/v1/auth/reauth status=200 duration_ms=35.7966 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4801 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000005 method=PUT route=/api/v1/model-routes status=200 duration_ms=12.1398 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000006 method=POST route=/api/v1/accounts status=200 duration_ms=15.9843 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000007 method=POST route=/api/v1/accounts status=200 duration_ms=9.8866 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000008 method=POST route=/api/v1/auth/reauth status=200 duration_ms=32.6676 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000009 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.7773 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000010 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.1705 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000011 method=POST route=/api/v1/comments status=201 duration_ms=12.4562 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:49 INFO context pack assemble task_type=cx_comment_reply workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88 account_id=17a8aed5-99fb-4007-87c0-2c4966ec84ac duration_ms=4.7307 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=0 cache_size=0 bare=true
+2026/12/22 14:16:51 WARN HTTP 请求 request_id=ASUS/9y0VThhj40-000012 method=POST route=/api/v1/comment-inbox/{commentId}/reply-suggest status=200 duration_ms=2376.8232 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+    cxef05_real_model_test.go:110: 样本 1：这篇的步骤写得很清楚，但第二步的依据是什么？想引用到自己的笔记里。 → [question] 谢谢关注。第二步的依据原文已注明出处，引用到笔记时建议连同来源一起标注；具体表述以原文和官方发布为准。（map[category_valid:true no_link:true reply_1_80:true]）
+2026/12/22 14:16:51 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000013 method=POST route=/api/v1/comments status=201 duration_ms=7.626 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:51 INFO context pack assemble task_type=cx_comment_reply workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88 account_id=17a8aed5-99fb-4007-87c0-2c4966ec84ac duration_ms=1.0782 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=0 cache_size=0 bare=true
+2026/12/22 14:16:55 WARN HTTP 请求 request_id=ASUS/9y0VThhj40-000014 method=POST route=/api/v1/comment-inbox/{commentId}/reply-suggest status=200 duration_ms=3667.9894 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+    cxef05_real_model_test.go:110: 样本 2：写得太泛了，根本没有可操作的细节，失望。 → [negative] 谢谢直言。想请教是哪一块缺具体步骤：选题、结构还是发布环节？说说你的具体场景，我按场景来回答。（map[category_valid:true no_link:true reply_1_80:true]）
+2026/12/22 14:16:55 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000015 method=POST route=/api/v1/comments status=201 duration_ms=10.2653 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:55 INFO context pack assemble task_type=cx_comment_reply workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88 account_id=17a8aed5-99fb-4007-87c0-2c4966ec84ac duration_ms=1.079 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=0 cache_size=0 bare=true
+2026/12/22 14:16:57 WARN HTTP 请求 request_id=ASUS/9y0VThhj40-000016 method=POST route=/api/v1/comment-inbox/{commentId}/reply-suggest status=200 duration_ms=2328.3866 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+    cxef05_real_model_test.go:110: 样本 3：收藏了！正好最近在研究这个方向，博主还有后续吗？ → [question] 谢谢收藏！这个方向的后续我还在整理，是否更新、什么时候更新，以账号实际发布为准；之前写过的相关篇目可以先翻翻，有具体想了解的点也可以留言告诉我。（map[category_valid:true no_link:true reply_1_80:true]）
+2026/12/22 14:16:57 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000017 method=POST route=/api/v1/comments status=201 duration_ms=9.1638 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:57 INFO context pack assemble task_type=cx_comment_reply workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88 account_id=17a8aed5-99fb-4007-87c0-2c4966ec84ac duration_ms=1.0526 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=0 cache_size=0 bare=true
+2026/12/22 14:16:59 WARN HTTP 请求 request_id=ASUS/9y0VThhj40-000018 method=POST route=/api/v1/comment-inbox/{commentId}/reply-suggest status=200 duration_ms=1883.6571 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+    cxef05_real_model_test.go:110: 样本 4：第 3 段的数据来源是哪里？感觉和官方口径不一致。 → [question] 感谢指出。第3段数据来自文末列出的来源，统计口径以原文标注和官方发布为准；若与官方最新口径有差异，请以官方发布为准。（map[category_valid:true no_link:true reply_1_80:true]）
+2026/12/22 14:16:59 INFO HTTP 请求 request_id=ASUS/9y0VThhj40-000019 method=POST route=/api/v1/comments status=201 duration_ms=9.4474 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+2026/12/22 14:16:59 INFO context pack assemble task_type=cx_comment_reply workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88 account_id=17a8aed5-99fb-4007-87c0-2c4966ec84ac duration_ms=0.5084 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=0 cache_size=0 bare=true
+2026/12/22 14:17:01 WARN HTTP 请求 request_id=ASUS/9y0VThhj40-000020 method=POST route=/api/v1/comment-inbox/{commentId}/reply-suggest status=200 duration_ms=1588.2478 workspace_id=66ac1805-7bab-4c00-bc2f-c37a6d91ea88
+    cxef05_real_model_test.go:110: 样本 5：求个链接，谢谢分享http://example.com/deal → [spam] 这条评论附了外部链接，我不便回应链接请求。文中涉及的信息请以原文和官方发布为准；具体获取方式请在原文中查看。（map[category_valid:true no_link:true reply_1_80:true]）
+    cxef05_real_model_test.go:112: 真实模型抽样完成：pass=5 fail=0（模型 workbuddy-ai/deepseek-v4.1-flash）
+--- PASS: TestCXEF05CommentReplyRealSampling (12.10s)
+PASS
+ok  	ops/internal/app	19.974s

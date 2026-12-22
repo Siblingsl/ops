@@ -1,0 +1,20 @@
+2026/12/22 14:17:28 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/22 14:17:28 INFO 已添加本地模拟模型（仅开发模式） workspace_id=80e703dd-9521-4733-9f76-216766d61337
+2026/12/22 14:17:28 INFO HTTP 请求 request_id=ASUS/ot0M4XXoce-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=76.124 workspace_id=""
+2026/12/22 14:17:28 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7c4e8d0a-ce40-4e62-8506-dbdcebe8f4a7
+2026/12/22 14:17:28 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/22 14:17:28 INFO HTTP 请求 request_id=ASUS/ot0M4XXoce-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=8.2292 workspace_id=80e703dd-9521-4733-9f76-216766d61337
+=== RUN   TestRRealJourneyContract
+=== RUN   TestRRealJourneyContract/配置只从环境变量读取且不回显密钥
+=== RUN   TestRRealJourneyContract/证据不可回查时判定失败
+=== RUN   TestRRealJourneyContract/报告缺字段时判定失败
+=== RUN   TestRRealJourneyContract/运行时注入的供应商写入测试库且密钥加密
+2026/12/22 14:17:28 INFO HTTP 请求 request_id=ASUS/ot0M4XXoce-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4119 workspace_id=80e703dd-9521-4733-9f76-216766d61337
+2026/12/22 14:17:28 INFO HTTP 请求 request_id=ASUS/ot0M4XXoce-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1307 workspace_id=80e703dd-9521-4733-9f76-216766d61337
+--- PASS: TestRRealJourneyContract (0.03s)
+    --- PASS: TestRRealJourneyContract/配置只从环境变量读取且不回显密钥 (0.00s)
+    --- PASS: TestRRealJourneyContract/证据不可回查时判定失败 (0.00s)
+    --- PASS: TestRRealJourneyContract/报告缺字段时判定失败 (0.00s)
+    --- PASS: TestRRealJourneyContract/运行时注入的供应商写入测试库且密钥加密 (0.03s)
+PASS
+ok  	ops/internal/app	7.908s

@@ -1,0 +1,10 @@
+{
+  "built_at": "2026-12-22T14:10:52.5573016+08:00",
+  "command": "cd desktop; $env:OPS_API_BASE=http://localhost:18066; pnpm package",
+  "verify_command": "cd desktop; node scripts/verify-package.cjs",
+  "exe_path": "desktop/out/OPS Desktop-win32-x64/OPS Desktop.exe",
+  "exe_size_bytes": 246588416,
+  "exe_sha256": "dee73a7b7f4c0458a482b4617e198490347e1698f4b20819ee1c90e422437076",
+  "api_base_baked": "http://localhost:18066",
+  "renderer_build_note": "renderer built with OPS_API_BASE=http://localhost:18066 for local isolated API; not production API"
+}
