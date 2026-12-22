@@ -171,8 +171,9 @@ const sharedScenarios = [
   'b16-metric-unit.spec.ts',
   // UINT-W6 接线：D-05 视频形态跨平台派生面板。
   'd05-video-derive.spec.ts',
-  // W9：B-06 多角色共享导出旅程。
+  // W9：B-06 多角色共享导出旅程、D-01 视频资产面板本地旅程。
   'b06-conversation-share.spec.ts',
+  'd01-video-assets.spec.ts',
 ]
 
 // 与 server/internal/app/agent_workbench.go 的 agentWorkbenchFeatureNames（29 项）逐项核对：
