@@ -39,6 +39,10 @@ test('编辑器：加载模板、追加区块、编辑属性并保存，预览�
     route.request().method() === 'GET'
       ? route.fulfill({ status: 200, json: [sampleTemplate] })
       : route.continue())
+  await page.route('**/api/v1/layout-templates/lt-1', (route) =>
+    route.request().method() === 'PUT'
+      ? route.fulfill({ status: 200, json: { ...sampleTemplate, revision: 2 } })
+      : route.continue())
   await page.route('**/api/v1/layout-templates/lt-1/**', (route) =>
     route.fulfill({ status: 200, json: sampleTemplate }))
   await page.route('**/api/v1/layout-templates/import', (route) =>
@@ -64,9 +68,10 @@ test('编辑器：加载模板、追加区块、编辑属性并保存，预览�
   await expect(preview).toBeAttached()
   await expect(preview).toHaveAttribute('sandbox', '')
 
-  // 保存：提交 PUT（已存在模板）。
-  const saved = page.waitForRequest(
-    (request) => request.url().endsWith('/api/v1/layout-templates/lt-1') && request.method() === 'PUT')
+  const savedPromise = page.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/layout-templates/lt-1') && response.request().method() === 'PUT')
   await page.getByRole('button', { name: '保存', exact: true }).click()
-  await saved
+  const saved = await savedPromise
+  expect(saved.status()).toBe(200)
+  await expect(page.getByText('已保存').first()).toBeVisible()
 })
