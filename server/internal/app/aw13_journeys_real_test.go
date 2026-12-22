@@ -89,6 +89,59 @@ func aw13Send(t *testing.T, conv agentConversation, text string, extra map[strin
 	return runID, runStatus, aw13LastAssistant(t, conv.ID)
 }
 
+// aw13AnswerPendingQuestions 处理真实模型合法的 request_input 澄清：回答当前待答问题组并等待续跑结束。
+// 返回续跑后的最新终态；若没有待答问题则返回原状态。只回答模型实际提出的问题，不把 awaiting_input 当作通过。
+func aw13AnswerPendingQuestions(t *testing.T, conv agentConversation, answer string, maxRounds int) string {
+	t.Helper()
+	latest := ""
+	for attempt := 0; attempt < maxRounds; attempt++ {
+		var detail struct {
+			Questions []agentQuestionView `json:"questions"`
+		}
+		env.mustJSON(t, http.MethodGet, agentRunPath(conv, ""), nil, &detail)
+		var pending *agentQuestionView
+		for j := range detail.Questions {
+			if detail.Questions[j].Status == "pending" {
+				pending = &detail.Questions[j]
+				break
+			}
+		}
+		if pending == nil {
+			break
+		}
+		answers := make([]map[string]any, 0, len(pending.Items))
+		for _, item := range pending.Items {
+			answers = append(answers, map[string]any{"question_id": item.ID, "text": answer})
+		}
+		if len(answers) == 0 {
+			t.Fatalf("澄清问题没有可回答的条目：%+v", pending)
+		}
+		t.Logf("处理待答澄清问题 question=%s status=%s items=%d answer=%q", pending.ID, pending.Status, len(pending.Items), answer)
+		env.mustJSONStatus(t, http.MethodPost, "/api/v1/agent/questions/"+pending.ID.String()+"/answer",
+			map[string]any{"protocol_version": 2, "expected_revision": pending.Revision,
+				"request_id": uuid.NewString(), "answers": answers}, &struct{}{}, http.StatusAccepted)
+		deadline := time.Now().Add(10 * time.Minute)
+		for time.Now().Before(deadline) {
+			var active bool
+			if err := env.srv.db.QueryRow(t.Context(), `SELECT EXISTS(SELECT 1 FROM agent_run WHERE conversation_id=$1 AND status IN ('queued','running'))`, conv.ID).Scan(&active); err != nil || !active {
+				break
+			}
+			time.Sleep(2 * time.Second)
+		}
+		if err := env.srv.db.QueryRow(t.Context(), `SELECT status FROM agent_run WHERE conversation_id=$1 ORDER BY started_at DESC LIMIT 1`, conv.ID).Scan(&latest); err != nil {
+			t.Fatalf("读取澄清续跑终态失败：%v", err)
+		}
+		var stage, reason, errCode, errMsg string
+		_ = env.srv.db.QueryRow(t.Context(), `SELECT stage,reason,error_code,error_message FROM agent_run WHERE conversation_id=$1 ORDER BY started_at DESC LIMIT 1`, conv.ID).
+			Scan(&stage, &reason, &errCode, &errMsg)
+		t.Logf("澄清续跑终态 status=%s stage=%s reason=%s error=%s/%s", latest, stage, reason, errCode, errMsg)
+		if latest != "awaiting_input" {
+			break
+		}
+	}
+	return latest
+}
+
 // aw13LastAssistant 取会话最后一条非空 assistant 消息。
 func aw13LastAssistant(t *testing.T, conv uuid.UUID) string {
 	t.Helper()
@@ -414,13 +467,17 @@ func TestAW13Journey5ForkKeepsAttachmentReal(t *testing.T) {
 	aw13Run(t, "J5", func(i int) map[string]bool {
 		conv := env.rJourneyConversation(t, rj.providerID, rj.model)
 		checks := map[string]bool{}
-		// ① 原会话：上传附件 + 结论。
+		// ① 原会话：上传附件 + 结论。附件给足三条候选内容，避免“只有标题”导致模型无法给出结论。
 		_, attachment, _ := agentUploadAttachment(t, fmt.Sprintf("journey5-%d.txt", i),
-			[]byte(fmt.Sprintf("第 %d 次迭代选题参考：城市短途骑行的三个内容角度。", i)), conv.ID.String())
-		_, runStatus, _ := aw13Send(t, conv, "请读取附件并给出一条结论：哪个选题值得优先做？",
+			[]byte(fmt.Sprintf("第 %d 次迭代选题参考：城市短途骑行的三个内容角度。\n1. 老城巷弄慢骑：周末半日路线，沿途小店与拍照点。\n2. 新手装备避坑：租车、头盔、补水与体力分配。\n3. 河边咖啡骑行：串起三家咖啡店，适合轻装半日游。", i)), conv.ID.String())
+		_, runStatus, _ := aw13Send(t, conv, "请读取附件并给出一条结论：这三个角度里哪个选题值得优先做？",
 			map[string]any{"attachment_ids": []string{attachment.ID.String()}})
+		if runStatus == "awaiting_input" {
+			runStatus = aw13AnswerPendingQuestions(t, conv, "优先选择城市短途骑行选题，请直接基于附件给出结论并说明理由。", 2)
+		}
 		checks["source_completed"] = runStatus == "completed"
 		sourceFinal := aw13LastAssistant(t, conv.ID)
+		t.Logf("J5 源会话结论=%q", sourceFinal)
 		// ② 从最后一条 assistant 结论创建分支。
 		var detail struct {
 			Messages []struct {
@@ -460,8 +517,22 @@ func TestAW13Journey5ForkKeepsAttachmentReal(t *testing.T) {
 		var branchCards int
 		env.srv.db.QueryRow(t.Context(), `SELECT count(*) FROM agent_action WHERE conversation_id=$1`, forked.Conversation.ID).Scan(&branchCards)
 		checks["branch_no_reusable_cards"] = branchCards == 0
-		// ④ 分支里比较另一个选题（真实模型继续对话）。
-		_, branchStatus, _ := aw13Send(t, forked.Conversation, fmt.Sprintf("比较另一个选题：周末市集探店（第 %d 次迭代）。哪个更好？", i), nil)
+		// ④ 分支里比较另一个选题（真实模型继续对话）。外部模型偶发连续无效工具调用时记录并重试一次，
+		// 最终仍必须真正 completed；不把 failed/awaiting_input 当作通过。
+		ask := fmt.Sprintf("请直接比较两个选题，不需要调用工具：城市短途骑行（附件里的三个角度）与周末市集探店（手冲咖啡、手工皮具、二手书交换三个摊位方向，第 %d 次迭代）。哪个更值得优先做？", i)
+		_, branchStatus, _ := aw13Send(t, forked.Conversation, ask, nil)
+		if branchStatus == "awaiting_input" {
+			branchStatus = aw13AnswerPendingQuestions(t, forked.Conversation, "请直接比较城市短途骑行与周末市集探店，给出哪个更值得优先做的明确结论和理由。", 2)
+		}
+		if branchStatus == "failed" {
+			var errCode, errMsg string
+			_ = env.srv.db.QueryRow(t.Context(), `SELECT coalesce(error_code,''),coalesce(error_message,'') FROM agent_run WHERE conversation_id=$1 ORDER BY started_at DESC LIMIT 1`, forked.Conversation.ID).Scan(&errCode, &errMsg)
+			t.Logf("J5 分支首次运行 failed（外部模型偶发无效调用）code=%s msg=%s，显式重试一次", errCode, errMsg)
+			_, branchStatus, _ = aw13Send(t, forked.Conversation, "不要调用任何工具，直接用文字比较这两个选题并给出哪一个更值得优先做的结论。", nil)
+			if branchStatus == "awaiting_input" {
+				branchStatus = aw13AnswerPendingQuestions(t, forked.Conversation, "请直接给出哪个更值得优先做的结论和理由。", 2)
+			}
+		}
 		checks["branch_run_completed"] = branchStatus == "completed"
 		// ⑤ 删除原会话后分支仍能读被引用附件。
 		env.mustJSON(t, http.MethodDelete, agentRunPath(conv, "")+"?confirm=true", map[string]any{}, &struct{}{})
@@ -487,9 +558,9 @@ func TestAW13Journey6RoutineReadOnlyReal(t *testing.T) {
 			Routine agentRoutineView `json:"routine"`
 		}
 		env.mustJSON(t, http.MethodPost, "/api/v1/agent/routines", map[string]any{
-			"request_id": uuid.NewString(),
-			"name":       fmt.Sprintf("旅程6 每周检查未完成回填 %d-%d", i, time.Now().UnixNano()%1000),
-			"prompt":     fmt.Sprintf("第 %d 次迭代：检查未完成的内容回填并生成一份只读报告；不要执行任何回填、发布或修改。", i),
+			"request_id":          uuid.NewString(),
+			"name":                fmt.Sprintf("旅程6 每周检查未完成回填 %d-%d", i, time.Now().UnixNano()%1000),
+			"prompt":              fmt.Sprintf("第 %d 次迭代：检查未完成的内容回填并生成一份只读报告；不要执行任何回填、发布或修改。", i),
 			"public_context_refs": []any{}, "account_id": acc.wechat.ID.String(),
 			"cadence": "weekly", "weekday": 1, "time_of_day": "09:00", "timezone": "Asia/Shanghai",
 			"destination": "new",

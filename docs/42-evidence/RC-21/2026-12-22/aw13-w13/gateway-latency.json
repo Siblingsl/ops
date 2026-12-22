@@ -1,0 +1,37 @@
+{
+  "measured_at": "2026-12-22T07:54:14.992Z",
+  "gateway": "http://127.0.0.1:3425/v1",
+  "gateway_note": "本机网关，非外部官方 API",
+  "model": "workbuddy-ai/deepseek-v4.1-flash",
+  "request": "stream=true, max_tokens=32, simple single-line prompt",
+  "samples": [
+    {
+      "status": 200,
+      "first_byte_ms": 1047,
+      "first_sse_chunk_ms": 1047,
+      "total_ms": 1459,
+      "sse_chunks": 2,
+      "bytes": 1414,
+      "content_type": "text/event-stream"
+    },
+    {
+      "status": 200,
+      "first_byte_ms": 1249,
+      "first_sse_chunk_ms": 1249,
+      "total_ms": 1368,
+      "sse_chunks": 2,
+      "bytes": 1414,
+      "content_type": "text/event-stream"
+    },
+    {
+      "status": 200,
+      "first_byte_ms": 793,
+      "first_sse_chunk_ms": 793,
+      "total_ms": 931,
+      "sse_chunks": 2,
+      "bytes": 1414,
+      "content_type": "text/event-stream"
+    }
+  ],
+  "note": "W11 失败发生在 15s 默认首 token 超时；agent 上下文约 1.5–2 万 tokens 时首 token 可达 15s 以上。W13 调用方显式设 OPS_FIRST_TOKEN_TIMEOUT=60s，未改产品默认值。"
+}
