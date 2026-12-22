@@ -25,19 +25,29 @@ async function launchAgent(baseURL: string) {
     args: [`--user-data-dir=${userData}`, resolve(process.cwd(), '../desktop/.build/main.js')],
     env: { ...process.env, OPS_DESKTOP_DEV_URL: baseURL }, timeout: 60_000,
   })
-  const page = await app.firstWindow()
-  page.on('pageerror', (error) => pageErrors.push(error.message))
-  await page.goto(`${baseURL}/register`)
-  await page.getByLabel('用户名', { exact: true }).fill(`ot06-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`)
-  await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
-  await page.getByRole('button', { name: '创建账号', exact: true }).click()
-  await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
-  await page.goto(`${baseURL}/agent`)
-  const privacy = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '智能体隐私说明', exact: true }) })
-  await expect(privacy).toBeVisible()
-  await privacy.getByRole('button', { name: '我知道了', exact: true }).click()
-  await expect(privacy).toBeHidden()
-  return { app, page, userData, pageErrors }
+  try {
+    const page = await app.firstWindow()
+    // 等 Electron 自身首屏导航落稳，再切到 /register，避免与主窗口初始 loadURL 竞争导致 ERR_ABORTED。
+    await page.waitForLoadState('domcontentloaded', { timeout: 60_000 }).catch(() => undefined)
+    page.on('pageerror', (error) => pageErrors.push(error.message))
+    // 冷启动时 Vite 首次编译 + Electron 首屏可能超过默认 30s；这里只等 DOM 可交互，后续用 locator 显式等待。
+    await page.goto(`${baseURL}/register`, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+    await page.getByLabel('用户名', { exact: true }).fill(`ot06-${Date.now()}-${Math.random().toString(16).slice(2, 7)}`)
+    await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
+    await page.getByRole('button', { name: '创建账号', exact: true }).click()
+    await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+    await page.goto(`${baseURL}/agent`, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+    const privacy = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '智能体隐私说明', exact: true }) })
+    // 冷启动懒加载 AI 对话页 chunk 可能需要几十秒，显式等待首屏隐私弹窗渲染。
+    await expect(privacy).toBeVisible({ timeout: 45_000 })
+    await privacy.getByRole('button', { name: '我知道了', exact: true }).click()
+    await expect(privacy).toBeHidden()
+    return { app, page, userData, pageErrors }
+  } catch (error) {
+    // 启动阶段失败时也先收掉 Electron 进程与临时目录，避免 worker teardown 挂住。
+    await closeAgent(app, userData)
+    throw error
+  }
 }
 
 async function closeAgent(app: ElectronApplication, userData: string) {

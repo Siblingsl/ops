@@ -6,7 +6,7 @@ const featuresWithoutWorkbenchUI = 'conversation_organize,context_refs,skill_req
 export default defineConfig({
   testDir: './e2e',
   testMatch: ['agent-ot06-old-ui.spec.ts'],
-  timeout: 90_000,
+  timeout: 180_000,
   expect: { timeout: 15_000 },
   workers: 1,
   retries: 0,
