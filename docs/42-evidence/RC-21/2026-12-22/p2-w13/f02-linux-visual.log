@@ -1,0 +1,719 @@
+[WebServer] 2026/12/22 08:10:14 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+
+
+[WebServer] 2026/12/22 08:11:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000001 method=GET route=/healthz status=200 duration_ms=2.392926 workspace_id=""
+
+Running 16 tests using 1 worker
+
+[1/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:192:1 › N01 离线断网页
+[2/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话
+  1) [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3341 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: n02-sidepanel-400x900.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n02-sidepanel-400x900.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3341 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3341 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:229:3
+
+    attachment #1: n02-sidepanel-400x900 (image/png) ───────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-400x900-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/n02-sidepanel-400x900-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/n02-sidepanel-400x900-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对
+  2) [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对 ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3462 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: n02-sidepanel-unpaired-400x900.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n02-sidepanel-unpaired-400x900.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3462 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3462 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:244:3
+
+    attachment #1: n02-sidepanel-unpaired-400x900 (image/png) ──────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-unpaired-400x900-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/n02-sidepanel-unpaired-400x900-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/n02-sidepanel-unpaired-400x900-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗
+  3) [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      5731 pixels (ratio 0.04 of all image pixels) are different.
+
+      Snapshot: n03-popup-284.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n03-popup-284.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5731 pixels (ratio 0.04 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 5731 pixels (ratio 0.04 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:262:3
+
+    attachment #1: n03-popup-284 (image/png) ───────────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n03-popup-284-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/n03-popup-284-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/n03-popup-284-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码
+  4) [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码 ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      6935 pixels (ratio 0.05 of all image pixels) are different.
+
+      Snapshot: n03-popup-unpaired-284.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n03-popup-unpaired-284.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 6935 pixels (ratio 0.05 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 6935 pixels (ratio 0.05 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:277:3
+
+    attachment #1: n03-popup-unpaired-284 (image/png) ──────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n03-popup-unpaired-284-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/n03-popup-unpaired-284-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/n03-popup-unpaired-284-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断
+  5) [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      12076 pixels (ratio 0.03 of all image pixels) are different.
+
+      Snapshot: n04-diagnostics-860.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n04-diagnostics-860.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 12076 pixels (ratio 0.03 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 12076 pixels (ratio 0.03 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:293:3
+
+    attachment #1: n04-diagnostics-860 (image/png) ─────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n04-diagnostics-860-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/n04-diagnostics-860-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/n04-diagnostics-860-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:296:1 › A01 登录默认态
+
+[WebServer] 2026/12/22 08:12:10 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=3.840953 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:10 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000003 method=GET route=/api/v1/auth/status status=200 duration_ms=26.050427 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:10 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000004 method=GET route=/api/v1/auth/status status=200 duration_ms=18.319212 workspace_id=""
+[8/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:304:1 › A01 注册默认态
+
+[WebServer] 2026/12/22 08:12:11 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000005 method=GET route=/api/v1/auth/me status=401 duration_ms=0.134827 workspace_id=""
+[9/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:312:1 › A01 首次初始化 960
+
+[WebServer] 2026/12/22 08:12:12 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000006 method=GET route=/api/v1/auth/me status=401 duration_ms=0.17503 workspace_id=""
+[10/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:325:1 › G01 账号已停用门禁
+
+[WebServer] 2026/12/22 08:12:13 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000007 method=GET route=/api/v1/auth/me status=401 duration_ms=0.609471 workspace_id=""
+[WebServer] 2026/12/22 08:12:13 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000008 method=GET route=/api/v1/auth/status status=200 duration_ms=11.464843 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:13 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000009 method=GET route=/api/v1/auth/status status=200 duration_ms=8.459892 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:13 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000010 method=POST route=/api/v1/auth/register status=422 duration_ms=112.157748 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000011 method=POST route=/api/v1/auth/login status=200 duration_ms=177.187597 workspace_id=""
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=54.194583 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000014 method=GET route=/api/v1/auth/status status=200 duration_ms=10.986394 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000013 method=GET route=/api/v1/accounts status=200 duration_ms=64.466765 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=47.495081 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:14 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000016 method=GET route=/api/v1/accounts status=200 duration_ms=16.136856 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=30.884103 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000018 method=POST route=/api/v1/accounts/{accountId}/disable status=200 duration_ms=83.970037 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=12.810683 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=16.970595 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000023 method=GET route=/api/v1/me/preferences status=200 duration_ms=16.373772 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000021 method=GET route=/api/v1/notifications status=200 duration_ms=53.262134 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000022 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=140.809759 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:12:15 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000024 method=GET route=/api/v1/notifications/stream status=200 duration_ms=97.831198 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000025 method=GET route=/api/v1/auth/status status=200 duration_ms=11.869769 workspace_id=""
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=12.286632 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000027 method=GET route=/api/v1/accounts status=200 duration_ms=13.912837 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000029 method=GET route=/api/v1/healthz status=200 duration_ms=2.568011 workspace_id=""
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000028 method=GET route=/api/v1/notifications status=200 duration_ms=16.837079 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000030 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=53.210578 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:16 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000031 method=GET route=/api/v1/me/preferences status=200 duration_ms=60.402095 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:12:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000032 method=GET route=/api/v1/notifications/stream status=200 duration_ms=577.806854 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[11/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:337:1 › G01 账号不可用门禁
+
+[WebServer] 2026/12/22 08:12:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000033 method=GET route=/api/v1/auth/me status=401 duration_ms=0.14098 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000035 method=GET route=/api/v1/auth/status status=200 duration_ms=9.683901 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000034 method=POST route=/api/v1/auth/register status=422 duration_ms=65.498121 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:17 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000036 method=GET route=/api/v1/auth/status status=200 duration_ms=8.704622 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000037 method=POST route=/api/v1/auth/login status=200 duration_ms=132.444738 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=32.785778 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000039 method=GET route=/api/v1/accounts status=200 duration_ms=24.720057 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000041 method=GET route=/api/v1/auth/status status=200 duration_ms=9.979673 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=12.686417 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000042 method=GET route=/api/v1/accounts status=200 duration_ms=21.156268 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=21.19312 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000044 method=POST route=/api/v1/accounts status=200 duration_ms=66.823547 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000047 method=GET route=/api/v1/me/preferences status=200 duration_ms=26.440571 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000045 method=GET route=/api/v1/notifications status=200 duration_ms=44.233289 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=40.103619 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:12:18 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000046 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=51.309991 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000049 method=DELETE route=/api/v1/accounts/{accountId} status=200 duration_ms=835.953188 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=8.809313 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=9.438418 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000050 method=GET route=/api/v1/notifications/stream status=200 duration_ms=938.64424 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000053 method=GET route=/api/v1/auth/status status=200 duration_ms=8.450619 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=15.768928 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000055 method=GET route=/api/v1/accounts status=200 duration_ms=14.536341 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000057 method=GET route=/api/v1/healthz status=200 duration_ms=3.481461 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000059 method=GET route=/api/v1/me/preferences status=200 duration_ms=15.703952 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000056 method=GET route=/api/v1/notifications status=200 duration_ms=50.470088 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:19 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000058 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=66.227304 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:12:20 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000060 method=GET route=/api/v1/notifications/stream status=200 duration_ms=569.631687 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[12/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:349:1 › G02 全局异常态
+
+[WebServer] 2026/12/22 08:12:20 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000061 method=GET route=/api/v1/auth/me status=401 duration_ms=0.205765 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:20 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000063 method=GET route=/api/v1/auth/status status=200 duration_ms=11.276508 workspace_id=""
+[WebServer] 2026/12/22 08:12:20 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000062 method=POST route=/api/v1/auth/register status=422 duration_ms=62.57475 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:20 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000064 method=GET route=/api/v1/auth/status status=200 duration_ms=10.166678 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000065 method=POST route=/api/v1/auth/login status=200 duration_ms=63.517179 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000066 method=GET route=/api/v1/auth/me status=200 duration_ms=12.009722 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000067 method=GET route=/api/v1/accounts status=200 duration_ms=12.323639 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000068 method=GET route=/api/v1/auth/status status=200 duration_ms=7.711944 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000069 method=GET route=/api/v1/auth/me status=200 duration_ms=15.86237 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000070 method=GET route=/api/v1/accounts status=200 duration_ms=20.021816 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000072 method=GET route=/api/v1/notifications status=200 duration_ms=15.932382 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000071 method=GET route=/api/v1/ai/status status=200 duration_ms=21.347295 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:12:21 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000073 method=GET route=/api/v1/auth/status status=200 duration_ms=10.549691 workspace_id=""
+[13/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:366:1 › G02 页面异常边界
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000074 method=GET route=/api/v1/auth/me status=401 duration_ms=0.162352 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000076 method=GET route=/api/v1/auth/status status=200 duration_ms=13.509192 workspace_id=""
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000077 method=GET route=/api/v1/auth/status status=200 duration_ms=9.706833 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000075 method=POST route=/api/v1/auth/register status=422 duration_ms=97.512876 workspace_id=""
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000078 method=POST route=/api/v1/auth/login status=200 duration_ms=83.211747 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:23 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000079 method=GET route=/api/v1/auth/me status=200 duration_ms=17.947974 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000080 method=GET route=/api/v1/accounts status=200 duration_ms=16.477911 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000082 method=GET route=/api/v1/auth/status status=200 duration_ms=14.279663 workspace_id=""
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000081 method=GET route=/api/v1/auth/me status=200 duration_ms=20.317898 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000083 method=GET route=/api/v1/accounts status=200 duration_ms=27.991258 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000084 method=GET route=/api/v1/ai/status status=200 duration_ms=35.488287 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:12:24 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000085 method=GET route=/api/v1/notifications status=200 duration_ms=44.913333 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000086 method=GET route=/api/v1/auth/status status=200 duration_ms=12.719217 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000087 method=GET route=/api/v1/auth/me status=200 duration_ms=17.121836 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000088 method=GET route=/api/v1/accounts status=200 duration_ms=17.771078 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:25 WARN 前端页面出错 user_id=8a5ad013-c04f-4d1d-a289-78585685d150 path=/a/:id/works where=page message="TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5287/pages/Works.tsx"
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000089 method=POST route=/api/v1/client-errors status=200 duration_ms=6.681426 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000091 method=GET route=/api/v1/healthz status=200 duration_ms=3.076813 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000090 method=GET route=/api/v1/notifications status=200 duration_ms=23.860493 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000093 method=GET route=/api/v1/me/preferences status=200 duration_ms=26.458885 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:25 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000092 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=49.303192 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:12:26 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000094 method=GET route=/api/v1/notifications/stream status=200 duration_ms=830.08997 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[14/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:381:1 › P02 工作台
+
+[WebServer] 2026/12/22 08:12:26 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000095 method=GET route=/api/v1/auth/me status=401 duration_ms=0.43187 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000097 method=GET route=/api/v1/auth/status status=200 duration_ms=19.738881 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000096 method=POST route=/api/v1/auth/register status=422 duration_ms=77.275367 workspace_id=""
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000098 method=GET route=/api/v1/auth/status status=200 duration_ms=10.056499 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000099 method=POST route=/api/v1/auth/login status=200 duration_ms=116.170398 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000100 method=GET route=/api/v1/auth/me status=200 duration_ms=22.358284 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000101 method=GET route=/api/v1/accounts status=200 duration_ms=42.540495 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000102 method=GET route=/api/v1/auth/me status=200 duration_ms=51.858718 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000103 method=GET route=/api/v1/auth/status status=200 duration_ms=33.472438 workspace_id=""
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000104 method=GET route=/api/v1/accounts status=200 duration_ms=20.441866 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=33.232028 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:27 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000106 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=123.306062 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000107 method=GET route=/api/v1/ai/status status=200 duration_ms=81.596083 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000109 method=GET route=/api/v1/auth/me status=200 duration_ms=76.439193 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000111 method=GET route=/api/v1/me/preferences status=200 duration_ms=64.686592 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000108 method=GET route=/api/v1/notifications status=200 duration_ms=135.906508 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000110 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=191.546633 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000112 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=98.408411 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000113 method=GET route=/api/v1/notifications/stream status=200 duration_ms=229.664112 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:28 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000114 method=GET route=/api/v1/auth/status status=200 duration_ms=12.327459 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000115 method=GET route=/api/v1/auth/me status=200 duration_ms=40.78935 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000116 method=GET route=/api/v1/accounts status=200 duration_ms=23.291595 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000121 method=GET route=/api/v1/healthz status=200 duration_ms=13.100445 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000123 method=GET route=/api/v1/me/preferences status=200 duration_ms=20.930478 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000119 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=58.689901 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000117 method=GET route=/api/v1/notifications status=200 duration_ms=69.269058 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000118 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=116.016584 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000120 method=GET route=/api/v1/accounts/{accountId}/health status=200 duration_ms=156.255165 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000122 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=164.868124 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000126 method=GET route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=26.831164 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000127 method=GET route=/api/v1/accounts/{accountId}/brief status=200 duration_ms=36.910246 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000129 method=GET route=/api/v1/accounts/{accountId}/rhythm status=200 duration_ms=65.815385 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000130 method=GET route=/api/v1/works/{id} status=200 duration_ms=95.684646 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000131 method=GET route=/api/v1/works/{id} status=200 duration_ms=90.027726 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000128 method=GET route=/api/v1/accounts/{accountId}/hot status=200 duration_ms=143.215642 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:12:29 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000125 method=GET route=/api/v1/accounts/{accountId}/next-actions status=200 duration_ms=175.249235 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:12:31 WARN HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000124 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2494.97953 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[15/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:399:1 › P02C 零活跃账号欢迎页
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000132 method=GET route=/api/v1/auth/me status=401 duration_ms=0.168455 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000134 method=GET route=/api/v1/auth/status status=200 duration_ms=20.652502 workspace_id=""
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000135 method=GET route=/api/v1/auth/status status=200 duration_ms=8.196248 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000133 method=POST route=/api/v1/auth/register status=422 duration_ms=99.239166 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000136 method=POST route=/api/v1/auth/login status=200 duration_ms=162.342726 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=17.253768 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:12:32 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000138 method=GET route=/api/v1/accounts status=200 duration_ms=15.789288 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000139 method=GET route=/api/v1/auth/status status=200 duration_ms=26.934476 workspace_id=""
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000140 method=GET route=/api/v1/auth/status status=200 duration_ms=13.943967 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000141 method=GET route=/api/v1/auth/me status=200 duration_ms=32.860732 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000142 method=GET route=/api/v1/accounts status=200 duration_ms=17.253576 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000144 method=GET route=/api/v1/healthz status=200 duration_ms=2.435205 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000146 method=GET route=/api/v1/me/preferences status=200 duration_ms=13.37014 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000143 method=GET route=/api/v1/notifications status=200 duration_ms=34.919981 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:12:33 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000145 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=29.8717 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:12:34 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000147 method=GET route=/api/v1/notifications/stream status=200 duration_ms=732.033631 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[16/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:408:1 › W00 作品流程骨架
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000148 method=GET route=/api/v1/auth/me status=401 duration_ms=0.16806 workspace_id=""
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000149 method=POST route=/api/v1/auth/register status=422 duration_ms=105.145138 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000150 method=GET route=/api/v1/auth/status status=200 duration_ms=15.894376 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000151 method=GET route=/api/v1/auth/status status=200 duration_ms=18.615626 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000152 method=POST route=/api/v1/auth/login status=200 duration_ms=89.435696 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000153 method=GET route=/api/v1/auth/me status=200 duration_ms=26.807266 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000154 method=GET route=/api/v1/accounts status=200 duration_ms=43.251493 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000155 method=GET route=/api/v1/auth/me status=200 duration_ms=47.903191 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000156 method=GET route=/api/v1/auth/status status=200 duration_ms=18.591218 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000157 method=GET route=/api/v1/accounts status=200 duration_ms=27.396121 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:35 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000158 method=GET route=/api/v1/auth/me status=200 duration_ms=46.178215 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000161 method=GET route=/api/v1/healthz status=200 duration_ms=11.074539 workspace_id=""
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000160 method=GET route=/api/v1/notifications status=200 duration_ms=44.535694 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000159 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=136.80544 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000162 method=GET route=/api/v1/me/preferences status=200 duration_ms=54.925739 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000163 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=83.240633 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000164 method=GET route=/api/v1/notifications/stream status=200 duration_ms=148.477982 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000166 method=GET route=/api/v1/auth/me status=200 duration_ms=57.456277 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000165 method=GET route=/api/v1/auth/status status=200 duration_ms=67.001896 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:12:36 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000167 method=GET route=/api/v1/accounts status=200 duration_ms=64.039296 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:37 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000168 method=GET route=/api/v1/notifications status=200 duration_ms=74.667538 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:37 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000169 method=GET route=/api/v1/healthz status=200 duration_ms=10.526123 workspace_id=""
+[WebServer] 2026/12/22 08:12:37 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000170 method=GET route=/api/v1/me/preferences status=200 duration_ms=44.681094 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:37 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000172 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=94.637801 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:39 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000173 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=38.878177 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:39 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000175 method=GET route=/api/v1/stars status=200 duration_ms=57.989555 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:39 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000174 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=67.773527 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:40 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000176 method=GET route=/api/v1/works/{id} status=200 duration_ms=93.217848 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:40 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000177 method=GET route=/api/v1/works/{id} status=200 duration_ms=63.342659 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000178 method=GET route=/api/v1/creation-templates status=200 duration_ms=44.593143 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000180 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=48.259755 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000179 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=117.573468 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000181 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=195.669933 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000183 method=GET route=/api/v1/publish/labels status=200 duration_ms=20.082455 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000184 method=GET route=/api/v1/accounts/{accountId}/custom-theme status=200 duration_ms=47.820584 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000185 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=43.887143 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:41 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000187 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=48.570629 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000186 method=GET route=/api/v1/works/{id} status=200 duration_ms=81.183641 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000182 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=95.006702 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000188 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=45.257921 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000192 method=GET route=/api/v1/publish/labels status=200 duration_ms=16.474281 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000189 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=49.330674 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000195 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=49.010305 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000190 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=101.659924 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000193 method=GET route=/api/v1/works/{id} status=200 duration_ms=79.24534 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000194 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=94.692388 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000196 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=57.514356 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000191 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=165.573332 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000197 method=GET route=/api/v1/works/{id} status=200 duration_ms=99.083051 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000198 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=61.537167 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000200 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=39.430555 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:12:42 INFO HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000199 method=GET route=/api/v1/works/{id} status=200 duration_ms=64.701231 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:12:43 WARN HTTP 请求 request_id=bea620b7e508/pQp4Rfr2Uh-000171 method=GET route=/api/v1/notifications/stream status=200 duration_ms=5348.962193 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+  5 failed
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对 ────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码 ──────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断 ────────────────────────────
+  11 passed (2.7m)

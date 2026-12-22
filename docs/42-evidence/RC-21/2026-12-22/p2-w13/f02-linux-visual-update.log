@@ -1,0 +1,430 @@
+[WebServer] 2026/12/22 08:25:06 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+
+
+
+Running 16 tests using 1 worker
+
+[1/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:192:1 › N01 离线断网页
+[2/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话
+[desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话
+/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-400x900-desktop-renderer-linux.png is re-generated, writing actual.
+
+[3/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对
+[desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对
+/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-unpaired-400x900-desktop-renderer-linux.png is re-generated, writing actual.
+
+[4/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗
+[desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗
+[WebServer] 2026/12/22 08:26:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000001 method=GET route=/healthz status=200 duration_ms=5.003712 workspace_id=""
+[WebServer] 2026/12/22 08:27:11 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=3.873871 workspace_id=""
+[WebServer] 2026/12/22 08:27:11 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000003 method=GET route=/api/v1/auth/status status=200 duration_ms=45.162109 workspace_id=""
+[WebServer] 2026/12/22 08:27:11 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000004 method=GET route=/api/v1/auth/status status=200 duration_ms=27.763719 workspace_id=""
+[WebServer] 2026/12/22 08:27:12 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000005 method=GET route=/api/v1/auth/me status=401 duration_ms=0.799315 workspace_id=""
+[WebServer] 2026/12/22 08:27:13 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000006 method=GET route=/api/v1/auth/me status=401 duration_ms=0.297925 workspace_id=""
+[WebServer] 2026/12/22 08:27:14 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000007 method=GET route=/api/v1/auth/me status=401 duration_ms=0.144382 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000009 method=GET route=/api/v1/auth/status status=200 duration_ms=15.131177 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000010 method=GET route=/api/v1/auth/status status=200 duration_ms=17.71247 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000008 method=POST route=/api/v1/auth/register status=422 duration_ms=151.835625 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000011 method=POST route=/api/v1/auth/login status=200 duration_ms=215.408046 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=50.627196 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000013 method=GET route=/api/v1/accounts status=200 duration_ms=44.79434 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000014 method=GET route=/api/v1/auth/status status=200 duration_ms=26.789325 workspace_id=""
+[WebServer] 2026/12/22 08:27:15 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=54.872138 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:16 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000016 method=GET route=/api/v1/accounts status=200 duration_ms=27.731921 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:16 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=23.182645 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000018 method=POST route=/api/v1/accounts/{accountId}/disable status=200 duration_ms=76.551989 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=24.760496 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=25.594309 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000021 method=GET route=/api/v1/notifications status=200 duration_ms=54.854406 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000023 method=GET route=/api/v1/me/preferences status=200 duration_ms=71.385193 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts-snapshots/n03-popup-284-desktop-renderer-linux.png is re-generated, writing actual.
+
+[5/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码
+[desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码
+/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts-snapshots/n03-popup-unpaired-284-desktop-renderer-linux.png is re-generated, writing actual.
+
+[6/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断
+[desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断
+/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts-snapshots/n04-diagnostics-860-desktop-renderer-linux.png is re-generated, writing actual.
+
+[7/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:296:1 › A01 登录默认态
+
+
+
+[8/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:304:1 › A01 注册默认态
+
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000022 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=95.05114 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:17 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000024 method=GET route=/api/v1/notifications/stream status=200 duration_ms=125.349982 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000025 method=GET route=/api/v1/auth/status status=200 duration_ms=13.954959 workspace_id=""
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=46.054533 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000027 method=GET route=/api/v1/accounts status=200 duration_ms=53.064204 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[9/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:312:1 › A01 首次初始化 960
+
+[10/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:325:1 › G01 账号已停用门禁
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000029 method=GET route=/api/v1/healthz status=200 duration_ms=3.77371 workspace_id=""
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000030 method=GET route=/api/v1/me/preferences status=200 duration_ms=12.780092 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000028 method=GET route=/api/v1/notifications status=200 duration_ms=58.038457 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:18 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000031 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=79.752376 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:19 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000032 method=GET route=/api/v1/notifications/stream status=200 duration_ms=647.17652 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:27:19 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000033 method=GET route=/api/v1/auth/me status=401 duration_ms=0.896685 workspace_id=""
+[WebServer] 2026/12/22 08:27:19 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000034 method=POST route=/api/v1/auth/register status=422 duration_ms=135.158528 workspace_id=""
+[WebServer] 2026/12/22 08:27:19 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000035 method=GET route=/api/v1/auth/status status=200 duration_ms=38.458157 workspace_id=""
+[WebServer] 2026/12/22 08:27:19 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000036 method=GET route=/api/v1/auth/status status=200 duration_ms=23.700104 workspace_id=""
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000037 method=POST route=/api/v1/auth/login status=200 duration_ms=131.977191 workspace_id=""
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=29.114564 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000039 method=GET route=/api/v1/accounts status=200 duration_ms=14.619656 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000040 method=GET route=/api/v1/auth/status status=200 duration_ms=14.290572 workspace_id=""
+
+
+
+
+[11/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:337:1 › G01 账号不可用门禁
+
+
+
+
+
+
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=37.922719 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000042 method=GET route=/api/v1/accounts status=200 duration_ms=21.994638 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=30.125786 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000045 method=GET route=/api/v1/notifications status=200 duration_ms=29.537141 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000046 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=48.961405 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000047 method=GET route=/api/v1/me/preferences status=200 duration_ms=63.976446 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000044 method=POST route=/api/v1/accounts status=200 duration_ms=174.215095 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:20 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=46.896818 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:21 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000050 method=DELETE route=/api/v1/accounts/{accountId} status=200 duration_ms=604.969353 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:27:21 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=14.055195 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:21 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=12.522604 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:21 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000048 method=GET route=/api/v1/notifications/stream status=200 duration_ms=860.848479 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000053 method=GET route=/api/v1/auth/status status=200 duration_ms=20.449802 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=27.805226 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000055 method=GET route=/api/v1/accounts status=200 duration_ms=11.43622 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000057 method=GET route=/api/v1/healthz status=200 duration_ms=6.180514 workspace_id=""
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000056 method=GET route=/api/v1/notifications status=200 duration_ms=24.001571 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000059 method=GET route=/api/v1/me/preferences status=200 duration_ms=17.533602 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000058 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=71.408223 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[12/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:349:1 › G02 全局异常态
+
+[WebServer] 2026/12/22 08:27:22 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000060 method=GET route=/api/v1/notifications/stream status=200 duration_ms=662.509123 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000061 method=GET route=/api/v1/auth/me status=401 duration_ms=0.462133 workspace_id=""
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000062 method=POST route=/api/v1/auth/register status=422 duration_ms=93.752673 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000063 method=GET route=/api/v1/auth/status status=200 duration_ms=25.849377 workspace_id=""
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000064 method=GET route=/api/v1/auth/status status=200 duration_ms=11.362452 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000065 method=POST route=/api/v1/auth/login status=200 duration_ms=85.184631 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000066 method=GET route=/api/v1/auth/me status=200 duration_ms=17.855687 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+
+
+
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000067 method=GET route=/api/v1/accounts status=200 duration_ms=16.545824 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:27:23 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000068 method=GET route=/api/v1/auth/status status=200 duration_ms=11.308171 workspace_id=""
+[WebServer] 2026/12/22 08:27:24 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000069 method=GET route=/api/v1/auth/me status=200 duration_ms=23.269974 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:27:24 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000070 method=GET route=/api/v1/accounts status=200 duration_ms=48.633334 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:27:24 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000071 method=GET route=/api/v1/auth/status status=200 duration_ms=14.73023 workspace_id=""
+[WebServer] 2026/12/22 08:27:27 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000072 method=GET route=/api/v1/auth/me status=401 duration_ms=0.308957 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:27 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000074 method=GET route=/api/v1/auth/status status=200 duration_ms=26.875893 workspace_id=""
+[WebServer] 2026/12/22 08:27:27 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000075 method=GET route=/api/v1/auth/status status=200 duration_ms=18.475302 workspace_id=""
+[WebServer] 2026/12/22 08:27:27 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000073 method=POST route=/api/v1/auth/register status=422 duration_ms=248.333736 workspace_id=""
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000076 method=POST route=/api/v1/auth/login status=200 duration_ms=124.903266 workspace_id=""
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000077 method=GET route=/api/v1/auth/me status=200 duration_ms=25.735156 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[13/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:366:1 › G02 页面异常边界
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000078 method=GET route=/api/v1/accounts status=200 duration_ms=15.87347 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000079 method=GET route=/api/v1/auth/status status=200 duration_ms=14.560405 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000080 method=GET route=/api/v1/auth/me status=200 duration_ms=19.639164 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:27:28 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000081 method=GET route=/api/v1/accounts status=200 duration_ms=29.059824 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000082 method=GET route=/api/v1/auth/status status=200 duration_ms=11.322616 workspace_id=""
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000083 method=GET route=/api/v1/auth/me status=200 duration_ms=19.600757 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000084 method=GET route=/api/v1/accounts status=200 duration_ms=13.923108 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:27:29 WARN 前端页面出错 user_id=8a5ad013-c04f-4d1d-a289-78585685d150 path=/a/:id/works where=page message="TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5287/pages/Works.tsx"
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000085 method=POST route=/api/v1/client-errors status=200 duration_ms=14.559762 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000087 method=GET route=/api/v1/healthz status=200 duration_ms=3.923325 workspace_id=""
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000089 method=GET route=/api/v1/me/preferences status=200 duration_ms=22.204866 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000086 method=GET route=/api/v1/notifications status=200 duration_ms=40.066003 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:27:29 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000088 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=48.257237 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:27:30 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000090 method=GET route=/api/v1/notifications/stream status=200 duration_ms=901.236534 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[14/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:381:1 › P02 工作台
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000091 method=GET route=/api/v1/auth/me status=401 duration_ms=0.520468 workspace_id=""
+
+
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000093 method=GET route=/api/v1/auth/status status=200 duration_ms=17.771213 workspace_id=""
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000094 method=GET route=/api/v1/auth/status status=200 duration_ms=21.085433 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000092 method=POST route=/api/v1/auth/register status=422 duration_ms=104.503785 workspace_id=""
+
+
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000095 method=POST route=/api/v1/auth/login status=200 duration_ms=146.449962 workspace_id=""
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000096 method=GET route=/api/v1/auth/me status=200 duration_ms=16.264529 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000097 method=GET route=/api/v1/accounts status=200 duration_ms=13.446247 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000098 method=GET route=/api/v1/auth/me status=200 duration_ms=19.203659 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000099 method=GET route=/api/v1/auth/status status=200 duration_ms=13.630432 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000100 method=GET route=/api/v1/accounts status=200 duration_ms=15.824038 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000101 method=GET route=/api/v1/auth/me status=200 duration_ms=27.620189 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000102 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=75.992919 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000104 method=GET route=/api/v1/auth/me status=200 duration_ms=42.519261 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000103 method=GET route=/api/v1/ai/status status=200 duration_ms=65.693181 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000105 method=GET route=/api/v1/notifications status=200 duration_ms=90.894023 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000108 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=52.185935 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:31 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000106 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=95.266773 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:27:32 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000107 method=GET route=/api/v1/me/preferences status=200 duration_ms=102.36326 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:27:32 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000109 method=GET route=/api/v1/notifications/stream status=200 duration_ms=307.609487 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:32 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000111 method=GET route=/api/v1/auth/me status=200 duration_ms=14.042274 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:32 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000110 method=GET route=/api/v1/auth/status status=200 duration_ms=14.452183 workspace_id=""
+[WebServer] 2026/12/22 08:27:32 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000112 method=GET route=/api/v1/accounts status=200 duration_ms=27.597312 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000117 method=GET route=/api/v1/healthz status=200 duration_ms=20.719522 workspace_id=""
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000115 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=48.282509 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000119 method=GET route=/api/v1/me/preferences status=200 duration_ms=33.880118 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000113 method=GET route=/api/v1/notifications status=200 duration_ms=78.192648 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000114 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=121.114206 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000118 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=160.49733 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000116 method=GET route=/api/v1/accounts/{accountId}/health status=200 duration_ms=162.594396 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000123 method=GET route=/api/v1/accounts/{accountId}/brief status=200 duration_ms=59.67623 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000122 method=GET route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=69.06871 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000125 method=GET route=/api/v1/accounts/{accountId}/rhythm status=200 duration_ms=88.810972 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000127 method=GET route=/api/v1/works/{id} status=200 duration_ms=79.525831 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000126 method=GET route=/api/v1/works/{id} status=200 duration_ms=92.140749 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000121 method=GET route=/api/v1/accounts/{accountId}/next-actions status=200 duration_ms=171.457797 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:33 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000124 method=GET route=/api/v1/accounts/{accountId}/hot status=200 duration_ms=177.856972 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:27:35 WARN HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000120 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2330.395748 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000128 method=GET route=/api/v1/auth/me status=401 duration_ms=0.471699 workspace_id=""
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000130 method=GET route=/api/v1/auth/status status=200 duration_ms=20.800001 workspace_id=""
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000131 method=GET route=/api/v1/auth/status status=200 duration_ms=13.00222 workspace_id=""
+
+[15/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:399:1 › P02C 零活跃账号欢迎页
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000129 method=POST route=/api/v1/auth/register status=422 duration_ms=132.231921 workspace_id=""
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000132 method=POST route=/api/v1/auth/login status=200 duration_ms=157.170662 workspace_id=""
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000133 method=GET route=/api/v1/auth/me status=200 duration_ms=16.093399 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000134 method=GET route=/api/v1/accounts status=200 duration_ms=12.145099 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:27:36 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000135 method=GET route=/api/v1/auth/status status=200 duration_ms=14.438518 workspace_id=""
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000136 method=GET route=/api/v1/auth/status status=200 duration_ms=9.5799 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=12.85752 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000138 method=GET route=/api/v1/accounts status=200 duration_ms=9.74938 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000140 method=GET route=/api/v1/healthz status=200 duration_ms=4.90071 workspace_id=""
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000139 method=GET route=/api/v1/notifications status=200 duration_ms=33.988875 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000142 method=GET route=/api/v1/me/preferences status=200 duration_ms=32.038876 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+
+[WebServer] 2026/12/22 08:27:37 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000141 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=47.555658 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:27:38 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000143 method=GET route=/api/v1/notifications/stream status=200 duration_ms=716.877942 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[16/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:408:1 › W00 作品流程骨架
+
+[WebServer] 2026/12/22 08:27:38 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000144 method=GET route=/api/v1/auth/me status=401 duration_ms=0.483679 workspace_id=""
+[WebServer] 2026/12/22 08:27:38 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000146 method=GET route=/api/v1/auth/status status=200 duration_ms=18.72307 workspace_id=""
+[WebServer] 2026/12/22 08:27:38 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000147 method=GET route=/api/v1/auth/status status=200 duration_ms=13.449371 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:38 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000145 method=POST route=/api/v1/auth/register status=422 duration_ms=133.91597 workspace_id=""
+
+
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000148 method=POST route=/api/v1/auth/login status=200 duration_ms=110.644163 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000149 method=GET route=/api/v1/auth/me status=200 duration_ms=27.4501 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000150 method=GET route=/api/v1/accounts status=200 duration_ms=22.298917 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000151 method=GET route=/api/v1/auth/me status=200 duration_ms=18.434781 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000152 method=GET route=/api/v1/auth/status status=200 duration_ms=11.794644 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000153 method=GET route=/api/v1/accounts status=200 duration_ms=14.844334 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=27.681118 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000155 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=75.308193 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000157 method=GET route=/api/v1/healthz status=200 duration_ms=12.309193 workspace_id=""
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000156 method=GET route=/api/v1/notifications status=200 duration_ms=44.544963 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000159 method=GET route=/api/v1/me/preferences status=200 duration_ms=35.879962 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000158 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=60.160049 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000160 method=GET route=/api/v1/notifications/stream status=200 duration_ms=36.826397 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000161 method=GET route=/api/v1/auth/status status=200 duration_ms=12.037773 workspace_id=""
+[WebServer] 2026/12/22 08:27:39 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000162 method=GET route=/api/v1/auth/me status=200 duration_ms=18.524523 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000163 method=GET route=/api/v1/accounts status=200 duration_ms=13.365069 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000166 method=GET route=/api/v1/healthz status=200 duration_ms=8.818528 workspace_id=""
+
+
+
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000164 method=GET route=/api/v1/notifications status=200 duration_ms=21.850549 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000167 method=GET route=/api/v1/me/preferences status=200 duration_ms=28.160439 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000165 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=40.076771 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000169 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=18.07183 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000171 method=GET route=/api/v1/stars status=200 duration_ms=26.463442 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:27:40 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000170 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=53.499957 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:41 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000172 method=GET route=/api/v1/works/{id} status=200 duration_ms=40.323617 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000173 method=GET route=/api/v1/works/{id} status=200 duration_ms=25.165686 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000175 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=29.515634 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000174 method=GET route=/api/v1/creation-templates status=200 duration_ms=33.237759 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000179 method=GET route=/api/v1/publish/labels status=200 duration_ms=13.802399 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000176 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=87.198843 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000180 method=GET route=/api/v1/accounts/{accountId}/custom-theme status=200 duration_ms=49.103473 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000181 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=52.169573 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000177 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=109.416737 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000183 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=49.645502 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000184 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=43.623973 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000186 method=GET route=/api/v1/publish/labels status=200 duration_ms=10.936412 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000185 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=34.260641 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000178 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=173.358496 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000182 method=GET route=/api/v1/works/{id} status=200 duration_ms=94.701649 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000189 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=37.160733 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000187 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=63.595638 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000188 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=68.169487 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000191 method=GET route=/api/v1/works/{id} status=200 duration_ms=53.187437 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000192 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=34.835583 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+
+
+
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000193 method=GET route=/api/v1/works/{id} status=200 duration_ms=32.564265 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000190 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=108.288268 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000194 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=22.536669 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000196 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=12.208827 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:27:42 INFO HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000195 method=GET route=/api/v1/works/{id} status=200 duration_ms=28.155469 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+  16 passed (2.7m)
+[WebServer] 2026/12/22 08:27:43 WARN HTTP 请求 request_id=6dc2a68645cb/DcU72GeFck-000168 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2811.304754 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f

@@ -1,0 +1,1312 @@
+
+[WebServer] 2026/12/22 08:14:58 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/22 08:16:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000001 method=GET route=/healthz status=200 duration_ms=3.662352 workspace_id=""
+
+
+Running 16 tests using 1 worker
+
+[1/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:192:1 › N01 离线断网页
+  1) [desktop-renderer] › e2e/visual-baseline.spec.ts:192:1 › N01 离线断网页 ────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      5457 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: n01-offline-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n01-offline-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5457 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 5457 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:210:3
+
+    attachment #1: n01-offline-1440 (image/png) ────────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n01-offline-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/n01-offline-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/n01-offline-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N01-离线断网页-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话
+  2) [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3325 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: n02-sidepanel-400x900.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n02-sidepanel-400x900.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3325 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3325 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:229:3
+
+    attachment #1: n02-sidepanel-400x900 (image/png) ───────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-400x900-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/n02-sidepanel-400x900-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/n02-sidepanel-400x900-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对
+  3) [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对 ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      3446 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: n02-sidepanel-unpaired-400x900.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n02-sidepanel-unpaired-400x900.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 3446 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 3446 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:244:3
+
+    attachment #1: n02-sidepanel-unpaired-400x900 (image/png) ──────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n02-sidepanel-unpaired-400x900-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/n02-sidepanel-unpaired-400x900-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/n02-sidepanel-unpaired-400x900-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N02-扩展侧边对话·未配对-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗
+  4) [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      5723 pixels (ratio 0.04 of all image pixels) are different.
+
+      Snapshot: n03-popup-284.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n03-popup-284.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5723 pixels (ratio 0.04 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 5723 pixels (ratio 0.04 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:262:3
+
+    attachment #1: n03-popup-284 (image/png) ───────────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n03-popup-284-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/n03-popup-284-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/n03-popup-284-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码
+  5) [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码 ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      6935 pixels (ratio 0.05 of all image pixels) are different.
+
+      Snapshot: n03-popup-unpaired-284.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n03-popup-unpaired-284.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 6935 pixels (ratio 0.05 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 6935 pixels (ratio 0.05 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:277:3
+
+    attachment #1: n03-popup-unpaired-284 (image/png) ──────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n03-popup-unpaired-284-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/n03-popup-unpaired-284-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/n03-popup-unpaired-284-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N03-扩展配对弹窗·未配对短码-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断
+  6) [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断 ───────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      12076 pixels (ratio 0.03 of all image pixels) are different.
+
+      Snapshot: n04-diagnostics-860.png
+
+    Call log:
+      - Expect "toHaveScreenshot(n04-diagnostics-860.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 12076 pixels (ratio 0.03 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 12076 pixels (ratio 0.03 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:293:3
+
+    attachment #1: n04-diagnostics-860 (image/png) ─────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/n04-diagnostics-860-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/n04-diagnostics-860-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/n04-diagnostics-860-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-N04-浏览器桥诊断-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:296:1 › A01 登录默认态
+
+[WebServer] 2026/12/22 08:17:33 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=8.623835 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:33 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000003 method=GET route=/api/v1/auth/status status=200 duration_ms=46.357545 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:33 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000004 method=GET route=/api/v1/auth/status status=200 duration_ms=22.562319 workspace_id=""
+  7) [desktop-renderer] › e2e/visual-baseline.spec.ts:296:1 › A01 登录默认态 ────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      11988 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: a01-login-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(a01-login-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 11988 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 11988 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:301:3
+
+    attachment #1: a01-login-1440 (image/png) ──────────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/a01-login-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/a01-login-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/a01-login-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-A01-登录默认态-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[8/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:304:1 › A01 注册默认态
+
+[WebServer] 2026/12/22 08:17:40 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000005 method=GET route=/api/v1/auth/me status=401 duration_ms=0.336934 workspace_id=""
+  8) [desktop-renderer] › e2e/visual-baseline.spec.ts:304:1 › A01 注册默认态 ────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      11182 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: a01-register-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(a01-register-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 11182 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 11182 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:309:3
+
+    attachment #1: a01-register-1440 (image/png) ───────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/a01-register-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/a01-register-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/a01-register-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-A01-注册默认态-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:312:1 › A01 首次初始化 960
+
+[WebServer] 2026/12/22 08:17:46 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000006 method=GET route=/api/v1/auth/me status=401 duration_ms=0.278266 workspace_id=""
+  9) [desktop-renderer] › e2e/visual-baseline.spec.ts:312:1 › A01 首次初始化 960 ────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      5615 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: a01-setup-960.png
+
+    Call log:
+      - Expect "toHaveScreenshot(a01-setup-960.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5615 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 5615 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:322:3
+
+    attachment #1: a01-setup-960 (image/png) ───────────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/a01-setup-960-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/a01-setup-960-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/a01-setup-960-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-A01-首次初始化-960-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:325:1 › G01 账号已停用门禁
+
+[WebServer] 2026/12/22 08:17:53 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000007 method=GET route=/api/v1/auth/me status=401 duration_ms=0.278158 workspace_id=""
+[WebServer] 2026/12/22 08:17:53 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000009 method=GET route=/api/v1/auth/status status=200 duration_ms=27.019547 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:53 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000010 method=GET route=/api/v1/auth/status status=200 duration_ms=26.881858 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:17:53 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000008 method=POST route=/api/v1/auth/register status=422 duration_ms=195.679805 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:54 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000011 method=POST route=/api/v1/auth/login status=200 duration_ms=289.900683 workspace_id=""
+[WebServer] 2026/12/22 08:17:54 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=71.332358 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:17:54 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000014 method=GET route=/api/v1/auth/status status=200 duration_ms=28.252989 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:54 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000013 method=GET route=/api/v1/accounts status=200 duration_ms=137.253249 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:54 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=190.588617 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:17:56 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000016 method=GET route=/api/v1/accounts status=200 duration_ms=28.773487 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:17:56 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=33.228885 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000018 method=POST route=/api/v1/accounts/{accountId}/disable status=200 duration_ms=158.904878 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=24.226327 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=20.276502 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000023 method=GET route=/api/v1/me/preferences status=200 duration_ms=78.242282 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000021 method=GET route=/api/v1/notifications status=200 duration_ms=141.376266 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000022 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=208.157792 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:57 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000024 method=GET route=/api/v1/notifications/stream status=200 duration_ms=249.810079 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000025 method=GET route=/api/v1/auth/status status=200 duration_ms=22.248743 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=25.879368 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000027 method=GET route=/api/v1/accounts status=200 duration_ms=19.915175 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000029 method=GET route=/api/v1/healthz status=200 duration_ms=11.994526 workspace_id=""
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000031 method=GET route=/api/v1/me/preferences status=200 duration_ms=32.426757 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000028 method=GET route=/api/v1/notifications status=200 duration_ms=61.331644 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:17:58 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000030 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=113.241329 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+
+[WebServer] 2026/12/22 08:18:01 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000032 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2296.642305 workspace_id=312cdf3a-e4f1-4dea-a172-05f6e22b4c1f
+  10) [desktop-renderer] › e2e/visual-baseline.spec.ts:325:1 › G01 账号已停用门禁 ─────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      5033 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: g01-disabled-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(g01-disabled-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 5033 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 5033 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:334:3
+
+    attachment #1: g01-disabled-1440 (image/png) ───────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/g01-disabled-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/g01-disabled-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/g01-disabled-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-G01-账号已停用门禁-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:337:1 › G01 账号不可用门禁
+
+[WebServer] 2026/12/22 08:18:05 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000033 method=GET route=/api/v1/auth/me status=401 duration_ms=0.337384 workspace_id=""
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000035 method=GET route=/api/v1/auth/status status=200 duration_ms=15.776826 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000036 method=GET route=/api/v1/auth/status status=200 duration_ms=13.53623 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000034 method=POST route=/api/v1/auth/register status=422 duration_ms=117.459432 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000037 method=POST route=/api/v1/auth/login status=200 duration_ms=97.59807 workspace_id=""
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=16.716055 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000039 method=GET route=/api/v1/accounts status=200 duration_ms=14.712617 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000040 method=GET route=/api/v1/auth/status status=200 duration_ms=11.766547 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=34.299756 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000042 method=GET route=/api/v1/accounts status=200 duration_ms=18.180332 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=29.370976 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000047 method=GET route=/api/v1/me/preferences status=200 duration_ms=32.122611 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000044 method=GET route=/api/v1/notifications status=200 duration_ms=40.085757 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:06 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000046 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=77.082745 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000045 method=POST route=/api/v1/accounts status=200 duration_ms=106.590539 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=18.612828 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000050 method=DELETE route=/api/v1/accounts/{accountId} status=200 duration_ms=517.334666 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=11.770203 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=10.833432 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:07 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000048 method=GET route=/api/v1/notifications/stream status=200 duration_ms=769.117762 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000053 method=GET route=/api/v1/auth/status status=200 duration_ms=9.843422 workspace_id=""
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=28.519576 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000055 method=GET route=/api/v1/accounts status=200 duration_ms=17.712658 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000057 method=GET route=/api/v1/healthz status=200 duration_ms=3.897692 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000059 method=GET route=/api/v1/me/preferences status=200 duration_ms=18.820725 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000056 method=GET route=/api/v1/notifications status=200 duration_ms=37.190821 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+[WebServer] 2026/12/22 08:18:08 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000058 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=40.545551 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+
+
+[WebServer] 2026/12/22 08:18:10 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000060 method=GET route=/api/v1/notifications/stream status=200 duration_ms=1881.655316 workspace_id=afb84543-1e82-4469-9890-e5305c9deeeb
+  11) [desktop-renderer] › e2e/visual-baseline.spec.ts:337:1 › G01 账号不可用门禁 ─────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      7293 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: g01-unavailable-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(g01-unavailable-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 7293 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 7293 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:346:3
+
+    attachment #1: g01-unavailable-1440 (image/png) ────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/g01-unavailable-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/g01-unavailable-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/g01-unavailable-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-G01-账号不可用门禁-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[12/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:349:1 › G02 全局异常态
+
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000061 method=GET route=/api/v1/auth/me status=401 duration_ms=0.195931 workspace_id=""
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000063 method=GET route=/api/v1/auth/status status=200 duration_ms=16.945067 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000064 method=GET route=/api/v1/auth/status status=200 duration_ms=14.87889 workspace_id=""
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000062 method=POST route=/api/v1/auth/register status=422 duration_ms=144.767991 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000065 method=POST route=/api/v1/auth/login status=200 duration_ms=119.653122 workspace_id=""
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000066 method=GET route=/api/v1/auth/me status=200 duration_ms=20.90215 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000067 method=GET route=/api/v1/accounts status=200 duration_ms=16.046792 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:18:14 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000068 method=GET route=/api/v1/auth/status status=200 duration_ms=12.981379 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000069 method=GET route=/api/v1/auth/me status=200 duration_ms=19.039229 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000070 method=GET route=/api/v1/accounts status=200 duration_ms=14.426521 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000071 method=GET route=/api/v1/ai/status status=200 duration_ms=32.717094 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000074 method=GET route=/api/v1/me/preferences status=200 duration_ms=28.831768 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000072 method=GET route=/api/v1/notifications status=200 duration_ms=48.701569 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000073 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=90.588784 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:18:15 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000075 method=GET route=/api/v1/notifications/stream status=200 duration_ms=89.591151 workspace_id=d91f0916-04af-445c-8f53-31b8b2ada539
+
+[WebServer] 2026/12/22 08:18:16 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000076 method=GET route=/api/v1/auth/status status=200 duration_ms=15.186349 workspace_id=""
+
+[13/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:366:1 › G02 页面异常边界
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000077 method=GET route=/api/v1/auth/me status=401 duration_ms=0.13674 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000079 method=GET route=/api/v1/auth/status status=200 duration_ms=11.903949 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000080 method=GET route=/api/v1/auth/status status=200 duration_ms=9.813595 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000078 method=POST route=/api/v1/auth/register status=422 duration_ms=114.471793 workspace_id=""
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000081 method=POST route=/api/v1/auth/login status=200 duration_ms=86.734254 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000082 method=GET route=/api/v1/auth/me status=200 duration_ms=17.812205 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000083 method=GET route=/api/v1/accounts status=200 duration_ms=12.144144 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000085 method=GET route=/api/v1/auth/status status=200 duration_ms=10.418086 workspace_id=""
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000084 method=GET route=/api/v1/auth/me status=200 duration_ms=14.517571 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:18 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000086 method=GET route=/api/v1/accounts status=200 duration_ms=38.595058 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000087 method=GET route=/api/v1/auth/status status=200 duration_ms=12.450247 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000088 method=GET route=/api/v1/auth/me status=200 duration_ms=30.210196 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000089 method=GET route=/api/v1/accounts status=200 duration_ms=14.734921 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:19 WARN 前端页面出错 user_id=8a5ad013-c04f-4d1d-a289-78585685d150 path=/a/:id/works where=page message="TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5287/pages/Works.tsx"
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000090 method=POST route=/api/v1/client-errors status=200 duration_ms=9.899647 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000092 method=GET route=/api/v1/healthz status=200 duration_ms=6.086426 workspace_id=""
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000094 method=GET route=/api/v1/me/preferences status=200 duration_ms=22.472859 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000093 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=44.300101 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+[WebServer] 2026/12/22 08:18:19 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000091 method=GET route=/api/v1/notifications status=200 duration_ms=55.005179 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+[WebServer] 2026/12/22 08:18:22 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000095 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2489.879524 workspace_id=9c93ef35-4278-402a-8ba6-03505a710466
+
+  12) [desktop-renderer] › e2e/visual-baseline.spec.ts:366:1 › G02 页面异常边界 ──────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      7303 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: g02-boundary-main-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(g02-boundary-main-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 7303 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 7303 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:378:3
+
+    attachment #1: g02-boundary-main-1440 (image/png) ──────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/g02-boundary-main-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/g02-boundary-main-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/g02-boundary-main-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-G02-页面异常边界-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:381:1 › P02 工作台
+
+[WebServer] 2026/12/22 08:18:27 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000096 method=GET route=/api/v1/auth/me status=401 duration_ms=0.224935 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:27 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000097 method=POST route=/api/v1/auth/register status=422 duration_ms=109.71878 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:27 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000098 method=GET route=/api/v1/auth/status status=200 duration_ms=32.567884 workspace_id=""
+[WebServer] 2026/12/22 08:18:27 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000099 method=GET route=/api/v1/auth/status status=200 duration_ms=8.525439 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000100 method=POST route=/api/v1/auth/login status=200 duration_ms=129.536943 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000101 method=GET route=/api/v1/auth/me status=200 duration_ms=22.49297 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000102 method=GET route=/api/v1/accounts status=200 duration_ms=16.593589 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000103 method=GET route=/api/v1/auth/status status=200 duration_ms=16.890044 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000104 method=GET route=/api/v1/auth/me status=200 duration_ms=48.612404 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000105 method=GET route=/api/v1/accounts status=200 duration_ms=65.018811 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000106 method=GET route=/api/v1/auth/me status=200 duration_ms=148.674059 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000107 method=GET route=/api/v1/ai/status status=200 duration_ms=155.33568 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000108 method=GET route=/api/v1/notifications status=200 duration_ms=209.887921 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:18:28 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000109 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=195.191865 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:29 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000110 method=GET route=/api/v1/me/preferences status=200 duration_ms=366.683407 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:18:29 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000112 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=369.321629 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:29 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000113 method=GET route=/api/v1/auth/me status=200 duration_ms=58.510429 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:29 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000114 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=48.813756 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:30 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000111 method=GET route=/api/v1/notifications/stream status=200 duration_ms=1613.827066 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:30 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000115 method=GET route=/api/v1/auth/status status=200 duration_ms=14.311311 workspace_id=""
+[WebServer] 2026/12/22 08:18:30 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000116 method=GET route=/api/v1/auth/me status=200 duration_ms=35.459136 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:18:30 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000117 method=GET route=/api/v1/accounts status=200 duration_ms=21.712373 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:30 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000122 method=GET route=/api/v1/healthz status=200 duration_ms=11.024508 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:30 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000124 method=GET route=/api/v1/me/preferences status=200 duration_ms=19.891664 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000118 method=GET route=/api/v1/notifications status=200 duration_ms=82.972219 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000120 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=84.473906 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000123 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=89.149768 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000119 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=102.93455 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000121 method=GET route=/api/v1/accounts/{accountId}/health status=200 duration_ms=176.87413 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000129 method=GET route=/api/v1/accounts/{accountId}/brief status=200 duration_ms=172.676889 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000127 method=GET route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=194.875168 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000130 method=GET route=/api/v1/accounts/{accountId}/rhythm status=200 duration_ms=255.177497 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000132 method=GET route=/api/v1/works/{id} status=200 duration_ms=140.184889 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000131 method=GET route=/api/v1/works/{id} status=200 duration_ms=158.376161 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000126 method=GET route=/api/v1/accounts/{accountId}/next-actions status=200 duration_ms=367.788014 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:31 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000128 method=GET route=/api/v1/accounts/{accountId}/hot status=200 duration_ms=353.238447 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+[WebServer] 2026/12/22 08:18:34 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000125 method=GET route=/api/v1/notifications/stream status=200 duration_ms=3128.9949 workspace_id=f7099c9b-e7ae-49ff-aba4-407dde364f47
+
+  13) [desktop-renderer] › e2e/visual-baseline.spec.ts:381:1 › P02 工作台 ─────────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      52560 pixels (ratio 0.05 of all image pixels) are different.
+
+      Snapshot: p02-dashboard-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(p02-dashboard-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 52560 pixels (ratio 0.05 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 52560 pixels (ratio 0.05 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:392:3
+
+    attachment #1: p02-dashboard-1440 (image/png) ──────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/p02-dashboard-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/p02-dashboard-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/p02-dashboard-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-P02-工作台-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[15/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:399:1 › P02C 零活跃账号欢迎页
+
+[WebServer] 2026/12/22 08:18:38 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000133 method=GET route=/api/v1/auth/me status=401 duration_ms=0.13973 workspace_id=""
+[WebServer] 2026/12/22 08:18:38 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000134 method=POST route=/api/v1/auth/register status=422 duration_ms=71.402698 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:38 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000135 method=GET route=/api/v1/auth/status status=200 duration_ms=13.354532 workspace_id=""
+[WebServer] 2026/12/22 08:18:38 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000136 method=GET route=/api/v1/auth/status status=200 duration_ms=9.575512 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000137 method=POST route=/api/v1/auth/login status=200 duration_ms=125.178844 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000138 method=GET route=/api/v1/auth/me status=200 duration_ms=14.85792 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000139 method=GET route=/api/v1/accounts status=200 duration_ms=12.479396 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000140 method=GET route=/api/v1/auth/status status=200 duration_ms=13.877627 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000141 method=GET route=/api/v1/auth/status status=200 duration_ms=22.57087 workspace_id=""
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000142 method=GET route=/api/v1/auth/me status=200 duration_ms=26.966577 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000143 method=GET route=/api/v1/accounts status=200 duration_ms=17.059391 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000145 method=GET route=/api/v1/healthz status=200 duration_ms=7.827122 workspace_id=""
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000147 method=GET route=/api/v1/me/preferences status=200 duration_ms=15.28168 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000144 method=GET route=/api/v1/notifications status=200 duration_ms=36.00608 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+[WebServer] 2026/12/22 08:18:39 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000146 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=48.011221 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+
+
+[WebServer] 2026/12/22 08:18:42 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000148 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2197.536667 workspace_id=3b73c426-7fa1-429f-b495-51bf420d7636
+  14) [desktop-renderer] › e2e/visual-baseline.spec.ts:399:1 › P02C 零活跃账号欢迎页 ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      19173 pixels (ratio 0.02 of all image pixels) are different.
+
+      Snapshot: p02c-cold-start-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(p02c-cold-start-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 19173 pixels (ratio 0.02 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 19173 pixels (ratio 0.02 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:405:3
+
+    attachment #1: p02c-cold-start-1440 (image/png) ────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/p02c-cold-start-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/p02c-cold-start-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/p02c-cold-start-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-P02C-零活跃账号欢迎页-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[16/16] [desktop-renderer] › e2e/visual-baseline.spec.ts:408:1 › W00 作品流程骨架
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000149 method=GET route=/api/v1/auth/me status=401 duration_ms=0.121233 workspace_id=""
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000150 method=GET route=/api/v1/auth/status status=200 duration_ms=13.611664 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000152 method=GET route=/api/v1/auth/status status=200 duration_ms=17.613479 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000151 method=POST route=/api/v1/auth/register status=422 duration_ms=70.961292 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000153 method=POST route=/api/v1/auth/login status=200 duration_ms=79.529091 workspace_id=""
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=17.935757 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000155 method=GET route=/api/v1/accounts status=200 duration_ms=17.068292 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000156 method=GET route=/api/v1/auth/status status=200 duration_ms=10.412953 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000157 method=GET route=/api/v1/auth/me status=200 duration_ms=17.844952 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000158 method=GET route=/api/v1/accounts status=200 duration_ms=14.366913 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:47 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000159 method=GET route=/api/v1/auth/me status=200 duration_ms=14.941832 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000160 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=58.985937 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000162 method=GET route=/api/v1/healthz status=200 duration_ms=19.566185 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000161 method=GET route=/api/v1/notifications status=200 duration_ms=51.315172 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000164 method=GET route=/api/v1/me/preferences status=200 duration_ms=28.601312 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000163 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=101.913816 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000165 method=GET route=/api/v1/notifications/stream status=200 duration_ms=84.137317 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000167 method=GET route=/api/v1/auth/me status=200 duration_ms=14.719359 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000166 method=GET route=/api/v1/auth/status status=200 duration_ms=19.268769 workspace_id=""
+
+[WebServer] 2026/12/22 08:18:48 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000168 method=GET route=/api/v1/accounts status=200 duration_ms=17.810029 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000170 method=GET route=/api/v1/healthz status=200 duration_ms=3.918081 workspace_id=""
+
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000169 method=GET route=/api/v1/notifications status=200 duration_ms=36.298009 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000172 method=GET route=/api/v1/me/preferences status=200 duration_ms=10.94156 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000171 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=30.068754 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000174 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=31.150422 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000176 method=GET route=/api/v1/stars status=200 duration_ms=30.980952 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000175 method=GET route=/api/v1/accounts/{accountId}/works status=200 duration_ms=72.351173 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:49 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000177 method=GET route=/api/v1/works/{id} status=200 duration_ms=59.389621 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:50 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000178 method=GET route=/api/v1/works/{id} status=200 duration_ms=32.164067 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:50 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000179 method=GET route=/api/v1/creation-templates status=200 duration_ms=24.048125 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:50 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000181 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=34.577236 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000182 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=131.887695 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000180 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=135.079913 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000184 method=GET route=/api/v1/publish/labels status=200 duration_ms=39.528609 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000185 method=GET route=/api/v1/accounts/{accountId}/custom-theme status=200 duration_ms=79.819091 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000186 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=94.949356 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000188 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=114.271495 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000183 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=171.717746 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000189 method=POST route=/api/v1/works/{id}/presence status=200 duration_ms=95.544228 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000190 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=94.155649 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000193 method=GET route=/api/v1/publish/labels status=200 duration_ms=24.800639 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000187 method=GET route=/api/v1/works/{id} status=200 duration_ms=233.309689 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000195 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=60.326326 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000191 method=GET route=/api/v1/works/{id}/publish-tasks status=200 duration_ms=141.152718 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000192 method=GET route=/api/v1/works/{id}/publish-manifests status=200 duration_ms=160.814343 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000194 method=GET route=/api/v1/publish/capabilities status=200 duration_ms=117.470646 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000197 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=94.427535 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000196 method=GET route=/api/v1/works/{id} status=200 duration_ms=169.643022 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000198 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=126.604129 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000199 method=GET route=/api/v1/works/{id} status=200 duration_ms=104.758011 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000200 method=GET route=/api/v1/accounts/{accountId}/publish-health status=200 duration_ms=31.260467 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+
+[WebServer] 2026/12/22 08:18:51 INFO HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000201 method=GET route=/api/v1/works/{id} status=200 duration_ms=112.074176 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+
+[WebServer] 2026/12/22 08:18:54 WARN HTTP 请求 request_id=d6bcafe734ea/YIRBOotcq4-000173 method=GET route=/api/v1/notifications/stream status=200 duration_ms=4973.924529 workspace_id=b4d560cd-4b0e-44ff-aca1-4af046b6345f
+  15) [desktop-renderer] › e2e/visual-baseline.spec.ts:408:1 › W00 作品流程骨架 ──────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      25542 pixels (ratio 0.02 of all image pixels) are different.
+
+      Snapshot: w00-overview-1440.png
+
+    Call log:
+      - Expect "toHaveScreenshot(w00-overview-1440.png)" with timeout 15000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 25542 pixels (ratio 0.02 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 25542 pixels (ratio 0.02 of all image pixels) are different.
+
+
+      94 |   await normalizeVolatile(page)
+      95 |   await settle(page)
+    > 96 |   await expect(page).toHaveScreenshot(name, {
+         |                      ^
+      97 |     animations: 'disabled',
+      98 |     caret: 'hide',
+      99 |     maxDiffPixelRatio: 0.002,
+        at expectShot (/mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:96:22)
+        at /mnt/host/f/code/project/OPS/renderer/e2e/visual-baseline.spec.ts:445:3
+
+    attachment #1: w00-overview-1440 (image/png) ───────────────────────────────────────────────────
+    Expected: e2e/visual-baseline.spec.ts-snapshots/w00-overview-1440-desktop-renderer-linux.png
+    Received: ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/w00-overview-1440-actual.png
+    Diff:     ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/w00-overview-1440-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/error-context.md
+
+    Error Context: ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../.playwright-results/desktop-renderer/visual-baseline-W00-作品流程骨架-desktop-renderer/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  15 failed
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:192:1 › N01 离线断网页 ─────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:213:1 › N02 扩展侧边对话 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:232:1 › N02 扩展侧边对话·未配对 ────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:247:1 › N03 扩展配对弹窗 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:265:1 › N03 扩展配对弹窗·未配对短码 ──────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:280:1 › N04 浏览器桥诊断 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:296:1 › A01 登录默认态 ─────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:304:1 › A01 注册默认态 ─────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:312:1 › A01 首次初始化 960 ─────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:325:1 › G01 账号已停用门禁 ───────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:337:1 › G01 账号不可用门禁 ───────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:366:1 › G02 页面异常边界 ────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:381:1 › P02 工作台 ───────────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:399:1 › P02C 零活跃账号欢迎页 ─────────────────────────
+    [desktop-renderer] › e2e/visual-baseline.spec.ts:408:1 › W00 作品流程骨架 ────────────────────────────
+  1 passed (4.2m)
