@@ -1,0 +1,4 @@
+
+> ops-desktop@0.1.0 typecheck F:\code\project\OPS\desktop
+> tsc --noEmit --project tsconfig.json
+
