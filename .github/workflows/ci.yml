@@ -152,6 +152,12 @@ jobs:
         working-directory: renderer
         run: pnpm install --frozen-lockfile
       - run: pnpm install --frozen-lockfile
+      # pnpm 10 默认不执行 electron 的 postinstall；node --test 并行加载 electron 模块时
+      # 多个子进程会同时触发 electron 自动下载解压到同一 dist 目录并发生 OS error 183 竞态
+      # （W20 CI desktop job 158497237957 实测）。在测试前串行安装一次，后续 require 直接命中
+      # path.txt/dist，不再触发并发下载。
+      - name: Ensure Electron binary installed
+        run: pnpm exec install-electron
       - name: Desktop renderer typecheck
         run: pnpm --dir ../renderer run typecheck
       - name: Desktop unit tests

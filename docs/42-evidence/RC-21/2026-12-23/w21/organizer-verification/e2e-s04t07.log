@@ -1,0 +1,43 @@
+
+> ops-desktop@0.1.0 test:e2e:renderer F:\code\project\OPS\desktop
+> pnpm --dir ../renderer exec playwright test "s04t07-admin-user-patch-guard.spec.ts"
+
+[WebServer] 2026/12/23 18:54:49 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/23 18:55:14 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000001 method=GET route=/healthz status=200 duration_ms=0.9644 workspace_id=""
+
+Running 1 test using 1 worker
+
+[WebServer] 2026/12/23 18:56:18 INFO 已添加本地模拟模型（仅开发模式） workspace_id=5995a6a0-d0e3-4a55-9b32-5710ab5c5223
+[WebServer] 2026/12/23 18:56:18 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000002 method=POST route=/api/v1/auth/register status=200 duration_ms=132.6583 workspace_id=""
+[WebServer] 2026/12/23 18:56:19 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=34.4739 workspace_id=5995a6a0-d0e3-4a55-9b32-5710ab5c5223
+[WebServer] 2026/12/23 18:56:19 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000004 method=GET route=/api/v1/auth/status status=200 duration_ms=3.0858 workspace_id=""
+[WebServer] 2026/12/23 18:56:19 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000005 method=GET route=/api/v1/auth/status status=200 duration_ms=3.0747 workspace_id=""
+[WebServer] 2026/12/23 18:56:19 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000006 method=GET route=/api/v1/accounts status=200 duration_ms=31.0592 workspace_id=5995a6a0-d0e3-4a55-9b32-5710ab5c5223
+[WebServer] 2026/12/23 18:56:20 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000007 method=POST route=/api/v1/auth/login status=200 duration_ms=86.1071 workspace_id=""
+[WebServer] 2026/12/23 18:56:20 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=6.3394 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000009 method=GET route=/api/v1/accounts status=200 duration_ms=16.0273 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000011 method=GET route=/api/v1/accounts status=200 duration_ms=6.2797 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=15.5067 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000012 method=GET route=/api/v1/auth/status status=200 duration_ms=11.5387 workspace_id=""
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000013 method=GET route=/api/v1/auth/status status=200 duration_ms=4.9876 workspace_id=""
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=8.4675 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:21 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000015 method=GET route=/api/v1/accounts status=200 duration_ms=5.9859 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000018 method=GET route=/api/v1/admin/audit-logs status=200 duration_ms=40.5554 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000016 method=GET route=/api/v1/notifications status=200 duration_ms=53.2081 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000022 method=GET route=/api/v1/admin/platform/breakers status=200 duration_ms=10.0867 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000023 method=GET route=/api/v1/me/preferences status=200 duration_ms=6.0118 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000017 method=GET route=/api/v1/admin/system-settings status=200 duration_ms=78.8326 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000020 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=114.1153 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000021 method=GET route=/api/v1/admin/usage status=200 duration_ms=104.8626 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000019 method=GET route=/api/v1/admin/workspaces status=200 duration_ms=198.7037 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:22 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000025 method=GET route=/api/v1/admin/users status=200 duration_ms=113.2423 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:23 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000026 method=GET route=/api/v1/agent-roles status=200 duration_ms=10.0459 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:24 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000027 method=POST route=/api/v1/auth/reauth status=200 duration_ms=69.9726 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:24 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000028 method=GET route=/api/v1/admin/users status=200 duration_ms=76.5842 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:25 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000029 method=POST route=/api/v1/auth/reauth status=200 duration_ms=37.8591 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:25 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000030 method=PATCH route=/api/v1/admin/users/{id} status=200 duration_ms=33.5138 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:25 INFO HTTP 请求 request_id=ASUS/bWzqUI5azv-000031 method=GET route=/api/v1/admin/users status=200 duration_ms=73.8668 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+[WebServer] 2026/12/23 18:56:26 WARN HTTP 请求 request_id=ASUS/bWzqUI5azv-000024 method=GET route=/api/v1/notifications/stream status=200 duration_ms=4245.2551 workspace_id=67292159-1bda-4999-8b42-1b9c5b33991a
+  ok 1 [desktop-renderer] › e2e\s04t07-admin-user-patch-guard.spec.ts:25:1 › DV2-94 成员禁用需密码确认，409 后刷新重试成功 (8.3s)
+
+  1 passed (1.8m)

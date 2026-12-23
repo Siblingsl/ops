@@ -67,21 +67,51 @@ func TestW20E17InviteRejectsOwnerRole(t *testing.T) {
 	}
 }
 
-// 存量 owner 邀请码（历史 CHECK 遗留）也不得用于加入工作区，避免绕过转让流程。
+// W21：00159 后新写入 owner 邀请在 DB 层即被拒；为继续覆盖服务端 consumeInvite 的存量角色守卫，
+// 测试内临时移除严格 CHECK 播种一条“历史 owner 邀请行”，恢复 NOT VALID CHECK 后再验证加入返回 422。
 func TestW20E17LegacyOwnerInviteRejectsJoin(t *testing.T) {
 	me := env.me(t)
 	ownerID, _ := uuid.Parse(me.UserID)
 	wsID, _ := uuid.Parse(me.Workspace.ID)
 	code := "W20OWNER1"
+
+	// 00159 DB 层必须拒绝新的 owner 邀请写入。
+	if _, err := env.srv.db.Exec(t.Context(),
+		`INSERT INTO workspace_invite (workspace_id, code, role, max_uses, used_count, expires_at, created_by_user_id)
+		 VALUES ($1,$2,'owner',1,0,$3,$4)`,
+		wsID, code, time.Now().Add(24*time.Hour), ownerID); err == nil {
+		_, _ = env.srv.db.Exec(t.Context(), `DELETE FROM workspace_invite WHERE code=$1`, code)
+		t.Fatal("00159 DB CHECK 应拒绝 role=owner 的邀请码写入")
+	}
+
+	// 模拟升级前遗留的 owner 邀请行：临时移除严格 CHECK，播种后立即恢复同样约束。
+	if _, err := env.srv.db.Exec(t.Context(),
+		`ALTER TABLE workspace_invite DROP CONSTRAINT IF EXISTS workspace_invite_role_check`); err != nil {
+		t.Fatalf("drop invite role check for legacy seed: %v", err)
+	}
+	restored := false
+	defer func() {
+		if !restored {
+			_, _ = env.srv.db.Exec(context.Background(),
+				`ALTER TABLE workspace_invite ADD CONSTRAINT workspace_invite_role_check
+				 CHECK (role IN ('editor','viewer')) NOT VALID`)
+		}
+	}()
 	if _, err := env.srv.db.Exec(t.Context(),
 		`INSERT INTO workspace_invite (workspace_id, code, role, max_uses, used_count, expires_at, created_by_user_id)
 		 VALUES ($1,$2,'owner',1,0,$3,$4)`,
 		wsID, code, time.Now().Add(24*time.Hour), ownerID); err != nil {
-		t.Fatal(err)
+		t.Fatalf("seed legacy owner invite: %v", err)
 	}
 	t.Cleanup(func() {
-		_, _ = env.srv.db.Exec(t.Context(), `DELETE FROM workspace_invite WHERE code=$1`, code)
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM workspace_invite WHERE code=$1`, code)
 	})
+	if _, err := env.srv.db.Exec(t.Context(),
+		`ALTER TABLE workspace_invite ADD CONSTRAINT workspace_invite_role_check
+		 CHECK (role IN ('editor','viewer')) NOT VALID`); err != nil {
+		t.Fatalf("restore strict invite role check: %v", err)
+	}
+	restored = true
 
 	g := env.registerClient(t, "w20-e17-legacy-owner", testPassword)
 	defer g.restore(env)

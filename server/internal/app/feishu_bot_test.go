@@ -11,6 +11,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -610,5 +612,64 @@ func TestE1TenantTokenBoundaryBlocked(t *testing.T) {
 	}
 	if channel != "webhook_audit_only" || tenantToken != "blocked" {
 		t.Fatalf("channel=%q tenant_token=%q, want webhook_audit_only/blocked", channel, tenantToken)
+	}
+}
+
+// e16ErrTransport 注入本地连接错误（不访问真实外网）；hits 记录 Do 调用次数。
+type e16ErrTransport struct {
+	hits int32
+}
+
+func (rt *e16ErrTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	atomic.AddInt32(&rt.hits, 1)
+	return nil, errors.New("dial: connection refused (local W21 fixture)")
+}
+
+// e16RecoverTransport 首回合注入连接错误，第二回合返回 200（模拟网络抖动后恢复）。
+type e16RecoverTransport struct {
+	hits int32
+}
+
+func (rt *e16RecoverTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	n := atomic.AddInt32(&rt.hits, 1)
+	if n == 1 {
+		return nil, errors.New("dial: connection refused (local W21 fixture)")
+	}
+	return &http.Response{
+		StatusCode: http.StatusOK,
+		Header:     http.Header{},
+		Body:       io.NopCloser(bytes.NewReader(nil)),
+	}, nil
+}
+
+// W21 E-16：出站网络连接失败（非 429/5xx HTTP 状态码）按指数退避重试，最多 3 次后上抛，不无限重试。
+func TestE1SendCardNetworkErrorExhaustsAfter3Attempts(t *testing.T) {
+	rt := &e16ErrTransport{}
+	old := feishuHTTPClient.Transport
+	feishuHTTPClient.Transport = rt
+	defer func() { feishuHTTPClient.Transport = old }()
+
+	err := env.srv.feishuSendCard(context.Background(), "https://127.0.0.1:1/hook", []byte{}, "标题", "正文", "/ops", "e16-net-exhaust")
+	if err == nil {
+		t.Fatal("网络连接失败必须返回错误")
+	}
+	if got := atomic.LoadInt32(&rt.hits); got != 3 {
+		t.Fatalf("网络错误 hits = %d, want 3（最多 3 次，不无限重试）", got)
+	}
+}
+
+// W21 E-16：首回合网络连接错误，退避重试后第二回合成功（与 5xx/429 恢复口径一致）。
+func TestE1SendCardNetworkErrorThenSuccess(t *testing.T) {
+	rt := &e16RecoverTransport{}
+	old := feishuHTTPClient.Transport
+	feishuHTTPClient.Transport = rt
+	defer func() { feishuHTTPClient.Transport = old }()
+
+	err := env.srv.feishuSendCard(context.Background(), "https://127.0.0.1:1/hook", []byte{}, "标题", "正文", "/ops", "e16-net-recover")
+	if err != nil {
+		t.Fatalf("首错后重试成功: %v", err)
+	}
+	if got := atomic.LoadInt32(&rt.hits); got != 2 {
+		t.Fatalf("网络错误后恢复 hits = %d, want 2", got)
 	}
 }

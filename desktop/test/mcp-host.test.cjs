@@ -231,3 +231,21 @@ test('MCP http: 非 200 响应拒绝（server 关闭后连接失败）', { timeo
   );
   assert.equal(manager.get('http-dead'), undefined);
 });
+
+// W21 E-15：HTTP MCP 端点连接被拒绝（端口关闭，传输层网络错误，区别于 5xx/429 状态码）。
+// McpHttpConnection 无传输层重试循环：fetch 错误单次上抛，管理器移除连接，不挂起。
+test('MCP http: 连接被拒绝（端口关闭）单次失败，不挂起/不无限重试', { timeout: 30_000 }, async (t) => {
+  const server = await startMockHttpServer();
+  const address = server.address();
+  const manager = new McpHostManager();
+  t.after(() => { manager.stopAll(); server.close(); });
+  await new Promise((resolve) => server.close(resolve));
+  const began = Date.now();
+  await assert.rejects(
+    () => manager.startHttp('http-refused', { url: `http://127.0.0.1:${address.port}/mcp` }),
+    /mcp_http_status|fetch failed|ECONNREFUSED|connect ECONNREFUSED/,
+  );
+  const elapsed = Date.now() - began;
+  assert.ok(elapsed < 10_000, `连接拒绝应快速失败、未挂起；elapsed=${elapsed}ms`);
+  assert.equal(manager.get('http-refused'), undefined, '失败连接应从管理器移除');
+});

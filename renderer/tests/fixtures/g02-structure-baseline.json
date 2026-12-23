@@ -1500,7 +1500,8 @@
       "00155_agent_routine.sql",
       "00156_account_ecosystem_link.sql",
       "00157_video_slice_list.sql",
-      "00158_agent_batch_grant.sql"
+      "00158_agent_batch_grant.sql",
+      "00159_invite_role_check.sql"
     ],
     "shell": {
       "nav": [
@@ -2145,6 +2146,13 @@
       "change": "added",
       "decision": "D-250",
       "reason": "B-11 / D-237 第二阶段：显式勾选清单 + 一次性授权 + 逐项审计（首批只读，flag 默认关）"
+    },
+    {
+      "category": "migration",
+      "id": "00159_invite_role_check.sql",
+      "change": "added",
+      "decision": "D-254",
+      "reason": "W21 E-17 承接 D-253：邀请角色 DB CHECK 收紧 editor/viewer（NOT VALID 不回溯历史 owner 行；成员 owner 保留；决策待 docs/90 回写）"
     },
     {
       "category": "flag",

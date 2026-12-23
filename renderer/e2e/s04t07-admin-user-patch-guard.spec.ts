@@ -8,8 +8,18 @@ async function loginAsSystemAdmin(page: Page) {
   await page.goto('/login')
   await page.getByLabel('用户名', { exact: true }).fill('skyeder')
   await page.getByLabel('密码', { exact: true }).fill('local-e2e-admin-pass-456')
+  const login = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === '/api/v1/auth/login' && response.request().method() === 'POST')
   await page.getByRole('button', { name: '登录', exact: true }).click()
-  await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+  expect((await login).ok()).toBeTruthy()
+  // 本用例先注册了普通账号再登录超管：仅断言 /auth/me 返回 200 会命中旧会话并提前放行，
+  // 导致 goto('/settings/admin') 被普通账号重定向。必须等到当前会话确实切到 skyeder。
+  await expect.poll(() => page.evaluate(async () => {
+    const response = await fetch('/api/v1/auth/me')
+    if (!response.ok) return ''
+    const me = (await response.json()) as { username?: string }
+    return me.username ?? ''
+  })).toBe('skyeder')
 }
 
 test('DV2-94 成员禁用需密码确认，409 后刷新重试成功', async ({ page }) => {

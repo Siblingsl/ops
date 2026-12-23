@@ -1,0 +1,69 @@
+=== RUN   TestF04FreshUpDrill
+    f04_migration_drill_test.go:107: [F04] FRESH_UP version=159 latest=159 elapsed_ms=5168 tables_checked=24 missing=[]
+    f04_migration_drill_test.go:109: [F04] IDEMPOTENCY second_up=PASS version=159
+--- PASS: TestF04FreshUpDrill (8.65s)
+=== RUN   TestF04LegacyUpgradeDrill
+    f04_migration_drill_test.go:196: [F04] LEGACY_UPGRADE version=159 elapsed_ms=1466 accounts=2 works=2 metrics=2 templates=1 legacy_template_defaults tags={} meta={} revision=1 legacy_video_cols_nonnull=0
+--- PASS: TestF04LegacyUpgradeDrill (7.12s)
+=== RUN   TestF04PerMigrationGuardMatrix
+=== RUN   TestF04PerMigrationGuardMatrix/00145_creation_template_enhance
+    f04_migration_drill_test.go:259: [F04] 00145 seed legacy=3744e41d-50b1-4459-81ca-2aa195fc2363 enhanced=21cff60e-fc1b-4ac0-883c-e470fba01673
+    f04_migration_drill_test.go:772: [F04] MATRIX 00145_creation_template_enhance UP=PASS DOWN_WITH_DATA=REJECTED(cannot roll back 00145) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00146_skill_exclusion_log
+    f04_migration_drill_test.go:772: [F04] MATRIX 00146_skill_exclusion_log UP=PASS DOWN_WITH_DATA=REJECTED(仍有数据) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00147_intelligence_reddit
+    f04_migration_drill_test.go:772: [F04] MATRIX 00147_intelligence_reddit UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00148_video_assets
+    f04_migration_drill_test.go:772: [F04] MATRIX 00148_video_assets UP=PASS DOWN_WITH_DATA=REJECTED(拒绝回滚) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00149_conversation_share
+    f04_migration_drill_test.go:772: [F04] MATRIX 00149_conversation_share UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00150_video_metrics_review
+    f04_migration_drill_test.go:772: [F04] MATRIX 00150_video_metrics_review UP=PASS DOWN_WITH_DATA=REJECTED(cannot roll back video metrics) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00151_external_data
+    f04_migration_drill_test.go:772: [F04] MATRIX 00151_external_data UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00152_competitor_analytics
+    f04_migration_drill_test.go:772: [F04] MATRIX 00152_competitor_analytics UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00153_layout_template
+    f04_migration_drill_test.go:772: [F04] MATRIX 00153_layout_template UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00154_work_conversion
+    f04_migration_drill_test.go:772: [F04] MATRIX 00154_work_conversion UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00155_agent_routine
+    f04_migration_drill_test.go:772: [F04] MATRIX 00155_agent_routine UP=PASS DOWN_WITH_DATA=REJECTED(拒绝) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00156_account_ecosystem_link
+    f04_migration_drill_test.go:772: [F04] MATRIX 00156_account_ecosystem_link UP=PASS DOWN_WITH_DATA=REJECTED(still has rows) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00157_video_slice_list
+    f04_migration_drill_test.go:772: [F04] MATRIX 00157_video_slice_list UP=PASS DOWN_WITH_DATA=REJECTED(拒绝回退) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00158_agent_batch_grant
+    f04_migration_drill_test.go:772: [F04] MATRIX 00158_agent_batch_grant UP=PASS DOWN_WITH_DATA=REJECTED(拒绝破坏性回滚) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00159_invite_role_check
+    f04_migration_drill_test.go:733: [F04] MATRIX 00159_invite_role_check UP=PASS DOWN_WITH_DATA=ALLOWED(data-safe) REUP=PASS
+--- PASS: TestF04PerMigrationGuardMatrix (92.30s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00145_creation_template_enhance (5.69s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00146_skill_exclusion_log (5.78s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00147_intelligence_reddit (5.92s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00148_video_assets (6.08s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00149_conversation_share (5.93s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00150_video_metrics_review (5.91s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00151_external_data (6.07s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00152_competitor_analytics (6.40s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00153_layout_template (6.30s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00154_work_conversion (6.34s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00155_agent_routine (6.40s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00156_account_ecosystem_link (6.36s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00157_video_slice_list (6.44s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00158_agent_batch_grant (6.34s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00159_invite_role_check (6.34s)
+=== RUN   TestF04ConstraintsDrill
+    f04_migration_drill_test.go:895: [F04] CONSTRAINTS check_total=16 rejected=16
+--- PASS: TestF04ConstraintsDrill (7.32s)
+=== RUN   TestInviteRoleCheckFreshUp
+    invite_role_check_migration_test.go:108: [E17] FRESH_UP version=159 invite_check=CHECK ((role = ANY (ARRAY['editor'::text, 'viewer'::text]))) NOT VALID not_valid=true member_check_keeps_owner=true
+--- PASS: TestInviteRoleCheckFreshUp (7.57s)
+=== RUN   TestInviteRoleCheckLegacyUpgradePreservesOwnerInvite
+    invite_role_check_migration_test.go:178: [E17] LEGACY_UPGRADE version=159 legacy_owner_invite=preserved editor_invite=preserved owner_member=preserved
+--- PASS: TestInviteRoleCheckLegacyUpgradePreservesOwnerInvite (7.51s)
+=== RUN   TestInviteRoleCheckDownAndReUp
+    invite_role_check_migration_test.go:259: [E17] DOWN_WITH_DATA=ALLOWED(data-safe) DOWN_EMPTY=PASS REUP=PASS strict=CHECK ((role = ANY (ARRAY['editor'::text, 'viewer'::text]))) NOT VALID
+--- PASS: TestInviteRoleCheckDownAndReUp (15.51s)
+PASS
+ok  	ops/internal/db	146.060s

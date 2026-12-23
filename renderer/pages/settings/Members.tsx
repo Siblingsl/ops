@@ -161,7 +161,8 @@ export default function SettingsMembers() {
                         className="h-9 w-28"
                         value={m.role}
                         onChange={async (e) => {
-                          const role = e.target.value as WorkspaceRole
+                          // 角色直设仅允许 editor/viewer；所有者只能经「转让」流程变更。
+                          const role = e.target.value as 'editor' | 'viewer'
                           try {
                             await patch(`/workspaces/current/members/${m.user_id}`, { role })
                             toast.success('角色已更新')
@@ -171,7 +172,6 @@ export default function SettingsMembers() {
                           }
                         }}
                       >
-                        <option value="owner">所有者</option>
                         <option value="editor">编辑者</option>
                         <option value="viewer">观察者</option>
                       </Select>

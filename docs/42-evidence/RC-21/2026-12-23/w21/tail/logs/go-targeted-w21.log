@@ -1,0 +1,417 @@
+2026/12/23 18:22:49 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 18:22:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=86.8041 workspace_id=""
+2026/12/23 18:22:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=05aa91be-4dec-4dc8-93e8-c4b5280e5a4f
+2026/12/23 18:22:49 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=8.5772 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+=== RUN   TestE15RunCallRejectsNonMcpPrefix
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000003 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=10.2031 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000004 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=10.0924 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE15RunCallRejectsNonMcpPrefix (0.06s)
+=== RUN   TestE15RunCallUnknownTool404
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000005 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=5.1487 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000006 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=6.2649 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE15RunCallUnknownTool404 (0.05s)
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000007 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=3.9456 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000008 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=6.2517 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/缺少必填_text
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/额外字段_evil
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/text_类型错误
+--- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed (0.06s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/缺少必填_text (0.01s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/额外字段_evil (0.01s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/text_类型错误 (0.01s)
+=== RUN   TestE15MalformedAndOversizedBody400
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000009 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=5.0061 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000010 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=6.5105 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE15MalformedAndOversizedBody400 (0.05s)
+=== RUN   TestE15ViewerRejected403
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000011 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=4.209 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000012 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=7.2316 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE15ViewerRejected403 (0.04s)
+=== RUN   TestW19D03VoiceTurnLimit
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000013 method=POST route=/api/v1/auth/login status=200 duration_ms=34.8408 workspace_id=""
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1765 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000015 method=GET route=/api/v1/model-providers status=200 duration_ms=6.0508 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000016 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=19.8806 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000017 method=POST route=/api/v1/accounts status=200 duration_ms=14.4465 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000018 method=POST route=/api/v1/accounts status=200 duration_ms=8.1005 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000019 method=POST route=/api/v1/auth/reauth status=200 duration_ms=30.7474 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000020 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=9.8782 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000021 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=13.7121 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000022 method=POST route=/api/v1/agent/conversations status=200 duration_ms=19.0669 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000023 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.9134 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000024 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=15.3454 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000025 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.731 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000026 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=4.0048 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000027 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.4416 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceTurnLimit (0.31s)
+=== RUN   TestW19D03VoiceQuotaGateASR
+2026/12/23 18:22:49 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=9.8831 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000029 method=PUT route=/api/v1/settings status=200 duration_ms=13.5907 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4501 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000031 method=POST route=/api/v1/auth/login status=200 duration_ms=33.7221 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9704 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000033 method=GET route=/api/v1/model-providers status=200 duration_ms=5.4588 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000034 method=POST route=/api/v1/agent/conversations status=200 duration_ms=17.3066 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000035 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=11.111 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000036 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=9.5605 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000037 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.4034 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000038 method=PUT route=/api/v1/settings status=200 duration_ms=14.3195 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceQuotaGateASR (0.23s)
+=== RUN   TestW19D03VoiceQuotaGateTTS
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1988 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000040 method=PUT route=/api/v1/settings status=200 duration_ms=7.8624 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1585 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000042 method=POST route=/api/v1/auth/login status=200 duration_ms=31.7039 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7819 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000044 method=GET route=/api/v1/model-providers status=200 duration_ms=3.7983 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000045 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4534 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000046 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.9995 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000047 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.6803 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000048 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=429 duration_ms=5.3156 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000049 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.6832 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000050 method=PUT route=/api/v1/settings status=200 duration_ms=6.9798 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceQuotaGateTTS (0.15s)
+=== RUN   TestW19D03VoiceQuotaGateRealtimeToken
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4926 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000052 method=PUT route=/api/v1/settings status=200 duration_ms=6.7574 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2964 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000054 method=POST route=/api/v1/auth/login status=200 duration_ms=31.4652 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2751 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000056 method=GET route=/api/v1/model-providers status=200 duration_ms=3.5105 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000057 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.6049 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000058 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.6029 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000059 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=429 duration_ms=6.2451 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000060 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.1059 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000061 method=PUT route=/api/v1/settings status=200 duration_ms=9.532 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceQuotaGateRealtimeToken (0.13s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRAndTTS
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000062 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2389 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000063 method=GET route=/api/v1/auth/me status=200 duration_ms=2.123 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000064 method=POST route=/api/v1/auth/login status=200 duration_ms=36.0451 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1357 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000066 method=GET route=/api/v1/model-providers status=200 duration_ms=3.0807 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000067 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.8216 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000068 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.6918 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000069 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=15.4043 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000070 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=9.3142 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000071 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=13.041 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000072 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9456 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000073 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.9005 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000074 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=11.1292 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000075 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=16.3592 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000076 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.6218 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceLedgerRecordsASRAndTTS (0.21s)
+=== RUN   TestW19D03VoiceLedgerRecordsTTSFailure
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000077 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0359 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000078 method=POST route=/api/v1/auth/login status=200 duration_ms=40.7126 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000079 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8051 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000080 method=GET route=/api/v1/model-providers status=200 duration_ms=3.922 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000081 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.7794 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000082 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.12 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000083 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.6332 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000084 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=8.183 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000085 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3542 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000086 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.6071 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceLedgerRecordsTTSFailure (0.14s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRFailure
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000087 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4718 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000088 method=POST route=/api/v1/auth/login status=200 duration_ms=34.8787 workspace_id=""
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000089 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4119 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000090 method=GET route=/api/v1/model-providers status=200 duration_ms=3.5565 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000091 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.4911 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000092 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=11.3719 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000093 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=502 duration_ms=14.0035 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000094 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1846 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:50 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000095 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.3523 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceLedgerRecordsASRFailure (0.15s)
+=== RUN   TestW19D03VoiceTurnLimitReplayStillServes
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000096 method=POST route=/api/v1/auth/login status=200 duration_ms=31.983 workspace_id=""
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000097 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1693 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000098 method=GET route=/api/v1/model-providers status=200 duration_ms=4.0009 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000099 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.1472 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000100 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.7873 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000101 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=5.9841 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000102 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=3.1691 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000103 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=2.1554 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000104 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.497 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03VoiceTurnLimitReplayStillServes (0.11s)
+=== RUN   TestW19D03RealtimeSessionAgeGuard
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9364 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000106 method=POST route=/api/v1/auth/login status=200 duration_ms=32.8795 workspace_id=""
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000107 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1374 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000108 method=GET route=/api/v1/model-providers status=200 duration_ms=4.1549 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000109 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.9699 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000110 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.7855 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000111 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=409 duration_ms=2.0565 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000112 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=409 duration_ms=3.1751 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000113 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.7658 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestW19D03RealtimeSessionAgeGuard (0.11s)
+=== RUN   TestC3OfficeStructureValidMinimalPackage
+--- PASS: TestC3OfficeStructureValidMinimalPackage (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMissingContentTypes
+--- PASS: TestC3OfficeStructureRejectsMissingContentTypes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMalformedXML
+--- PASS: TestC3OfficeStructureRejectsMalformedXML (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDanglingRelTarget
+--- PASS: TestC3OfficeStructureRejectsDanglingRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDuplicateRelId
+--- PASS: TestC3OfficeStructureRejectsDuplicateRelId (0.00s)
+=== RUN   TestC3OfficeStructureRejectsRelTraversal
+--- PASS: TestC3OfficeStructureRejectsRelTraversal (0.00s)
+=== RUN   TestC3OfficeStructureRejectsUnresolvedPlaceholder
+--- PASS: TestC3OfficeStructureRejectsUnresolvedPlaceholder (0.00s)
+=== RUN   TestC3OfficeStructureExternalRelIsExempt
+--- PASS: TestC3OfficeStructureExternalRelIsExempt (0.00s)
+=== RUN   TestC3OfficeStructureRejectsNonZipBytes
+--- PASS: TestC3OfficeStructureRejectsNonZipBytes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsEmptyRelTarget
+--- PASS: TestC3OfficeStructureRejectsEmptyRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径
+--- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠 (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径 (0.00s)
+=== RUN   TestC3OfficeStructureRealRendererOutputPasses
+--- PASS: TestC3OfficeStructureRealRendererOutputPasses (0.30s)
+=== RUN   TestE19G7ContextPackRefsTraceableAndPrivate
+--- PASS: TestE19G7ContextPackRefsTraceableAndPrivate (0.00s)
+=== RUN   TestE19G7FitBudgetTruncationContract
+--- PASS: TestE19G7FitBudgetTruncationContract (0.00s)
+=== RUN   TestE19G7FallbackRouteIsolationContract
+--- PASS: TestE19G7FallbackRouteIsolationContract (0.00s)
+=== RUN   TestE19G7CallModelUsesRouteCredentialsAndModel
+--- PASS: TestE19G7CallModelUsesRouteCredentialsAndModel (0.00s)
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized
+--- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized (0.00s)
+=== RUN   TestE19GoalBudgetConcurrentClaimNoOverdeduct
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000114 method=GET route=/api/v1/model-providers status=200 duration_ms=4.8963 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000115 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.2484 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000116 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=25.6133 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000118 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=61.0756 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000119 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=67.9225 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000117 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=76.1987 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000121 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=79.3507 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000120 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=88.3069 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE19GoalBudgetConcurrentClaimNoOverdeduct (0.22s)
+=== RUN   TestE19GoalBudgetExhaustedPrecedesBusyGate
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000122 method=GET route=/api/v1/model-providers status=200 duration_ms=3.3043 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000123 method=POST route=/api/v1/agent/conversations status=200 duration_ms=7.7267 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000124 method=GET route=/api/v1/auth/me status=200 duration_ms=2.952 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000125 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=14.9018 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:51 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000126 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=9.707 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE19GoalBudgetExhaustedPrecedesBusyGate (0.05s)
+=== RUN   TestE19ProviderCallCancelAbortsWithoutRetry
+--- PASS: TestE19ProviderCallCancelAbortsWithoutRetry (0.00s)
+=== RUN   TestE19ProviderCallInFlightCancelDoesNotRetry
+--- PASS: TestE19ProviderCallInFlightCancelDoesNotRetry (0.25s)
+=== RUN   TestE19ProviderCallFirstTokenTimeoutDoesNotRetry
+--- PASS: TestE19ProviderCallFirstTokenTimeoutDoesNotRetry (1.50s)
+=== RUN   TestE1SchemaConstraints
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000127 method=POST route=/api/v1/accounts status=200 duration_ms=7.3832 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE1SchemaConstraints (0.03s)
+=== RUN   TestE1OutboundEventFilterAndDedupe
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000128 method=POST route=/api/v1/accounts status=200 duration_ms=7.2415 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE1OutboundEventFilterAndDedupe (0.13s)
+=== RUN   TestE1InboundSignatureChallengeAndWindow
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000129 method=POST route=/api/v1/accounts status=200 duration_ms=6.5542 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000130 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=0 workspace_id=""
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000131 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=2.2498 workspace_id=""
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000132 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=1.1045 workspace_id=""
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000133 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=3.9038 workspace_id=""
+--- PASS: TestE1InboundSignatureChallengeAndWindow (0.02s)
+=== RUN   TestE1CommandWhitelistAndNoSecrets
+--- PASS: TestE1CommandWhitelistAndNoSecrets (0.00s)
+=== RUN   TestE1NotifySendsOncePerDedupeKey
+2026/12/23 18:22:53 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000134 method=POST route=/api/v1/accounts status=200 duration_ms=8.0033 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE1NotifySendsOncePerDedupeKey (0.46s)
+=== RUN   TestE1ChatOpsReplyRateLimitTenPerMinute
+--- PASS: TestE1ChatOpsReplyRateLimitTenPerMinute (0.00s)
+=== RUN   TestE1ChatOpsRateLimitAuditsWithoutSilentDrop
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit text_len=12
+2026/12/23 18:22:54 INFO feishu chatops reply rate limited bot=c1b786b3-6f18-467d-a07a-616607c0b709 chat=oc_e1_rate_audit
+--- PASS: TestE1ChatOpsRateLimitAuditsWithoutSilentDrop (0.03s)
+=== RUN   TestE1InboundReplaySameEventIDDedupes
+2026/12/23 18:22:54 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000135 method=POST route=/api/v1/accounts status=200 duration_ms=9.4689 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:54 INFO feishu chatops reply bot=2976160a-132a-40c4-b786-294b80b8d379 chat=oc_e16_replay text_len=61
+2026/12/23 18:22:54 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000136 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=6.8418 workspace_id=""
+2026/12/23 18:22:54 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000137 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=1.0545 workspace_id=""
+--- PASS: TestE1InboundReplaySameEventIDDedupes (0.03s)
+=== RUN   TestE1SendCardPermanent4xxNotRetried
+--- PASS: TestE1SendCardPermanent4xxNotRetried (0.00s)
+=== RUN   TestE1SendCardRetry5xxThenSuccess
+--- PASS: TestE1SendCardRetry5xxThenSuccess (0.20s)
+=== RUN   TestE1SendCardRetry429ThenSuccess
+--- PASS: TestE1SendCardRetry429ThenSuccess (0.60s)
+=== RUN   TestE1CardActionCallbackWhitelistAndRefusal
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000138 method=POST route=/api/v1/accounts status=200 duration_ms=8.1326 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:55 INFO feishu chatops reply bot=cb44b75c-7cfc-4ad4-86fe-73a5895a3196 chat=oc_e16_action text_len=74
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000139 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=6.5241 workspace_id=""
+2026/12/23 18:22:55 INFO feishu chatops reply bot=cb44b75c-7cfc-4ad4-86fe-73a5895a3196 chat=oc_e16_action text_len=85
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000140 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=6.1944 workspace_id=""
+--- PASS: TestE1CardActionCallbackWhitelistAndRefusal (0.03s)
+=== RUN   TestE1InboundEmptyEventIDNotDeduped
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000141 method=POST route=/api/v1/accounts status=200 duration_ms=7.5782 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:55 INFO feishu chatops reply bot=821b1b7e-fa87-4d12-8e38-fd2ae9a55da9 chat=oc_e16_empty_id text_len=61
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000142 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=5.752 workspace_id=""
+2026/12/23 18:22:55 INFO feishu chatops reply bot=821b1b7e-fa87-4d12-8e38-fd2ae9a55da9 chat=oc_e16_empty_id text_len=61
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000143 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=5.2769 workspace_id=""
+--- PASS: TestE1InboundEmptyEventIDNotDeduped (0.03s)
+=== RUN   TestE1CardActionKeyFallbackWhitelistAndRefusal
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000144 method=POST route=/api/v1/accounts status=200 duration_ms=7.1178 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:55 INFO feishu chatops reply bot=aa81e928-4eba-4dc3-a653-1bb2d3f0d6a5 chat=oc_e16_key_fb text_len=74
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000145 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=5.1024 workspace_id=""
+2026/12/23 18:22:55 INFO feishu chatops reply bot=aa81e928-4eba-4dc3-a653-1bb2d3f0d6a5 chat=oc_e16_key_fb text_len=85
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000146 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=5.1214 workspace_id=""
+--- PASS: TestE1CardActionKeyFallbackWhitelistAndRefusal (0.03s)
+=== RUN   TestE1CardActionUnboundChatSilent
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000147 method=POST route=/api/v1/accounts status=200 duration_ms=8.0651 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000148 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=1.8434 workspace_id=""
+--- PASS: TestE1CardActionUnboundChatSilent (0.01s)
+=== RUN   TestE1TenantTokenBoundaryBlocked
+2026/12/23 18:22:55 INFO feishu chatops reply bot=b8c063f4-c916-4e10-b75c-e3d66e19d33b chat=oc_e16_boundary text_len=18
+--- PASS: TestE1TenantTokenBoundaryBlocked (0.00s)
+=== RUN   TestE1SendCardNetworkErrorExhaustsAfter3Attempts
+--- PASS: TestE1SendCardNetworkErrorExhaustsAfter3Attempts (0.60s)
+=== RUN   TestE1SendCardNetworkErrorThenSuccess
+--- PASS: TestE1SendCardNetworkErrorThenSuccess (0.20s)
+=== RUN   TestE17InviteJoinAssignsRoleAndAudit
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000149 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4922 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:55 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000150 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.4877 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=3d26edb0-f1c4-4daa-978c-56ea9950c3bd
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000151 method=POST route=/api/v1/auth/register status=200 duration_ms=50.0475 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000152 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1272 workspace_id=3d26edb0-f1c4-4daa-978c-56ea9950c3bd
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000153 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.2006 workspace_id=3d26edb0-f1c4-4daa-978c-56ea9950c3bd
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8824 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000155 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.3913 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE17InviteJoinAssignsRoleAndAudit (0.09s)
+=== RUN   TestE17InviteRevokedRejectsJoin
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000156 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=3.6406 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000157 method=POST route=/api/v1/workspaces/current/invites/{id}/revoke status=200 duration_ms=5.3502 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d7f8a042-f6f3-4aec-8943-0d42a011c479
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000158 method=POST route=/api/v1/auth/register status=200 duration_ms=49.6635 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000159 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5712 workspace_id=d7f8a042-f6f3-4aec-8943-0d42a011c479
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000160 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.8434 workspace_id=d7f8a042-f6f3-4aec-8943-0d42a011c479
+--- PASS: TestE17InviteRevokedRejectsJoin (0.07s)
+=== RUN   TestE17InviteExpiredRejectsJoin
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000161 method=GET route=/api/v1/auth/me status=200 duration_ms=2.335 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7478a83d-cdcc-4d15-b8de-80f593964609
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000162 method=POST route=/api/v1/auth/register status=200 duration_ms=52.3924 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000163 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4446 workspace_id=7478a83d-cdcc-4d15-b8de-80f593964609
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000164 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.0463 workspace_id=7478a83d-cdcc-4d15-b8de-80f593964609
+--- PASS: TestE17InviteExpiredRejectsJoin (0.06s)
+=== RUN   TestE17InviteUseLimitRejectsJoin
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000165 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=4.6868 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=29938464-7ad2-45ff-9910-f95722915218
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000166 method=POST route=/api/v1/auth/register status=200 duration_ms=47.9313 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000167 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5546 workspace_id=29938464-7ad2-45ff-9910-f95722915218
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000168 method=POST route=/api/v1/workspaces/join status=200 duration_ms=13.6709 workspace_id=29938464-7ad2-45ff-9910-f95722915218
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000169 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2166 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=22c91f21-e6f8-43b3-b331-0cc0249ef917
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000170 method=POST route=/api/v1/auth/register status=200 duration_ms=48.8125 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000171 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1115 workspace_id=22c91f21-e6f8-43b3-b331-0cc0249ef917
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000172 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.7856 workspace_id=22c91f21-e6f8-43b3-b331-0cc0249ef917
+--- PASS: TestE17InviteUseLimitRejectsJoin (0.13s)
+=== RUN   TestE17InviteInvalidCodeRejectsJoin
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=0237f6d6-5075-47cd-904d-ea2916d02e99
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000173 method=POST route=/api/v1/auth/register status=200 duration_ms=49.5347 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000174 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6458 workspace_id=0237f6d6-5075-47cd-904d-ea2916d02e99
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000175 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.7497 workspace_id=0237f6d6-5075-47cd-904d-ea2916d02e99
+--- PASS: TestE17InviteInvalidCodeRejectsJoin (0.05s)
+=== RUN   TestE17LastOwnerGuards
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000176 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6218 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000177 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=2.6135 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000178 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=1.6348 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000179 method=POST route=/api/v1/workspaces/current/leave status=422 duration_ms=2.6817 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000180 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.5725 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE17LastOwnerGuards (0.01s)
+=== RUN   TestE17NonOwnerCannotManageMembers
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000181 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1576 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000182 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=3.929 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=a8cbf194-562d-48b6-88fc-8fb6bf5a5aaa
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000183 method=POST route=/api/v1/auth/register status=200 duration_ms=46.8713 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000184 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2411 workspace_id=a8cbf194-562d-48b6-88fc-8fb6bf5a5aaa
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000185 method=POST route=/api/v1/workspaces/join status=200 duration_ms=13.5957 workspace_id=a8cbf194-562d-48b6-88fc-8fb6bf5a5aaa
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000186 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9971 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000187 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.736 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000188 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=0.554 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000189 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=1.4099 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE17NonOwnerCannotManageMembers (0.08s)
+=== RUN   TestE17TransferOwnershipFlow
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000190 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5492 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000191 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=4.0393 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=499de55b-d086-452f-916e-7b801d800048
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000192 method=POST route=/api/v1/auth/register status=200 duration_ms=49.5685 workspace_id=""
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000193 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2436 workspace_id=499de55b-d086-452f-916e-7b801d800048
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000194 method=POST route=/api/v1/workspaces/join status=200 duration_ms=12.2452 workspace_id=499de55b-d086-452f-916e-7b801d800048
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000195 method=GET route=/api/v1/auth/me status=200 duration_ms=2.782 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000196 method=POST route=/api/v1/workspaces/current/transfer status=422 duration_ms=1.048 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000197 method=POST route=/api/v1/workspaces/current/transfer status=404 duration_ms=2.2114 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000198 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=7.2265 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000199 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.8492 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000200 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.0164 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000201 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=1.6045 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000202 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=8.5729 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000203 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.1397 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE17TransferOwnershipFlow (0.11s)
+=== RUN   TestE17ReviewReturnIsolationAndPermission
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000204 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=28.0819 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000205 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.6062 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO context pack assemble task_type=outline workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485 account_id=276b5880-e864-46b4-96a4-a2a8144b5a5a duration_ms=18.0965 prefetch_ms=4.4601 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000206 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=49.2146 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000207 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=39.5604 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO context pack assemble task_type=section_draft workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485 account_id=276b5880-e864-46b4-96a4-a2a8144b5a5a duration_ms=20.85 prefetch_ms=3.9976 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000208 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=110.0501 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:56 INFO context pack assemble task_type=section_draft workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485 account_id=276b5880-e864-46b4-96a4-a2a8144b5a5a duration_ms=24.1305 prefetch_ms=2.2191 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 18:22:56 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000209 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=137.9615 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000210 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=84.3542 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000211 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=29.9151 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000212 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=85.1054 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO context pack assemble task_type=fact_flag workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485 account_id=276b5880-e864-46b4-96a4-a2a8144b5a5a duration_ms=11.185 prefetch_ms=3.7133 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000213 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.7188 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000214 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=17.4229 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000215 method=GET route=/api/v1/works/{id} status=200 duration_ms=7.1258 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000216 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=28.9351 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000217 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=59.0982 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO context pack assemble task_type=fact_flag workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485 account_id=276b5880-e864-46b4-96a4-a2a8144b5a5a duration_ms=7.1885 prefetch_ms=4.5673 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000218 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=27.0636 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000219 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=17.4691 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000220 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=31.6534 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000221 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.5193 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000222 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.395 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000223 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.2745 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000224 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=25.1087 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000225 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.51 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000226 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=12.9617 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d4475806-48e8-4136-8a1c-caacca1c6775
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000227 method=POST route=/api/v1/auth/register status=200 duration_ms=68.173 workspace_id=""
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000228 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8972 workspace_id=d4475806-48e8-4136-8a1c-caacca1c6775
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000229 method=POST route=/api/v1/works/{id}/review/return status=404 duration_ms=2.4003 workspace_id=d4475806-48e8-4136-8a1c-caacca1c6775
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000230 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.1193 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO 已添加本地模拟模型（仅开发模式） workspace_id=6beacb1f-edf6-4d56-aba5-5617639b3ee7
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000231 method=POST route=/api/v1/auth/register status=200 duration_ms=52.9013 workspace_id=""
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000232 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3012 workspace_id=6beacb1f-edf6-4d56-aba5-5617639b3ee7
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000233 method=POST route=/api/v1/workspaces/join status=200 duration_ms=18.5758 workspace_id=6beacb1f-edf6-4d56-aba5-5617639b3ee7
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000234 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6805 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000235 method=POST route=/api/v1/works/{id}/review/return status=403 duration_ms=5.1504 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000236 method=POST route=/api/v1/works/{id}/review/return status=200 duration_ms=22.3961 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+2026/12/23 18:22:57 INFO HTTP 请求 request_id=ASUS/5E1NdrATj5-000237 method=GET route=/api/v1/works/{id} status=200 duration_ms=13.2894 workspace_id=0cf61b7d-a87d-43f7-bf1a-1f417b975485
+--- PASS: TestE17ReviewReturnIsolationAndPermission (1.22s)
+PASS
+ok  	ops/internal/app	13.853s

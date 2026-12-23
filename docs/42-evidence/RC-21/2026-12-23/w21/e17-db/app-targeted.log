@@ -1,0 +1,100 @@
+2026/12/23 18:34:49 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 18:34:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:49 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=107.5789 workspace_id=""
+2026/12/23 18:34:49 INFO 已添加本地模拟模型（仅开发模式） workspace_id=ee06900e-a6fb-48a2-b4dd-a44964b0da8d
+2026/12/23 18:34:49 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 18:34:49 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=9.4294 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+=== RUN   TestHC14_TransferOwner
+2026/12/23 18:34:49 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3027 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:49 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000004 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=12.9075 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=cd9f941c-9e6b-4b03-b916-e54aee5aa02d
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000005 method=POST route=/api/v1/auth/register status=200 duration_ms=82.0087 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=5.6509 workspace_id=cd9f941c-9e6b-4b03-b916-e54aee5aa02d
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000007 method=POST route=/api/v1/workspaces/join status=200 duration_ms=32.8651 workspace_id=cd9f941c-9e6b-4b03-b916-e54aee5aa02d
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8406 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000009 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=14.183 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=3.846 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=4.7743 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000012 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=2.2587 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000013 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=14.0875 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestHC14_TransferOwner (0.19s)
+=== RUN   TestCreateWorkspaceAndSwitch
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9118 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1bb7ed2e-02c5-4e13-bdbd-6f5382fd7700
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000015 method=POST route=/api/v1/workspaces status=200 duration_ms=87.4093 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5647 workspace_id=1bb7ed2e-02c5-4e13-bdbd-6f5382fd7700
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000017 method=POST route=/api/v1/workspaces/{id}/switch status=200 duration_ms=10.1536 workspace_id=1bb7ed2e-02c5-4e13-bdbd-6f5382fd7700
+--- PASS: TestCreateWorkspaceAndSwitch (0.11s)
+=== RUN   TestInviteAcceptedNotifiesOwner
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000018 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.8685 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=af10c7ea-4f77-4d70-a08f-d3f3b1096176
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000019 method=POST route=/api/v1/auth/register status=200 duration_ms=76.2987 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7959 workspace_id=af10c7ea-4f77-4d70-a08f-d3f3b1096176
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000021 method=POST route=/api/v1/workspaces/join status=200 duration_ms=22.8554 workspace_id=af10c7ea-4f77-4d70-a08f-d3f3b1096176
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000022 method=GET route=/api/v1/notifications status=200 duration_ms=11.1136 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestInviteAcceptedNotifiesOwner (0.13s)
+=== RUN   TestE17InviteJoinAssignsRoleAndAudit
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6428 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000024 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.5977 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b2700bd3-c2c3-47d3-87c7-de862634342c
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000025 method=POST route=/api/v1/auth/register status=200 duration_ms=83.8576 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0461 workspace_id=b2700bd3-c2c3-47d3-87c7-de862634342c
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000027 method=POST route=/api/v1/workspaces/join status=200 duration_ms=21.6226 workspace_id=b2700bd3-c2c3-47d3-87c7-de862634342c
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=2.688 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000029 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=5.3704 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestE17InviteJoinAssignsRoleAndAudit (0.14s)
+=== RUN   TestE17InviteRevokedRejectsJoin
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000030 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.1334 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000031 method=POST route=/api/v1/workspaces/current/invites/{id}/revoke status=200 duration_ms=9.3691 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=78e544a1-e976-4f86-a08d-847ad5741cbe
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000032 method=POST route=/api/v1/auth/register status=200 duration_ms=91.1025 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1724 workspace_id=78e544a1-e976-4f86-a08d-847ad5741cbe
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000034 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.6883 workspace_id=78e544a1-e976-4f86-a08d-847ad5741cbe
+--- PASS: TestE17InviteRevokedRejectsJoin (0.12s)
+=== RUN   TestE17InviteExpiredRejectsJoin
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6993 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=fc393b0e-c055-487b-8246-09ecf5794e0f
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000036 method=POST route=/api/v1/auth/register status=200 duration_ms=78.9629 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1384 workspace_id=fc393b0e-c055-487b-8246-09ecf5794e0f
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000038 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.1357 workspace_id=fc393b0e-c055-487b-8246-09ecf5794e0f
+--- PASS: TestE17InviteExpiredRejectsJoin (0.09s)
+=== RUN   TestE17InviteUseLimitRejectsJoin
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000039 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=9.4839 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=0b1f70c8-b48c-4d5a-888f-d4423db59a95
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000040 method=POST route=/api/v1/auth/register status=200 duration_ms=80.0919 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9074 workspace_id=0b1f70c8-b48c-4d5a-888f-d4423db59a95
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000042 method=POST route=/api/v1/workspaces/join status=200 duration_ms=21.6156 workspace_id=0b1f70c8-b48c-4d5a-888f-d4423db59a95
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3167 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=4ca45093-2060-4c6f-ab77-c78f2c558250
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000044 method=POST route=/api/v1/auth/register status=200 duration_ms=83.1538 workspace_id=""
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7167 workspace_id=4ca45093-2060-4c6f-ab77-c78f2c558250
+2026/12/23 18:34:50 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000046 method=POST route=/api/v1/workspaces/join status=422 duration_ms=3.1791 workspace_id=4ca45093-2060-4c6f-ab77-c78f2c558250
+--- PASS: TestE17InviteUseLimitRejectsJoin (0.21s)
+=== RUN   TestE17InviteInvalidCodeRejectsJoin
+2026/12/23 18:34:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=75323501-d595-479a-926c-b38151c177a7
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000047 method=POST route=/api/v1/auth/register status=200 duration_ms=77.1816 workspace_id=""
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=4.9595 workspace_id=75323501-d595-479a-926c-b38151c177a7
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000049 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.1748 workspace_id=75323501-d595-479a-926c-b38151c177a7
+--- PASS: TestE17InviteInvalidCodeRejectsJoin (0.09s)
+=== RUN   TestW20E17PatchMemberRejectsOwnerRole
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000050 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.1957 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:51 INFO 已添加本地模拟模型（仅开发模式） workspace_id=8a9bc75a-406e-443a-a1ef-f91482905af1
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000051 method=POST route=/api/v1/auth/register status=200 duration_ms=80.2741 workspace_id=""
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1442 workspace_id=8a9bc75a-406e-443a-a1ef-f91482905af1
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000053 method=POST route=/api/v1/workspaces/join status=200 duration_ms=25.1144 workspace_id=8a9bc75a-406e-443a-a1ef-f91482905af1
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=11.4828 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000055 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=3.2854 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000056 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=4.6593 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000057 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=4.1521 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestW20E17PatchMemberRejectsOwnerRole (0.15s)
+=== RUN   TestW20E17InviteRejectsOwnerRole
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000058 method=POST route=/api/v1/workspaces/current/invites status=422 duration_ms=2.152 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000059 method=GET route=/api/v1/workspaces/current/invites status=200 duration_ms=5.4358 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestW20E17InviteRejectsOwnerRole (0.01s)
+=== RUN   TestW20E17LegacyOwnerInviteRejectsJoin
+2026/12/23 18:34:51 INFO HTTP 请求 request_id=ASUS/NfTT75VLrq-000060 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7531 workspace_id=a6c23784-8037-4223-b72e-783861b41a85
+--- PASS: TestW20E17LegacyOwnerInviteRejectsJoin (0.01s)
+=== RUN   TestW20E17ToolCatalogOmitsOwnerRole
+--- PASS: TestW20E17ToolCatalogOmitsOwnerRole (0.00s)
+PASS
+ok  	ops/internal/app	11.913s

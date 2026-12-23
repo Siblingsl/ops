@@ -1,0 +1,4 @@
+
+> ops-desktop-renderer@0.1.0 typecheck F:\code\project\OPS\renderer
+> tsc -b --noEmit
+

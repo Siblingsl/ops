@@ -400,3 +400,33 @@ test('E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试', asy
   mcp.close();
   oauthServer.server.close();
 });
+
+// W21 E-15：刷新端点网络不可达（连接拒绝，区别于 HTTP 4xx/429/5xx 状态码）
+// → refreshOnce 单次尝试后转 needs_reauth，清内存令牌，不循环重试。
+test('E15: 刷新端点连接拒绝（网络错误）→ needs_reauth，只试一次不循环', async () => {
+  const { server } = fakeOAuthServer();
+  const port = await listen(server);
+  const storage = memoryStorage();
+  let now = 1_000_000;
+  let failRefresh = false;
+  let refreshAttempts = 0;
+  const fetchImpl = async (u, i) => {
+    if (failRefresh) {
+      refreshAttempts += 1;
+      throw new Error('fetch failed: ECONNREFUSED (local W21 fixture)');
+    }
+    return fetch(u, i);
+  };
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-net-refresh', serverUrl: `http://127.0.0.1:${port}/mcp`, clientId: 'ops' },
+    storage, fetchImpl, () => now,
+  );
+  await driveAuthorize(client, port);
+  now += 2 * 3600 * 1000;
+  failRefresh = true;
+  const token = await client.accessToken();
+  assert.equal(token, null, '刷新端点不可达不得返回旧令牌');
+  assert.equal(client.state, 'needs_reauth');
+  assert.equal(refreshAttempts, 1, '刷新网络错误只尝试一次，不循环重试');
+  server.close();
+});

@@ -1,6 +1,7 @@
 package db
 
-// F-04 / UF-04-1 迁移与数据兼容演练（00145–00158，含 D-05 的 00157_video_slice_list 与 D-237 第二阶段的 00158_agent_batch_grant）。
+// F-04 / UF-04-1 迁移与数据兼容演练（00145–00159，含 D-05 的 00157_video_slice_list、
+// D-237 第二阶段的 00158_agent_batch_grant 与 W21 E-17 的 00159_invite_role_check）。
 // 本文件是 scripts/f04-migration-drill/run-drill.ps1 调用的可复跑演练入口：
 //   - TestF04FreshUpDrill：空库全量 Up 到最新版本，记录耗时与版本号；二次 Up 验证幂等；
 //   - TestF04LegacyUpgradeDrill：停在 00144 的旧库写入代表性旧表行，升级到最新版本，
@@ -29,7 +30,7 @@ func f04GooseSetup(t *testing.T) {
 	}
 }
 
-// 00145–00158 引入的新表清单（含 00157 的 work_video_slice、00158 的 agent_batch_grant 与其逐项审计表），用于空库 Up 后的结构核对。
+// 00145–00158 引入的新表清单（含 00157 的 work_video_slice、00158 的 agent_batch_grant 与其逐项审计表；00159 为约束型迁移，不新增表），用于空库 Up 后的结构核对。
 var f04NewTables = []string{
 	"creation_template_version",
 	"skill_exclusion_log",
@@ -207,6 +208,8 @@ type f04Spec struct {
 	cleanup func(t *testing.T, db *sql.DB)
 	downErr string
 	tables  []string
+	// downDataSafe 标记约束型迁移：Down 仅替换 CHECK、不删数据，带数据 Down 允许（如 00159）。
+	downDataSafe bool
 }
 
 func f04Workspace(t *testing.T, db *sql.DB) string {
@@ -668,6 +671,35 @@ func TestF04PerMigrationGuardMatrix(t *testing.T) {
 			downErr: "拒绝破坏性回滚",
 			tables:  []string{"agent_batch_grant_item_audit", "agent_batch_grant"},
 		},
+		{
+			version: 159,
+			label:   "00159_invite_role_check",
+			setup: func(t *testing.T, db *sql.DB) {
+				wsID := f04Workspace(t, db)
+				ownerID := f04User(t, db, "e17-159-owner")
+				if _, err := db.Exec(`INSERT INTO workspace_member (workspace_id, user_id, role, status)
+					VALUES ($1,$2,'owner','active')`, wsID, ownerID); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`INSERT INTO workspace_invite
+					(workspace_id, code, role, max_uses, used_count, expires_at, created_by_user_id)
+					VALUES ($1,$2,'editor',10,0,$3,$4)`,
+					wsID, "F04INV-159", time.Now().Add(24*time.Hour), ownerID); err != nil {
+					t.Fatal(err)
+				}
+			},
+			cleanup: func(t *testing.T, db *sql.DB) {
+				if _, err := db.Exec(`DELETE FROM workspace_invite WHERE code='F04INV-159'`); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`DELETE FROM workspace_member`); err != nil {
+					t.Fatal(err)
+				}
+			},
+			downErr:      "",
+			tables:       []string{},
+			downDataSafe: true,
+		},
 	}
 
 	for _, sp := range specs {
@@ -680,6 +712,27 @@ func TestF04PerMigrationGuardMatrix(t *testing.T) {
 				t.Fatalf("Up to %d: %v", sp.version, err)
 			}
 			sp.setup(t, db)
+
+			// 约束型迁移（downDataSafe）：Down 仅替换 CHECK、不删数据；带数据 Down 允许，
+			// 版本回退到上一版后再前滚恢复（00159 邀请角色收紧即属此类）。
+			if sp.downDataSafe {
+				if err := goose.DownTo(db, "migrations", int64(sp.version-1)); err != nil {
+					t.Fatalf("DOWN_WITH_DATA (data-safe): %v", err)
+				}
+				version, _ := goose.GetDBVersion(db)
+				if version != int64(sp.version-1) {
+					t.Fatalf("down version: got %d, want %d", version, sp.version-1)
+				}
+				if err := goose.UpTo(db, "migrations", int64(sp.version)); err != nil {
+					t.Fatalf("REUP: %v", err)
+				}
+				version, _ = goose.GetDBVersion(db)
+				if version != int64(sp.version) {
+					t.Fatalf("re-up version: got %d, want %d", version, sp.version)
+				}
+				t.Logf("[F04] MATRIX %s UP=PASS DOWN_WITH_DATA=ALLOWED(data-safe) REUP=PASS", sp.label)
+				return
+			}
 
 			// 带数据 Down：必须被守卫拒绝，版本不得回退。
 			err := goose.DownTo(db, "migrations", int64(sp.version-1))
@@ -788,6 +841,10 @@ func TestF04ConstraintsDrill(t *testing.T) {
 		{"157 slice start<0 拒绝", `INSERT INTO work_video_slice
 			(workspace_id, work_id, position, start_sec, end_sec)
 			VALUES ($1,$2,1,-1,10)`, []any{wsID, workID}},
+		{"159 invite role=owner 拒绝", `INSERT INTO workspace_invite
+			(workspace_id, code, role, max_uses, used_count, expires_at, created_by_user_id)
+			VALUES ($1,$2,'owner',10,0,$3,$4)`,
+			[]any{wsID, "F04OWNER159", time.Now().Add(24 * time.Hour), ownerID}},
 	}
 
 	rejected := 0
@@ -827,6 +884,12 @@ func TestF04ConstraintsDrill(t *testing.T) {
 			continue
 		}
 		rejected++
+	}
+
+	// 159 仅收紧邀请角色；成员 owner 写入仍须放行（合法所有者成员不受影响）。
+	if _, err := db.Exec(`INSERT INTO workspace_member (workspace_id, user_id, role, status)
+		VALUES ($1,$2,'owner','active')`, wsID, ownerID); err != nil {
+		t.Errorf("member owner 写入必须保留放行：%v", err)
 	}
 
 	t.Logf("[F04] CONSTRAINTS check_total=%d rejected=%d", len(checks)+len(uniqueChecks), rejected)
