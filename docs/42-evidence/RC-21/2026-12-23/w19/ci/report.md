@@ -63,3 +63,11 @@
   - 7 个 job 全绿：`server` success、`audit` success、`desktop` success、`desktop-e2e` success、`e2e (1)` success、`e2e (2)` success、`e2e (3)` success。
   - 说明：上一轮失败的两个 job（server 的 ACD 唯一约束失败、e2e (2) 的 5 张 Linux 视觉快照失败）在本轮 GitHub runner 上均验证通过。
   - 同 push 的 `Dependency Graph` Run `51287265705` success；`Deploy` Run `51287261186` 在收口时仍 in_progress（部署流水线不属于 build/test/audit，未记为 CI 失败或通过）。
+
+## 6. docs-only 提交后的 CI 复验与 B-06 共享并发修复
+
+- `9f7dbdce`（W19 CI 复验文档补登）触发 CI Run `51289896618`：`audit` / `desktop` / `desktop-e2e` / `server` / `e2e (1)` / `e2e (2)` 均 success，仅 `e2e (3)` failure（1 failed / 60 passed，5.1m）。
+- 失败现场（`docs-run-e2e3-fail.log`）：`renderer/e2e/b06-conversation-share.spec.ts:75` 创建共享返回 500，服务端日志 `ERROR 请求处理失败 ... route=/api/v1/agent/conversations/{id}/shares err="ERROR: could not serialize access due to concurrent update (SQLSTATE 40001)"`。
+- 根因：`server/internal/app/conversation_share.go` 的创建与撤销事务均显式使用 `pgx.RepeatableRead`，但逻辑只是单条 `INSERT ... ON CONFLICT DO UPDATE` 或条件 `UPDATE ... WHERE revoked_at IS NULL` 加审计，无快照读需求；用户双击/请求重试导致同键并发 upsert 时，后到事务等待先到事务提交后触发序列化失败，将本可幂等的创建变成 500。
+- 修复：两处事务改为语句级 `pgx.ReadCommitted`（不改变 upsert / 条件撤销的幂等语义）；新增 `TestConversationShareConcurrentUpsertAndRevoke`（6 并发创建全部 200；6 并发撤销 1 个 200、5 个 409「共享已撤销」），与既有 `TestConversation(Share|Export)` 一并复跑 PASS（日志 `../organizer-verification/b06-share-recheck.log`）。
+- 该次本地定向复验仅覆盖共享/导出 handler 与真实 Postgres 并发；完整 e2e (3) 与其余 CI job 由修复提交后的 GitHub Actions 复验确认。

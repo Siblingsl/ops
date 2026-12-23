@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
 
 	"github.com/go-chi/chi/v5"
@@ -293,4 +294,79 @@ func TestConversationShareRecipientCanUnshareSelf(t *testing.T) {
 	assertShareErr(t, env.callShare(t, env.srv.listConversationShares, memberIdentity, "GET",
 		"/api/v1/agent/conversations/"+ownerConv.ID.String()+"/shares", nil,
 		map[string]string{"id": ownerConv.ID.String()}), "not_found")
+}
+
+// TestConversationShareConcurrentUpsertAndRevoke：同键并发创建/撤销必须幂等收口，
+// 不得因 RepeatableRead 的并发更新序列化失败（SQLSTATE 40001）返回 500。
+func TestConversationShareConcurrentUpsertAndRevoke(t *testing.T) {
+	t.Setenv(agentWorkbenchFeatureEnv, "conversation_share")
+	owner := ownerIdentity(t)
+	conv := env.createConversation(t, map[string]any{})
+	t.Cleanup(func() { deleteConversations(t, conv.ID) })
+	_, memberID := seedWorkspaceMember(t, "editor")
+
+	const workers = 6
+	start := make(chan struct{})
+	created := make(chan shareCall, workers)
+	var wg sync.WaitGroup
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			created <- env.callShare(t, env.srv.createConversationShare, owner, "POST",
+				"/api/v1/agent/conversations/"+conv.ID.String()+"/shares",
+				map[string]any{"shared_with_user_id": memberID.String(), "permission": "readonly"},
+				map[string]string{"id": conv.ID.String()})
+		}()
+	}
+	close(start)
+	wg.Wait()
+	close(created)
+
+	var share conversationShareDTO
+	for call := range created {
+		if call.status != http.StatusOK {
+			t.Fatalf("并发创建共享应全部幂等 200，得到 %d %s", call.status, call.body)
+		}
+		if share.ID == uuid.Nil {
+			if err := json.Unmarshal(call.body, &share); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if share.ID == uuid.Nil {
+		t.Fatal("并发创建未返回共享 ID")
+	}
+
+	start = make(chan struct{})
+	revoked := make(chan shareCall, workers)
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			revoked <- env.callShare(t, env.srv.revokeConversationShare, owner, "DELETE",
+				"/api/v1/agent/conversation-shares/"+share.ID.String(), nil,
+				map[string]string{"share_id": share.ID.String()})
+		}()
+	}
+	close(start)
+	wg.Wait()
+	close(revoked)
+
+	okCount, conflictCount := 0, 0
+	for call := range revoked {
+		switch call.status {
+		case http.StatusOK:
+			okCount++
+		case http.StatusConflict:
+			conflictCount++
+		default:
+			t.Fatalf("并发撤销共享返回异常状态 %d %s", call.status, call.body)
+		}
+	}
+	if okCount != 1 || conflictCount != workers-1 {
+		t.Fatalf("并发撤销应 1 成功 %d 冲突，得到 ok=%d conflict=%d", workers-1, okCount, conflictCount)
+	}
 }

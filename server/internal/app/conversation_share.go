@@ -44,14 +44,14 @@ func requireConversationShare(ctx context.Context) error {
 
 // conversationShareRow 是 agent_conversation_share 的只读投影。
 type conversationShareRow struct {
-	ID                uuid.UUID  `json:"id"`
-	ConversationID    uuid.UUID  `json:"conversation_id"`
-	SharedWithUserID  uuid.UUID  `json:"shared_with_user_id"`
-	Permission        string     `json:"permission"`
-	CreatedBy         uuid.UUID  `json:"created_by"`
-	ExpiresAt         *time.Time `json:"expires_at,omitempty"`
-	RevokedAt         *time.Time `json:"revoked_at,omitempty"`
-	CreatedAt         time.Time  `json:"created_at"`
+	ID               uuid.UUID  `json:"id"`
+	ConversationID   uuid.UUID  `json:"conversation_id"`
+	SharedWithUserID uuid.UUID  `json:"shared_with_user_id"`
+	Permission       string     `json:"permission"`
+	CreatedBy        uuid.UUID  `json:"created_by"`
+	ExpiresAt        *time.Time `json:"expires_at,omitempty"`
+	RevokedAt        *time.Time `json:"revoked_at,omitempty"`
+	CreatedAt        time.Time  `json:"created_at"`
 }
 
 type conversationShareDTO struct {
@@ -197,7 +197,10 @@ func (s *Server) createConversationShare(w http.ResponseWriter, r *http.Request)
 		return validation("过期时间不能早于当前时间")
 	}
 
-	tx, err := s.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
+	// 使用语句级 ReadCommitted：共享创建是单条 ON CONFLICT upsert + 审计，
+	// 不依赖可重复读快照。若用户双击或网络重试造成同键并发 upsert，RepeatableRead
+	// 会在等待对方提交后抛 40001（CI B-06 实测），把本可幂等的请求变成 500。
+	tx, err := s.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
 	if err != nil {
 		return err
 	}
@@ -320,7 +323,9 @@ func (s *Server) revokeConversationShare(w http.ResponseWriter, r *http.Request)
 	if !canRevoke {
 		return errNotFound
 	}
-	tx, err := s.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
+	// 同创建：撤销为单行条件 UPDATE + 审计，ReadCommitted 下并发撤销由
+	// revoked_at IS NULL 行锁串行化，后者得到「共享已撤销」而非 40001。
+	tx, err := s.db.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
 	if err != nil {
 		return err
 	}
