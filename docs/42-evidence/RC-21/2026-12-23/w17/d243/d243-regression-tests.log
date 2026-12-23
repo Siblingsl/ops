@@ -1,0 +1,341 @@
+TAP version 13
+# Subtest: B-07.1: 只读 + 来源白名单在桥侧前置拒绝，且不派发
+ok 1 - B-07.1: 只读 + 来源白名单在桥侧前置拒绝，且不派发
+  ---
+  duration_ms: 87.6225
+  type: 'test'
+  ...
+# Subtest: B-07.2: 访问模式可动态切换并回到旧行为
+ok 2 - B-07.2: 访问模式可动态切换并回到旧行为
+  ---
+  duration_ms: 40.0857
+  type: 'test'
+  ...
+# Subtest: B-07.3: 扩展第二道只读/来源校验与 mode 处理已登记
+ok 3 - B-07.3: 扩展第二道只读/来源校验与 mode 处理已登记
+  ---
+  duration_ms: 3.1362
+  type: 'test'
+  ...
+# Subtest: B-07.4: 桥无 cookie/storage 读写动作（比只读清单更严）
+ok 4 - B-07.4: 桥无 cookie/storage 读写动作（比只读清单更严）
+  ---
+  duration_ms: 1.4546
+  type: 'test'
+  ...
+# Subtest: B-07.5: 来源白名单只做“防乱跑”，不宣称数据边界
+ok 5 - B-07.5: 来源白名单只做“防乱跑”，不宣称数据边界
+  ---
+  duration_ms: 3.284
+  type: 'test'
+  ...
+# Subtest: DT-02: 注入生产 guard 后，四个诊断通道拒绝非诊断窗来源
+ok 6 - DT-02: 注入生产 guard 后，四个诊断通道拒绝非诊断窗来源
+  ---
+  duration_ms: 13.3508
+  type: 'test'
+  ...
+# Subtest: DT-02: 诊断窗来源放行，get-state 返回快照
+ok 7 - DT-02: 诊断窗来源放行，get-state 返回快照
+  ---
+  duration_ms: 4.8383
+  type: 'test'
+  ...
+# Subtest: DT-02: 未注入 guard（缺省严格）时任何来源都拒绝——注册必须显式给守卫
+ok 8 - DT-02: 未注入 guard（缺省严格）时任何来源都拒绝——注册必须显式给守卫
+  ---
+  duration_ms: 2.9577
+  type: 'test'
+  ...
+# Subtest: DT-02: revoke 在桥未运行时返回 {ok:false,reason}，不再无条件 ok:true
+ok 9 - DT-02: revoke 在桥未运行时返回 {ok:false,reason}，不再无条件 ok:true
+  ---
+  duration_ms: 1.8844
+  type: 'test'
+  ...
+# Subtest: DT-02: revoke 在桥运行时返回 {ok:true,generation} 且递增 generation
+ok 10 - DT-02: revoke 在桥运行时返回 {ok:true,generation} 且递增 generation
+  ---
+  duration_ms: 3.7987
+  type: 'test'
+  ...
+# Subtest: DT-02: confirm-pairing 与 dispatch 未运行时的拒绝语义保持既有口径
+ok 11 - DT-02: confirm-pairing 与 dispatch 未运行时的拒绝语义保持既有口径
+  ---
+  duration_ms: 1.6612
+  type: 'test'
+  ...
+# Subtest: DT-02: dispatch 将 request_id 第三参原样透传给桥
+ok 12 - DT-02: dispatch 将 request_id 第三参原样透传给桥
+  ---
+  duration_ms: 0.828
+  type: 'test'
+  ...
+# Subtest: DT-02: 生产 handler、preload 与诊断页都保留 request_id 第三参
+ok 13 - DT-02: 生产 handler、preload 与诊断页都保留 request_id 第三参
+  ---
+  duration_ms: 1.8152
+  type: 'test'
+  ...
+# Subtest: DT-02: .build/browser-bridge/diagnostics.html 存在（诊断窗 loadFile 才能成功）
+ok 14 - DT-02: .build/browser-bridge/diagnostics.html 存在（诊断窗 loadFile 才能成功）
+  ---
+  duration_ms: 2.0841
+  type: 'test'
+  ...
+# Subtest: DT-02: 源码层诊断 handler 不再忽略 event（guard 已接线）
+ok 15 - DT-02: 源码层诊断 handler 不再忽略 event（guard 已接线）
+  ---
+  duration_ms: 3.1258
+  type: 'test'
+  ...
+# Subtest: BR-09：Agent navigate 不带 active:true / bringToFront，只有 activate_tab 切前台
+ok 16 - BR-09：Agent navigate 不带 active:true / bringToFront，只有 activate_tab 切前台
+  ---
+  duration_ms: 3.1773
+  type: 'test'
+  ...
+# Subtest: BR-09：后台截图如实失败，不通过切换标签伪造可截
+ok 17 - BR-09：后台截图如实失败，不通过切换标签伪造可截
+  ---
+  duration_ms: 0.4796
+  type: 'test'
+  ...
+# Subtest: BR-09：服务端 Agent 动作白名单不登记 activate_tab
+ok 18 - BR-09：服务端 Agent 动作白名单不登记 activate_tab
+  ---
+  duration_ms: 1.0945
+  type: 'test'
+  ...
+# Subtest: Q-22：loadState 首装分支把生成的实例 ID 并入返回值
+ok 19 - Q-22：loadState 首装分支把生成的实例 ID 并入返回值
+  ---
+  duration_ms: 0.5465
+  type: 'test'
+  ...
+# Subtest: Q-22：loadState 并发调用单飞，避免生成两个实例 ID
+ok 20 - Q-22：loadState 并发调用单飞，避免生成两个实例 ID
+  ---
+  duration_ms: 0.4311
+  type: 'test'
+  ...
+# Subtest: frame codec roundtrip and size limit
+ok 21 - frame codec roundtrip and size limit
+  ---
+  duration_ms: 74.4751
+  type: 'test'
+  ...
+# Subtest: envelope validator: version, types, hmac, replay
+ok 22 - envelope validator: version, types, hmac, replay
+  ---
+  duration_ms: 6.1206
+  type: 'test'
+  ...
+# Subtest: command ledger: idempotency, conflict, one-way states, unknown sweep
+ok 23 - command ledger: idempotency, conflict, one-way states, unknown sweep
+  ---
+  duration_ms: 103.7461
+  type: 'test'
+  ...
+# Subtest: bridge e2e: pairing -> dispatch -> result -> idempotent -> unknown -> revoke
+ok 24 - bridge e2e: pairing -> dispatch -> result -> idempotent -> unknown -> revoke
+  ---
+  duration_ms: 4304.6601
+  type: 'test'
+  ...
+# Subtest: bridge dispatchAndWait: payload on success, real codes on failure, timeout
+ok 25 - bridge dispatchAndWait: payload on success, real codes on failure, timeout
+  ---
+  duration_ms: 235.9435
+  type: 'test'
+  ...
+# Subtest: A14: HMAC 材料含 nonce/payload_hash（伪造/替换被拒）
+ok 26 - A14: HMAC 材料含 nonce/payload_hash（伪造/替换被拒）
+  ---
+  duration_ms: 11.3413
+  type: 'test'
+  ...
+# Subtest: A14: lastSeqIn 持久化——重启后拒绝重放更早 seq
+ok 27 - A14: lastSeqIn 持久化——重启后拒绝重放更早 seq
+  ---
+  duration_ms: 9.2845
+  type: 'test'
+  ...
+# Subtest: A14: native host 单实例锁——第二实例拒绝并输出 bridge_busy
+ok 28 - A14: native host 单实例锁——第二实例拒绝并输出 bridge_busy
+  ---
+  duration_ms: 0.3088
+  type: 'test'
+  ...
+# Subtest: A14-6: 三方 HKDF 派生逐字节一致（桥 / 宿主 / 扩展）
+ok 29 - A14-6: 三方 HKDF 派生逐字节一致（桥 / 宿主 / 扩展）
+  ---
+  duration_ms: 5.6956
+  type: 'test'
+  ...
+# Subtest: A14-6: v2 协商——派生 key 生效，根密钥签名被拒
+ok 30 - A14-6: v2 协商——派生 key 生效，根密钥签名被拒
+  ---
+  duration_ms: 190.7849
+  type: 'test'
+  ...
+# Subtest: A14-6: 宿主分段协商——旧扩展降级 v1，桥段不受影响
+ok 31 - A14-6: 宿主分段协商——旧扩展降级 v1，桥段不受影响
+  ---
+  duration_ms: 1.5402
+  type: 'test'
+  ...
+# Subtest: A14-6: 旧宿主不声明能力时回退 v1（握手与签名语义不变）
+ok 32 - A14-6: 旧宿主不声明能力时回退 v1（握手与签名语义不变）
+  ---
+  duration_ms: 117.1432
+  type: 'test'
+  ...
+# Subtest: A30b: 扩展 hello 只记录实例 ID，不重置配对会话
+ok 33 - A30b: 扩展 hello 只记录实例 ID，不重置配对会话
+  ---
+  duration_ms: 375.4347
+  type: 'test'
+  ...
+# Subtest: A30b: pairingSnapshot 白名单字段，绝不含会话密钥
+ok 34 - A30b: pairingSnapshot 白名单字段，绝不含会话密钥
+  ---
+  duration_ms: 2.2464
+  type: 'test'
+  ...
+# Subtest: B-02B.1 debugger 是可选权限，必须由 popup 用户手势请求
+ok 35 - B-02B.1 debugger 是可选权限，必须由 popup 用户手势请求
+  ---
+  duration_ms: 8.2945
+  type: 'test'
+  ...
+# Subtest: B-02B.2 只允许 Input.dispatchMouseEvent / Input.insertText，不接受任意 CDP 方法
+ok 36 - B-02B.2 只允许 Input.dispatchMouseEvent / Input.insertText，不接受任意 CDP 方法
+  ---
+  duration_ms: 4.53
+  type: 'test'
+  ...
+# Subtest: B-02B.3 可信输入动作登记到三处白名单，只读拒绝写动作
+ok 37 - B-02B.3 可信输入动作登记到三处白名单，只读拒绝写动作
+  ---
+  duration_ms: 2.3048
+  type: 'test'
+  ...
+# Subtest: B-02B.4 默认关闭：需开关 + 可选权限 + 已跟踪的自己的附着
+ok 38 - B-02B.4 默认关闭：需开关 + 可选权限 + 已跟踪的自己的附着
+  ---
+  duration_ms: 8.9121
+  type: 'test'
+  ...
+# Subtest: B-02B.5 冲突明确失败不抢 DevTools；tab 关闭/revoke 释放附着
+ok 39 - B-02B.5 冲突明确失败不抢 DevTools；tab 关闭/revoke 释放附着
+  ---
+  duration_ms: 3.5213
+  type: 'test'
+  ...
+# Subtest: B-02B.6 可信输入不破坏 B-04：不请求 MAIN world，不开启页面可感知调试域
+ok 40 - B-02B.6 可信输入不破坏 B-04：不请求 MAIN world，不开启页面可感知调试域
+  ---
+  duration_ms: 1.1839
+  type: 'test'
+  ...
+# Subtest: B-01: 扩展卡片安全契约（closed root / isTrusted / 注入范围 / 抗移除）
+ok 41 - B-01: 扩展卡片安全契约（closed root / isTrusted / 注入范围 / 抗移除）
+  ---
+  duration_ms: 10.0599
+  type: 'test'
+  ...
+# Subtest: B-01: 宿主固定信封接受 page_status / handoff_complete
+ok 42 - B-01: 宿主固定信封接受 page_status / handoff_complete
+  ---
+  duration_ms: 2.6665
+  type: 'test'
+  ...
+# Subtest: B-01: 桥白名单登记 handoff_request，不登记任意 JS
+ok 43 - B-01: 桥白名单登记 handoff_request，不登记任意 JS
+  ---
+  duration_ms: 0.2914
+  type: 'test'
+  ...
+# Subtest: B-01: requestHandoff -> command -> handoff_complete 完成
+ok 44 - B-01: requestHandoff -> command -> handoff_complete 完成
+  ---
+  duration_ms: 177.5808
+  type: 'test'
+  ...
+# Subtest: B-01: 未知 handoffId / tab 不匹配的完成被丢弃
+ok 45 - B-01: 未知 handoffId / tab 不匹配的完成被丢弃
+  ---
+  duration_ms: 1231.6329
+  type: 'test'
+  ...
+# Subtest: B-01: 未配对 / 非法 tab 的 requestHandoff 直接失败，不伪造完成
+ok 46 - B-01: 未配对 / 非法 tab 的 requestHandoff 直接失败，不伪造完成
+  ---
+  duration_ms: 4.8287
+  type: 'test'
+  ...
+# Subtest: DT-08-9: ipc/browser.ts 存在且承载 3 个 browser 通道
+ok 47 - DT-08-9: ipc/browser.ts 存在且承载 3 个 browser 通道
+  ---
+  duration_ms: 3.117
+  type: 'test'
+  ...
+# Subtest: DT-08-9: main.ts 不再内联 browser 通道（mcp 通道已在 ipc/mcp.ts 不受影响）
+ok 48 - DT-08-9: main.ts 不再内联 browser 通道（mcp 通道已在 ipc/mcp.ts 不受影响）
+  ---
+  duration_ms: 1.8984
+  type: 'test'
+  ...
+# Subtest: DT-08-9: 防线语义逐字节保留（桥状态如实报错/脱敏上限）
+ok 49 - DT-08-9: 防线语义逐字节保留（桥状态如实报错/脱敏上限）
+  ---
+  duration_ms: 5.1099
+  type: 'test'
+  ...
+# Subtest: Q-22：扩展 hello 早于桥连接时缓冲补发，桥先收宿主 hello 再收实例 ID
+ok 50 - Q-22：扩展 hello 早于桥连接时缓冲补发，桥先收宿主 hello 再收实例 ID
+  ---
+  duration_ms: 1193.1814
+  type: 'test'
+  ...
+# Subtest: B-10.1 连续 5 次失败作废全部 pending；原正确短码也失效
+ok 51 - B-10.1 连续 5 次失败作废全部 pending；原正确短码也失效
+  ---
+  duration_ms: 2.1628
+  type: 'test'
+  ...
+# Subtest: B-10.1 成功清零；用户显式 reset 才解锁
+ok 52 - B-10.1 成功清零；用户显式 reset 才解锁
+  ---
+  duration_ms: 0.4754
+  type: 'test'
+  ...
+# Subtest: B-10.2 过期 pending 自动剔除，不参与计数
+ok 53 - B-10.2 过期 pending 自动剔除，不参与计数
+  ---
+  duration_ms: 0.4678
+  type: 'test'
+  ...
+# Subtest: B-10.3 串行队列保证读-改-写不丢条目，异常不阻塞后续
+ok 54 - B-10.3 串行队列保证读-改-写不丢条目，异常不阻塞后续
+  ---
+  duration_ms: 82.7569
+  type: 'test'
+  ...
+# Subtest: B-10.4 短码仍不作为认证凭据；ECDH/token 掩码不引入
+ok 55 - B-10.4 短码仍不作为认证凭据；ECDH/token 掩码不引入
+  ---
+  duration_ms: 2.8709
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5896.1783
+EXIT=0 ELAPSED=6.0660723s

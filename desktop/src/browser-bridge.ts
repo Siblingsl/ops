@@ -149,6 +149,62 @@ function normalizeOrigin(value: unknown): string {
   }
 }
 
+/** D-243（EXT-01 保守边界）：绑定来源归一化；与桥内 navigate 白名单同一口径，导出供守卫测试复用。 */
+export const normalizeBindingOrigin = normalizeOrigin;
+
+/** 合法 chrome-extension 来源：`chrome-extension://<32 个 a-p 字母>/`（扩展 ID 形态）。 */
+export function isChromeExtensionOrigin(value: unknown): boolean {
+  return /^chrome-extension:\/\/[a-p]{32}\/?$/i.test(String(value ?? '').trim());
+}
+
+/** 来源是否在绑定白名单内；空白名单 = 不限制（沿用既有旧行为，不擅自收紧）。 */
+export function isAllowedBindingOrigin(origin: string, allowlist: ReadonlySet<string> | string[]): boolean {
+  if (!origin) return false;
+  const set = allowlist instanceof Set
+    ? allowlist
+    : new Set(Array.from(allowlist, normalizeBindingOrigin).filter(Boolean));
+  return set.has(origin);
+}
+
+/**
+ * D-243：本地控制端口的来源守卫。浏览器侧带 `Origin` 时只放行回环来源；
+ * 不带 Origin（本机 curl / 本机 IPC 转发）按既有行为放行；其余 web 来源拒绝。
+ */
+export function isControlOriginAllowed(origin: unknown): boolean {
+  const raw = String(origin ?? '').trim();
+  if (!raw || raw === 'null') return true;
+  try {
+    const url = new URL(raw);
+    return url.protocol === 'http:' && (url.hostname === '127.0.0.1' || url.hostname === 'localhost');
+  } catch {
+    return false;
+  }
+}
+
+const REDACTED_LOG_VALUE = '[redacted]';
+// D-243：进日志前必须剔除的敏感字段名（会话密钥/派生盐/令牌/签名材料/一次性值等）。
+const SECRET_LOG_FIELD = /(^|[^a-z])(session[_-]?key|hkdf[_-]?salt|secret|token|password|passwd|passcode|pwd|otp|api[_-]?key|access[_-]?key|refresh[_-]?key|signature|sig|hmac|nonce|cookie|credential|csrf|xsrf|auth(orization)?)([^a-z]|$)/i;
+
+/**
+ * D-243：错误/诊断载荷进日志前脱敏。密钥字段与长 base64/hex 串替换为 `[redacted]`；
+ * 普通文案原样保留。递归深度封顶，避免超大载荷展开。
+ */
+export function redactBridgeLogValue(value: unknown, depth = 0): unknown {
+  if (depth > 6) return REDACTED_LOG_VALUE;
+  if (Array.isArray(value)) return value.map((item) => redactBridgeLogValue(item, depth + 1));
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+      out[key] = SECRET_LOG_FIELD.test(key) ? REDACTED_LOG_VALUE : redactBridgeLogValue(item, depth + 1);
+    }
+    return out;
+  }
+  if (typeof value === 'string' && /^(?:[A-Za-z0-9+/]{40,}={0,2}|[0-9a-f]{32,})$/i.test(value)) {
+    return REDACTED_LOG_VALUE;
+  }
+  return value;
+}
+
 /** 命令账本：request_id 幂等、状态单向推进、JSON 文件持久化。 */
 export class CommandLedger {
   private entries = new Map<string, LedgerEntry>();
@@ -277,7 +333,8 @@ export interface BridgeOptions {
 export class BrowserBridge {
   readonly generation = { n: 0 };
   state: BridgeState = 'unpaired';
-  pairing: { id: string; code: string; expires_at: number } | null = null;
+  // D-243（EXT-01 保守边界）：consumedAt 非空即表示该短码已被一次性消费，不可再次确认。
+  pairing: { id: string; code: string; expires_at: number; consumedAt: number | null } | null = null;
   hostInfo: { host_instance_id: string; pid: number; connected_at: number } | null = null;
   // A30b：扩展实例 ID（来自扩展 hello 经 native host JSON 透传；配对确认时随
   // pairingSnapshot 交给渲染器组装服务端 binding）。会话密钥绝不在此暴露。
@@ -584,6 +641,7 @@ export class BrowserBridge {
         id: crypto.randomUUID(),
         code: String(crypto.randomInt(0, 1_000_000)).padStart(6, '0'),
         expires_at: Date.now() + PAIRING_TTL_MS,
+        consumedAt: null,
       };
       this.sessionKey = null;
       this.seqOut = 0;
@@ -596,7 +654,8 @@ export class BrowserBridge {
       this.hkdfSalt = null;
       this.messageKey = null;
       this.send({ v: PROTOCOL_VERSION, type: 'pairing_start', payload: { pairing_id: this.pairing.id, code: this.pairing.code, expires_at: this.pairing.expires_at } });
-      this.emit('pairing', `pairing started, code ${this.pairing.code} host=${payload.host_instance_id?.slice(0, 8)} pid=${payload.pid} crypto=v${this.cryptoVersion}`);
+      // D-243：短码明文只留在受守卫的配对快照（pairingSnapshot）供人工核对；日志/事件不落短码。
+      this.emit('pairing', `pairing started host=${payload.host_instance_id?.slice(0, 8)} pid=${payload.pid} crypto=v${this.cryptoVersion}`);
       if (this.autoPair) setTimeout(() => void this.confirmPairing(), 200);
       return;
     }
@@ -668,7 +727,8 @@ export class BrowserBridge {
       this.emit('revoke', 'host confirmed revoke');
     }
     if (msg.type === 'error') {
-      this.emit('log', `host/extension error: ${JSON.stringify(msg.payload ?? null)}`);
+      // D-243：错误载荷进日志前脱敏（会话密钥/盐/令牌/签名材料等不落日志）。
+      this.emit('log', `host/extension error: ${JSON.stringify(redactBridgeLogValue(msg.payload ?? null))}`);
       return;
     }
     // DEV-AI27-10（W10b）：侧栏草稿→原会话（27 §10.2：真实受理在 OPS 业务窗；
@@ -697,9 +757,10 @@ export class BrowserBridge {
     }
   }
 
-  /** 人工核对短码后确认配对；仅 pairing 态且未过期有效。 */
+  /** 人工核对短码后确认配对；仅 pairing 态、未过期、且短码未被一次性消费过。 */
   confirmPairing(): { ok: boolean; reason?: string } {
     if (this.state !== 'pairing' || !this.pairing) return { ok: false, reason: 'not pairing' };
+    if (this.pairing.consumedAt != null) return { ok: false, reason: 'pairing_already_used' };
     if (Date.now() > this.pairing.expires_at) {
       this.pairing = null;
       this.state = 'unpaired';
@@ -726,6 +787,8 @@ export class BrowserBridge {
       this.messageKey = null;
     }
     this.send({ v: PROTOCOL_VERSION, type: 'pairing_confirm', payload });
+    // D-243：短码一次性消费——确认成功后标记已用，同一记录不得再次确认（state 守卫之外的第二道）。
+    this.pairing = { ...this.pairing, consumedAt: Date.now() };
     this.state = 'paired';
     this.emit('state', 'paired');
     // B-07/B-02A：配置了只读/来源白名单/人类化时，配对建立后立即下发访问模式；默认旧行为不额外发信封。
@@ -875,8 +938,8 @@ export class BrowserBridge {
       return { accepted: false, error_code: 'browser_read_only', reason: `read-only session rejects ${action}` };
     }
     if (action === 'navigate' && this.allowedOrigins.size > 0) {
-      const target = normalizeOrigin((payload as { url?: unknown } | null)?.url);
-      if (!target || !this.allowedOrigins.has(target)) {
+      const target = normalizeBindingOrigin((payload as { url?: unknown } | null)?.url);
+      if (!target || !isAllowedBindingOrigin(target, this.allowedOrigins)) {
         this.emit('log', `dispatch rejected: origin ${target || '(invalid)'} not in allowlist`);
         return { accepted: false, error_code: 'browser_origin_not_allowed', reason: `origin not allowed: ${target || '(invalid)'}` };
       }
@@ -979,6 +1042,11 @@ export class BrowserBridge {
       res.writeHead(code);
       res.end(JSON.stringify(body));
     };
+    // D-243：控制端口只接受回环来源；浏览器发起且带非回环 Origin 的请求一律拒绝。
+    if (!isControlOriginAllowed(req.headers.origin)) {
+      reply(403, { error: 'origin not allowed' });
+      return;
+    }
     if (req.method === 'GET' && (req.url === '/state' || req.url === '/')) {
       reply(200, this.snapshot());
       return;

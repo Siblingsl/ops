@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: D-243 配对：确认成功后短码被一次性消费，重复确认被拒绝
+ok 1 - D-243 配对：确认成功后短码被一次性消费，重复确认被拒绝
+  ---
+  duration_ms: 64.3314
+  type: 'test'
+  ...
+# Subtest: D-243 配对：超过 5 分钟 TTL 拒绝确认并清空待确认记录
+ok 2 - D-243 配对：超过 5 分钟 TTL 拒绝确认并清空待确认记录
+  ---
+  duration_ms: 15.4085
+  type: 'test'
+  ...
+# Subtest: D-243 配对：撤销后待确认记录清空，不可再确认
+ok 3 - D-243 配对：撤销后待确认记录清空，不可再确认
+  ---
+  duration_ms: 14.1176
+  type: 'test'
+  ...
+# Subtest: D-243 脱敏：配对短码、会话密钥/盐/令牌/nonce 不进入日志事件
+ok 4 - D-243 脱敏：配对短码、会话密钥/盐/令牌/nonce 不进入日志事件
+  ---
+  duration_ms: 34.9845
+  type: 'test'
+  ...
+# Subtest: D-243 脱敏：redactBridgeLogValue 递归剔除敏感字段与长 base64/hex 串
+ok 5 - D-243 脱敏：redactBridgeLogValue 递归剔除敏感字段与长 base64/hex 串
+  ---
+  duration_ms: 0.5876
+  type: 'test'
+  ...
+# Subtest: D-243 来源：normalizeBindingOrigin 只保留 http(s) origin
+ok 6 - D-243 来源：normalizeBindingOrigin 只保留 http(s) origin
+  ---
+  duration_ms: 0.5127
+  type: 'test'
+  ...
+# Subtest: D-243 来源：合法 chrome-extension 来源识别，非法形态拒绝
+ok 7 - D-243 来源：合法 chrome-extension 来源识别，非法形态拒绝
+  ---
+  duration_ms: 0.4769
+  type: 'test'
+  ...
+# Subtest: D-243 来源：绑定白名单只放行已授权 origin，未授权拒绝
+ok 8 - D-243 来源：绑定白名单只放行已授权 origin，未授权拒绝
+  ---
+  duration_ms: 0.3897
+  type: 'test'
+  ...
+# Subtest: D-243 来源：控制端口只放行回环来源，外部 web 来源拒绝
+ok 9 - D-243 来源：控制端口只放行回环来源，外部 web 来源拒绝
+  ---
+  duration_ms: 0.6575
+  type: 'test'
+  ...
+# Subtest: D-243 导航：未授权 origin 仍被白名单守卫拒绝（不破坏既有协议）
+ok 10 - D-243 导航：未授权 origin 仍被白名单守卫拒绝（不破坏既有协议）
+  ---
+  duration_ms: 16.7548
+  type: 'test'
+  ...
+# Subtest: D-243 注册：合法 32 位 a-p 扩展 ID 通过，非法形态拒绝
+ok 11 - D-243 注册：合法 32 位 a-p 扩展 ID 通过，非法形态拒绝
+  ---
+  duration_ms: 2.9233
+  type: 'test'
+  ...
+# Subtest: D-243 注册：extensionOrigin 只生成 chrome-extension://<id>/，非法 ID 抛错
+ok 12 - D-243 注册：extensionOrigin 只生成 chrome-extension://<id>/，非法 ID 抛错
+  ---
+  duration_ms: 1.195
+  type: 'test'
+  ...
+# Subtest: D-243 注册：allowed_origins 仅含本扩展一个 chrome-extension 来源
+ok 13 - D-243 注册：allowed_origins 仅含本扩展一个 chrome-extension 来源
+  ---
+  duration_ms: 2.1625
+  type: 'test'
+  ...
+# Subtest: D-243 注册：isAllowedHostOrigin 拒绝 web 来源与其它扩展来源
+ok 14 - D-243 注册：isAllowedHostOrigin 拒绝 web 来源与其它扩展来源
+  ---
+  duration_ms: 0.556
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 346.3335
+EXIT=0 ELAPSED=0.5052612s

@@ -25,6 +25,29 @@ function computeExtensionId(spkiDer) {
   return id;
 }
 
+// D-243（EXT-01 保守边界）：Native Host 来源白名单只允许本扩展自身的合法
+// chrome-extension 来源。扩展 ID 为 32 个 a-p 字母；形态非法时拒绝生成白名单，
+// 不把任意 web origin / 其它扩展写进 host manifest。
+function isValidExtensionId(id) {
+  return typeof id === 'string' && /^[a-p]{32}$/.test(id);
+}
+
+function extensionOrigin(extensionId) {
+  if (!isValidExtensionId(extensionId)) {
+    throw new Error('无效的扩展 ID，无法生成 Native Messaging 来源白名单');
+  }
+  return `chrome-extension://${extensionId}/`;
+}
+
+function allowedOriginsForExtension(extensionId) {
+  return [extensionOrigin(extensionId)];
+}
+
+// 仅允许 chrome-extension 形态来源；校验给定 origin 是否为本扩展合法来源。
+function isAllowedHostOrigin(origin, extensionId) {
+  return extensionOrigin(extensionId) === String(origin ?? '').trim();
+}
+
 function ensureManifestKey() {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (manifest.key && manifest.key.length > 300) {
@@ -59,7 +82,8 @@ function writeHostFiles(extensionId, nodeExe) {
     description: 'OPS Desktop Native Messaging Host (W02 verification)',
     path: path.join(hostDir, 'run-host.bat'),
     type: 'stdio',
-    allowed_origins: [`chrome-extension://${extensionId}/`],
+    // D-243：来源白名单只含本扩展合法 chrome-extension 来源。
+    allowed_origins: allowedOriginsForExtension(extensionId),
   };
   const manifestJsonPath = path.join(hostDir, `${HOST_NAME}.json`);
   fs.writeFileSync(manifestJsonPath, JSON.stringify(hostManifest, null, 2) + '\n');
@@ -104,4 +128,15 @@ console.log('W12 说明：打包安装后，host manifest 路径应指向安装�
   + '当前注册为本机开发路径，卸载用 --unregister。');
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  computeExtensionId,
+  isValidExtensionId,
+  extensionOrigin,
+  allowedOriginsForExtension,
+  isAllowedHostOrigin,
+  HOST_NAME,
+};
