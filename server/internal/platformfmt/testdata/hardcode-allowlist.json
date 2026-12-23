@@ -896,6 +896,46 @@
       "file": "desktop/src/platforms/rules/rulepack-loader.ts",
       "category": "registry",
       "reason": "通用 RulePack 加载器内置平台域名轮廓注册表（xhs 轮廓；planned 平台未登记轮廓即拒绝热更新）"
+    },
+    {
+      "file": "server/internal/crawl/client.go",
+      "category": "compat",
+      "reason": "既有小红书采集/回读链路域名轮廓识别（xhs_page），随平台适配收口"
+    },
+    {
+      "file": "server/internal/crawl/page.go",
+      "category": "compat",
+      "reason": "既有采集页 Source.Kind 判断（xhs_page/wechat_page），随采集链路收口"
+    },
+    {
+      "file": "server/internal/crawl/sources.go",
+      "category": "compat",
+      "reason": "既有头条 RSS/榜单来源 Key（toutiao），随采集链路收口"
+    },
+    {
+      "file": "server/internal/externaldata/preset.go",
+      "category": "deferred",
+      "reason": "仅注释提及平台取值（xhs/wechat_mp），无代码特判；外部报表解析模型待注册表通用化"
+    },
+    {
+      "file": "server/internal/layout/schema.go",
+      "category": "deferred",
+      "reason": "B-12/D-235 排版模板 legacy 平台模型（含 xiaohongshu 旧 key），与注册表体系差异待收口"
+    },
+    {
+      "file": "server/internal/mock/hot.go",
+      "category": "compat",
+      "reason": "本地模拟热点路由 /mock/hot/toutiao（测试夹具）"
+    },
+    {
+      "file": "server/internal/skills/builtin.go",
+      "category": "deferred",
+      "reason": "内置技能平台绑定（单平台 + 全 available 清单），平台取值经 fields.go 注册表校验；全 available 清单待注册表派生"
+    },
+    {
+      "file": "server/internal/skills/reddit_signal.go",
+      "category": "deferred",
+      "reason": "builtin:reddit_signal_synthesis 全 available 平台清单，待注册表派生收口"
     }
   ]
 }

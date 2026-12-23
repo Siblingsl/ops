@@ -1,0 +1,13 @@
+# ops/internal/layout.test
+C:\Users\User\go\pkg\mod\golang.org\toolchain@v0.0.1-go1.26.12.windows-amd64\pkg\tool\windows_amd64\link.exe: cannot open file C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: open C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: The system cannot find the file specified.
+# ops/internal/externaldata.test
+C:\Users\User\go\pkg\mod\golang.org\toolchain@v0.0.1-go1.26.12.windows-amd64\pkg\tool\windows_amd64\link.exe: cannot open file C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: open C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: The system cannot find the file specified.
+# ops/internal/crawl.test
+C:\Users\User\go\pkg\mod\golang.org\toolchain@v0.0.1-go1.26.12.windows-amd64\pkg\tool\windows_amd64\link.exe: cannot open file C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: open C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: The system cannot find the file specified.
+FAIL	ops/internal/crawl [build failed]
+FAIL	ops/internal/externaldata [build failed]
+FAIL	ops/internal/layout [build failed]
+# ops/internal/mock.test
+C:\Users\User\go\pkg\mod\golang.org\toolchain@v0.0.1-go1.26.12.windows-amd64\pkg\tool\windows_amd64\link.exe: cannot open file C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: open C:\Users\User\AppData\Local\go-build\2c\2c39f00b6ba6a8bec6adc2fcc868983a962f492cdfa7e630a51d2dad3760a64c-d: The system cannot find the file specified.
+FAIL	ops/internal/mock [build failed]
+FAIL

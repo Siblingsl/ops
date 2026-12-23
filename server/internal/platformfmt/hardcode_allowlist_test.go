@@ -12,9 +12,9 @@ import (
 // C-04 UC-04-1：平台 ID（toutiao/wechat_mp/xhs）生产引用盘点白名单与防回流守卫。
 //
 // 扫描范围之外：测试文件、数据库迁移、docs、生成物（shared/platform-registry.ts）、
-// node_modules/.build 等。白名单三分类：
+// node_modules/.build、桌面脚本/桌面 E2E 夹具等。白名单三分类：
 //   - registry：注册表定义与派生，无需迁移；
-//   - compat：既有发布包/执行器/回执/通道/适配器/历史兼容，随 C-05/06/07 适配收口；
+//   - compat：既有发布包/执行器/回执/通道/适配器/历史兼容/采集夹具，随 C-05/06/07 适配收口；
 //   - deferred：需新能力或通用化重构，列入后续波次计划，本 Phase 0 不处理。
 
 var platformIDRe = regexp.MustCompile(`toutiao|wechat_mp|xhs`)
@@ -26,14 +26,19 @@ type hardcodeAllowlistEntry struct {
 }
 
 type hardcodeAllowlistFile struct {
-	Version int                    `json:"version"`
-	Note    string                 `json:"note"`
+	Version int                      `json:"version"`
+	Note    string                   `json:"note"`
 	Entries []hardcodeAllowlistEntry `json:"entries"`
 }
 
 var hardcodeScanRoots = []string{
 	"server/internal/app",
 	"server/internal/platformfmt",
+	"server/internal/crawl",
+	"server/internal/externaldata",
+	"server/internal/layout",
+	"server/internal/mock",
+	"server/internal/skills",
 	"server/cmd/ops",
 	"server/cmd/ops-e2e",
 	"desktop/src",
