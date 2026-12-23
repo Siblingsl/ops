@@ -459,8 +459,8 @@ type PlatformDescriptor struct {
 | **OAuth 凭证** | `POST /oauth/{provider}/authorize-url`、`POST /oauth/{provider}/callback`、`GET /oauth/{provider}/status`、`DELETE /oauth/{provider}/credentials/{id}` | Owner | 新增 | 承接 YouTube / Reddit 官方 OAuth 2.0 授权、状态探测与撤销 |
 | **YouTube 私密上传** | `POST /works/{id}/youtube/private-upload/init`、`POST /works/{id}/youtube/private-upload/complete` | Editor+ | 新增 | 初始化 Resumable Upload 会话（**代码硬锁 `privacyStatus="private"`**）；桌面直传完成后由服务端挂封面/字幕/多语言元数据并写 `publish_task` 回执（**路由不含 `draft`！**） |
 | **YouTube 数据同步** | `POST /accounts/{id}/youtube/analytics-sync` | Editor+ | 新增 | 手动触发拉取单账号 YouTube Analytics API 精确表现数据，并保留 CTR 缺失提示 |
-| **统一发布引擎** | 复用既有 `POST /works/{id}/publish-manifests`、`POST /works/{id}/publish-tasks`、`GET /publish/capabilities`、`POST /works/{id}/published` | Editor+ | **复用扩展** | 视频号/B站/YouTube 全部纳入既有四态台账与能力矩阵；`submit-now` 服务端显式拒绝 `wechat_channels` / `bilibili` / `youtube`（均返回 `409 direct_submit_not_supported`） |
-| **Reddit 情报雷达** | `GET /intelligence/presets`、`GET /intelligence/sources`、`POST /intelligence/sources`、`PATCH /intelligence/sources/{id}`、`POST /intelligence/sources/{id}/refresh` | Owner/Editor | 新增 | 管理 Subreddit 雷达配置与受控刷新（受 `crawl_mode` 和频率下限保护） |
+| **统一发布引擎** | 复用既有 `POST /works/{id}/publish-manifests`、`POST /works/{id}/publish-tasks`、`GET /publish/capabilities`、`POST /works/{id}/published` | Editor+ | **复用扩展** | 视频号/B站/YouTube 全部纳入既有四态台账与能力矩阵；`submit-now` 服务端显式拒绝 `wechat_channels` / `bilibili` / `youtube`（均返回 `409 direct_submit_not_supported`）。**D-250.8（O8）延后平台写入开放**：视频号 / B站在真实账号与开放决策到位前保持 `planned`，只展示不可写入；一次只开一个平台并保留回滚；不出现批量写入按钮 / 接口 |
+| **Reddit 情报雷达** | `GET /intelligence/presets`、`GET /intelligence/sources`、`POST /intelligence/sources`、`PATCH /intelligence/sources/{id}`、`POST /intelligence/sources/{id}/refresh` | Owner（**D-250.7 / O7 维持 requireOwner**：create / patch / refresh 仅 Owner，Editor 403；W16 回归 `TestW16ACDIntelligenceSourceOwnerOnlyBoundary`。放开 Editor 须先做权限矩阵 / 审计评审并回改本表与测试） | 新增 | 管理 Subreddit 雷达配置与受控刷新（受 `crawl_mode` 和频率下限保护） |
 | **Reddit 信号消费** | `GET /intelligence/signals`、`POST /intelligence/signals/capture-url`、`POST /intelligence/signals/desktop-capture`、`POST /intelligence/signals/{id}/synthesize`、`POST /intelligence/signals/{id}/adopt-topic`、`POST /intelligence/signals/{id}/save-material`、`POST /intelligence/signals/{id}/dismiss` | Editor+ | 新增 | **全部单对象操作**（`adopt-topic` / `save-material` 拒绝数组请求体，仿 `TestHC22`）；支持用户桌面浏览一键摘取单帖信号 |
 
 ### 6.2 后端关键红线避雷检查表（开发前必对）
@@ -609,7 +609,7 @@ type PlatformDescriptor struct {
 | **Q-MP-05** | **视频号与 B站发布方式** | ✅ **一律桌面端 RulePack 填写并仅存草稿箱（`saveDraftAfterReadback=true`）**，不代点发表，不做 B站逆向接口直传 | 仅对 B站探索额外封装外部 `biliup-rs` CLI 通道（显著增加风控与外部二进制维护成本，不推荐） |
 | **Q-MP-06** | **B站首期支持形态范围** | ✅ 同号支持 `long_video` + `short_video` + `dynamic_post` + `column_article` 四形态（`column_article` 复用长文编辑器） | 首期仅做 B站 `long_video` + `short_video`，动态与专栏放二期 |
 | **Q-MP-07** | **Reddit 情报与现有国内热点的界面归属** | ✅ 融合进既有「选题 / 热点雷达」页面新增「海外情报（Reddit）」子视图，不新增顶级侧边栏（保持 `docs/43` 极简导航） | 单独开设顶级导航「情报中心」 |
-| **Q-MP-08** | **现有今日头条（`toutiao`）的定位同步** | ✅ 在 Phase 0 抽取声明式注册表时顺带消除头条硬编码特判，保持其现有实验态能力不变、不额外扩张头条新特性（C-01 头条补齐范围 A/B 另列待 owner 补拍板，见 D-240） | 将头条同步升级为完整采集闭环平台（工作量较大，建议暂缓） |
+| **Q-MP-08** | **现有今日头条（`toutiao`）的定位同步** | ✅ 在 Phase 0 抽取声明式注册表时顺带消除头条硬编码特判，保持其现有实验态能力不变、不额外扩张头条新特性。**D-250.1（O1，2026-12-23 owner 批准）**：C-01 选 A——关闭 60 条既有验收并回写 docs/04/08/90；头条后台读取、收益统计、双向转换移入不做 / 非本轮，不立项；真实头条号闭环仍外部阻塞 | 将头条同步升级为完整采集闭环平台（工作量较大，建议暂缓） |
 
 ---
 
