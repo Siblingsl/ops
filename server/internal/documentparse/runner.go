@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"runtime"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/tetratelabs/wazero"
@@ -27,6 +28,50 @@ const (
 //go:embed parser.wasm
 var wasmFS embed.FS
 var parserSlots = make(chan struct{}, 2)
+
+// parserRuntime / parserCompiled are initialized once per process. The embedded
+// WASM is immutable, so its wazero compilation is reusable; each Parse still
+// instantiates a fresh module instance with its own linear memory and stdin/stdout,
+// preserving per-parse isolation. Recompiling on every call was the documented
+// W16 E-19 bottleneck: a ~6.2MB module JIT-compiled per parse in-process.
+var (
+	parserRuntimeOnce sync.Once
+	parserRuntime     wazero.Runtime
+	parserCompiled    wazero.CompiledModule
+	parserInitErr     error
+)
+
+// ensureParserModule compiles the embedded parser.wasm once and returns the
+// reusable compiled module. The forbidden-import guard runs at compile time.
+func ensureParserModule(ctx context.Context) (wazero.CompiledModule, error) {
+	parserRuntimeOnce.Do(func() {
+		config := wazero.NewRuntimeConfig().WithMemoryLimitPages(4096).WithCloseOnContextDone(true)
+		parserRuntime = wazero.NewRuntimeWithConfig(ctx, config)
+		if _, err := wasi_snapshot_preview1.Instantiate(ctx, parserRuntime); err != nil {
+			parserInitErr = errors.New("WASI host unavailable")
+			return
+		}
+		module, err := wasmFS.ReadFile("parser.wasm")
+		if err != nil {
+			parserInitErr = errors.New("parser module unavailable")
+			return
+		}
+		compiled, err := parserRuntime.CompileModule(ctx, module)
+		if err != nil {
+			parserInitErr = errors.New("parser module could not be compiled")
+			return
+		}
+		for _, fn := range compiled.ImportedFunctions() {
+			moduleName, name, _ := fn.Import()
+			if strings.Contains(strings.ToLower(moduleName+"/"+name), "sock") || strings.Contains(strings.ToLower(moduleName+"/"+name), "network") {
+				parserInitErr = errors.New("parser module requested a forbidden network import")
+				return
+			}
+		}
+		parserCompiled = compiled
+	})
+	return parserCompiled, parserInitErr
+}
 
 type Request struct {
 	Name string `json:"name"`
@@ -174,31 +219,18 @@ func runWASI(input []byte) ([]byte, error) {
 }
 
 func runWASIContext(ctx context.Context, input []byte) ([]byte, error) {
-	module, err := wasmFS.ReadFile("parser.wasm")
+	compiled, err := ensureParserModule(ctx)
 	if err != nil {
-		return nil, errors.New("parser module unavailable")
-	}
-	config := wazero.NewRuntimeConfig().WithMemoryLimitPages(4096).WithCloseOnContextDone(true)
-	runtime := wazero.NewRuntimeWithConfig(ctx, config)
-	defer runtime.Close(ctx)
-	if _, err := wasi_snapshot_preview1.Instantiate(ctx, runtime); err != nil {
-		return nil, errors.New("WASI host unavailable")
-	}
-	compiled, err := runtime.CompileModule(ctx, module)
-	if err != nil {
-		return nil, errors.New("parser module could not be compiled")
-	}
-	for _, fn := range compiled.ImportedFunctions() {
-		moduleName, name, _ := fn.Import()
-		if strings.Contains(strings.ToLower(moduleName+"/"+name), "sock") || strings.Contains(strings.ToLower(moduleName+"/"+name), "network") {
-			return nil, errors.New("parser module requested a forbidden network import")
-		}
+		return nil, err
 	}
 	var output limitedBuffer
 	output.max = maxOutput
-	_, err = runtime.InstantiateModule(parserWASIModuleContext(ctx), compiled, wazero.NewModuleConfig().WithStdin(bytes.NewReader(input)).WithStdout(&output).WithStderr(io.Discard))
+	mod, err := parserRuntime.InstantiateModule(parserWASIModuleContext(ctx), compiled, wazero.NewModuleConfig().WithStdin(bytes.NewReader(input)).WithStdout(&output).WithStderr(io.Discard))
 	if err != nil {
 		return nil, errors.New("parser module failed")
 	}
+	// Close only this parse's instance (linear memory, stdin/stdout); the
+	// compiled module stays cached and reusable across subsequent parses.
+	defer mod.Close(ctx)
 	return output.Bytes(), nil
 }
