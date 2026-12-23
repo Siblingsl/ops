@@ -1,0 +1,8 @@
+               user_id                |   username   |  role  | status |             workspace_id             |    workspace_name     
+--------------------------------------+--------------+--------+--------+--------------------------------------+-----------------------
+ bf72a533-219f-4bb3-a163-0b5821ee445f | skyeder      | owner  | active | 82f265e3-7aac-40ef-921e-380ae6901420 | W19隔离验收工作区
+ 00f6e1dc-3c8d-4382-948a-4426ebd6d373 | w19_member_b | editor | active | 82f265e3-7aac-40ef-921e-380ae6901420 | W19隔离验收工作区
+ bf72a533-219f-4bb3-a163-0b5821ee445f | skyeder      | owner  | active | 68c553a1-3937-4ba8-a82a-bdffa493ab31 | skyeder 的工作区
+ 00f6e1dc-3c8d-4382-948a-4426ebd6d373 | w19_member_b | owner  | active | c9fe89ec-3e4f-49ae-8f4d-b405da158f78 | w19_member_b 的工作区
+(4 rows)
+
