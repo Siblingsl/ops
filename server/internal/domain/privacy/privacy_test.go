@@ -1,7 +1,10 @@
 package privacy
 
 import (
+	"bytes"
 	"fmt"
+	"image"
+	"image/png"
 	"strings"
 	"testing"
 
@@ -153,4 +156,43 @@ func TestFindingsTruncatedButHashCoversAll(t *testing.T) {
 		t.Fatalf("report hash must cover hidden findings: %v / %v", first["report_hash"], second["report_hash"])
 	}
 	_ = cxbuildvalidate.Section{}
+}
+
+// TestVisibleTextCoverageRemainsHonest（B-01）：可见文字 OCR 尚未接线，也尚未经
+// owner 批准外发图片给模型。报告必须如实把图片可见文字标为 not_scanned，不得在
+// 没有真实扫描链路的情况下对外宣称"已扫描/检查通过"；旧兼容键必须与新键保持镜像。
+// 未批准前不接 vision 外发、不翻转可见文字覆盖口径。
+func TestVisibleTextCoverageRemainsHonest(t *testing.T) {
+	if got := VisibleTextCoverage(); got != "not_scanned" {
+		t.Fatalf("VisibleTextCoverage() = %q, want not_scanned", got)
+	}
+
+	snapshot := map[string]any{"work": map[string]any{"title": "标题", "summary": "摘要"}}
+	var pngBuf bytes.Buffer
+	img := image.NewRGBA(image.Rect(0, 0, 4, 4))
+	if err := png.Encode(&pngBuf, img); err != nil {
+		t.Fatal(err)
+	}
+	artifacts := []Artifact{
+		{Kind: "html", Name: "report.html", Data: []byte("<p>正文</p>")},
+		{Kind: "png", Name: "long.png", Data: pngBuf.Bytes()},
+	}
+	report, _ := ScanBuildArtifacts(snapshot, nil, artifacts)
+	coverage, _ := report["coverage"].(map[string]any)
+
+	for _, key := range []string{"visible_text", "image_visible_text"} {
+		if got := coverage[key]; got != "not_scanned" {
+			t.Fatalf("coverage[%s] = %v, want not_scanned: 无 OCR 链路不得宣称已扫描", key, got)
+		}
+	}
+	// 旧键镜像：image_visible_text 跟随 visible_text；image_bytes_exif 跟随 image_metadata。
+	if coverage["image_visible_text"] != coverage["visible_text"] {
+		t.Fatalf("legacy image_visible_text must mirror visible_text: %v vs %v", coverage["image_visible_text"], coverage["visible_text"])
+	}
+	if coverage["image_metadata"] != "checked" {
+		t.Fatalf("clean PNG image_metadata = %v, want checked", coverage["image_metadata"])
+	}
+	if coverage["image_bytes_exif"] != coverage["image_metadata"] {
+		t.Fatalf("legacy image_bytes_exif must mirror image_metadata: %v vs %v", coverage["image_bytes_exif"], coverage["image_metadata"])
+	}
 }
