@@ -29,6 +29,37 @@ func grantItems(t *testing.T, n int) []map[string]string {
 	return items
 }
 
+// seedGrantWork 在当前 owner 工作区插入一个账号 + 作品，返回作品 UUID；
+// 供 B-11 真实只读链路测试使用（本地库只读查询对象，不发外部调用）。
+func seedGrantWork(t *testing.T) uuid.UUID {
+	t.Helper()
+	ctx := context.Background()
+	var accountID uuid.UUID
+	if err := env.srv.db.QueryRow(ctx,
+		`INSERT INTO platform_account (workspace_id, platform, name, content_format)
+		 VALUES ($1,'wechat_mp','B11 授权测试账号','long_article') RETURNING id`,
+		ownerWS(t)).Scan(&accountID); err != nil {
+		t.Fatal(err)
+	}
+	var workID uuid.UUID
+	if err := env.srv.db.QueryRow(ctx,
+		`INSERT INTO work (account_id, content_format, title, status, revision)
+		 VALUES ($1,'long_article','B11 授权测试作品','drafting',1) RETURNING id`,
+		accountID).Scan(&workID); err != nil {
+		t.Fatal(err)
+	}
+	return workID
+}
+
+// seededGrantItems 为真实存在的作品生成授权清单项；item_hash 由服务端创建时回填。
+func seededGrantItems(t *testing.T, n int) []map[string]string {
+	items := make([]map[string]string, n)
+	for i := range items {
+		items[i] = map[string]string{"item_id": seedGrantWork(t).String(), "item_hash": ""}
+	}
+	return items
+}
+
 func grantCreateBody(action string, items []map[string]string) map[string]any {
 	return map[string]any{"action_type": action, "items": items}
 }
@@ -87,7 +118,7 @@ func TestAgentGrantCreateRejectsEmptyAllDuplicates(t *testing.T) {
 func TestAgentGrantHappyPathPerItemAudit(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 2)
+	items := seededGrantItems(t, 2)
 
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	if create.status != http.StatusOK {
@@ -172,7 +203,7 @@ func TestAgentGrantHappyPathPerItemAudit(t *testing.T) {
 func TestAgentGrantRevokeRejectsApply(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 1)
+	items := seededGrantItems(t, 1)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	if create.status != http.StatusOK {
 		t.Fatalf("create = %d %s", create.status, create.body)
@@ -205,7 +236,7 @@ func TestAgentGrantRevokeRejectsApply(t *testing.T) {
 func TestAgentGrantExpiredRejectsApply(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 1)
+	items := seededGrantItems(t, 1)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	var view struct {
 		ID    uuid.UUID `json:"id"`
@@ -232,7 +263,7 @@ func TestAgentGrantExpiredRejectsApply(t *testing.T) {
 func TestAgentGrantCrossWorkspaceAndCrossUserReject(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 1)
+	items := seededGrantItems(t, 1)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	var view struct {
 		ID    uuid.UUID `json:"id"`
@@ -268,7 +299,7 @@ func TestAgentGrantCrossWorkspaceAndCrossUserReject(t *testing.T) {
 func TestAgentGrantManifestMismatchAndItemNotInList(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 2)
+	items := seededGrantItems(t, 2)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	var view struct {
 		ID    uuid.UUID `json:"id"`
@@ -311,7 +342,7 @@ func TestAgentGrantManifestMismatchAndItemNotInList(t *testing.T) {
 func TestAgentGrantTokenReject(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 1)
+	items := seededGrantItems(t, 1)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	var view struct {
 		ID    uuid.UUID `json:"id"`
@@ -358,7 +389,7 @@ func TestAgentGrantTokenReject(t *testing.T) {
 func TestAgentGrantFailIsolation(t *testing.T) {
 	t.Setenv(agentWorkbenchFeatureEnv, agentGrantFeatureFlag)
 	owner := ownerIdentity(t)
-	items := grantItems(t, 2)
+	items := seededGrantItems(t, 2)
 	create := env.callShare(t, env.srv.postAgentGrantCreate, owner, "POST", "/api/v1/agent/grants", grantCreateBody(agentGrantActionReadonly, items), nil)
 	var view struct {
 		ID    uuid.UUID `json:"id"`

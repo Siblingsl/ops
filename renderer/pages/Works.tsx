@@ -18,6 +18,8 @@ import { useCreateWork } from './Dashboard'
 import { openCreateWork } from '@/components/create-work-panel'
 import { WorkImportDialog } from './work-import-dialog'
 import { PlatformWorksView } from './platform-works'
+import { AgentGrantPanel } from '@/components/agent-grant-panel'
+import { useAgentBootstrap } from '@/lib/agent'
 import './works/works-p04.css'
 
 type Filter = 'all' | 'drafting' | 'checking' | 'reviewing' | 'ready' | 'out' | 'published'
@@ -165,6 +167,9 @@ export default function Works() {
   const [derive, setDerive] = useState<WorkListItem | null>(null)
   const [tagEditing, setTagEditing] = useState<WorkListItem | null>(null)
   const [importOpen, setImportOpen] = useState(false)
+  const [grantPanelOpen, setGrantPanelOpen] = useState(false)
+  const grantBootstrap = useAgentBootstrap()
+  const grantEnabled = grantBootstrap.data?.features?.['agent_batch_grant'] === true
   const inv = useInvalidate()
   const create = useCreateWork(acc?.id, acc?.platform)
   // WL-02：列表用 updated_at + id 稳定游标翻页，避免大 offset 漏项；服务端数组契约保持不变。
@@ -242,6 +247,7 @@ export default function Works() {
   return (
     <div className={cn('animate-fade-in', desktopPresentation && 'desktop-works-page')}>
       <PageHeader title="作品" desc={desktopPresentation ? '每一篇内容，都有自己的生长节奏。' : `${acc.name} 的全部作品`} action={sourceView === 'local' && canWrite ? <div className="flex gap-2">
+        {grantEnabled && <Button variant="secondary" onClick={() => setGrantPanelOpen(true)}>只读授权</Button>}
         {platformFormatDefs(acc.platform).some((f) => f.import) && <Button variant="secondary" onClick={() => setImportOpen(true)}>导入旧文</Button>}
         <Button variant="primary" icon={<PenLine className="size-4" />} onClick={() => create()}>新建作品</Button>
       </div> : undefined} />
@@ -384,6 +390,7 @@ export default function Works() {
       {derive && canWrite && <DeriveDialog open onClose={() => setDerive(null)} workId={derive.id} platform={acc.platform} format={derive.content_format} />}
       {tagEditing && canWrite && <WorkTagsDialog key={tagEditing.id} work={tagEditing} onClose={() => setTagEditing(null)} onSave={saveTags} />}
       {importOpen && canWrite && <WorkImportDialog accountId={acc.id} onClose={() => setImportOpen(false)} onImported={id => { setImportOpen(false); inv(['works', acc.id]); nav(`/works/${id}`) }} />}
+      {grantPanelOpen && grantEnabled && canWrite && <AgentGrantPanel accountId={acc.id} onClose={() => setGrantPanelOpen(false)} />}
       </>}
     </div>
   )

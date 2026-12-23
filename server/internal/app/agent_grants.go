@@ -5,10 +5,12 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -123,6 +125,60 @@ func agentGrantAllowedAction(actionType string) bool {
 	return actionType == agentGrantActionReadonly
 }
 
+// agentGrantWorkSummary 是授权只读链路从本地库取到的作品摘要（不调用外部 / 模型 / 发布）。
+type agentGrantWorkSummary struct {
+	WorkID        uuid.UUID
+	Title         string
+	ContentFormat string
+	FormatFamily  string
+	Status        string
+	AccountName   string
+	Revision      int
+	UpdatedAt     time.Time
+}
+
+// agentGrantResultSummary 是单项 apply 成功后回给前端的只读摘要投影。
+type agentGrantResultSummary struct {
+	WorkID        string    `json:"work_id"`
+	Title         string    `json:"title"`
+	ContentFormat string    `json:"content_format"`
+	FormatFamily  string    `json:"format_family"`
+	Status        string    `json:"status"`
+	AccountName   string    `json:"account_name"`
+	Revision      int       `json:"revision"`
+	UpdatedAt     time.Time `json:"updated_at"`
+}
+
+// lookupAgentGrantWork 按工作区 + item_id 做本地只读查询；不存在 / 已删除 / 跨工作区一律 404，
+// 不泄露对象存在性。本函数不写业务表、不发起任何外部网络 / 平台 / 模型调用。
+func (s *Server) lookupAgentGrantWork(ctx context.Context, workspaceID, workID uuid.UUID) (*agentGrantWorkSummary, error) {
+	var w agentGrantWorkSummary
+	err := s.db.QueryRow(ctx,
+		`SELECT w.id, w.title, w.content_format, coalesce(w.format_family,''), w.status,
+		        coalesce(a.name,''), w.revision, w.updated_at
+		   FROM work w JOIN platform_account a ON a.id=w.account_id
+		  WHERE w.id=$1 AND a.workspace_id=$2 AND w.deleted_at IS NULL`,
+		workID, workspaceID).Scan(&w.WorkID, &w.Title, &w.ContentFormat, &w.FormatFamily, &w.Status, &w.AccountName, &w.Revision, &w.UpdatedAt)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, apiErr(404, "grant_item_not_found", "授权对象不存在或不可见")
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &w, nil
+}
+
+// agentGrantWorkHash 计算绑定真实对象状态的规范哈希：标题 / 形态 / 形态族 / 状态 / 版本号 /
+// 更新时间 / 所属账号名任一变化即哈希失效（grant_manifest_mismatch）。
+func agentGrantWorkHash(workspaceID uuid.UUID, w *agentGrantWorkSummary) string {
+	raw := strings.Join([]string{
+		workspaceID.String(), w.WorkID.String(), w.Title, w.ContentFormat, w.FormatFamily,
+		w.Status, strconv.Itoa(w.Revision), w.UpdatedAt.UTC().Format(time.RFC3339Nano), w.AccountName,
+	}, "|")
+	sum := sha256.Sum256([]byte(raw))
+	return hex.EncodeToString(sum[:])
+}
+
 // agentGrantManifestHash 计算清单绑定哈希：
 // SHA-256(workspace_id | user_id | action_type | 排序后的 item_id:item_hash ...)。
 // 清单增删、项哈希变化即失效。
@@ -181,9 +237,11 @@ func validateAgentGrantItems(in *agentGrantCreateInput) ([]agentGrantItemView, e
 			return nil, validation("清单 item_id 不得重复")
 		}
 		seen[itemID] = true
+		// 客户端可不提供 item_hash：服务端在创建时按本工作区真实对象状态重算并回填
+		// canonical 哈希；仍限制长度，避免塞入超长串。
 		itemHash := strings.TrimSpace(it.ItemHash)
-		if itemHash == "" || len(itemHash) > 128 {
-			return nil, validation("清单 item_hash 不能为空且不超过 128 字符")
+		if len(itemHash) > 128 {
+			return nil, validation("清单 item_hash 不得超过 128 字符")
 		}
 		views = append(views, agentGrantItemView{ItemID: itemID, ItemHash: itemHash})
 	}
@@ -215,6 +273,18 @@ func (s *Server) postAgentGrantCreate(w http.ResponseWriter, r *http.Request) er
 	if err != nil {
 		return err
 	}
+
+	// 服务端按显式 item_id 在本工作区重算 canonical 只读对象哈希并回填；
+	// 对象不存在 / 已删除 / 跨工作区一律拒绝创建，不把不存在对象登记进授权清单。
+	resolved := make([]agentGrantItemView, 0, len(views))
+	for _, v := range views {
+		summary, lookupErr := s.lookupAgentGrantWork(ctx, id.WorkspaceID, v.ItemID)
+		if lookupErr != nil {
+			return lookupErr
+		}
+		resolved = append(resolved, agentGrantItemView{ItemID: v.ItemID, ItemHash: agentGrantWorkHash(id.WorkspaceID, summary)})
+	}
+	views = resolved
 
 	now := s.now()
 	expiresAt := now.Add(agentGrantTTL)
@@ -431,6 +501,19 @@ func (s *Server) postAgentGrantApply(w http.ResponseWriter, r *http.Request) err
 		return apiErr(403, "grant_token_invalid", "授权 token 无效")
 	}
 
+	// 真实只读业务链路：仅在本地库查询作品摘要（不调用外部 / 模型 / 发布）。
+	// 对象不存在 / 已删除 / 跨工作区，或授权后状态已变化，逐项落 failed 审计并返回非 200，
+	// 不把失败当成功；失败项不影响其余项（失败隔离），可在 TTL 内单项重试。
+	summary, lookupErr := s.lookupAgentGrantWork(ctx, id.WorkspaceID, itemID)
+	if lookupErr != nil {
+		s.recordAgentGrantFailure(ctx, rec, id, itemID, rec.ItemHashes[idx], "work_not_found")
+		return lookupErr
+	}
+	if agentGrantWorkHash(id.WorkspaceID, summary) != rec.ItemHashes[idx] {
+		s.recordAgentGrantFailure(ctx, rec, id, itemID, rec.ItemHashes[idx], "grant_manifest_mismatch")
+		return apiErr(409, "grant_manifest_mismatch", "清单内容已变化，授权失效")
+	}
+
 	// 已成功执行过的项不得重复执行（失败项可在 TTL 内单项重试）。
 	var succeeded bool
 	if err := s.db.QueryRow(ctx,
@@ -459,9 +542,22 @@ func (s *Server) postAgentGrantApply(w http.ResponseWriter, r *http.Request) err
 		return apiErr(409, "grant_consumed", "该项重试次数已达上限")
 	}
 
-	// 只读动作结果摘要：不调用业务写入 / 外部发布链路；结果 digest 绑定授权、项、动作与时间。
+	// 只读动作结果摘要：不调用业务写入 / 外部发布链路；结果 digest 绑定授权、项、动作、
+	// 摘要规范哈希与时间。
+	result := agentGrantResultSummary{
+		WorkID:        summary.WorkID.String(),
+		Title:         summary.Title,
+		ContentFormat: summary.ContentFormat,
+		FormatFamily:  summary.FormatFamily,
+		Status:        summary.Status,
+		AccountName:   summary.AccountName,
+		Revision:      summary.Revision,
+		UpdatedAt:     summary.UpdatedAt,
+	}
+	summaryJSON, _ := json.Marshal(result)
+	summaryDigest := sha256.Sum256(summaryJSON)
 	now := s.now()
-	digestRaw := strings.Join([]string{grantID.String(), itemID.String(), rec.ActionType, now.UTC().Format(time.RFC3339Nano)}, "|")
+	digestRaw := strings.Join([]string{grantID.String(), itemID.String(), rec.ActionType, hex.EncodeToString(summaryDigest[:]), now.UTC().Format(time.RFC3339Nano)}, "|")
 	digestSum := sha256.Sum256([]byte(digestRaw))
 	resultDigest := hex.EncodeToString(digestSum[:])
 
@@ -507,7 +603,26 @@ func (s *Server) postAgentGrantApply(w http.ResponseWriter, r *http.Request) err
 		"item_id":       itemID.String(),
 		"status":        "succeeded",
 		"attempt":       attempt,
+		"result":        result,
 		"result_digest": resultDigest,
 		"expires_at":    rec.ExpiresAt,
 	})
+}
+
+// recordAgentGrantFailure 逐项登记 failed 审计；失败项不影响其余项，可在 TTL 内单项重试，
+// 不重置已成功项；attempt 口径与成功分支一致（≤5）。
+func (s *Server) recordAgentGrantFailure(ctx context.Context, rec *agentGrantRecord, id *identity, itemID uuid.UUID, itemHash, errorCode string) {
+	var attempt int
+	_ = s.db.QueryRow(ctx,
+		`SELECT coalesce(max(attempt), 0) FROM agent_batch_grant_item_audit WHERE grant_id=$1 AND item_id=$2`,
+		rec.ID, itemID).Scan(&attempt)
+	attempt++
+	if attempt > agentGrantMaxAttempts {
+		attempt = agentGrantMaxAttempts
+	}
+	_, _ = s.db.Exec(ctx,
+		`INSERT INTO agent_batch_grant_item_audit
+		   (grant_id, workspace_id, user_id, item_id, item_hash, action_type, status, error_code, attempt)
+		 VALUES ($1,$2,$3,$4,$5,$6,'failed',$7,$8)`,
+		rec.ID, id.WorkspaceID, id.UserID, itemID, itemHash, rec.ActionType, errorCode, attempt)
 }

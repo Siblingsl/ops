@@ -141,6 +141,7 @@ export function IconButton({ className, label, ...rest }: React.ButtonHTMLAttrib
       title={label}
       className={cn(
         'inline-flex size-8 items-center justify-center rounded-md text-mist-500 transition-colors hover:bg-mist-100 hover:text-mist-800 cursor-pointer',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-400',
         'disabled:opacity-40 disabled:pointer-events-none',
         className,
       )}
