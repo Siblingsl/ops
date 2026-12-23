@@ -1,0 +1,7 @@
+
+--- probe A: missing --out ---
+Office 渲染器缺少 --out 输出路径
+exit=2
+--- probe B: invalid target ---
+Office 渲染失败：target 必须是 pptx 或 docx
+exit=1

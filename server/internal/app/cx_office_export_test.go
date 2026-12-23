@@ -21,20 +21,37 @@ import (
 // - A2 manifest.office（template_version/office_hash/aigc）与同输入同哈希；
 // - A3/A4 上传链路复核 AIGC 标记，缺失/无页脚 → 422 不留 artifact。
 
-// c3BuildOfficeArtifact 生成最小合法 Office 产物（ZIP 容器 + AIGC 标记）。
+// c3BuildOfficeArtifact 生成最小合法 Office 产物（OPC 包结构 + AIGC 标记）。
 // 固定条目顺序与内容 ⇒ 同输入同字节（测试内确定性口径与渲染器约定一致）。
 func c3BuildOfficeArtifact(t *testing.T, kind, footer string) []byte {
 	t.Helper()
 	core := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:description>由 OPS 生成</dc:description></cp:coreProperties>`
 	custom := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-docprops" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property name="AIGC" fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2"><vt:bool>true</vt:bool></property></Properties>`
+	mainPart := "word/document.xml"
+	mainBody := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><t>测试正文</t></w:r></w:p></w:body></w:document>`
+	if kind == "pptx" {
+		mainPart = "ppt/presentation.xml"
+		mainBody = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldIdLst/></p:presentation>`
+	}
+	contentTypes := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/><Override PartName="/` + mainPart + `" ContentType="application/vnd.openxmlformats-officedocument.main+xml"/></Types>`
+	rootRels := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="` + mainPart + `"/></Relationships>`
+	emptyRels := `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>`
 	entries := []struct{ name, body string }{
-		{"[Content_Types].xml", `<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>`},
+		{"[Content_Types].xml", contentTypes},
+		{"_rels/.rels", rootRels},
 		{"docProps/core.xml", core},
 		{"docProps/custom.xml", custom},
+		{mainPart, mainBody},
 	}
 	if kind == "docx" {
-		entries = append(entries, struct{ name, body string }{"word/footer1.xml",
-			`<?xml version="1.0"?><ftr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><p><r><t>` + footer + `</t></r></p></ftr>`})
+		entries = append(entries,
+			struct{ name, body string }{"word/_rels/document.xml.rels", emptyRels},
+			struct{ name, body string }{"word/footer1.xml",
+				`<?xml version="1.0"?><ftr xmlns="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><p><r><t>` + footer + `</t></r></p></ftr>`},
+			struct{ name, body string }{"word/_rels/footer1.xml.rels",
+				`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`})
+	} else {
+		entries = append(entries, struct{ name, body string }{"ppt/_rels/presentation.xml.rels", emptyRels})
 	}
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)

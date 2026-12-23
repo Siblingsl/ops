@@ -378,6 +378,9 @@ func cxInspectBuildArtifact(kind, name string, data []byte) (string, int, int, e
 		if err := cxValidateOfficeArtifact(kind, data); err != nil {
 			return "", 0, 0, err
 		}
+		if err := cxValidateOfficeStructure(kind, data); err != nil {
+			return "", 0, 0, err
+		}
 		return "application/vnd.openxmlformats-officedocument." + map[string]string{"pptx": "presentationml.presentation", "docx": "wordprocessingml.document"}[kind], 0, 0, nil
 	}
 	if kind == "json" {
