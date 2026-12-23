@@ -1,0 +1,40 @@
+2026/12/23 10:40:17 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:40:17 INFO 已添加本地模拟模型（仅开发模式） workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=96.9373 workspace_id=""
+2026/12/23 10:40:17 INFO 已添加本地模拟模型（仅开发模式） workspace_id=cac3d34a-446a-4b48-9231-9c54ff6e5742
+2026/12/23 10:40:17 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.7602 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+=== RUN   TestC3CompleteWritesOfficeManifest
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000003 method=POST route=/api/v1/accounts status=200 duration_ms=16.8969 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000004 method=POST route=/api/v1/accounts status=200 duration_ms=9.7108 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=29.2471 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=12.0319 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.257 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:17 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000008 method=POST route=/api/v1/accounts status=200 duration_ms=11.174 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000009 method=GET route=/api/v1/model-providers status=200 duration_ms=5.1306 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000010 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=17.4764 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000011 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=29.2639 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000012 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=219.8574 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000013 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.1052 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:18 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000014 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7925 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 WARN HTTP 请求 request_id=ASUS/Yc2nka2BoW-000015 method=POST route=/api/v1/works/{id}/builds status=201 duration_ms=1038.48 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000016 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=16.5911 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000017 method=POST route=/api/v1/builds/{id}/complete status=503 duration_ms=16.4193 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+    cx_office_export_test.go:226: complete: status=503 body={"error":{"code":"scanner_unverified","message":"隐私扫描器尚未达到文档规定的发布条件，构建未完成","detail":{"validation":{"image_evidence":[],"office":{"aigc":true,"office_hash":"6b3ff43572564510e91336bacb78cc85f393b78625dc7d68ac94bee5b30a1a42","template_version":"office-render-v1"},"privacy":{"blocked_by":[],"canary_version":"cx-privacy-canary-1","coverage":{"html_dom_attributes_css":"scanned","image_bytes_exif":"not_scanned","image_metadata":"not_scanned","image_visible_text":"not_scanned","text":"scanned","visible_text":"not_scanned","zip_text_items":"not_applicable"},"errors":0,"findings":[],"input_hash":"1797d7f516a029fde7271bfedae1f0926b8d96e73d92cef9718737b60b33ea9c","level":"pass","policy_ready":true,"report_hash":"11f7ba2ab5847702f74778cb2f277c739b1055744189a9550ad3dabc959bb510","scanner_ok":true,"scanner_version":"cx-privacy-1","total":0,"truncated":false,"warnings":0},"unused_asset_ids":[],"validator_version":"cx-html-1"}},"request_id":"ASUS/Yc2nka2BoW-000017"}}
+--- FAIL: TestC3CompleteWritesOfficeManifest (1.53s)
+=== RUN   TestC3CompleteWritesDualOfficeManifestHash
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000018 method=POST route=/api/v1/accounts status=200 duration_ms=10.7995 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000019 method=GET route=/api/v1/model-providers status=200 duration_ms=2.8425 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000020 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=16.1834 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000021 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=190.7077 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000022 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.0535 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000023 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.9212 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000024 method=POST route=/api/v1/works/{id}/builds status=201 duration_ms=12.8092 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000025 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=11.975 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000026 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=11.9495 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+2026/12/23 10:40:19 INFO HTTP 请求 request_id=ASUS/Yc2nka2BoW-000027 method=POST route=/api/v1/builds/{id}/complete status=503 duration_ms=17.1882 workspace_id=20246af4-d58c-4f55-af4e-1359e6ef304a
+    cx_office_export_test.go:552: complete dual office: status=503 body={"error":{"code":"scanner_unverified","message":"隐私扫描器尚未达到文档规定的发布条件，构建未完成","detail":{"validation":{"image_evidence":[],"office":{"aigc":true,"office_hash":"a38ba3896578ec2fa93b78652ccece911ac4af98ada19c88fa2d1de743158752","template_version":"office-render-v1"},"privacy":{"blocked_by":[],"canary_version":"cx-privacy-canary-1","coverage":{"html_dom_attributes_css":"scanned","image_bytes_exif":"not_scanned","image_metadata":"not_scanned","image_visible_text":"not_scanned","text":"scanned","visible_text":"not_scanned","zip_text_items":"not_applicable"},"errors":0,"findings":[],"input_hash":"66f3560e93cedb3802564f7273998f4d1edf3c1cf308ba4b9cc09eaf41fa7992","level":"pass","policy_ready":true,"report_hash":"5bf3d7c44b05c7e3d2ff19d14edba0c95c3e72592b6d7aae44ab799bf048ba79","scanner_ok":true,"scanner_version":"cx-privacy-1","total":0,"truncated":false,"warnings":0},"unused_asset_ids":[],"validator_version":"cx-html-1"}},"request_id":"ASUS/Yc2nka2BoW-000027"}}
+--- FAIL: TestC3CompleteWritesDualOfficeManifestHash (0.35s)
+FAIL
+FAIL	ops/internal/app	12.502s
+FAIL

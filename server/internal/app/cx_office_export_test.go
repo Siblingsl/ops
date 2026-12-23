@@ -191,6 +191,9 @@ func TestC3DeterministicSameInputSameHash(t *testing.T) {
 
 func TestC3CompleteWritesOfficeManifest(t *testing.T) {
 	// C3-A2：complete 后 manifest.office 含 template_version/office_hash/aigc=true。
+	// 正式入库双条件门禁（UINT-W2/B-02）：complete=200 需显式开启 cx_formal_downloads；
+	// 与其余正式路径用例一致，本用例在进程内 opt-in，测试结束由 t.Setenv 还原。
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	a := drAccount(t, "xhs", "C3 manifest小红书")
 	env.ensureToolModel(t)
 	wk := publishTestWork(t, a, "C3 manifest作品", 900, 1200, []string{"测试"})
@@ -509,6 +512,9 @@ func c3AssertOfficeContentWithoutTitle(t *testing.T, kind string, data []byte) {
 }
 func TestC3CompleteWritesDualOfficeManifestHash(t *testing.T) {
 	// C3-D5：pptx+docx 双选时 office_hash 必须覆盖两个产物，而不是只记首个 pptx。
+	// 正式入库双条件门禁（UINT-W2/B-02）：complete=200 需显式开启 cx_formal_downloads；
+	// 与其余正式路径用例一致，本用例在进程内 opt-in，测试结束由 t.Setenv 还原。
+	t.Setenv("OPS_CX_FORMAL_DOWNLOADS", "1")
 	a := drAccount(t, "xhs", "C3 双产物小红书")
 	env.ensureToolModel(t)
 	wk := publishTestWork(t, a, "C3 双产物作品", 900, 1200, []string{"测试"})

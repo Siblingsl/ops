@@ -1,0 +1,37 @@
+2026/12/23 10:40:48 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:40:48 INFO 已添加本地模拟模型（仅开发模式） workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=79.8592 workspace_id=""
+2026/12/23 10:40:48 INFO 已添加本地模拟模型（仅开发模式） workspace_id=e1c8a846-0e88-42b5-8d80-b5e8077baa73
+2026/12/23 10:40:48 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=6.1389 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+=== RUN   TestC3CompleteWritesOfficeManifest
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000003 method=POST route=/api/v1/accounts status=200 duration_ms=15.6709 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000004 method=POST route=/api/v1/accounts status=200 duration_ms=9.8063 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=25.8211 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.8744 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=14.9787 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000008 method=POST route=/api/v1/accounts status=200 duration_ms=10.6001 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000009 method=GET route=/api/v1/model-providers status=200 duration_ms=4.9494 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000010 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=16.8248 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:48 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000011 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=25.5302 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:49 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000012 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=191.0273 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:49 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000013 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.6896 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:49 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000014 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.1338 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 WARN HTTP 请求 request_id=ASUS/7fTqAsau0n-000015 method=POST route=/api/v1/works/{id}/builds status=201 duration_ms=1037.582 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000016 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=19.1991 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000017 method=POST route=/api/v1/builds/{id}/complete status=200 duration_ms=23.7686 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+--- PASS: TestC3CompleteWritesOfficeManifest (1.50s)
+=== RUN   TestC3CompleteWritesDualOfficeManifestHash
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000018 method=POST route=/api/v1/accounts status=200 duration_ms=10.2756 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000019 method=GET route=/api/v1/model-providers status=200 duration_ms=2.8424 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000020 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=14.0796 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000021 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=227.2347 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000022 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.0358 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000023 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.4363 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000024 method=POST route=/api/v1/works/{id}/builds status=201 duration_ms=15.6242 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000025 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=13.9525 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000026 method=POST route=/api/v1/builds/{id}/artifacts status=200 duration_ms=13.6141 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+2026/12/23 10:40:50 INFO HTTP 请求 request_id=ASUS/7fTqAsau0n-000027 method=POST route=/api/v1/builds/{id}/complete status=200 duration_ms=23.0651 workspace_id=22c1fef7-111c-44f6-bbd7-e0063047cabf
+--- PASS: TestC3CompleteWritesDualOfficeManifestHash (0.41s)
+PASS
+ok  	ops/internal/app	14.980s

@@ -1,0 +1,178 @@
+{"Time":"2026-12-23T11:16:27.654482+08:00","Action":"start","Package":"ops/internal/db"}
+{"Time":"2026-12-23T11:16:27.6946476+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentCapabilityGapMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:16:27.6946476+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentCapabilityGapMigrationStructureAndRollback","Output":"=== RUN   TestAgentCapabilityGapMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:16:35.6822237+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentCapabilityGapMigrationStructureAndRollback","Output":"--- PASS: TestAgentCapabilityGapMigrationStructureAndRollback (7.99s)\n"}
+{"Time":"2026-12-23T11:16:35.6822237+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentCapabilityGapMigrationStructureAndRollback","Elapsed":7.99}
+{"Time":"2026-12-23T11:16:35.6822237+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentCostMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:16:35.6822237+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentCostMigrationStructureAndRollback","Output":"=== RUN   TestAgentCostMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:16:43.7754933+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentCostMigrationStructureAndRollback","Output":"--- PASS: TestAgentCostMigrationStructureAndRollback (8.09s)\n"}
+{"Time":"2026-12-23T11:16:43.7754933+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentCostMigrationStructureAndRollback","Elapsed":8.09}
+{"Time":"2026-12-23T11:16:43.7754933+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAccountEcosystemLinkMigrationDownGuard"}
+{"Time":"2026-12-23T11:16:43.7754933+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountEcosystemLinkMigrationDownGuard","Output":"=== RUN   TestAccountEcosystemLinkMigrationDownGuard\n"}
+{"Time":"2026-12-23T11:16:53.8805285+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountEcosystemLinkMigrationDownGuard","Output":"--- PASS: TestAccountEcosystemLinkMigrationDownGuard (10.11s)\n"}
+{"Time":"2026-12-23T11:16:53.8805285+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAccountEcosystemLinkMigrationDownGuard","Elapsed":10.11}
+{"Time":"2026-12-23T11:16:53.8805285+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUpBackfillAndConstraints"}
+{"Time":"2026-12-23T11:16:53.8805285+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUpBackfillAndConstraints","Output":"=== RUN   TestAccountFormatUnlockUpBackfillAndConstraints\n"}
+{"Time":"2026-12-23T11:17:03.3416354+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUpBackfillAndConstraints","Output":"--- PASS: TestAccountFormatUnlockUpBackfillAndConstraints (9.46s)\n"}
+{"Time":"2026-12-23T11:17:03.3416354+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUpBackfillAndConstraints","Elapsed":9.46}
+{"Time":"2026-12-23T11:17:03.3416354+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUnknownFormatRetained"}
+{"Time":"2026-12-23T11:17:03.3416354+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUnknownFormatRetained","Output":"=== RUN   TestAccountFormatUnlockUnknownFormatRetained\n"}
+{"Time":"2026-12-23T11:17:12.0756941+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUnknownFormatRetained","Output":"--- PASS: TestAccountFormatUnlockUnknownFormatRetained (8.73s)\n"}
+{"Time":"2026-12-23T11:17:12.0756941+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAccountFormatUnlockUnknownFormatRetained","Elapsed":8.73}
+{"Time":"2026-12-23T11:17:12.0756941+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAccountFormatUnlockDownGuards"}
+{"Time":"2026-12-23T11:17:12.0756941+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockDownGuards","Output":"=== RUN   TestAccountFormatUnlockDownGuards\n"}
+{"Time":"2026-12-23T11:17:21.9385841+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAccountFormatUnlockDownGuards","Output":"--- PASS: TestAccountFormatUnlockDownGuards (9.86s)\n"}
+{"Time":"2026-12-23T11:17:21.9385841+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAccountFormatUnlockDownGuards","Elapsed":9.86}
+{"Time":"2026-12-23T11:17:21.9385841+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentComputerCommandMigrationReversible"}
+{"Time":"2026-12-23T11:17:21.9385841+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentComputerCommandMigrationReversible","Output":"=== RUN   TestAgentComputerCommandMigrationReversible\n"}
+{"Time":"2026-12-23T11:17:36.2744676+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentComputerCommandMigrationReversible","Output":"--- PASS: TestAgentComputerCommandMigrationReversible (14.34s)\n"}
+{"Time":"2026-12-23T11:17:36.2744676+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentComputerCommandMigrationReversible","Elapsed":14.34}
+{"Time":"2026-12-23T11:17:36.2744676+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback"}
+{"Time":"2026-12-23T11:17:36.2744676+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback","Output":"=== RUN   TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback\n"}
+{"Time":"2026-12-23T11:17:43.4950886+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback","Output":"--- PASS: TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback (7.22s)\n"}
+{"Time":"2026-12-23T11:17:43.4950886+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentDocumentsMigrationPreservesHistoryAndGuardsRollback","Elapsed":7.22}
+{"Time":"2026-12-23T11:17:43.4950886+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentEventMigrationPreservesUnreadAndGuardsNewData"}
+{"Time":"2026-12-23T11:17:43.4950886+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentEventMigrationPreservesUnreadAndGuardsNewData","Output":"=== RUN   TestAgentEventMigrationPreservesUnreadAndGuardsNewData\n"}
+{"Time":"2026-12-23T11:17:49.6318769+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentEventMigrationPreservesUnreadAndGuardsNewData","Output":"--- PASS: TestAgentEventMigrationPreservesUnreadAndGuardsNewData (6.14s)\n"}
+{"Time":"2026-12-23T11:17:49.6318769+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentEventMigrationPreservesUnreadAndGuardsNewData","Elapsed":6.14}
+{"Time":"2026-12-23T11:17:49.6318769+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentGoalsMigrationAndRollbackGuard"}
+{"Time":"2026-12-23T11:17:49.6318769+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentGoalsMigrationAndRollbackGuard","Output":"=== RUN   TestAgentGoalsMigrationAndRollbackGuard\n"}
+{"Time":"2026-12-23T11:17:55.8096112+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentGoalsMigrationAndRollbackGuard","Output":"--- PASS: TestAgentGoalsMigrationAndRollbackGuard (6.18s)\n"}
+{"Time":"2026-12-23T11:17:55.8096112+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentGoalsMigrationAndRollbackGuard","Elapsed":6.18}
+{"Time":"2026-12-23T11:17:55.8096112+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentInputsForksMigrationAndRollbackGuard"}
+{"Time":"2026-12-23T11:17:55.8106204+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentInputsForksMigrationAndRollbackGuard","Output":"=== RUN   TestAgentInputsForksMigrationAndRollbackGuard\n"}
+{"Time":"2026-12-23T11:18:02.1962464+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentInputsForksMigrationAndRollbackGuard","Output":"--- PASS: TestAgentInputsForksMigrationAndRollbackGuard (6.39s)\n"}
+{"Time":"2026-12-23T11:18:02.1970373+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentInputsForksMigrationAndRollbackGuard","Elapsed":6.39}
+{"Time":"2026-12-23T11:18:02.1970373+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentPlansQuestionsMigrationAndRollbackGuard"}
+{"Time":"2026-12-23T11:18:02.1970373+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPlansQuestionsMigrationAndRollbackGuard","Output":"=== RUN   TestAgentPlansQuestionsMigrationAndRollbackGuard\n"}
+{"Time":"2026-12-23T11:18:12.500998+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPlansQuestionsMigrationAndRollbackGuard","Output":"--- PASS: TestAgentPlansQuestionsMigrationAndRollbackGuard (10.30s)\n"}
+{"Time":"2026-12-23T11:18:12.5015196+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentPlansQuestionsMigrationAndRollbackGuard","Elapsed":10.3}
+{"Time":"2026-12-23T11:18:12.5015196+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType"}
+{"Time":"2026-12-23T11:18:12.5015196+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType","Output":"=== RUN   TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType\n"}
+{"Time":"2026-12-23T11:18:21.4155006+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType","Output":"--- PASS: TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType (8.91s)\n"}
+{"Time":"2026-12-23T11:18:21.4155006+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentPluginCallArgsMigrationGuardsRollbackAndRegistersEventType","Elapsed":8.91}
+{"Time":"2026-12-23T11:18:21.4155006+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentPluginCallClaimMigrationRollback"}
+{"Time":"2026-12-23T11:18:21.4155006+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPluginCallClaimMigrationRollback","Output":"=== RUN   TestAgentPluginCallClaimMigrationRollback\n"}
+{"Time":"2026-12-23T11:18:30.1596751+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentPluginCallClaimMigrationRollback","Output":"--- PASS: TestAgentPluginCallClaimMigrationRollback (8.74s)\n"}
+{"Time":"2026-12-23T11:18:30.1596751+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentPluginCallClaimMigrationRollback","Elapsed":8.74}
+{"Time":"2026-12-23T11:18:30.1601815+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentRoutineTaskMigrationDownGuard"}
+{"Time":"2026-12-23T11:18:30.1601815+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRoutineTaskMigrationDownGuard","Output":"=== RUN   TestAgentRoutineTaskMigrationDownGuard\n"}
+{"Time":"2026-12-23T11:18:41.2389981+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRoutineTaskMigrationDownGuard","Output":"--- PASS: TestAgentRoutineTaskMigrationDownGuard (11.08s)\n"}
+{"Time":"2026-12-23T11:18:41.2389981+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentRoutineTaskMigrationDownGuard","Elapsed":11.08}
+{"Time":"2026-12-23T11:18:41.2389981+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentRoutinesMigrationAndRollbackGuard"}
+{"Time":"2026-12-23T11:18:41.2389981+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRoutinesMigrationAndRollbackGuard","Output":"=== RUN   TestAgentRoutinesMigrationAndRollbackGuard\n"}
+{"Time":"2026-12-23T11:18:53.4293032+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRoutinesMigrationAndRollbackGuard","Output":"--- PASS: TestAgentRoutinesMigrationAndRollbackGuard (12.19s)\n"}
+{"Time":"2026-12-23T11:18:53.4293032+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentRoutinesMigrationAndRollbackGuard","Elapsed":12.19}
+{"Time":"2026-12-23T11:18:53.4293032+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback"}
+{"Time":"2026-12-23T11:18:53.4293032+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback","Output":"=== RUN   TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback\n"}
+{"Time":"2026-12-23T11:18:58.7714298+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback","Output":"--- PASS: TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback (5.34s)\n"}
+{"Time":"2026-12-23T11:18:58.7714298+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentRunConfigMigrationKeepsHistoricalUnknownAndGuardsRollback","Elapsed":5.34}
+{"Time":"2026-12-23T11:18:58.7714298+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard"}
+{"Time":"2026-12-23T11:18:58.7714298+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard","Output":"=== RUN   TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard\n"}
+{"Time":"2026-12-23T11:19:08.7817437+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard","Output":"--- PASS: TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard (10.01s)\n"}
+{"Time":"2026-12-23T11:19:08.7817437+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentWorkbenchMigrationUpgradeDefaultsAndDownGuard","Elapsed":10.01}
+{"Time":"2026-12-23T11:19:08.7817437+08:00","Action":"run","Package":"ops/internal/db","Test":"TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown"}
+{"Time":"2026-12-23T11:19:08.7817437+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown","Output":"=== RUN   TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown\n"}
+{"Time":"2026-12-23T11:19:13.8492651+08:00","Action":"output","Package":"ops/internal/db","Test":"TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown","Output":"--- PASS: TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown (5.07s)\n"}
+{"Time":"2026-12-23T11:19:13.8492651+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestAgentConversationOrganizeMigrationPreservesReadMarkersOnDown","Elapsed":5.07}
+{"Time":"2026-12-23T11:19:13.8492651+08:00","Action":"run","Package":"ops/internal/db","Test":"TestBenchmarkContentSummaryMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:19:13.8492651+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkContentSummaryMigrationStructureAndRollback","Output":"=== RUN   TestBenchmarkContentSummaryMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:19:20.9728224+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkContentSummaryMigrationStructureAndRollback","Output":"--- PASS: TestBenchmarkContentSummaryMigrationStructureAndRollback (7.12s)\n"}
+{"Time":"2026-12-23T11:19:20.9728224+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestBenchmarkContentSummaryMigrationStructureAndRollback","Elapsed":7.12}
+{"Time":"2026-12-23T11:19:20.9728224+08:00","Action":"run","Package":"ops/internal/db","Test":"TestBenchmarkDecomposeMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:19:20.9728224+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkDecomposeMigrationStructureAndRollback","Output":"=== RUN   TestBenchmarkDecomposeMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:19:28.0420681+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkDecomposeMigrationStructureAndRollback","Output":"--- PASS: TestBenchmarkDecomposeMigrationStructureAndRollback (7.07s)\n"}
+{"Time":"2026-12-23T11:19:28.0420681+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestBenchmarkDecomposeMigrationStructureAndRollback","Elapsed":7.07}
+{"Time":"2026-12-23T11:19:28.0420681+08:00","Action":"run","Package":"ops/internal/db","Test":"TestBenchmarkMonitorMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:19:28.0420681+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkMonitorMigrationStructureAndRollback","Output":"=== RUN   TestBenchmarkMonitorMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:19:35.5008458+08:00","Action":"output","Package":"ops/internal/db","Test":"TestBenchmarkMonitorMigrationStructureAndRollback","Output":"--- PASS: TestBenchmarkMonitorMigrationStructureAndRollback (7.46s)\n"}
+{"Time":"2026-12-23T11:19:35.5008458+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestBenchmarkMonitorMigrationStructureAndRollback","Elapsed":7.46}
+{"Time":"2026-12-23T11:19:35.5008458+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCommentClusterMigrationStructureAndRollback"}
+{"Time":"2026-12-23T11:19:35.5008458+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCommentClusterMigrationStructureAndRollback","Output":"=== RUN   TestCommentClusterMigrationStructureAndRollback\n"}
+{"Time":"2026-12-23T11:19:43.1303303+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCommentClusterMigrationStructureAndRollback","Output":"--- PASS: TestCommentClusterMigrationStructureAndRollback (7.63s)\n"}
+{"Time":"2026-12-23T11:19:43.1303303+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCommentClusterMigrationStructureAndRollback","Elapsed":7.63}
+{"Time":"2026-12-23T11:19:43.1303303+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCompetitorAnalyticsMigrationDownGuard"}
+{"Time":"2026-12-23T11:19:43.1303303+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCompetitorAnalyticsMigrationDownGuard","Output":"=== RUN   TestCompetitorAnalyticsMigrationDownGuard\n"}
+{"Time":"2026-12-23T11:19:54.1221377+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCompetitorAnalyticsMigrationDownGuard","Output":"--- PASS: TestCompetitorAnalyticsMigrationDownGuard (10.99s)\n"}
+{"Time":"2026-12-23T11:19:54.1221377+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCompetitorAnalyticsMigrationDownGuard","Elapsed":10.99}
+{"Time":"2026-12-23T11:19:54.1221377+08:00","Action":"run","Package":"ops/internal/db","Test":"TestConversationShareMigrationDownGuard"}
+{"Time":"2026-12-23T11:19:54.1221377+08:00","Action":"output","Package":"ops/internal/db","Test":"TestConversationShareMigrationDownGuard","Output":"=== RUN   TestConversationShareMigrationDownGuard\n"}
+{"Time":"2026-12-23T11:20:05.1265811+08:00","Action":"output","Package":"ops/internal/db","Test":"TestConversationShareMigrationDownGuard","Output":"--- PASS: TestConversationShareMigrationDownGuard (11.00s)\n"}
+{"Time":"2026-12-23T11:20:05.1265811+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestConversationShareMigrationDownGuard","Elapsed":11}
+{"Time":"2026-12-23T11:20:05.1265811+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCreationTemplateEnhanceMigration"}
+{"Time":"2026-12-23T11:20:05.1265811+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCreationTemplateEnhanceMigration","Output":"=== RUN   TestCreationTemplateEnhanceMigration\n"}
+{"Time":"2026-12-23T11:20:16.1287022+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCreationTemplateEnhanceMigration","Output":"--- PASS: TestCreationTemplateEnhanceMigration (11.00s)\n"}
+{"Time":"2026-12-23T11:20:16.1287022+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCreationTemplateEnhanceMigration","Elapsed":11}
+{"Time":"2026-12-23T11:20:16.1287022+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCreationTemplatePlatformMigration"}
+{"Time":"2026-12-23T11:20:16.1287022+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCreationTemplatePlatformMigration","Output":"=== RUN   TestCreationTemplatePlatformMigration\n"}
+{"Time":"2026-12-23T11:20:26.937998+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCreationTemplatePlatformMigration","Output":"--- PASS: TestCreationTemplatePlatformMigration (10.81s)\n"}
+{"Time":"2026-12-23T11:20:26.937998+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCreationTemplatePlatformMigration","Elapsed":10.81}
+{"Time":"2026-12-23T11:20:26.937998+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXAccountTimezoneMigrationReversible"}
+{"Time":"2026-12-23T11:20:26.937998+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXAccountTimezoneMigrationReversible","Output":"=== RUN   TestCXAccountTimezoneMigrationReversible\n"}
+{"Time":"2026-12-23T11:20:38.629728+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXAccountTimezoneMigrationReversible","Output":"--- PASS: TestCXAccountTimezoneMigrationReversible (11.69s)\n"}
+{"Time":"2026-12-23T11:20:38.6302348+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXAccountTimezoneMigrationReversible","Elapsed":11.69}
+{"Time":"2026-12-23T11:20:38.6302348+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill"}
+{"Time":"2026-12-23T11:20:38.6302348+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill","Output":"=== RUN   TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill\n"}
+{"Time":"2026-12-23T11:20:45.0772716+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill","Output":"--- PASS: TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill (6.45s)\n"}
+{"Time":"2026-12-23T11:20:45.0772716+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXBenchmarkLibraryMigrationConstraintsAndIdempotentBackfill","Elapsed":6.45}
+{"Time":"2026-12-23T11:20:45.0777762+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXBuildOfficeMigrationDownUpOnCleanDatabase"}
+{"Time":"2026-12-23T11:20:45.0777762+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBuildOfficeMigrationDownUpOnCleanDatabase","Output":"=== RUN   TestCXBuildOfficeMigrationDownUpOnCleanDatabase\n"}
+{"Time":"2026-12-23T11:20:53.1772018+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBuildOfficeMigrationDownUpOnCleanDatabase","Output":"--- PASS: TestCXBuildOfficeMigrationDownUpOnCleanDatabase (8.10s)\n"}
+{"Time":"2026-12-23T11:20:53.1777072+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXBuildOfficeMigrationDownUpOnCleanDatabase","Elapsed":8.1}
+{"Time":"2026-12-23T11:20:53.1777072+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXBuildMigrationIndexesAndRollbackProtection"}
+{"Time":"2026-12-23T11:20:53.1777072+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBuildMigrationIndexesAndRollbackProtection","Output":"=== RUN   TestCXBuildMigrationIndexesAndRollbackProtection\n"}
+{"Time":"2026-12-23T11:20:59.6821369+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXBuildMigrationIndexesAndRollbackProtection","Output":"--- PASS: TestCXBuildMigrationIndexesAndRollbackProtection (6.50s)\n"}
+{"Time":"2026-12-23T11:20:59.6821369+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXBuildMigrationIndexesAndRollbackProtection","Elapsed":6.5}
+{"Time":"2026-12-23T11:20:59.6821369+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXCommentInboxMigrationConstraints"}
+{"Time":"2026-12-23T11:20:59.6821369+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXCommentInboxMigrationConstraints","Output":"=== RUN   TestCXCommentInboxMigrationConstraints\n"}
+{"Time":"2026-12-23T11:21:06.663847+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXCommentInboxMigrationConstraints","Output":"--- PASS: TestCXCommentInboxMigrationConstraints (6.98s)\n"}
+{"Time":"2026-12-23T11:21:06.663847+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXCommentInboxMigrationConstraints","Elapsed":6.98}
+{"Time":"2026-12-23T11:21:06.663847+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXDiagnosisMigrationIsolationAndRollback"}
+{"Time":"2026-12-23T11:21:06.663847+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXDiagnosisMigrationIsolationAndRollback","Output":"=== RUN   TestCXDiagnosisMigrationIsolationAndRollback\n"}
+{"Time":"2026-12-23T11:21:12.8549927+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXDiagnosisMigrationIsolationAndRollback","Output":"--- PASS: TestCXDiagnosisMigrationIsolationAndRollback (6.19s)\n"}
+{"Time":"2026-12-23T11:21:12.8549927+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXDiagnosisMigrationIsolationAndRollback","Elapsed":6.19}
+{"Time":"2026-12-23T11:21:12.8549927+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXDiagnosisResultRevisionRollbackPreservesReports"}
+{"Time":"2026-12-23T11:21:12.8549927+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXDiagnosisResultRevisionRollbackPreservesReports","Output":"=== RUN   TestCXDiagnosisResultRevisionRollbackPreservesReports\n"}
+{"Time":"2026-12-23T11:21:18.8862176+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXDiagnosisResultRevisionRollbackPreservesReports","Output":"--- PASS: TestCXDiagnosisResultRevisionRollbackPreservesReports (6.03s)\n"}
+{"Time":"2026-12-23T11:21:18.8862176+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXDiagnosisResultRevisionRollbackPreservesReports","Elapsed":6.03}
+{"Time":"2026-12-23T11:21:18.8862176+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXProfileCheckMigrationRollbackPreservesSavedCheck"}
+{"Time":"2026-12-23T11:21:18.8862176+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXProfileCheckMigrationRollbackPreservesSavedCheck","Output":"=== RUN   TestCXProfileCheckMigrationRollbackPreservesSavedCheck\n"}
+{"Time":"2026-12-23T11:21:24.5309928+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXProfileCheckMigrationRollbackPreservesSavedCheck","Output":"--- PASS: TestCXProfileCheckMigrationRollbackPreservesSavedCheck (5.64s)\n"}
+{"Time":"2026-12-23T11:21:24.5309928+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXProfileCheckMigrationRollbackPreservesSavedCheck","Elapsed":5.64}
+{"Time":"2026-12-23T11:21:24.5309928+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXModelContextWindowMigrationConstraint"}
+{"Time":"2026-12-23T11:21:24.5309928+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXModelContextWindowMigrationConstraint","Output":"=== RUN   TestCXModelContextWindowMigrationConstraint\n"}
+{"Time":"2026-12-23T11:21:33.5220671+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXModelContextWindowMigrationConstraint","Output":"    cx_model_context_window_migration_test.go:24: no workspace fixture: sql: no rows in result set\n"}
+{"Time":"2026-12-23T11:21:33.5918626+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXModelContextWindowMigrationConstraint","Output":"--- SKIP: TestCXModelContextWindowMigrationConstraint (9.06s)\n"}
+{"Time":"2026-12-23T11:21:33.5918626+08:00","Action":"skip","Package":"ops/internal/db","Test":"TestCXModelContextWindowMigrationConstraint","Elapsed":9.06}
+{"Time":"2026-12-23T11:21:33.5918626+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXOpsStandardMigrationConstraints"}
+{"Time":"2026-12-23T11:21:33.5918626+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXOpsStandardMigrationConstraints","Output":"=== RUN   TestCXOpsStandardMigrationConstraints\n"}
+{"Time":"2026-12-23T11:21:40.4134157+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXOpsStandardMigrationConstraints","Output":"--- PASS: TestCXOpsStandardMigrationConstraints (6.82s)\n"}
+{"Time":"2026-12-23T11:21:40.4134157+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXOpsStandardMigrationConstraints","Elapsed":6.82}
+{"Time":"2026-12-23T11:21:40.4134157+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory"}
+{"Time":"2026-12-23T11:21:40.4134157+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory","Output":"=== RUN   TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory\n"}
+{"Time":"2026-12-23T11:21:46.3993852+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory","Output":"--- PASS: TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory (5.99s)\n"}
+{"Time":"2026-12-23T11:21:46.3993852+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXPublishStateMigrationImportsOnlyPublishedFactsAndProtectsHistory","Elapsed":5.99}
+{"Time":"2026-12-23T11:21:46.3993852+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection"}
+{"Time":"2026-12-23T11:21:46.3993852+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection","Output":"=== RUN   TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection\n"}
+{"Time":"2026-12-23T11:21:52.4258704+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection","Output":"--- PASS: TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection (6.03s)\n"}
+{"Time":"2026-12-23T11:21:52.4258704+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXReviewExperimentsMigrationConstraintsAndRollbackProtection","Elapsed":6.03}
+{"Time":"2026-12-23T11:21:52.4258704+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXRewriteCheckMigrationConstraintsAndRollbackProtection"}
+{"Time":"2026-12-23T11:21:52.4258704+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXRewriteCheckMigrationConstraintsAndRollbackProtection","Output":"=== RUN   TestCXRewriteCheckMigrationConstraintsAndRollbackProtection\n"}
+{"Time":"2026-12-23T11:21:58.5401804+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXRewriteCheckMigrationConstraintsAndRollbackProtection","Output":"--- PASS: TestCXRewriteCheckMigrationConstraintsAndRollbackProtection (6.11s)\n"}
+{"Time":"2026-12-23T11:21:58.5401804+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXRewriteCheckMigrationConstraintsAndRollbackProtection","Elapsed":6.11}
+{"Time":"2026-12-23T11:21:58.5401804+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationPreservesLegacyFacts"}
+{"Time":"2026-12-23T11:21:58.5401804+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationPreservesLegacyFacts","Output":"=== RUN   TestCXTopicStockMigrationPreservesLegacyFacts\n"}
+{"Time":"2026-12-23T11:22:05.0536932+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationPreservesLegacyFacts","Output":"--- PASS: TestCXTopicStockMigrationPreservesLegacyFacts (6.51s)\n"}
+{"Time":"2026-12-23T11:22:05.0536932+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationPreservesLegacyFacts","Elapsed":6.51}
+{"Time":"2026-12-23T11:22:05.0536932+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy"}
+{"Time":"2026-12-23T11:22:05.0536932+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy","Output":"=== RUN   TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy\n"}
+{"Time":"2026-12-23T11:22:11.0921511+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy","Output":"--- PASS: TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy (6.04s)\n"}
+{"Time":"2026-12-23T11:22:11.0921511+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXTopicStockMigrationRejectsRollbackWithSavedPolicy","Elapsed":6.04}
+{"Time":"2026-12-23T11:22:11.0921511+08:00","Action":"run","Package":"ops/internal/db","Test":"TestCXVisualDNAMigrationSchemaAndRollbackProtection"}
+{"Time":"2026-12-23T11:22:11.0921511+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXVisualDNAMigrationSchemaAndRollbackProtection","Output":"=== RUN   TestCXVisualDNAMigrationSchemaAndRollbackProtection\n"}
+{"Time":"2026-12-23T11:22:16.8367514+08:00","Action":"output","Package":"ops/internal/db","Test":"TestCXVisualDNAMigrationSchemaAndRollbackProtection","Output":"--- PASS: TestCXVisualDNAMigrationSchemaAndRollbackProtection (5.74s)\n"}
+{"Time":"2026-12-23T11:22:16.8367514+08:00","Action":"pass","Package":"ops/internal/db","Test":"TestCXVisualDNAMigrationSchemaAndRollbackProtection","Elapsed":5.74}
+{"Time":"2026-12-23T11:22:16.8367514+08:00","Action":"run","Package":"ops/internal/db","Test":"TestExternalDataMigrationDownGuard"}
+{"Time":"2026-12-23T11:22:16.8367514+08:00","Action":"output","Package":"ops/internal/db","Test":"TestExternalDataMigrationDownGuard","Output":"=== RUN   TestExternalDataMigrationDownGuard\n"}
+{"Time":"2026-12-23T11:22:23.506226+08:00","Action":"output","Package":"ops/internal/db","Output":"FAIL\tops/internal/db\t355.852s\n"}
+{"Time":"2026-12-23T11:22:23.506226+08:00","Action":"fail","Package":"ops/internal/db","Elapsed":355.852}

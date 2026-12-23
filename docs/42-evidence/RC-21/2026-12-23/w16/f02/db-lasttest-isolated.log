@@ -1,0 +1,4 @@
+=== RUN   TestExternalDataMigrationDownGuard
+--- PASS: TestExternalDataMigrationDownGuard (10.28s)
+PASS
+ok  	ops/internal/db	10.331s
