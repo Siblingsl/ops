@@ -1,0 +1,337 @@
+2026/12/23 17:59:16 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 17:59:16 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:16 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=79.565 workspace_id=""
+2026/12/23 17:59:17 INFO 已添加本地模拟模型（仅开发模式） workspace_id=55975481-f671-4e59-b9a6-23ed972d1583
+2026/12/23 17:59:17 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=7.8299 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+=== RUN   TestHC28_AgentToolCatalog
+--- PASS: TestHC28_AgentToolCatalog (0.01s)
+=== RUN   TestHC28_SystemFieldsNotInToolDefs
+--- PASS: TestHC28_SystemFieldsNotInToolDefs (0.00s)
+=== RUN   TestHC28_NoPublishBatchOrBlacklistedPaths
+--- PASS: TestHC28_NoPublishBatchOrBlacklistedPaths (0.00s)
+=== RUN   TestHC28_RouteClassificationComplete
+--- PASS: TestHC28_RouteClassificationComplete (0.00s)
+=== RUN   TestW19D03VoiceTurnLimit
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000003 method=POST route=/api/v1/auth/login status=200 duration_ms=35.2566 workspace_id=""
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=2.752 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000005 method=GET route=/api/v1/model-providers status=200 duration_ms=5.52 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000006 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=17.7541 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000007 method=POST route=/api/v1/accounts status=200 duration_ms=14.3286 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000008 method=POST route=/api/v1/accounts status=200 duration_ms=9.9248 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000009 method=POST route=/api/v1/auth/reauth status=200 duration_ms=25.7059 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000010 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=10.7695 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000011 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=16.1382 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000012 method=POST route=/api/v1/agent/conversations status=200 duration_ms=19.4027 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000013 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=12.3002 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000014 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=11.3193 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000015 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.5906 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000016 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=3.1689 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000017 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.514 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceTurnLimit (0.27s)
+=== RUN   TestW19D03VoiceQuotaGateASR
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=8.3054 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000019 method=PUT route=/api/v1/settings status=200 duration_ms=13.5153 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=3.909 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000021 method=POST route=/api/v1/auth/login status=200 duration_ms=34.6221 workspace_id=""
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3569 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000023 method=GET route=/api/v1/model-providers status=200 duration_ms=4.9486 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000024 method=POST route=/api/v1/agent/conversations status=200 duration_ms=18.2237 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000025 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=9.6918 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000026 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=6.5756 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000027 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.2189 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000028 method=PUT route=/api/v1/settings status=200 duration_ms=12.4492 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceQuotaGateASR (0.21s)
+=== RUN   TestW19D03VoiceQuotaGateTTS
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7773 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000030 method=PUT route=/api/v1/settings status=200 duration_ms=8.4577 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=2.381 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000032 method=POST route=/api/v1/auth/login status=200 duration_ms=39.4167 workspace_id=""
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9047 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000034 method=GET route=/api/v1/model-providers status=200 duration_ms=2.5014 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000035 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.3095 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000036 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.4177 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000037 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=8.3693 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000038 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=429 duration_ms=5.7039 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000039 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.2331 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000040 method=PUT route=/api/v1/settings status=200 duration_ms=8.7775 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceQuotaGateTTS (0.18s)
+=== RUN   TestW19D03VoiceQuotaGateRealtimeToken
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5823 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000042 method=PUT route=/api/v1/settings status=200 duration_ms=9.0513 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4841 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000044 method=POST route=/api/v1/auth/login status=200 duration_ms=32.8544 workspace_id=""
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9761 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000046 method=GET route=/api/v1/model-providers status=200 duration_ms=1.9885 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000047 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8994 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000048 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.2454 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000049 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=429 duration_ms=2.6251 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000050 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.9307 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000051 method=PUT route=/api/v1/settings status=200 duration_ms=10.0239 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceQuotaGateRealtimeToken (0.14s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRAndTTS
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6399 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5741 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000054 method=POST route=/api/v1/auth/login status=200 duration_ms=31.6881 workspace_id=""
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6781 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000056 method=GET route=/api/v1/model-providers status=200 duration_ms=2.4225 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000057 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.6224 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000058 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.7726 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000059 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=12.8317 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000060 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.3927 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000061 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=11.0004 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000062 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0831 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:17 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000063 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.9102 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000064 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.707 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000065 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=11.7009 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000066 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.0507 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceLedgerRecordsASRAndTTS (0.19s)
+=== RUN   TestW19D03VoiceLedgerRecordsTTSFailure
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000067 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8234 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000068 method=POST route=/api/v1/auth/login status=200 duration_ms=33.1613 workspace_id=""
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000069 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2067 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000070 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1151 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000071 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4424 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000072 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.3302 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000073 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.4506 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000074 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=9.5464 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000075 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8433 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000076 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.0687 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceLedgerRecordsTTSFailure (0.13s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRFailure
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000077 method=GET route=/api/v1/auth/me status=200 duration_ms=1.3641 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000078 method=POST route=/api/v1/auth/login status=200 duration_ms=30.0296 workspace_id=""
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000079 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5372 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000080 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1192 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000081 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.3128 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000082 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.5334 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000083 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=502 duration_ms=13.0465 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000084 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7351 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000085 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.1086 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceLedgerRecordsASRFailure (0.12s)
+=== RUN   TestW19D03VoiceTurnLimitReplayStillServes
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000086 method=POST route=/api/v1/auth/login status=200 duration_ms=33.7063 workspace_id=""
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000087 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1884 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000088 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7441 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000089 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4346 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000090 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.5327 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000091 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.4128 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000092 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=2.5972 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000093 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=2.6629 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000094 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.7525 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW19D03VoiceTurnLimitReplayStillServes (0.10s)
+=== RUN   TestC3OfficeStructureValidMinimalPackage
+--- PASS: TestC3OfficeStructureValidMinimalPackage (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMissingContentTypes
+--- PASS: TestC3OfficeStructureRejectsMissingContentTypes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMalformedXML
+--- PASS: TestC3OfficeStructureRejectsMalformedXML (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDanglingRelTarget
+--- PASS: TestC3OfficeStructureRejectsDanglingRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDuplicateRelId
+--- PASS: TestC3OfficeStructureRejectsDuplicateRelId (0.00s)
+=== RUN   TestC3OfficeStructureRejectsRelTraversal
+--- PASS: TestC3OfficeStructureRejectsRelTraversal (0.00s)
+=== RUN   TestC3OfficeStructureRejectsUnresolvedPlaceholder
+--- PASS: TestC3OfficeStructureRejectsUnresolvedPlaceholder (0.00s)
+=== RUN   TestC3OfficeStructureExternalRelIsExempt
+--- PASS: TestC3OfficeStructureExternalRelIsExempt (0.00s)
+=== RUN   TestC3OfficeStructureRejectsNonZipBytes
+--- PASS: TestC3OfficeStructureRejectsNonZipBytes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsEmptyRelTarget
+--- PASS: TestC3OfficeStructureRejectsEmptyRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠
+--- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径 (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠 (0.00s)
+=== RUN   TestC3OfficeStructureRealRendererOutputPasses
+--- PASS: TestC3OfficeStructureRealRendererOutputPasses (0.48s)
+=== RUN   TestE1CardActionCallbackWhitelistAndRefusal
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000095 method=POST route=/api/v1/accounts status=200 duration_ms=14.1075 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO feishu chatops reply bot=44c977d4-99d3-4746-baa7-e6ae50654588 chat=oc_e16_action text_len=74
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000096 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=10.9632 workspace_id=""
+2026/12/23 17:59:18 INFO feishu chatops reply bot=44c977d4-99d3-4746-baa7-e6ae50654588 chat=oc_e16_action text_len=85
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000097 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=10.5309 workspace_id=""
+--- PASS: TestE1CardActionCallbackWhitelistAndRefusal (0.05s)
+=== RUN   TestE1InboundEmptyEventIDNotDeduped
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000098 method=POST route=/api/v1/accounts status=200 duration_ms=10.7359 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:18 INFO feishu chatops reply bot=3a0486da-b21e-485c-af10-75b9db3b0d77 chat=oc_e16_empty_id text_len=61
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000099 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=7.3614 workspace_id=""
+2026/12/23 17:59:18 INFO feishu chatops reply bot=3a0486da-b21e-485c-af10-75b9db3b0d77 chat=oc_e16_empty_id text_len=61
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000100 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=5.2604 workspace_id=""
+--- PASS: TestE1InboundEmptyEventIDNotDeduped (0.03s)
+=== RUN   TestE1CardActionKeyFallbackWhitelistAndRefusal
+2026/12/23 17:59:18 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000101 method=POST route=/api/v1/accounts status=200 duration_ms=9.9056 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO feishu chatops reply bot=d6f84772-e1de-47f9-a6e0-a3f2feba8995 chat=oc_e16_key_fb text_len=74
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000102 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=8.0618 workspace_id=""
+2026/12/23 17:59:19 INFO feishu chatops reply bot=d6f84772-e1de-47f9-a6e0-a3f2feba8995 chat=oc_e16_key_fb text_len=85
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000103 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=7.3016 workspace_id=""
+--- PASS: TestE1CardActionKeyFallbackWhitelistAndRefusal (0.04s)
+=== RUN   TestE1CardActionUnboundChatSilent
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000104 method=POST route=/api/v1/accounts status=200 duration_ms=9.1001 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000105 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=1.5783 workspace_id=""
+--- PASS: TestE1CardActionUnboundChatSilent (0.02s)
+=== RUN   TestHC14_TransferOwner
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000106 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9211 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000107 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.9861 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d48633d0-0a98-4cc5-9102-b439b8d759fc
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000108 method=POST route=/api/v1/auth/register status=200 duration_ms=76.2129 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000109 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4176 workspace_id=d48633d0-0a98-4cc5-9102-b439b8d759fc
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000110 method=POST route=/api/v1/workspaces/join status=200 duration_ms=23.9603 workspace_id=d48633d0-0a98-4cc5-9102-b439b8d759fc
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000111 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3236 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000112 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=10.214 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000113 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5606 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000114 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9052 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000115 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=1.0835 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000116 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=8.1691 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestHC14_TransferOwner (0.15s)
+=== RUN   TestE17InviteJoinAssignsRoleAndAudit
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000117 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1642 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000118 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.6186 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f537c9d6-59f3-4993-b2e3-4f24967a972a
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000119 method=POST route=/api/v1/auth/register status=200 duration_ms=68.0558 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000120 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2019 workspace_id=f537c9d6-59f3-4993-b2e3-4f24967a972a
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000121 method=POST route=/api/v1/workspaces/join status=200 duration_ms=15.2066 workspace_id=f537c9d6-59f3-4993-b2e3-4f24967a972a
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000122 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6934 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000123 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=3.1521 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestE17InviteJoinAssignsRoleAndAudit (0.11s)
+=== RUN   TestE17InviteRevokedRejectsJoin
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000124 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.9242 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000125 method=POST route=/api/v1/workspaces/current/invites/{id}/revoke status=200 duration_ms=8.0302 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=efc68a9e-1739-45f2-bd21-cd18383b1ccb
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000126 method=POST route=/api/v1/auth/register status=200 duration_ms=65.9183 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000127 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7763 workspace_id=efc68a9e-1739-45f2-bd21-cd18383b1ccb
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000128 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.5778 workspace_id=efc68a9e-1739-45f2-bd21-cd18383b1ccb
+--- PASS: TestE17InviteRevokedRejectsJoin (0.09s)
+=== RUN   TestE17InviteExpiredRejectsJoin
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000129 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0873 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=88bde63b-9f2a-4e44-a965-20b8f8d16877
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000130 method=POST route=/api/v1/auth/register status=200 duration_ms=75.1622 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000131 method=GET route=/api/v1/auth/me status=200 duration_ms=3.019 workspace_id=88bde63b-9f2a-4e44-a965-20b8f8d16877
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000132 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.555 workspace_id=88bde63b-9f2a-4e44-a965-20b8f8d16877
+--- PASS: TestE17InviteExpiredRejectsJoin (0.09s)
+=== RUN   TestE17InviteUseLimitRejectsJoin
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000133 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.6961 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1c362a90-f9e5-4b79-94a9-93088a893df0
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000134 method=POST route=/api/v1/auth/register status=200 duration_ms=60.9309 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000135 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3319 workspace_id=1c362a90-f9e5-4b79-94a9-93088a893df0
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000136 method=POST route=/api/v1/workspaces/join status=200 duration_ms=17.9665 workspace_id=1c362a90-f9e5-4b79-94a9-93088a893df0
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=3.159 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=bc0e4f04-637f-4945-a203-443a4ff0105e
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000138 method=POST route=/api/v1/auth/register status=200 duration_ms=60.6132 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000139 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2247 workspace_id=bc0e4f04-637f-4945-a203-443a4ff0105e
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000140 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.1175 workspace_id=bc0e4f04-637f-4945-a203-443a4ff0105e
+--- PASS: TestE17InviteUseLimitRejectsJoin (0.16s)
+=== RUN   TestE17InviteInvalidCodeRejectsJoin
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d033cbbe-dc3c-46e8-8941-59fecaf65662
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000141 method=POST route=/api/v1/auth/register status=200 duration_ms=72.1738 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000142 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2364 workspace_id=d033cbbe-dc3c-46e8-8941-59fecaf65662
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000143 method=POST route=/api/v1/workspaces/join status=422 duration_ms=4.6102 workspace_id=d033cbbe-dc3c-46e8-8941-59fecaf65662
+--- PASS: TestE17InviteInvalidCodeRejectsJoin (0.08s)
+=== RUN   TestE17LastOwnerGuards
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000144 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6357 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000145 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=5.3034 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000146 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=1.4658 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000147 method=POST route=/api/v1/workspaces/current/leave status=422 duration_ms=2.1145 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000148 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.3279 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestE17LastOwnerGuards (0.02s)
+=== RUN   TestE17NonOwnerCannotManageMembers
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000149 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1096 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000150 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.4221 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=44c8c91e-bdb4-44fa-87d4-f196db8cb3e4
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000151 method=POST route=/api/v1/auth/register status=200 duration_ms=60.7271 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000152 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6723 workspace_id=44c8c91e-bdb4-44fa-87d4-f196db8cb3e4
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000153 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.3564 workspace_id=44c8c91e-bdb4-44fa-87d4-f196db8cb3e4
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2976 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000155 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.1436 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000156 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=1.0513 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000157 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=1.3967 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestE17NonOwnerCannotManageMembers (0.10s)
+=== RUN   TestE17TransferOwnershipFlow
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000158 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6402 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000159 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.9333 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=73aadd99-f442-4b7c-8c2c-d1464cf9a855
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000160 method=POST route=/api/v1/auth/register status=200 duration_ms=61.7796 workspace_id=""
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000161 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1843 workspace_id=73aadd99-f442-4b7c-8c2c-d1464cf9a855
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000162 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.777 workspace_id=73aadd99-f442-4b7c-8c2c-d1464cf9a855
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000163 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6474 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000164 method=POST route=/api/v1/workspaces/current/transfer status=422 duration_ms=1.0197 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000165 method=POST route=/api/v1/workspaces/current/transfer status=404 duration_ms=1.7327 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000166 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=8.4815 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000167 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.334 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000168 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.9206 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000169 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=1.0375 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000170 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=8.5132 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000171 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.8548 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestE17TransferOwnershipFlow (0.12s)
+=== RUN   TestE17ReviewReturnIsolationAndPermission
+2026/12/23 17:59:19 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000172 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=25.9514 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000173 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.1453 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO context pack assemble task_type=outline workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c account_id=a1cf27f8-abe6-461a-b10c-ff73f07dcfce duration_ms=28.5375 prefetch_ms=14.3844 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000174 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=62.7253 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000175 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=39.9415 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO context pack assemble task_type=section_draft workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c account_id=a1cf27f8-abe6-461a-b10c-ff73f07dcfce duration_ms=20.9428 prefetch_ms=4.0705 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000176 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=114.3002 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO context pack assemble task_type=section_draft workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c account_id=a1cf27f8-abe6-461a-b10c-ff73f07dcfce duration_ms=12.2471 prefetch_ms=2.3728 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000177 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=94.5609 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000178 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=84.6467 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000179 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.2466 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000180 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=49.1821 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO context pack assemble task_type=fact_flag workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c account_id=a1cf27f8-abe6-461a-b10c-ff73f07dcfce duration_ms=4.9425 prefetch_ms=3.3654 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000181 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.8993 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000182 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.2979 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000183 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.2746 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000184 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=15.5764 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000185 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.8343 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO context pack assemble task_type=fact_flag workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c account_id=a1cf27f8-abe6-461a-b10c-ff73f07dcfce duration_ms=2.7793 prefetch_ms=0.5189 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000186 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.7659 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000187 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.8685 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000188 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.5918 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000189 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.4971 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000190 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.395 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000191 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.9344 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000192 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=19.3958 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000193 method=GET route=/api/v1/works/{id} status=200 duration_ms=2.9987 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000194 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.9653 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=81cfccd5-8cfc-4c00-aa45-8ef01e551bd5
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000195 method=POST route=/api/v1/auth/register status=200 duration_ms=63.1314 workspace_id=""
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000196 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1063 workspace_id=81cfccd5-8cfc-4c00-aa45-8ef01e551bd5
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000197 method=POST route=/api/v1/works/{id}/review/return status=404 duration_ms=1.5819 workspace_id=81cfccd5-8cfc-4c00-aa45-8ef01e551bd5
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000198 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.3525 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b5cb7e76-5f61-45af-a977-a2ddb2308642
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000199 method=POST route=/api/v1/auth/register status=200 duration_ms=61.7078 workspace_id=""
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000200 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8894 workspace_id=b5cb7e76-5f61-45af-a977-a2ddb2308642
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000201 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.5834 workspace_id=b5cb7e76-5f61-45af-a977-a2ddb2308642
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000202 method=GET route=/api/v1/auth/me status=200 duration_ms=1.2735 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000203 method=POST route=/api/v1/works/{id}/review/return status=403 duration_ms=5.4494 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000204 method=POST route=/api/v1/works/{id}/review/return status=200 duration_ms=21.4197 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:20 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000205 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.0691 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestE17ReviewReturnIsolationAndPermission (1.03s)
+=== RUN   TestW20E17PatchMemberRejectsOwnerRole
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000206 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.8597 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2d7c9a0b-ceaa-4d97-b2c2-61172ca33432
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000207 method=POST route=/api/v1/auth/register status=200 duration_ms=65.6926 workspace_id=""
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000208 method=GET route=/api/v1/auth/me status=200 duration_ms=2.063 workspace_id=2d7c9a0b-ceaa-4d97-b2c2-61172ca33432
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000209 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.1515 workspace_id=2d7c9a0b-ceaa-4d97-b2c2-61172ca33432
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000210 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9797 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000211 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=1.7068 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000212 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.045 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000213 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=1.0397 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW20E17PatchMemberRejectsOwnerRole (0.10s)
+=== RUN   TestW20E17InviteRejectsOwnerRole
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000214 method=POST route=/api/v1/workspaces/current/invites status=422 duration_ms=1.0461 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000215 method=GET route=/api/v1/workspaces/current/invites status=200 duration_ms=2.2405 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+--- PASS: TestW20E17InviteRejectsOwnerRole (0.00s)
+=== RUN   TestW20E17LegacyOwnerInviteRejectsJoin
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000216 method=GET route=/api/v1/auth/me status=200 duration_ms=2.138 workspace_id=b1bae5db-23c5-454a-9f32-3ba833a85e0c
+2026/12/23 17:59:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1057f7e5-8dde-4b54-b84f-ec6fc20e1f27
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000217 method=POST route=/api/v1/auth/register status=200 duration_ms=60.3138 workspace_id=""
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000218 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4676 workspace_id=1057f7e5-8dde-4b54-b84f-ec6fc20e1f27
+2026/12/23 17:59:21 INFO HTTP 请求 request_id=ASUS/ChHka9uqsa-000219 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.5874 workspace_id=1057f7e5-8dde-4b54-b84f-ec6fc20e1f27
+--- PASS: TestW20E17LegacyOwnerInviteRejectsJoin (0.07s)
+=== RUN   TestW20E17ToolCatalogOmitsOwnerRole
+--- PASS: TestW20E17ToolCatalogOmitsOwnerRole (0.00s)
+PASS
+ok  	ops/internal/app	10.819s

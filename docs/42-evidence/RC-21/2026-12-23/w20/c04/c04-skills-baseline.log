@@ -1,0 +1,30 @@
+=== RUN   TestSkillCanonVector
+=== RUN   TestSkillCanonVector/control-and-cjk
+=== RUN   TestSkillCanonVector/quote-backslash
+=== RUN   TestSkillCanonVector/recursive-key-order
+=== RUN   TestSkillCanonVector/emoji-vs-bmp-key-order
+=== RUN   TestSkillCanonVector/reject-float
+=== RUN   TestSkillCanonVector/key-order-stable-hash
+--- PASS: TestSkillCanonVector (0.01s)
+    --- PASS: TestSkillCanonVector/control-and-cjk (0.00s)
+    --- PASS: TestSkillCanonVector/quote-backslash (0.00s)
+    --- PASS: TestSkillCanonVector/recursive-key-order (0.00s)
+    --- PASS: TestSkillCanonVector/emoji-vs-bmp-key-order (0.00s)
+    --- PASS: TestSkillCanonVector/reject-float (0.00s)
+    --- PASS: TestSkillCanonVector/key-order-stable-hash (0.00s)
+=== RUN   TestSkillArrayNormalization
+--- PASS: TestSkillArrayNormalization (0.00s)
+=== RUN   TestSkillComboValidation
+--- PASS: TestSkillComboValidation (0.00s)
+=== RUN   TestSkillFingerprints
+--- PASS: TestSkillFingerprints (0.00s)
+=== RUN   TestSkillBuiltinRegistry
+--- PASS: TestSkillBuiltinRegistry (0.01s)
+=== RUN   TestDiffFieldsUnchanged
+--- PASS: TestDiffFieldsUnchanged (0.00s)
+=== RUN   TestDiffFieldsInstructionsRedactedAndTaskUnion
+--- PASS: TestDiffFieldsInstructionsRedactedAndTaskUnion (0.00s)
+=== RUN   TestDiffFieldsEmptyTaskTypesUsesDefaults
+--- PASS: TestDiffFieldsEmptyTaskTypesUsesDefaults (0.00s)
+PASS
+ok  	ops/internal/skills	0.084s

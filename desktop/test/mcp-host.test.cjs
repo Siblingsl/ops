@@ -138,6 +138,11 @@ test('MCP stdio: 调用超时进入拒绝且不重放（slow 工具）', { timeo
   assert.equal(result.content[0].text, 'echo:after-timeout');
 });
 
+test('MCP stdio: 未就绪连接调用直接拒绝（连接不可用），不 spawn 子进程', async () => {
+  const connection = new McpStdioConnection('not-started', { command: process.execPath, args: ['-e', '""'], cwd: tmp });
+  await assert.rejects(() => connection.callTool('echo', { text: 'x' }), /连接不可用/);
+});
+
 test('MCP stdio: stop 后无孤儿进程', { timeout: 30_000 }, async (t) => {
   const { manager } = await startManager(t, writeServer('mcp-stop.js', stdioServerScript()));
   manager.stop('conn-1');

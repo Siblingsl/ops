@@ -94,6 +94,13 @@ test('空枚举：空白 stdout 解析为空清单，不报错', async () => {
   assert.deepEqual(res.windows, []);
 });
 
+test('枚举失败：非 Error 对象诊断回退固定串，windows 为空', async () => {
+  const res = await listWindows(mockRunner('', { code: 'EPERM' }));
+  assert.equal(res.ok, false);
+  assert.match(res.error, /^enum_failed: enumeration failed$/);
+  assert.deepEqual(res.windows, []);
+});
+
 test('默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）', () => {
   assert.equal(typeof defaultEnumRunner, 'function');
   // 注入 runner 收到的脚本必须来自 worker 内部常量；调用方无法通过参数注入命令。

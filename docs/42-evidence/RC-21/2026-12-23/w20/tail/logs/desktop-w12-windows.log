@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+ok 1 - 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+  ---
+  duration_ms: 3.7761
+  type: 'test'
+  ...
+# Subtest: 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+ok 2 - 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+  ---
+  duration_ms: 0.8628
+  type: 'test'
+  ...
+# Subtest: 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+ok 3 - 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+  ---
+  duration_ms: 0.8392
+  type: 'test'
+  ...
+# Subtest: 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+ok 4 - 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+  ---
+  duration_ms: 0.2767
+  type: 'test'
+  ...
+# Subtest: 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+ok 5 - 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+  ---
+  duration_ms: 0.3554
+  type: 'test'
+  ...
+# Subtest: 空枚举：空白 stdout 解析为空清单，不报错
+ok 6 - 空枚举：空白 stdout 解析为空清单，不报错
+  ---
+  duration_ms: 0.1858
+  type: 'test'
+  ...
+# Subtest: 枚举失败：非 Error 对象诊断回退固定串，windows 为空
+ok 7 - 枚举失败：非 Error 对象诊断回退固定串，windows 为空
+  ---
+  duration_ms: 0.2924
+  type: 'test'
+  ...
+# Subtest: 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+ok 8 - 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+  ---
+  duration_ms: 0.2873
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 268.5302

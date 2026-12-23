@@ -1,0 +1,414 @@
+2026/12/23 17:47:13 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 17:47:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=88.5495 workspace_id=""
+2026/12/23 17:47:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=cc63eefd-17db-4126-957b-d75329136522
+2026/12/23 17:47:13 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=8.2575 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+=== RUN   TestE15RunCallRejectsNonMcpPrefix
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000003 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=10.7172 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000004 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=11.6777 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE15RunCallRejectsNonMcpPrefix (0.06s)
+=== RUN   TestE15RunCallUnknownTool404
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000005 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=6.2154 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000006 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=8.0176 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE15RunCallUnknownTool404 (0.04s)
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000007 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=6.4307 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000008 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=7.8093 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/缺少必填_text
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/额外字段_evil
+=== RUN   TestE15SchemaInvalidRejectedAndLedgerFailed/text_类型错误
+--- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed (0.07s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/缺少必填_text (0.01s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/额外字段_evil (0.01s)
+    --- PASS: TestE15SchemaInvalidRejectedAndLedgerFailed/text_类型错误 (0.01s)
+=== RUN   TestE15MalformedAndOversizedBody400
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000009 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=5.8811 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000010 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=6.9708 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE15MalformedAndOversizedBody400 (0.04s)
+=== RUN   TestE15ViewerRejected403
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000011 method=POST route=/api/v1/agent/plugin-connections status=200 duration_ms=5.9086 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000012 method=POST route=/api/v1/agent/plugin-connections/{id}/actions status=200 duration_ms=6.6801 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE15ViewerRejected403 (0.04s)
+=== RUN   TestW19D03VoiceTurnLimit
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000013 method=POST route=/api/v1/auth/login status=200 duration_ms=36.427 workspace_id=""
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7358 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000015 method=GET route=/api/v1/model-providers status=200 duration_ms=4.9571 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000016 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=17.822 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000017 method=POST route=/api/v1/accounts status=200 duration_ms=15.7805 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000018 method=POST route=/api/v1/accounts status=200 duration_ms=10.1421 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000019 method=POST route=/api/v1/auth/reauth status=200 duration_ms=29.1596 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000020 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.9787 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000021 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.6066 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000022 method=POST route=/api/v1/agent/conversations status=200 duration_ms=17.096 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000023 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=11.4385 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000024 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=13.9802 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000025 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=8.6174 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:13 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000026 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=2.6356 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000027 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=12.8076 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceTurnLimit (0.29s)
+=== RUN   TestW19D03VoiceQuotaGateASR
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=8.2311 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000029 method=PUT route=/api/v1/settings status=200 duration_ms=15.7592 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1003 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000031 method=POST route=/api/v1/auth/login status=200 duration_ms=36.2246 workspace_id=""
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5106 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000033 method=GET route=/api/v1/model-providers status=200 duration_ms=5.8477 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000034 method=POST route=/api/v1/agent/conversations status=200 duration_ms=17.0972 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000035 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.7235 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000036 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=8.0266 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000037 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.5964 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000038 method=PUT route=/api/v1/settings status=200 duration_ms=18.4413 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceQuotaGateASR (0.22s)
+=== RUN   TestW19D03VoiceQuotaGateTTS
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2825 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000040 method=PUT route=/api/v1/settings status=200 duration_ms=9.7651 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9377 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000042 method=POST route=/api/v1/auth/login status=200 duration_ms=30.9993 workspace_id=""
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3865 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000044 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6199 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000045 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.626 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000046 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.7031 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000047 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.6046 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000048 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=429 duration_ms=5.3462 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000049 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.5599 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000050 method=PUT route=/api/v1/settings status=200 duration_ms=13.0456 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceQuotaGateTTS (0.17s)
+=== RUN   TestW19D03VoiceQuotaGateRealtimeToken
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8276 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000052 method=PUT route=/api/v1/settings status=200 duration_ms=11.4567 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2623 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000054 method=POST route=/api/v1/auth/login status=200 duration_ms=32.932 workspace_id=""
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0197 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000056 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1243 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000057 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.5192 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000058 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.5512 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000059 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=429 duration_ms=4.2216 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000060 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.9442 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000061 method=PUT route=/api/v1/settings status=200 duration_ms=10.7012 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceQuotaGateRealtimeToken (0.15s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRAndTTS
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000062 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1203 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000063 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1861 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000064 method=POST route=/api/v1/auth/login status=200 duration_ms=33.4162 workspace_id=""
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=4.466 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000066 method=GET route=/api/v1/model-providers status=200 duration_ms=3.2238 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000067 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.4207 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000068 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.8264 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000069 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=14.5921 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000070 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.988 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000071 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=11.1735 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000072 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0937 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000073 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=11.4205 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000074 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.6324 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000075 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=12.527 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000076 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=12.6879 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceLedgerRecordsASRAndTTS (0.21s)
+=== RUN   TestW19D03VoiceLedgerRecordsTTSFailure
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000077 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2588 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000078 method=POST route=/api/v1/auth/login status=200 duration_ms=33.0781 workspace_id=""
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000079 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1764 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000080 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7903 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000081 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8177 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000082 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.7506 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000083 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.3439 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000084 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=10.5366 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000085 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8295 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000086 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.8839 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceLedgerRecordsTTSFailure (0.13s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRFailure
+2026/12/23 17:47:14 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000087 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1132 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000088 method=POST route=/api/v1/auth/login status=200 duration_ms=32.0757 workspace_id=""
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000089 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2475 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000090 method=GET route=/api/v1/model-providers status=200 duration_ms=2.2642 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000091 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.2575 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000092 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.9166 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000093 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=502 duration_ms=12.3375 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000094 method=GET route=/api/v1/auth/me status=200 duration_ms=2.019 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000095 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.4336 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceLedgerRecordsASRFailure (0.12s)
+=== RUN   TestW19D03VoiceTurnLimitReplayStillServes
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000096 method=POST route=/api/v1/auth/login status=200 duration_ms=31.2511 workspace_id=""
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000097 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1207 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000098 method=GET route=/api/v1/model-providers status=200 duration_ms=4.158 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000099 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.3474 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000100 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.6252 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000101 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.0734 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000102 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=3.0191 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000103 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=3.6995 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000104 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.3575 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03VoiceTurnLimitReplayStillServes (0.10s)
+=== RUN   TestW19D03RealtimeSessionAgeGuard
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9246 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000106 method=POST route=/api/v1/auth/login status=200 duration_ms=33.0556 workspace_id=""
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000107 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0862 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000108 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6054 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000109 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.0135 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000110 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.186 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000111 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=409 duration_ms=2.923 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000112 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=409 duration_ms=3.5723 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000113 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.1247 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestW19D03RealtimeSessionAgeGuard (0.12s)
+=== RUN   TestC3OfficeStructureValidMinimalPackage
+--- PASS: TestC3OfficeStructureValidMinimalPackage (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMissingContentTypes
+--- PASS: TestC3OfficeStructureRejectsMissingContentTypes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMalformedXML
+--- PASS: TestC3OfficeStructureRejectsMalformedXML (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDanglingRelTarget
+--- PASS: TestC3OfficeStructureRejectsDanglingRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDuplicateRelId
+--- PASS: TestC3OfficeStructureRejectsDuplicateRelId (0.00s)
+=== RUN   TestC3OfficeStructureRejectsRelTraversal
+--- PASS: TestC3OfficeStructureRejectsRelTraversal (0.00s)
+=== RUN   TestC3OfficeStructureRejectsUnresolvedPlaceholder
+--- PASS: TestC3OfficeStructureRejectsUnresolvedPlaceholder (0.00s)
+=== RUN   TestC3OfficeStructureExternalRelIsExempt
+--- PASS: TestC3OfficeStructureExternalRelIsExempt (0.00s)
+=== RUN   TestC3OfficeStructureRejectsNonZipBytes
+--- PASS: TestC3OfficeStructureRejectsNonZipBytes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsEmptyRelTarget
+--- PASS: TestC3OfficeStructureRejectsEmptyRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠
+--- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径 (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠 (0.00s)
+=== RUN   TestC3OfficeStructureRealRendererOutputPasses
+--- PASS: TestC3OfficeStructureRealRendererOutputPasses (0.46s)
+=== RUN   TestE19G7ContextPackRefsTraceableAndPrivate
+--- PASS: TestE19G7ContextPackRefsTraceableAndPrivate (0.00s)
+=== RUN   TestE19G7FitBudgetTruncationContract
+--- PASS: TestE19G7FitBudgetTruncationContract (0.00s)
+=== RUN   TestE19G7FallbackRouteIsolationContract
+--- PASS: TestE19G7FallbackRouteIsolationContract (0.00s)
+=== RUN   TestE19G7CallModelUsesRouteCredentialsAndModel
+--- PASS: TestE19G7CallModelUsesRouteCredentialsAndModel (0.00s)
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized
+--- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized (0.00s)
+=== RUN   TestE19GoalBudgetConcurrentClaimNoOverdeduct
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000114 method=GET route=/api/v1/model-providers status=200 duration_ms=3.7369 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000115 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.2407 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000116 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=25.0957 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000118 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=52.416 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000121 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=58.173 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000117 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=65.3999 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000120 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=68.6121 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000119 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=78.1047 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE19GoalBudgetConcurrentClaimNoOverdeduct (0.19s)
+=== RUN   TestE19GoalBudgetExhaustedPrecedesBusyGate
+2026/12/23 17:47:15 WARN 启动排队输入失败 conversation_id=30334f60-036f-4507-b259-62a1092c55a5 err="not_found: 内容不存在或已删除"
+2026/12/23 17:47:15 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000122 method=GET route=/api/v1/model-providers status=200 duration_ms=3.9397 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:16 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000123 method=POST route=/api/v1/agent/conversations status=200 duration_ms=19.4469 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:16 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000124 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6447 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:16 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000125 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=23.6062 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:16 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000126 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=9.6306 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE19GoalBudgetExhaustedPrecedesBusyGate (0.10s)
+=== RUN   TestE19ProviderCallCancelAbortsWithoutRetry
+--- PASS: TestE19ProviderCallCancelAbortsWithoutRetry (0.00s)
+=== RUN   TestE19ProviderCallInFlightCancelDoesNotRetry
+--- PASS: TestE19ProviderCallInFlightCancelDoesNotRetry (0.25s)
+=== RUN   TestE19ProviderCallFirstTokenTimeoutDoesNotRetry
+--- PASS: TestE19ProviderCallFirstTokenTimeoutDoesNotRetry (1.50s)
+=== RUN   TestE1SchemaConstraints
+2026/12/23 17:47:17 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000127 method=POST route=/api/v1/accounts status=200 duration_ms=16.2354 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE1SchemaConstraints (0.04s)
+=== RUN   TestE1OutboundEventFilterAndDedupe
+2026/12/23 17:47:17 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000128 method=POST route=/api/v1/accounts status=200 duration_ms=9.2075 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE1OutboundEventFilterAndDedupe (0.15s)
+=== RUN   TestE1InboundSignatureChallengeAndWindow
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000129 method=POST route=/api/v1/accounts status=200 duration_ms=9.721 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000130 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=0 workspace_id=""
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000131 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=1.405 workspace_id=""
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000132 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=0.5097 workspace_id=""
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000133 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=2.2215 workspace_id=""
+--- PASS: TestE1InboundSignatureChallengeAndWindow (0.02s)
+=== RUN   TestE1CommandWhitelistAndNoSecrets
+--- PASS: TestE1CommandWhitelistAndNoSecrets (0.00s)
+=== RUN   TestE1NotifySendsOncePerDedupeKey
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000134 method=POST route=/api/v1/accounts status=200 duration_ms=10.1687 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE1NotifySendsOncePerDedupeKey (0.40s)
+=== RUN   TestE1ChatOpsReplyRateLimitTenPerMinute
+--- PASS: TestE1ChatOpsReplyRateLimitTenPerMinute (0.00s)
+=== RUN   TestE1ChatOpsRateLimitAuditsWithoutSilentDrop
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit text_len=12
+2026/12/23 17:47:18 INFO feishu chatops reply rate limited bot=365bbf85-6b1e-4219-acf6-257261ea077b chat=oc_e1_rate_audit
+--- PASS: TestE1ChatOpsRateLimitAuditsWithoutSilentDrop (0.04s)
+=== RUN   TestE1InboundReplaySameEventIDDedupes
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000135 method=POST route=/api/v1/accounts status=200 duration_ms=9.7298 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:18 INFO feishu chatops reply bot=1c97f82c-a682-4a8d-8726-f23b246f719f chat=oc_e16_replay text_len=61
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000136 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=8.8836 workspace_id=""
+2026/12/23 17:47:18 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000137 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=1.0664 workspace_id=""
+--- PASS: TestE1InboundReplaySameEventIDDedupes (0.03s)
+=== RUN   TestE1SendCardPermanent4xxNotRetried
+--- PASS: TestE1SendCardPermanent4xxNotRetried (0.00s)
+=== RUN   TestE1SendCardRetry5xxThenSuccess
+--- PASS: TestE1SendCardRetry5xxThenSuccess (0.20s)
+=== RUN   TestE1SendCardRetry429ThenSuccess
+--- PASS: TestE1SendCardRetry429ThenSuccess (0.61s)
+=== RUN   TestE1CardActionCallbackWhitelistAndRefusal
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000138 method=POST route=/api/v1/accounts status=200 duration_ms=37.849 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO feishu chatops reply bot=f673a209-90df-4387-9b93-edd89a6809df chat=oc_e16_action text_len=74
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000139 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=15.9477 workspace_id=""
+2026/12/23 17:47:19 INFO feishu chatops reply bot=f673a209-90df-4387-9b93-edd89a6809df chat=oc_e16_action text_len=85
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000140 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=9.2639 workspace_id=""
+--- PASS: TestE1CardActionCallbackWhitelistAndRefusal (0.09s)
+=== RUN   TestE1InboundEmptyEventIDNotDeduped
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000141 method=POST route=/api/v1/accounts status=200 duration_ms=11.9183 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO feishu chatops reply bot=9ead2afd-077a-45ca-bc6e-b0aa640a9887 chat=oc_e16_empty_id text_len=61
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000142 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=29.747 workspace_id=""
+2026/12/23 17:47:19 INFO feishu chatops reply bot=9ead2afd-077a-45ca-bc6e-b0aa640a9887 chat=oc_e16_empty_id text_len=61
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000143 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=10.5774 workspace_id=""
+--- PASS: TestE1InboundEmptyEventIDNotDeduped (0.07s)
+=== RUN   TestE1CardActionKeyFallbackWhitelistAndRefusal
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000144 method=POST route=/api/v1/accounts status=200 duration_ms=11.7174 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO feishu chatops reply bot=2574f502-f004-42fc-8108-b86eecd8076e chat=oc_e16_key_fb text_len=74
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000145 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=8.5706 workspace_id=""
+2026/12/23 17:47:19 INFO feishu chatops reply bot=2574f502-f004-42fc-8108-b86eecd8076e chat=oc_e16_key_fb text_len=85
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000146 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=8.5975 workspace_id=""
+--- PASS: TestE1CardActionKeyFallbackWhitelistAndRefusal (0.04s)
+=== RUN   TestE1CardActionUnboundChatSilent
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000147 method=POST route=/api/v1/accounts status=200 duration_ms=9.9569 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000148 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=2.1519 workspace_id=""
+--- PASS: TestE1CardActionUnboundChatSilent (0.02s)
+=== RUN   TestE1TenantTokenBoundaryBlocked
+2026/12/23 17:47:19 INFO feishu chatops reply bot=2ec278fc-f032-4f52-af53-a3b7f3412a2a chat=oc_e16_boundary text_len=18
+--- PASS: TestE1TenantTokenBoundaryBlocked (0.01s)
+=== RUN   TestE17InviteJoinAssignsRoleAndAudit
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000149 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7524 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000150 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=9.0036 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b1b14313-5785-405d-a22b-83bc982f4c5b
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000151 method=POST route=/api/v1/auth/register status=200 duration_ms=80.6221 workspace_id=""
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000152 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1723 workspace_id=b1b14313-5785-405d-a22b-83bc982f4c5b
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000153 method=POST route=/api/v1/workspaces/join status=200 duration_ms=24.9974 workspace_id=b1b14313-5785-405d-a22b-83bc982f4c5b
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=3.541 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000155 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.7556 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE17InviteJoinAssignsRoleAndAudit (0.13s)
+=== RUN   TestE17InviteRevokedRejectsJoin
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000156 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.2755 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000157 method=POST route=/api/v1/workspaces/current/invites/{id}/revoke status=200 duration_ms=8.0417 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=6edfe51a-1cde-4cf8-9422-756f764b7cb8
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000158 method=POST route=/api/v1/auth/register status=200 duration_ms=78.5188 workspace_id=""
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000159 method=GET route=/api/v1/auth/me status=200 duration_ms=2.687 workspace_id=6edfe51a-1cde-4cf8-9422-756f764b7cb8
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000160 method=POST route=/api/v1/workspaces/join status=422 duration_ms=2.2995 workspace_id=6edfe51a-1cde-4cf8-9422-756f764b7cb8
+--- PASS: TestE17InviteRevokedRejectsJoin (0.10s)
+=== RUN   TestE17InviteExpiredRejectsJoin
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000161 method=GET route=/api/v1/auth/me status=200 duration_ms=3.94 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=001d71ee-2a51-44f7-ab28-b0db2bf5704a
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000162 method=POST route=/api/v1/auth/register status=200 duration_ms=89.257 workspace_id=""
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000163 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2633 workspace_id=001d71ee-2a51-44f7-ab28-b0db2bf5704a
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000164 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.8958 workspace_id=001d71ee-2a51-44f7-ab28-b0db2bf5704a
+--- PASS: TestE17InviteExpiredRejectsJoin (0.10s)
+=== RUN   TestE17InviteUseLimitRejectsJoin
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000165 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.2643 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:19 INFO 已添加本地模拟模型（仅开发模式） workspace_id=e41c43ad-4b1c-462f-b950-0d9c22a24a13
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000166 method=POST route=/api/v1/auth/register status=200 duration_ms=72.8263 workspace_id=""
+2026/12/23 17:47:19 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000167 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3091 workspace_id=e41c43ad-4b1c-462f-b950-0d9c22a24a13
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000168 method=POST route=/api/v1/workspaces/join status=200 duration_ms=25.0579 workspace_id=e41c43ad-4b1c-462f-b950-0d9c22a24a13
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000169 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2357 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=8480ccd1-6408-4a97-86cb-1a0729bf76ed
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000170 method=POST route=/api/v1/auth/register status=200 duration_ms=87.6638 workspace_id=""
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000171 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6841 workspace_id=8480ccd1-6408-4a97-86cb-1a0729bf76ed
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000172 method=POST route=/api/v1/workspaces/join status=422 duration_ms=13.4704 workspace_id=8480ccd1-6408-4a97-86cb-1a0729bf76ed
+--- PASS: TestE17InviteUseLimitRejectsJoin (0.22s)
+=== RUN   TestE17InviteInvalidCodeRejectsJoin
+2026/12/23 17:47:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=98aca07f-87e2-4f78-8c73-cab4c9c2d0c3
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000173 method=POST route=/api/v1/auth/register status=200 duration_ms=85.2666 workspace_id=""
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000174 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8616 workspace_id=98aca07f-87e2-4f78-8c73-cab4c9c2d0c3
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000175 method=POST route=/api/v1/workspaces/join status=422 duration_ms=1.1442 workspace_id=98aca07f-87e2-4f78-8c73-cab4c9c2d0c3
+--- PASS: TestE17InviteInvalidCodeRejectsJoin (0.09s)
+=== RUN   TestE17LastOwnerGuards
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000176 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9382 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000177 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=3.7311 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000178 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=1.5965 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000179 method=POST route=/api/v1/workspaces/current/leave status=422 duration_ms=5.7267 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000180 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.6773 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE17LastOwnerGuards (0.02s)
+=== RUN   TestE17NonOwnerCannotManageMembers
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000181 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5508 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000182 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.0263 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=5095cd14-ada7-4f82-827b-60732597c903
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000183 method=POST route=/api/v1/auth/register status=200 duration_ms=69.6591 workspace_id=""
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000184 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6967 workspace_id=5095cd14-ada7-4f82-827b-60732597c903
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000185 method=POST route=/api/v1/workspaces/join status=200 duration_ms=20.7955 workspace_id=5095cd14-ada7-4f82-827b-60732597c903
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000186 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8631 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000187 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=4.435 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000188 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=1.5548 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000189 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=1.7371 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE17NonOwnerCannotManageMembers (0.12s)
+=== RUN   TestE17TransferOwnershipFlow
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000190 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3077 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000191 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.2129 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO 已添加本地模拟模型（仅开发模式） workspace_id=18921bc1-dce7-429f-890b-d9c503e98e60
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000192 method=POST route=/api/v1/auth/register status=200 duration_ms=80.1778 workspace_id=""
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000193 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8573 workspace_id=18921bc1-dce7-429f-890b-d9c503e98e60
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000194 method=POST route=/api/v1/workspaces/join status=200 duration_ms=21.8144 workspace_id=18921bc1-dce7-429f-890b-d9c503e98e60
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000195 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1647 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000196 method=POST route=/api/v1/workspaces/current/transfer status=422 duration_ms=1.5421 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000197 method=POST route=/api/v1/workspaces/current/transfer status=404 duration_ms=4.068 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000198 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=10.5131 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000199 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=3.1104 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000200 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=2.7571 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000201 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=1.207 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000202 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=8.6739 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000203 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=3.7132 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE17TransferOwnershipFlow (0.16s)
+=== RUN   TestE17ReviewReturnIsolationAndPermission
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000204 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=34.6136 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000205 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=26.5174 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO context pack assemble task_type=outline workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb account_id=9e11998f-f0b2-453b-aa9e-9e3975d6382b duration_ms=21.6803 prefetch_ms=5.5116 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000206 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=60.3394 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000207 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=31.5929 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO context pack assemble task_type=section_draft workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb account_id=9e11998f-f0b2-453b-aa9e-9e3975d6382b duration_ms=18.8578 prefetch_ms=2.0621 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000208 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=121.9227 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:20 INFO context pack assemble task_type=section_draft workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb account_id=9e11998f-f0b2-453b-aa9e-9e3975d6382b duration_ms=17.0289 prefetch_ms=3.0166 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 17:47:20 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000209 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=111.8622 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000210 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=90.1762 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000211 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=24.4094 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000212 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=63.1321 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO context pack assemble task_type=fact_flag workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb account_id=9e11998f-f0b2-453b-aa9e-9e3975d6382b duration_ms=3.8747 prefetch_ms=1.9576 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000213 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=15.1212 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000214 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.0216 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000215 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.4036 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000216 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=22.8467 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000217 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=40.0834 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO context pack assemble task_type=fact_flag workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb account_id=9e11998f-f0b2-453b-aa9e-9e3975d6382b duration_ms=3.9018 prefetch_ms=0.5131 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000218 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.8943 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000219 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.7178 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000220 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.9088 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000221 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.1806 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000222 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.3574 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000223 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.2787 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000224 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=23.3825 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000225 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.3899 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000226 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.0751 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c6648359-2a0a-4d6d-a894-c3b91d950221
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000227 method=POST route=/api/v1/auth/register status=200 duration_ms=61.9677 workspace_id=""
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000228 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0005 workspace_id=c6648359-2a0a-4d6d-a894-c3b91d950221
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000229 method=POST route=/api/v1/works/{id}/review/return status=404 duration_ms=1.0666 workspace_id=c6648359-2a0a-4d6d-a894-c3b91d950221
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000230 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.6603 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=0f98ff2b-86e9-4d4a-a399-29d1bef70b04
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000231 method=POST route=/api/v1/auth/register status=200 duration_ms=65.1539 workspace_id=""
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000232 method=GET route=/api/v1/auth/me status=200 duration_ms=2.411 workspace_id=0f98ff2b-86e9-4d4a-a399-29d1bef70b04
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000233 method=POST route=/api/v1/workspaces/join status=200 duration_ms=16.9535 workspace_id=0f98ff2b-86e9-4d4a-a399-29d1bef70b04
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000234 method=GET route=/api/v1/auth/me status=200 duration_ms=2.066 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000235 method=POST route=/api/v1/works/{id}/review/return status=403 duration_ms=3.7627 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000236 method=POST route=/api/v1/works/{id}/review/return status=200 duration_ms=24.193 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+2026/12/23 17:47:21 INFO HTTP 请求 request_id=ASUS/pkgZVp6FLM-000237 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.5448 workspace_id=c012489b-ce5c-4ab7-8689-1c69100554fb
+--- PASS: TestE17ReviewReturnIsolationAndPermission (1.12s)
+PASS
+ok  	ops/internal/app	15.256s

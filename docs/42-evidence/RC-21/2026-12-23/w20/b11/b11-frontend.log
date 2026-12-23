@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: 禁词扫描：面板与契约层不得出现全选 / 批量 / 全部执行文案
+ok 1 - 禁词扫描：面板与契约层不得出现全选 / 批量 / 全部执行文案
+  ---
+  duration_ms: 0.9575
+  type: 'test'
+  ...
+# Subtest: token 不落 localStorage / sessionStorage，不写日志
+ok 2 - token 不落 localStorage / sessionStorage，不写日志
+  ---
+  duration_ms: 0.2632
+  type: 'test'
+  ...
+# Subtest: 契约常量：上限 20 项、有效期 15 分钟、flag 默认关登记名
+ok 3 - 契约常量：上限 20 项、有效期 15 分钟、flag 默认关登记名
+  ---
+  duration_ms: 0.2788
+  type: 'test'
+  ...
+# Subtest: 接口只暴露创建 / 单项执行 / 撤销，无整份清单执行或批量路由
+ok 4 - 接口只暴露创建 / 单项执行 / 撤销，无整份清单执行或批量路由
+  ---
+  duration_ms: 1606.5824
+  type: 'test'
+  ...
+# Subtest: 面板逐项执行：每项单独按钮触发，不存在循环自动执行整份清单的函数
+ok 5 - 面板逐项执行：每项单独按钮触发，不存在循环自动执行整份清单的函数
+  ---
+  duration_ms: 0.4767
+  type: 'test'
+  ...
+# Subtest: 确认弹窗：确认按钮不默认聚焦，授权信息逐项列出
+ok 6 - 确认弹窗：确认按钮不默认聚焦，授权信息逐项列出
+  ---
+  duration_ms: 0.3038
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3208.844

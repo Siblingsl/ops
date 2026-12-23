@@ -328,6 +328,12 @@ func (s *Server) patchMember(w http.ResponseWriter, r *http.Request) error {
 		if role != "owner" && role != "editor" && role != "viewer" {
 			return validation("角色无效")
 		}
+		// E-17 守卫：所有者变更只能走 /workspaces/current/transfer（D-039）；
+		// 成员角色补丁不得直接置 owner，避免绕过转让流程、二次确认与审计口径，
+		// 并制造双活跃所有者。
+		if role == "owner" {
+			return validation("所有者变更请使用转让所有者")
+		}
 		if role == "editor" || role == "viewer" {
 			if err := s.ensureNotLastOwner(r.Context(), ws, targetID); err != nil {
 				return err
@@ -563,7 +569,8 @@ func (s *Server) createInvite(w http.ResponseWriter, r *http.Request) error {
 	if role == "" {
 		role = "editor"
 	}
-	if role != "editor" && role != "owner" && role != "viewer" {
+	// E-17 守卫：邀请角色仅 editor/viewer；owner 只能经转让流程授予（D-036/D-039）。
+	if role != "editor" && role != "viewer" {
 		return validation("邀请角色无效")
 	}
 	maxUses := in.MaxUses
@@ -760,6 +767,11 @@ func (s *Server) consumeInvite(ctx context.Context, userID uuid.UUID, code strin
 	}
 	if exists {
 		return wsID, nil
+	}
+	// 历史数据兼容防线：00002/00004 放宽的 CHECK 可能残留 role=owner 的旧邀请码，
+	// 即使创建入口已拒绝 owner，也不能让存量 owner 邀请码绕过转让流程。
+	if role != "editor" && role != "viewer" {
+		return uuid.Nil, validation("邀请角色无效")
 	}
 	if used >= maxUses {
 		return uuid.Nil, validation("邀请码已达到使用次数上限")

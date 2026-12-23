@@ -1,0 +1,154 @@
+2026/12/23 17:48:23 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 17:48:24 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=195.5449 workspace_id=""
+2026/12/23 17:48:24 INFO 已添加本地模拟模型（仅开发模式） workspace_id=888b0154-fe46-403d-86e3-0860c70803cf
+2026/12/23 17:48:24 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=19.2146 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+=== RUN   TestHC28_AgentToolCatalog
+--- PASS: TestHC28_AgentToolCatalog (0.01s)
+=== RUN   TestAG04CatalogShape
+--- PASS: TestAG04CatalogShape (0.00s)
+=== RUN   TestHC14_TransferOwner
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=12.7937 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000004 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=27.3038 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO 已添加本地模拟模型（仅开发模式） workspace_id=a7f1ee10-f588-4fef-ae1b-7911a12f94ea
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000005 method=POST route=/api/v1/auth/register status=200 duration_ms=240.1851 workspace_id=""
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=18.5796 workspace_id=a7f1ee10-f588-4fef-ae1b-7911a12f94ea
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000007 method=POST route=/api/v1/workspaces/join status=200 duration_ms=146.167 workspace_id=a7f1ee10-f588-4fef-ae1b-7911a12f94ea
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=21.7113 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000009 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=65.676 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=22.5193 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=24.4558 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000012 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=10.6394 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000013 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=66.1166 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestHC14_TransferOwner (0.69s)
+=== RUN   TestE17InviteJoinAssignsRoleAndAudit
+2026/12/23 17:48:24 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=9.6593 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000015 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=26.7037 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:25 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f7936997-d432-4cb8-8b17-ec3ee90a0f82
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000016 method=POST route=/api/v1/auth/register status=200 duration_ms=225.695 workspace_id=""
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=14.057 workspace_id=f7936997-d432-4cb8-8b17-ec3ee90a0f82
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000018 method=POST route=/api/v1/workspaces/join status=200 duration_ms=77.2295 workspace_id=f7936997-d432-4cb8-8b17-ec3ee90a0f82
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=8.1487 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000020 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=12.167 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestE17InviteJoinAssignsRoleAndAudit (0.39s)
+=== RUN   TestE17InviteRevokedRejectsJoin
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000021 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=27.7667 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000022 method=POST route=/api/v1/workspaces/current/invites/{id}/revoke status=200 duration_ms=28.1569 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:25 INFO 已添加本地模拟模型（仅开发模式） workspace_id=65e1654e-e988-449b-a56b-48deafe5be49
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000023 method=POST route=/api/v1/auth/register status=200 duration_ms=303.4652 workspace_id=""
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=8.1891 workspace_id=65e1654e-e988-449b-a56b-48deafe5be49
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000025 method=POST route=/api/v1/workspaces/join status=422 duration_ms=9.4762 workspace_id=65e1654e-e988-449b-a56b-48deafe5be49
+--- PASS: TestE17InviteRevokedRejectsJoin (0.40s)
+=== RUN   TestE17InviteExpiredRejectsJoin
+2026/12/23 17:48:25 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=11.961 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:26 INFO 已添加本地模拟模型（仅开发模式） workspace_id=97b5fc8e-e508-4193-96a9-78b5092ba52c
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000027 method=POST route=/api/v1/auth/register status=200 duration_ms=294.8366 workspace_id=""
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=20.9288 workspace_id=97b5fc8e-e508-4193-96a9-78b5092ba52c
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000029 method=POST route=/api/v1/workspaces/join status=422 duration_ms=6.5066 workspace_id=97b5fc8e-e508-4193-96a9-78b5092ba52c
+--- PASS: TestE17InviteExpiredRejectsJoin (0.37s)
+=== RUN   TestE17InviteUseLimitRejectsJoin
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000030 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=26.3934 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:26 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7f64672b-0f5a-46f4-aaf9-9edda67ce4f1
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000031 method=POST route=/api/v1/auth/register status=200 duration_ms=288.3948 workspace_id=""
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=9.4341 workspace_id=7f64672b-0f5a-46f4-aaf9-9edda67ce4f1
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000033 method=POST route=/api/v1/workspaces/join status=200 duration_ms=87.6779 workspace_id=7f64672b-0f5a-46f4-aaf9-9edda67ce4f1
+2026/12/23 17:48:26 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=5.8321 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO 已添加本地模拟模型（仅开发模式） workspace_id=5ea426c2-59e6-4a20-be07-d0aa1185b67b
+2026/12/23 17:48:28 WARN HTTP 请求 request_id=ASUS/kEkGIpIarQ-000035 method=POST route=/api/v1/auth/register status=200 duration_ms=1799.4015 workspace_id=""
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=11.7972 workspace_id=5ea426c2-59e6-4a20-be07-d0aa1185b67b
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000037 method=POST route=/api/v1/workspaces/join status=422 duration_ms=8.2837 workspace_id=5ea426c2-59e6-4a20-be07-d0aa1185b67b
+--- PASS: TestE17InviteUseLimitRejectsJoin (2.25s)
+=== RUN   TestE17InviteInvalidCodeRejectsJoin
+2026/12/23 17:48:28 INFO 已添加本地模拟模型（仅开发模式） workspace_id=4bbd2729-42f0-47aa-8a46-f29835cc1719
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000038 method=POST route=/api/v1/auth/register status=200 duration_ms=248.4726 workspace_id=""
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=6.979 workspace_id=4bbd2729-42f0-47aa-8a46-f29835cc1719
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000040 method=POST route=/api/v1/workspaces/join status=422 duration_ms=4.5844 workspace_id=4bbd2729-42f0-47aa-8a46-f29835cc1719
+--- PASS: TestE17InviteInvalidCodeRejectsJoin (0.26s)
+=== RUN   TestE17LastOwnerGuards
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=5.7235 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000042 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=21.5415 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000043 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=422 duration_ms=37.455 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000044 method=POST route=/api/v1/workspaces/current/leave status=422 duration_ms=17.5408 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000045 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=10.473 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestE17LastOwnerGuards (0.11s)
+=== RUN   TestE17NonOwnerCannotManageMembers
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=9.3242 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:28 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000047 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=34.2456 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:29 INFO 已添加本地模拟模型（仅开发模式） workspace_id=209cc389-d6a0-4ebd-a1bf-3ccf18aa44af
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000048 method=POST route=/api/v1/auth/register status=200 duration_ms=365.5311 workspace_id=""
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=75.3298 workspace_id=209cc389-d6a0-4ebd-a1bf-3ccf18aa44af
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000050 method=POST route=/api/v1/workspaces/join status=200 duration_ms=114.7698 workspace_id=209cc389-d6a0-4ebd-a1bf-3ccf18aa44af
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=15.4914 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000052 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=23.6412 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000053 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=27.6341 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000054 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=29.47 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestE17NonOwnerCannotManageMembers (0.73s)
+=== RUN   TestE17TransferOwnershipFlow
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=34.2132 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:29 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000056 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=58.0723 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO 已添加本地模拟模型（仅开发模式） workspace_id=bc3b73e3-6a52-47da-8d74-0c8700f33b58
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000057 method=POST route=/api/v1/auth/register status=200 duration_ms=519.2401 workspace_id=""
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000058 method=GET route=/api/v1/auth/me status=200 duration_ms=9.9218 workspace_id=bc3b73e3-6a52-47da-8d74-0c8700f33b58
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000059 method=POST route=/api/v1/workspaces/join status=200 duration_ms=79.3071 workspace_id=bc3b73e3-6a52-47da-8d74-0c8700f33b58
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000060 method=GET route=/api/v1/auth/me status=200 duration_ms=13.6963 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000061 method=POST route=/api/v1/workspaces/current/transfer status=422 duration_ms=4.6684 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000062 method=POST route=/api/v1/workspaces/current/transfer status=404 duration_ms=8.2672 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000063 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=37.4923 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000064 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=8.0559 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000065 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=5.3909 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000066 method=PATCH route=/api/v1/workspaces/current/members/{userId} status=403 duration_ms=16.5055 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000067 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=55.795 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000068 method=GET route=/api/v1/workspaces/current/members status=200 duration_ms=10.8117 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestE17TransferOwnershipFlow (0.90s)
+=== RUN   TestE17ReviewReturnIsolationAndPermission
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000069 method=POST route=/api/v1/accounts status=200 duration_ms=53.1326 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000070 method=POST route=/api/v1/accounts status=200 duration_ms=69.3362 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000071 method=POST route=/api/v1/auth/reauth status=200 duration_ms=255.9278 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000072 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=44.9644 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:30 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000073 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=122.4755 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:31 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000074 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=110.8583 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:31 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000075 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=119.4534 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:31 INFO context pack assemble task_type=outline workspace_id=2b341c52-0320-4a14-8745-cd9b93586120 account_id=ea2ded39-d81c-42e8-a63b-0a320fb1d169 duration_ms=99.2334 prefetch_ms=46.6969 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 17:48:31 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000076 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=252.79 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:31 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000077 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=153.944 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:31 INFO context pack assemble task_type=section_draft workspace_id=2b341c52-0320-4a14-8745-cd9b93586120 account_id=ea2ded39-d81c-42e8-a63b-0a320fb1d169 duration_ms=92.9314 prefetch_ms=15.2073 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 17:48:32 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000078 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=709.7825 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:32 INFO context pack assemble task_type=section_draft workspace_id=2b341c52-0320-4a14-8745-cd9b93586120 account_id=ea2ded39-d81c-42e8-a63b-0a320fb1d169 duration_ms=83.38 prefetch_ms=17.567 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 17:48:32 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000079 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=576.5445 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000080 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=310.148 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000081 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=136.5961 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000082 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=273.4374 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO context pack assemble task_type=fact_flag workspace_id=2b341c52-0320-4a14-8745-cd9b93586120 account_id=ea2ded39-d81c-42e8-a63b-0a320fb1d169 duration_ms=24.118 prefetch_ms=9.5863 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000083 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=174.2819 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000084 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=57.1077 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:33 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000085 method=GET route=/api/v1/works/{id} status=200 duration_ms=25.5736 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000086 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=152.8271 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000087 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=277.5872 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000088 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=51.3459 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO context pack assemble task_type=fact_flag workspace_id=2b341c52-0320-4a14-8745-cd9b93586120 account_id=ea2ded39-d81c-42e8-a63b-0a320fb1d169 duration_ms=29.0468 prefetch_ms=8.8004 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000089 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=35.7719 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000090 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=36.2219 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000091 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=66.4256 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000092 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=103.9479 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000093 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=76.6054 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:34 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000094 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=53.2651 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000095 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=107.0192 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000096 method=GET route=/api/v1/works/{id} status=200 duration_ms=14.3549 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000097 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=43.3154 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO 已添加本地模拟模型（仅开发模式） workspace_id=6ec9a234-98c9-4dde-829f-9e0db8f034c1
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000098 method=POST route=/api/v1/auth/register status=200 duration_ms=251.1403 workspace_id=""
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000099 method=GET route=/api/v1/auth/me status=200 duration_ms=12.1696 workspace_id=6ec9a234-98c9-4dde-829f-9e0db8f034c1
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000100 method=POST route=/api/v1/works/{id}/review/return status=404 duration_ms=6.1687 workspace_id=6ec9a234-98c9-4dde-829f-9e0db8f034c1
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000101 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=20.6638 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7b298f36-95ac-4f78-8c82-f72c74f0ed52
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000102 method=POST route=/api/v1/auth/register status=200 duration_ms=182.2673 workspace_id=""
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000103 method=GET route=/api/v1/auth/me status=200 duration_ms=26.1019 workspace_id=7b298f36-95ac-4f78-8c82-f72c74f0ed52
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000104 method=POST route=/api/v1/workspaces/join status=200 duration_ms=77.1828 workspace_id=7b298f36-95ac-4f78-8c82-f72c74f0ed52
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=10.7066 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000106 method=POST route=/api/v1/works/{id}/review/return status=403 duration_ms=12.5008 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000107 method=POST route=/api/v1/works/{id}/review/return status=200 duration_ms=89.6566 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+2026/12/23 17:48:35 INFO HTTP 请求 request_id=ASUS/kEkGIpIarQ-000108 method=GET route=/api/v1/works/{id} status=200 duration_ms=13.0079 workspace_id=2b341c52-0320-4a14-8745-cd9b93586120
+--- PASS: TestE17ReviewReturnIsolationAndPermission (5.48s)
+PASS
+ok  	ops/internal/app	21.952s

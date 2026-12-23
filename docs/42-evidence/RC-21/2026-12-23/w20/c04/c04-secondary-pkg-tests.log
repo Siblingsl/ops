@@ -1,0 +1,142 @@
+=== RUN   TestClientBoundaries
+--- PASS: TestClientBoundaries (0.01s)
+=== RUN   TestRobotsRules
+--- PASS: TestRobotsRules (0.00s)
+=== RUN   TestURLBoundaries
+--- PASS: TestURLBoundaries (0.00s)
+=== RUN   TestDailyBudget
+--- PASS: TestDailyBudget (0.01s)
+=== RUN   TestPagePublicFieldsExcludeComments
+--- PASS: TestPagePublicFieldsExcludeComments (0.00s)
+=== RUN   TestOPTA04PresetSourcesArePublicAndClientFree
+--- PASS: TestOPTA04PresetSourcesArePublicAndClientFree (0.00s)
+=== RUN   TestOPTA04PresetSourceKeysAreStable
+--- PASS: TestOPTA04PresetSourceKeysAreStable (0.00s)
+=== RUN   TestFeedAtomContentExtracted
+--- PASS: TestFeedAtomContentExtracted (0.00s)
+=== RUN   TestFeedRSS2DescriptionExtracted
+--- PASS: TestFeedRSS2DescriptionExtracted (0.00s)
+=== RUN   TestFeedRSSEncodedTakesPriority
+--- PASS: TestFeedRSSEncodedTakesPriority (0.00s)
+=== RUN   TestFeedEmptyBodyAndBadEntrySurvives
+--- PASS: TestFeedEmptyBodyAndBadEntrySurvives (0.00s)
+=== RUN   TestFeedLegacyFieldsStillHonored
+--- PASS: TestFeedLegacyFieldsStillHonored (0.00s)
+=== RUN   TestCleanFeedBody
+--- PASS: TestCleanFeedBody (0.00s)
+=== RUN   TestBoardParsers
+--- PASS: TestBoardParsers (0.00s)
+=== RUN   TestFeeds
+--- PASS: TestFeeds (0.00s)
+PASS
+ok  	ops/internal/crawl	0.075s
+=== RUN   TestParseQianGuaAccountCSV
+--- PASS: TestParseQianGuaAccountCSV (0.00s)
+=== RUN   TestParseChanMaMaWorkCSV
+--- PASS: TestParseChanMaMaWorkCSV (0.00s)
+=== RUN   TestParseHuiTunRowErrorsAndDedup
+--- PASS: TestParseHuiTunRowErrorsAndDedup (0.00s)
+=== RUN   TestParseXLSXCorruptPackage
+--- PASS: TestParseXLSXCorruptPackage (0.00s)
+=== RUN   TestParseXLSXEmptyInput
+--- PASS: TestParseXLSXEmptyInput (0.00s)
+=== RUN   TestParseLinkText
+--- PASS: TestParseLinkText (0.00s)
+=== RUN   TestParseTooManyRows
+--- PASS: TestParseTooManyRows (0.00s)
+=== RUN   TestCountingReaderTooLarge
+--- PASS: TestCountingReaderTooLarge (0.00s)
+=== RUN   TestParseEmptyInput
+--- PASS: TestParseEmptyInput (0.00s)
+=== RUN   TestNormalizeMetric
+--- PASS: TestNormalizeMetric (0.00s)
+=== RUN   TestFormatFromName
+--- PASS: TestFormatFromName (0.00s)
+=== RUN   TestDisabledProvidersReject
+--- PASS: TestDisabledProvidersReject (0.00s)
+=== RUN   TestUnknownProvider
+--- PASS: TestUnknownProvider (0.00s)
+=== RUN   TestMockProviderSuccess
+--- PASS: TestMockProviderSuccess (0.00s)
+=== RUN   TestMockPartialFailure
+--- PASS: TestMockPartialFailure (0.00s)
+=== RUN   TestHTTPClientStatusCodes
+--- PASS: TestHTTPClientStatusCodes (0.00s)
+=== RUN   TestRateLimiterInterval
+--- PASS: TestRateLimiterInterval (0.00s)
+=== RUN   TestCircuitBreaker
+--- PASS: TestCircuitBreaker (0.00s)
+=== RUN   TestCredentialStoreEncrypted
+--- PASS: TestCredentialStoreEncrypted (0.00s)
+=== RUN   TestParseReadErrorMapsToMalformedCode
+--- PASS: TestParseReadErrorMapsToMalformedCode (0.00s)
+=== RUN   TestParseXLSXQianGuaAccount
+--- PASS: TestParseXLSXQianGuaAccount (0.00s)
+=== RUN   TestParseXLSXChanMaMaWork
+--- PASS: TestParseXLSXChanMaMaWork (0.00s)
+=== RUN   TestParseXLSXRowErrorsAndDedup
+--- PASS: TestParseXLSXRowErrorsAndDedup (0.00s)
+=== RUN   TestParseXLSXDirtyDateRowRejected
+--- PASS: TestParseXLSXDirtyDateRowRejected (0.00s)
+=== RUN   TestParseXLSXMissingColumn
+--- PASS: TestParseXLSXMissingColumn (0.00s)
+=== RUN   TestParseXLSXTooManyRows
+--- PASS: TestParseXLSXTooManyRows (0.09s)
+=== RUN   TestParseXLSXBlankHeaders
+--- PASS: TestParseXLSXBlankHeaders (0.00s)
+PASS
+ok  	ops/internal/externaldata	0.182s
+=== RUN   TestRenderSnapshot
+--- PASS: TestRenderSnapshot (0.00s)
+=== RUN   TestRenderEscapesXSS
+--- PASS: TestRenderEscapesXSS (0.00s)
+=== RUN   TestRenderRejectsImageURL
+--- PASS: TestRenderRejectsImageURL (0.00s)
+=== RUN   TestValidateBlocks
+--- PASS: TestValidateBlocks (0.00s)
+PASS
+ok  	ops/internal/layout	0.049s
+=== RUN   TestAgentChatToolInstructions
+--- PASS: TestAgentChatToolInstructions (0.00s)
+=== RUN   TestAgentChatRepeatInstruction
+--- PASS: TestAgentChatRepeatInstruction (0.00s)
+=== RUN   TestAgentChatDoesNotRepeatConsumedToolInstructions
+--- PASS: TestAgentChatDoesNotRepeatConsumedToolInstructions (0.00s)
+=== RUN   TestAgentChatToolCallIDsAreUniqueAcrossRequests
+--- PASS: TestAgentChatToolCallIDsAreUniqueAcrossRequests (0.00s)
+=== RUN   TestAgentChatTextInstruction
+--- PASS: TestAgentChatTextInstruction (0.00s)
+=== RUN   TestAgentChatCardExplanationRound
+--- PASS: TestAgentChatCardExplanationRound (0.00s)
+=== RUN   TestAgentChatContinuationReportsResolvedActionsInsteadOfRepeatingScript
+--- PASS: TestAgentChatContinuationReportsResolvedActionsInsteadOfRepeatingScript (0.00s)
+=== RUN   TestAgentChatToolResultSummary
+--- PASS: TestAgentChatToolResultSummary (0.00s)
+=== RUN   TestAgentChatNoToolsSimulated
+--- PASS: TestAgentChatNoToolsSimulated (0.00s)
+=== RUN   TestAgentChatNoToolsEnv
+--- PASS: TestAgentChatNoToolsEnv (0.00s)
+=== RUN   TestProbeEchoToolCall
+--- PASS: TestProbeEchoToolCall (0.00s)
+=== RUN   TestVisionProbe
+--- PASS: TestVisionProbe (0.00s)
+=== RUN   TestVisionProbeEnv
+--- PASS: TestVisionProbeEnv (0.00s)
+=== RUN   TestAgentSummary
+--- PASS: TestAgentSummary (0.00s)
+=== RUN   TestRecordsRequests
+--- PASS: TestRecordsRequests (0.00s)
+=== RUN   TestNonStreamToolCall
+--- PASS: TestNonStreamToolCall (0.00s)
+=== RUN   TestMaxTokensTruncation
+--- PASS: TestMaxTokensTruncation (0.00s)
+=== RUN   TestAccountAnalysisMockMatchesStructuredContract
+--- PASS: TestAccountAnalysisMockMatchesStructuredContract (0.00s)
+=== RUN   TestTitleDiagnosisMockMatchesStructuredContract
+--- PASS: TestTitleDiagnosisMockMatchesStructuredContract (0.00s)
+=== RUN   TestProfileSimulationMockMatchesStructuredContract
+--- PASS: TestProfileSimulationMockMatchesStructuredContract (0.00s)
+=== RUN   TestWechatDraftBatchCountDelete
+--- PASS: TestWechatDraftBatchCountDelete (0.01s)
+PASS
+ok  	ops/internal/mock	0.070s

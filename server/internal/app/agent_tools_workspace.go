@@ -45,7 +45,7 @@ var agentToolsWorkspace = []AgentTool{
 		Name: "workspace__create_invite", Domain: "workspace", Kind: toolW, Method: "POST", Path: "/workspaces/current/invites",
 		Description: "创建一个邀请码，用于邀请他人加入当前工作区。邀请码只展示一次，请提醒用户立即复制保存。",
 		Params: []ToolParam{
-			pBodyF("role", enumOf("editor", "owner", "viewer"), false),
+			pBodyF("role", enumOf("editor", "viewer"), false),
 			pBodyF("max_uses", intRange(1, 100), false),
 			pBodyF("days", intRange(1, 90), false),
 		},
@@ -74,10 +74,10 @@ var agentToolsWorkspace = []AgentTool{
 	},
 	{
 		Name: "workspace__set_member", Domain: "workspace", Kind: toolW, Method: "PATCH", Path: "/workspaces/current/members/{userId}",
-		Description: "修改成员的观察者、编辑者或所有者角色，或启用、停用成员。移出成员请使用单独的工具。",
+		Description: "修改成员的观察者或编辑者角色，或启用、停用成员。所有者变更请使用转让所有者；移出成员请使用单独的工具。",
 		Params: []ToolParam{
 			pPath("userId"),
-			pBodyF("role", enumOf("owner", "editor", "viewer"), false),
+			pBodyF("role", enumOf("editor", "viewer"), false),
 			pBodyF("status", enumOf("active", "disabled"), false),
 		},
 		MinRole: roleOwner,

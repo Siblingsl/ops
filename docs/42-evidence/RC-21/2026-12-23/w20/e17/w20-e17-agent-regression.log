@@ -1,0 +1,261 @@
+2026/12/23 17:51:22 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 17:51:22 INFO 已添加本地模拟模型（仅开发模式） workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=75.942 workspace_id=""
+2026/12/23 17:51:22 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2c2df598-dbe3-4c85-8a47-a7f9e56be0da
+2026/12/23 17:51:22 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=6.4358 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+=== RUN   TestAW06RejectedRunDoesNotSaveInput
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000003 method=GET route=/api/v1/model-providers status=200 duration_ms=5.881 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000004 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=17.9085 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1507 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000006 method=POST route=/api/v1/accounts status=200 duration_ms=13.9617 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000007 method=POST route=/api/v1/accounts status=200 duration_ms=8.7987 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000008 method=POST route=/api/v1/auth/reauth status=200 duration_ms=23.5652 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000009 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=13.8765 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000010 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=15.0014 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000011 method=POST route=/api/v1/agent/conversations status=200 duration_ms=18.9558 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000012 method=POST route=/api/v1/agent/conversations/{id}/messages status=409 duration_ms=16.5338 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000013 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8262 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000014 method=POST route=/api/v1/agent/conversations/{id}/messages status=409 duration_ms=10.4103 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06RejectedRunDoesNotSaveInput (0.21s)
+=== RUN   TestAW06UserQuotaIsAtomicAcrossWorkspaces
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000015 method=GET route=/api/v1/model-providers status=200 duration_ms=3.6551 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6233 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000017 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.6584 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000018 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.309 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:22 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000019 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.3704 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06UserQuotaIsAtomicAcrossWorkspaces (0.19s)
+=== RUN   TestAW06AcceptanceFailureRollsBackCardReportAndCounter
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000020 method=GET route=/api/v1/model-providers status=200 duration_ms=7.9491 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000021 method=POST route=/api/v1/agent/conversations status=200 duration_ms=14.4664 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000022 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=161.3391 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 ERROR 请求处理失败 request_id=ASUS/MgADOo3Hpn-000023 route=/api/v1/agent/conversations/{id}/continue err="ERROR: new row for relation \"agent_event\" violates check constraint \"aw06_accept_20763b08\" (SQLSTATE 23514)"
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000023 method=POST route=/api/v1/agent/conversations/{id}/continue status=500 duration_ms=19.3299 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06AcceptanceFailureRollsBackCardReportAndCounter (0.23s)
+=== RUN   TestAW06ConversationConfigurationCannotBypassPendingOrRunningState
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000024 method=GET route=/api/v1/model-providers status=200 duration_ms=3.3693 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000025 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4625 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000026 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=124.991 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000027 method=PATCH route=/api/v1/agent/conversations/{id} status=409 duration_ms=6.8585 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000028 method=POST route=/api/v1/agent/conversations/{id}/messages status=409 duration_ms=9.6069 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7504 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000030 method=PATCH route=/api/v1/agent/conversations/{id} status=409 duration_ms=5.6139 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ConversationConfigurationCannotBypassPendingOrRunningState (0.18s)
+=== RUN   TestAW06AttachmentMessageReplayUsesSavedReceipt
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000031 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7478 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000032 method=POST route=/api/v1/agent/conversations status=200 duration_ms=6.4577 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000033 method=POST route=/api/v1/agent/attachments status=200 duration_ms=9.6242 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000034 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=42.6304 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000035 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=7.4135 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06AttachmentMessageReplayUsesSavedReceipt (0.14s)
+=== RUN   TestAW06ContextReplayDoesNotReloadChangedSource
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000036 method=GET route=/api/v1/model-providers status=200 duration_ms=4.0371 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000037 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.9119 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3085 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000039 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=37.7325 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000040 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=5.8239 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000041 method=POST route=/api/v1/agent/conversations/{id}/messages status=409 duration_ms=8.1402 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ContextReplayDoesNotReloadChangedSource (0.15s)
+=== RUN   TestAW06RewriteReplaysOriginalRunAfterNewMessage
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000042 method=GET route=/api/v1/model-providers status=200 duration_ms=3.2483 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000043 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.1824 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000044 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=92.0888 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:23 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000045 method=POST route=/api/v1/agent/conversations/{id}/regenerate status=202 duration_ms=35.9228 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000046 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=76.8252 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000047 method=POST route=/api/v1/agent/conversations/{id}/regenerate status=202 duration_ms=5.4226 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000048 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.6771 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000049 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=74.8938 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000050 method=POST route=/api/v1/agent/conversations/{id}/messages/{messageId}/edit status=202 duration_ms=30.0599 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000051 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=69.5718 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000052 method=POST route=/api/v1/agent/conversations/{id}/messages/{messageId}/edit status=202 duration_ms=4.0381 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06RewriteReplaysOriginalRunAfterNewMessage (0.53s)
+=== RUN   TestAW06ActionLifecycleHasAtomicRevisions
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000053 method=GET route=/api/v1/model-providers status=200 duration_ms=3.1262 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000054 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.7738 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000055 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=125.7036 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=d5972b77-0950-4b1a-8be0-4fa1928680fe method=POST route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=11.9628 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 via=agent agent_action_id=e07881f8-e985-4e71-9deb-b334507a1ae0
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000056 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=48.355 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ActionLifecycleHasAtomicRevisions (0.20s)
+=== RUN   TestAW06ActionEventFailureRollsBackStateAndCursor
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000057 method=GET route=/api/v1/model-providers status=200 duration_ms=3.1887 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000058 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.7406 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000059 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=135.2285 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 ERROR 请求处理失败 request_id=ASUS/MgADOo3Hpn-000060 route=/api/v1/agent/actions/{id}/reject err="ERROR: new row for relation \"agent_event\" violates check constraint \"aw06_event_guard_fe63113391534c2e88364c4f1d73e100\" (SQLSTATE 23514)"
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000060 method=POST route=/api/v1/agent/actions/{id}/reject status=500 duration_ms=7.8308 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ActionEventFailureRollsBackStateAndCursor (0.18s)
+=== RUN   TestAW06DoubleExecutionDispatchesOneBusinessWrite
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000061 method=GET route=/api/v1/model-providers status=200 duration_ms=5.031 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000062 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.847 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000063 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=126.8 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000064 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=47.7887 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=88f85edc-acb1-4064-9766-d989ee13566e method=POST route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=13.5518 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 via=agent agent_action_id=d6426da8-1737-479e-80e8-124f4521aa92
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000065 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=74.4915 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06DoubleExecutionDispatchesOneBusinessWrite (0.26s)
+=== RUN   TestAW06SecretOnceIsAbsentFromSnapshotAndEventReplay
+2026/12/23 17:51:24 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000066 method=GET route=/api/v1/model-providers status=200 duration_ms=6.928 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000067 method=POST route=/api/v1/agent/conversations status=200 duration_ms=14.5236 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000068 method=POST route=/api/v1/auth/reauth status=200 duration_ms=32.2474 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000069 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=165.7696 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=d563a41f-3014-4ebc-9f19-5a8064d8c46b method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=9.117 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 via=agent agent_action_id=bcab4fd6-f66c-4e0f-b8fa-2c89ab26a50e
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000070 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=41.5398 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000071 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=31.9728 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000072 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=250.7205 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000073 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=4.9513 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06SecretOnceIsAbsentFromSnapshotAndEventReplay (0.56s)
+=== RUN   TestAW06ExecuteRequestReplayIsIdempotentAndPayloadBound
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000074 method=GET route=/api/v1/model-providers status=200 duration_ms=3.1264 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000075 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.1295 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000076 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=175.7807 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000077 method=POST route=/api/v1/agent/actions/{id}/execute status=422 duration_ms=2.6154 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000078 method=POST route=/api/v1/agent/actions/{id}/execute status=422 duration_ms=2.0993 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=d68031cd-e1fb-419f-949a-24c80f62c794 method=POST route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=12.0406 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 via=agent agent_action_id=65d935e0-fb7a-4ec1-9c41-8a5ef2defc84
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000079 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=51.6419 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000080 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=8.7436 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000081 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=4.7798 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ExecuteRequestReplayIsIdempotentAndPayloadBound (0.28s)
+=== RUN   TestAW06ExecuteRequestInProgressCannotRedispatch
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000082 method=GET route=/api/v1/model-providers status=200 duration_ms=5.3569 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:25 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000083 method=POST route=/api/v1/agent/conversations status=200 duration_ms=16.7146 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000084 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=222.1617 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000086 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=10.2097 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000087 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=4.3255 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=1733e739-9215-41cb-a7fb-45ff6f67840d method=POST route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=33.5781 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 via=agent agent_action_id=95ec9d25-2cdc-497b-9869-27c77093bb48
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000085 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=87.2544 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ExecuteRequestInProgressCannotRedispatch (0.35s)
+=== RUN   TestHC31ComputerViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ComputerViewerToolDefinitionsAreReadOnly (0.34s)
+=== RUN   TestAW06EventResumeFeatureGate
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000088 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.0507 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000089 method=GET route=/api/v1/agent/conversations/{id}/events status=409 duration_ms=3.1904 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000090 method=GET route=/api/v1/agent/conversations/{id}/events status=404 duration_ms=2.6487 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06EventResumeFeatureGate (0.03s)
+=== RUN   TestAW06V2RejectsMissingOrZeroRequestIDBeforeSaving
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000091 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.0201 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000092 method=POST route=/api/v1/agent/conversations/{id}/messages status=422 duration_ms=4.1835 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000093 method=POST route=/api/v1/agent/conversations/{id}/messages status=422 duration_ms=4.6929 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06V2RejectsMissingOrZeroRequestIDBeforeSaving (0.03s)
+=== RUN   TestAW06PartialSnapshotAndBootRecoveryArePersistent
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000094 method=GET route=/api/v1/model-providers status=200 duration_ms=3.6471 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000095 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.9742 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000096 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6016 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000097 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=47.4956 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000098 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=20.4801 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06PartialSnapshotAndBootRecoveryArePersistent (0.12s)
+=== RUN   TestAW06PersistedDeltaRacesStopWithoutDeadlock
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000099 method=GET route=/api/v1/model-providers status=200 duration_ms=3.4613 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000100 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.7759 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000101 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8535 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000102 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=21.7475 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000103 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.412 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000104 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.2337 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000105 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.0731 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000106 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.0859 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000107 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=17.6012 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000108 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.3028 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000109 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=11.3318 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000110 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=8.4552 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000111 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=11.1598 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000112 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=9.9084 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000113 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=10.0479 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06PersistedDeltaRacesStopWithoutDeadlock (0.18s)
+=== RUN   TestAW06SnapshotReaderDoesNotCrossEventBoundary
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000114 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.5459 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06SnapshotReaderDoesNotCrossEventBoundary (0.02s)
+=== RUN   TestAW06CancelCannotCrossWorkspaceForSameUser
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000115 method=GET route=/api/v1/model-providers status=200 duration_ms=3.133 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000116 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.6875 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000117 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2646 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000118 method=POST route=/api/v1/agent/runs/{id}/cancel status=404 duration_ms=2.24 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000119 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=22.4817 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06CancelCannotCrossWorkspaceForSameUser (0.06s)
+=== RUN   TestAW06EventBaselineCursorAndPrivateReplay
+2026/12/23 17:51:26 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000120 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.3392 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000121 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=250.2029 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000122 method=GET route=/api/v1/agent/conversations/{id}/events status=422 duration_ms=6.7812 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000123 method=GET route=/api/v1/agent/conversations/{id}/events status=410 duration_ms=11.4938 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1689fdb6-ae0e-4cbe-87f5-5bc2aecc7739
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000124 method=POST route=/api/v1/auth/register status=200 duration_ms=94.7502 workspace_id=""
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000125 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5588 workspace_id=1689fdb6-ae0e-4cbe-87f5-5bc2aecc7739
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000126 method=GET route=/api/v1/agent/conversations/{id}/events status=404 duration_ms=1.1631 workspace_id=1689fdb6-ae0e-4cbe-87f5-5bc2aecc7739
+--- PASS: TestAW06EventBaselineCursorAndPrivateReplay (0.40s)
+=== RUN   TestAW06LegacySSEPublishesPersistentEvents
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000127 method=GET route=/api/v1/model-providers status=200 duration_ms=3.6322 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000128 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.0561 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000129 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=88.4472 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06LegacySSEPublishesPersistentEvents (0.11s)
+=== RUN   TestAW06V2MessageAcceptanceReplayAndEventSubscription
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000130 method=GET route=/api/v1/model-providers status=200 duration_ms=3.4405 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000131 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.717 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000132 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=34.2813 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000133 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=6.9705 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000134 method=POST route=/api/v1/agent/conversations/{id}/messages status=409 duration_ms=4.87 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000135 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=250.1391 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:27 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000136 method=POST route=/api/v1/agent/conversations/{id}/read status=200 duration_ms=9.7368 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06V2MessageAcceptanceReplayAndEventSubscription (0.38s)
+=== RUN   TestHC31ViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ViewerToolDefinitionsAreReadOnly (3.22s)
+=== RUN   TestHC31OwnerCannotAccessMemberAgentRecords
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1625 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000138 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.6723 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO 已添加本地模拟模型（仅开发模式） workspace_id=93a66f15-2c67-4a55-80fd-dec83cc7b667
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000139 method=POST route=/api/v1/auth/register status=200 duration_ms=59.0452 workspace_id=""
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000140 method=GET route=/api/v1/auth/me status=200 duration_ms=0 workspace_id=93a66f15-2c67-4a55-80fd-dec83cc7b667
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000141 method=POST route=/api/v1/workspaces/join status=200 duration_ms=21.5718 workspace_id=93a66f15-2c67-4a55-80fd-dec83cc7b667
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000142 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0695 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000143 method=POST route=/api/v1/agent/conversations status=200 duration_ms=6.359 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000144 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=36.4851 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000145 method=GET route=/api/v1/agent/conversations/{id} status=404 duration_ms=1.6367 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000146 method=POST route=/api/v1/agent/conversations/{id}/messages/{messageId}/edit status=404 duration_ms=2.1087 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000147 method=POST route=/api/v1/agent/actions/{id}/reject status=404 duration_ms=2.1006 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000148 method=POST route=/api/v1/agent/actions/{id}/execute status=404 duration_ms=2.7798 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestHC31OwnerCannotAccessMemberAgentRecords (0.17s)
+=== RUN   TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest
+=== RUN   TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest/R
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000149 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1338 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000150 method=POST route=/api/v1/agent/conversations status=200 duration_ms=7.9974 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000151 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=26.5611 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000152 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=7.5512 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000153 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=5.6349 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000154 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=17.0278 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 WARN 待处理操作卡片计数失败 error_code=agent_run_pending_count_failed route=internal/agent/run/pending_count workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91 duration_ms=0 conversation_id=52ae76e7-2581-44ab-96ea-c23fba8613bc err="context canceled"
+=== RUN   TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest/G
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000155 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6719 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000156 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.5415 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000157 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=27.5305 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000158 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=7.4433 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000159 method=POST route=/api/v1/agent/runs/{id}/cancel status=200 duration_ms=6.4744 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000160 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=15.4302 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest (0.26s)
+    --- PASS: TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest/R (0.13s)
+    --- PASS: TestAW06StopDrainsInFlightReadAndGenerateAndCancelsRest/G (0.13s)
+=== RUN   TestAW06ToolCallIDsAreScopedToRunInSnapshot
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000161 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7278 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000162 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.5848 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000163 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6301 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000164 method=GET route=/api/v1/model-providers status=200 duration_ms=1.5643 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000165 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=35.0237 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ToolCallIDsAreScopedToRunInSnapshot (0.15s)
+=== RUN   TestAW06InterruptedToolSnapshotDoesNotInventCompletionOrDuration
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000166 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7511 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000167 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.2852 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000168 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7193 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000169 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=33.8231 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06InterruptedToolSnapshotDoesNotInventCompletionOrDuration (0.07s)
+=== RUN   TestAW06FailedTerminalEventNeverAnnouncesSuccess
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000170 method=GET route=/api/v1/model-providers status=200 duration_ms=2.8579 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000171 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.5181 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000172 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3186 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 ERROR 智能体运行终态或事件保存失败 run_id=b1943d43-b456-4340-9d59-89864bbee88b err="ERROR: new row for relation \"agent_event\" violates check constraint \"aw06_finish_e40c862a\" (SQLSTATE 23514)"
+--- PASS: TestAW06FailedTerminalEventNeverAnnouncesSuccess (0.05s)
+=== RUN   TestAW06ToolEndedFailureRollsBackSavedResult
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000173 method=GET route=/api/v1/model-providers status=200 duration_ms=3.0693 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000174 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.2009 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:31 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000175 method=GET route=/api/v1/auth/me status=200 duration_ms=1.259 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ToolEndedFailureRollsBackSavedResult (0.24s)
+=== RUN   TestAW06ToolEventsHaveSafePairedLifecycle
+2026/12/23 17:51:32 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000176 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1095 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:32 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000177 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8447 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+2026/12/23 17:51:32 INFO HTTP 请求 request_id=ASUS/MgADOo3Hpn-000178 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0118 workspace_id=6e541f95-0176-49c3-bc7f-25775b654e91
+--- PASS: TestAW06ToolEventsHaveSafePairedLifecycle (0.23s)
+PASS
+ok  	ops/internal/app	18.684s

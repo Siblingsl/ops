@@ -489,6 +489,111 @@ func TestE1CardActionCallbackWhitelistAndRefusal(t *testing.T) {
 	}
 }
 
+// W20 E-16：空 event_id 不参与重放去重（旧版/无 ID 投递保持既有行为），两次投递均处理。
+func TestE1InboundEmptyEventIDNotDeduped(t *testing.T) {
+	a := drAccount(t, "xhs", "E16 空 ID")
+	ws := e1WorkspaceID(t, a)
+	secret := "e16-empty-id-secret"
+	bot := e1CreateBot(t, ws, "E16 空 ID", []string{"publish_drift"}, secret)
+	e1BindChat(t, ws, bot, "oc_e16_empty_id", "p2p")
+
+	body := []byte(`{"header":{"event_id":"","event_type":"im.message.receive_v1"},` +
+		`"event":{"message":{"chat_id":"oc_e16_empty_id","chat_type":"p2p","content":"{\"text\":\"/状态\"}"}}}`)
+	for i := 0; i < 2; i++ {
+		req := e1SignedRequest(t, bot.String(), secret, e1Now(), "n-empty-1", body)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Fatalf("empty-id delivery %d status = %d, want 200", i+1, resp.StatusCode)
+		}
+	}
+	var replies int
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM audit_log WHERE action='feishu_chatops_reply' AND target_id=$1`, bot.String()).Scan(&replies); err != nil {
+		t.Fatal(err)
+	}
+	if replies != 2 {
+		t.Fatalf("空 event_id 不去重：replies=%d, want 2", replies)
+	}
+}
+
+// W20 E-16：卡片动作 value 缺 action 时回退读 key 字段；白名单/拒绝口径与 action 一致。
+func TestE1CardActionKeyFallbackWhitelistAndRefusal(t *testing.T) {
+	a := drAccount(t, "xhs", "E16 key 回退")
+	ws := e1WorkspaceID(t, a)
+	secret := "e16-key-fallback-secret"
+	bot := e1CreateBot(t, ws, "E16 key 回退", []string{"publish_drift"}, secret)
+	e1BindChat(t, ws, bot, "oc_e16_key_fb", "group")
+
+	send := func(eventID, value string) {
+		t.Helper()
+		body := []byte(`{"header":{"event_id":"` + eventID + `","event_type":"card.action.trigger"},` +
+			`"event":{"action":{"chat_id":"oc_e16_key_fb","value":` + value + `}}}`)
+		req := e1SignedRequest(t, bot.String(), secret, e1Now(), "n-key-1", body)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Fatalf("key fallback status = %d, want 200", resp.StatusCode)
+		}
+	}
+
+	send("e16-key-refuse", `{"key":"publish"}`)
+	var refused, allowed int
+	if err := env.srv.db.QueryRow(context.Background(), `SELECT
+		count(*) FILTER (WHERE action='feishu_chatops_action_refused'),
+		count(*) FILTER (WHERE action='feishu_chatops_action')
+		FROM audit_log WHERE target_id=$1`, bot.String()).Scan(&refused, &allowed); err != nil {
+		t.Fatal(err)
+	}
+	if refused != 1 || allowed != 0 {
+		t.Fatalf("key=publish refused=%d allowed=%d, want 1/0", refused, allowed)
+	}
+
+	send("e16-key-open", `{"key":"open_ops"}`)
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM audit_log WHERE action='feishu_chatops_action' AND target_id=$1`, bot.String()).Scan(&allowed); err != nil {
+		t.Fatal(err)
+	}
+	if allowed != 1 {
+		t.Fatalf("key=open_ops allowed=%d, want 1", allowed)
+	}
+}
+
+// W20 E-16：卡片回调命中未绑定 chat 时静默 200，不写动作审计、不回复。
+func TestE1CardActionUnboundChatSilent(t *testing.T) {
+	a := drAccount(t, "xhs", "E16 卡片未绑定")
+	ws := e1WorkspaceID(t, a)
+	secret := "e16-unbound-secret"
+	bot := e1CreateBot(t, ws, "E16 卡片未绑定", []string{"publish_drift"}, secret)
+	// 不落绑定。
+	body := []byte(`{"header":{"event_id":"e16-unbound-1","event_type":"card.action.trigger"},` +
+		`"event":{"action":{"chat_id":"oc_e16_unbound","value":{"action":"open_ops"}}}}`)
+	req := e1SignedRequest(t, bot.String(), secret, e1Now(), "n-unbound-1", body)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 200 {
+		t.Fatalf("未绑定卡片回调 status = %d, want 200", resp.StatusCode)
+	}
+	var audits int
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM audit_log WHERE target_id=$1 AND action IN ('feishu_chatops_action','feishu_chatops_action_refused','feishu_chatops_reply')`,
+		bot.String()).Scan(&audits); err != nil {
+		t.Fatal(err)
+	}
+	if audits != 0 {
+		t.Fatalf("未绑定卡片回调不应写审计：%d", audits)
+	}
+}
+
 // W19 E-16：tenant_access_token 通道在本地/mock 验收中保持阻塞，回复审计标记通道口径。
 func TestE1TenantTokenBoundaryBlocked(t *testing.T) {
 	if env.srv.feishuTenantTokenAvailable() {

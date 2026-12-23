@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+ok 1 - 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+  ---
+  duration_ms: 3.3795
+  type: 'test'
+  ...
+# Subtest: 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+ok 2 - 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+  ---
+  duration_ms: 0.7747
+  type: 'test'
+  ...
+# Subtest: 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+ok 3 - 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+  ---
+  duration_ms: 0.7211
+  type: 'test'
+  ...
+# Subtest: 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+ok 4 - 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+# Subtest: 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+ok 5 - 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+  ---
+  duration_ms: 0.4056
+  type: 'test'
+  ...
+# Subtest: 空枚举：空白 stdout 解析为空清单，不报错
+ok 6 - 空枚举：空白 stdout 解析为空清单，不报错
+  ---
+  duration_ms: 1.3376
+  type: 'test'
+  ...
+# Subtest: 枚举失败：非 Error 对象诊断回退固定串，windows 为空
+ok 7 - 枚举失败：非 Error 对象诊断回退固定串，windows 为空
+  ---
+  duration_ms: 0.3908
+  type: 'test'
+  ...
+# Subtest: 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+ok 8 - 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+  ---
+  duration_ms: 0.433
+  type: 'test'
+  ...
+# Subtest: MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+ok 9 - MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+  ---
+  duration_ms: 102.283
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 旧协议版本声明（2025-11-25）兼容
+ok 10 - MCP stdio: 旧协议版本声明（2025-11-25）兼容
+  ---
+  duration_ms: 91.6219
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+ok 11 - MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+  ---
+  duration_ms: 115.8984
+  type: 'test'
+  ...
+# Subtest: MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+ok 12 - MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+  ---
+  duration_ms: 7.3135
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+ok 13 - MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+  ---
+  duration_ms: 1308.7872
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 未就绪连接调用直接拒绝（连接不可用），不 spawn 子进程
+ok 14 - MCP stdio: 未就绪连接调用直接拒绝（连接不可用），不 spawn 子进程
+  ---
+  duration_ms: 1.0017
+  type: 'test'
+  ...
+# Subtest: MCP stdio: stop 后无孤儿进程
+ok 15 - MCP stdio: stop 后无孤儿进程
+  ---
+  duration_ms: 81.355
+  type: 'test'
+  ...
+# Subtest: MCP http: initialize + 目录 + tools/call + session id
+ok 16 - MCP http: initialize + 目录 + tools/call + session id
+  ---
+  duration_ms: 85.1575
+  type: 'test'
+  ...
+# Subtest: MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+ok 17 - MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+  ---
+  duration_ms: 13.4328
+  type: 'test'
+  ...
+# Subtest: P01: 发现文档解析
+ok 18 - P01: 发现文档解析
+  ---
+  duration_ms: 128.6633
+  type: 'test'
+  ...
+# Subtest: P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+ok 19 - P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+  ---
+  duration_ms: 37.427
+  type: 'test'
+  ...
+# Subtest: P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+ok 20 - P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+  ---
+  duration_ms: 18.2916
+  type: 'test'
+  ...
+# Subtest: P01: issuer 与服务器 origin 不符 → 拒绝授权
+ok 21 - P01: issuer 与服务器 origin 不符 → 拒绝授权
+  ---
+  duration_ms: 15.9571
+  type: 'test'
+  ...
+# Subtest: P01: 过期令牌 accessToken 静默刷新一次
+ok 22 - P01: 过期令牌 accessToken 静默刷新一次
+  ---
+  duration_ms: 32.9962
+  type: 'test'
+  ...
+# Subtest: P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+ok 23 - P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+  ---
+  duration_ms: 19.1603
+  type: 'test'
+  ...
+# Subtest: P01: 撤销清理令牌文件并调撤销端点
+ok 24 - P01: 撤销清理令牌文件并调撤销端点
+  ---
+  duration_ms: 21.1201
+  type: 'test'
+  ...
+# Subtest: P01: 加密存储不可用时不落盘令牌（内存保留）
+ok 25 - P01: 加密存储不可用时不落盘令牌（内存保留）
+  ---
+  duration_ms: 17.9007
+  type: 'test'
+  ...
+# Subtest: P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+ok 26 - P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+  ---
+  duration_ms: 0.8573
+  type: 'test'
+  ...
+# Subtest: E15: 发现不可达 → needs_reauth，不进入授权页
+ok 27 - E15: 发现不可达 → needs_reauth，不进入授权页
+  ---
+  duration_ms: 1.2166
+  type: 'test'
+  ...
+# Subtest: E15: 缺 client_id → needs_reauth client_id_required
+ok 28 - E15: 缺 client_id → needs_reauth client_id_required
+  ---
+  duration_ms: 10.6376
+  type: 'test'
+  ...
+# Subtest: E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+ok 29 - E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+  ---
+  duration_ms: 13.3664
+  type: 'test'
+  ...
+# Subtest: E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+ok 30 - E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+  ---
+  duration_ms: 24.0689
+  type: 'test'
+  ...
+# Subtest: E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+ok 31 - E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+  ---
+  duration_ms: 15.3322
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 单次刷新后重试成功；只刷新一次
+ok 32 - E15: HTTP 401 单次刷新后重试成功；只刷新一次
+  ---
+  duration_ms: 37.7754
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+ok 33 - E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+  ---
+  duration_ms: 19.6582
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2074.5805

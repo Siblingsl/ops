@@ -276,6 +276,80 @@ func TestW19D03VoiceLedgerRecordsTTSFailure(t *testing.T) {
 	env.mustJSON(t, "PATCH", "/api/v1/agent/voice-sessions/"+session.ID, map[string]any{"state": "ended"}, nil)
 }
 
+// TestW19D03VoiceLedgerRecordsASRFailure：ASR 上游失败也落 failed 账本行（与 TTS 失败同口径）。
+func TestW19D03VoiceLedgerRecordsASRFailure(t *testing.T) {
+	clearAgentFeatureSettings(t)
+	t.Setenv(agentWorkbenchFeatureEnv, "run_control,event_resume,plans,goals,artifacts,voice_dictation")
+	asr := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(`{"error":"invalid key"}`))
+	}))
+	defer asr.Close()
+	seedVoiceRoute(t, "asr", asr.URL+"/v1", "asr-test-model")
+
+	conv := w16CreateConv(t)
+	t.Cleanup(func() { deleteConversations(t, conv.ID) })
+	session := w16CreateSession(t, conv, "dictation")
+
+	env.expectErr(t, "POST", "/api/v1/agent/voice-sessions/"+session.ID+"/turns", map[string]any{
+		"purpose": "transcribe", "request_id": uuid.NewString(),
+		"audio_base64":   "ZkFrZGUtYWRpby1ieXRlcw==",
+		"audio_filename": "clip.webm",
+	}, "voice_provider_unavailable")
+
+	ws := env.me(t).Workspace.ID
+	var status, errCode string
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT status, COALESCE(error,'') FROM ai_call WHERE workspace_id=$1 AND task_type='asr' ORDER BY created_at DESC LIMIT 1`,
+		ws).Scan(&status, &errCode); err != nil {
+		t.Fatalf("ASR 失败账本行缺失：%v", err)
+	}
+	if status != "failed" || errCode != "voice_provider_unavailable" {
+		t.Fatalf("ASR 账本状态/错误码不符：status=%q error=%q", status, errCode)
+	}
+	env.mustJSON(t, "PATCH", "/api/v1/agent/voice-sessions/"+session.ID, map[string]any{"state": "ended"}, nil)
+}
+
+// TestW19D03VoiceTurnLimitReplayStillServes：达到回合上限后，同 request_id 重放仍按幂等返回，
+// 不被上限闸门误拒（重放在计数之前短路返回）。
+func TestW19D03VoiceTurnLimitReplayStillServes(t *testing.T) {
+	clearAgentFeatureSettings(t)
+	t.Setenv(agentWorkbenchFeatureEnv, "run_control,event_resume,plans,goals,artifacts,voice_dictation")
+	conv := w16CreateConv(t)
+	t.Cleanup(func() { deleteConversations(t, conv.ID) })
+	session := w16CreateSession(t, conv, "dictation")
+
+	orig := voiceMaxTurnsPerSession
+	voiceMaxTurnsPerSession = 1
+	t.Cleanup(func() { voiceMaxTurnsPerSession = orig })
+
+	requestID := uuid.NewString()
+	var first struct {
+		Turn voiceTurnView `json:"turn"`
+	}
+	env.mustJSON(t, "POST", "/api/v1/agent/voice-sessions/"+session.ID+"/turns", map[string]any{
+		"purpose": "transcribe", "transcription": "首回合", "request_id": requestID,
+	}, &first)
+
+	// 第 2 个新回合：上限拒绝。
+	env.expectErr(t, "POST", "/api/v1/agent/voice-sessions/"+session.ID+"/turns", map[string]any{
+		"purpose": "transcribe", "transcription": "超限回合", "request_id": uuid.NewString(),
+	}, "voice_turn_limit")
+
+	// 同 request_id 重放：幂等返回既有回合，不被上限闸门拦截。
+	var replay struct {
+		Turn     voiceTurnView `json:"turn"`
+		Replayed bool          `json:"replayed"`
+	}
+	env.mustJSON(t, "POST", "/api/v1/agent/voice-sessions/"+session.ID+"/turns", map[string]any{
+		"purpose": "transcribe", "transcription": "首回合", "request_id": requestID,
+	}, &replay)
+	if replay.Turn.ID != first.Turn.ID || !replay.Replayed {
+		t.Fatalf("上限后重放应幂等返回既有回合：%+v vs %+v", replay, first)
+	}
+	env.mustJSON(t, "PATCH", "/api/v1/agent/voice-sessions/"+session.ID, map[string]any{"state": "ended"}, nil)
+}
+
 // TestW19D03RealtimeSessionAgeGuard：实时会话超过 30 分钟硬时长上限后，
 // 凭据签发与 WS 代理均拒绝（voice_session_expired）。
 func TestW19D03RealtimeSessionAgeGuard(t *testing.T) {

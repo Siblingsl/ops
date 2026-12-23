@@ -130,6 +130,39 @@ func TestC3OfficeStructureExternalRelIsExempt(t *testing.T) {
 	}
 }
 
+func TestC3OfficeStructureRejectsNonZipBytes(t *testing.T) {
+	err := cxValidateOfficeStructure("docx", []byte("{this is not a zip archive"))
+	if err == nil || !strings.Contains(err.Error(), "压缩包") {
+		t.Fatalf("非 ZIP 字节应拒绝: %v", err)
+	}
+}
+
+func TestC3OfficeStructureRejectsEmptyRelTarget(t *testing.T) {
+	entries := cxOfficeSampleEntries()
+	entries["word/_rels/document.xml.rels"] = `<?xml version="1.0" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target=""/></Relationships>`
+	err := cxValidateOfficeStructure("docx", cxOfficeStructureZip(t, entries))
+	if err == nil || !strings.Contains(err.Error(), "Target 为空") {
+		t.Fatalf("空关系 Target 应拒绝: %v", err)
+	}
+}
+
+func TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget(t *testing.T) {
+	cases := map[string]string{
+		"绝对路径": "/etc/passwd",
+		"反斜杠":  `word\document.xml`,
+	}
+	for name, target := range cases {
+		t.Run(name, func(t *testing.T) {
+			entries := cxOfficeSampleEntries()
+			entries["word/_rels/document.xml.rels"] = `<?xml version="1.0" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="` + target + `"/></Relationships>`
+			err := cxValidateOfficeStructure("docx", cxOfficeStructureZip(t, entries))
+			if err == nil {
+				t.Fatalf("关系目标 %q 应拒绝", target)
+			}
+		})
+	}
+}
+
 // TestC3OfficeStructureRealRendererOutputPasses 用本机 render.mjs 渲染合成产物，
 // 确认真实导出链路产物通过新结构校验（不证明真实 Office/WPS 可打开）。
 func TestC3OfficeStructureRealRendererOutputPasses(t *testing.T) {

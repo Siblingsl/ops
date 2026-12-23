@@ -1,0 +1,23 @@
+2026/12/23 17:51:16 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 17:51:16 INFO 已添加本地模拟模型（仅开发模式） workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=94.2414 workspace_id=""
+2026/12/23 17:51:16 INFO 已添加本地模拟模型（仅开发模式） workspace_id=22883176-4107-4ac8-bc5c-51c37137969e
+2026/12/23 17:51:16 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=6.9027 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+=== RUN   TestW17ComputerGuardAdminOverrideDenied
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000003 method=POST route=/api/v1/auth/login status=200 duration_ms=33.2776 workspace_id=""
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7019 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=2.752 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000006 method=POST route=/api/v1/auth/login status=200 duration_ms=34.4641 workspace_id=""
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1765 workspace_id=22883176-4107-4ac8-bc5c-51c37137969e
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000008 method=POST route=/api/v1/admin/workspaces/{id}/enter status=200 duration_ms=8.4883 workspace_id=22883176-4107-4ac8-bc5c-51c37137969e
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2648 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000010 method=POST route=/api/v1/agent/conversations/{id}/computer-grants status=403 duration_ms=1.5701 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000011 method=GET route=/api/v1/agent/computer-grants status=403 duration_ms=1.6605 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000012 method=POST route=/api/v1/agent/computer/grants/{id}/device-ack status=403 duration_ms=2.2072 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000013 method=POST route=/api/v1/admin/workspaces/exit status=200 duration_ms=9.2861 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000014 method=POST route=/api/v1/auth/login status=200 duration_ms=29.5977 workspace_id=""
+2026/12/23 17:51:16 INFO HTTP 请求 request_id=ASUS/pt23FO7SK8-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=2.511 workspace_id=53c48a9f-1122-449e-9465-0ab608e813d1
+--- PASS: TestW17ComputerGuardAdminOverrideDenied (0.14s)
+PASS
+ok  	ops/internal/app	8.615s

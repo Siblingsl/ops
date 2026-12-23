@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+ok 1 - MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+  ---
+  duration_ms: 109.7669
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 旧协议版本声明（2025-11-25）兼容
+ok 2 - MCP stdio: 旧协议版本声明（2025-11-25）兼容
+  ---
+  duration_ms: 98.7173
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+ok 3 - MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+  ---
+  duration_ms: 112.6355
+  type: 'test'
+  ...
+# Subtest: MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+ok 4 - MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+  ---
+  duration_ms: 7.5946
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+ok 5 - MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+  ---
+  duration_ms: 1314.9816
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 未就绪连接调用直接拒绝（连接不可用），不 spawn 子进程
+ok 6 - MCP stdio: 未就绪连接调用直接拒绝（连接不可用），不 spawn 子进程
+  ---
+  duration_ms: 1.5299
+  type: 'test'
+  ...
+# Subtest: MCP stdio: stop 后无孤儿进程
+ok 7 - MCP stdio: stop 后无孤儿进程
+  ---
+  duration_ms: 114.1083
+  type: 'test'
+  ...
+# Subtest: MCP http: initialize + 目录 + tools/call + session id
+ok 8 - MCP http: initialize + 目录 + tools/call + session id
+  ---
+  duration_ms: 114.9573
+  type: 'test'
+  ...
+# Subtest: MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+ok 9 - MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+  ---
+  duration_ms: 16.3535
+  type: 'test'
+  ...
+# Subtest: P01: 发现文档解析
+ok 10 - P01: 发现文档解析
+  ---
+  duration_ms: 101.0379
+  type: 'test'
+  ...
+# Subtest: P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+ok 11 - P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+  ---
+  duration_ms: 44.4201
+  type: 'test'
+  ...
+# Subtest: P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+ok 12 - P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+  ---
+  duration_ms: 17.4098
+  type: 'test'
+  ...
+# Subtest: P01: issuer 与服务器 origin 不符 → 拒绝授权
+ok 13 - P01: issuer 与服务器 origin 不符 → 拒绝授权
+  ---
+  duration_ms: 15.1484
+  type: 'test'
+  ...
+# Subtest: P01: 过期令牌 accessToken 静默刷新一次
+ok 14 - P01: 过期令牌 accessToken 静默刷新一次
+  ---
+  duration_ms: 28.3742
+  type: 'test'
+  ...
+# Subtest: P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+ok 15 - P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+  ---
+  duration_ms: 35.5914
+  type: 'test'
+  ...
+# Subtest: P01: 撤销清理令牌文件并调撤销端点
+ok 16 - P01: 撤销清理令牌文件并调撤销端点
+  ---
+  duration_ms: 31.9194
+  type: 'test'
+  ...
+# Subtest: P01: 加密存储不可用时不落盘令牌（内存保留）
+ok 17 - P01: 加密存储不可用时不落盘令牌（内存保留）
+  ---
+  duration_ms: 18.6962
+  type: 'test'
+  ...
+# Subtest: P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+ok 18 - P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+  ---
+  duration_ms: 0.9932
+  type: 'test'
+  ...
+# Subtest: E15: 发现不可达 → needs_reauth，不进入授权页
+ok 19 - E15: 发现不可达 → needs_reauth，不进入授权页
+  ---
+  duration_ms: 1.5155
+  type: 'test'
+  ...
+# Subtest: E15: 缺 client_id → needs_reauth client_id_required
+ok 20 - E15: 缺 client_id → needs_reauth client_id_required
+  ---
+  duration_ms: 9.0655
+  type: 'test'
+  ...
+# Subtest: E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+ok 21 - E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+  ---
+  duration_ms: 15.2305
+  type: 'test'
+  ...
+# Subtest: E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+ok 22 - E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+  ---
+  duration_ms: 29.7711
+  type: 'test'
+  ...
+# Subtest: E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+ok 23 - E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+  ---
+  duration_ms: 19.4869
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 单次刷新后重试成功；只刷新一次
+ok 24 - E15: HTTP 401 单次刷新后重试成功；只刷新一次
+  ---
+  duration_ms: 48.7146
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+ok 25 - E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+  ---
+  duration_ms: 25.7278
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2127.4335
