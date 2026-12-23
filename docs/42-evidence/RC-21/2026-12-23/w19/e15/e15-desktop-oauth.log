@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: P01: 发现文档解析
+ok 1 - P01: 发现文档解析
+  ---
+  duration_ms: 100.0999
+  type: 'test'
+  ...
+# Subtest: P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+ok 2 - P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+  ---
+  duration_ms: 44.6804
+  type: 'test'
+  ...
+# Subtest: P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+ok 3 - P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+  ---
+  duration_ms: 22.5337
+  type: 'test'
+  ...
+# Subtest: P01: issuer 与服务器 origin 不符 → 拒绝授权
+ok 4 - P01: issuer 与服务器 origin 不符 → 拒绝授权
+  ---
+  duration_ms: 21.8491
+  type: 'test'
+  ...
+# Subtest: P01: 过期令牌 accessToken 静默刷新一次
+ok 5 - P01: 过期令牌 accessToken 静默刷新一次
+  ---
+  duration_ms: 57.9735
+  type: 'test'
+  ...
+# Subtest: P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+ok 6 - P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+  ---
+  duration_ms: 46.7425
+  type: 'test'
+  ...
+# Subtest: P01: 撤销清理令牌文件并调撤销端点
+ok 7 - P01: 撤销清理令牌文件并调撤销端点
+  ---
+  duration_ms: 44.9475
+  type: 'test'
+  ...
+# Subtest: P01: 加密存储不可用时不落盘令牌（内存保留）
+ok 8 - P01: 加密存储不可用时不落盘令牌（内存保留）
+  ---
+  duration_ms: 19.0569
+  type: 'test'
+  ...
+# Subtest: P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+ok 9 - P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+  ---
+  duration_ms: 0.7559
+  type: 'test'
+  ...
+# Subtest: E15: 发现不可达 → needs_reauth，不进入授权页
+ok 10 - E15: 发现不可达 → needs_reauth，不进入授权页
+  ---
+  duration_ms: 1.021
+  type: 'test'
+  ...
+# Subtest: E15: 缺 client_id → needs_reauth client_id_required
+ok 11 - E15: 缺 client_id → needs_reauth client_id_required
+  ---
+  duration_ms: 10.0092
+  type: 'test'
+  ...
+# Subtest: E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+ok 12 - E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+  ---
+  duration_ms: 16.3262
+  type: 'test'
+  ...
+# Subtest: E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+ok 13 - E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+  ---
+  duration_ms: 23.2886
+  type: 'test'
+  ...
+# Subtest: E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+ok 14 - E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+  ---
+  duration_ms: 19.9005
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 单次刷新后重试成功；只刷新一次
+ok 15 - E15: HTTP 401 单次刷新后重试成功；只刷新一次
+  ---
+  duration_ms: 38.4675
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+ok 16 - E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+  ---
+  duration_ms: 23.0121
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 659.1048

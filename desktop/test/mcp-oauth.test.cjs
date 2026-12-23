@@ -64,12 +64,13 @@ function fakeOAuthServer(opts = {}) {
           return;
         }
         accessTokenSeq += 1;
-        res.end(JSON.stringify({
-          access_token: opts.leakToken ? `AT-LEAK-${accessTokenSeq}` : `at-${accessTokenSeq}`,
-          refresh_token: form.get('grant_type') === 'authorization_code' ? `rt-${accessTokenSeq}` : `rt-${accessTokenSeq}`,
+        const payload = {
           expires_in: opts.expiresIn ?? 3600,
           token_type: 'Bearer',
-        }));
+        };
+        if (!opts.noAccessToken) payload.access_token = opts.leakToken ? `AT-LEAK-${accessTokenSeq}` : `at-${accessTokenSeq}`;
+        if (!opts.noRefresh) payload.refresh_token = `rt-${accessTokenSeq}`;
+        res.end(JSON.stringify(payload));
       });
       return;
     }
@@ -246,4 +247,156 @@ test('P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64ur
   assert.ok(verifier.length >= 43);
   const expect = crypto.createHash('sha256').update(verifier).digest('base64url');
   assert.equal(challenge, expect);
+});
+
+// ---------------------------------------------------------------------------
+// W19 E-15：其余 OAuth 拒绝分支 + HTTP 401 单次刷新重试契约（本地伪造服务）
+// ---------------------------------------------------------------------------
+
+const { McpHttpConnection } = require('../.build/mcp-host.js');
+
+test('E15: 发现不可达 → needs_reauth，不进入授权页', async () => {
+  const fetchImpl = async () => { throw new Error('network down'); };
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-disc', serverUrl: 'http://127.0.0.1:9/mcp', clientId: 'ops' },
+    memoryStorage(), fetchImpl,
+  );
+  const outcome = await client.authorize(() => {});
+  assert.equal(outcome.state, 'needs_reauth');
+  assert.match(outcome.reason, /discovery_failed|network down/);
+});
+
+test('E15: 缺 client_id → needs_reauth client_id_required', async () => {
+  const { server } = fakeOAuthServer();
+  const port = await listen(server);
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-nocid', serverUrl: `http://127.0.0.1:${port}/mcp` },
+    memoryStorage(), (u, i) => fetch(u, i),
+  );
+  const outcome = await client.authorize(() => {});
+  assert.equal(outcome.state, 'needs_reauth');
+  assert.equal(outcome.reason, 'client_id_required');
+  server.close();
+});
+
+test('E15: 回调 error=access_denied → needs_reauth，不发 token 请求', async () => {
+  const { server, issued } = fakeOAuthServer();
+  const port = await listen(server);
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-denied', serverUrl: `http://127.0.0.1:${port}/mcp`, clientId: 'ops' },
+    memoryStorage(), (u, i) => fetch(u, i),
+  );
+  const openBrowser = async (authURL) => {
+    const u = new URL(authURL);
+    const redirect = new URL(u.searchParams.get('redirect_uri'));
+    await fetch(`http://127.0.0.1:${redirect.port}/callback?error=access_denied&state=${encodeURIComponent(u.searchParams.get('state'))}`);
+  };
+  const outcome = await client.authorize(openBrowser);
+  assert.equal(outcome.state, 'needs_reauth');
+  assert.equal(outcome.reason, 'access_denied');
+  assert.equal(issued.tokenRequests.length, 0, '拒绝回调不得换 token');
+  server.close();
+});
+
+test('E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token', async () => {
+  const { server, issued } = fakeOAuthServer({ noAccessToken: true });
+  const port = await listen(server);
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-nat', serverUrl: `http://127.0.0.1:${port}/mcp`, clientId: 'ops' },
+    memoryStorage(), (u, i) => fetch(u, i),
+  );
+  const outcome = await driveAuthorize(client, port);
+  assert.equal(outcome.state, 'needs_reauth');
+  assert.match(outcome.reason, /token_response_missing_access_token/);
+  assert.equal(issued.tokenRequests.length, 1, '应已发起一次换 token 请求');
+  server.close();
+});
+
+test('E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth', async () => {
+  const { server } = fakeOAuthServer({ noRefresh: true });
+  const port = await listen(server);
+  let now = 1_000_000;
+  const client = new McpOAuthClient(
+    { connectionId: 'e15-nort', serverUrl: `http://127.0.0.1:${port}/mcp`, clientId: 'ops' },
+    memoryStorage(), (u, i) => fetch(u, i), () => now,
+  );
+  await driveAuthorize(client, port);
+  now += 2 * 3600 * 1000;
+  const token = await client.accessToken();
+  assert.equal(token, null, '无刷新令牌不得返回旧令牌');
+  assert.equal(client.state, 'needs_reauth');
+  server.close();
+});
+
+test('E15: HTTP 401 单次刷新后重试成功；只刷新一次', async () => {
+  const oauthServer = fakeOAuthServer();
+  const oauthPort = await listen(oauthServer.server);
+  const storage = memoryStorage();
+  let now = 1_000_000;
+  const tokenSet = { accessToken: 'old-at', refreshToken: 'rt-1', expiresAt: now + 3600_000, tokenType: 'Bearer' };
+  storage.write('e15-http', storage.encrypt(JSON.stringify(tokenSet)));
+  const oauth = new McpOAuthClient(
+    { connectionId: 'e15-http', serverUrl: `http://127.0.0.1:${oauthPort}/mcp`, clientId: 'ops' },
+    storage, (u, i) => fetch(u, i), () => now,
+  );
+  oauth.load();
+
+  let posts = 0;
+  let unauthorized = 0;
+  const mcp = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      posts += 1;
+      if (posts === 1) {
+        unauthorized += 1;
+        res.writeHead(401).end('{}');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ jsonrpc: '2.0', id: 1, result: {
+        serverInfo: { name: 'retry-mcp', version: '0.1' }, protocolVersion: '2025-06-18',
+      } }));
+    });
+  });
+  const mcpPort = await listen(mcp);
+  const conn = new McpHttpConnection('e15-http', { url: `http://127.0.0.1:${mcpPort}/mcp`, oauth });
+  await conn.start();
+  assert.equal(conn.state, 'ready');
+  assert.equal(unauthorized, 1, '只应遇到一次 401');
+  assert.equal(oauthServer.issued.tokenRequests.filter((t) => t.grant_type === 'refresh_token').length, 1, '刷新恰好一次');
+  const refreshed = await oauth.accessToken();
+  assert.ok(refreshed && refreshed.startsWith('at-'), '刷新后应拿到新令牌');
+  conn.stop();
+  mcp.close();
+  oauthServer.server.close();
+});
+
+test('E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试', async () => {
+  const oauthServer = fakeOAuthServer({ rejectRefresh: true });
+  const oauthPort = await listen(oauthServer.server);
+  const storage = memoryStorage();
+  let now = 1_000_000;
+  const tokenSet = { accessToken: 'old-at', refreshToken: 'rt-bad', expiresAt: now + 3600_000, tokenType: 'Bearer' };
+  storage.write('e15-http-fail', storage.encrypt(JSON.stringify(tokenSet)));
+  const oauth = new McpOAuthClient(
+    { connectionId: 'e15-http-fail', serverUrl: `http://127.0.0.1:${oauthPort}/mcp`, clientId: 'ops' },
+    storage, (u, i) => fetch(u, i), () => now,
+  );
+  oauth.load();
+
+  let posts = 0;
+  const mcp = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => { posts += 1; res.writeHead(401).end('{}'); });
+  });
+  const mcpPort = await listen(mcp);
+  const conn = new McpHttpConnection('e15-http-fail', { url: `http://127.0.0.1:${mcpPort}/mcp`, oauth });
+  await assert.rejects(() => conn.start(), /mcp_http_status: 401/);
+  assert.equal(posts, 1, '刷新失败不得再次请求 MCP 端点');
+  assert.equal(oauth.state, 'needs_reauth');
+  conn.stop();
+  mcp.close();
+  oauthServer.server.close();
 });

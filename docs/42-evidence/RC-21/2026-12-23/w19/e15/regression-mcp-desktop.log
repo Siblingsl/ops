@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: P0-3 三步协议：claim 成功才执行，receipt succeeded 带结果
+ok 1 - P0-3 三步协议：claim 成功才执行，receipt succeeded 带结果
+  ---
+  duration_ms: 4.9396
+  type: 'test'
+  ...
+# Subtest: P0-3 claim=false（并发被他人抢先）：不执行不回执
+ok 2 - P0-3 claim=false（并发被他人抢先）：不执行不回执
+  ---
+  duration_ms: 0.5114
+  type: 'test'
+  ...
+# Subtest: P0-3 执行失败：receipt failed 带稳定错误码，不中断后续轮询
+ok 3 - P0-3 执行失败：receipt failed 带稳定错误码，不中断后续轮询
+  ---
+  duration_ms: 0.6428
+  type: 'test'
+  ...
+# Subtest: P0-3 连接配置变化：先停旧实例再重启（契约 §2.5 复用语义）
+ok 4 - P0-3 连接配置变化：先停旧实例再重启（契约 §2.5 复用语义）
+  ---
+  duration_ms: 2.4239
+  type: 'test'
+  ...
+# Subtest: P0-3 工具名形状：mcp__<conn>__<tool> 取末段，形状不符拒绝执行
+ok 5 - P0-3 工具名形状：mcp__<conn>__<tool> 取末段，形状不符拒绝执行
+  ---
+  duration_ms: 1.3438
+  type: 'test'
+  ...
+# Subtest: R11-D2: plugin_mcp 闸门关闭时轮询失败日志只记一条，恢复后重新告警
+ok 6 - R11-D2: plugin_mcp 闸门关闭时轮询失败日志只记一条，恢复后重新告警
+  ---
+  duration_ms: 80.3703
+  type: 'test'
+  ...
+# Subtest: MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+ok 7 - MCP stdio: initialize + 分页目录 + tools/call + stderr 脱敏
+  ---
+  duration_ms: 189.5768
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 旧协议版本声明（2025-11-25）兼容
+ok 8 - MCP stdio: 旧协议版本声明（2025-11-25）兼容
+  ---
+  duration_ms: 197.6453
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+ok 9 - MCP stdio: 初始化后崩溃 → error 状态与未决调用拒绝，进程被回收
+  ---
+  duration_ms: 238.8468
+  type: 'test'
+  ...
+# Subtest: MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+ok 10 - MCP stdio: spawn 失败（命令不存在）与非法环境变量名被拒
+  ---
+  duration_ms: 17.6844
+  type: 'test'
+  ...
+# Subtest: MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+ok 11 - MCP stdio: 调用超时进入拒绝且不重放（slow 工具）
+  ---
+  duration_ms: 1458.3219
+  type: 'test'
+  ...
+# Subtest: MCP stdio: stop 后无孤儿进程
+ok 12 - MCP stdio: stop 后无孤儿进程
+  ---
+  duration_ms: 86.8806
+  type: 'test'
+  ...
+# Subtest: MCP http: initialize + 目录 + tools/call + session id
+ok 13 - MCP http: initialize + 目录 + tools/call + session id
+  ---
+  duration_ms: 99.1216
+  type: 'test'
+  ...
+# Subtest: MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+ok 14 - MCP http: 非 200 响应拒绝（server 关闭后连接失败）
+  ---
+  duration_ms: 13.7318
+  type: 'test'
+  ...
+# Subtest: DT-01: authorized 的 statusView 经 preload 解析后仍为 authorized（不含令牌）
+ok 15 - DT-01: authorized 的 statusView 经 preload 解析后仍为 authorized（不含令牌）
+  ---
+  duration_ms: 11.7967
+  type: 'test'
+  ...
+# Subtest: DT-01: 旧缺陷形状 {ok,status} 经 preload 仍被整批拒绝并降级（失败模式留痕）
+ok 16 - DT-01: 旧缺陷形状 {ok,status} 经 preload 仍被整批拒绝并降级（失败模式留痕）
+  ---
+  duration_ms: 3.8453
+  type: 'test'
+  ...
+# Subtest: DT-01: 主进程 mcp:oauth-status 直接返回 statusView()，无 {ok,status} 包装
+ok 17 - DT-01: 主进程 mcp:oauth-status 直接返回 statusView()，无 {ok,status} 包装
+  ---
+  duration_ms: 5.1278
+  type: 'test'
+  ...
+# Subtest: DT-01: preload 令牌零泄漏白名单保持三键，未被本次修复放宽
+ok 18 - DT-01: preload 令牌零泄漏白名单保持三键，未被本次修复放宽
+  ---
+  duration_ms: 1.4331
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2684.6644
