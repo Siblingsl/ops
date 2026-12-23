@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: C-06 RulePack：内置 bilibili.default.json 通过 schema 校验并冻结
+ok 1 - C-06 RulePack：内置 bilibili.default.json 通过 schema 校验并冻结
+  ---
+  duration_ms: 4.5969
+  type: 'test'
+  ...
+# Subtest: C-06 RulePack：非白名单官方域被拒绝
+ok 2 - C-06 RulePack：非白名单官方域被拒绝
+  ---
+  duration_ms: 0.8678
+  type: 'test'
+  ...
+# Subtest: C-06 RulePack：草稿保存文案含「发布」被拒绝（D-222 红线）
+ok 3 - C-06 RulePack：草稿保存文案含「发布」被拒绝（D-222 红线）
+  ---
+  duration_ms: 0.6909
+  type: 'test'
+  ...
+# Subtest: C-06 RulePack：验证码未声明暂停被拒绝
+ok 4 - C-06 RulePack：验证码未声明暂停被拒绝
+  ---
+  duration_ms: 0.7109
+  type: 'test'
+  ...
+# Subtest: C-06 RulePack：回读字段夹具含 B站分区/自制转载/标签/封面/动态文案键
+ok 5 - C-06 RulePack：回读字段夹具含 B站分区/自制转载/标签/封面/动态文案键
+  ---
+  duration_ms: 1.6773
+  type: 'test'
+  ...
+# Subtest: C-06 适配器：submit 意图直接拒绝 direct_submit_not_supported
+ok 6 - C-06 适配器：submit 意图直接拒绝 direct_submit_not_supported
+  ---
+  duration_ms: 1.7422
+  type: 'test'
+  ...
+# Subtest: C-06 适配器：检测到验证码时 fill 暂停交人工，不继续填写
+ok 7 - C-06 适配器：检测到验证码时 fill 暂停交人工，不继续填写
+  ---
+  duration_ms: 0.5951
+  type: 'test'
+  ...
+# Subtest: C-06 适配器：检测到验证码时 readback 暂停交人工
+ok 8 - C-06 适配器：检测到验证码时 readback 暂停交人工
+  ---
+  duration_ms: 0.3269
+  type: 'test'
+  ...
+# Subtest: C-06 适配器：回读通过后只存草稿，evidence 记录 draft_saved 且不进入提交分支
+ok 9 - C-06 适配器：回读通过后只存草稿，evidence 记录 draft_saved 且不进入提交分支
+  ---
+  duration_ms: 4.1552
+  type: 'test'
+  ...
+# Subtest: C-06 适配器：保存草稿失败如实返回 draft_save_failed，不冒充已落草稿箱
+ok 10 - C-06 适配器：保存草稿失败如实返回 draft_save_failed，不冒充已落草稿箱
+  ---
+  duration_ms: 1.1093
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 187.4416

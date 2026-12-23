@@ -1,0 +1,19 @@
+2026/12/23 11:03:22 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:03:22 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:22 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=122.679 workspace_id=""
+2026/12/23 11:03:23 INFO 已添加本地模拟模型（仅开发模式） workspace_id=ab6cae54-8684-4869-ae88-20b548c3efde
+2026/12/23 11:03:23 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=14.977 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+=== RUN   TestPublicPreviewHTMLPageExpiredAndForged
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000003 method=POST route=/api/v1/accounts status=200 duration_ms=25.5691 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000004 method=POST route=/api/v1/accounts status=200 duration_ms=16.2649 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=52.0606 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=21.4916 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=28.2792 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000008 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=57.8951 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000009 method=POST route=/api/v1/works/{id}/preview-link status=200 duration_ms=10.5034 workspace_id=f877afbc-5994-4030-a4ff-b4755c4b6917
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000010 method=GET route=/preview/{token} status=410 duration_ms=0 workspace_id=""
+2026/12/23 11:03:23 INFO HTTP 请求 request_id=ASUS/4y7juwcVOi-000011 method=GET route=/preview/{token} status=404 duration_ms=0.5488 workspace_id=""
+--- PASS: TestPublicPreviewHTMLPageExpiredAndForged (0.23s)
+PASS
+ok  	ops/internal/app	16.398s

@@ -1,0 +1,20 @@
+2026/12/23 10:57:54 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:57:54 INFO 已添加本地模拟模型（仅开发模式） workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:54 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=105.2989 workspace_id=""
+2026/12/23 10:57:54 INFO 已添加本地模拟模型（仅开发模式） workspace_id=61f5f0a3-062b-4cf4-8611-966338440924
+2026/12/23 10:57:54 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=22.8692 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+=== RUN   TestPublicPreviewHTMLPageRendersSecurely
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000003 method=POST route=/api/v1/accounts status=200 duration_ms=34.5858 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000004 method=POST route=/api/v1/accounts status=200 duration_ms=17.5026 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=62.1476 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=20.8036 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=31.9797 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000008 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=59.6686 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000009 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=40.3845 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000010 method=POST route=/api/v1/works/{id}/preview-link status=200 duration_ms=5.9677 workspace_id=a25c6c58-01c5-4950-afec-cc17c8897e43
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000011 method=GET route=/preview/{token} status=200 duration_ms=10.9285 workspace_id=""
+2026/12/23 10:57:55 INFO HTTP 请求 request_id=ASUS/40Nr9AMcM4-000012 method=GET route=/api/v1/public-previews/{token}/assets/{assetId} status=200 duration_ms=6.7355 workspace_id=""
+--- PASS: TestPublicPreviewHTMLPageRendersSecurely (0.32s)
+PASS
+ok  	ops/internal/app	19.330s

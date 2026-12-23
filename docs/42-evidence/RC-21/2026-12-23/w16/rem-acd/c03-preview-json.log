@@ -1,0 +1,18 @@
+2026/12/23 11:03:59 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:03:59 INFO 已添加本地模拟模型（仅开发模式） workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=113.4286 workspace_id=""
+2026/12/23 11:03:59 INFO 已添加本地模拟模型（仅开发模式） workspace_id=83a0d663-1354-4e29-b0a6-b3309dd14acb
+2026/12/23 11:03:59 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.6264 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+=== RUN   TestPublicPreviewJSONContractUnchanged
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000003 method=POST route=/api/v1/accounts status=200 duration_ms=21.3513 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000004 method=POST route=/api/v1/accounts status=200 duration_ms=13.4229 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=38.3529 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=15.6087 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=22.9032 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000008 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=57.3986 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000009 method=POST route=/api/v1/works/{id}/preview-link status=200 duration_ms=7.7659 workspace_id=37a768c0-a1bb-479c-811d-f98144fde554
+2026/12/23 11:03:59 INFO HTTP 请求 request_id=ASUS/8V5C27tl2Y-000010 method=GET route=/api/v1/public-previews/{token} status=200 duration_ms=11.776 workspace_id=""
+--- PASS: TestPublicPreviewJSONContractUnchanged (0.21s)
+PASS
+ok  	ops/internal/app	24.952s

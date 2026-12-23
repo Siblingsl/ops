@@ -1,0 +1,15 @@
+2026/12/23 11:15:33 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:15:33 INFO 已添加本地模拟模型（仅开发模式） workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+2026/12/23 11:15:33 INFO HTTP 请求 request_id=ASUS/693enezM8F-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=149.9117 workspace_id=""
+2026/12/23 11:15:33 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d91fdb1a-0272-4db7-b7a6-0a87059bbefe
+2026/12/23 11:15:33 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:15:33 INFO HTTP 请求 request_id=ASUS/693enezM8F-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=9.1359 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+=== RUN   TestW16ACDIntelligenceSourceOwnerOnlyBoundary
+2026/12/23 11:15:33 INFO HTTP 请求 request_id=ASUS/693enezM8F-000003 method=POST route=/api/v1/accounts status=200 duration_ms=24.0677 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+2026/12/23 11:15:33 INFO HTTP 请求 request_id=ASUS/693enezM8F-000004 method=POST route=/api/v1/accounts status=200 duration_ms=20.6778 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+2026/12/23 11:15:34 INFO HTTP 请求 request_id=ASUS/693enezM8F-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=44.8718 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+2026/12/23 11:15:34 INFO HTTP 请求 request_id=ASUS/693enezM8F-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=26.5068 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+2026/12/23 11:15:34 INFO HTTP 请求 request_id=ASUS/693enezM8F-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=31.2085 workspace_id=983669cf-f49f-4ea2-9918-9fa8994f14fd
+--- PASS: TestW16ACDIntelligenceSourceOwnerOnlyBoundary (0.17s)
+PASS
+ok  	ops/internal/app	10.994s

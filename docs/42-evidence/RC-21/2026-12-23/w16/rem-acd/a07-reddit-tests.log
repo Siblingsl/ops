@@ -1,0 +1,16 @@
+=== RUN   TestFeedURLMapping
+--- PASS: TestFeedURLMapping (0.00s)
+=== RUN   TestExternalID
+--- PASS: TestExternalID (0.00s)
+=== RUN   TestMapFeedItemsDropsInvalid
+--- PASS: TestMapFeedItemsDropsInvalid (0.00s)
+=== RUN   TestBilingualKeywords
+--- PASS: TestBilingualKeywords (0.00s)
+=== RUN   TestDetectRisk
+--- PASS: TestDetectRisk (0.00s)
+=== RUN   TestComputeScoresVelocityDebateGap
+--- PASS: TestComputeScoresVelocityDebateGap (0.00s)
+=== RUN   TestComputeScoresDebateAndPain
+--- PASS: TestComputeScoresDebateAndPain (0.00s)
+PASS
+ok  	ops/internal/reddit	0.081s

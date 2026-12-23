@@ -1,0 +1,46 @@
+2026/12/23 11:07:39 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:07:39 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:39 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=152.2733 workspace_id=""
+2026/12/23 11:07:39 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c3ad30c0-976f-430d-8137-c170442c5938
+2026/12/23 11:07:39 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:07:39 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=13.3627 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+=== RUN   TestVideoBeatsToScript
+--- PASS: TestVideoBeatsToScript (0.00s)
+=== RUN   TestVideoScriptToBeats
+--- PASS: TestVideoScriptToBeats (0.00s)
+=== RUN   TestVideoScriptToBeatsParagraphFallback
+--- PASS: TestVideoScriptToBeatsParagraphFallback (0.00s)
+=== RUN   TestVideoSliceCandidates
+--- PASS: TestVideoSliceCandidates (0.00s)
+=== RUN   TestVideoDeriveTargetsCrossPlatform
+--- PASS: TestVideoDeriveTargetsCrossPlatform (0.00s)
+=== RUN   TestVideoDeriveTargetsHandler
+2026/12/23 11:07:39 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000003 method=POST route=/api/v1/accounts status=200 duration_ms=21.9723 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000004 method=POST route=/api/v1/accounts status=200 duration_ms=12.5815 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=43.0838 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=15.5344 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=22.9564 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000008 method=POST route=/api/v1/accounts status=200 duration_ms=10.8724 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000009 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=34.9991 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoDeriveTargetsHandler (0.18s)
+=== RUN   TestVideoScriptPreviewHandler
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000010 method=POST route=/api/v1/accounts status=200 duration_ms=11.9872 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000011 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=15.224 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoScriptPreviewHandler (0.04s)
+=== RUN   TestVideoSliceSaveListDelete
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000012 method=POST route=/api/v1/accounts status=200 duration_ms=9.7659 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000013 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=12.745 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000014 method=PUT route=/api/v1/works/{id}/beats status=200 duration_ms=16.8167 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoSliceSaveListDelete (0.08s)
+=== RUN   TestVideoTopicReviewHandler
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000015 method=POST route=/api/v1/accounts status=200 duration_ms=10.2545 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000016 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=14.7665 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoTopicReviewHandler (0.04s)
+=== RUN   TestVideoReviewBucketAggregation
+2026/12/23 11:07:40 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000017 method=POST route=/api/v1/accounts status=200 duration_ms=10.6607 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoReviewBucketAggregation (1.10s)
+=== RUN   TestVideoReviewEmptyBucket
+2026/12/23 11:07:41 INFO HTTP 请求 request_id=ASUS/ClQZ9MRtGC-000018 method=POST route=/api/v1/accounts status=200 duration_ms=14.1169 workspace_id=2d8b0fa6-c6ae-4c14-81ec-ee01de8d7092
+--- PASS: TestVideoReviewEmptyBucket (0.03s)
+PASS
+ok  	ops/internal/app	13.780s

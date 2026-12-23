@@ -1,0 +1,60 @@
+2026/12/23 10:39:55 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:39:55 INFO 已添加本地模拟模型（仅开发模式） workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=99.054 workspace_id=""
+2026/12/23 10:39:55 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b6df3d93-d7c2-4ddc-8c20-246b31f93d24
+2026/12/23 10:39:55 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=13.1714 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+=== RUN   TestPlatformSyncCommentDedupeIDIsStableAndScoped
+--- PASS: TestPlatformSyncCommentDedupeIDIsStableAndScoped (0.02s)
+=== RUN   TestPlatformSyncCommentFactIngestIsSingleItemAndIdempotent
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000003 method=POST route=/api/v1/accounts status=200 duration_ms=29.0806 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000004 method=POST route=/api/v1/accounts status=200 duration_ms=11.2663 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=46.8091 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=20.0187 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=38.3528 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+--- PASS: TestPlatformSyncCommentFactIngestIsSingleItemAndIdempotent (0.16s)
+=== RUN   TestPlatformSyncCommentFactsRejectAbsentFields
+--- PASS: TestPlatformSyncCommentFactsRejectAbsentFields (0.00s)
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/批量两条
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空数组
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/未知字段
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/schema_不符
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/多个_JSON_值
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空输入
+--- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields (0.01s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/批量两条 (0.01s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空数组 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/未知字段 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/schema_不符 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/多个_JSON_值 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空输入 (0.00s)
+=== RUN   TestP04CommentIngestEndpoint
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000008 method=POST route=/api/v1/accounts status=200 duration_ms=18.066 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000009 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=4.9569 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000010 method=POST route=/api/v1/desktop/platform/comments status=200 duration_ms=17.3715 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000011 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=4.1924 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000012 method=POST route=/api/v1/desktop/platform/comments status=200 duration_ms=11.5664 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000013 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=3.4021 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000014 method=POST route=/api/v1/desktop/platform/comments status=409 duration_ms=4.9206 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000015 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=3.9651 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000016 method=POST route=/api/v1/desktop/platform/comments status=422 duration_ms=3.3084 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:55 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000017 method=POST route=/api/v1/desktop/platform/comments status=403 duration_ms=1.5703 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+--- PASS: TestP04CommentIngestEndpoint (0.16s)
+=== RUN   TestPlatformCommentTicketValidator
+--- PASS: TestPlatformCommentTicketValidator (0.00s)
+=== RUN   TestPlatformCommentStageMatrix
+--- PASS: TestPlatformCommentStageMatrix (0.00s)
+=== RUN   TestP04CommentIngestTicketReplayAndForged
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000018 method=POST route=/api/v1/accounts status=200 duration_ms=12.4243 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000019 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=2.854 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000020 method=POST route=/api/v1/desktop/platform/comments status=200 duration_ms=9.4183 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000021 method=POST route=/api/v1/desktop/platform/comments status=403 duration_ms=1.913 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000022 method=POST route=/api/v1/desktop/platform/comments status=403 duration_ms=1.7222 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000023 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=2.0764 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000024 method=POST route=/api/v1/desktop/platform/comments status=403 duration_ms=1.6726 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000025 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=1.6144 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+2026/12/23 10:39:56 INFO HTTP 请求 request_id=ASUS/CwCgUoGdFX-000026 method=POST route=/api/v1/desktop/platform/comments status=422 duration_ms=1.7356 workspace_id=90316dd2-fdb5-4f0e-a37c-c4019d675c34
+--- PASS: TestP04CommentIngestTicketReplayAndForged (0.06s)
+PASS
+ok  	ops/internal/app	14.057s

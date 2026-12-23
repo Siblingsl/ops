@@ -1,0 +1,9 @@
+
+> ops-desktop@0.1.0 build F:\code\project\OPS\desktop
+> tsc --project tsconfig.json && node scripts/copy-worker-assets.cjs
+
+[copy-worker-assets] .build\computer-worker
+[copy-worker-assets] .build\browser-bridge\diagnostics.html
+[copy-worker-assets] .build\platforms\rules\xhs.default.json
+[copy-worker-assets] .build\platforms\rules\channels.default.json
+[copy-worker-assets] .build\platforms\rules\bilibili.default.json

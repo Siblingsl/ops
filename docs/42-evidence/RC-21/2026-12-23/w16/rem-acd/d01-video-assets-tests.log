@@ -1,0 +1,87 @@
+2026/12/23 11:07:13 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:07:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=108.2801 workspace_id=""
+2026/12/23 11:07:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=cc7f3887-edb5-4b99-be58-3d2347f6921e
+2026/12/23 11:07:13 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=11.135 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+=== RUN   TestMediaAssetCRUDAndValidation
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000003 method=POST route=/api/v1/accounts status=200 duration_ms=26.3164 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000004 method=POST route=/api/v1/accounts status=200 duration_ms=14.7875 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=51.9043 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=25.664 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=26.6115 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000008 method=POST route=/api/v1/accounts status=200 duration_ms=13.3363 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000009 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=40.125 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000010 method=POST route=/api/v1/works/{id}/media-assets status=200 duration_ms=19.3739 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000011 method=POST route=/api/v1/works/{id}/media-assets status=200 duration_ms=5.3822 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000012 method=GET route=/api/v1/works/{id}/media-assets status=200 duration_ms=6.7997 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000013 method=POST route=/api/v1/works/{id}/media-assets status=422 duration_ms=4.0243 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000014 method=POST route=/api/v1/works/{id}/media-assets status=422 duration_ms=5.4017 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000015 method=POST route=/api/v1/works/{id}/media-assets status=422 duration_ms=5.2457 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000016 method=DELETE route=/api/v1/works/{id}/media-assets/{mid} status=200 duration_ms=13.2721 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000017 method=GET route=/api/v1/works/{id}/media-assets status=200 duration_ms=3.3 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestMediaAssetCRUDAndValidation (0.28s)
+=== RUN   TestMediaAssetPrecheckIgnoresClientSelfPass
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000018 method=POST route=/api/v1/accounts status=200 duration_ms=14.1114 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000019 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=16.7819 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000020 method=POST route=/api/v1/works/{id}/media-assets status=200 duration_ms=13.949 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestMediaAssetPrecheckIgnoresClientSelfPass (0.05s)
+=== RUN   TestMediaAssetWorkspaceIsolation
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000021 method=POST route=/api/v1/accounts status=200 duration_ms=16.7246 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000022 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=19.3726 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000023 method=POST route=/api/v1/works/{id}/media-assets status=200 duration_ms=13.7207 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=cfe27f79-1b43-4df7-8e9b-688f14e59359
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000024 method=POST route=/api/v1/auth/register status=200 duration_ms=97.0169 workspace_id=""
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3587 workspace_id=cfe27f79-1b43-4df7-8e9b-688f14e59359
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000026 method=GET route=/api/v1/works/{id}/media-assets status=404 duration_ms=1.6168 workspace_id=cfe27f79-1b43-4df7-8e9b-688f14e59359
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000027 method=DELETE route=/api/v1/works/{id}/media-assets/{mid} status=404 duration_ms=2.7824 workspace_id=cfe27f79-1b43-4df7-8e9b-688f14e59359
+--- PASS: TestMediaAssetWorkspaceIsolation (0.17s)
+=== RUN   TestMediaAssetViewerForbidden
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000028 method=POST route=/api/v1/accounts status=200 duration_ms=10.4999 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000029 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=17.408 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000030 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=13.0437 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=86dd1279-5717-43f0-9f3c-d74f41e5b066
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000031 method=POST route=/api/v1/auth/register status=200 duration_ms=87.4115 workspace_id=""
+2026/12/23 11:07:13 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8892 workspace_id=86dd1279-5717-43f0-9f3c-d74f41e5b066
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000033 method=POST route=/api/v1/workspaces/join status=200 duration_ms=36.0826 workspace_id=86dd1279-5717-43f0-9f3c-d74f41e5b066
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000034 method=POST route=/api/v1/works/{id}/media-assets status=403 duration_ms=1.0704 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestMediaAssetViewerForbidden (0.18s)
+=== RUN   TestBeatsPutListAndValidate
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000035 method=POST route=/api/v1/accounts status=200 duration_ms=14.5208 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000036 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=16.9682 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000037 method=PUT route=/api/v1/works/{id}/beats status=200 duration_ms=17.9572 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000038 method=GET route=/api/v1/works/{id}/beats status=200 duration_ms=3.647 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000039 method=PUT route=/api/v1/works/{id}/beats status=422 duration_ms=4.3487 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000040 method=PUT route=/api/v1/works/{id}/beats status=422 duration_ms=2.8093 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestBeatsPutListAndValidate (0.07s)
+=== RUN   TestBeatsGenerateRequiresViewpoint
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000041 method=POST route=/api/v1/accounts status=200 duration_ms=11.1223 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000042 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=17.1158 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000043 method=POST route=/api/v1/works/{id}/beats/generate status=409 duration_ms=4.9824 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:14 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000044 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=25.8232 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO context pack assemble task_type=video_beat_generate workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742 account_id=5e27cfe4-df9e-4f9f-9b6b-ec0bd0c4344e duration_ms=1035.217 prefetch_ms=1021.9045 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 11:07:15 WARN HTTP 请求 request_id=ASUS/VetVjxZGFM-000045 method=POST route=/api/v1/works/{id}/beats/generate status=200 duration_ms=1064.3892 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000046 method=GET route=/api/v1/works/{id}/beats status=200 duration_ms=14.7951 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestBeatsGenerateRequiresViewpoint (1.15s)
+=== RUN   TestBeatsFromSubtitle
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000047 method=POST route=/api/v1/accounts status=200 duration_ms=20.7725 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000048 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=33.5712 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000049 method=POST route=/api/v1/works/{id}/beats/from-subtitle status=200 duration_ms=3.3184 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000050 method=POST route=/api/v1/works/{id}/beats/from-subtitle status=422 duration_ms=3.8249 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000051 method=POST route=/api/v1/works/{id}/beats/from-subtitle status=422 duration_ms=3.6992 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000052 method=PUT route=/api/v1/works/{id}/beats status=200 duration_ms=20.5519 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000053 method=GET route=/api/v1/works/{id}/beats status=200 duration_ms=4.6441 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestBeatsFromSubtitle (0.10s)
+=== RUN   TestBeatsViewerForbidden
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000054 method=POST route=/api/v1/accounts status=200 duration_ms=16.014 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000055 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=20.5256 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000056 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=15.7027 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO 已添加本地模拟模型（仅开发模式） workspace_id=e4644694-79f9-4222-b624-631646c45e3f
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000057 method=POST route=/api/v1/auth/register status=200 duration_ms=106.9384 workspace_id=""
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000058 method=GET route=/api/v1/auth/me status=200 duration_ms=5.2292 workspace_id=e4644694-79f9-4222-b624-631646c45e3f
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000059 method=POST route=/api/v1/workspaces/join status=200 duration_ms=30.743 workspace_id=e4644694-79f9-4222-b624-631646c45e3f
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000060 method=PUT route=/api/v1/works/{id}/beats status=403 duration_ms=2.6998 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+2026/12/23 11:07:15 INFO HTTP 请求 request_id=ASUS/VetVjxZGFM-000061 method=POST route=/api/v1/works/{id}/beats/generate status=403 duration_ms=2.0993 workspace_id=b093f954-ceb0-42bf-93df-66b53a84a742
+--- PASS: TestBeatsViewerForbidden (0.21s)
+PASS
+ok  	ops/internal/app	14.772s

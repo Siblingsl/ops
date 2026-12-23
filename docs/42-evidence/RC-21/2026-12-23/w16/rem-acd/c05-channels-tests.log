@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 内置 channels.default.json 存在、通过校验且深度冻结
+ok 1 - 内置 channels.default.json 存在、通过校验且深度冻结
+  ---
+  duration_ms: 2.8167
+  type: 'test'
+  ...
+# Subtest: RulePack 选择器/文案不变量：非空、括号配平、不含发布词
+ok 2 - RulePack 选择器/文案不变量：非空、括号配平、不含发布词
+  ---
+  duration_ms: 0.5766
+  type: 'test'
+  ...
+# Subtest: 非官方域名与草稿文案混入发布词均被规则包拒绝
+ok 3 - 非官方域名与草稿文案混入发布词均被规则包拒绝
+  ---
+  duration_ms: 1.1524
+  type: 'test'
+  ...
+# Subtest: 适配器：任何提交意图在适配器层拒绝 direct_submit_not_supported，不调用 submitNow
+ok 4 - 适配器：任何提交意图在适配器层拒绝 direct_submit_not_supported，不调用 submitNow
+  ---
+  duration_ms: 2.252
+  type: 'test'
+  ...
+# Subtest: 草稿回读夹具：回读一致后只存草稿，evidence.draft_saved=true，不进入提交分支
+ok 5 - 草稿回读夹具：回读一致后只存草稿，evidence.draft_saved=true，不进入提交分支
+  ---
+  duration_ms: 2.8744
+  type: 'test'
+  ...
+# Subtest: 受控采集骨架：解析播放/完播/转发/红心/评论/收藏，缺失字段保持 null
+ok 6 - 受控采集骨架：解析播放/完播/转发/红心/评论/收藏，缺失字段保持 null
+  ---
+  duration_ms: 1.0789
+  type: 'test'
+  ...
+# Subtest: 注册表已接线 wechat_channels 适配器
+ok 7 - 注册表已接线 wechat_channels 适配器
+  ---
+  duration_ms: 0.5889
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.33

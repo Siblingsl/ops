@@ -1,0 +1,15 @@
+2026/12/23 11:18:31 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:18:31 INFO 已添加本地模拟模型（仅开发模式） workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=90.2916 workspace_id=""
+2026/12/23 11:18:31 INFO 已添加本地模拟模型（仅开发模式） workspace_id=14dd0b3d-80c4-4cdc-bc0b-07ed314755d8
+2026/12/23 11:18:31 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=7.2873 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+=== RUN   TestW16ACDPlatformRegistryEndpointContract
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000003 method=POST route=/api/v1/accounts status=200 duration_ms=27.6507 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000004 method=POST route=/api/v1/accounts status=200 duration_ms=11.0783 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=28.0808 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=13.0156 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+2026/12/23 11:18:31 INFO HTTP 请求 request_id=ASUS/15Q2de4efE-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=18.3547 workspace_id=753fd0fa-c4b4-4687-b068-94b9bbe79cf6
+--- PASS: TestW16ACDPlatformRegistryEndpointContract (0.10s)
+PASS
+ok  	ops/internal/app	12.547s

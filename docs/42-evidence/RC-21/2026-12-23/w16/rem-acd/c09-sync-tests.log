@@ -1,0 +1,120 @@
+2026/12/23 11:06:13 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 11:06:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b49074df-0189-4497-a1fd-b18154eb4ba6
+2026/12/23 11:06:13 INFO HTTP 请求 request_id=ASUS/qZseBkvHPe-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=295.5138 workspace_id=""
+2026/12/23 11:06:13 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d28ab5fe-eb1c-4c82-8c85-edc461eb2068
+2026/12/23 11:06:13 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 11:06:13 INFO HTTP 请求 request_id=ASUS/qZseBkvHPe-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=16.6478 workspace_id=b49074df-0189-4497-a1fd-b18154eb4ba6
+=== RUN   TestBE02CancelPlatformSyncOperationFailureIsObservable
+--- PASS: TestBE02CancelPlatformSyncOperationFailureIsObservable (0.01s)
+=== RUN   TestC09MetricsRefreshDailyBudgetBlockedWaitingBudget
+--- PASS: TestC09MetricsRefreshDailyBudgetBlockedWaitingBudget (1.63s)
+=== RUN   TestC09BatchBudgetRecoversAfterWindow
+--- PASS: TestC09BatchBudgetRecoversAfterWindow (0.50s)
+=== RUN   TestPlatformAccountSyncProofOperationsArePathBound
+--- PASS: TestPlatformAccountSyncProofOperationsArePathBound (0.00s)
+=== RUN   TestPlatformAccountSyncRequiresVerifiedCatalogCapability
+--- PASS: TestPlatformAccountSyncRequiresVerifiedCatalogCapability (0.10s)
+=== RUN   TestPlatformAccountSyncIdempotencyAndActiveOperationReuse
+--- PASS: TestPlatformAccountSyncIdempotencyAndActiveOperationReuse (0.27s)
+=== RUN   TestPlatformAccountSyncExpiredV2RunRetriesSameStage
+--- PASS: TestPlatformAccountSyncExpiredV2RunRetriesSameStage (0.44s)
+=== RUN   TestPlatformAccountSyncRecoversLegacyOrphanRetry
+--- PASS: TestPlatformAccountSyncRecoversLegacyOrphanRetry (0.26s)
+=== RUN   TestPlatformMetricsRefreshNoTargetsDoesNotQueueRun
+--- PASS: TestPlatformMetricsRefreshNoTargetsDoesNotQueueRun (0.09s)
+=== RUN   TestPlatformAccountSyncRequiresDesktopAndExposesOperationProgress
+--- PASS: TestPlatformAccountSyncRequiresDesktopAndExposesOperationProgress (0.11s)
+=== RUN   TestPlatformSyncOperationPauseResumeCancelAndRevision
+--- PASS: TestPlatformSyncOperationPauseResumeCancelAndRevision (0.19s)
+=== RUN   TestPlatformAccountSyncV2WritesSnapshotCatalogInlineMetricsAndCompletesPartial
+--- PASS: TestPlatformAccountSyncV2WritesSnapshotCatalogInlineMetricsAndCompletesPartial (0.48s)
+=== RUN   TestPlatformSyncCommentDedupeIDIsStableAndScoped
+--- PASS: TestPlatformSyncCommentDedupeIDIsStableAndScoped (0.00s)
+=== RUN   TestPlatformSyncCommentFactIngestIsSingleItemAndIdempotent
+--- PASS: TestPlatformSyncCommentFactIngestIsSingleItemAndIdempotent (0.01s)
+=== RUN   TestPlatformSyncCommentFactsRejectAbsentFields
+--- PASS: TestPlatformSyncCommentFactsRejectAbsentFields (0.00s)
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/批量两条
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空数组
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/未知字段
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/schema_不符
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/多个_JSON_值
+=== RUN   TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空输入
+--- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/批量两条 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空数组 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/未知字段 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/schema_不符 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/多个_JSON_值 (0.00s)
+    --- PASS: TestPlatformSyncCommentResultRejectsBatchAndUnknownFields/空输入 (0.00s)
+=== RUN   TestPlatformSyncItemsStageStatePaginationAndScope
+--- PASS: TestPlatformSyncItemsStageStatePaginationAndScope (0.22s)
+=== RUN   TestPlatformSyncPipelineRecoveryUsesCurrentStageAttempts
+--- PASS: TestPlatformSyncPipelineRecoveryUsesCurrentStageAttempts (0.41s)
+=== RUN   TestPlatformSyncPipelineCheckpointResetsExpiryAttempts
+--- PASS: TestPlatformSyncPipelineCheckpointResetsExpiryAttempts (0.69s)
+=== RUN   TestPlatformSyncPipelineCatalogReceiptToMirrorReadback
+--- PASS: TestPlatformSyncPipelineCatalogReceiptToMirrorReadback (0.52s)
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书目录看_workList
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号目录看_publishedList
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书指标看_perNoteMetrics
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号指标看_perArticleMetrics
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书正文看_noteContent
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号正文看_articleDetail
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号正文不认_articleContent_旧键
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/未知平台没有对应键
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/未知能力没有对应键
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/JSON_解析失败
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/空字节
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/字段缺失
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/值不是字符串
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/未约定的状态值
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/大小写不同不算
+=== RUN   TestPlatformSyncCapabilityStateMapsPerPlatformKey/空字符串状态
+--- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书目录看_workList (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号目录看_publishedList (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书指标看_perNoteMetrics (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号指标看_perArticleMetrics (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/小红书正文看_noteContent (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号正文看_articleDetail (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/公众号正文不认_articleContent_旧键 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/未知平台没有对应键 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/未知能力没有对应键 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/JSON_解析失败 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/空字节 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/字段缺失 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/值不是字符串 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/未约定的状态值 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/大小写不同不算 (0.00s)
+    --- PASS: TestPlatformSyncCapabilityStateMapsPerPlatformKey/空字符串状态 (0.00s)
+=== RUN   TestPlatformSyncCapabilityStateForAccountReadsConnection
+--- PASS: TestPlatformSyncCapabilityStateForAccountReadsConnection (0.06s)
+=== RUN   TestPlatformMetricsRefreshExplicitFreezesRequestedMirror
+--- PASS: TestPlatformMetricsRefreshExplicitFreezesRequestedMirror (0.27s)
+=== RUN   TestPlatformMetricsRefreshExplicitMergesLocalWorkAndMirror
+--- PASS: TestPlatformMetricsRefreshExplicitMergesLocalWorkAndMirror (0.30s)
+=== RUN   TestPlatformMetricsRefreshExplicitRejectsTargetsOutsideAccount
+--- PASS: TestPlatformMetricsRefreshExplicitRejectsTargetsOutsideAccount (0.13s)
+=== RUN   TestPlatformMetricsRefreshTargetScopeValidation
+--- PASS: TestPlatformMetricsRefreshTargetScopeValidation (0.10s)
+=== RUN   TestPlatformMetricsRefreshDueAndRecentTracksDayNodes
+=== RUN   TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/过点且无精确节点算到期
+=== RUN   TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/未到_D1_不算到期
+=== RUN   TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/精确节点齐全不算到期
+=== RUN   TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/缺_D3_仍算到期
+--- PASS: TestPlatformMetricsRefreshDueAndRecentTracksDayNodes (0.69s)
+    --- PASS: TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/过点且无精确节点算到期 (0.14s)
+    --- PASS: TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/未到_D1_不算到期 (0.15s)
+    --- PASS: TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/精确节点齐全不算到期 (0.21s)
+    --- PASS: TestPlatformMetricsRefreshDueAndRecentTracksDayNodes/缺_D3_仍算到期 (0.19s)
+=== RUN   TestPlatformMetricsRefreshDueAndRecentCompletesWhenNoTargetsRemain
+--- PASS: TestPlatformMetricsRefreshDueAndRecentCompletesWhenNoTargetsRemain (0.35s)
+=== RUN   TestPlatformMetricsRefreshDueAndRecentKeepsQueuedWhenTargetsRemain
+--- PASS: TestPlatformMetricsRefreshDueAndRecentKeepsQueuedWhenTargetsRemain (0.34s)
+=== RUN   TestPlatformMetricsRefreshExplicitRejectsWithinCooldown
+--- PASS: TestPlatformMetricsRefreshExplicitRejectsWithinCooldown (0.28s)
+PASS
+ok  	ops/internal/app	20.151s

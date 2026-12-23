@@ -1,0 +1,41 @@
+2026/12/23 10:38:51 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:38:51 INFO 已添加本地模拟模型（仅开发模式） workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:51 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=116.9446 workspace_id=""
+2026/12/23 10:38:51 INFO 已添加本地模拟模型（仅开发模式） workspace_id=0aafa9af-ed2c-4ce6-9c5c-96da138ac9bd
+2026/12/23 10:38:51 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:38:51 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.8073 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=5.9666 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=5.4006 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.05s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=5.0094 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0036 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=4.9798 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportWorkspaceIsolation (0.03s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2377 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3514 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3752 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6996 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportLinkText (0.02s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6449 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2669 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestExternalProviderDefaultOff
+--- PASS: TestExternalProviderDefaultOff (0.03s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7045 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8511 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=2.179 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+2026/12/23 10:38:52 INFO HTTP 请求 request_id=ASUS/BEbYGskcZy-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=2.657 workspace_id=99d1f0dd-abe5-4281-8e21-56b00d06342d
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+PASS
+ok  	ops/internal/app	11.869s

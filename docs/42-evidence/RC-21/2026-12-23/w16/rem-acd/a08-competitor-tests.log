@@ -1,0 +1,23 @@
+2026/12/23 10:42:03 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:42:03 INFO 已添加本地模拟模型（仅开发模式） workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=74.0694 workspace_id=""
+2026/12/23 10:42:03 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f985c612-09c3-4ceb-9af6-f81e19223ef7
+2026/12/23 10:42:03 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=6.5074 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+=== RUN   TestCompetitorAccountCRUDPermissionIsolation
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0994 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1293 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1814 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+--- PASS: TestCompetitorAccountCRUDPermissionIsolation (0.05s)
+=== RUN   TestCompetitorSnapshotRankingCompareTrendsOpportunities
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6244 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3408 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:03 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1238 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:04 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0384 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+--- PASS: TestCompetitorSnapshotRankingCompareTrendsOpportunities (0.39s)
+=== RUN   TestCompetitorEmptyStateAndCSVInjection
+2026/12/23 10:42:04 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2776 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+2026/12/23 10:42:04 INFO HTTP 请求 request_id=ASUS/bIFp35ICvy-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8699 workspace_id=af52e0db-c658-4ea5-b60f-9a39aec6e2de
+--- PASS: TestCompetitorEmptyStateAndCSVInjection (0.03s)
+PASS
+ok  	ops/internal/app	17.392s

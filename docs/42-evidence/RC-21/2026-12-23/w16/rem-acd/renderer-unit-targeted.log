@@ -1,0 +1,422 @@
+TAP version 13
+# Subtest: 页面与样式文件存在，且页面引用自有样式
+ok 1 - 页面与样式文件存在，且页面引用自有样式
+  ---
+  duration_ms: 5.3093
+  type: 'test'
+  ...
+# Subtest: 页面为默认导出，且不越界引用 shared / desktop 源码
+ok 2 - 页面为默认导出，且不越界引用 shared / desktop 源码
+  ---
+  duration_ms: 0.6552
+  type: 'test'
+  ...
+# Subtest: 页面接入四个外部数据接口（预览 / 提交 / 历史 / 来源）
+ok 3 - 页面接入四个外部数据接口（预览 / 提交 / 历史 / 来源）
+  ---
+  duration_ms: 0.424
+  type: 'test'
+  ...
+# Subtest: 页面不出现批量 / 一键执行类入口文案
+ok 4 - 页面不出现批量 / 一键执行类入口文案
+  ---
+  duration_ms: 0.281
+  type: 'test'
+  ...
+# Subtest: 新文件不含受限英文词（draft/batch/bulk/all/schedule/cron/mass/send 等）
+ok 5 - 新文件不含受限英文词（draft/batch/bulk/all/schedule/cron/mass/send 等）
+  ---
+  duration_ms: 9.9406
+  type: 'test'
+  ...
+# Subtest: 页面样式类名前缀统一为 ds-
+ok 6 - 页面样式类名前缀统一为 ds-
+  ---
+  duration_ms: 0.6678
+  type: 'test'
+  ...
+# Subtest: 样式文件只定义 ds- 前缀类，不写硬编码品牌绿 / 设备黑字面量
+ok 7 - 样式文件只定义 ds- 前缀类，不写硬编码品牌绿 / 设备黑字面量
+  ---
+  duration_ms: 0.6327
+  type: 'test'
+  ...
+# Subtest: 引导文案定稿：明示需本人在官方客户端授权，不承诺代登录或自动读取
+ok 8 - 引导文案定稿：明示需本人在官方客户端授权，不承诺代登录或自动读取
+  ---
+  duration_ms: 3.3951
+  type: 'test'
+  ...
+# Subtest: 已连接分支回显评论授权阶段与失败原因（五态口径）
+ok 9 - 已连接分支回显评论授权阶段与失败原因（五态口径）
+  ---
+  duration_ms: 1.0085
+  type: 'test'
+  ...
+# Subtest: 受限/未授权原因如实回显，不把未核验连接标成已授权
+ok 10 - 受限/未授权原因如实回显，不把未核验连接标成已授权
+  ---
+  duration_ms: 0.32
+  type: 'test'
+  ...
+# Subtest: 页面与样式文件存在，且入口页面引用自有样式
+ok 11 - 页面与样式文件存在，且入口页面引用自有样式
+  ---
+  duration_ms: 2.4554
+  type: 'test'
+  ...
+# Subtest: 入口页面为默认导出，且不越界引用 shared / desktop 源码
+ok 12 - 入口页面为默认导出，且不越界引用 shared / desktop 源码
+  ---
+  duration_ms: 1.2982
+  type: 'test'
+  ...
+# Subtest: 页面接入竞品分析接口（账号 / 订阅 / 快照 / 榜单 / 对比 / 趋势 / 机会 / 导出）
+ok 13 - 页面接入竞品分析接口（账号 / 订阅 / 快照 / 榜单 / 对比 / 趋势 / 机会 / 导出）
+  ---
+  duration_ms: 0.7906
+  type: 'test'
+  ...
+# Subtest: 页面不出现批量 / 一键执行类入口文案
+ok 14 - 页面不出现批量 / 一键执行类入口文案
+  ---
+  duration_ms: 0.5507
+  type: 'test'
+  ...
+# Subtest: 新文件不含受限英文词（draft/batch/bulk/all/schedule/cron/mass/send 等）
+ok 15 - 新文件不含受限英文词（draft/batch/bulk/all/schedule/cron/mass/send 等）
+  ---
+  duration_ms: 2.2714
+  type: 'test'
+  ...
+# Subtest: 页面样式类名前缀统一为 cmp-
+ok 16 - 页面样式类名前缀统一为 cmp-
+  ---
+  duration_ms: 0.8423
+  type: 'test'
+  ...
+# Subtest: 样式文件只定义 cmp- 前缀类，不写硬编码品牌绿 / 设备黑字面量
+ok 17 - 样式文件只定义 cmp- 前缀类，不写硬编码品牌绿 / 设备黑字面量
+  ---
+  duration_ms: 0.6065
+  type: 'test'
+  ...
+# Subtest: 页面标注「仅基于已导入数据」合规口径，且选题机会为只读建议
+ok 18 - 页面标注「仅基于已导入数据」合规口径，且选题机会为只读建议
+  ---
+  duration_ms: 0.4402
+  type: 'test'
+  ...
+# Subtest: C-06 标记：合法节拍与标记通过校验
+ok 19 - C-06 标记：合法节拍与标记通过校验
+  ---
+  duration_ms: 2.6146
+  type: 'test'
+  ...
+# Subtest: C-06 标记：未知标记被拒绝
+ok 20 - C-06 标记：未知标记被拒绝
+  ---
+  duration_ms: 0.4949
+  type: 'test'
+  ...
+# Subtest: C-06 标记：三连唤醒位不得放在开头 10 秒内
+ok 21 - C-06 标记：三连唤醒位不得放在开头 10 秒内
+  ---
+  duration_ms: 0.4294
+  type: 'test'
+  ...
+# Subtest: C-06 标记：annotate 去重并过滤非法标记
+ok 22 - C-06 标记：annotate 去重并过滤非法标记
+  ---
+  duration_ms: 0.818
+  type: 'test'
+  ...
+# Subtest: C-06 空降坐标：按时间升序汇总章节标题
+ok 23 - C-06 空降坐标：按时间升序汇总章节标题
+  ---
+  duration_ms: 1.6416
+  type: 'test'
+  ...
+# Subtest: C-06 空降坐标：时间码格式 mm:ss
+ok 24 - C-06 空降坐标：时间码格式 mm:ss
+  ---
+  duration_ms: 4.558
+  type: 'test'
+  ...
+# Subtest: C-09 未连接分支：登录入口按桌面形态 / 角色 / 账号状态 / 策略门禁开放
+ok 25 - C-09 未连接分支：登录入口按桌面形态 / 角色 / 账号状态 / 策略门禁开放
+  ---
+  duration_ms: 2.8506
+  type: 'test'
+  ...
+# Subtest: C-09 未连接分支：各类拦截原因都有可见文案，不静默隐藏
+ok 26 - C-09 未连接分支：各类拦截原因都有可见文案，不静默隐藏
+  ---
+  duration_ms: 0.5664
+  type: 'test'
+  ...
+# Subtest: C-09 已连接分支：同步/刷新原因分层覆盖，非保管人 / 暂停 / 未就绪 / 离线 / 未验收均有说明
+ok 27 - C-09 已连接分支：同步/刷新原因分层覆盖，非保管人 / 暂停 / 未就绪 / 离线 / 未验收均有说明
+  ---
+  duration_ms: 0.3733
+  type: 'test'
+  ...
+# Subtest: C-09 重登入口：文案随可用性切换，ready 打开后台 / 否则重新登录
+ok 28 - C-09 重登入口：文案随可用性切换，ready 打开后台 / 否则重新登录
+  ---
+  duration_ms: 0.4309
+  type: 'test'
+  ...
+# Subtest: C-09 红线：不出现批量/全部执行入口，登录与同步只走既有桥接
+ok 29 - C-09 红线：不出现批量/全部执行入口，登录与同步只走既有桥接
+  ---
+  duration_ms: 0.519
+  type: 'test'
+  ...
+# Subtest: 共享契约：切片上限常量与类型导出固定
+ok 30 - 共享契约：切片上限常量与类型导出固定
+  ---
+  duration_ms: 1.6958
+  type: 'test'
+  ...
+# Subtest: 共享类型文件未侵入 types.ts，仅依赖 video-assets
+ok 31 - 共享类型文件未侵入 types.ts，仅依赖 video-assets
+  ---
+  duration_ms: 15.4072
+  type: 'test'
+  ...
+# Subtest: 面板：挂载点与分区完整，引用 shared 契约
+ok 32 - 面板：挂载点与分区完整，引用 shared 契约
+  ---
+  duration_ms: 4.673
+  type: 'test'
+  ...
+# Subtest: 面板：逐篇确认，无批量/全部/一键入口与禁词路径
+ok 33 - 面板：逐篇确认，无批量/全部/一键入口与禁词路径
+  ---
+  duration_ms: 3.4712
+  type: 'test'
+  ...
+# Subtest: 面板：planned 目标不可建作品，复盘表只读
+ok 34 - 面板：planned 目标不可建作品，复盘表只读
+  ---
+  duration_ms: 2.2736
+  type: 'test'
+  ...
+# Subtest: 样式文件落地并定义面板类名
+ok 35 - 样式文件落地并定义面板类名
+  ---
+  duration_ms: 11.4121
+  type: 'test'
+  ...
+# Subtest: 后端：路由注册函数导出，端点路径齐全且无禁词
+ok 36 - 后端：路由注册函数导出，端点路径齐全且无禁词
+  ---
+  duration_ms: 3.6428
+  type: 'test'
+  ...
+# Subtest: 后端：切片保存有限额与工作区隔离，跨平台目标拒绝同平台
+ok 37 - 后端：切片保存有限额与工作区隔离，跨平台目标拒绝同平台
+  ---
+  duration_ms: 4.5111
+  type: 'test'
+  ...
+# Subtest: 迁移：00157 含 Up/Down 守卫与约束
+ok 38 - 迁移：00157 含 Up/Down 守卫与约束
+  ---
+  duration_ms: 2.1682
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+ok 39 - OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+  ---
+  duration_ms: 1.6202
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+ok 40 - OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+  ---
+  duration_ms: 10.4228
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+ok 41 - OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+  ---
+  duration_ms: 2.0972
+  type: 'test'
+  ...
+# Subtest: OPT-U03: Content-Type → 白名单扩展名
+ok 42 - OPT-U03: Content-Type → 白名单扩展名
+  ---
+  duration_ms: 0.232
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+ok 43 - OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+  ---
+  duration_ms: 0.7176
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+ok 44 - OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+  ---
+  duration_ms: 10.6346
+  type: 'test'
+  ...
+# Subtest: shared/platform-registry.ts 与黄金 JSON 逐字段一致
+ok 45 - shared/platform-registry.ts 与黄金 JSON 逐字段一致
+  ---
+  duration_ms: 3.8803
+  type: 'test'
+  ...
+# Subtest: 平台与形态数量、状态分布符合规格
+ok 46 - 平台与形态数量、状态分布符合规格
+  ---
+  duration_ms: 1.9755
+  type: 'test'
+  ...
+# Subtest: 注册表查询函数行为符合共享层契约
+ok 47 - 注册表查询函数行为符合共享层契约
+  ---
+  duration_ms: 1.7576
+  type: 'test'
+  ...
+# Subtest: aspectRatioKey 识别常见封面/视频比例
+ok 48 - aspectRatioKey 识别常见封面/视频比例
+  ---
+  duration_ms: 1.7125
+  type: 'test'
+  ...
+# Subtest: coverSafeArea 双封面安全区矩形与遮挡带落在归一化范围内
+ok 49 - coverSafeArea 双封面安全区矩形与遮挡带落在归一化范围内
+  ---
+  duration_ms: 0.5403
+  type: 'test'
+  ...
+# Subtest: validateBeats：连续递增且类型合法时通过
+ok 50 - validateBeats：连续递增且类型合法时通过
+  ---
+  duration_ms: 0.9037
+  type: 'test'
+  ...
+# Subtest: validateBeats：位置缺口与时间码递减均报问题
+ok 51 - validateBeats：位置缺口与时间码递减均报问题
+  ---
+  duration_ms: 0.4917
+  type: 'test'
+  ...
+# Subtest: parseSrt：解析序号、时间码与台词
+ok 52 - parseSrt：解析序号、时间码与台词
+  ---
+  duration_ms: 0.8284
+  type: 'test'
+  ...
+# Subtest: formatCompletionBP：基点转百分比，空值返回「暂无」，越界收敛
+ok 53 - formatCompletionBP：基点转百分比，空值返回「暂无」，越界收敛
+  ---
+  duration_ms: 1.755
+  type: 'test'
+  ...
+# Subtest: formatAvgViewSec：秒数转时长文案，空值返回「暂无」
+ok 54 - formatAvgViewSec：秒数转时长文案，空值返回「暂无」
+  ---
+  duration_ms: 0.4437
+  type: 'test'
+  ...
+# Subtest: formatWatchSec：观看总时长按千分位展示
+ok 55 - formatWatchSec：观看总时长按千分位展示
+  ---
+  duration_ms: 71.5368
+  type: 'test'
+  ...
+# Subtest: completionBarPercent：漏斗条宽度 0..100，空值为 0
+ok 56 - completionBarPercent：漏斗条宽度 0..100，空值为 0
+  ---
+  duration_ms: 0.539
+  type: 'test'
+  ...
+# Subtest: isVideoBucket / hasVideoBuckets：仅视频族进入复盘面板
+ok 57 - isVideoBucket / hasVideoBuckets：仅视频族进入复盘面板
+  ---
+  duration_ms: 1.8573
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4261.5334
+TAP version 13
+# Subtest: OPT-U06 纯函数：仅在 enabled === false 时返回原因，其余一律不误报
+ok 1 - OPT-U06 纯函数：仅在 enabled === false 时返回原因，其余一律不误报
+  ---
+  duration_ms: 1.0713
+  type: 'test'
+  ...
+# Subtest: OPT-U06 纯函数：环境变量关闭与 kill switch 各自透出后端 hint
+ok 2 - OPT-U06 纯函数：环境变量关闭与 kill switch 各自透出后端 hint
+  ---
+  duration_ms: 0.3645
+  type: 'test'
+  ...
+# Subtest: OPT-U06 纯函数：旧服务端 enabled=false 但没有 hint 时回落默认提示
+ok 3 - OPT-U06 纯函数：旧服务端 enabled=false 但没有 hint 时回落默认提示
+  ---
+  duration_ms: 0.2078
+  type: 'test'
+  ...
+# Subtest: OPT-U06 共享查询：固定缓存键、60s staleTime、不重试、只走既有 get
+ok 4 - OPT-U06 共享查询：固定缓存键、60s staleTime、不重试、只走既有 get
+  ---
+  duration_ms: 1.9569
+  type: 'test'
+  ...
+# Subtest: OPT-U06 账号连接卡：未连接与已连接两分支都挂载黄色提示条
+ok 5 - OPT-U06 账号连接卡：未连接与已连接两分支都挂载黄色提示条
+  ---
+  duration_ms: 1.2867
+  type: 'test'
+  ...
+# Subtest: OPT-U06 偏好设置：平台采集行显示「服务端已暂停采集」并挂载黄色提示条
+ok 6 - OPT-U06 偏好设置：平台采集行显示「服务端已暂停采集」并挂载黄色提示条
+  ---
+  duration_ms: 1.6416
+  type: 'test'
+  ...
+# Subtest: OPT-U06 边界：DesktopStatusBar 保持 UI-09 原样，不承载平台采集提示
+ok 7 - OPT-U06 边界：DesktopStatusBar 保持 UI-09 原样，不承载平台采集提示
+  ---
+  duration_ms: 1.3008
+  type: 'test'
+  ...
+# Subtest: D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+ok 8 - D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+  ---
+  duration_ms: 2.5132
+  type: 'test'
+  ...
+# Subtest: D8：同源开发态（apiBase 为空）回退 window.location.origin
+ok 9 - D8：同源开发态（apiBase 为空）回退 window.location.origin
+  ---
+  duration_ms: 1.1415
+  type: 'test'
+  ...
+# Subtest: D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+ok 10 - D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+  ---
+  duration_ms: 11.8792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1013.3433
