@@ -1501,7 +1501,8 @@
       "00156_account_ecosystem_link.sql",
       "00157_video_slice_list.sql",
       "00158_agent_batch_grant.sql",
-      "00159_invite_role_check.sql"
+      "00159_invite_role_check.sql",
+      "00160_agent_grant_summary_action.sql"
     ],
     "shell": {
       "nav": [
@@ -2153,6 +2154,13 @@
       "change": "added",
       "decision": "D-254",
       "reason": "W21 E-17 承接 D-253：邀请角色 DB CHECK 收紧 editor/viewer（NOT VALID 不回溯历史 owner 行；成员 owner 保留；决策待 docs/90 回写）"
+    },
+    {
+      "category": "migration",
+      "id": "00160_agent_grant_summary_action.sql",
+      "change": "added",
+      "decision": "D-255",
+      "reason": "W22 B-11：本地确定性汇总动作接入授权白名单（00160 扩展 action_type CHECK 为 readonly/summary；D-255 占位待 docs/90 回写）"
     },
     {
       "category": "flag",

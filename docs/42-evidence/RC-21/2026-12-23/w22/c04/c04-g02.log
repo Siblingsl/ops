@@ -1,0 +1,6 @@
+DECISION_NOT_FOUND: docs/90 不存在决策 D-255（migration:00160_agent_grant_summary_action.sql:added）
+{
+  "category": "migration",
+  "id": "00160_agent_grant_summary_action.sql",
+  "change": "added"
+}

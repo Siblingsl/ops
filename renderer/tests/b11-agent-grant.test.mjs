@@ -31,6 +31,18 @@ test('契约常量：上限 20 项、有效期 15 分钟、flag 默认关登记�
   assert.match(libSource, /AGENT_GRANT_MAX_ITEMS\s*=\s*20/)
   assert.match(libSource, /AGENT_GRANT_TTL_MINUTES\s*=\s*15/)
   assert.match(libSource, /AGENT_GRANT_FEATURE_FLAG\s*=\s*'agent_batch_grant'/)
+  assert.match(libSource, /AGENT_GRANT_ACTION_READONLY[^=]*=\s*'readonly'/)
+  assert.match(libSource, /AGENT_GRANT_ACTION_SUMMARY[^=]*=\s*'summary'/)
+})
+
+test('动作选择：面板同时提供只读查询与本地确定性汇总，仍逐项手动执行', () => {
+  assert.match(panelSource, /只读查询/)
+  assert.match(panelSource, /本地确定性汇总/)
+  assert.match(panelSource, /value="readonly"/)
+  assert.match(panelSource, /value="summary"/)
+  // 动作选择不改变逐项执行口径：executeItem 只接受单个 itemId，无整清单循环执行。
+  assert.match(panelSource, /const executeItem = async \(itemId: string\)/)
+  assert.doesNotMatch(panelSource, /applyAgentGrantItem\([^)]*\.map/)
 })
 
 test('接口只暴露创建 / 单项执行 / 撤销，无整份清单执行或批量路由', async () => {
@@ -58,23 +70,31 @@ test('接口只暴露创建 / 单项执行 / 撤销，无整份清单执行或�
       return new Response(JSON.stringify({}), { status: 200, headers: { 'Content-Type': 'application/json' } })
     }
 
-    await mod.createAgentGrant([{ item_id: 'work-1' }, { item_id: 'work-2' }])
+    await mod.createAgentGrant([{ item_id: 'work-1' }, { item_id: 'work-2' }], 'readonly')
     assert.equal(calls[0].method, 'POST')
     assert.match(calls[0].url, /\/agent\/grants$/)
     const createBody = JSON.parse(calls[0].body)
     assert.equal(createBody.action_type, 'readonly')
     assert.deepEqual(createBody.items, [{ item_id: 'work-1' }, { item_id: 'work-2' }])
 
-    await mod.applyAgentGrantItem('grant-1', 'work-1', 'token-once', 'hash-1')
+    // summary（本地确定性汇总）动作显式传入；契约层默认仍为 readonly，保持旧调用兼容。
+    await mod.createAgentGrant([{ item_id: 'work-3' }], 'summary')
     assert.equal(calls[1].method, 'POST')
-    assert.match(calls[1].url, /\/agent\/grants\/grant-1\/items\/work-1\/apply$/)
-    const applyBody = JSON.parse(calls[1].body)
+    assert.match(calls[1].url, /\/agent\/grants$/)
+    const summaryBody = JSON.parse(calls[1].body)
+    assert.equal(summaryBody.action_type, 'summary')
+    assert.deepEqual(summaryBody.items, [{ item_id: 'work-3' }])
+
+    await mod.applyAgentGrantItem('grant-1', 'work-1', 'token-once', 'hash-1')
+    assert.equal(calls[2].method, 'POST')
+    assert.match(calls[2].url, /\/agent\/grants\/grant-1\/items\/work-1\/apply$/)
+    const applyBody = JSON.parse(calls[2].body)
     assert.equal(applyBody.token, 'token-once')
     assert.equal(applyBody.item_hash, 'hash-1')
 
     await mod.revokeAgentGrant('grant-1')
-    assert.equal(calls[2].method, 'POST')
-    assert.match(calls[2].url, /\/agent\/grants\/grant-1\/revoke$/)
+    assert.equal(calls[3].method, 'POST')
+    assert.match(calls[3].url, /\/agent\/grants\/grant-1\/revoke$/)
 
     // 契约层不得出现批量 / 全量执行或外发路径（flag 登记名、ES export 关键字除外）。
     assert.doesNotMatch(libSource, /apply-all|applyAll|publish|submit|send|push/)

@@ -1,0 +1,72 @@
+=== RUN   TestAgentGrantSummaryFreshUp
+    agent_grant_summary_migration_test.go:100: [B1160] FRESH_UP version=160 check=CHECK ((action_type = ANY (ARRAY['readonly'::text, 'summary'::text]))) readonly_rows=1 summary_rows=1
+--- PASS: TestAgentGrantSummaryFreshUp (5.04s)
+=== RUN   TestAgentGrantSummaryLegacyUpgradePreservesReadonly
+    agent_grant_summary_migration_test.go:164: [B1160] LEGACY_UPGRADE version=160 legacy_readonly=preserved legacy_audit=preserved summary=allowed
+--- PASS: TestAgentGrantSummaryLegacyUpgradePreservesReadonly (4.59s)
+=== RUN   TestAgentGrantSummaryDownAndReUp
+    agent_grant_summary_migration_test.go:256: [B1160] DOWN_WITH_SUMMARY=REJECTED DOWN_WITHOUT_SUMMARY=ALLOWED DOWN_EMPTY=PASS REUP=PASS check=CHECK ((action_type = ANY (ARRAY['readonly'::text, 'summary'::text])))
+--- PASS: TestAgentGrantSummaryDownAndReUp (9.58s)
+=== RUN   TestF04FreshUpDrill
+    f04_migration_drill_test.go:108: [F04] FRESH_UP version=160 latest=160 elapsed_ms=4568 tables_checked=24 missing=[]
+    f04_migration_drill_test.go:110: [F04] IDEMPOTENCY second_up=PASS version=160
+--- PASS: TestF04FreshUpDrill (4.73s)
+=== RUN   TestF04LegacyUpgradeDrill
+    f04_migration_drill_test.go:197: [F04] LEGACY_UPGRADE version=160 elapsed_ms=515 accounts=2 works=2 metrics=2 templates=1 legacy_template_defaults tags={} meta={} revision=1 legacy_video_cols_nonnull=0
+--- PASS: TestF04LegacyUpgradeDrill (4.58s)
+=== RUN   TestF04PerMigrationGuardMatrix
+=== RUN   TestF04PerMigrationGuardMatrix/00145_creation_template_enhance
+    f04_migration_drill_test.go:260: [F04] 00145 seed legacy=8da977cc-d085-4c54-91a1-ed00d3d58f19 enhanced=56e50f16-d618-4281-a5ee-bad498890f40
+    f04_migration_drill_test.go:799: [F04] MATRIX 00145_creation_template_enhance UP=PASS DOWN_WITH_DATA=REJECTED(cannot roll back 00145) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00146_skill_exclusion_log
+    f04_migration_drill_test.go:799: [F04] MATRIX 00146_skill_exclusion_log UP=PASS DOWN_WITH_DATA=REJECTED(仍有数据) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00147_intelligence_reddit
+    f04_migration_drill_test.go:799: [F04] MATRIX 00147_intelligence_reddit UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00148_video_assets
+    f04_migration_drill_test.go:799: [F04] MATRIX 00148_video_assets UP=PASS DOWN_WITH_DATA=REJECTED(拒绝回滚) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00149_conversation_share
+    f04_migration_drill_test.go:799: [F04] MATRIX 00149_conversation_share UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00150_video_metrics_review
+    f04_migration_drill_test.go:799: [F04] MATRIX 00150_video_metrics_review UP=PASS DOWN_WITH_DATA=REJECTED(cannot roll back video metrics) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00151_external_data
+    f04_migration_drill_test.go:799: [F04] MATRIX 00151_external_data UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00152_competitor_analytics
+    f04_migration_drill_test.go:799: [F04] MATRIX 00152_competitor_analytics UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00153_layout_template
+    f04_migration_drill_test.go:799: [F04] MATRIX 00153_layout_template UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00154_work_conversion
+    f04_migration_drill_test.go:799: [F04] MATRIX 00154_work_conversion UP=PASS DOWN_WITH_DATA=REJECTED(仍有) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00155_agent_routine
+    f04_migration_drill_test.go:799: [F04] MATRIX 00155_agent_routine UP=PASS DOWN_WITH_DATA=REJECTED(拒绝) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00156_account_ecosystem_link
+    f04_migration_drill_test.go:799: [F04] MATRIX 00156_account_ecosystem_link UP=PASS DOWN_WITH_DATA=REJECTED(still has rows) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00157_video_slice_list
+    f04_migration_drill_test.go:799: [F04] MATRIX 00157_video_slice_list UP=PASS DOWN_WITH_DATA=REJECTED(拒绝回退) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00158_agent_batch_grant
+    f04_migration_drill_test.go:799: [F04] MATRIX 00158_agent_batch_grant UP=PASS DOWN_WITH_DATA=REJECTED(拒绝破坏性回滚) DOWN_EMPTY=PASS REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00159_invite_role_check
+    f04_migration_drill_test.go:760: [F04] MATRIX 00159_invite_role_check UP=PASS DOWN_WITH_DATA=ALLOWED(data-safe) REUP=PASS
+=== RUN   TestF04PerMigrationGuardMatrix/00160_agent_grant_summary_action
+    f04_migration_drill_test.go:799: [F04] MATRIX 00160_agent_grant_summary_action UP=PASS DOWN_WITH_DATA=REJECTED(拒绝破坏性回滚) DOWN_EMPTY=PASS REUP=PASS
+--- PASS: TestF04PerMigrationGuardMatrix (81.99s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00145_creation_template_enhance (3.92s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00146_skill_exclusion_log (5.10s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00147_intelligence_reddit (4.34s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00148_video_assets (4.94s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00149_conversation_share (6.98s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00150_video_metrics_review (5.14s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00151_external_data (7.30s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00152_competitor_analytics (4.65s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00153_layout_template (4.40s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00154_work_conversion (4.43s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00155_agent_routine (6.78s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00156_account_ecosystem_link (4.88s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00157_video_slice_list (4.89s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00158_agent_batch_grant (4.67s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00159_invite_role_check (4.63s)
+    --- PASS: TestF04PerMigrationGuardMatrix/00160_agent_grant_summary_action (4.94s)
+=== RUN   TestF04ConstraintsDrill
+    f04_migration_drill_test.go:937: [F04] CONSTRAINTS check_total=17 rejected=17
+--- PASS: TestF04ConstraintsDrill (6.99s)
+PASS
+ok  	ops/internal/db	117.560s

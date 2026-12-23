@@ -42,8 +42,13 @@ const agentGrantMaxAttempts = 5
 // agentGrantTTL 授权有效期（D-250 Q3：≤15 分钟）。
 const agentGrantTTL = 15 * time.Minute
 
-// agentGrantActionReadonly 首批唯一允许的动作类型：只读（查询 / 汇总 / 建议生成）。
+// agentGrantActionReadonly 首批允许的动作类型之一：只读查询。
 const agentGrantActionReadonly = "readonly"
+
+// agentGrantActionSummary 首批允许的动作类型之一：本地确定性汇总。
+// 仅从本地库（work / platform_account / work_section，工作区隔离、deleted_at IS NULL）
+// 计算稳定摘要；不调用模型、不联网、不写业务表、不读取其他工作区数据。
+const agentGrantActionSummary = "summary"
 
 // agentGrantReservedAllFields 是「全选 / 全部」语义的保留字段名；请求一旦携带即拒绝。
 var agentGrantReservedAllFields = map[string]bool{
@@ -120,9 +125,10 @@ func (s *Server) registerAgentGrantRoutes(r chi.Router) {
 	r.Post("/agent/grants/{id}/items/{itemId}/apply", s.h(s.postAgentGrantApply))
 }
 
-// agentGrantAllowedAction 判定动作类型是否在首批只读白名单内。写入类 / 外部动作一律不在白名单。
+// agentGrantAllowedAction 判定动作类型是否在首批只读白名单内（只读查询 / 本地确定性汇总）。
+// 写入类 / 外部动作 / 建议生成 / 模型调用一律不在白名单。
 func agentGrantAllowedAction(actionType string) bool {
-	return actionType == agentGrantActionReadonly
+	return actionType == agentGrantActionReadonly || actionType == agentGrantActionSummary
 }
 
 // agentGrantWorkSummary 是授权只读链路从本地库取到的作品摘要（不调用外部 / 模型 / 发布）。
@@ -135,9 +141,13 @@ type agentGrantWorkSummary struct {
 	AccountName   string
 	Revision      int
 	UpdatedAt     time.Time
+	SectionCount  int
+	BodyChars     int
 }
 
 // agentGrantResultSummary 是单项 apply 成功后回给前端的只读摘要投影。
+// summary 动作额外带 action_type / summary_text / section_count / body_chars；
+// omitempty 保证旧 readonly 客户端响应结构保持兼容。
 type agentGrantResultSummary struct {
 	WorkID        string    `json:"work_id"`
 	Title         string    `json:"title"`
@@ -147,18 +157,25 @@ type agentGrantResultSummary struct {
 	AccountName   string    `json:"account_name"`
 	Revision      int       `json:"revision"`
 	UpdatedAt     time.Time `json:"updated_at"`
+	ActionType    string    `json:"action_type,omitempty"`
+	SummaryText   string    `json:"summary_text,omitempty"`
+	SectionCount  int       `json:"section_count,omitempty"`
+	BodyChars     int       `json:"body_chars,omitempty"`
 }
 
 // lookupAgentGrantWork 按工作区 + item_id 做本地只读查询；不存在 / 已删除 / 跨工作区一律 404，
 // 不泄露对象存在性。本函数不写业务表、不发起任何外部网络 / 平台 / 模型调用。
+// 段落数与正文字符数均来自本工作区作品的 work_section（content_md），聚合口径固定、结果可重复。
 func (s *Server) lookupAgentGrantWork(ctx context.Context, workspaceID, workID uuid.UUID) (*agentGrantWorkSummary, error) {
 	var w agentGrantWorkSummary
 	err := s.db.QueryRow(ctx,
 		`SELECT w.id, w.title, w.content_format, coalesce(w.format_family,''), w.status,
-		        coalesce(a.name,''), w.revision, w.updated_at
+		        coalesce(a.name,''), w.revision, w.updated_at,
+		        (SELECT count(*) FROM work_section s WHERE s.work_id=w.id),
+		        coalesce((SELECT sum(char_length(s.content_md)) FROM work_section s WHERE s.work_id=w.id), 0)
 		   FROM work w JOIN platform_account a ON a.id=w.account_id
 		  WHERE w.id=$1 AND a.workspace_id=$2 AND w.deleted_at IS NULL`,
-		workID, workspaceID).Scan(&w.WorkID, &w.Title, &w.ContentFormat, &w.FormatFamily, &w.Status, &w.AccountName, &w.Revision, &w.UpdatedAt)
+		workID, workspaceID).Scan(&w.WorkID, &w.Title, &w.ContentFormat, &w.FormatFamily, &w.Status, &w.AccountName, &w.Revision, &w.UpdatedAt, &w.SectionCount, &w.BodyChars)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, apiErr(404, "grant_item_not_found", "授权对象不存在或不可见")
 	}
@@ -169,14 +186,33 @@ func (s *Server) lookupAgentGrantWork(ctx context.Context, workspaceID, workID u
 }
 
 // agentGrantWorkHash 计算绑定真实对象状态的规范哈希：标题 / 形态 / 形态族 / 状态 / 版本号 /
-// 更新时间 / 所属账号名任一变化即哈希失效（grant_manifest_mismatch）。
+// 更新时间 / 所属账号名 / 段落数 / 正文字符数任一变化即哈希失效（grant_manifest_mismatch）。
 func agentGrantWorkHash(workspaceID uuid.UUID, w *agentGrantWorkSummary) string {
 	raw := strings.Join([]string{
 		workspaceID.String(), w.WorkID.String(), w.Title, w.ContentFormat, w.FormatFamily,
 		w.Status, strconv.Itoa(w.Revision), w.UpdatedAt.UTC().Format(time.RFC3339Nano), w.AccountName,
+		strconv.Itoa(w.SectionCount), strconv.Itoa(w.BodyChars),
 	}, "|")
 	sum := sha256.Sum256([]byte(raw))
 	return hex.EncodeToString(sum[:])
+}
+
+// agentGrantSummaryText 按固定顺序拼装本地确定性汇总文本；仅使用本地库已读到的字段，
+// 不调用模型 / 不联网 / 不生成建议。同一对象重复计算结果稳定一致。
+func agentGrantSummaryText(w *agentGrantWorkSummary) string {
+	format := w.FormatFamily
+	if format == "" {
+		format = w.ContentFormat
+	}
+	return strings.Join([]string{
+		"标题：" + w.Title,
+		"账号：" + w.AccountName,
+		"形态：" + format,
+		"状态：" + w.Status,
+		"版本：v" + strconv.Itoa(w.Revision),
+		"段落数：" + strconv.Itoa(w.SectionCount),
+		"正文字符数：" + strconv.Itoa(w.BodyChars),
+	}, "；")
 }
 
 // agentGrantManifestHash 计算清单绑定哈希：
@@ -267,7 +303,7 @@ func (s *Server) postAgentGrantCreate(w http.ResponseWriter, r *http.Request) er
 		return err
 	}
 	if !agentGrantAllowedAction(strings.TrimSpace(in.ActionType)) {
-		return apiErr(409, "grant_action_not_allowed", "首批仅开放只读动作；写入类 / 外部动作暂不放开")
+		return apiErr(409, "grant_action_not_allowed", "首批仅开放只读动作（查询 / 本地确定性汇总）；写入类 / 外部动作暂不放开")
 	}
 	views, err := validateAgentGrantItems(&in)
 	if err != nil {
@@ -439,7 +475,7 @@ func agentGuardGrantState(rec *agentGrantRecord, now time.Time) error {
 	case rec.ExpiresAt.Before(now):
 		return apiErr(409, "grant_expired", "授权已过期")
 	case !agentGrantAllowedAction(rec.ActionType):
-		return apiErr(409, "grant_action_not_allowed", "动作类型不在只读白名单内")
+		return apiErr(409, "grant_action_not_allowed", "动作类型不在只读白名单内（仅查询 / 本地确定性汇总）")
 	}
 	return nil
 }
@@ -543,7 +579,8 @@ func (s *Server) postAgentGrantApply(w http.ResponseWriter, r *http.Request) err
 	}
 
 	// 只读动作结果摘要：不调用业务写入 / 外部发布链路；结果 digest 绑定授权、项、动作、
-	// 摘要规范哈希与时间。
+	// 摘要规范哈希与时间。summary 动作在固定顺序上输出本地确定性汇总文本与段落 / 字符统计；
+	// readonly 响应保持原有投影，新增字段 omitempty 不破坏旧客户端兼容。
 	result := agentGrantResultSummary{
 		WorkID:        summary.WorkID.String(),
 		Title:         summary.Title,
@@ -553,6 +590,12 @@ func (s *Server) postAgentGrantApply(w http.ResponseWriter, r *http.Request) err
 		AccountName:   summary.AccountName,
 		Revision:      summary.Revision,
 		UpdatedAt:     summary.UpdatedAt,
+	}
+	if rec.ActionType == agentGrantActionSummary {
+		result.ActionType = rec.ActionType
+		result.SectionCount = summary.SectionCount
+		result.BodyChars = summary.BodyChars
+		result.SummaryText = agentGrantSummaryText(summary)
 	}
 	summaryJSON, _ := json.Marshal(result)
 	summaryDigest := sha256.Sum256(summaryJSON)

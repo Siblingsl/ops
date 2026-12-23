@@ -8,6 +8,12 @@ export const AGENT_GRANT_FEATURE_FLAG = 'agent_batch_grant'
 export const AGENT_GRANT_MAX_ITEMS = 20
 export const AGENT_GRANT_TTL_MINUTES = 15
 
+/** 首批允许的动作类型：只读查询 / 本地确定性汇总。 */
+export type AgentGrantActionType = 'readonly' | 'summary'
+
+export const AGENT_GRANT_ACTION_READONLY: AgentGrantActionType = 'readonly'
+export const AGENT_GRANT_ACTION_SUMMARY: AgentGrantActionType = 'summary'
+
 export interface AgentGrantItemView {
   item_id: string
   item_hash: string
@@ -15,7 +21,7 @@ export interface AgentGrantItemView {
 
 export interface AgentGrantView {
   id: string
-  action_type: string
+  action_type: AgentGrantActionType
   items: AgentGrantItemView[]
   manifest_hash: string
   max_items: number
@@ -35,6 +41,11 @@ export interface AgentGrantResultSummary {
   account_name: string
   revision: number
   updated_at: string
+  /** summary 动作专属：动作类型 / 确定性汇总文本 / 段落数 / 正文字符数；readonly 响应不携带。 */
+  action_type?: AgentGrantActionType
+  summary_text?: string
+  section_count?: number
+  body_chars?: number
 }
 
 export interface AgentGrantApplyResult {
@@ -47,9 +58,15 @@ export interface AgentGrantApplyResult {
   expires_at: string
 }
 
-/** 创建只读授权清单；item_hash 由服务端按本工作区真实对象状态回填。 */
-export function createAgentGrant(items: Array<{ item_id: string }>): Promise<AgentGrantView> {
-  return post<AgentGrantView>('/agent/grants', { action_type: 'readonly', items })
+/**
+ * 创建受限授权清单；item_hash 由服务端按本工作区真实对象状态回填。
+ * actionType 默认 readonly，保持旧客户端 / 旧调用兼容；summary 为本地确定性汇总。
+ */
+export function createAgentGrant(
+  items: Array<{ item_id: string }>,
+  actionType: AgentGrantActionType = AGENT_GRANT_ACTION_READONLY,
+): Promise<AgentGrantView> {
+  return post<AgentGrantView>('/agent/grants', { action_type: actionType, items })
 }
 
 /** 单项执行：一次请求只作用于清单项中的一项；不接受数组 / 批量参数。 */

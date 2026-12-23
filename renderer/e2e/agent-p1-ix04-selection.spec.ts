@@ -29,12 +29,24 @@ test('DEV-AI-39 IX-04 划选引用追问闭环', async ({ page }) => {
   await expect.poll(async () => (await api(page, 'GET', `/agent/conversations/${conversation.id}`)).active_run, { timeout: 30_000 }).toBeNull()
 
   // 划选 assistant 消息正文前 8 个字符 → 浮条出现。
-  const assistantParagraph = page.locator('article', { hasText: '我可以帮你查询和整理' }).locator('.agent-markdown, p').first()
+  // 先滚入视口，并按真实文本 Range 计算拖拽起止点，避免字体/行高差异把 +10px 落到空行。
+  const assistantParagraph = page.locator('article', { hasText: '我可以帮你查询和整理' }).locator('.agent-markdown p').first()
   await expect(assistantParagraph).toBeVisible({ timeout: 15_000 })
-  const box = await assistantParagraph.boundingBox()!
-  await page.mouse.move(box.x + 12, box.y + 10)
+  await assistantParagraph.scrollIntoViewIfNeeded()
+  const drag = await assistantParagraph.evaluate((el) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    const node = walker.nextNode() as Text | null
+    const text = node?.textContent ?? ''
+    if (!node || !text.trim()) throw new Error('assistant 段落没有可选文本')
+    const range = document.createRange()
+    range.setStart(node, 0)
+    range.setEnd(node, Math.min(8, text.length))
+    const rect = range.getBoundingClientRect()
+    return { startX: rect.left + 1, endX: rect.right - 1, y: rect.top + rect.height / 2 }
+  })
+  await page.mouse.move(drag.startX, drag.y)
   await page.mouse.down()
-  await page.mouse.move(box.x + 60, box.y + 10, { steps: 6 })
+  await page.mouse.move(drag.endX, drag.y, { steps: 6 })
   await page.mouse.up()
   const bar = page.locator('.desktop-agent-selection-bar')
   await expect(bar).toBeVisible({ timeout: 10_000 })

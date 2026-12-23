@@ -3,9 +3,10 @@ import { useQuery } from '@tanstack/react-query'
 import { Ban, FileText, ListChecks, RefreshCw, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { ApiError, errorMessage } from '@/lib/api'
-import { Button, Card, Empty, Spinner, StatusBadge, formatLabel } from '@/components/ui'
+import { Button, Card, Empty, Select, Spinner, StatusBadge, formatLabel } from '@/components/ui'
 import { Dialog } from '@/components/dialog'
 import {
+  AGENT_GRANT_ACTION_READONLY,
   AGENT_GRANT_FEATURE_FLAG,
   AGENT_GRANT_MAX_ITEMS,
   AGENT_GRANT_TTL_MINUTES,
@@ -13,6 +14,7 @@ import {
   createAgentGrant,
   listGrantableWorks,
   revokeAgentGrant,
+  type AgentGrantActionType,
   type AgentGrantResultSummary,
   type AgentGrantView,
 } from '@/lib/agent-grant'
@@ -43,6 +45,11 @@ const statusMeta: Record<ItemStatus, { label: string; tone: 'gray' | 'green' | '
   revoked: { label: '已撤销', tone: 'gray' },
 }
 
+const actionMeta: Record<AgentGrantActionType, { label: string; hint: string }> = {
+  readonly: { label: '只读查询', hint: '仅查询作品基础信息，不生成建议、不调用模型' },
+  summary: { label: '本地确定性汇总', hint: '仅按本地库固定顺序聚合段落数与正文字符数，不联网、不写业务表' },
+}
+
 export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onClose: () => void }) {
   const bootstrap = useAgentBootstrap()
   const enabled = bootstrap.data?.features?.[AGENT_GRANT_FEATURE_FLAG] === true
@@ -50,6 +57,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
   const [grant, setGrant] = useState<AgentGrantView | null>(null)
   const [items, setItems] = useState<Record<string, ItemState>>({})
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [actionType, setActionType] = useState<AgentGrantActionType>(AGENT_GRANT_ACTION_READONLY)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [creating, setCreating] = useState(false)
 
@@ -80,7 +88,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
     if (selected.size === 0) return
     setCreating(true)
     try {
-      const view = await createAgentGrant([...selected].map((id) => ({ item_id: id })))
+      const view = await createAgentGrant([...selected].map((id) => ({ item_id: id })), actionType)
       const init: Record<string, ItemState> = {}
       for (const it of view.items) init[it.item_id] = { status: 'pending' }
       setGrant(view)
@@ -133,9 +141,21 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
   const pendingCount = Object.values(items).filter((st) => st.status === 'pending' || st.status === 'running').length
 
   return (
-    <Dialog open onClose={onClose} title="只读授权" desc="为显式勾选的作品申请一次性只读查询授权；每项需单独执行。" width="max-w-2xl">
+    <Dialog open onClose={onClose} title="受限授权" desc="为显式勾选的作品申请一次性受限授权；每项需单独执行。" width="max-w-2xl">
       {!grant ? (
         <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-3 rounded-xl border border-mist-200 px-3.5 py-2.5">
+            <span className="shrink-0 text-[13px] text-mist-500">动作类型</span>
+            <Select
+              value={actionType}
+              onChange={(e) => setActionType(e.target.value as AgentGrantActionType)}
+              aria-label="选择授权动作类型"
+            >
+              <option value="readonly">只读查询</option>
+              <option value="summary">本地确定性汇总</option>
+            </Select>
+            <span className="min-w-0 flex-1 text-[12px] text-mist-500">{actionMeta[actionType].hint}</span>
+          </div>
           {worksQuery.isLoading ? <Spinner className="mx-auto" /> : works.length === 0 ? (
             <Empty icon={<FileText className="size-5" />} title="当前账号没有可授权的作品" />
           ) : (
@@ -196,12 +216,17 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                       </span>
                       <span className="text-[12px] text-mist-500">{meta.label}</span>
                     </div>
+                    {summary?.summary_text && (
+                      <p className="text-[12.5px] leading-relaxed text-mist-600">{summary.summary_text}</p>
+                    )}
                     {summary && (
                       <div className="grid gap-1 text-[12.5px] text-mist-600 sm:grid-cols-2">
                         <span>形态：{summary.format_family || summary.content_format}</span>
                         <span>状态：{summary.status}</span>
                         <span>账号：{summary.account_name}</span>
                         <span>版本：{summary.revision}</span>
+                        {summary.section_count != null && <span>段落数：{summary.section_count}</span>}
+                        {summary.body_chars != null && <span>正文字符数：{summary.body_chars}</span>}
                       </div>
                     )}
                     {state.status === 'failed' && (
@@ -237,12 +262,12 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
       <Dialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title="确认申请只读授权"
-        desc="授权仅用于只读查询 / 汇总，不含写入、草稿入库或外部发布。"
+        title="确认申请授权"
+        desc="授权仅用于只读查询 / 本地确定性汇总，不含写入、草稿入库或外部发布。"
         width="max-w-md"
       >
         <p autoFocus className="text-[13px] leading-relaxed text-mist-600">
-          将为 {selectedWorks.length} 项作品申请只读授权；动作类型：只读查询；有效期 {AGENT_GRANT_TTL_MINUTES} 分钟；凭证一次性使用，不落本机存储。
+          将为 {selectedWorks.length} 项作品申请授权；动作类型：{actionMeta[actionType].label}；有效期 {AGENT_GRANT_TTL_MINUTES} 分钟；凭证一次性使用，不落本机存储。
         </p>
         <ul className="mt-3 flex max-h-40 flex-col gap-1.5 overflow-y-auto">
           {selectedWorks.map((w) => (

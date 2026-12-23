@@ -1,0 +1,92 @@
+[WebServer] 2026/12/23 19:45:36 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/23 19:46:00 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000001 method=GET route=/healthz status=200 duration_ms=1.481 workspace_id=""
+
+Running 1 test using 1 worker
+
+[WebServer] 2026/12/23 19:47:06 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=1.4766 workspace_id=""
+[WebServer] 2026/12/23 19:47:07 INFO 已添加本地模拟模型（仅开发模式） workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:07 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000003 method=POST route=/api/v1/auth/register status=200 duration_ms=211.6522 workspace_id=""
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=31.1214 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000006 method=GET route=/api/v1/auth/status status=200 duration_ms=11.3777 workspace_id=""
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000005 method=GET route=/api/v1/accounts status=200 duration_ms=44.8941 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000007 method=GET route=/api/v1/notifications status=200 duration_ms=27.619 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000009 method=GET route=/api/v1/me/preferences status=200 duration_ms=28.7668 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:08 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000008 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=47.1881 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:09 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000011 method=GET route=/api/v1/agent-roles status=200 duration_ms=11.7654 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:09 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000012 method=POST route=/api/v1/accounts status=200 duration_ms=41.5635 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:09 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000013 method=GET route=/api/v1/accounts status=200 duration_ms=10.6889 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:09 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=9.1838 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:09 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000015 method=GET route=/api/v1/ai/status status=200 duration_ms=32.6522 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:10 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000016 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=35.775 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:10 WARN HTTP 请求 request_id=ASUS/2zTYLpnzXk-000010 method=GET route=/api/v1/notifications/stream status=200 duration_ms=1852.7021 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:10 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000017 method=GET route=/api/v1/auth/status status=200 duration_ms=4.6244 workspace_id=""
+[WebServer] 2026/12/23 19:47:10 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=11.4211 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:10 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000019 method=GET route=/api/v1/accounts status=200 duration_ms=8.6369 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000020 method=GET route=/api/v1/ai/status status=200 duration_ms=13.213 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000021 method=GET route=/api/v1/notifications status=200 duration_ms=18.9548 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000026 method=GET route=/api/v1/me/preferences status=200 duration_ms=7.2011 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000022 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=48.0882 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000024 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=65.8798 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000028 method=GET route=/api/v1/agent-roles status=200 duration_ms=9.651 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000023 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=102.1571 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000025 method=GET route=/api/v1/accounts/{accountId}/health status=200 duration_ms=140.0115 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000029 method=GET route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=14.4007 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000031 method=GET route=/api/v1/accounts/{accountId}/brief status=200 duration_ms=37.2867 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000033 method=GET route=/api/v1/accounts/{accountId}/rhythm status=200 duration_ms=33.1198 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000032 method=GET route=/api/v1/accounts/{accountId}/hot status=200 duration_ms=124.0488 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000030 method=GET route=/api/v1/accounts/{accountId}/next-actions status=200 duration_ms=135.1595 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000034 method=GET route=/api/v1/notifications status=200 duration_ms=17.5512 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=16.1784 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000036 method=POST route=/api/v1/model-providers status=200 duration_ms=24.1276 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=6.8792 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000038 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=32.6141 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=4.7883 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000040 method=PUT route=/api/v1/model-routes status=200 duration_ms=17.254 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:11 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2289 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:12 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000042 method=POST route=/api/v1/agent/conversations status=200 duration_ms=42.3518 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:12 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000027 method=GET route=/api/v1/notifications/stream status=200 duration_ms=736.5562 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:12 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000043 method=GET route=/api/v1/auth/status status=200 duration_ms=5.8183 workspace_id=""
+[WebServer] 2026/12/23 19:47:12 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000044 method=GET route=/api/v1/auth/me status=200 duration_ms=6.3447 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:12 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000045 method=GET route=/api/v1/accounts status=200 duration_ms=6.3032 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:13 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000049 method=GET route=/api/v1/me/preferences status=200 duration_ms=4.9688 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:13 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000046 method=GET route=/api/v1/ai/status status=200 duration_ms=7.3625 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:13 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000047 method=GET route=/api/v1/notifications status=200 duration_ms=8.2373 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:13 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000048 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=9.7499 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000051 method=GET route=/api/v1/agent-roles status=200 duration_ms=10.0919 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000052 method=GET route=/api/v1/agent/conversation-groups status=200 duration_ms=8.3253 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000055 method=GET route=/api/v1/workflows status=200 duration_ms=7.5409 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000054 method=GET route=/api/v1/agent/personal-memories status=200 duration_ms=14.7308 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000057 method=GET route=/api/v1/agent/personal-memories status=200 duration_ms=3.3471 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000053 method=GET route=/api/v1/agent/conversations status=200 duration_ms=36.791 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000056 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=88.1293 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000058 method=GET route=/api/v1/agent/conversations/{conversationId}/delegation-groups status=200 duration_ms=12.0291 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000059 method=GET route=/api/v1/agent/conversations/{conversationId}/delegation-groups status=200 duration_ms=4.4344 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000061 method=PUT route=/api/v1/me/preferences status=200 duration_ms=11.2984 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000063 method=GET route=/api/v1/auth/me status=200 duration_ms=4.382 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000060 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=231.7706 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:14 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000062 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=131.4583 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:15 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000064 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=119.567 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:15 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000065 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=82.6263 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:15 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000067 method=GET route=/api/v1/auth/me status=200 duration_ms=4.041 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:15 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000068 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=31.7259 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 WARN HTTP 请求 request_id=ASUS/2zTYLpnzXk-000066 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=1039.036 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000070 method=GET route=/api/v1/agent/conversations status=200 duration_ms=9.6906 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000071 method=GET route=/api/v1/agent/conversations status=200 duration_ms=6.5332 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000069 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=38.9339 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000072 method=GET route=/api/v1/agent/conversations status=200 duration_ms=7.8281 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:16 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000073 method=GET route=/api/v1/agent/personal-memories status=200 duration_ms=5.5173 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000074 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=615.3396 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000075 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=86.5903 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000076 method=POST route=/api/v1/agent/conversations/{id}/read status=200 duration_ms=23.3896 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000077 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=60.1206 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000078 method=GET route=/api/v1/agent/conversations status=200 duration_ms=14.9047 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000079 method=GET route=/api/v1/agent/conversations/{id}/events status=200 duration_ms=59.9187 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000081 method=GET route=/api/v1/agent/conversations status=200 duration_ms=10.7579 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000083 method=GET route=/api/v1/agent/conversations status=200 duration_ms=12.3527 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000082 method=GET route=/api/v1/agent/conversations status=200 duration_ms=33.2613 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000080 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=41.2615 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 INFO HTTP 请求 request_id=ASUS/2zTYLpnzXk-000084 method=GET route=/api/v1/agent/personal-memories status=200 duration_ms=12.6339 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+[WebServer] 2026/12/23 19:47:17 WARN HTTP 请求 request_id=ASUS/2zTYLpnzXk-000050 method=GET route=/api/v1/notifications/stream status=200 duration_ms=3445.6994 workspace_id=9b7b01bc-4926-4987-8c3c-e3865d7e42d0
+  ok 1 [desktop-renderer] › e2e\agent-p1-ix04-selection.spec.ts:9:1 › DEV-AI-39 IX-04 划选引用追问闭环 (12.2s)
+
+  1 passed (2.0m)

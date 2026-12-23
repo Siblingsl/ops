@@ -1,0 +1,805 @@
+2026/12/23 19:42:03 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 19:42:03 INFO 已添加本地模拟模型（仅开发模式） workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=117.6918 workspace_id=""
+2026/12/23 19:42:03 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:03 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=9.7571 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+=== RUN   TestHC28_AgentToolCatalog
+--- PASS: TestHC28_AgentToolCatalog (0.01s)
+=== RUN   TestHC28_SystemFieldsNotInToolDefs
+--- PASS: TestHC28_SystemFieldsNotInToolDefs (0.00s)
+=== RUN   TestHC28_NoPublishBatchOrBlacklistedPaths
+--- PASS: TestHC28_NoPublishBatchOrBlacklistedPaths (0.00s)
+=== RUN   TestHC28_RouteClassificationComplete
+--- PASS: TestHC28_RouteClassificationComplete (0.00s)
+=== RUN   TestHC31ComputerViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ComputerViewerToolDefinitionsAreReadOnly (0.19s)
+=== RUN   TestAgentGrantSummaryApplyDeterministic
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1363 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2445 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8297 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantSummaryApplyDeterministic (0.06s)
+=== RUN   TestAgentGrantSummaryManifestMismatchReject
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1106 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9291 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7946 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantSummaryManifestMismatchReject (0.03s)
+=== RUN   TestAgentGrantSummaryDoesNotAlterReadonly
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8408 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7999 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2549 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantSummaryDoesNotAlterReadonly (0.05s)
+=== RUN   TestAgentGrantSummaryRejectsNonAllowedActions
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=11.8789 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=7.6198 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantSummaryRejectsNonAllowedActions (0.02s)
+=== RUN   TestAgentGrantSummaryNoBatchOrArrayParams
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=5.4594 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=6.4838 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6118 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantSummaryNoBatchOrArrayParams (0.05s)
+=== RUN   TestAgentGrantFeatureFlagOff
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=5.1183 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3958 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantFeatureFlagOff (0.06s)
+=== RUN   TestAgentGrantCreateRejectsEmptyAllDuplicates
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=4.568 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5145 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantCreateRejectsEmptyAllDuplicates (0.01s)
+=== RUN   TestAgentGrantHappyPathPerItemAudit
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000021 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3346 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9331 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.873 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8254 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantHappyPathPerItemAudit (0.06s)
+=== RUN   TestAgentGrantRevokeRejectsApply
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2642 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=3.415 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9164 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantRevokeRejectsApply (0.03s)
+=== RUN   TestAgentGrantExpiredRejectsApply
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1447 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6229 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6407 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantExpiredRejectsApply (0.02s)
+=== RUN   TestAgentGrantCrossWorkspaceAndCrossUserReject
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1341 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=2.658 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1906 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=2.324 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantCrossWorkspaceAndCrossUserReject (0.03s)
+=== RUN   TestAgentGrantManifestMismatchAndItemNotInList
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=2.694 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6929 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1213 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:03 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0939 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantManifestMismatchAndItemNotInList (0.03s)
+=== RUN   TestAgentGrantTokenReject
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5468 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3304 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9494 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantTokenReject (0.02s)
+=== RUN   TestAgentGrantFailIsolation
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1492 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9237 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000044 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4221 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1658 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantFailIsolation (0.04s)
+=== RUN   TestAgentGrantRoutesForbiddenWordsScan
+--- PASS: TestAgentGrantRoutesForbiddenWordsScan (0.00s)
+=== RUN   TestAgentGrantNoBatchToolInCatalog
+--- PASS: TestAgentGrantNoBatchToolInCatalog (0.00s)
+=== RUN   TestAgentGrantApplyReturnsRealWorkSummary
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3972 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2215 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7429 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantApplyReturnsRealWorkSummary (0.03s)
+=== RUN   TestAgentGrantApplyRejectsMissingOrDeletedWork
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=2.682 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000050 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7126 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5229 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantApplyRejectsMissingOrDeletedWork (0.03s)
+=== RUN   TestAgentGrantApplyRejectsChangedObject
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=3.493 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4163 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5615 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantApplyRejectsChangedObject (0.03s)
+=== RUN   TestAgentGrantCreateRejectsUnknownItem
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4051 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:04 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000056 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6188 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestAgentGrantCreateRejectsUnknownItem (0.01s)
+=== RUN   TestAgentGrantReadonlyNoWriteOrPublishPath
+--- PASS: TestAgentGrantReadonlyNoWriteOrPublishPath (0.00s)
+=== RUN   TestHC31ViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ViewerToolDefinitionsAreReadOnly (3.74s)
+=== RUN   TestHC31OwnerCannotAccessMemberAgentRecords
+2026/12/23 19:42:07 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000057 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8544 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:07 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000058 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.7152 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:07 INFO 已添加本地模拟模型（仅开发模式） workspace_id=60ef9cf9-f224-48d2-88ca-0d6b346e3694
+2026/12/23 19:42:07 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000059 method=POST route=/api/v1/auth/register status=200 duration_ms=65.482 workspace_id=""
+2026/12/23 19:42:07 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000060 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2027 workspace_id=60ef9cf9-f224-48d2-88ca-0d6b346e3694
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000061 method=POST route=/api/v1/workspaces/join status=200 duration_ms=22.0212 workspace_id=60ef9cf9-f224-48d2-88ca-0d6b346e3694
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000062 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0337 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000063 method=POST route=/api/v1/agent/conversations status=200 duration_ms=18.2613 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000064 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=69.0394 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000065 method=GET route=/api/v1/agent/conversations/{id} status=404 duration_ms=3.1675 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000066 method=POST route=/api/v1/agent/conversations/{id}/messages/{messageId}/edit status=404 duration_ms=2.8311 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000067 method=POST route=/api/v1/agent/actions/{id}/reject status=404 duration_ms=3.254 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000068 method=POST route=/api/v1/agent/actions/{id}/execute status=404 duration_ms=3.534 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC31OwnerCannotAccessMemberAgentRecords (0.26s)
+=== RUN   TestHC26_WriteToolsProposeCardsOnly
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000069 method=GET route=/api/v1/model-providers status=200 duration_ms=14.2198 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000070 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=30.5734 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000071 method=POST route=/api/v1/accounts status=200 duration_ms=19.258 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000072 method=POST route=/api/v1/accounts status=200 duration_ms=10.333 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000073 method=POST route=/api/v1/auth/reauth status=200 duration_ms=62.5677 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000074 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=15.5875 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000075 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=19.1273 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000076 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=24.0561 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000077 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.8687 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=35.1259 prefetch_ms=15.1979 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000078 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=76.7931 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000079 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=41.5518 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=28.6407 prefetch_ms=6.4397 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000080 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=148.8957 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=28.5396 prefetch_ms=7.3245 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000081 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=131.5858 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000082 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=98.8367 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:08 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000083 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=28.9706 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000084 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=67.9815 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.9435 prefetch_ms=0.9778 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000085 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.1915 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000086 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.517 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000087 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.2696 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000088 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=34.4044 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000089 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=60.029 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.1983 prefetch_ms=3.3339 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000090 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.7521 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000091 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.4392 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000092 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.5853 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000093 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.8583 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000094 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.7278 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000095 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.0393 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000096 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=22.6135 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000097 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.4602 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000098 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.5123 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:09 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000099 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.0318 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:11 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000100 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2347.5821 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:14 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000101 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2253.2376 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:16 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000102 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1985.7387 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:18 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000103 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2351.8074 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:20 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000104 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1918.2443 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:22 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000105 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2032.0885 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000106 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1825.2268 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000107 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=54.634 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000108 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=49.3916 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000109 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=42.3894 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000110 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=43.1471 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000111 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=43.6472 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000112 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=41.9584 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000113 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=46.8048 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000114 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=36.9926 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000115 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=43.4609 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000116 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=36.9835 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000117 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=36.0283 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000118 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=47.1539 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000119 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=43.9658 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000120 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=46.1271 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000121 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=48.3989 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000122 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=43.7362 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000123 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=42.9216 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000124 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=44.6595 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:24 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000125 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=45.4262 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000126 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=42.6816 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000127 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=46.4591 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000128 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=44.3792 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC26_WriteToolsProposeCardsOnly (17.01s)
+=== RUN   TestHC27_ExecuteGuardsAndRoutes
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000129 method=GET route=/api/v1/model-providers status=200 duration_ms=4.5597 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000130 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=9.2179 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000131 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=12.1724 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=8.3884 prefetch_ms=4.6349 cache_hit=false cache_hits=0 cache_misses=6 cache_size=1 bare=false
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000132 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=30.6087 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000133 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=27.8227 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=32.1598 prefetch_ms=6.7987 cache_hit=false cache_hits=0 cache_misses=7 cache_size=1 bare=false
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000134 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=121.3603 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=12.3639 prefetch_ms=1.8025 cache_hit=false cache_hits=0 cache_misses=8 cache_size=1 bare=false
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000135 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=85.8813 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000136 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=88.518 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000137 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=20.7879 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=12.7824 prefetch_ms=5.3356 cache_hit=false cache_hits=0 cache_misses=9 cache_size=1 bare=false
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000138 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=62.6519 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000139 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=24.7348 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000140 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.4019 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000141 method=GET route=/api/v1/works/{id} status=200 duration_ms=13.0124 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000142 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=25.0787 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000143 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=58.2631 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.6939 prefetch_ms=2.11 cache_hit=false cache_hits=0 cache_misses=10 cache_size=1 bare=false
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000144 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.6288 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000145 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.1282 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000146 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=26.442 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:25 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000147 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.8626 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000148 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.1401 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000149 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=24.9709 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000150 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=26.376 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000151 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.7146 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000152 method=POST route=/api/v1/agent/conversations status=200 duration_ms=15.5948 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000153 method=POST route=/api/v1/agent/actions/{id}/execute status=400 duration_ms=3.8274 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:26 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000154 method=POST route=/api/v1/agent/actions/{id}/execute status=400 duration_ms=2.852 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:27 INFO HTTP 请求 request_id=7523e566-0bba-44ac-bc3a-df3e05941f2b method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=26.0383 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 via=agent
+2026/12/23 19:42:27 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000155 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1604.2757 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:27 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000156 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=11.6048 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:29 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000157 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1700.7563 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:29 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000158 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=8.993 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:29 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000159 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=9.4698 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000160 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1663.4458 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000161 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=8.1192 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC27_ExecuteGuardsAndRoutes (5.94s)
+=== RUN   TestHC29_Provenance
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000162 method=GET route=/api/v1/model-providers status=200 duration_ms=4.435 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000163 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=10.2177 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000164 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=12.0212 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.2607 prefetch_ms=2.1419 cache_hit=false cache_hits=0 cache_misses=11 cache_size=1 bare=false
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000165 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=29.9037 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000166 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=25.5568 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.8637 prefetch_ms=1.5157 cache_hit=false cache_hits=0 cache_misses=12 cache_size=1 bare=false
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000167 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=59.6589 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.5245 prefetch_ms=1.442 cache_hit=false cache_hits=0 cache_misses=13 cache_size=1 bare=false
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000168 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=61.6548 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000169 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=90.7664 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000170 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.0893 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000171 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=43.4126 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.8251 prefetch_ms=1.0932 cache_hit=false cache_hits=0 cache_misses=14 cache_size=1 bare=false
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000172 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=21.1623 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000173 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.4761 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000174 method=GET route=/api/v1/works/{id} status=200 duration_ms=8.8324 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000175 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=31.4156 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000176 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=57.6034 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.2999 prefetch_ms=0.5143 cache_hit=false cache_hits=0 cache_misses=15 cache_size=1 bare=false
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000177 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.1805 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000178 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.87 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000179 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.9029 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000180 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.296 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000181 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.0873 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000182 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.1887 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000183 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=20.716 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000184 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.9364 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:31 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000185 method=POST route=/api/v1/agent/conversations status=200 duration_ms=22.9408 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:33 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000186 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1218.6171 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:33 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000187 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=50.6403 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:34 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000188 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1628.2938 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:34 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000189 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=15.473 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:34 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000190 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=11.3577 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:37 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000191 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2598.6625 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:40 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000192 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=3533.8277 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC29_Provenance (9.88s)
+=== RUN   TestHC30_Secrets
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000193 method=GET route=/api/v1/auth/me status=200 duration_ms=6.6911 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000194 method=GET route=/api/v1/model-providers status=200 duration_ms=5.5609 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000195 method=POST route=/api/v1/auth/reauth status=200 duration_ms=37.6931 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000196 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.8817 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000197 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.2056 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000198 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.6892 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:41 INFO HTTP 请求 request_id=700bc926-931a-409e-b413-ddf6ca483fab method=GET route=/api/v1/accounts status=200 duration_ms=3.6753 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 via=agent
+2026/12/23 19:42:42 INFO HTTP 请求 request_id=83fe8e4d-02d6-4049-b6cf-cd5540e3c97f method=GET route=/api/v1/model-providers status=200 duration_ms=3.0701 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 via=agent
+2026/12/23 19:42:42 WARN HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000199 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1500.6261 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:42 INFO HTTP 请求 request_id=b8ef6bbc-b640-4af6-90ac-599b20b2098e method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=4.9787 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 via=agent agent_action_id=4013e97d-402c-479d-9dce-e16c7a9195ad
+2026/12/23 19:42:42 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000200 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=45.1334 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:42 INFO HTTP 请求 request_id=d08845d0-e947-42c8-9fa3-63c83042858f method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=403 duration_ms=1.7272 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 via=agent
+2026/12/23 19:42:42 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000201 method=POST route=/api/v1/agent/conversations/{id}/messages status=422 duration_ms=5.1211 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC30_Secrets (1.65s)
+=== RUN   TestC3OfficeStructureValidMinimalPackage
+--- PASS: TestC3OfficeStructureValidMinimalPackage (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMissingContentTypes
+--- PASS: TestC3OfficeStructureRejectsMissingContentTypes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMalformedXML
+--- PASS: TestC3OfficeStructureRejectsMalformedXML (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDanglingRelTarget
+--- PASS: TestC3OfficeStructureRejectsDanglingRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDuplicateRelId
+--- PASS: TestC3OfficeStructureRejectsDuplicateRelId (0.00s)
+=== RUN   TestC3OfficeStructureRejectsRelTraversal
+--- PASS: TestC3OfficeStructureRejectsRelTraversal (0.00s)
+=== RUN   TestC3OfficeStructureRejectsUnresolvedPlaceholder
+--- PASS: TestC3OfficeStructureRejectsUnresolvedPlaceholder (0.00s)
+=== RUN   TestC3OfficeStructureExternalRelIsExempt
+--- PASS: TestC3OfficeStructureExternalRelIsExempt (0.00s)
+=== RUN   TestC3OfficeStructureRejectsNonZipBytes
+--- PASS: TestC3OfficeStructureRejectsNonZipBytes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsEmptyRelTarget
+--- PASS: TestC3OfficeStructureRejectsEmptyRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠
+--- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径 (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠 (0.00s)
+=== RUN   TestC3OfficeStructureRealRendererOutputPasses
+--- PASS: TestC3OfficeStructureRealRendererOutputPasses (0.48s)
+=== RUN   TestW22B09ExternalSchemeAllowed
+--- PASS: TestW22B09ExternalSchemeAllowed (0.00s)
+=== RUN   TestW22B09ExternalSchemeRejected
+=== RUN   TestW22B09ExternalSchemeRejected/javascript:alert(1)
+=== RUN   TestW22B09ExternalSchemeRejected/file:///etc/passwd
+=== RUN   TestW22B09ExternalSchemeRejected/data:text/plain,hello
+=== RUN   TestW22B09ExternalSchemeRejected/ftp://example.com/file
+=== RUN   TestW22B09ExternalSchemeRejected/notes.html
+=== RUN   TestW22B09ExternalSchemeRejected///example.com/path
+=== RUN   TestW22B09ExternalSchemeRejected/#00
+=== RUN   TestW22B09ExternalSchemeRejected/https://
+=== RUN   TestW22B09ExternalSchemeRejected/http:///example.com
+=== RUN   TestW22B09ExternalSchemeRejected/mailto:
+=== RUN   TestW22B09ExternalSchemeRejected/mailto:?subject=x
+=== RUN   TestW22B09ExternalSchemeRejected/https://user:pass@example.com
+=== RUN   TestW22B09ExternalSchemeRejected/http:example.com
+--- PASS: TestW22B09ExternalSchemeRejected (0.01s)
+    --- PASS: TestW22B09ExternalSchemeRejected/javascript:alert(1) (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/file:///etc/passwd (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/data:text/plain,hello (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/ftp://example.com/file (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/notes.html (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected///example.com/path (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/#00 (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/https:// (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/http:///example.com (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/mailto: (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/mailto:?subject=x (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/https://user:pass@example.com (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/http:example.com (0.00s)
+=== RUN   TestW22B09ExternalRejectsControlAndSeparatorChars
+--- PASS: TestW22B09ExternalRejectsControlAndSeparatorChars (0.00s)
+=== RUN   TestHC21_CrawlOffMakesNoRequests
+--- PASS: TestHC21_CrawlOffMakesNoRequests (4.82s)
+=== RUN   TestHC23_CrawlRequestIdentity
+--- PASS: TestHC23_CrawlRequestIdentity (0.05s)
+=== RUN   TestHC01_SuggestTopicsDoesNotWritePool
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000202 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.1545 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO context pack assemble task_type=topic_suggest workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.2813 prefetch_ms=1.6102 cache_hit=false cache_hits=0 cache_misses=16 cache_size=1 bare=false
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000203 method=POST route=/api/v1/accounts/{accountId}/topics/suggest status=200 duration_ms=18.8178 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000204 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.4001 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO context pack assemble task_type=topic_hot_suggest workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=1.7407 prefetch_ms=1.0289 cache_hit=false cache_hits=0 cache_misses=17 cache_size=1 bare=false
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000205 method=POST route=/api/v1/accounts/{accountId}/topics/hot-suggest status=200 duration_ms=18.8238 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000206 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.5333 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000207 method=POST route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=10.7625 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000208 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.7132 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC01_SuggestTopicsDoesNotWritePool (0.07s)
+=== RUN   TestHC02_OutlineRequiresViewpoint
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000209 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=12.4074 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000210 method=POST route=/api/v1/works/{id}/outline/generate status=409 duration_ms=2.8707 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC02_OutlineRequiresViewpoint (0.02s)
+=== RUN   TestHC02_ConfirmOutlineRequiresViewpoint
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000211 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=10.9328 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000212 method=PUT route=/api/v1/works/{id}/outline status=409 duration_ms=3.2525 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000213 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.5297 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000214 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=15.5895 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC02_ConfirmOutlineRequiresViewpoint (0.05s)
+=== RUN   TestHC03_DraftRequiresConfirmedOutline
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000215 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=11.0379 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000216 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.9927 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000217 method=POST route=/api/v1/works/{id}/sections status=409 duration_ms=1.5799 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000218 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=10.5113 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000219 method=POST route=/api/v1/sections/{id}/draft status=409 duration_ms=3.9284 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC03_DraftRequiresConfirmedOutline (0.05s)
+=== RUN   TestHC04_PushAndPackRequireConfirmedChecks
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000220 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=9.1453 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000221 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=4.5413 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000222 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.7219 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 WARN 请求 JSON 格式错误 err=EOF
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000223 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=44.1329 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.4845 prefetch_ms=1.1952 cache_hit=false cache_hits=0 cache_misses=18 cache_size=1 bare=false
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000224 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.6227 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000225 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.8094 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000226 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=6.2943 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000227 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=11.9024 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000228 method=POST route=/api/v1/works/{id}/xhs/pack status=409 duration_ms=5.7801 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000229 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.9869 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 WARN 请求 JSON 格式错误 err=EOF
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000230 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=35.1083 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=4.3733 prefetch_ms=1.0595 cache_hit=false cache_hits=0 cache_misses=19 cache_size=1 bare=false
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000231 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.2059 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000232 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.3897 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:48 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000233 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=7.1988 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC04_PushAndPackRequireConfirmedChecks (0.29s)
+=== RUN   TestHC05_PushIsSingleWorkOnly
+--- PASS: TestHC05_PushIsSingleWorkOnly (0.00s)
+=== RUN   TestHC06_NoPublishOrMassSendAPIs
+--- PASS: TestHC06_NoPublishOrMassSendAPIs (0.86s)
+=== RUN   TestHC07_OnlyHumanMarksPublished
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000234 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=10.3183 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000235 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=12.3343 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=10.9636 prefetch_ms=5.8258 cache_hit=false cache_hits=0 cache_misses=20 cache_size=1 bare=false
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000236 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=34.9601 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000237 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=15.5692 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=12.0666 prefetch_ms=3.7185 cache_hit=false cache_hits=0 cache_misses=21 cache_size=1 bare=false
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000238 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=63.5286 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.6794 prefetch_ms=2.5802 cache_hit=false cache_hits=0 cache_misses=22 cache_size=1 bare=false
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000239 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=71.5378 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000240 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=102.5752 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000241 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=25.4134 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000242 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=54.7185 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.813 prefetch_ms=0.5355 cache_hit=false cache_hits=0 cache_misses=23 cache_size=1 bare=false
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000243 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.4488 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000244 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.6302 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000245 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.3472 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000246 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=26.741 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000247 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=44.2604 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.4607 prefetch_ms=0.9373 cache_hit=false cache_hits=0 cache_misses=24 cache_size=1 bare=false
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000248 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.666 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:49 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000249 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.4538 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000250 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.0525 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000251 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.2926 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000252 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.4599 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000253 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.0167 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000254 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=24.4345 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000255 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.9438 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000256 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=52.7613 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000257 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.6877 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000258 method=POST route=/api/v1/works/{id}/published status=200 duration_ms=28.8892 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC07_OnlyHumanMarksPublished (1.55s)
+=== RUN   TestHC08_ReviewDoesNotWriteTopics
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000259 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=10.4522 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000260 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.6607 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.2641 prefetch_ms=2.0536 cache_hit=false cache_hits=0 cache_misses=25 cache_size=1 bare=false
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000261 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=27.8381 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000262 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=14.7411 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:50 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.2849 prefetch_ms=1.7034 cache_hit=false cache_hits=0 cache_misses=26 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000263 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=54.7405 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.1961 prefetch_ms=1.1954 cache_hit=false cache_hits=0 cache_misses=27 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000264 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=56.181 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000265 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=86.3267 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000266 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=15.9106 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000267 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=32.4486 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.942 prefetch_ms=0.6324 cache_hit=false cache_hits=0 cache_misses=28 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000268 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.7533 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000269 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.4097 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000270 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.1631 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000271 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=18.4915 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000272 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=30.9088 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.6205 prefetch_ms=0.5138 cache_hit=false cache_hits=0 cache_misses=29 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000273 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.9568 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000274 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.9782 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000275 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.4016 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000276 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.3501 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000277 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.1583 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000278 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=12.8834 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000279 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=18.114 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000280 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.492 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000281 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=27.1041 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000282 method=POST route=/api/v1/works/{id}/metrics status=200 duration_ms=14.9181 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000283 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.0635 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=review_analysis workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=1.9436 prefetch_ms=1.3917 cache_hit=false cache_hits=0 cache_misses=30 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000284 method=POST route=/api/v1/accounts/{accountId}/reviews status=200 duration_ms=19.2608 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000285 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.9458 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000286 method=POST route=/api/v1/review-reports/{id}/suggestions/{index}/adopt status=200 duration_ms=15.7139 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000287 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.1728 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000288 method=POST route=/api/v1/review-reports/{id}/suggestions/{index}/adopt status=409 duration_ms=2.1912 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC08_ReviewDoesNotWriteTopics (0.70s)
+=== RUN   TestHC09_DeriveRejectsSamePlatform
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000289 method=POST route=/api/v1/accounts status=200 duration_ms=8.5233 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000290 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=12.2506 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000291 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.1129 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.8806 prefetch_ms=5.8412 cache_hit=false cache_hits=0 cache_misses=31 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000292 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=35.5172 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000293 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=19.4026 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.0517 prefetch_ms=1.993 cache_hit=false cache_hits=0 cache_misses=32 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000294 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=58.1023 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.6108 prefetch_ms=3.553 cache_hit=false cache_hits=0 cache_misses=33 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000295 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=61.1488 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000296 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=82.4998 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000297 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.2034 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000298 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=30.7655 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:51 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.7228 prefetch_ms=0.8769 cache_hit=false cache_hits=0 cache_misses=34 cache_size=1 bare=false
+2026/12/23 19:42:51 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000299 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.4037 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000300 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.6759 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000301 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.3001 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000302 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=18.8441 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000303 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.5052 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.4028 prefetch_ms=1.0723 cache_hit=false cache_hits=0 cache_misses=35 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000304 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.4246 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000305 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.0943 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000306 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.6037 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000307 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.5329 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000308 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.7388 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000309 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.2252 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000310 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=17.2492 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000311 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.7702 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000312 method=POST route=/api/v1/works/{id}/derive status=422 duration_ms=4.4562 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000313 method=POST route=/api/v1/accounts/{accountId}/disable status=200 duration_ms=12.0422 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC09_DeriveRejectsSamePlatform (0.66s)
+=== RUN   TestHC10_DailyPushLimitNeedsConfirmation
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000314 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.3063 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000315 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=9.4036 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000316 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=8.8278 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000317 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=12.6469 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.0134 prefetch_ms=3.1371 cache_hit=false cache_hits=0 cache_misses=36 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000318 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=27.4612 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000319 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=17.7369 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.7986 prefetch_ms=3.1904 cache_hit=false cache_hits=0 cache_misses=37 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000320 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=56.0482 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.7463 prefetch_ms=1.9092 cache_hit=false cache_hits=0 cache_misses=38 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000321 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=53.987 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000322 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=86.6794 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000323 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=17.0236 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000324 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=41.1834 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.5297 prefetch_ms=0.528 cache_hit=false cache_hits=0 cache_misses=39 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000325 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.426 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000326 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.9289 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000327 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.2682 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000328 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=14.5871 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000329 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=29.3292 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.5866 prefetch_ms=0.734 cache_hit=false cache_hits=0 cache_misses=40 cache_size=1 bare=false
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000330 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=4.8655 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000331 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.0357 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000332 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=12.0787 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000333 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.5333 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000334 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.2534 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000335 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=12.325 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000336 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=16.6667 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000337 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.3981 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000338 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=10.3956 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000339 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=22.5507 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:52 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000340 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=6.2557 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC10_DailyPushLimitNeedsConfirmation (0.67s)
+=== RUN   TestHC11_CrossWorkspaceAccountIs404
+2026/12/23 19:42:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=84638d56-8b67-4de0-b1f0-cae140b0c043
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000341 method=POST route=/api/v1/auth/register status=200 duration_ms=64.3217 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000342 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4834 workspace_id=84638d56-8b67-4de0-b1f0-cae140b0c043
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000343 method=GET route=/api/v1/accounts/{accountId} status=404 duration_ms=1.8699 workspace_id=84638d56-8b67-4de0-b1f0-cae140b0c043
+--- PASS: TestHC11_CrossWorkspaceAccountIs404 (0.07s)
+=== RUN   TestHC12_EditorCannotCreateModelProvider
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000344 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=4.4378 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=e65aef4c-5948-42a9-9809-2c00fdf1b008
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000345 method=POST route=/api/v1/auth/register status=200 duration_ms=62.5739 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000346 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3552 workspace_id=e65aef4c-5948-42a9-9809-2c00fdf1b008
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000347 method=POST route=/api/v1/workspaces/join status=200 duration_ms=19.0184 workspace_id=e65aef4c-5948-42a9-9809-2c00fdf1b008
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000348 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6094 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000349 method=POST route=/api/v1/auth/reauth status=200 duration_ms=27.0506 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000350 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2539 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000351 method=POST route=/api/v1/model-providers status=403 duration_ms=1.2187 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC12_EditorCannotCreateModelProvider (0.13s)
+=== RUN   TestHC13_ViewerCannotCreateWork
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000352 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=5.3046 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO invite email (dev, SMTP unset) to=viewer@example.com code=7KZZ33N5 workspace="owner 的工作区"
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000353 method=POST route=/api/v1/workspaces/current/invites/{id}/send-email status=200 duration_ms=8.8213 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=9bf61261-45ac-4364-a24a-e3aa7e7bbd80
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000354 method=POST route=/api/v1/auth/register status=200 duration_ms=50.3421 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000355 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5597 workspace_id=9bf61261-45ac-4364-a24a-e3aa7e7bbd80
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000356 method=POST route=/api/v1/workspaces/join status=200 duration_ms=12.9107 workspace_id=9bf61261-45ac-4364-a24a-e3aa7e7bbd80
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000357 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0592 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000358 method=POST route=/api/v1/accounts/{accountId}/works status=403 duration_ms=1.3546 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC13_ViewerCannotCreateWork (0.09s)
+=== RUN   TestHC14_TransferOwner
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000359 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4862 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000360 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=5.2202 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b2a41b9a-5bc8-4b92-bd4d-77993de64a2d
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000361 method=POST route=/api/v1/auth/register status=200 duration_ms=52.9848 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000362 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2961 workspace_id=b2a41b9a-5bc8-4b92-bd4d-77993de64a2d
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000363 method=POST route=/api/v1/workspaces/join status=200 duration_ms=13.6521 workspace_id=b2a41b9a-5bc8-4b92-bd4d-77993de64a2d
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000364 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2179 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000365 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=7.6285 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000366 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6169 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000367 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7368 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000368 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=1.0749 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000369 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=6.442 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC14_TransferOwner (0.10s)
+=== RUN   TestHC15_SystemAdmin
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000370 method=POST route=/api/v1/auth/login status=200 duration_ms=33.9255 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000371 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0491 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO 已添加本地模拟模型（仅开发模式） workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000372 method=POST route=/api/v1/auth/register status=200 duration_ms=53.6172 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000373 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1023 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000374 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5713 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000375 method=GET route=/api/v1/admin/users status=403 duration_ms=2.1775 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000376 method=GET route=/api/v1/admin/users status=200 duration_ms=2.5372 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000377 method=POST route=/api/v1/admin/users/{id}/revoke-sessions status=200 duration_ms=4.7322 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000378 method=PATCH route=/api/v1/admin/users/{id} status=200 duration_ms=8.0538 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000379 method=POST route=/api/v1/auth/login status=403 duration_ms=0.5325 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000380 method=PATCH route=/api/v1/admin/users/{id} status=200 duration_ms=6.4132 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000381 method=GET route=/api/v1/admin/workspaces status=200 duration_ms=3.4381 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000382 method=POST route=/api/v1/admin/workspaces/{id}/enter status=200 duration_ms=5.0378 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000383 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4411 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000384 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=4.6888 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000385 method=POST route=/api/v1/admin/workspaces/exit status=200 duration_ms=6.5914 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000386 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=17.5367 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000387 method=POST route=/api/v1/auth/register status=403 duration_ms=1.7454 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000388 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=16.3581 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000389 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=20.069 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000390 method=POST route=/api/v1/auth/login status=200 duration_ms=30.2305 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000391 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5691 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000392 method=GET route=/api/v1/accounts status=503 duration_ms=1.6451 workspace_id=42240cb4-5263-4b15-8fdf-72ebb7b3eaed
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000393 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=17.7087 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000394 method=POST route=/api/v1/auth/login status=200 duration_ms=31.218 workspace_id=""
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000395 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1335 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC15_SystemAdmin (0.30s)
+=== RUN   TestHC16_PlannedDateNeverPublishes
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000396 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=8.2431 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000397 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=10.718 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.9171 prefetch_ms=2.1865 cache_hit=false cache_hits=0 cache_misses=41 cache_size=1 bare=false
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000398 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=22.9613 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000399 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=13.6895 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.7138 prefetch_ms=2.9913 cache_hit=false cache_hits=0 cache_misses=42 cache_size=1 bare=false
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000400 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=51.4258 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=6.6011 prefetch_ms=1.9013 cache_hit=false cache_hits=0 cache_misses=43 cache_size=1 bare=false
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000401 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=51.7965 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000402 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=104.2363 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000403 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=16.1363 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000404 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=31.2306 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:53 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.6862 prefetch_ms=0.5262 cache_hit=false cache_hits=0 cache_misses=44 cache_size=1 bare=false
+2026/12/23 19:42:53 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000405 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.1358 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000406 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.5936 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000407 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.3047 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000408 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=12.4833 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000409 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=28.3222 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.1856 prefetch_ms=0.5292 cache_hit=false cache_hits=0 cache_misses=45 cache_size=1 bare=false
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000410 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.3154 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000411 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.6405 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000412 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=12.2167 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000413 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.0616 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000414 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=12.7249 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000415 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.295 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000416 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=29.457 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000417 method=GET route=/api/v1/works/{id} status=200 duration_ms=7.7763 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000418 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.029 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO context pack assemble task_type=daily_brief workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=0 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=46 cache_size=1 bare=false
+2026/12/23 19:42:54 INFO context pack assemble task_type=daily_brief workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=0 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=47 cache_size=1 bare=false
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000419 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.6608 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC16_PlannedDateNeverPublishes (1.20s)
+=== RUN   TestHC17_CopilotNeverWritesBody
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000420 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=9.051 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000421 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.5066 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.685 prefetch_ms=1.8318 cache_hit=false cache_hits=0 cache_misses=48 cache_size=1 bare=false
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000422 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=23.4951 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000423 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=16.7074 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=8.7181 prefetch_ms=2.0429 cache_hit=false cache_hits=0 cache_misses=49 cache_size=1 bare=false
+2026/12/23 19:42:54 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000424 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=56.5606 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:54 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=7.7011 prefetch_ms=3.3947 cache_hit=false cache_hits=0 cache_misses=50 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000425 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=59.2795 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000426 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.2729 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=copilot_chat workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.7854 prefetch_ms=0.7345 cache_hit=false cache_hits=0 cache_misses=51 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000427 method=POST route=/api/v1/works/{id}/copilot status=200 duration_ms=31.2073 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000428 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7524 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC17_CopilotNeverWritesBody (0.22s)
+=== RUN   TestHC18_FixSuggestIsPerItem
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000429 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=8.9904 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000430 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.5082 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=5.5684 prefetch_ms=2.6477 cache_hit=false cache_hits=0 cache_misses=52 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000431 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=28.2498 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000432 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=14.8766 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=12.2551 prefetch_ms=6.7589 cache_hit=false cache_hits=0 cache_misses=53 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000433 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=69.4774 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=11.576 prefetch_ms=4.1271 cache_hit=false cache_hits=0 cache_misses=54 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000434 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=69.1784 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000435 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.7276 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000436 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=24.4093 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000437 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=65.5555 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.4838 prefetch_ms=0.6908 cache_hit=false cache_hits=0 cache_misses=55 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000438 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.5753 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000439 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.9447 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=fix_suggest workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.7286 prefetch_ms=0.8562 cache_hit=false cache_hits=0 cache_misses=56 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000440 method=POST route=/api/v1/check-items/{id}/fix-suggest status=200 duration_ms=16.6373 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000441 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.682 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000442 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=6.8489 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000443 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.5132 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000444 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=18.3324 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000445 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=6.4422 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC18_FixSuggestIsPerItem (0.44s)
+=== RUN   TestHC19_ReviewGateBeforePushAndPack
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000446 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=11.5267 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000447 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.0394 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=8.8963 prefetch_ms=5.7165 cache_hit=false cache_hits=0 cache_misses=57 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000448 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=29.761 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000449 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=19.2792 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.4156 prefetch_ms=3.2782 cache_hit=false cache_hits=0 cache_misses=58 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000450 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=65.4296 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=9.2596 prefetch_ms=2.9955 cache_hit=false cache_hits=0 cache_misses=59 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000451 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=69.74 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000452 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=87.463 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000453 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.8146 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000454 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=38.9991 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.3505 prefetch_ms=1.0112 cache_hit=false cache_hits=0 cache_misses=60 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000455 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.0174 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000456 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.0515 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000457 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.4508 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000458 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=15.6533 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000459 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=29.1729 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:55 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.9372 prefetch_ms=0.5327 cache_hit=false cache_hits=0 cache_misses=61 cache_size=1 bare=false
+2026/12/23 19:42:55 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000460 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.2523 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000461 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.1902 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000462 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.6433 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000463 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.3427 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000464 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.3099 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000465 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=11.7574 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000466 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=15.9338 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000467 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.4172 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000468 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=9.6344 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000469 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7613 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000470 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=5.9637 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000471 method=POST route=/api/v1/works/{id}/review/approve status=200 duration_ms=16.4582 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000472 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=9.3402 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000473 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=10.191 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=outline workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=4.7191 prefetch_ms=1.6617 cache_hit=false cache_hits=0 cache_misses=62 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000474 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=25.0304 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000475 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=13.035 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=5.5323 prefetch_ms=1.678 cache_hit=false cache_hits=0 cache_misses=63 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000476 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=46.6292 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=7.2376 prefetch_ms=1.5597 cache_hit=false cache_hits=0 cache_misses=64 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000477 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=53.6186 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000478 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=89.9379 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000479 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=13.1604 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000480 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=28.2619 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=2.1381 prefetch_ms=0.5517 cache_hit=false cache_hits=0 cache_misses=65 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000481 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.5592 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000482 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.2218 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000483 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.7827 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000484 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=14.1103 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000485 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=24.5614 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=fact_flag workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=92d2360c-03ee-40ca-beff-cf7e139b4567 duration_ms=3.9152 prefetch_ms=0.506 cache_hit=false cache_hits=0 cache_misses=66 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000486 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.8904 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000487 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.9322 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000488 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.1498 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000489 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.2573 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000490 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.6589 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000491 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=13.0323 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000492 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=18.7578 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000493 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.3856 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000494 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=9.0329 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000495 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.8503 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000496 method=POST route=/api/v1/works/{id}/xhs/pack status=409 duration_ms=5.1924 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000497 method=POST route=/api/v1/works/{id}/review/approve status=200 duration_ms=14.6887 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000498 method=POST route=/api/v1/works/{id}/xhs/pack status=200 duration_ms=13.9326 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC19_ReviewGateBeforePushAndPack (1.31s)
+=== RUN   TestHC20_SuggestedMemoryNotInContext
+2026/12/23 19:42:56 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.7309 prefetch_ms=2.2852 cache_hit=false cache_hits=0 cache_misses=67 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO context pack assemble task_type=title workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=3.8785 prefetch_ms=2.6049 cache_hit=false cache_hits=0 cache_misses=68 cache_size=2 bare=false
+2026/12/23 19:42:56 INFO context pack assemble task_type=topic_suggest workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.6172 prefetch_ms=1.0606 cache_hit=false cache_hits=0 cache_misses=69 cache_size=3 bare=false
+2026/12/23 19:42:56 INFO context pack assemble task_type=copilot_chat workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=2.2088 prefetch_ms=1.1063 cache_hit=false cache_hits=0 cache_misses=70 cache_size=4 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000499 method=GET route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=3.4059 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000500 method=PATCH route=/api/v1/memories/{id} status=200 duration_ms=6.9468 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=section_draft workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=0d22ca2a-6fc4-4927-9eaa-f117171d44b6 duration_ms=4.4828 prefetch_ms=2.6749 cache_hit=false cache_hits=0 cache_misses=71 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000501 method=PATCH route=/api/v1/memories/{id} status=200 duration_ms=5.48 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC20_SuggestedMemoryNotInContext (0.04s)
+=== RUN   TestHC22V4SingleObjectActions
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000502 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=400 duration_ms=1.9174 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000503 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=400 duration_ms=1.413 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000504 method=POST route=/api/v1/hot-matches/{id}/convert status=400 duration_ms=1.0395 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000505 method=POST route=/api/v1/plan-slots/{id}/adopt status=400 duration_ms=1.0618 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+--- PASS: TestHC22V4SingleObjectActions (0.01s)
+=== RUN   TestHC25V4NoWechatWrites
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000506 method=POST route=/api/v1/accounts status=200 duration_ms=8.6705 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=account_positioning workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=17496cdb-623f-4777-8a1b-69edb68f3a90 duration_ms=1.9889 prefetch_ms=1.3481 cache_hit=false cache_hits=0 cache_misses=72 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000507 method=POST route=/api/v1/accounts/{accountId}/strategy/options status=200 duration_ms=17.8162 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000508 method=POST route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=41.5282 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO context pack assemble task_type=daily_recommend workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=17496cdb-623f-4777-8a1b-69edb68f3a90 duration_ms=1.4044 prefetch_ms=0.8347 cache_hit=false cache_hits=0 cache_misses=73 cache_size=1 bare=false
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000509 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=41.5203 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000510 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=12.0327 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000511 method=POST route=/api/v1/topics/{id}/verify status=200 duration_ms=9.0053 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000512 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=3.8626 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:56 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000513 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=4.1727 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000514 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=16.9988 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000515 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=409 duration_ms=3.862 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO context pack assemble task_type=daily_recommend workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=17496cdb-623f-4777-8a1b-69edb68f3a90 duration_ms=2.2223 prefetch_ms=0.5805 cache_hit=false cache_hits=0 cache_misses=74 cache_size=1 bare=false
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000516 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=38.1597 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000517 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=8.6143 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO context pack assemble task_type=daily_recommend workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=17496cdb-623f-4777-8a1b-69edb68f3a90 duration_ms=2.0464 prefetch_ms=1.1409 cache_hit=false cache_hits=0 cache_misses=75 cache_size=1 bare=false
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000518 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=37.1964 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO context pack assemble task_type=daily_recommend workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9 account_id=17496cdb-623f-4777-8a1b-69edb68f3a90 duration_ms=1.9527 prefetch_ms=0.937 cache_hit=false cache_hits=0 cache_misses=76 cache_size=1 bare=false
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000519 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=41.8702 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000520 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=409 duration_ms=4.8764 workspace_id=dc18e3bc-a9e6-4035-a28f-889b922d74d9
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000521 method=POST route=/api/v1/auth/login status=200 duration_ms=37.0043 workspace_id=""
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000522 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3373 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000523 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=1.0323 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000524 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=0.5048 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000525 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=1.5112 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+--- PASS: TestHC25V4NoWechatWrites (0.36s)
+=== RUN   TestHC24SensitiveAndReferenceIsolation
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000526 method=POST route=/api/v1/auth/login status=200 duration_ms=30.7909 workspace_id=""
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000527 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1927 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000528 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.2708 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000529 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=0.5383 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000530 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.1817 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000531 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.0539 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000532 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.5908 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+2026/12/23 19:42:57 INFO HTTP 请求 request_id=ASUS/Vh7iAzbFiX-000533 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.149 workspace_id=7df002ad-c854-4c72-be34-1c0658387b84
+--- PASS: TestHC24SensitiveAndReferenceIsolation (0.11s)
+PASS
+ok  	ops/internal/app	58.886s

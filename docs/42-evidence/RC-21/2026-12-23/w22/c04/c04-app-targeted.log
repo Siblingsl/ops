@@ -1,0 +1,491 @@
+2026/12/23 19:26:39 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 19:26:39 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=84.2286 workspace_id=""
+2026/12/23 19:26:39 INFO 已添加本地模拟模型（仅开发模式） workspace_id=dcca7303-f2b7-43ec-9f61-72940b95c744
+2026/12/23 19:26:39 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.1215 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestA102A103DataPreferences
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000003 method=POST route=/api/v1/accounts status=200 duration_ms=17.5756 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000004 method=POST route=/api/v1/accounts status=200 duration_ms=10.35 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000005 method=POST route=/api/v1/auth/reauth status=200 duration_ms=34.4306 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000006 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.9935 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000007 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.1214 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:39 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000008 method=POST route=/api/v1/accounts status=200 duration_ms=10.0174 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:41 INFO context pack assemble task_type=review_attribution workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5 account_id=0e573fdb-e7fe-4830-a9ce-369231e4f058 duration_ms=1026.3238 prefetch_ms=1021.127 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 19:26:41 WARN HTTP 请求 request_id=ASUS/SljJoUfcLP-000009 method=POST route=/api/v1/accounts/{accountId}/reviews/attribution status=200 duration_ms=1067.5518 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO context pack assemble task_type=title workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5 account_id=0e573fdb-e7fe-4830-a9ce-369231e4f058 duration_ms=1028.556 prefetch_ms=1022.7222 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 19:26:42 INFO context pack assemble task_type=section_edit workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5 account_id=0e573fdb-e7fe-4830-a9ce-369231e4f058 duration_ms=10.6858 prefetch_ms=4.095 cache_hit=false cache_hits=0 cache_misses=3 cache_size=2 bare=false
+2026/12/23 19:26:42 INFO context pack assemble task_type=memory_distill workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5 account_id=0e573fdb-e7fe-4830-a9ce-369231e4f058 duration_ms=6.32 prefetch_ms=0.529 cache_hit=false cache_hits=0 cache_misses=4 cache_size=3 bare=false
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000010 method=GET route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=13.6902 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestA102A103DataPreferences (2.52s)
+=== RUN   TestAccountFormatCreateDefaults
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000011 method=POST route=/api/v1/accounts status=200 duration_ms=15.3648 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000012 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=4.141 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000013 method=POST route=/api/v1/accounts status=200 duration_ms=10.1306 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000014 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=3.5468 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000015 method=POST route=/api/v1/accounts status=200 duration_ms=10.7652 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000016 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=3.4411 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000017 method=POST route=/api/v1/accounts status=200 duration_ms=9.4441 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000018 method=POST route=/api/v1/accounts status=200 duration_ms=9.1632 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000019 method=POST route=/api/v1/accounts status=200 duration_ms=5.9367 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestAccountFormatCreateDefaults (0.08s)
+=== RUN   TestAccountFormatValidation
+=== RUN   TestAccountFormatValidation/platform_missing
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000020 method=POST route=/api/v1/accounts status=422 duration_ms=1.5222 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/platform_unknown
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000021 method=POST route=/api/v1/accounts status=422 duration_ms=1.4387 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/platform_planned
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000022 method=POST route=/api/v1/accounts status=422 duration_ms=2.4273 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/platform_non-string
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000023 method=POST route=/api/v1/accounts status=422 duration_ms=2.1139 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/name_empty
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000024 method=POST route=/api/v1/accounts status=422 duration_ms=1.5744 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/name_too_long
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000025 method=POST route=/api/v1/accounts status=422 duration_ms=2.1093 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/preferred_over_limit
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000026 method=POST route=/api/v1/accounts status=422 duration_ms=1.5777 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/preferred_unsupported
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000027 method=POST route=/api/v1/accounts status=422 duration_ms=1.8605 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/preferred_unknown
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000028 method=POST route=/api/v1/accounts status=422 duration_ms=2.8294 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/preferred_non-array
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000029 method=POST route=/api/v1/accounts status=422 duration_ms=1.6006 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/preferred_non-string_element
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000030 method=POST route=/api/v1/accounts status=422 duration_ms=2.9614 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/content_format_unsupported
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000031 method=POST route=/api/v1/accounts status=422 duration_ms=1.5825 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/content_format_unknown
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000032 method=POST route=/api/v1/accounts status=422 duration_ms=2.7741 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+=== RUN   TestAccountFormatValidation/content_format_non-string
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000033 method=POST route=/api/v1/accounts status=422 duration_ms=2.1398 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000034 method=POST route=/api/v1/accounts status=422 duration_ms=0.5282 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestAccountFormatValidation (0.04s)
+    --- PASS: TestAccountFormatValidation/platform_missing (0.00s)
+    --- PASS: TestAccountFormatValidation/platform_unknown (0.00s)
+    --- PASS: TestAccountFormatValidation/platform_planned (0.00s)
+    --- PASS: TestAccountFormatValidation/platform_non-string (0.00s)
+    --- PASS: TestAccountFormatValidation/name_empty (0.00s)
+    --- PASS: TestAccountFormatValidation/name_too_long (0.00s)
+    --- PASS: TestAccountFormatValidation/preferred_over_limit (0.00s)
+    --- PASS: TestAccountFormatValidation/preferred_unsupported (0.00s)
+    --- PASS: TestAccountFormatValidation/preferred_unknown (0.00s)
+    --- PASS: TestAccountFormatValidation/preferred_non-array (0.00s)
+    --- PASS: TestAccountFormatValidation/preferred_non-string_element (0.00s)
+    --- PASS: TestAccountFormatValidation/content_format_unsupported (0.00s)
+    --- PASS: TestAccountFormatValidation/content_format_unknown (0.00s)
+    --- PASS: TestAccountFormatValidation/content_format_non-string (0.00s)
+=== RUN   TestAccountFormatPatch
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000035 method=POST route=/api/v1/accounts status=200 duration_ms=10.8016 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000036 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.5894 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000037 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.8842 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000038 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.5527 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000039 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.3105 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000040 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=9.8267 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000041 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=2.7362 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000042 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.8154 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000043 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=8.5084 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000044 method=GET route=/api/v1/accounts/{accountId}/profile status=200 duration_ms=4.8035 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000045 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=3.6191 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000046 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.7374 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000047 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=3.4041 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000048 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.6539 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000049 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=3.646 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000050 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.1471 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000051 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=3.4467 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestAccountFormatPatch (0.11s)
+=== RUN   TestAccountFormatAllowNull
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000052 method=POST route=/api/v1/accounts status=200 duration_ms=8.4965 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000053 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=8.6249 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000054 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=2.5694 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000055 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=6.634 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000056 method=GET route=/api/v1/accounts/{accountId} status=200 duration_ms=1.3915 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000057 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=6.6389 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000058 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.7583 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000059 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.5098 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000060 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.6179 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000061 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=7.897 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000062 method=GET route=/api/v1/accounts status=200 duration_ms=3.6178 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestAccountFormatAllowNull (0.07s)
+=== RUN   TestProfileWritePermission
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000063 method=POST route=/api/v1/accounts status=200 duration_ms=8.9259 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO 已添加本地模拟模型（仅开发模式） workspace_id=af1bc6f8-efe7-4c32-b5c0-0ac0f0743ea9
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000064 method=POST route=/api/v1/auth/register status=200 duration_ms=94.994 workspace_id=""
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=7.5701 workspace_id=af1bc6f8-efe7-4c32-b5c0-0ac0f0743ea9
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000066 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.5596 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000067 method=POST route=/api/v1/workspaces/join status=200 duration_ms=27.54 workspace_id=af1bc6f8-efe7-4c32-b5c0-0ac0f0743ea9
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000068 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6422 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000069 method=GET route=/api/v1/accounts/{accountId}/profile status=200 duration_ms=3.1207 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000070 method=PUT route=/api/v1/accounts/{accountId}/profile status=403 duration_ms=2.2177 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000071 method=GET route=/api/v1/accounts/{accountId}/profile status=200 duration_ms=3.303 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO 已添加本地模拟模型（仅开发模式） workspace_id=054d3c41-77fb-4e1c-9296-72160e5d93b4
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000072 method=POST route=/api/v1/auth/register status=200 duration_ms=80.2916 workspace_id=""
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000073 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5825 workspace_id=054d3c41-77fb-4e1c-9296-72160e5d93b4
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000074 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=6.2587 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000075 method=POST route=/api/v1/workspaces/join status=200 duration_ms=19.455 workspace_id=054d3c41-77fb-4e1c-9296-72160e5d93b4
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000076 method=GET route=/api/v1/auth/me status=200 duration_ms=6.3266 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000077 method=PUT route=/api/v1/accounts/{accountId}/profile status=200 duration_ms=11.3587 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000078 method=GET route=/api/v1/accounts/{accountId}/profile status=200 duration_ms=2.6572 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:42 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000079 method=PUT route=/api/v1/accounts/{accountId}/profile status=403 duration_ms=4.4845 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestProfileWritePermission (0.30s)
+=== RUN   TestW16Scenario1ServerRevokedMidFlight
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000080 method=POST route=/api/v1/auth/login status=200 duration_ms=40.0249 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000081 method=GET route=/api/v1/auth/me status=200 duration_ms=5.768 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000082 method=GET route=/api/v1/model-providers status=200 duration_ms=9.8745 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000083 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=24.9057 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000084 method=POST route=/api/v1/agent/conversations status=200 duration_ms=28.1013 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000085 method=POST route=/api/v1/auth/login status=200 duration_ms=38.5089 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000086 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4899 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000087 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=14.6413 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000088 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=15.2962 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000089 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3098 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000090 method=GET route=/api/v1/auth/me status=200 duration_ms=4.5572 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000091 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=22.7236 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000092 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=12.381 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000093 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=13.6215 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000094 method=DELETE route=/api/v1/agent/browser/grants/{id} status=200 duration_ms=5.3547 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000095 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=5.7199 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000096 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=5.0454 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16Scenario1ServerRevokedMidFlight (0.34s)
+=== RUN   TestW16Scenario2GrantExpiryMidFlight
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000097 method=POST route=/api/v1/auth/login status=200 duration_ms=34.2077 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000098 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5547 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000099 method=GET route=/api/v1/model-providers status=200 duration_ms=4.5127 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000100 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.0243 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000101 method=POST route=/api/v1/auth/login status=200 duration_ms=35.0795 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000102 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4396 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000103 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=8.7827 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000104 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=7.5095 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=3.685 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000106 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9369 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000107 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=9.959 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000108 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=8.4317 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000109 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=12.6028 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000110 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=5.5008 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000111 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=5.3347 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16Scenario2GrantExpiryMidFlight (0.21s)
+=== RUN   TestW16Scenario3PacketLossUnknownOutcomeNoReplay
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000112 method=POST route=/api/v1/auth/login status=200 duration_ms=45.0186 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000113 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8551 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000114 method=GET route=/api/v1/model-providers status=200 duration_ms=3.7583 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000115 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.4411 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000116 method=POST route=/api/v1/auth/login status=200 duration_ms=34.3068 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000117 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7332 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000118 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=7.5043 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000119 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=8.0537 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000120 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7436 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000121 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3133 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000122 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=11.3268 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000123 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=8.5165 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000124 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=9.5069 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO 浏览器命令超时转 unknown_outcome count=1
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000125 method=GET route=/api/v1/agent/browser/commands status=200 duration_ms=4.4811 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000126 method=GET route=/api/v1/agent/browser/commands status=200 duration_ms=2.3432 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000127 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=5.7758 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16Scenario3PacketLossUnknownOutcomeNoReplay (0.22s)
+=== RUN   TestW16Scenario4RevokedGrantCascadeCommands
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000128 method=POST route=/api/v1/auth/login status=200 duration_ms=37.4313 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000129 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1296 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000130 method=GET route=/api/v1/model-providers status=200 duration_ms=4.8215 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000131 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.9443 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000132 method=POST route=/api/v1/auth/login status=200 duration_ms=37.5335 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000133 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7809 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000134 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=7.956 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000135 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=7.4914 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000136 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9318 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4246 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000138 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=12.0713 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000139 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=6.6193 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000140 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=12.1032 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000141 method=DELETE route=/api/v1/agent/browser/bindings/{id} status=200 duration_ms=6.343 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000142 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=4.8167 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16Scenario4RevokedGrantCascadeCommands (0.21s)
+=== RUN   TestW16V08RealtimeProxyRelays
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000143 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5988 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000144 method=POST route=/api/v1/auth/login status=200 duration_ms=33.7841 workspace_id=""
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000145 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5016 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:43 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000146 method=GET route=/api/v1/model-providers status=200 duration_ms=3.2554 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000147 method=POST route=/api/v1/agent/conversations status=200 duration_ms=13.2086 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000148 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.113 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000149 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=8.2438 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000151 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=11.1076 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000150 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=101 duration_ms=17.8989 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V08RealtimeProxyRelays (0.15s)
+=== RUN   TestW16V08RealtimeProxyRejectsBadToken
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000152 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8826 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000153 method=POST route=/api/v1/auth/login status=200 duration_ms=33.6438 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000154 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7901 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000155 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6444 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000156 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.734 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000157 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.1253 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000158 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=5.1285 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000159 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=422 duration_ms=4.9841 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000160 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=403 duration_ms=2.4889 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000161 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=401 duration_ms=2.9038 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000162 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.5339 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V08RealtimeProxyRejectsBadToken (0.17s)
+=== RUN   TestW16FeatureGatesAndSessionLifecycle
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000163 method=POST route=/api/v1/auth/login status=200 duration_ms=36.6768 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000164 method=GET route=/api/v1/auth/me status=200 duration_ms=5.4575 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000165 method=GET route=/api/v1/model-providers status=200 duration_ms=6.5949 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000166 method=POST route=/api/v1/agent/conversations status=200 duration_ms=20.4688 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000167 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=18.059 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000168 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.4059 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000169 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=2.5189 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000170 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=3.166 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000171 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.0851 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000172 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.5963 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000173 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.3252 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16FeatureGatesAndSessionLifecycle (0.17s)
+=== RUN   TestW16V01DictationTranscribeEdit
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000174 method=POST route=/api/v1/auth/login status=200 duration_ms=39.99 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000175 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4657 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000176 method=GET route=/api/v1/model-providers status=200 duration_ms=3.4232 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000177 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.5819 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000178 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.3743 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000179 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=14.3832 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000180 method=PATCH route=/api/v1/agent/voice-sessions/{id}/turns/{turnId} status=200 duration_ms=6.3195 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000181 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=3.6675 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000182 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.0761 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000183 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=409 duration_ms=3.3069 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000184 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.5799 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V01DictationTranscribeEdit (0.14s)
+=== RUN   TestW16V02RealtimeCommitAndDedup
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000185 method=POST route=/api/v1/auth/login status=200 duration_ms=32.6953 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000186 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1707 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000187 method=GET route=/api/v1/model-providers status=200 duration_ms=4.1466 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000188 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.0795 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000189 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.5232 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000190 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=15.9576 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000191 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=3.5796 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000192 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=3.8076 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO 已添加本地模拟模型（仅开发模式） workspace_id=674a47c9-e11d-4aff-898f-94e231f19445
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000193 method=POST route=/api/v1/auth/register status=200 duration_ms=72.8342 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000194 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9604 workspace_id=674a47c9-e11d-4aff-898f-94e231f19445
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000195 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8507 workspace_id=674a47c9-e11d-4aff-898f-94e231f19445
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000196 method=GET route=/api/v1/agent/voice-sessions/{id} status=404 duration_ms=2.564 workspace_id=674a47c9-e11d-4aff-898f-94e231f19445
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000197 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.4539 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f4c237d2-01b1-4a08-b3b7-2f53db5b74e1
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000198 method=POST route=/api/v1/auth/register status=200 duration_ms=66.9209 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000199 method=GET route=/api/v1/auth/me status=200 duration_ms=4.7243 workspace_id=f4c237d2-01b1-4a08-b3b7-2f53db5b74e1
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000200 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4367 workspace_id=f4c237d2-01b1-4a08-b3b7-2f53db5b74e1
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000201 method=POST route=/api/v1/workspaces/join status=200 duration_ms=24.7311 workspace_id=f4c237d2-01b1-4a08-b3b7-2f53db5b74e1
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000202 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4542 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000203 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=403 duration_ms=4.1919 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000204 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.0394 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V02RealtimeCommitAndDedup (0.33s)
+=== RUN   TestW16V05ASRTranscribesWithConfiguredRoute
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000205 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1785 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000206 method=POST route=/api/v1/auth/login status=200 duration_ms=43.4503 workspace_id=""
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000207 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6643 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000208 method=GET route=/api/v1/model-providers status=200 duration_ms=5.1436 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000209 method=POST route=/api/v1/agent/conversations status=200 duration_ms=15.2538 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:44 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000210 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.811 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000211 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=17.6566 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000212 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.5613 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V05ASRTranscribesWithConfiguredRoute (0.16s)
+=== RUN   TestW16V05ASRFailureKeepsErrorTurn
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000213 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4903 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000214 method=POST route=/api/v1/auth/login status=200 duration_ms=34.9335 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000215 method=GET route=/api/v1/auth/me status=200 duration_ms=1.825 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000216 method=GET route=/api/v1/model-providers status=200 duration_ms=3.5695 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000217 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.9196 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000218 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.3148 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000219 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=502 duration_ms=13.4443 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000220 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=3.3127 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000221 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.108 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V05ASRFailureKeepsErrorTurn (0.13s)
+=== RUN   TestW16V05ASRMissingRouteRejects
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000222 method=POST route=/api/v1/auth/login status=200 duration_ms=37.9612 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000223 method=GET route=/api/v1/auth/me status=200 duration_ms=2.305 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000224 method=GET route=/api/v1/model-providers status=200 duration_ms=4.0114 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000225 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4455 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000226 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.0676 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000227 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=422 duration_ms=6.3406 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000228 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.5644 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V05ASRMissingRouteRejects (0.11s)
+=== RUN   TestW16V07TTSSynthesizesTurn
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000229 method=GET route=/api/v1/auth/me status=200 duration_ms=4.349 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000230 method=POST route=/api/v1/auth/login status=200 duration_ms=35.6388 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000231 method=GET route=/api/v1/auth/me status=200 duration_ms=2.695 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000232 method=GET route=/api/v1/model-providers status=200 duration_ms=4.4097 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000233 method=POST route=/api/v1/agent/conversations status=200 duration_ms=15.6256 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000234 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.603 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000235 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=12.5133 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000236 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=20.6928 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000237 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.6473 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000238 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=11.7489 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V07TTSSynthesizesTurn (0.19s)
+=== RUN   TestW16V07TTSFailureKeepsLedger
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000239 method=GET route=/api/v1/auth/me status=200 duration_ms=5.1734 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000240 method=POST route=/api/v1/auth/login status=200 duration_ms=52.5463 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000241 method=GET route=/api/v1/auth/me status=200 duration_ms=5.3449 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000242 method=GET route=/api/v1/model-providers status=200 duration_ms=5.0202 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000243 method=POST route=/api/v1/agent/conversations status=200 duration_ms=16.8089 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000244 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.6755 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000245 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=13.4345 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000246 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=14.2918 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000247 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=5.5642 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000248 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.6258 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V07TTSFailureKeepsLedger (0.21s)
+=== RUN   TestW16V07TTSMissingRouteRejects
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000249 method=POST route=/api/v1/auth/login status=200 duration_ms=35.0415 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000250 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9349 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000251 method=GET route=/api/v1/model-providers status=200 duration_ms=3.0358 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000252 method=POST route=/api/v1/agent/conversations status=200 duration_ms=16.5459 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000253 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.3749 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000254 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=8.0401 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000255 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=422 duration_ms=4.6037 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000256 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.6359 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V07TTSMissingRouteRejects (0.13s)
+=== RUN   TestW16V08RealtimeTokenContract
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000257 method=POST route=/api/v1/auth/login status=200 duration_ms=38.3585 workspace_id=""
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000258 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6606 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000259 method=GET route=/api/v1/model-providers status=200 duration_ms=4.0505 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000260 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.4321 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000261 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.0414 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000262 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=422 duration_ms=3.2749 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000263 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.2314 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000264 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.5245 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000265 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=422 duration_ms=4.5554 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000266 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=11.2676 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000267 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.3846 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V08RealtimeTokenContract (0.15s)
+=== RUN   TestW16V08RealtimeTokenIssuedWithRoute
+2026/12/23 19:26:45 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000268 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9353 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000269 method=POST route=/api/v1/auth/login status=200 duration_ms=38.0994 workspace_id=""
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000270 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1101 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000271 method=GET route=/api/v1/model-providers status=200 duration_ms=4.8537 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000272 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.5424 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000273 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.5132 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000274 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=6.8029 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+2026/12/23 19:26:46 INFO HTTP 请求 request_id=ASUS/SljJoUfcLP-000275 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.0886 workspace_id=2abf2c24-c35b-4bc7-a63f-e103d5c210e5
+--- PASS: TestW16V08RealtimeTokenIssuedWithRoute (0.14s)
+=== RUN   TestBE02AppendDelegationEventFailureIsObservable
+--- PASS: TestBE02AppendDelegationEventFailureIsObservable (0.00s)
+=== RUN   TestBE02PresentPlanIdempotentCorruptStepsSurfacesError
+--- PASS: TestBE02PresentPlanIdempotentCorruptStepsSurfacesError (0.06s)
+=== RUN   TestBE02UpdatePlanStepWithoutEvidenceStoresEmptyArray
+--- PASS: TestBE02UpdatePlanStepWithoutEvidenceStoresEmptyArray (0.06s)
+=== RUN   TestBE02PresentPlanIdempotentReplayPreservesPlan
+--- PASS: TestBE02PresentPlanIdempotentReplayPreservesPlan (0.04s)
+=== RUN   TestBE02AgentJSONRecorderTruncatesAtCap
+--- PASS: TestBE02AgentJSONRecorderTruncatesAtCap (0.00s)
+=== RUN   TestBE02AdvanceAgentRoutineTxBadTimeOfDaySurfacesError
+--- PASS: TestBE02AdvanceAgentRoutineTxBadTimeOfDaySurfacesError (0.04s)
+=== RUN   TestBE02AdvanceAgentRoutineTxUpdatesNextDue
+--- PASS: TestBE02AdvanceAgentRoutineTxUpdatesNextDue (0.03s)
+=== RUN   TestBE02PauseAgentRoutineTxWriteFailureSurfacesError
+--- PASS: TestBE02PauseAgentRoutineTxWriteFailureSurfacesError (0.03s)
+=== RUN   TestBE02AgentCountPendingFailureIsObservable
+--- PASS: TestBE02AgentCountPendingFailureIsObservable (0.00s)
+=== RUN   TestBE02AgentTagSourceCallFailureIsObservable
+--- PASS: TestBE02AgentTagSourceCallFailureIsObservable (0.04s)
+=== RUN   TestBE02FinishAgentRunWritesLoadedDomains
+--- PASS: TestBE02FinishAgentRunWritesLoadedDomains (0.05s)
+=== RUN   TestBE02FinishPlatformStrikeWriteFailureIsObservable
+--- PASS: TestBE02FinishPlatformStrikeWriteFailureIsObservable (0.00s)
+=== RUN   TestBE02FinishPlatformRunLogFailureIsObservable
+--- PASS: TestBE02FinishPlatformRunLogFailureIsObservable (0.00s)
+=== RUN   TestBE02ReserveCrawlInvalidURLSurfacesError
+--- PASS: TestBE02ReserveCrawlInvalidURLSurfacesError (0.02s)
+=== RUN   TestBE02FinishPlatformBreakerStillPauses
+--- PASS: TestBE02FinishPlatformBreakerStillPauses (0.03s)
+=== RUN   TestBE02ScanCrawlSourceCorruptConfigSurfacesError
+--- PASS: TestBE02ScanCrawlSourceCorruptConfigSurfacesError (0.01s)
+=== RUN   TestBE02CrawlFinishWriteFailureIsObservable
+--- PASS: TestBE02CrawlFinishWriteFailureIsObservable (0.00s)
+=== RUN   TestBE02PurgeHotFailureIsObservable
+--- PASS: TestBE02PurgeHotFailureIsObservable (0.00s)
+=== RUN   TestBE02LoadCrawlBadSettingKeepsDefaultAndObserves
+--- PASS: TestBE02LoadCrawlBadSettingKeepsDefaultAndObserves (0.01s)
+=== RUN   TestBE02OpsOpenedFailureIsObservable
+--- PASS: TestBE02OpsOpenedFailureIsObservable (0.00s)
+=== RUN   TestBE02DailyBackgroundQueryFailureIsObservable
+--- PASS: TestBE02DailyBackgroundQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02SetDatacubeStateFailureIsObservable
+--- PASS: TestBE02SetDatacubeStateFailureIsObservable (0.00s)
+=== RUN   TestBE02WechatMetricsDailyQueryFailureIsObservable
+--- PASS: TestBE02WechatMetricsDailyQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02MarkDelegationParentEndedStillSetsWaitingUser
+--- PASS: TestBE02MarkDelegationParentEndedStillSetsWaitingUser (0.07s)
+=== RUN   TestBE02HotSearchTelemetryFailureIsObservable
+--- PASS: TestBE02HotSearchTelemetryFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectSummariesQueryFailureIsObservable
+--- PASS: TestBE02CollectSummariesQueryFailureIsObservable (0.02s)
+=== RUN   TestBE02QueueHotReferenceQueryFailureIsObservable
+--- PASS: TestBE02QueueHotReferenceQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02PurgeJobRetentionFailureIsObservable
+--- PASS: TestBE02PurgeJobRetentionFailureIsObservable (0.00s)
+=== RUN   TestBE02MemoryUsageBatchWritePreservesUsedOmittedSplit
+--- PASS: TestBE02MemoryUsageBatchWritePreservesUsedOmittedSplit (0.07s)
+=== RUN   TestBE02RollbackRaceAdoptedTopicFailureIsObservable
+--- PASS: TestBE02RollbackRaceAdoptedTopicFailureIsObservable (0.00s)
+=== RUN   TestBE02CancelPlatformSyncOperationFailureIsObservable
+--- PASS: TestBE02CancelPlatformSyncOperationFailureIsObservable (0.00s)
+=== RUN   TestBE02PreviewSignVerifyRoundTrip
+--- PASS: TestBE02PreviewSignVerifyRoundTrip (0.00s)
+=== RUN   TestBE02PreviewAssetWriteFailureSurfacesError
+--- PASS: TestBE02PreviewAssetWriteFailureSurfacesError (0.06s)
+=== RUN   TestBE02GoldenSentencesTrimFailureIsObservable
+--- PASS: TestBE02GoldenSentencesTrimFailureIsObservable (0.00s)
+=== RUN   TestBE02SyncDraftsJobQueryFailureIsObservable
+--- PASS: TestBE02SyncDraftsJobQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectReferencesPurgeFailureIsObservable
+--- PASS: TestBE02CollectReferencesPurgeFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectReferencesQueryFailureIsObservable
+--- PASS: TestBE02CollectReferencesQueryFailureIsObservable (0.01s)
+=== RUN   TestBE02PurgeDeletedSectionsFailureIsObservable
+--- PASS: TestBE02PurgeDeletedSectionsFailureIsObservable (0.00s)
+=== RUN   TestBE02AfterAISuccessMemoryCountFailureIsObservable
+--- PASS: TestBE02AfterAISuccessMemoryCountFailureIsObservable (0.00s)
+=== RUN   TestBE02EmitBrowserCommandEventFailureIsObservable
+--- PASS: TestBE02EmitBrowserCommandEventFailureIsObservable (0.00s)
+=== RUN   TestBE02MarkEmbeddingStaleFailureIsObservable
+--- PASS: TestBE02MarkEmbeddingStaleFailureIsObservable (0.00s)
+=== RUN   TestBE02ReindexEmbeddingsQueryFailureIsObservable
+--- PASS: TestBE02ReindexEmbeddingsQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02LinkAdoptedWorkMaterialsFailureIsObservable
+--- PASS: TestBE02LinkAdoptedWorkMaterialsFailureIsObservable (0.00s)
+=== RUN   TestBE02SeedWorkspaceBaseWordsFailureIsObservable
+--- PASS: TestBE02SeedWorkspaceBaseWordsFailureIsObservable (0.00s)
+=== RUN   TestCL06PreferenceBasisTracksMetricChangesAndZeroSamples
+--- PASS: TestCL06PreferenceBasisTracksMetricChangesAndZeroSamples (0.31s)
+=== RUN   TestCL06PreferenceRevisionCoversSampleFeaturesAndWindowInputs
+--- PASS: TestCL06PreferenceRevisionCoversSampleFeaturesAndWindowInputs (0.15s)
+=== RUN   TestCL06StalePreferenceCalculationCannotCommit
+--- PASS: TestCL06StalePreferenceCalculationCannotCommit (0.20s)
+=== RUN   TestCL06RecentFiveHundredSampleBoundaryIsStableAndInvalidated
+    cl06_preferences_test.go:351: 500 samples: perfSamples median=17.8097ms max=19.2881ms; GET preferences median=4.1352ms max=5.6349ms; competing CAS=8.0019ms applied=false, input update=4.7841ms; stale basis not injected
+--- PASS: TestCL06RecentFiveHundredSampleBoundaryIsStableAndInvalidated (0.67s)
+=== RUN   TestCL06LegacyAndSupersededPreferencesAreNotInjected
+--- PASS: TestCL06LegacyAndSupersededPreferencesAreNotInjected (0.03s)
+=== RUN   TestD232PublishCapabilityLegacyMatrixUnchanged
+--- PASS: TestD232PublishCapabilityLegacyMatrixUnchanged (0.00s)
+=== RUN   TestD232PublishCapabilityNewAvailablePlatformDefaultsUnsupported
+--- PASS: TestD232PublishCapabilityNewAvailablePlatformDefaultsUnsupported (0.00s)
+=== RUN   TestP4CapabilityTableCoversThreePlatformsThreeChannels
+--- PASS: TestP4CapabilityTableCoversThreePlatformsThreeChannels (0.00s)
+=== RUN   TestP4CapabilityDisabledReasonsExplainAllThreeCases
+--- PASS: TestP4CapabilityDisabledReasonsExplainAllThreeCases (0.00s)
+=== RUN   TestP4StateLabelsNeverFakePublished
+--- PASS: TestP4StateLabelsNeverFakePublished (0.00s)
+=== RUN   TestP4WechatDraftIsNotPublished
+--- PASS: TestP4WechatDraftIsNotPublished (0.00s)
+=== RUN   TestP4ChannelStateVersionInvalidation
+--- PASS: TestP4ChannelStateVersionInvalidation (0.00s)
+=== RUN   TestP4ChannelStateWriteOnSuccessAndFailure
+--- PASS: TestP4ChannelStateWriteOnSuccessAndFailure (0.07s)
+=== RUN   TestP4CapabilitiesHTTPAndDisabledReasons
+--- PASS: TestP4CapabilitiesHTTPAndDisabledReasons (0.19s)
+=== RUN   TestToutiaoFormatAuditPreservesMixedSourcesAndOldPlatformWarnings
+--- PASS: TestToutiaoFormatAuditPreservesMixedSourcesAndOldPlatformWarnings (0.12s)
+=== RUN   TestW16ACDIntelligenceSourceOwnerOnlyBoundary
+--- PASS: TestW16ACDIntelligenceSourceOwnerOnlyBoundary (0.01s)
+=== RUN   TestW16ACDPlatformRegistryEndpointContract
+--- PASS: TestW16ACDPlatformRegistryEndpointContract (0.00s)
+=== RUN   TestC10XhsDesktopUnverifiedNeverAvailable
+--- PASS: TestC10XhsDesktopUnverifiedNeverAvailable (0.00s)
+=== RUN   TestC10XhsRulePackRetained
+--- PASS: TestC10XhsRulePackRetained (0.00s)
+PASS
+ok  	ops/internal/app	18.566s

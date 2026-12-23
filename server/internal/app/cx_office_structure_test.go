@@ -10,6 +10,8 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"errors"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -200,6 +202,82 @@ func TestC3OfficeStructureRealRendererOutputPasses(t *testing.T) {
 		}
 		if err := cxValidateOfficeStructure(target, data); err != nil {
 			t.Fatalf("真实渲染产物 %s 应通过结构校验: %v", target, err)
+		}
+	}
+}
+
+// cxOfficeExternalRelsXML 构造一个仅含给定 External 关系的 document.xml.rels。
+func cxOfficeExternalRelsXML(target string) string {
+	return `<?xml version="1.0" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="` + target + `" TargetMode="External"/></Relationships>`
+}
+
+// assertExternalRejected 断言给定 External 目标被拒绝，且错误为 422 artifact_invalid。
+func assertExternalRejected(t *testing.T, target string) {
+	t.Helper()
+	entries := cxOfficeSampleEntries()
+	entries["word/_rels/document.xml.rels"] = cxOfficeExternalRelsXML(target)
+	err := cxValidateOfficeStructure("docx", cxOfficeStructureZip(t, entries))
+	if err == nil {
+		t.Fatalf("外部链接目标应被拒绝: %q", target)
+	}
+	var api *APIError
+	if !errors.As(err, &api) || api.Status != http.StatusUnprocessableEntity || api.Code != "artifact_invalid" {
+		t.Fatalf("外部链接目标应返回 422 artifact_invalid，实际: %v", err)
+	}
+}
+
+// TestW22B09ExternalSchemeAllowed 覆盖严格白名单内的合法外部链接（含大小写 scheme）。
+func TestW22B09ExternalSchemeAllowed(t *testing.T) {
+	for _, target := range []string{
+		"https://example.com/notes",
+		"http://example.com",
+		"HTTPS://EXAMPLE.COM/path",
+		"MailTo:ops@example.com",
+		"mailto:ops@example.com?subject=Hi",
+	} {
+		entries := cxOfficeSampleEntries()
+		entries["word/_rels/document.xml.rels"] = cxOfficeExternalRelsXML(target)
+		if err := cxValidateOfficeStructure("docx", cxOfficeStructureZip(t, entries)); err != nil {
+			t.Fatalf("外部链接目标应通过: %q: %v", target, err)
+		}
+	}
+}
+
+// TestW22B09ExternalSchemeRejected 覆盖被白名单拒绝的各类外部链接形态。
+func TestW22B09ExternalSchemeRejected(t *testing.T) {
+	for _, target := range []string{
+		"javascript:alert(1)",
+		"file:///etc/passwd",
+		"data:text/plain,hello",
+		"ftp://example.com/file",
+		"notes.html",
+		"//example.com/path",
+		"",
+		"https://",
+		"http:///example.com",
+		"mailto:",
+		"mailto:?subject=x",
+		"https://user:pass@example.com",
+		"http:example.com",
+	} {
+		t.Run(target, func(t *testing.T) {
+			assertExternalRejected(t, target)
+		})
+	}
+}
+
+// TestW22B09ExternalRejectsControlAndSeparatorChars 控制字符、换行、反斜杠等非法字符拒绝。
+func TestW22B09ExternalRejectsControlAndSeparatorChars(t *testing.T) {
+	for _, target := range []string{
+		"https://example.com/\x00x",
+		"https://example.com/\n",
+		"https://example.com/\r",
+		"https://example.com/\\x",
+	} {
+		err := cxOfficeCheckExternalTarget(target, "word/_rels/document.xml.rels")
+		var api *APIError
+		if !errors.As(err, &api) || api.Status != http.StatusUnprocessableEntity || api.Code != "artifact_invalid" {
+			t.Fatalf("含非法字符的外部链接应返回 422 artifact_invalid，实际: %v", err)
 		}
 	}
 }

@@ -1,7 +1,8 @@
 package db
 
-// F-04 / UF-04-1 迁移与数据兼容演练（00145–00159，含 D-05 的 00157_video_slice_list、
-// D-237 第二阶段的 00158_agent_batch_grant 与 W21 E-17 的 00159_invite_role_check）。
+// F-04 / UF-04-1 迁移与数据兼容演练（00145–00160，含 D-05 的 00157_video_slice_list、
+// D-237 第二阶段的 00158_agent_batch_grant、W21 E-17 的 00159_invite_role_check 与
+// W22 B-11 的 00160_agent_grant_summary_action）。
 // 本文件是 scripts/f04-migration-drill/run-drill.ps1 调用的可复跑演练入口：
 //   - TestF04FreshUpDrill：空库全量 Up 到最新版本，记录耗时与版本号；二次 Up 验证幂等；
 //   - TestF04LegacyUpgradeDrill：停在 00144 的旧库写入代表性旧表行，升级到最新版本，
@@ -700,6 +701,32 @@ func TestF04PerMigrationGuardMatrix(t *testing.T) {
 			tables:       []string{},
 			downDataSafe: true,
 		},
+		{
+			version: 160,
+			label:   "00160_agent_grant_summary_action",
+			setup: func(t *testing.T, db *sql.DB) {
+				wsID := f04Workspace(t, db)
+				ownerID := f04User(t, db, "abg160-owner")
+				readonlyID := seedAgentGrantRow(t, db, wsID, ownerID, "readonly")
+				seedAgentGrantRow(t, db, wsID, ownerID, "summary")
+				if _, err := db.Exec(`INSERT INTO agent_batch_grant_item_audit
+					(grant_id, workspace_id, user_id, item_id, item_hash, action_type, status, error_code, result_digest, attempt)
+					VALUES ($1,$2,$3,$4,$5,'readonly','succeeded','','digest-160',1)`,
+					readonlyID, wsID, ownerID, uuid.New(), "hash-160"); err != nil {
+					t.Fatal(err)
+				}
+			},
+			cleanup: func(t *testing.T, db *sql.DB) {
+				if _, err := db.Exec(`DELETE FROM agent_batch_grant_item_audit`); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`DELETE FROM agent_batch_grant`); err != nil {
+					t.Fatal(err)
+				}
+			},
+			downErr: "拒绝破坏性回滚",
+			tables:  []string{},
+		},
 	}
 
 	for _, sp := range specs {
@@ -845,6 +872,10 @@ func TestF04ConstraintsDrill(t *testing.T) {
 			(workspace_id, code, role, max_uses, used_count, expires_at, created_by_user_id)
 			VALUES ($1,$2,'owner',10,0,$3,$4)`,
 			[]any{wsID, "F04OWNER159", time.Now().Add(24 * time.Hour), ownerID}},
+		{"160 grant action=write 非法拒绝", `INSERT INTO agent_batch_grant
+			(workspace_id, user_id, action_type, item_ids, item_hashes, manifest_hash, token_hash, max_items, ttl_minutes, expires_at)
+			VALUES ($1,$2,'write',ARRAY[$3::uuid],ARRAY[$4],$5,$6,5,10,now()+interval '10 minutes')`,
+			[]any{wsID, ownerID, uuid.NewString(), "hash-160-bad", "manifest-160-bad", "tokenhash-160-bad"}},
 	}
 
 	rejected := 0
@@ -890,6 +921,17 @@ func TestF04ConstraintsDrill(t *testing.T) {
 	if _, err := db.Exec(`INSERT INTO workspace_member (workspace_id, user_id, role, status)
 		VALUES ($1,$2,'owner','active')`, wsID, ownerID); err != nil {
 		t.Errorf("member owner 写入必须保留放行：%v", err)
+	}
+
+	// 160 readonly / summary 两类动作放行（正向抽查）；非法动作已在上方 checks 被拒。
+	readonly160 := seedAgentGrantRow(t, db, wsID, ownerID, "readonly")
+	summary160 := seedAgentGrantRow(t, db, wsID, ownerID, "summary")
+	var grant160Count int
+	if err := db.QueryRow(`SELECT count(*) FROM agent_batch_grant WHERE id IN ($1,$2)`, readonly160, summary160).Scan(&grant160Count); err != nil {
+		t.Fatal(err)
+	}
+	if grant160Count != 2 {
+		t.Fatalf("160 readonly/summary 正向写入计数 = %d, want 2", grant160Count)
 	}
 
 	t.Logf("[F04] CONSTRAINTS check_total=%d rejected=%d", len(checks)+len(uniqueChecks), rejected)

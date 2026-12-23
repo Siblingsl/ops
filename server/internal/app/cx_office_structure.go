@@ -10,7 +10,7 @@ package app
 //   - [Content_Types].xml 必须存在；
 //   - 所有 .xml / .rels 部件必须是良构 XML；
 //   - 关系部件 Id 唯一；相对 Target 按 OPC 约定解析后必须命中包内既有部件
-//     （TargetMode=External 为外部链接，不做包内闭合校验）；
+//     （TargetMode=External 为外部链接，不做包内闭合校验，但走严格 scheme 白名单）；
 //   - 不得残留模板占位符 {{TITLE}}/{{SUBTITLE}}/{{BODY}}/{{REVISION}}。
 //
 // 失败一律 422 artifact_invalid；不放宽既有 AIGC/页脚口径，也不替代真实 Office 打开兼容验证。
@@ -21,6 +21,7 @@ import (
 	"encoding/xml"
 	"io"
 	"net/http"
+	"net/url"
 	"path"
 	"regexp"
 	"strings"
@@ -116,6 +117,9 @@ func cxOfficeCheckRels(relsName string, body []byte, parts map[string][]byte) er
 		}
 		seen[rel.ID] = true
 		if strings.EqualFold(rel.TargetMode, "External") {
+			if err := cxOfficeCheckExternalTarget(rel.Target, relsName); err != nil {
+				return err
+			}
 			continue
 		}
 		if rel.Target == "" {
@@ -133,6 +137,42 @@ func cxOfficeCheckRels(relsName string, body []byte, parts map[string][]byte) er
 		if _, ok := parts[resolved]; !ok {
 			return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物关系目标部件缺失："+resolved)
 		}
+	}
+	return nil
+}
+
+// cxOfficeCheckExternalTarget 对 TargetMode=External 的关系做严格 scheme 白名单校验。
+// 仅允许 http/https（必须有合法 host、不含 userinfo）与 mailto（必须有非空地址）；
+// 其余 scheme（javascript:/file:/data:/ftp: 等）、无 scheme 的相对/协议相对引用、
+// userinfo、控制字符/空白/反斜杠、缺 host 的 http(s)、缺地址的 mailto 一律拒绝。
+// 错误文案只回显关系部件名，不回显 Target 本身，避免泄漏敏感内容。
+func cxOfficeCheckExternalTarget(target, relsName string) error {
+	if strings.TrimSpace(target) == "" {
+		return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接目标为空："+relsName)
+	}
+	for _, r := range target {
+		if r <= 0x1F || r == 0x20 || r == 0x7F || r == '\\' {
+			return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接目标含非法字符："+relsName)
+		}
+	}
+	u, err := url.Parse(target)
+	if err != nil {
+		return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接目标无法解析："+relsName)
+	}
+	switch strings.ToLower(u.Scheme) {
+	case "http", "https":
+		if u.User != nil {
+			return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接目标含用户信息："+relsName)
+		}
+		if u.Hostname() == "" {
+			return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接目标缺少主机："+relsName)
+		}
+	case "mailto":
+		if strings.SplitN(u.Opaque, "?", 2)[0] == "" {
+			return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接邮件地址为空："+relsName)
+		}
+	default:
+		return apiErr(http.StatusUnprocessableEntity, "artifact_invalid", "Office 产物外部链接协议不被允许："+relsName)
 	}
 	return nil
 }
