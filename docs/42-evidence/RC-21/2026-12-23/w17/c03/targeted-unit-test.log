@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+ok 1 - D8：桌面打包端公开预览使用构建期 API 域名（去掉结尾斜杠）
+  ---
+  duration_ms: 4.6361
+  type: 'test'
+  ...
+# Subtest: D8：同源开发态（apiBase 为空）回退 window.location.origin
+ok 2 - D8：同源开发态（apiBase 为空）回退 window.location.origin
+  ---
+  duration_ms: 1.5209
+  type: 'test'
+  ...
+# Subtest: D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+ok 3 - D8：Preview/ToutiaoPack 不再直接用 window.location.origin 拼 /preview/
+  ---
+  duration_ms: 3.2761
+  type: 'test'
+  ...
+# Subtest: C-03：旧 PWA share-target 落地页已删除，App 不再注册 /share 路由
+ok 4 - C-03：旧 PWA share-target 落地页已删除，App 不再注册 /share 路由
+  ---
+  duration_ms: 1.9468
+  type: 'test'
+  ...
+# Subtest: C-03：发布包页不再残留 ops-xhs:// 深链与伴侣文案
+ok 5 - C-03：发布包页不再残留 ops-xhs:// 深链与伴侣文案
+  ---
+  duration_ms: 0.653
+  type: 'test'
+  ...
+# Subtest: C-03：公开只读预览链路仍然保留
+ok 6 - C-03：公开只读预览链路仍然保留
+  ---
+  duration_ms: 1.0606
+  type: 'test'
+  ...
+# Subtest: C-03：desktop/src、shared、server 产品代码无 ops-xhs:// 协议残留
+ok 7 - C-03：desktop/src、shared、server 产品代码无 ops-xhs:// 协议残留
+  ---
+  duration_ms: 2462.7919
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2772.7695

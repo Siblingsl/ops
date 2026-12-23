@@ -484,7 +484,6 @@ const Review = lazy(() => import('./pages/Review'))
 const ProfilePage = lazy(() => import('./pages/Profile'))
 const Ops = lazy(() => import('./pages/Ops'))
 const SearchPage = lazy(() => import('./pages/Search'))
-const SharePage = lazy(() => import('./pages/Share'))
 const ImagesPage = lazy(() => import('./pages/Images'))
 const Agent = lazy(() => import('./pages/Agent'))
 const Devices = lazy(() => import('./pages/agent/Devices'))
@@ -650,7 +649,6 @@ function Authed() {
           <Route path="ops" element={<S><Ops /></S>} />
         </Route>
         <Route path="search" element={<S><SearchPage /></S>} />
-        <Route path="share" element={<S><SharePage /></S>} />
         <Route path="images" element={<S><ImagesPage /></S>} />
         <Route path="agent" element={<S><Agent /></S>} />
         <Route path="agent/devices" element={<S><Devices /></S>} />

@@ -880,7 +880,7 @@ test('Electron 呈现分支逐页直达功能路由并通过常用屏幕尺寸�
     `/`,
     `/a/${account.id}`,
     ...accountRoutes.map((path) => `/a/${account.id}/${path}`),
-    '/search', '/share', '/images', '/agent', `/agent/c/${crypto.randomUUID()}`,
+    '/search', '/images', '/agent', `/agent/c/${crypto.randomUUID()}`,
     `/works/${workId}`, `/works/${workId}/compare`, `/works/${workId}/preview`, `/works/${workId}/check`,
     `/works/${workId}/check/report`, `/works/${workId}/push`, `/works/${workId}/pack`,
     ...settingsRoutes.map((path) => `/settings/${path}`),

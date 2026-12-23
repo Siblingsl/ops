@@ -423,7 +423,6 @@ export default function Pack() {
                 <b>生成后会得到</b>
                 <div><Package className="size-3" /> 标题 + 正文 + 话题</div>
                 <div><Sparkles className="size-3" /> 编号图片与完整 zip</div>
-                <div><Smartphone className="size-3" /> 系统分享与伴侣深链</div>
                 <div><CheckCircle2 className="size-3" /> 可回填的静态快照</div>
                 <p>发布包绑定当前第 {work.revision} 版；之后改稿需重新生成，旧包会失效。</p>
               </div>
@@ -550,8 +549,8 @@ export default function Pack() {
               </div>
               <div className="pk-share">
                 <div>
-                  <b>系统分享 / 伴侣深链</b>
-                  <p>系统分享只整理文案，不代发；复制 `ops-xhs://` 后在已安装 OPS 分享伴侣的手机上打开。</p>
+                  <b>系统分享</b>
+                  <p>系统分享只整理文案，不代发；浏览器不支持系统分享时可复制全文。</p>
                 </div>
                 <div className="pk-share-actions">
                   <Button size="sm" variant="secondary" icon={<Smartphone className="size-3.5" />}
@@ -569,15 +568,6 @@ export default function Pack() {
                         if ((e as Error).name !== 'AbortError') toast.error(errorMessage(e))
                       }
                     }}>系统分享 / 复制</Button>
-                  <Button size="sm" variant="ghost" icon={<Smartphone className="size-3.5" />}
-                    onClick={async () => {
-                      const q = new URLSearchParams()
-                      if (work.title) q.set('title', work.title)
-                      if (body) q.set('body', body)
-                      if (topics) q.set('topics', topics)
-                      await copyText(`ops-xhs://import?${q.toString()}`)
-                      toast.success('已复制伴侣深链；在已安装 OPS 分享伴侣的手机上打开')
-                    }}>复制伴侣深链</Button>
                 </div>
               </div>
               {work.status === 'published' && work.published_url && (

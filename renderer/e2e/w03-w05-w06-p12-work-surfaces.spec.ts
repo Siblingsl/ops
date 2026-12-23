@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { api, finishChecks, preferDesktopAccount, registerAccount } from './support'
+import { api, finishChecks, registerAccount } from './support'
 
 /**
  * DV2-81：AUDIT 附录 D 指出的四个"只有实现提交、没有专项 E2E"的页面。
@@ -168,33 +168,4 @@ test('W06 发布包：未完成检查显示空态，生成后显示真实产物�
   await expect(page.locator('.pk-doc')).toContainText('#发布包验收')
   await expect(page.locator('.pk-images .pk-image')).toHaveCount(1)
   await expect(page.getByRole('button', { name: '下载图片 zip', exact: true }).first()).toBeVisible()
-})
-
-test('P12 保存分享：真实渲染、目标切换与逐条保存入口', async ({ page }) => {
-  test.setTimeout(90_000)
-  const account = await registerAccount(page, '图文笔记', 'xhs')
-  await electron(page)
-  await preferDesktopAccount(page, account.id)
-  await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto('/share?title=DV2-81%20分享标题&text=从其他应用分享来的正文&url=https%3A%2F%2Fexample.com%2Fdv281')
-
-  await expect(page.getByRole('heading', { name: '保存分享内容', exact: true })).toBeVisible({ timeout: 20_000 })
-  const content = page.getByPlaceholder('分享的文字或链接')
-  await expect(content).toHaveValue('DV2-81 分享标题\n从其他应用分享来的正文\nhttps://example.com/dv281')
-  await expect(page.getByRole('button', { name: /^灵感收件箱/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('button', { name: /存入收件箱/ })).toBeEnabled()
-
-  await page.getByRole('button', { name: /^素材库/ }).click()
-  await expect(page.getByRole('button', { name: /^素材库/ })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('combobox')).toBeVisible()
-  await page.getByRole('combobox').selectOption('case')
-  await expect(page.getByRole('button', { name: /存入素材库/ })).toBeEnabled()
-
-  const saved = page.waitForResponse((response) => response.url().endsWith('/api/v1/materials') && response.request().method() === 'POST')
-  await page.getByRole('button', { name: /存入素材库/ }).click()
-  const request = await saved
-  expect(request.ok()).toBeTruthy()
-  expect(request.request().postDataJSON()).toMatchObject({ account_id: account.id, kind: 'case' })
-  await expect(page.getByText('已存入素材库')).toBeVisible()
-  await page.waitForURL(`**/a/${account.id}/materials`)
 })
