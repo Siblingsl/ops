@@ -11,7 +11,7 @@ import (
 // W14-B / A-02：截图（图片）入口在本导入批次流程内不可用，服务端必须稳定返回
 // 422 + `image_import_unavailable`；截图核对沿用既有手动核对流程，本入口不另起 OCR 链路。
 // 本文件只锁定既有拒绝契约，不改动生产代码；无真实外部依赖。
-// 与既有 XLSX 不可用用例（TestExternalImportXLSXUnavailable）同口径，直接调用 handler + 身份注入。
+// 与既有外部导入用例（TestExternalImportXLSXPreviewCommit / TestExternalImportXLSXCorrupt）同口径，直接调用 handler + 身份注入。
 
 func TestW14BExternalImportImageRejected(t *testing.T) {
 	owner := ownerIdentity(t)

@@ -95,17 +95,24 @@ func TestParseHuiTunRowErrorsAndDedup(t *testing.T) {
 	}
 }
 
-func TestParseXLSXUnavailable(t *testing.T) {
-	_, err := ParseXLSX(strings.NewReader("x"), ProviderQianGua, nil)
+func TestParseXLSXCorruptPackage(t *testing.T) {
+	// 非 OOXML / 损坏包：OpenReader 收口为 malformed_xlsx，不把库内部错误透传。
+	_, err := ParseXLSX(strings.NewReader("not-an-xlsx-package"), ProviderQianGua, nil)
 	if err == nil {
-		t.Fatal("xlsx 未接线时必须返回错误")
+		t.Fatal("损坏 XLSX 必须返回错误")
 	}
 	pe, ok := err.(*Error)
 	if !ok {
 		t.Fatalf("error 类型=%T", err)
 	}
-	if pe.Code != "xlsx_unavailable" {
-		t.Fatalf("code=%s, want xlsx_unavailable", pe.Code)
+	if pe.Code != "malformed_xlsx" {
+		t.Fatalf("code=%s, want malformed_xlsx", pe.Code)
+	}
+}
+
+func TestParseXLSXEmptyInput(t *testing.T) {
+	if _, err := ParseXLSX(strings.NewReader(""), ProviderQianGua, nil); err != ErrEmptyInput {
+		t.Fatalf("xlsx empty err=%v, want ErrEmptyInput", err)
 	}
 }
 

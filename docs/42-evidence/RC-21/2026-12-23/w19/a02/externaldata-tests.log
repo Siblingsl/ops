@@ -1,0 +1,56 @@
+=== RUN   TestParseQianGuaAccountCSV
+--- PASS: TestParseQianGuaAccountCSV (0.00s)
+=== RUN   TestParseChanMaMaWorkCSV
+--- PASS: TestParseChanMaMaWorkCSV (0.00s)
+=== RUN   TestParseHuiTunRowErrorsAndDedup
+--- PASS: TestParseHuiTunRowErrorsAndDedup (0.00s)
+=== RUN   TestParseXLSXCorruptPackage
+--- PASS: TestParseXLSXCorruptPackage (0.00s)
+=== RUN   TestParseXLSXEmptyInput
+--- PASS: TestParseXLSXEmptyInput (0.00s)
+=== RUN   TestParseLinkText
+--- PASS: TestParseLinkText (0.00s)
+=== RUN   TestParseTooManyRows
+--- PASS: TestParseTooManyRows (0.00s)
+=== RUN   TestCountingReaderTooLarge
+--- PASS: TestCountingReaderTooLarge (0.00s)
+=== RUN   TestParseEmptyInput
+--- PASS: TestParseEmptyInput (0.00s)
+=== RUN   TestNormalizeMetric
+--- PASS: TestNormalizeMetric (0.00s)
+=== RUN   TestFormatFromName
+--- PASS: TestFormatFromName (0.00s)
+=== RUN   TestDisabledProvidersReject
+--- PASS: TestDisabledProvidersReject (0.00s)
+=== RUN   TestUnknownProvider
+--- PASS: TestUnknownProvider (0.00s)
+=== RUN   TestMockProviderSuccess
+--- PASS: TestMockProviderSuccess (0.00s)
+=== RUN   TestMockPartialFailure
+--- PASS: TestMockPartialFailure (0.00s)
+=== RUN   TestHTTPClientStatusCodes
+--- PASS: TestHTTPClientStatusCodes (0.00s)
+=== RUN   TestRateLimiterInterval
+--- PASS: TestRateLimiterInterval (0.00s)
+=== RUN   TestCircuitBreaker
+--- PASS: TestCircuitBreaker (0.00s)
+=== RUN   TestCredentialStoreEncrypted
+--- PASS: TestCredentialStoreEncrypted (0.00s)
+=== RUN   TestParseReadErrorMapsToMalformedCode
+--- PASS: TestParseReadErrorMapsToMalformedCode (0.00s)
+=== RUN   TestParseXLSXQianGuaAccount
+--- PASS: TestParseXLSXQianGuaAccount (0.01s)
+=== RUN   TestParseXLSXChanMaMaWork
+--- PASS: TestParseXLSXChanMaMaWork (0.00s)
+=== RUN   TestParseXLSXRowErrorsAndDedup
+--- PASS: TestParseXLSXRowErrorsAndDedup (0.00s)
+=== RUN   TestParseXLSXDirtyDateRowRejected
+--- PASS: TestParseXLSXDirtyDateRowRejected (0.00s)
+=== RUN   TestParseXLSXMissingColumn
+--- PASS: TestParseXLSXMissingColumn (0.00s)
+=== RUN   TestParseXLSXTooManyRows
+--- PASS: TestParseXLSXTooManyRows (0.08s)
+=== RUN   TestParseXLSXBlankHeaders
+--- PASS: TestParseXLSXBlankHeaders (0.00s)
+PASS
+ok  	ops/internal/externaldata	0.189s

@@ -1,12 +1,15 @@
 package externaldata
 
 import (
+	"bytes"
 	"encoding/csv"
 	"fmt"
 	"io"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/xuri/excelize/v2"
 )
 
 // 导入常量上限：单文件 20MB、5000 行；超限返回明确错误码（docs/46 A-02）。
@@ -24,11 +27,11 @@ type Error struct {
 func (e *Error) Error() string { return e.Message }
 
 var (
-	ErrFileTooLarge    = &Error{Code: "file_too_large", Message: "文件超过 20MB 上限，请拆分后导入"}
-	ErrTooManyRows     = &Error{Code: "too_many_rows", Message: "报表超过 5000 行上限，请拆分后导入"}
-	ErrXLSXUnavailable = &Error{Code: "xlsx_unavailable", Message: "XLSX 解析需独立依赖工单引入 XLSX 库（当前未接线）"}
-	ErrEmptyInput      = &Error{Code: "empty_input", Message: "报表内容为空，请先导出 CSV 或粘贴链接文本"}
-	ErrMalformedCSV    = &Error{Code: "malformed_csv", Message: "CSV 格式无法解析，请检查分隔符与引号"}
+	ErrFileTooLarge  = &Error{Code: "file_too_large", Message: "文件超过 20MB 上限，请拆分后导入"}
+	ErrTooManyRows   = &Error{Code: "too_many_rows", Message: "报表超过 5000 行上限，请拆分后导入"}
+	ErrMalformedXLSX = &Error{Code: "malformed_xlsx", Message: "XLSX 报表损坏或不是有效的 Excel 文件，请检查后重新导入"}
+	ErrEmptyInput    = &Error{Code: "empty_input", Message: "报表内容为空，请先导出 CSV 或粘贴链接文本"}
+	ErrMalformedCSV  = &Error{Code: "malformed_csv", Message: "CSV 格式无法解析，请检查分隔符与引号"}
 )
 
 // Kind 事实类型。
@@ -39,16 +42,16 @@ const (
 
 // Record 是解析后的单条外部事实（账号或作品）。
 type Record struct {
-	Kind        string             `json:"kind"`
-	Row         int                `json:"row"`
-	ExternalKey string             `json:"external_key"`
-	DisplayName string             `json:"display_name,omitempty"`
-	Title       string             `json:"title,omitempty"`
-	Platform    string             `json:"platform"`
-	CapturedAt  *time.Time         `json:"captured_at,omitempty"`
-	PublishAt   *time.Time         `json:"publish_at,omitempty"`
-	Metrics     map[string]any     `json:"metrics"`
-	Raw         map[string]string  `json:"raw,omitempty"`
+	Kind        string            `json:"kind"`
+	Row         int               `json:"row"`
+	ExternalKey string            `json:"external_key"`
+	DisplayName string            `json:"display_name,omitempty"`
+	Title       string            `json:"title,omitempty"`
+	Platform    string            `json:"platform"`
+	CapturedAt  *time.Time        `json:"captured_at,omitempty"`
+	PublishAt   *time.Time        `json:"publish_at,omitempty"`
+	Metrics     map[string]any    `json:"metrics"`
+	Raw         map[string]string `json:"raw,omitempty"`
 }
 
 // RowError 逐行校验错误，预览步骤可定位到具体行与字段。
@@ -60,13 +63,13 @@ type RowError struct {
 
 // Result 是一次解析的完整产物。
 type Result struct {
-	Format   string             `json:"format"`
-	Provider string             `json:"provider"`
-	Headers  []string           `json:"headers"`
-	Mapping  map[string]string  `json:"mapping"`
-	Records  []Record           `json:"records"`
-	Errors   []RowError         `json:"errors"`
-	RowCount int                `json:"row_count"`
+	Format   string            `json:"format"`
+	Provider string            `json:"provider"`
+	Headers  []string          `json:"headers"`
+	Mapping  map[string]string `json:"mapping"`
+	Records  []Record          `json:"records"`
+	Errors   []RowError        `json:"errors"`
+	RowCount int               `json:"row_count"`
 }
 
 var dateLayouts = []string{
@@ -115,6 +118,34 @@ func ParseCSV(reader io.Reader, provider string, mapping map[string]string) (*Re
 		return nil, ErrEmptyInput
 	}
 
+	var rows [][]string
+	rowNum := 1
+	csvRowErrors := []RowError{}
+	for {
+		row, err := r.Read()
+		if err == io.EOF {
+			break
+		}
+		rowNum++
+		if err != nil {
+			csvRowErrors = append(csvRowErrors, RowError{Row: rowNum, Field: "_row", Message: "CSV 行解析失败"})
+			continue
+		}
+		if rowNum-1 > MaxRows {
+			return nil, ErrTooManyRows
+		}
+		rows = append(rows, row)
+	}
+
+	result := buildResult(headers, rows, provider, mapping)
+	result.Format = "csv"
+	result.Errors = append(csvRowErrors, result.Errors...)
+	result.RowCount = rowNum - 1
+	return result, nil
+}
+
+// buildResult 把表头 + 数据行归一为解析结果；CSV 与 XLSX 共用同一套字段映射、逐行校验与去重逻辑。
+func buildResult(headers []string, rows [][]string, provider string, mapping map[string]string) *Result {
 	mapping = normalizeMapping(mapping, provider, headers)
 	kind := KindAccount
 	if _, ok := mapping[FieldTitle]; ok {
@@ -124,102 +155,147 @@ func ParseCSV(reader io.Reader, provider string, mapping map[string]string) (*Re
 	}
 
 	result := &Result{
-		Format:   "csv",
 		Provider: provider,
 		Headers:  headers,
 		Mapping:  mapping,
 		Records:  []Record{},
 		Errors:   []RowError{},
 	}
-
 	seen := map[string]bool{}
-	rowNum := 1
-	for {
-		row, err := r.Read()
-		if err == io.EOF {
-			break
-		}
-		rowNum++
-		if err != nil {
-			result.Errors = append(result.Errors, RowError{Row: rowNum, Field: "_row", Message: "CSV 行解析失败"})
-			continue
-		}
-		if rowNum-1 > MaxRows {
-			return nil, ErrTooManyRows
-		}
-		raw := map[string]string{}
-		for i, cell := range row {
-			if i < len(headers) {
-				raw[headers[i]] = strings.TrimSpace(cell)
-			}
-		}
-
-		record := Record{Kind: kind, Row: rowNum, Metrics: map[string]any{}, Raw: raw}
-		fieldErrors := []RowError{}
-
-		for field, header := range mapping {
-			value := raw[header]
-			switch field {
-			case FieldExternalKey:
-				record.ExternalKey = value
-			case FieldDisplayName:
-				record.DisplayName = value
-			case FieldTitle:
-				record.Title = value
-			case FieldPlatform:
-				record.Platform = value
-			case FieldCapturedAt:
-				if t, ok := parseDate(value); ok {
-					record.CapturedAt = &t
-				} else if value != "" {
-					fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: field, Message: "采集时间格式无法识别"})
-				}
-			case FieldPublishAt:
-				if t, ok := parseDate(value); ok {
-					record.PublishAt = &t
-				} else if value != "" {
-					fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: field, Message: "发布时间格式无法识别"})
-				}
-			}
-		}
-
-		if record.ExternalKey == "" {
-			fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: FieldExternalKey, Message: "缺少账号/作品标识（昵称、ID 或链接）"})
-		} else if seen[record.ExternalKey] {
-			fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: FieldExternalKey, Message: "同文件内重复标识，已在行内去重"})
-		} else {
-			seen[record.ExternalKey] = true
-		}
-
-		// 未映射到标准字段的列进入指标；数字字符串归一为数值。
-		mappedHeaders := map[string]bool{}
-		for _, h := range mapping {
-			mappedHeaders[h] = true
-		}
-		for header, value := range raw {
-			if mappedHeaders[header] || value == "" {
-				continue
-			}
-			record.Metrics[header] = normalizeMetric(value)
-		}
-
-		if len(fieldErrors) > 0 {
-			result.Errors = append(result.Errors, fieldErrors...)
-			continue
-		}
-		result.Records = append(result.Records, record)
+	for i, row := range rows {
+		processRow(result, seen, headers, row, i+2, kind)
 	}
-	result.RowCount = rowNum - 1
+	result.RowCount = len(rows)
+	return result
+}
+
+// processRow 归一单行；命中校验错误时记入 result.Errors，不加入 Records。
+func processRow(result *Result, seen map[string]bool, headers []string, row []string, rowNum int, kind string) {
+	raw := map[string]string{}
+	for i, cell := range row {
+		if i < len(headers) {
+			raw[headers[i]] = strings.TrimSpace(cell)
+		}
+	}
+
+	record := Record{Kind: kind, Row: rowNum, Metrics: map[string]any{}, Raw: raw}
+	fieldErrors := []RowError{}
+
+	for field, header := range result.Mapping {
+		value := raw[header]
+		switch field {
+		case FieldExternalKey:
+			record.ExternalKey = value
+		case FieldDisplayName:
+			record.DisplayName = value
+		case FieldTitle:
+			record.Title = value
+		case FieldPlatform:
+			record.Platform = value
+		case FieldCapturedAt:
+			if t, ok := parseDate(value); ok {
+				record.CapturedAt = &t
+			} else if value != "" {
+				fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: field, Message: "采集时间格式无法识别"})
+			}
+		case FieldPublishAt:
+			if t, ok := parseDate(value); ok {
+				record.PublishAt = &t
+			} else if value != "" {
+				fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: field, Message: "发布时间格式无法识别"})
+			}
+		}
+	}
+
+	if record.ExternalKey == "" {
+		fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: FieldExternalKey, Message: "缺少账号/作品标识（昵称、ID 或链接）"})
+	} else if seen[record.ExternalKey] {
+		fieldErrors = append(fieldErrors, RowError{Row: rowNum, Field: FieldExternalKey, Message: "同文件内重复标识，已在行内去重"})
+	} else {
+		seen[record.ExternalKey] = true
+	}
+
+	// 未映射到标准字段的列进入指标；数字字符串归一为数值。
+	mappedHeaders := map[string]bool{}
+	for _, h := range result.Mapping {
+		mappedHeaders[h] = true
+	}
+	for header, value := range raw {
+		if mappedHeaders[header] || value == "" {
+			continue
+		}
+		record.Metrics[header] = normalizeMetric(value)
+	}
+
+	if len(fieldErrors) > 0 {
+		result.Errors = append(result.Errors, fieldErrors...)
+		return
+	}
+	result.Records = append(result.Records, record)
+}
+
+// ParseXLSX 解析 XLSX 报表（用户自行导出的 Excel 工作簿；只读取单元格文本，不执行宏 / 公式 / 外部链接）。
+// 解析库为 D-252.2 经安全评审批准引入；解析边界做 panic 回收，损坏 / 非法工作簿收口为稳定错误码
+// malformed_xlsx，不把库内部 panic 透传到 HTTP 层。
+func ParseXLSX(reader io.Reader, provider string, mapping map[string]string) (res *Result, err error) {
+	defer func() {
+		if rec := recover(); rec != nil {
+			res = nil
+			err = ErrMalformedXLSX
+		}
+	}()
+
+	cr := &countingReader{r: reader, limit: MaxFileBytes}
+	raw, err := io.ReadAll(cr)
+	if err != nil {
+		return nil, err
+	}
+	if len(raw) == 0 {
+		return nil, ErrEmptyInput
+	}
+
+	// XLSX 是 ZIP 容器：入口文件限制 20MB，但解压后仍需单独限额，避免压缩炸弹耗尽内存/磁盘。
+	f, err := excelize.OpenReader(bytes.NewReader(raw), excelize.Options{
+		UnzipSizeLimit:    256 << 20,
+		UnzipXMLSizeLimit: 64 << 20,
+	})
+	if err != nil {
+		return nil, ErrMalformedXLSX
+	}
+	defer f.Close()
+
+	sheets := f.GetSheetList()
+	if len(sheets) == 0 {
+		return nil, ErrMalformedXLSX
+	}
+	rows, err := f.GetRows(sheets[0])
+	if err != nil {
+		return nil, ErrMalformedXLSX
+	}
+	if len(rows) == 0 {
+		return nil, ErrEmptyInput
+	}
+	headers := trimHeaders(rows[0])
+	if headerBlank(headers) {
+		return nil, ErrEmptyInput
+	}
+	if len(rows)-1 > MaxRows {
+		return nil, ErrTooManyRows
+	}
+
+	result := buildResult(headers, rows[1:], provider, mapping)
+	result.Format = "xlsx"
 	return result, nil
 }
 
-// ParseXLSX 预留 XLSX 解析接口。当前 go.mod 未引入 XLSX 依赖，按 docs/46 A-02 口径：
-// 不新增依赖，返回明确错误码；XLSX 支持需独立依赖工单引入库后接线。
-func ParseXLSX(reader io.Reader, provider string, mapping map[string]string) (*Result, error) {
-	_ = reader
-	_ = provider
-	_ = mapping
-	return nil, ErrXLSXUnavailable
+// headerBlank 判断表头是否整列为空（无有效列名）。
+func headerBlank(headers []string) bool {
+	for _, h := range headers {
+		if strings.TrimSpace(h) != "" {
+			return false
+		}
+	}
+	return true
 }
 
 // ParseLinkText 解析粘贴的链接文本。每行一条作品事实：可写「标题 链接」（空白/制表符/竖线分隔），

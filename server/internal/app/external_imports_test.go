@@ -11,6 +11,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/xuri/excelize/v2"
 )
 
 // A-02 / UA-02-3：外部数据导入预览 / 提交 / 幂等 / 权限 / 工作区隔离。
@@ -119,7 +120,7 @@ func TestExternalImportPreviewCommitIdempotent(t *testing.T) {
 	var committed struct {
 		ImportID     uuid.UUID `json:"import_id"`
 		Status       string    `json:"status"`
-		AccountCount int      `json:"account_count"`
+		AccountCount int       `json:"account_count"`
 		WorkCount    int       `json:"work_count"`
 	}
 	if err := json.Unmarshal(body, &committed); err != nil {
@@ -280,13 +281,124 @@ func TestExternalImportWorkspaceIsolation(t *testing.T) {
 	assertExternalErr(t, st, body, "not_found")
 }
 
-// TestExternalImportXLSXUnavailable：未接线 XLSX 依赖时返回明确错误码。
-func TestExternalImportXLSXUnavailable(t *testing.T) {
+// externalXLSXFixture 在测试内生成一张 XLSX 内存包（写入 -> 读回），不提交二进制夹具。
+func externalXLSXFixture(t *testing.T, rows [][]string) []byte {
+	t.Helper()
+	f := excelize.NewFile()
+	defer f.Close()
+	sheet := f.GetSheetName(0)
+	for r, row := range rows {
+		for c, v := range row {
+			cell, err := excelize.CoordinatesToCellName(c+1, r+1)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := f.SetCellValue(sheet, cell, v); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	buf, err := f.WriteToBuffer()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+// TestExternalImportXLSXPreviewCommit：XLSX 预览解析 -> 提交落库 -> 重复提交幂等（端到端最小链路）。
+func TestExternalImportXLSXPreviewCommit(t *testing.T) {
 	owner := ownerIdentity(t)
-	req := externalMultipartRequest(t, "qiangua", "report.xlsx", "fake-xlsx-bytes")
+	rows := [][]string{
+		{"昵称", "粉丝数", "点赞数", "收藏数", "评论数", "采集时间"},
+		{"示例账号A", "12,000", "34000", "8600", "1200", "2026-12-20 10:00:00"},
+		{"示例账号B", "8,600", "21000", "5400", "860", "2026-12-20 10:00:00"},
+	}
+	raw := externalXLSXFixture(t, rows)
+	req := externalMultipartRequest(t, "qiangua", "accounts.xlsx", string(raw))
 	st, body := env.callExternal(t, env.srv.previewExternalImport, owner, http.MethodPost,
 		"/api/v1/external-imports/preview", req, nil)
-	assertExternalErr(t, st, body, "xlsx_unavailable")
+	if st != http.StatusOK {
+		t.Fatalf("preview: %d %s", st, body)
+	}
+	var preview externalImportDTO
+	if err := json.Unmarshal(body, &preview); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_account_fact WHERE import_id=$1`, preview.ID)
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_import WHERE id=$1`, preview.ID)
+		if preview.SourceID != nil {
+			_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_source WHERE id=$1`, *preview.SourceID)
+		}
+	})
+	if len(preview.Records) != 2 {
+		t.Fatalf("records=%d, want 2", len(preview.Records))
+	}
+	if len(preview.Errors) != 0 {
+		t.Fatalf("errors=%v, want none", preview.Errors)
+	}
+	if preview.Format != "xlsx" {
+		t.Fatalf("format=%s, want xlsx", preview.Format)
+	}
+	if preview.Mapping["external_key"] != "昵称" {
+		t.Fatalf("mapping external_key=%s", preview.Mapping["external_key"])
+	}
+
+	// 提交落库。
+	st, body = env.callExternal(t, env.srv.commitExternalImport, owner, http.MethodPost,
+		"/api/v1/external-imports/"+preview.ID.String()+"/commit", nil,
+		map[string]string{"id": preview.ID.String()})
+	if st != http.StatusOK {
+		t.Fatalf("commit: %d %s", st, body)
+	}
+	var committed struct {
+		ImportID     uuid.UUID `json:"import_id"`
+		Status       string    `json:"status"`
+		AccountCount int       `json:"account_count"`
+		WorkCount    int       `json:"work_count"`
+	}
+	if err := json.Unmarshal(body, &committed); err != nil {
+		t.Fatalf("decode commit: %v", err)
+	}
+	if committed.Status != "committed" || committed.AccountCount != 2 || committed.WorkCount != 0 {
+		t.Fatalf("commit summary: %+v", committed)
+	}
+
+	var factCount int
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM external_account_fact WHERE import_id=$1`, preview.ID).Scan(&factCount); err != nil {
+		t.Fatal(err)
+	}
+	if factCount != 2 {
+		t.Fatalf("account facts=%d, want 2", factCount)
+	}
+
+	// 重复提交：幂等返回，不新增事实行。
+	st, body = env.callExternal(t, env.srv.commitExternalImport, owner, http.MethodPost,
+		"/api/v1/external-imports/"+preview.ID.String()+"/commit", nil,
+		map[string]string{"id": preview.ID.String()})
+	if st != http.StatusOK {
+		t.Fatalf("re-commit: %d %s", st, body)
+	}
+	var again struct {
+		Idempotent   bool `json:"idempotent"`
+		AccountCount int  `json:"account_count"`
+	}
+	if err := json.Unmarshal(body, &again); err != nil {
+		t.Fatalf("decode re-commit: %v", err)
+	}
+	if !again.Idempotent || again.AccountCount != 0 {
+		t.Fatalf("re-commit summary: %+v", again)
+	}
+}
+
+// TestExternalImportXLSXCorrupt：损坏 / 非 OOXML 包收口为 malformed_xlsx（422）。
+func TestExternalImportXLSXCorrupt(t *testing.T) {
+	owner := ownerIdentity(t)
+	req := externalMultipartRequest(t, "qiangua", "report.xlsx", "fake-xlsx-bytes-not-a-zip")
+	st, body := env.callExternal(t, env.srv.previewExternalImport, owner, http.MethodPost,
+		"/api/v1/external-imports/preview", req, nil)
+	assertExternalErr(t, st, body, "malformed_xlsx")
 }
 
 // TestExternalImportLinkText：链接文本入口解析为作品事实。
