@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"testing"
+
+	"github.com/google/uuid"
 )
 
 // W16 ACD 盘点 / A-07：情报来源写入口角色边界回归。
@@ -14,10 +16,12 @@ import (
 func TestW16ACDIntelligenceSourceOwnerOnlyBoundary(t *testing.T) {
 	ws, _ := intelWS(t)
 
-	// owner 可创建来源（正向对照）。
+	// owner 可创建来源（正向对照）。使用独立 subreddit，避免与同包预设/来源测试的
+	// 固定 LocalLLaMA rising 记录在共享测试库中撞 (workspace_id, subreddit, sort_mode)。
+	subreddit := "W16ACD_" + uuid.NewString()[:8]
 	created := env.callIntel(t, env.srv.createIntelligenceSource, ws, "owner", http.MethodPost,
 		"/api/v1/intelligence/sources", map[string]any{
-			"tier": "rss", "subreddit": "LocalLLaMA", "sort_mode": "rising", "interval_min": 15,
+			"tier": "rss", "subreddit": subreddit, "sort_mode": "rising", "interval_min": 15,
 		})
 	if created.status != http.StatusOK {
 		t.Fatalf("owner create: %d %s", created.status, created.body)
