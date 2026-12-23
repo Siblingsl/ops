@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+ok 1 - 枚举失败：进程调用报错 → enum_failed，windows 为空，不回传旧清单
+  ---
+  duration_ms: 4.1481
+  type: 'test'
+  ...
+# Subtest: 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+ok 2 - 枚举降级：stdout 非 JSON → enum_parse_failed，windows 为空
+  ---
+  duration_ms: 0.9992
+  type: 'test'
+  ...
+# Subtest: 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+ok 3 - 枚举归一：单对象（非数组）被包成数组，缺 Id / 标题的条目被过滤
+  ---
+  duration_ms: 0.9696
+  type: 'test'
+  ...
+# Subtest: 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+ok 4 - 枚举脱敏：进程名截 64、标题截 120，pid 数值化，缺省字段不抛
+  ---
+  duration_ms: 0.5612
+  type: 'test'
+  ...
+# Subtest: 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+ok 5 - 硬禁区标记：进程名 / 标题命中禁区即 forbidden，良性目标为 false
+  ---
+  duration_ms: 0.434
+  type: 'test'
+  ...
+# Subtest: 空枚举：空白 stdout 解析为空清单，不报错
+ok 6 - 空枚举：空白 stdout 解析为空清单，不报错
+  ---
+  duration_ms: 1.4209
+  type: 'test'
+  ...
+# Subtest: 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+ok 7 - 默认 runner 接缝：缺省 runner 即 defaultEnumRunner，且枚举脚本由内部生成（不接受外部脚本）
+  ---
+  duration_ms: 0.7109
+  type: 'test'
+  ...
+# Subtest: P01: 发现文档解析
+ok 8 - P01: 发现文档解析
+  ---
+  duration_ms: 121.2435
+  type: 'test'
+  ...
+# Subtest: P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+ok 9 - P01: 授权成功 → 令牌落盘（加密）→ statusView 无令牌明文
+  ---
+  duration_ms: 54.3586
+  type: 'test'
+  ...
+# Subtest: P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+ok 10 - P01: state 不匹配 → needs_reauth + state_mismatch，不发 token 请求
+  ---
+  duration_ms: 29.3041
+  type: 'test'
+  ...
+# Subtest: P01: issuer 与服务器 origin 不符 → 拒绝授权
+ok 11 - P01: issuer 与服务器 origin 不符 → 拒绝授权
+  ---
+  duration_ms: 25.1674
+  type: 'test'
+  ...
+# Subtest: P01: 过期令牌 accessToken 静默刷新一次
+ok 12 - P01: 过期令牌 accessToken 静默刷新一次
+  ---
+  duration_ms: 54.6957
+  type: 'test'
+  ...
+# Subtest: P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+ok 13 - P01: 刷新失败（invalid_grant）→ needs_reauth，令牌清空
+  ---
+  duration_ms: 38.4571
+  type: 'test'
+  ...
+# Subtest: P01: 撤销清理令牌文件并调撤销端点
+ok 14 - P01: 撤销清理令牌文件并调撤销端点
+  ---
+  duration_ms: 28.9092
+  type: 'test'
+  ...
+# Subtest: P01: 加密存储不可用时不落盘令牌（内存保留）
+ok 15 - P01: 加密存储不可用时不落盘令牌（内存保留）
+  ---
+  duration_ms: 28.3496
+  type: 'test'
+  ...
+# Subtest: P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+ok 16 - P01: PKCE 形状（verifier 43+ 字符，challenge 是其 SHA-256 base64url）
+  ---
+  duration_ms: 1.0748
+  type: 'test'
+  ...
+# Subtest: E15: 发现不可达 → needs_reauth，不进入授权页
+ok 17 - E15: 发现不可达 → needs_reauth，不进入授权页
+  ---
+  duration_ms: 2.094
+  type: 'test'
+  ...
+# Subtest: E15: 缺 client_id → needs_reauth client_id_required
+ok 18 - E15: 缺 client_id → needs_reauth client_id_required
+  ---
+  duration_ms: 16.1508
+  type: 'test'
+  ...
+# Subtest: E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+ok 19 - E15: 回调 error=access_denied → needs_reauth，不发 token 请求
+  ---
+  duration_ms: 29.7871
+  type: 'test'
+  ...
+# Subtest: E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+ok 20 - E15: token 响应缺 access_token → needs_reauth token_response_missing_access_token
+  ---
+  duration_ms: 38.7643
+  type: 'test'
+  ...
+# Subtest: E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+ok 21 - E15: 无 refresh_token → 刷新返回 null 并转 needs_reauth
+  ---
+  duration_ms: 21.696
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 单次刷新后重试成功；只刷新一次
+ok 22 - E15: HTTP 401 单次刷新后重试成功；只刷新一次
+  ---
+  duration_ms: 43.9752
+  type: 'test'
+  ...
+# Subtest: E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+ok 23 - E15: HTTP 401 且刷新失败 → 401 原样上抛，不无限重试
+  ---
+  duration_ms: 41.2326
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 804.1431

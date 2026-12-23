@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: parseArgs：默认值与 --prod / --allow-ghsa / --fail-on 解析
+ok 1 - parseArgs：默认值与 --prod / --allow-ghsa / --fail-on 解析
+  ---
+  duration_ms: 12.1148
+  type: 'test'
+  ...
+# Subtest: normalizeAudit：空审计与单条 advisory 归一化
+ok 2 - normalizeAudit：空审计与单条 advisory 归一化
+  ---
+  duration_ms: 2.0286
+  type: 'test'
+  ...
+# Subtest: decide：空审计通过
+ok 3 - decide：空审计通过
+  ---
+  duration_ms: 0.6075
+  type: 'test'
+  ...
+# Subtest: decide：已登记的 plist 高危可豁免通过
+ok 4 - decide：已登记的 plist 高危可豁免通过
+  ---
+  duration_ms: 0.4214
+  type: 'test'
+  ...
+# Subtest: decide：新增未登记高危必须阻断（不能被宽泛忽略）
+ok 5 - decide：新增未登记高危必须阻断（不能被宽泛忽略）
+  ---
+  duration_ms: 0.398
+  type: 'test'
+  ...
+# Subtest: decide：仅 moderate 属于信息项，不阻断
+ok 6 - decide：仅 moderate 属于信息项，不阻断
+  ---
+  duration_ms: 0.3568
+  type: 'test'
+  ...
+# Subtest: decide：allowlist 中登记但本次未上报的 GHSA 判 stale 并失败
+ok 7 - decide：allowlist 中登记但本次未上报的 GHSA 判 stale 并失败
+  ---
+  duration_ms: 0.2391
+  type: 'test'
+  ...
+# Subtest: decide：未在 KNOWN_ALLOWLIST 台账登记的 GHSA 禁止豁免并抛错
+ok 8 - decide：未在 KNOWN_ALLOWLIST 台账登记的 GHSA 禁止豁免并抛错
+  ---
+  duration_ms: 0.3679
+  type: 'test'
+  ...
+# Subtest: KNOWN_ALLOWLIST：plist 条目字段齐全（包、区间、日期、原因、文档）
+ok 9 - KNOWN_ALLOWLIST：plist 条目字段齐全（包、区间、日期、原因、文档）
+  ---
+  duration_ms: 1.2159
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337.3232

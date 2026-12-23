@@ -1,0 +1,1 @@
+internal\documentparse\wasm_memory_windows.go:71:30: possible misuse of unsafe.Pointer

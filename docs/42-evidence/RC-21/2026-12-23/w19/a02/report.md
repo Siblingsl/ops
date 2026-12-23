@@ -211,3 +211,12 @@
 - `docs/46-未完成功能实施总规划与并行任务拆解-2026-12-21.md` L1297（受保护，未改）
 
 另：W19 e16 证据报告中记录的 `parse.go` WIP 阻断（`ErrXLSXUnavailable` / `Result.Kind` 未定义）已由本轮实现消除。
+
+---
+
+## 8. Organizer 复核补记（2026-12-23）
+
+- 在 `ParseXLSX` 的 `excelize.OpenReader` 上补充 ZIP 解压限额：`UnzipSizeLimit=256MiB`、`UnzipXMLSizeLimit=64MiB`，避免 20MB 压缩输入解压为超大 XML 的压缩炸弹风险；超限返回 `malformed_xlsx`（随 `26950453` 提交）。
+- `go.mod/go.sum` 变更命中 `TestWASISourceMatchesGeneratedArtifact` 源哈希校验；已运行 `server/scripts/build-agent-document-parser.ps1` 重建 `server/internal/documentparse/parser.wasm` 与 `parser-source.sha256`（`bcae9232`），复跑 `go test ./internal/documentparse -count=1` 56.533s PASS。
+- 真实三家脱敏样表仍缺，外部未验结论不变。
+- 报告前文“未 commit”为切片交付时状态；最终提交哈希见 `docs/90` D-252 W19 结果表。
