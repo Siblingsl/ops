@@ -58,4 +58,8 @@
   - ACD 顺序回归定向 PASS（见 §2）。
   - 视觉快照差异核对：官方 runner 18 张 vs 当前仓库 18 张，仅 5 张不同并已替换（见 §3）。
   - 组织者串行全量验证见 `../organizer-verification.md`；renderer 单测/类型检查/G-02/路由守卫通过。
-- 远程：提交 `3133796e` 推送后应触发新一轮 Actions；最终运行状态以推送后 `gh run view` 记录补登（若用户未要求本轮 push，则此项如实记为待 push 后观察）。
+- 远程复验（修复提交及 W19 全部提交已推送 `575c785e..38ee6736`；未 force push）：
+  - GitHub Actions CI Run **`51287261113`**（`headSha=38ee6736`）→ **overall success**。
+  - 7 个 job 全绿：`server` success、`audit` success、`desktop` success、`desktop-e2e` success、`e2e (1)` success、`e2e (2)` success、`e2e (3)` success。
+  - 说明：上一轮失败的两个 job（server 的 ACD 唯一约束失败、e2e (2) 的 5 张 Linux 视觉快照失败）在本轮 GitHub runner 上均验证通过。
+  - 同 push 的 `Dependency Graph` Run `51287265705` success；`Deploy` Run `51287261186` 在收口时仍 in_progress（部署流水线不属于 build/test/audit，未记为 CI 失败或通过）。

@@ -51,7 +51,7 @@ W19 按 `docs/90` D-252 执行；提交切片：
 
 ## 4. CI 与远程漏洞
 
-详见 `ci/report.md`。基线 Run `51274586258` 的 `audit`/`desktop`/`desktop-e2e`/`e2e(1)`/`e2e(3)` success；修复 `server` ACD 唯一约束碰撞与 `e2e(2)` 5 张 Linux 视觉快照后，推送 `3133796e`（及后续 W19 提交）触发的新一轮 Actions 结果以 `gh run view` 补登。Dependabot open=0，远程提示的 1 critical + 1 high 对应已 fixed 的 vite/es-toolkit。
+详见 `ci/report.md`。基线 Run `51274586258` 的 `audit`/`desktop`/`desktop-e2e`/`e2e(1)`/`e2e(3)` success；修复 `server` ACD 唯一约束碰撞与 `e2e(2)` 5 张 Linux 视觉快照后，推送 `3133796e`（及后续 W19 提交）触发的新一轮 Actions 结果以 `gh run view` 补登。Dependabot open=0，远程提示的 1 critical + 1 high 对应已 fixed 的 vite/es-toolkit。修复提交随 W19 全部提交已推送 `575c785e..38ee6736`（未 force push）；GitHub Actions CI Run **`51287261113`**（`headSha=38ee6736`）**overall success**，7 个 job（server / audit / desktop / desktop-e2e / e2e(1) / e2e(2) / e2e(3)）全部 success；上一轮 server ACD 与 e2e(2) 视觉快照失败均在 GitHub runner 复验通过。Dependency Graph Run `51287265705` success；Deploy Run `51287261186` 收口时 in_progress（不属于 build/test/audit）。
 
 ## 5. 未验证 / 外部阻塞
 
