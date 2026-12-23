@@ -1,6 +1,6 @@
 package db
 
-// F-04 / UF-04-1 迁移与数据兼容演练（00145–00157，含 D-05 的 00157_video_slice_list）。
+// F-04 / UF-04-1 迁移与数据兼容演练（00145–00158，含 D-05 的 00157_video_slice_list 与 D-237 第二阶段的 00158_agent_batch_grant）。
 // 本文件是 scripts/f04-migration-drill/run-drill.ps1 调用的可复跑演练入口：
 //   - TestF04FreshUpDrill：空库全量 Up 到最新版本，记录耗时与版本号；二次 Up 验证幂等；
 //   - TestF04LegacyUpgradeDrill：停在 00144 的旧库写入代表性旧表行，升级到最新版本，
@@ -29,7 +29,7 @@ func f04GooseSetup(t *testing.T) {
 	}
 }
 
-// 00145–00157 引入的新表清单（含 00157 的 work_video_slice），用于空库 Up 后的结构核对。
+// 00145–00158 引入的新表清单（含 00157 的 work_video_slice、00158 的 agent_batch_grant 与其逐项审计表），用于空库 Up 后的结构核对。
 var f04NewTables = []string{
 	"creation_template_version",
 	"skill_exclusion_log",
@@ -53,6 +53,8 @@ var f04NewTables = []string{
 	"agent_routine_task_run",
 	"account_ecosystem_link",
 	"work_video_slice",
+	"agent_batch_grant",
+	"agent_batch_grant_item_audit",
 }
 
 func f04TableExists(t *testing.T, db *sql.DB, table string) bool {
@@ -633,6 +635,38 @@ func TestF04PerMigrationGuardMatrix(t *testing.T) {
 			},
 			downErr: "拒绝回退",
 			tables:  []string{"work_video_slice"},
+		},
+		{
+			version: 158,
+			label:   "00158_agent_batch_grant",
+			setup: func(t *testing.T, db *sql.DB) {
+				wsID := f04Workspace(t, db)
+				ownerID := f04User(t, db, "abg-owner")
+				itemID := uuid.NewString()
+				var grantID string
+				if err := db.QueryRow(`INSERT INTO agent_batch_grant
+					(workspace_id, user_id, action_type, item_ids, item_hashes, manifest_hash, token_hash, max_items, ttl_minutes, expires_at)
+					VALUES ($1,$2,'readonly',ARRAY[$3::uuid],ARRAY[$4],$5,$6,5,10,now()+interval '10 minutes') RETURNING id`,
+					wsID, ownerID, itemID, "hash-"+itemID, "manifest-f04", "tokenhash-f04").Scan(&grantID); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`INSERT INTO agent_batch_grant_item_audit
+					(grant_id, workspace_id, user_id, item_id, item_hash, action_type, status, error_code, result_digest, attempt)
+					VALUES ($1,$2,$3,$4,$5,'readonly','succeeded','','digest-f04',1)`,
+					grantID, wsID, ownerID, itemID, "hash-"+itemID); err != nil {
+					t.Fatal(err)
+				}
+			},
+			cleanup: func(t *testing.T, db *sql.DB) {
+				if _, err := db.Exec(`DELETE FROM agent_batch_grant_item_audit`); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := db.Exec(`DELETE FROM agent_batch_grant`); err != nil {
+					t.Fatal(err)
+				}
+			},
+			downErr: "拒绝破坏性回滚",
+			tables:  []string{"agent_batch_grant_item_audit", "agent_batch_grant"},
 		},
 	}
 
