@@ -1,0 +1,63 @@
+# W19 E-17 定向测试结果日志（RC-21 / 2026-12-23）
+
+环境：Windows 本机，Go 1.26.12，测试库 `ops_test`（PostgreSQL :5440，dev compose）。
+工作目录：`F:\code\project\OPS\server`。
+
+## 1. 本次新增用例（E17 协作边界回归）
+
+命令：
+```
+go test ./internal/app/ -run 'TestE17' -count=1
+```
+结果：退出码 0，`ok  ops/internal/app  20.785s`（9 例全部通过）。
+
+覆盖用例：
+- TestE17InviteJoinAssignsRoleAndAudit
+- TestE17InviteRevokedRejectsJoin
+- TestE17InviteExpiredRejectsJoin
+- TestE17InviteUseLimitRejectsJoin
+- TestE17InviteInvalidCodeRejectsJoin
+- TestE17LastOwnerGuards
+- TestE17NonOwnerCannotManageMembers
+- TestE17TransferOwnershipFlow
+- TestE17ReviewReturnIsolationAndPermission
+
+## 2. 既有协作相关回归子集（确认未被本次改动破坏）
+
+命令：
+```
+go test ./internal/app/ -run 'TestCK03|TestAssignee|TestReview|TestAudit|TestBE02|TestInvite|TestPresence|TestAgentBrowser|TestCollab|TestComment' -count=1
+```
+结果：退出码 0，`ok  ops/internal/app  38.415s`。
+
+## 3. CK-03 既有退回链路基线（改动前）
+
+命令：
+```
+go test ./internal/app/ -run 'TestCK03' -count=1
+```
+结果：退出码 0，`ok  ops/internal/app  34.916s`。
+
+## 4. 静态检查
+
+命令：
+```
+go vet ./internal/app/
+```
+结果：退出码 0（vet-exit=0）。
+
+## 5. 未计入证据的干扰运行（如实记录）
+
+- 另有两次 `go test -run TestHC` / `go vet` 失败：现象为 `401 unauthenticated`、链接缓存
+  `cannot open file ... The system cannot find the file specified`。
+- 根因：`server/internal/app` 测试固定共用并 DROP/CREATE `ops_test`，本轮多路 agent 同时
+  跑 app 测试互相清库，且共享默认 GOCACHE 被并发编译竞争；属环境并发干扰，非本次新增
+  `w19_e17_collab_boundary_test.go` 引入。未为此改生产代码、未放宽/删除任何既有测试。
+- 一次 `go test -run TestE17 -v` 因并发消息打断未跑完，未形成完整报告；待全部 agent 停止后
+  由协调方串行复跑确认。
+
+## 6. 未验证 / 阻塞
+
+- 未跑 app 全量 `go test ./internal/app/`（并发清库环境下结果不可信）。
+- HC-01～HC-31 红线套件未在本次独占环境复验；本次仅新增测试文件，未触碰 `hc_test.go`。
+- 真实平台账号 / 真人协作 / 生产数据链路未验证（本地 mock）。
