@@ -1011,6 +1011,8 @@ export type AgentWorkbenchFeatureName =
   | 'agent_routines'
   // D-246（UINT-W4）：外部数据 Provider 自动同步（A-06，默认关闭，D-236：无官方 API/书面授权前仅用手动导入）。
   | 'external_provider_sync'
+  // D-250（B-11 / D-237 第二阶段）：显式勾选清单 + 一次性授权 + 逐项审计；首批只读，默认关闭。
+  | 'agent_batch_grant'
 
 export interface SystemSettings {
   registration_open: boolean

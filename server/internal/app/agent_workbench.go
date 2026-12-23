@@ -50,6 +50,8 @@ var agentWorkbenchFeatureNames = []string{
 	"agent_routines",
 	// D-246（W4 接线）：外部数据 Provider 自动同步开关，默认关闭（D-236 合规口径：无官方 API/书面授权前保持关闭，仅用 A-02 手动导入）。
 	"external_provider_sync",
+	// D-250（B-11 / D-237 第二阶段）：显式勾选清单 + 一次性授权 + 逐项审计；首批只读，默认关闭。
+	"agent_batch_grant",
 }
 
 // agentFeatureDefaultOn 是 D-187 已批准的 A 档 11 项：未配置 env / DB 时默认开。

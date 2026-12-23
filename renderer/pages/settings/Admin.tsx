@@ -48,6 +48,7 @@ const AGENT_FEATURE_LABELS: { name: AgentWorkbenchFeatureName; label: string; hi
   { name: 'content_conversion', label: '多形态内容转换', hint: '逐篇预览→确认→生成新作品（保留原作品）；不批量、不自动转换', reason: '默认关闭；真实模型抽检未验，反向矩阵待 owner D-242 拍板' },
   { name: 'agent_routines', label: '智能体例行任务', hint: '受限定时任务：只读采集/生成建议/待确认卡片，写工具与外部写入由服务端硬拒绝', reason: 'D-237 第一阶段默认关闭；真实运行产出待确认卡片待验' },
   { name: 'external_provider_sync', label: '外部数据自动同步', hint: '千瓜/蝉妈妈/灰豚官方 API 或书面授权后的增量同步；无授权时保持手动导入', reason: 'D-236：无官方 API 凭据/书面授权前保持关闭，仅用 A-02 手动导入' },
+  { name: 'agent_batch_grant', label: '批量授权（只读清单）', hint: '用户逐项勾选有限清单后一次性授权，逐项校验/审计/重试；不含批量草稿入库或写入，外部发布永不无人值守', reason: 'D-250 / D-237 第二阶段默认关闭；首批仅只读动作，写入类待二次批准' },
 ]
 
 // 与服务端 agentFeatureDefaultOn 保持一致（由 renderer/tests/admin-feature-labels.test.mjs 逐项核对）。

@@ -268,6 +268,10 @@ func agentClassifiedRouteList() map[string]string {
 		"GET /api/v1/agent/restricted-routines/{id}/runs",
 		"POST /api/v1/agent/restricted-routines/{id}/runs",
 		"GET /api/v1/agent/restricted-routines/{id}/runs/{runId}",
+		// UINT-W17（B-11 / D-250）：显式勾选清单 + 一次性授权 + 逐项审计（首批只读；不进入智能体工具目录）。
+		"POST /api/v1/agent/grants",
+		"POST /api/v1/agent/grants/{id}/revoke",
+		"POST /api/v1/agent/grants/{id}/items/{itemId}/apply",
 		// UINT-W5：A-08 行业竞品分析（页面逐条操作/只读聚合，不进入智能体工具目录）。
 		"GET /api/v1/competitors/accounts",
 		"POST /api/v1/competitors/accounts",

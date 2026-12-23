@@ -1499,7 +1499,8 @@
       "00154_work_conversion.sql",
       "00155_agent_routine.sql",
       "00156_account_ecosystem_link.sql",
-      "00157_video_slice_list.sql"
+      "00157_video_slice_list.sql",
+      "00158_agent_batch_grant.sql"
     ],
     "shell": {
       "nav": [
@@ -1681,6 +1682,7 @@
     },
     "flags": {
       "names": [
+        "agent_batch_grant",
         "agent_roles",
         "agent_routines",
         "artifacts",
@@ -2136,6 +2138,20 @@
       "change": "added",
       "decision": "D-247",
       "reason": "D-05 视频形态跨平台派生切片清单（D-247）"
+    },
+    {
+      "category": "migration",
+      "id": "00158_agent_batch_grant.sql",
+      "change": "added",
+      "decision": "D-250",
+      "reason": "B-11 / D-237 第二阶段：显式勾选清单 + 一次性授权 + 逐项审计（首批只读，flag 默认关）"
+    },
+    {
+      "category": "flag",
+      "id": "agent_batch_grant",
+      "change": "added",
+      "decision": "D-250",
+      "reason": "D-250 Q7：B-11 批量授权 flag 默认关（首批只读动作，写入类待二次批准）"
     },
     {
       "category": "route",

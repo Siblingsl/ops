@@ -457,6 +457,8 @@ func (s *Server) buildRouter() http.Handler {
 			// UINT-W4 接线：A-02 外部数据导入、B-10 受限例行任务、B-12 排版模板、B-14 多形态内容转换、C-05 视频号校验/生态绑定、C-06 B站校验、A-08 竞品分析。
 			s.registerExternalDataRoutes(r)
 			s.registerAgentRoutineRoutes(r)
+			// UINT-W17（B-11 / D-250）：批量授权（首批只读；flag 默认关）。
+			s.registerAgentGrantRoutes(r)
 			s.registerLayoutTemplateRoutes(r)
 			s.registerContentConversionRoutes(r)
 			registerWechatChannelsRoutes(r, s)
