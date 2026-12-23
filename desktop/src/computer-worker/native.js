@@ -20,37 +20,48 @@ const { scopeDetail } = require('./scope');
 
 const MAX_WINDOW_TITLE_LEN = 120;
 
-/** 枚举可见顶层窗口（PowerShell：有主窗口的进程）。返回脱敏摘要（pid/标题/进程名）。 */
-function listWindows() {
+/** 默认本机枚举 runner：隔离 worker 内执行只读 PowerShell 枚举脚本（不接受外部句柄/脚本）。 */
+function defaultEnumRunner(script, callback) {
+  execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', script],
+    { timeout: 10_000, windowsHide: true, maxBuffer: 512 * 1024 }, callback);
+}
+
+/**
+ * 枚举可见顶层窗口（PowerShell：有主窗口的进程）。返回脱敏摘要（pid/标题/进程名）。
+ * `runner` 仅为无真 GUI 定向测试注入的接缝；生产路径走 defaultEnumRunner，脚本内容不变。
+ * 失败与降级：进程调用失败 → enum_failed；输出非 JSON → enum_parse_failed；
+ * 两者都回 `windows: []`，不把部分旧清单当成可用枚举结果。
+ */
+function listWindows(runner) {
+  const run = typeof runner === 'function' ? runner : defaultEnumRunner;
   return new Promise((resolve) => {
     const script =
       "Get-Process | Where-Object { $_.MainWindowTitle -ne '' } | " +
       "Select-Object Id,ProcessName,MainWindowTitle | ConvertTo-Json -Compress";
-    execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', script],
-      { timeout: 10_000, windowsHide: true, maxBuffer: 512 * 1024 },
-      (err, stdout) => {
-        if (err) {
-          resolve({ ok: false, error: 'enum_failed: ' + err.message.slice(0, 120), windows: [] });
-          return;
-        }
-        let parsed;
-        try {
-          parsed = JSON.parse(stdout || '[]');
-        } catch {
-          resolve({ ok: false, error: 'enum_parse_failed', windows: [] });
-          return;
-        }
-        const list = Array.isArray(parsed) ? parsed : [parsed];
-        const windows = list
-          .filter((w) => w && w.Id && w.MainWindowTitle)
-          .map((w) => ({
-            pid: Number(w.Id),
-            process: String(w.ProcessName || '').slice(0, 64),
-            title: String(w.MainWindowTitle || '').slice(0, MAX_WINDOW_TITLE_LEN),
-            forbidden: isHardForbidden(w.ProcessName) || isHardForbidden(w.MainWindowTitle),
-          }));
-        resolve({ ok: true, windows });
-      });
+    run(script, (err, stdout) => {
+      if (err) {
+        const message = err && err.message ? String(err.message).slice(0, 120) : 'enumeration failed';
+        resolve({ ok: false, error: 'enum_failed: ' + message, windows: [] });
+        return;
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(stdout || '[]');
+      } catch {
+        resolve({ ok: false, error: 'enum_parse_failed', windows: [] });
+        return;
+      }
+      const list = Array.isArray(parsed) ? parsed : [parsed];
+      const windows = list
+        .filter((w) => w && w.Id && w.MainWindowTitle)
+        .map((w) => ({
+          pid: Number(w.Id),
+          process: String(w.ProcessName || '').slice(0, 64),
+          title: String(w.MainWindowTitle || '').slice(0, MAX_WINDOW_TITLE_LEN),
+          forbidden: isHardForbidden(w.ProcessName) || isHardForbidden(w.MainWindowTitle),
+        }));
+      resolve({ ok: true, windows });
+    });
   });
 }
 
@@ -974,7 +985,7 @@ async function executeActionChain(pid, path, action, value, wait) {
 }
 
 module.exports = {
-  listWindows, windowIdentity, foregroundWindow,
+  listWindows, defaultEnumRunner, windowIdentity, foregroundWindow,
   readRawTree, observeOnce, readUIA, invokeUIA, invokeByPath, resolveAndObserve,
   PATTERN_LABELS, probePatternFeatures, psPatternScript, invokePatternByPath, executeActionChain,
   readStateByPath, psStateScript, normalizeStateRecord,

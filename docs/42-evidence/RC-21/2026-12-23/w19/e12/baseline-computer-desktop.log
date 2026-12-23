@@ -1,0 +1,1218 @@
+TAP version 13
+# Subtest: 登记后可按 grant 取 pid/generation/摘要
+ok 1 - 登记后可按 grant 取 pid/generation/摘要
+  ---
+  duration_ms: 1.5827
+  type: 'test'
+  ...
+# Subtest: 旧 generation 不覆盖新授权
+ok 2 - 旧 generation 不覆盖新授权
+  ---
+  duration_ms: 0.3267
+  type: 'test'
+  ...
+# Subtest: 未登记/已撤销返回 null（executor 据此回 unknown_outcome）
+ok 3 - 未登记/已撤销返回 null（executor 据此回 unknown_outcome）
+  ---
+  duration_ms: 0.3226
+  type: 'test'
+  ...
+# Subtest: 非法 pid 不登记；clear 返回被清理的 grant 列表
+ok 4 - 非法 pid 不登记；clear 返回被清理的 grant 列表
+  ---
+  duration_ms: 1.5409
+  type: 'test'
+  ...
+# Subtest: P4-11: 正常终态——领取→执行→回执 succeeded 带 result
+ok 5 - P4-11: 正常终态——领取→执行→回执 succeeded 带 result
+  ---
+  duration_ms: 4.7813
+  type: 'test'
+  ...
+# Subtest: P4-11: CAS 失败（claimed!=true）不派发、不回执
+ok 6 - P4-11: CAS 失败（claimed!=true）不派发、不回执
+  ---
+  duration_ms: 3.1472
+  type: 'test'
+  ...
+# Subtest: P4-11: 一次 tick 最多执行 1 条写类（计数断言，红线 2）
+ok 7 - P4-11: 一次 tick 最多执行 1 条写类（计数断言，红线 2）
+  ---
+  duration_ms: 0.8844
+  type: 'test'
+  ...
+# Subtest: P4-11: generation 失配 → unknown_outcome 不派发 + invalidate
+ok 8 - P4-11: generation 失配 → unknown_outcome 不派发 + invalidate
+  ---
+  duration_ms: 0.4188
+  type: 'test'
+  ...
+# Subtest: P4-11: 断网/未就绪 → 不领取 + invalidate
+ok 9 - P4-11: 断网/未就绪 → 不领取 + invalidate
+  ---
+  duration_ms: 0.3696
+  type: 'test'
+  ...
+# Subtest: P4-11: worker 超时 → unknown_outcome + computer_timeout
+ok 10 - P4-11: worker 超时 → unknown_outcome + computer_timeout
+  ---
+  duration_ms: 0.3209
+  type: 'test'
+  ...
+# Subtest: P4-11: 读类可到 10 条但逐条领取
+ok 11 - P4-11: 读类可到 10 条但逐条领取
+  ---
+  duration_ms: 0.925
+  type: 'test'
+  ...
+# Subtest: P4-11: scheduleNextMs 退避语义与 browser 同款（复用同一函数）
+ok 12 - P4-11: scheduleNextMs 退避语义与 browser 同款（复用同一函数）
+  ---
+  duration_ms: 0.3001
+  type: 'test'
+  ...
+# Subtest: R11-D2: 功能闸门关闭的同一轮询错误连续出现只记一条，恢复后重新告警
+ok 13 - R11-D2: 功能闸门关闭的同一轮询错误连续出现只记一条，恢复后重新告警
+  ---
+  duration_ms: 1.683
+  type: 'test'
+  ...
+# Subtest: DEV-CU P0-6: 契约版本常量两侧逐字一致
+ok 14 - DEV-CU P0-6: 契约版本常量两侧逐字一致
+  ---
+  duration_ms: 2.4637
+  type: 'test'
+  ...
+# Subtest: P3-6: 三通道已注册（observe/act/invalidate）
+ok 15 - P3-6: 三通道已注册（observe/act/invalidate）
+  ---
+  duration_ms: 1324.494
+  type: 'test'
+  ...
+# Subtest: P3-6: computer:uia-act 参数逐个校验（pid/grant/generation/ref/action）
+ok 16 - P3-6: computer:uia-act 参数逐个校验（pid/grant/generation/ref/action）
+  ---
+  duration_ms: 4.4402
+  type: 'test'
+  ...
+# Subtest: P3-6: computer:uia-act 错误映射（worker 语义码透传，其余统一 unavailable）
+ok 17 - P3-6: computer:uia-act 错误映射（worker 语义码透传，其余统一 unavailable）
+  ---
+  duration_ms: 1.2388
+  type: 'test'
+  ...
+# Subtest: P3-6: computer:uia-invalidate 固定意图 + grant_id 校验
+ok 18 - P3-6: computer:uia-invalidate 固定意图 + grant_id 校验
+  ---
+  duration_ms: 0.8919
+  type: 'test'
+  ...
+# Subtest: P3-6: requireComputerCaller 来源校验不被绕过
+ok 19 - P3-6: requireComputerCaller 来源校验不被绕过
+  ---
+  duration_ms: 0.5437
+  type: 'test'
+  ...
+# Subtest: DT-04: host 暴露 readUIA（转发 pid+target_summary，返回 controls 白名单）
+ok 20 - DT-04: host 暴露 readUIA（转发 pid+target_summary，返回 controls 白名单）
+  ---
+  duration_ms: 15.6415
+  type: 'test'
+  ...
+# Subtest: DT-04: host 暴露 invokeUIA（转发 pid+automation_id+value+target_summary）
+ok 21 - DT-04: host 暴露 invokeUIA（转发 pid+automation_id+value+target_summary）
+  ---
+  duration_ms: 20.7906
+  type: 'test'
+  ...
+# Subtest: DT-04: worker 失败如实上抛（hard_forbidden 不被吞）
+ok 22 - DT-04: worker 失败如实上抛（hard_forbidden 不被吞）
+  ---
+  duration_ms: 8.5914
+  type: 'test'
+  ...
+# Subtest: DT-04: preload 暴露 readComputerUIA / invokeComputerUIA 固定意图
+ok 23 - DT-04: preload 暴露 readComputerUIA / invokeComputerUIA 固定意图
+  ---
+  duration_ms: 17.295
+  type: 'test'
+  ...
+# Subtest: DT-04: preload 拒绝越界 schema（>200 controls、进程路径字段、非白名单值）
+ok 24 - DT-04: preload 拒绝越界 schema（>200 controls、进程路径字段、非白名单值）
+  ---
+  duration_ms: 2.5513
+  type: 'test'
+  ...
+# Subtest: DT-04: preload 参数校验（pid 正整数、automation_id 非空且限长）
+ok 25 - DT-04: preload 参数校验（pid 正整数、automation_id 非空且限长）
+  ---
+  duration_ms: 3.2236
+  type: 'test'
+  ...
+# Subtest: DT-04: worker 真实输出能被 preload 白名单接受（P1-3 集成，非 mock）
+ok 26 - DT-04: worker 真实输出能被 preload 白名单接受（P1-3 集成，非 mock） # SKIP 需真实桌面：设 OPS_UIA_MANUAL=1 开启（本机 2026-11-12 已实测通过）
+  ---
+  duration_ms: 0.5962
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: IPC 注册点含 3 个 DT-04 固定意图，不夹带截图 / 批量 / 开放执行通道
+ok 27 - T7/CF-DESK-08: IPC 注册点含 3 个 DT-04 固定意图，不夹带截图 / 批量 / 开放执行通道
+  ---
+  duration_ms: 5.0634
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: uia-read 转发到 host.readUIA，requireComputerCaller 先于 host 调用
+ok 28 - T7/CF-DESK-08: uia-read 转发到 host.readUIA，requireComputerCaller 先于 host 调用
+  ---
+  duration_ms: 2.2083
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: uia-invoke 四参数透传，value ≤32768、target_summary ≤256
+ok 29 - T7/CF-DESK-08: uia-invoke 四参数透传，value ≤32768、target_summary ≤256
+  ---
+  duration_ms: 0.8151
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: 非业务窗调用被 requireComputerCaller 拒绝且 host 零调用
+ok 30 - T7/CF-DESK-08: 非业务窗调用被 requireComputerCaller 拒绝且 host 零调用
+  ---
+  duration_ms: 1.8232
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: 参数校验在本地拒绝（非法 pid / 空·超长 automation_id / 非对象），不触达 host
+ok 31 - T7/CF-DESK-08: 参数校验在本地拒绝（非法 pid / 空·超长 automation_id / 非对象），不触达 host
+  ---
+  duration_ms: 3.1098
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: worker 失败如实透出（worker_ 前缀原样回传，硬禁区不伪造成功）
+ok 32 - T7/CF-DESK-08: worker 失败如实透出（worker_ 前缀原样回传，硬禁区不伪造成功）
+  ---
+  duration_ms: 1.8666
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: 完整链路 mock worker → host → IPC → preload → 渲染器四键白名单
+ok 33 - T7/CF-DESK-08: 完整链路 mock worker → host → IPC → preload → 渲染器四键白名单
+  ---
+  duration_ms: 34.8017
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: C09 脱敏——进程路径 / 截图 / 窗口全集 / 句柄字段整批拒绝；选窗只回 4 键不透明摘要
+ok 34 - T7/CF-DESK-08: C09 脱敏——进程路径 / 截图 / 窗口全集 / 句柄字段整批拒绝；选窗只回 4 键不透明摘要
+  ---
+  duration_ms: 11.2084
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: 四段链路符号齐备（worker / host / IPC / preload / renderer 类型 / main 接线）
+ok 35 - T7/CF-DESK-08: 四段链路符号齐备（worker / host / IPC / preload / renderer 类型 / main 接线）
+  ---
+  duration_ms: 8.7683
+  type: 'test'
+  ...
+# Subtest: T7/CF-DESK-08: 边界守卫——服务端执行入口钉死、computer_use 默认关、既有 7 例 UIA 定向未删改
+ok 36 - T7/CF-DESK-08: 边界守卫——服务端执行入口钉死、computer_use 默认关、既有 7 例 UIA 定向未删改
+  ---
+  duration_ms: 6.486
+  type: 'test'
+  ...
+# Subtest: P2-7: 入参逐项越界 → pid_invalid / computer_invalid_args
+ok 37 - P2-7: 入参逐项越界 → pid_invalid / computer_invalid_args
+  ---
+  duration_ms: 7.451
+  type: 'test'
+  ...
+# Subtest: P2-7: 硬禁区先于其它入参校验
+ok 38 - P2-7: 硬禁区先于其它入参校验
+  ---
+  duration_ms: 0.5098
+  type: 'test'
+  ...
+# Subtest: P2-7: interactive_only 只留可交互节点及其祖先
+ok 39 - P2-7: interactive_only 只留可交互节点及其祖先
+  ---
+  duration_ms: 1.0188
+  type: 'test'
+  ...
+# Subtest: P2-7: max_depth 裁剪保留层级并标注 depth_trimmed
+ok 40 - P2-7: max_depth 裁剪保留层级并标注 depth_trimmed
+  ---
+  duration_ms: 0.9676
+  type: 'test'
+  ...
+# Subtest: P2-7: root_ref 子树投影标记 projected，且不改变原树的裁剪语义
+ok 41 - P2-7: root_ref 子树投影标记 projected，且不改变原树的裁剪语义
+  ---
+  duration_ms: 0.3484
+  type: 'test'
+  ...
+# Subtest: P2-7: 先裁剪后分配 —— ref 只落在裁剪后的树上，ref_count 自洽
+ok 42 - P2-7: 先裁剪后分配 —— ref 只落在裁剪后的树上，ref_count 自洽
+  ---
+  duration_ms: 5.9132
+  type: 'test'
+  ...
+# Subtest: P2-7: 结构投影后 path_is_absolute 标 false（整窗观察才为 true）
+ok 43 - P2-7: 结构投影后 path_is_absolute 标 false（整窗观察才为 true）
+  ---
+  duration_ms: 1.3088
+  type: 'test'
+  ...
+# Subtest: P2-7: compact 折叠透明 wrapper，但不吞掉有 role 的容器
+ok 44 - P2-7: compact 折叠透明 wrapper，但不吞掉有 role 的容器
+  ---
+  duration_ms: 0.9717
+  type: 'test'
+  ...
+# Subtest: P2-7: 输出字段集符合 §4.5，且内部字段不外泄
+ok 45 - P2-7: 输出字段集符合 §4.5，且内部字段不外泄
+  ---
+  duration_ms: 1.101
+  type: 'test'
+  ...
+# Subtest: P2-7: 输出可被 §4.5 JSON Schema 校验（含 1 层/深层/投影三种形态）
+ok 46 - P2-7: 输出可被 §4.5 JSON Schema 校验（含 1 层/深层/投影三种形态）
+  ---
+  duration_ms: 8.5792
+  type: 'test'
+  ...
+# Subtest: P2-7: 入参错不发 PowerShell（快速失败）
+ok 47 - P2-7: 入参错不发 PowerShell（快速失败）
+  ---
+  duration_ms: 1.4274
+  type: 'test'
+  ...
+# Subtest: P2-7: 窗口不在时返回 computer_target_changed（不加 timeout 包装）
+ok 48 - P2-7: 窗口不在时返回 computer_target_changed（不加 timeout 包装）
+  ---
+  duration_ms: 2241.5256
+  type: 'test'
+  ...
+# Subtest: P2-7 IPC: uia_observe 的拒绝顺序与错误码
+ok 49 - P2-7 IPC: uia_observe 的拒绝顺序与错误码
+  ---
+  duration_ms: 1087.5327
+  type: 'test'
+  ...
+# Subtest: P2-7: 真实窗口 observe（OPS_UIA_SPAWN=1 opt-in）
+ok 50 - P2-7: 真实窗口 observe（OPS_UIA_SPAWN=1 opt-in） # SKIP 未设 OPS_UIA_SPAWN=1
+  ---
+  duration_ms: 0.968
+  type: 'test'
+  ...
+# Subtest: P2-6: 需求矩阵 7 行逐项锁定
+ok 51 - P2-6: 需求矩阵 7 行逐项锁定
+  ---
+  duration_ms: 3.9617
+  type: 'test'
+  ...
+# Subtest: P2-6: 每个动作都有 gate 需要的错误码映射
+ok 52 - P2-6: 每个动作都有 gate 需要的错误码映射
+  ---
+  duration_ms: 0.3452
+  type: 'test'
+  ...
+# Subtest: P2-6: headed_requirement / pointer_delivery / receives_events 三态锁定
+ok 53 - P2-6: headed_requirement / pointer_delivery / receives_events 三态锁定
+  ---
+  duration_ms: 1.8838
+  type: 'test'
+  ...
+# Subtest: P2-6 visible: hidden / offscreen / 零尺寸 fail，缺 bounds 三态
+ok 54 - P2-6 visible: hidden / offscreen / 零尺寸 fail，缺 bounds 三态
+  ---
+  duration_ms: 1.2401
+  type: 'test'
+  ...
+# Subtest: P2-6 stable: 未采样 unknown，采样成功 pass
+ok 55 - P2-6 stable: 未采样 unknown，采样成功 pass
+  ---
+  duration_ms: 0.566
+  type: 'test'
+  ...
+# Subtest: P2-6 enabled: 三态判定
+ok 56 - P2-6 enabled: 三态判定
+  ---
+  duration_ms: 2.5698
+  type: 'test'
+  ...
+# Subtest: P2-6 editable: 只有写类动作受检
+ok 57 - P2-6 editable: 只有写类动作受检
+  ---
+  duration_ms: 0.8055
+  type: 'test'
+  ...
+# Subtest: P2-6 action_supported: 枚举 + 能力
+ok 58 - P2-6 action_supported: 枚举 + 能力
+  ---
+  duration_ms: 0.6642
+  type: 'test'
+  ...
+# Subtest: P2-6 policy: 需要物理光标或显式要求抢焦点时拒绝
+ok 59 - P2-6 policy: 需要物理光标或显式要求抢焦点时拒绝
+  ---
+  duration_ms: 1.3903
+  type: 'test'
+  ...
+# Subtest: P2-6: 全部 pass 时 actionable，任一门禁失败则 not_delivered
+ok 60 - P2-6: 全部 pass 时 actionable，任一门禁失败则 not_delivered
+  ---
+  duration_ms: 2.0871
+  type: 'test'
+  ...
+# Subtest: P2-6: 唯一阻塞项是 stable 时才进采样循环
+ok 61 - P2-6: 唯一阻塞项是 stable 时才进采样循环
+  ---
+  duration_ms: 0.5292
+  type: 'test'
+  ...
+# Subtest: P2-6: 稳定采样常量与 3 次/34ms 判据
+ok 62 - P2-6: 稳定采样常量与 3 次/34ms 判据
+  ---
+  duration_ms: 0.6566
+  type: 'test'
+  ...
+# Subtest: P2-6: 0.5px 容差逐项判定
+ok 63 - P2-6: 0.5px 容差逐项判定
+  ---
+  duration_ms: 0.6382
+  type: 'test'
+  ...
+# Subtest: P2-6: sampleUntilStable 采到 3 次才返回，deadline 耗尽返回失败
+ok 64 - P2-6: sampleUntilStable 采到 3 次才返回，deadline 耗尽返回失败
+  ---
+  duration_ms: 1.1245
+  type: 'test'
+  ...
+# Subtest: P3-1: WORKER_ACTIONS 14 项逐字锁表（顺序也是契约）
+ok 65 - P3-1: WORKER_ACTIONS 14 项逐字锁表（顺序也是契约）
+  ---
+  duration_ms: 5.6626
+  type: 'test'
+  ...
+# Subtest: P3-1: 枚举外动作 → computer_action_not_supported
+ok 66 - P3-1: 枚举外动作 → computer_action_not_supported
+  ---
+  duration_ms: 3.4513
+  type: 'test'
+  ...
+# Subtest: P3-1: 静态命令表全覆盖且无拼接
+ok 67 - P3-1: 静态命令表全覆盖且无拼接
+  ---
+  duration_ms: 1.9465
+  type: 'test'
+  ...
+# Subtest: P3-1: 用户文本经单引号转义，$ 与反引号不插值
+ok 68 - P3-1: 用户文本经单引号转义，$ 与反引号不插值
+  ---
+  duration_ms: 0.625
+  type: 'test'
+  ...
+# Subtest: P3-1: value 截断到 32768（与既有 ipc 行为一致）
+ok 69 - P3-1: value 截断到 32768（与既有 ipc 行为一致）
+  ---
+  duration_ms: 0.4879
+  type: 'test'
+  ...
+# Subtest: P3-1: 只有文本动作接受 value
+ok 70 - P3-1: 只有文本动作接受 value
+  ---
+  duration_ms: 0.7769
+  type: 'test'
+  ...
+# Subtest: P3-1: 外部 automation_id / hwnd / 坐标 / 脚本一律拒绝
+ok 71 - P3-1: 外部 automation_id / hwnd / 坐标 / 脚本一律拒绝
+  ---
+  duration_ms: 0.7811
+  type: 'test'
+  ...
+# Subtest: P3-1: ref 必须来自本 grant 的有效快照
+ok 72 - P3-1: ref 必须来自本 grant 的有效快照
+  ---
+  duration_ms: 0.8821
+  type: 'test'
+  ...
+# Subtest: P3-1: 旧 automation_id 分支由契约版本控制
+ok 73 - P3-1: 旧 automation_id 分支由契约版本控制
+  ---
+  duration_ms: 0.5066
+  type: 'test'
+  ...
+# Subtest: P3-1: 缺 action 时按 value 回落到 click / set_value
+ok 74 - P3-1: 缺 action 时按 value 回落到 click / set_value
+  ---
+  duration_ms: 0.8003
+  type: 'test'
+  ...
+# Subtest: P3-1 IPC: 枚举外动作在进入窗口解析前被拒
+ok 75 - P3-1 IPC: 枚举外动作在进入窗口解析前被拒
+  ---
+  duration_ms: 218.8896
+  type: 'test'
+  ...
+# Subtest: P3-1 IPC: 拒绝顺序 —— 硬禁区 > pid > 动作枚举
+ok 76 - P3-1 IPC: 拒绝顺序 —— 硬禁区 > pid > 动作枚举
+  ---
+  duration_ms: 195.7573
+  type: 'test'
+  ...
+# Subtest: P3-1 IPC: ref 路径拒绝一切外部目标字段
+ok 77 - P3-1 IPC: ref 路径拒绝一切外部目标字段
+  ---
+  duration_ms: 172.4214
+  type: 'test'
+  ...
+# Subtest: P3-1 IPC: ref 不属于本 grant 的快照 → stale
+ok 78 - P3-1 IPC: ref 不属于本 grant 的快照 → stale
+  ---
+  duration_ms: 302.6981
+  type: 'test'
+  ...
+# Subtest: P3-1 IPC: 旧 automation_id 分支只放行 click / set_value
+ok 79 - P3-1 IPC: 旧 automation_id 分支只放行 click / set_value
+  ---
+  duration_ms: 247.5399
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 窗口截图：只回选中目标必要摘要，原图须凭同一 grant 在进程内读取
+ok 80 - CF-DESK-04 窗口截图：只回选中目标必要摘要，原图须凭同一 grant 在进程内读取
+  ---
+  duration_ms: 18.5344
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 摘要字段集合固定（新增字段必须显式评审，防脱敏回退）
+ok 81 - CF-DESK-04 摘要字段集合固定（新增字段必须显式评审，防脱敏回退）
+  ---
+  duration_ms: 1.0524
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 请求校验：硬禁区、pid、grant、run 与开放式参数一律拒绝
+ok 82 - CF-DESK-04 请求校验：硬禁区、pid、grant、run 与开放式参数一律拒绝
+  ---
+  duration_ms: 0.915
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 帧判定：任何越界情形都拒绝该图且不落明文
+ok 83 - CF-DESK-04 帧判定：任何越界情形都拒绝该图且不落明文
+  ---
+  duration_ms: 1.2168
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 每 run ≤10 张，超出拒绝且不新增批量入口
+ok 84 - CF-DESK-04 每 run ≤10 张，超出拒绝且不新增批量入口
+  ---
+  duration_ms: 5.1422
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 过期与失权：拒绝历史越权读取（C09）
+ok 85 - CF-DESK-04 过期与失权：拒绝历史越权读取（C09）
+  ---
+  duration_ms: 0.9309
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 默认采集脚本：窗口级 PrintWindow，不做全屏抓屏 / 不接受开放式输入
+ok 86 - CF-DESK-04 默认采集脚本：窗口级 PrintWindow，不做全屏抓屏 / 不接受开放式输入
+  ---
+  duration_ms: 3.2068
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 worker 协议：硬禁区 / 非法参数 / 缺授权在 backend 前即拒绝
+ok 87 - CF-DESK-04 worker 协议：硬禁区 / 非法参数 / 缺授权在 backend 前即拒绝
+  ---
+  duration_ms: 214.1875
+  type: 'test'
+  ...
+# Subtest: CF-DESK-04 worker 协议：撤销与计数可用、原图无 worker 出口、未知命令不变
+ok 88 - CF-DESK-04 worker 协议：撤销与计数可用、原图无 worker 出口、未知命令不变
+  ---
+  duration_ms: 197.7621
+  type: 'test'
+  ...
+# Subtest: P3-2: §4.7 链顺序逐行锁表
+ok 89 - P3-2: §4.7 链顺序逐行锁表
+  ---
+  duration_ms: 5.4211
+  type: 'test'
+  ...
+# Subtest: P3-2: 每个 rung 都标 semantic_api，链里不存在物理投递
+ok 90 - P3-2: 每个 rung 都标 semantic_api，链里不存在物理投递
+  ---
+  duration_ms: 1.2389
+  type: 'test'
+  ...
+# Subtest: P3-2: 可用性守卫按 features 过滤
+ok 91 - P3-2: 可用性守卫按 features 过滤
+  ---
+  duration_ms: 1.0384
+  type: 'test'
+  ...
+# Subtest: P3-2: 首个 rung 成功即停，不做多余调用
+ok 92 - P3-2: 首个 rung 成功即停，不做多余调用
+  ---
+  duration_ms: 0.7755
+  type: 'test'
+  ...
+# Subtest: P3-2: absent 回退到下一 rung，全部耗尽 → action_failed + steps
+ok 93 - P3-2: absent 回退到下一 rung，全部耗尽 → action_failed + steps
+  ---
+  duration_ms: 2.6481
+  type: 'test'
+  ...
+# Subtest: P3-2: 已满足目标态 → satisfied_without_delivery，不产生副作用
+ok 94 - P3-2: 已满足目标态 → satisfied_without_delivery，不产生副作用
+  ---
+  duration_ms: 0.565
+  type: 'test'
+  ...
+# Subtest: P3-2: deadline 到了立刻停，按 not_delivered 返回
+ok 95 - P3-2: deadline 到了立刻停，按 not_delivered 返回
+  ---
+  duration_ms: 0.5848
+  type: 'test'
+  ...
+# Subtest: P3-2: HRESULT 分类矩阵（与上游 mutation.rs 一致）
+ok 96 - P3-2: HRESULT 分类矩阵（与上游 mutation.rs 一致）
+  ---
+  duration_ms: 0.4751
+  type: 'test'
+  ...
+# Subtest: P3-2: 链内失败按 HRESULT 映射成错误码
+ok 97 - P3-2: 链内失败按 HRESULT 映射成错误码
+  ---
+  duration_ms: 1.5856
+  type: 'test'
+  ...
+# Subtest: P3-2: PATTERN_LABELS 与 CHAIN_SPEC 双向一致（改一边必红）
+ok 98 - P3-2: PATTERN_LABELS 与 CHAIN_SPEC 双向一致（改一边必红）
+  ---
+  duration_ms: 2.8699
+  type: 'test'
+  ...
+# Subtest: P3-2: 未知 pattern 标签在执行前被拒，不会拼进脚本
+ok 99 - P3-2: 未知 pattern 标签在执行前被拒，不会拼进脚本
+  ---
+  duration_ms: 0.7838
+  type: 'test'
+  ...
+# Subtest: P3-2: 能力探测结果决定剪枝（value 只读 → 写类链为空）
+ok 100 - P3-2: 能力探测结果决定剪枝（value 只读 → 写类链为空）
+  ---
+  duration_ms: 0.6153
+  type: 'test'
+  ...
+# Subtest: P3-2: executeActionChain 对不存在的目标返回可分类错误（不加壳）
+ok 101 - P3-2: executeActionChain 对不存在的目标返回可分类错误（不加壳）
+  ---
+  duration_ms: 2229.1149
+  type: 'test'
+  ...
+# Subtest: P3-2: 真实记事本上的语义链（产品 ref 链路，OPS_UIA_SPAWN=1 opt-in）
+ok 102 - P3-2: 真实记事本上的语义链（产品 ref 链路，OPS_UIA_SPAWN=1 opt-in） # SKIP 未设 OPS_UIA_SPAWN=1
+  ---
+  duration_ms: 1.2039
+  type: 'test'
+  ...
+# Subtest: P3-2: 12 个 pattern 片段可被 PS 解析，且引用的类型/枚举都存在
+ok 103 - P3-2: 12 个 pattern 片段可被 PS 解析，且引用的类型/枚举都存在
+  ---
+  duration_ms: 1649.6705
+  type: 'test'
+  ...
+# Subtest: P3-3: 需要读回的动作恰好 8 个
+ok 104 - P3-3: 需要读回的动作恰好 8 个
+  ---
+  duration_ms: 4.3848
+  type: 'test'
+  ...
+# Subtest: P3-3 SetValue: 匹配 / 不符 / 证据不足
+ok 105 - P3-3 SetValue: 匹配 / 不符 / 证据不足
+  ---
+  duration_ms: 3.2115
+  type: 'test'
+  ...
+# Subtest: P3-3 Clear: 空串通过 / 非空失败 / 读不到为证据不足
+ok 106 - P3-3 Clear: 空串通过 / 非空失败 / 读不到为证据不足
+  ---
+  duration_ms: 0.9026
+  type: 'test'
+  ...
+# Subtest: P3-3 TypeText: 按选区 splice 后的期望值比对
+ok 107 - P3-3 TypeText: 按选区 splice 后的期望值比对
+  ---
+  duration_ms: 3.3544
+  type: 'test'
+  ...
+# Subtest: P3-3 Check / Uncheck: 目标态与证据不足
+ok 108 - P3-3 Check / Uncheck: 目标态与证据不足
+  ---
+  duration_ms: 3.9771
+  type: 'test'
+  ...
+# Subtest: P3-3 Toggle: before 与 after 必须相反，且改写为 Check/Uncheck
+ok 109 - P3-3 Toggle: before 与 after 必须相反，且改写为 Check/Uncheck
+  ---
+  duration_ms: 0.938
+  type: 'test'
+  ...
+# Subtest: P3-3 Expand / Collapse: 要求 states_complete
+ok 110 - P3-3 Expand / Collapse: 要求 states_complete
+  ---
+  duration_ms: 0.9869
+  type: 'test'
+  ...
+# Subtest: P3-3: 不需要读回的动作直接执行，不读状态
+ok 111 - P3-3: 不需要读回的动作直接执行，不读状态
+  ---
+  duration_ms: 0.3013
+  type: 'test'
+  ...
+# Subtest: P3-3: 50ms 轮询，未满足才继续，满足即停
+ok 112 - P3-3: 50ms 轮询，未满足才继续，满足即停
+  ---
+  duration_ms: 0.8645
+  type: 'test'
+  ...
+# Subtest: P3-3: 一直不匹配 → 400ms 上限后失败（不无限轮询）
+ok 113 - P3-3: 一直不匹配 → 400ms 上限后失败（不无限轮询）
+  ---
+  duration_ms: 3.1934
+  type: 'test'
+  ...
+# Subtest: P3-3: not_delivered 立即返回，不读回、不重试
+ok 114 - P3-3: not_delivered 立即返回，不读回、不重试
+  ---
+  duration_ms: 0.7593
+  type: 'test'
+  ...
+# Subtest: P3-3: 不确定错误仍读一次 after，把证据挂到错误上
+ok 115 - P3-3: 不确定错误仍读一次 after，把证据挂到错误上
+  ---
+  duration_ms: 0.5047
+  type: 'test'
+  ...
+# Subtest: P3-3: 值比对移植上游口径（换行 / 数值容差 / 大整数）
+ok 116 - P3-3: 值比对移植上游口径（换行 / 数值容差 / 大整数）
+  ---
+  duration_ms: 1.1225
+  type: 'test'
+  ...
+# Subtest: P3-3: normalizeSelection 形状归一（非法形状不越界校验）
+ok 117 - P3-3: normalizeSelection 形状归一（非法形状不越界校验）
+  ---
+  duration_ms: 0.4183
+  type: 'test'
+  ...
+# Subtest: P3-3: toObserved 把 readStateByPath 结果归一成判定侧形状
+ok 118 - P3-3: toObserved 把 readStateByPath 结果归一成判定侧形状
+  ---
+  duration_ms: 0.3841
+  type: 'test'
+  ...
+# Subtest: P3-3: throwIfFailed 只做形状转换，不改码与 detail
+ok 119 - P3-3: throwIfFailed 只做形状转换，不改码与 detail
+  ---
+  duration_ms: 1.2306
+  type: 'test'
+  ...
+# Subtest: P3-3: readStateByPath 归一 PS 输出（夹具注入，不依赖真窗口）
+ok 120 - P3-3: readStateByPath 归一 PS 输出（夹具注入，不依赖真窗口）
+  ---
+  duration_ms: 0.5249
+  type: 'test'
+  ...
+# Subtest: P3-3: psStateScript 可被 PS parser 解析，且引用的 UIA 成员都存在
+ok 121 - P3-3: psStateScript 可被 PS parser 解析，且引用的 UIA 成员都存在
+  ---
+  duration_ms: 2823.2619
+  type: 'test'
+  ...
+# Subtest: P3-3: 真实记事本上的读回验证（产品 ref 链路，OPS_UIA_SPAWN=1 opt-in）
+ok 122 - P3-3: 真实记事本上的读回验证（产品 ref 链路，OPS_UIA_SPAWN=1 opt-in） # SKIP 未设 OPS_UIA_SPAWN=1
+  ---
+  duration_ms: 5.4646
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 夹具自身：schema / 1 正 / 10 负 / 每条都有 expect 与说明
+ok 123 - CF-DESK-05 夹具自身：schema / 1 正 / 10 负 / 每条都有 expect 与说明
+  ---
+  duration_ms: 2.1214
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 独立脱敏复核：正例通过、10 条反例逐条命中原因码
+ok 124 - CF-DESK-05 独立脱敏复核：正例通过、10 条反例逐条命中原因码
+  ---
+  duration_ms: 5.2447
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 失败不落明文敏感：不入库、不回原图、主动丢弃明文引用
+ok 125 - CF-DESK-05 失败不落明文敏感：不入库、不回原图、主动丢弃明文引用
+  ---
+  duration_ms: 4.2178
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 脱敏证据：字段白名单固定，不含原文 / 标题 / 进程路径 / 其它窗口清单
+ok 126 - CF-DESK-05 脱敏证据：字段白名单固定，不含原文 / 标题 / 进程路径 / 其它窗口清单
+  ---
+  duration_ms: 2.688
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 image_digest 是不可逆摘要，不等于原图也不等于 window_digest
+ok 127 - CF-DESK-05 image_digest 是不可逆摘要，不等于原图也不等于 window_digest
+  ---
+  duration_ms: 0.9468
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 证据读取权限：换 grant / 不存在 / 过期 / 失权一律拒绝且不含敏感字段
+ok 128 - CF-DESK-05 证据读取权限：换 grant / 不存在 / 过期 / 失权一律拒绝且不含敏感字段
+  ---
+  duration_ms: 2.2828
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 未回退 T6：摘要仍是 11 键白名单、采集准入仍生效
+ok 129 - CF-DESK-05 未回退 T6：摘要仍是 11 键白名单、采集准入仍生效
+  ---
+  duration_ms: 0.9099
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 pngDimensions 边界：只认合法 IHDR，不猜、不默认放行
+ok 130 - CF-DESK-05 pngDimensions 边界：只认合法 IHDR，不猜、不默认放行
+  ---
+  duration_ms: 0.4359
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 默认 backend 脚本：提供虚拟屏几何证据，不伪造逐窗枚举、不采标题 / 路径
+ok 131 - CF-DESK-05 默认 backend 脚本：提供虚拟屏几何证据，不伪造逐窗枚举、不采标题 / 路径
+  ---
+  duration_ms: 0.9936
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 worker 协议 capture_evidence：缺参 / 开放式参数 / 无授权一律拒绝
+ok 132 - CF-DESK-05 worker 协议 capture_evidence：缺参 / 开放式参数 / 无授权一律拒绝
+  ---
+  duration_ms: 230.8841
+  type: 'test'
+  ...
+# Subtest: CF-DESK-05 出口边界：无原文命令、未新增 main IPC / preload / 服务端截图通道
+ok 133 - CF-DESK-05 出口边界：无原文命令、未新增 main IPC / preload / 服务端截图通道
+  ---
+  duration_ms: 7.7139
+  type: 'test'
+  ...
+# Subtest: P2-3: 单 grant 最多 8 个快照，超出淘汰最旧
+ok 134 - P2-3: 单 grant 最多 8 个快照，超出淘汰最旧
+  ---
+  duration_ms: 3.5813
+  type: 'test'
+  ...
+# Subtest: P2-3: 淘汰永不删 latest（maxPerGrant=0 也保留最新一次）
+ok 135 - P2-3: 淘汰永不删 latest（maxPerGrant=0 也保留最新一次）
+  ---
+  duration_ms: 1.895
+  type: 'test'
+  ...
+# Subtest: P2-3: 跨 grant 一律拒绝
+ok 136 - P2-3: 跨 grant 一律拒绝
+  ---
+  duration_ms: 0.6937
+  type: 'test'
+  ...
+# Subtest: P2-3: generation 变化直接 stale，不进入树比较
+ok 137 - P2-3: generation 变化直接 stale，不进入树比较
+  ---
+  duration_ms: 0.5024
+  type: 'test'
+  ...
+# Subtest: P2-3: uia_invalidate 清空指定 grant，不影响其它 grant
+ok 138 - P2-3: uia_invalidate 清空指定 grant，不影响其它 grant
+  ---
+  duration_ms: 0.4845
+  type: 'test'
+  ...
+# Subtest: P2-3: save 拒绝空 grant_id / snapshot_id
+ok 139 - P2-3: save 拒绝空 grant_id / snapshot_id
+  ---
+  duration_ms: 0.321
+  type: 'test'
+  ...
+# Subtest: P2-3: 不落盘——不创建 ~/.agent-desktop
+ok 140 - P2-3: 不落盘——不创建 ~/.agent-desktop
+  ---
+  duration_ms: 0.6534
+  type: 'test'
+  ...
+# Subtest: P2-3: worker 命令 uia_invalidate / ref_store_stats 可用
+ok 141 - P2-3: worker 命令 uia_invalidate / ref_store_stats 可用
+  ---
+  duration_ms: 254.9778
+  type: 'test'
+  ...
+# Subtest: P2-2: snapshot_id 形状与校验
+ok 142 - P2-2: snapshot_id 形状与校验
+  ---
+  duration_ms: 27.7353
+  type: 'test'
+  ...
+# Subtest: P2-2: RefMap 从 @e1 起自增，达 u32 上限抛 computer_internal
+ok 143 - P2-2: RefMap 从 @e1 起自增，达 u32 上限抛 computer_internal
+  ---
+  duration_ms: 9.3053
+  type: 'test'
+  ...
+# Subtest: P2-2: resolveRefTarget 拒绝裸 @e8 与畸形 ref，接受 @<sid>:e<N>
+ok 144 - P2-2: resolveRefTarget 拒绝裸 @e8 与畸形 ref，接受 @<sid>:e<N>
+  ---
+  duration_ms: 20.3991
+  type: 'test'
+  ...
+# Subtest: P2-2: 18 项 role 全部可分配；只读/泛化动作不触发分配
+ok 145 - P2-2: 18 项 role 全部可分配；只读/泛化动作不触发分配
+  ---
+  duration_ms: 1.0055
+  type: 'test'
+  ...
+# Subtest: P2-2: allocateTreeRefs 按 role/动作分配，并回填 RefEntry 字段
+ok 146 - P2-2: allocateTreeRefs 按 role/动作分配，并回填 RefEntry 字段
+  ---
+  duration_ms: 4.304
+  type: 'test'
+  ...
+# Subtest: P2-2: root_ref 指向根 ref（根可分配时），qualify 后全树带 snapshot 前缀
+ok 147 - P2-2: root_ref 指向根 ref（根可分配时），qualify 后全树带 snapshot 前缀
+  ---
+  duration_ms: 2.0075
+  type: 'test'
+  ...
+# Subtest: P2-2: ref_count 与树中 ref_id 数量可复算相等
+ok 148 - P2-2: ref_count 与树中 ref_id 数量可复算相等
+  ---
+  duration_ms: 1.4276
+  type: 'test'
+  ...
+# Subtest: P2-2: 序列化超 1MiB 抛 computer_internal 并提示 --root / max_depth
+ok 149 - P2-2: 序列化超 1MiB 抛 computer_internal 并提示 --root / max_depth
+  ---
+  duration_ms: 16.2457
+  type: 'test'
+  ...
+# Subtest: P2-2: compact 模式折叠无 ref 的单子 wrapper，保留有 ref 的节点
+ok 150 - P2-2: compact 模式折叠无 ref 的单子 wrapper，保留有 ref 的节点
+  ---
+  duration_ms: 1.1756
+  type: 'test'
+  ...
+# Subtest: P2-4 夹具①：节点消失 → stale_ref / saved_ref_absent
+ok 151 - P2-4 夹具①：节点消失 → stale_ref / saved_ref_absent
+  ---
+  duration_ms: 5.9206
+  type: 'test'
+  ...
+# Subtest: P2-4 夹具②：两个同名按钮 → ambiguous_target / saved_ref_ambiguous
+ok 152 - P2-4 夹具②：两个同名按钮 → ambiguous_target / saved_ref_ambiguous
+  ---
+  duration_ms: 1.2547
+  type: 'test'
+  ...
+# Subtest: P2-4 夹具③：窗口 pid 变化 → stale_ref / window_identity_changed + reason
+ok 153 - P2-4 夹具③：窗口 pid 变化 → stale_ref / window_identity_changed + reason
+  ---
+  duration_ms: 3.6127
+  type: 'test'
+  ...
+# Subtest: P2-4 夹具④：树被截断 → timeout / resolution_identity_unknown
+ok 154 - P2-4 夹具④：树被截断 → timeout / resolution_identity_unknown
+  ---
+  duration_ms: 1.1968
+  type: 'test'
+  ...
+# Subtest: P2-4 夹具⑤：正常唯一 → 返回该节点 path
+ok 155 - P2-4 夹具⑤：正常唯一 → 返回该节点 path
+  ---
+  duration_ms: 2.3505
+  type: 'test'
+  ...
+# Subtest: P2-4：value 不是身份（上游「mutable values are never identity」）
+ok 156 - P2-4：value 不是身份（上游「mutable values are never identity」）
+  ---
+  duration_ms: 1.6538
+  type: 'test'
+  ...
+# Subtest: P2-4：unique_at_capture 由身份谓词全树复算（无 AutomationId 也能判唯一）
+ok 157 - P2-4：unique_at_capture 由身份谓词全树复算（无 AutomationId 也能判唯一）
+  ---
+  duration_ms: 0.6269
+  type: 'test'
+  ...
+# Subtest: P2-4：身份不可证的 ref 在读树前被拒（规格步骤 7）
+ok 158 - P2-4：身份不可证的 ref 在读树前被拒（规格步骤 7）
+  ---
+  duration_ms: 0.7961
+  type: 'test'
+  ...
+# Subtest: P2-4：契约版本与 TS / Go 常量一致，旧分支按版本关闭
+ok 159 - P2-4：契约版本与 TS / Go 常量一致，旧分支按版本关闭
+  ---
+  duration_ms: 2.1141
+  type: 'test'
+  ...
+# Subtest: P2-4 真实旅程：用 ref 写入记事本并读回（需 OPS_UIA_MANUAL=1）
+ok 160 - P2-4 真实旅程：用 ref 写入记事本并读回（需 OPS_UIA_MANUAL=1） # SKIP 需真实桌面：设 OPS_UIA_MANUAL=1
+  ---
+  duration_ms: 6.3303
+  type: 'test'
+  ...
+# Subtest: P3-4: 五态 × retry 全表（§4.3 逐行）
+ok 161 - P3-4: 五态 × retry 全表（§4.3 逐行）
+  ---
+  duration_ms: 11.9169
+  type: 'test'
+  ...
+# Subtest: P3-4: disposition 反序列化必须自洽
+ok 162 - P3-4: disposition 反序列化必须自洽
+  ---
+  duration_ms: 0.7756
+  type: 'test'
+  ...
+# Subtest: P3-4: unknown 收敛（只读命令 / invalid_args → not_delivered）
+ok 163 - P3-4: unknown 收敛（只读命令 / invalid_args → not_delivered）
+  ---
+  duration_ms: 5.8849
+  type: 'test'
+  ...
+# Subtest: P3-4: recovery 只在 retry === safe 时输出
+ok 164 - P3-4: recovery 只在 retry === safe 时输出
+  ---
+  duration_ms: 0.9944
+  type: 'test'
+  ...
+# Subtest: P3-4: recovery 策略与常量照上游 recovery_for_code
+ok 165 - P3-4: recovery 策略与常量照上游 recovery_for_code
+  ---
+  duration_ms: 5.5283
+  type: 'test'
+  ...
+# Subtest: P3-4: 成功信封保留旧字段并追加 disposition
+ok 166 - P3-4: 成功信封保留旧字段并追加 disposition
+  ---
+  duration_ms: 0.7744
+  type: 'test'
+  ...
+# Subtest: P3-4: 失败信封形状与 recovery / report 落点
+ok 167 - P3-4: 失败信封形状与 recovery / report 落点
+  ---
+  duration_ms: 0.7723
+  type: 'test'
+  ...
+# Subtest: P3-4: 错误码表与 §4.2 逐项一致（16 个）
+ok 168 - P3-4: 错误码表与 §4.2 逐项一致（16 个）
+  ---
+  duration_ms: 7.4624
+  type: 'test'
+  ...
+# Subtest: P2-5: target_handle / title_hash 与主进程同一公式
+ok 169 - P2-5: target_handle / title_hash 与主进程同一公式
+  ---
+  duration_ms: 6.8153
+  type: 'test'
+  ...
+# Subtest: P2-5: 七种 reason 各一条
+ok 170 - P2-5: 七种 reason 各一条
+  ---
+  duration_ms: 6.4035
+  type: 'test'
+  ...
+# Subtest: P2-5: 多个原因同时命中时按固定顺序给出
+ok 171 - P2-5: 多个原因同时命中时按固定顺序给出
+  ---
+  duration_ms: 0.5691
+  type: 'test'
+  ...
+# Subtest: P2-5: detail 不泄漏窗口标题与进程名
+ok 172 - P2-5: detail 不泄漏窗口标题与进程名
+  ---
+  duration_ms: 3.3477
+  type: 'test'
+  ...
+# Subtest: P2-5: 动作前置探测保留 target_changed 的 detail.reason（真实窗口，不落动作）
+ok 173 - P2-5: 动作前置探测保留 target_changed 的 detail.reason（真实窗口，不落动作）
+  ---
+  duration_ms: 3483.631
+  type: 'test'
+  ...
+# Subtest: P2-5: 期望侧空字段跳过（当时没采到不误判）
+ok 174 - P2-5: 期望侧空字段跳过（当时没采到不误判）
+  ---
+  duration_ms: 0.5448
+  type: 'test'
+  ...
+# P25_IDENTITY_OK pid=17932 hwnd=6029410 handle=33140f611a1f2c5c50375e5651d8cedf bounds=4040da0f37699687
+# Subtest: P2-5 真实采样：windowIdentity 与选窗器同公式
+ok 175 - P2-5 真实采样：windowIdentity 与选窗器同公式
+  ---
+  duration_ms: 1397.4981
+  type: 'test'
+  ...
+# P25_FOREGROUND_OK pid=14060 hwnd=2359452
+# Subtest: P2-5 真实前台：采样可用，且 pid 不符时拒绝
+ok 176 - P2-5 真实前台：采样可用，且 pid 不符时拒绝
+  ---
+  duration_ms: 848.7433
+  type: 'test'
+  ...
+# Subtest: P2-5 真实动作：几何变化与前台切走都会被拒（需 OPS_UIA_MANUAL=1 且 OPS_UIA_SPAWN=1）
+ok 177 - P2-5 真实动作：几何变化与前台切走都会被拒（需 OPS_UIA_MANUAL=1 且 OPS_UIA_SPAWN=1） # SKIP 需 OPS_UIA_MANUAL=1 且 OPS_UIA_SPAWN=1（会开一个临时文件窗口）
+  ---
+  duration_ms: 2.1534
+  type: 'test'
+  ...
+# Subtest: P2-5: 窗口标题统一按 MAX_WINDOW_TITLE_LEN 截断，文档摘要仍取完整标题
+ok 178 - P2-5: 窗口标题统一按 MAX_WINDOW_TITLE_LEN 截断，文档摘要仍取完整标题
+  ---
+  duration_ms: 4.3759
+  type: 'test'
+  ...
+# Subtest: P2-1: 18 项 role 白名单唯一，且不含 ControlType 前缀
+ok 179 - P2-1: 18 项 role 白名单唯一，且不含 ControlType 前缀
+  ---
+  duration_ms: 5.3012
+  type: 'test'
+  ...
+# Subtest: P2-1: ControlType → role 映射，未知一律 unknown（不直传）
+ok 180 - P2-1: ControlType → role 映射，未知一律 unknown（不直传）
+  ---
+  duration_ms: 0.5076
+  type: 'test'
+  ...
+# Subtest: P2-1: 夹具三层树保留父子关系，children_count 原样
+ok 181 - P2-1: 夹具三层树保留父子关系，children_count 原样
+  ---
+  duration_ms: 7.0158
+  type: 'test'
+  ...
+# Subtest: P2-1: projectWindow 按深度裁剪，裁掉层级的 children_count 仍保留
+ok 182 - P2-1: projectWindow 按深度裁剪，裁掉层级的 children_count 仍保留
+  ---
+  duration_ms: 1.5062
+  type: 'test'
+  ...
+# Subtest: P2-1: complete 与 nodes_observed 均来自原始观测，不受裁剪影响
+ok 183 - P2-1: complete 与 nodes_observed 均来自原始观测，不受裁剪影响
+  ---
+  duration_ms: 0.8242
+  type: 'test'
+  ...
+# Subtest: P2-1: bounds 四舍五入为整数，hash 稳定且随几何变化
+ok 184 - P2-1: bounds 四舍五入为整数，hash 稳定且随几何变化
+  ---
+  duration_ms: 1.0609
+  type: 'test'
+  ...
+# Subtest: P2-1: 兼容视图 controls 为四键、type 带前缀并按上限裁剪
+ok 185 - P2-1: 兼容视图 controls 为四键、type 带前缀并按上限裁剪
+  ---
+  duration_ms: 0.6688
+  type: 'test'
+  ...
+# Subtest: P2-1: window_identity 五字段，且不带进程路径/窗口标题
+ok 186 - P2-1: window_identity 五字段，且不带进程路径/窗口标题
+  ---
+  duration_ms: 0.5064
+  type: 'test'
+  ...
+# Subtest: P2-1: 失效节点被丢弃，其子节点由上层接回（不断链）
+ok 187 - P2-1: 失效节点被丢弃，其子节点由上层接回（不断链）
+  ---
+  duration_ms: 0.8606
+  type: 'test'
+  ...
+# Subtest: P3-5: selector 解析与非法输入
+ok 188 - P3-5: selector 解析与非法输入
+  ---
+  duration_ms: 4.821
+  type: 'test'
+  ...
+# Subtest: P3-5: 首次观察就命中，不睡眠
+ok 189 - P3-5: 首次观察就命中，不睡眠
+  ---
+  duration_ms: 2.5044
+  type: 'test'
+  ...
+# Subtest: P3-5: 第 3 次才命中（间隔 100ms）
+ok 190 - P3-5: 第 3 次才命中（间隔 100ms）
+  ---
+  duration_ms: 0.81
+  type: 'test'
+  ...
+# Subtest: P3-5: 超时补一次诊断快照并抛 wait_timeout
+ok 191 - P3-5: 超时补一次诊断快照并抛 wait_timeout
+  ---
+  duration_ms: 2.9356
+  type: 'test'
+  ...
+# Subtest: P3-5: 窗口消失立即终止，不空转到超时
+ok 192 - P3-5: 窗口消失立即终止，不空转到超时
+  ---
+  duration_ms: 0.8385
+  type: 'test'
+  ...
+# Subtest: P3-5: 临时错误继续轮询，非临时错误上抛
+ok 193 - P3-5: 临时错误继续轮询，非临时错误上抛
+  ---
+  duration_ms: 2.3105
+  type: 'test'
+  ...
+# Subtest: P3-5: wait 本身不产生任何动作
+ok 194 - P3-5: wait 本身不产生任何动作
+  ---
+  duration_ms: 2.0345
+  type: 'test'
+  ...
+# Subtest: P3-5: normalizeWaitInput 归一（false/null 不等待，对象限 timeout）
+ok 195 - P3-5: normalizeWaitInput 归一（false/null 不等待，对象限 timeout）
+  ---
+  duration_ms: 1.0737
+  type: 'test'
+  ...
+# Subtest: P3-5 接线: executeActionChain 带 wait 时命中即返回 wait 证据
+ok 196 - P3-5 接线: executeActionChain 带 wait 时命中即返回 wait 证据
+  ---
+  duration_ms: 1236.769
+  type: 'test'
+  ...
+# Subtest: P3-5 接线: index.js 的 uia_invoke 透传 msg.wait（IPC 级 fork）
+ok 197 - P3-5 接线: index.js 的 uia_invoke 透传 msg.wait（IPC 级 fork）
+  ---
+  duration_ms: 181.0546
+  type: 'test'
+  ...
+# Subtest: W17 worker: ping 响应
+ok 198 - W17 worker: ping 响应
+  ---
+  duration_ms: 228.89
+  type: 'test'
+  ...
+# Subtest: W17 worker: 枚举真实窗口（Windows 本机）
+ok 199 - W17 worker: 枚举真实窗口（Windows 本机）
+  ---
+  duration_ms: 1292.0915
+  type: 'test'
+  ...
+# Subtest: W17 worker: 未知命令拒绝
+ok 200 - W17 worker: 未知命令拒绝
+  ---
+  duration_ms: 146.445
+  type: 'test'
+  ...
+# Subtest: W17c UIA: 真实记事本读控件树 + SetValue 输入 + 读回验证（C01/C03/C05 子集）
+ok 201 - W17c UIA: 真实记事本读控件树 + SetValue 输入 + 读回验证（C01/C03/C05 子集） # SKIP GUI 旅程需真实桌面：设 OPS_UIA_MANUAL=1 开启（本机 2026-11-12 已实测通过）
+  ---
+  duration_ms: 1.3015
+  type: 'test'
+  ...
+1..201
+# tests 201
+# suites 0
+# pass 194
+# fail 0
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 23111.755

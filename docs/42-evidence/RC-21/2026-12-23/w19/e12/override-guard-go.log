@@ -1,0 +1,23 @@
+2026/12/23 15:45:59 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 15:46:00 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=184.5371 workspace_id=""
+2026/12/23 15:46:00 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b979a4f2-d85e-4590-8bde-6c37b37cbef7
+2026/12/23 15:46:00 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=21.6221 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+=== RUN   TestW17ComputerGuardAdminOverrideDenied
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000003 method=POST route=/api/v1/auth/login status=200 duration_ms=55.3691 workspace_id=""
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=7.9087 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=7.5114 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000006 method=POST route=/api/v1/auth/login status=200 duration_ms=61.9994 workspace_id=""
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=9.6013 workspace_id=b979a4f2-d85e-4590-8bde-6c37b37cbef7
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000008 method=POST route=/api/v1/admin/workspaces/{id}/enter status=200 duration_ms=14.4131 workspace_id=b979a4f2-d85e-4590-8bde-6c37b37cbef7
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=12.1404 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000010 method=POST route=/api/v1/agent/conversations/{id}/computer-grants status=403 duration_ms=3.4109 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000011 method=GET route=/api/v1/agent/computer-grants status=403 duration_ms=3.2999 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000012 method=POST route=/api/v1/agent/computer/grants/{id}/device-ack status=403 duration_ms=3.5719 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000013 method=POST route=/api/v1/admin/workspaces/exit status=200 duration_ms=16.2117 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000014 method=POST route=/api/v1/auth/login status=200 duration_ms=54.252 workspace_id=""
+2026/12/23 15:46:00 INFO HTTP 请求 request_id=ASUS/olvnISpOr2-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=8.6292 workspace_id=c75010bc-80dc-4351-b3a8-2e5a86ec5620
+--- PASS: TestW17ComputerGuardAdminOverrideDenied (0.27s)
+PASS
+ok  	ops/internal/app	17.561s
