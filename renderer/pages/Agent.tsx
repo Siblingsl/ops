@@ -16,6 +16,7 @@ import { ComputerWindowPicker } from './agent/ComputerWindowPicker'
 import { DelegationPanel } from './agent/DelegationPanel'
 import { PanelResizer, PANEL_WIDTH_DEFAULT } from './agent/PanelResizer'
 import { del, errorMessage, get, patch, post } from '@/lib/api'
+import { useAgentRoleSelection } from '@/lib/agent-role-selection'
 import { isEnterWithoutComposition } from '@/lib/keyboard'
 import { fmtCostMicros } from '@/lib/format'
 import { useAccounts, useCurrentAccount, useMe } from '@/lib/session'
@@ -95,7 +96,8 @@ export default function Agent() {
     if (result.conversation_id) navigate(`/agent/c/${result.conversation_id}`)
   }
   // REF41 A6：角色 bot 选择（空=默认无角色；agent_roles feature 开时显示）。
-  const [selectedRoleID, setSelectedRoleID] = useState('')
+  // 与账户菜单共享选择（E-03 选项 A），仅本会话内存态。
+  const [selectedRoleID, setSelectedRoleID] = useAgentRoleSelection()
   const selectedAccount = desktopPresentation ? currentAccount?.id ?? '' : conversationAccount
   // AG-03：对话创建时绑定的账号。切换后历史仍属于原账号，必须明确提示，不能默默换上下文。
   const [historyAccount, setHistoryAccount] = useState(''); const [settingsOpen, setSettingsOpen] = useState(false)

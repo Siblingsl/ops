@@ -1,0 +1,63 @@
+[WebServer] 2026/12/23 12:48:19 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/23 12:48:39 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000001 method=GET route=/healthz status=200 duration_ms=1.4581 workspace_id=""
+
+Running 1 test using 1 worker
+
+[WebServer] 2026/12/23 12:49:22 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=2.7781 workspace_id=""
+[WebServer] 2026/12/23 12:49:23 INFO 已添加本地模拟模型（仅开发模式） workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:23 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000003 method=POST route=/api/v1/auth/register status=200 duration_ms=152.6819 workspace_id=""
+[WebServer] 2026/12/23 12:49:23 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=13.437 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:23 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000005 method=GET route=/api/v1/accounts status=200 duration_ms=10.4494 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:23 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000006 method=GET route=/api/v1/auth/status status=200 duration_ms=7.1938 workspace_id=""
+[WebServer] 2026/12/23 12:49:24 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000007 method=GET route=/api/v1/notifications status=200 duration_ms=11.1273 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:24 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000009 method=GET route=/api/v1/me/preferences status=200 duration_ms=5.344 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:24 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000008 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=28.8394 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:24 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000011 method=GET route=/api/v1/agent-roles status=200 duration_ms=8.548 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:25 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000012 method=POST route=/api/v1/accounts status=200 duration_ms=29.7164 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:25 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000013 method=GET route=/api/v1/accounts status=200 duration_ms=5.9494 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:25 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=9.1742 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:25 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000015 method=GET route=/api/v1/ai/status status=200 duration_ms=16.4594 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:25 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000016 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=35.3342 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 WARN HTTP 请求 request_id=ASUS/C0aC7zM6tg-000010 method=GET route=/api/v1/notifications/stream status=200 duration_ms=1586.2546 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000018 method=GET route=/api/v1/auth/status status=200 duration_ms=17.8329 workspace_id=""
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=20.6014 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000019 method=GET route=/api/v1/accounts status=200 duration_ms=13.6146 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000020 method=GET route=/api/v1/ai/status status=200 duration_ms=9.5132 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000021 method=GET route=/api/v1/notifications status=200 duration_ms=22.0983 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000026 method=GET route=/api/v1/me/preferences status=200 duration_ms=23.0025 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000022 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=43.8954 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000024 method=GET route=/api/v1/accounts/{accountId}/daily status=200 duration_ms=63.6576 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000028 method=GET route=/api/v1/agent-roles status=200 duration_ms=8.8598 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000023 method=GET route=/api/v1/accounts/{accountId}/dashboard status=200 duration_ms=102.489 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000025 method=GET route=/api/v1/accounts/{accountId}/health status=200 duration_ms=100.2671 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000029 method=GET route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=14.3695 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000033 method=GET route=/api/v1/accounts/{accountId}/rhythm status=200 duration_ms=19.4416 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000031 method=GET route=/api/v1/accounts/{accountId}/brief status=200 duration_ms=26.7846 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000032 method=GET route=/api/v1/accounts/{accountId}/hot status=200 duration_ms=36.2078 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:26 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000030 method=GET route=/api/v1/accounts/{accountId}/next-actions status=200 duration_ms=53.476 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000034 method=GET route=/api/v1/notifications status=200 duration_ms=17.0331 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=6.8717 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000036 method=POST route=/api/v1/model-providers status=200 duration_ms=15.6417 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8839 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000038 method=PUT route=/api/v1/model-routes status=200 duration_ms=14.5884 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4522 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000040 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=21.8132 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000027 method=GET route=/api/v1/notifications/stream status=200 duration_ms=613.5214 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000041 method=GET route=/api/v1/auth/status status=200 duration_ms=6.7581 workspace_id=""
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=11.6049 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:27 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000043 method=GET route=/api/v1/accounts status=200 duration_ms=15.1054 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000046 method=GET route=/api/v1/healthz status=200 duration_ms=1.4659 workspace_id=""
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000045 method=GET route=/api/v1/notifications status=200 duration_ms=7.0638 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000047 method=GET route=/api/v1/me/preferences status=200 duration_ms=8.5676 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000044 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=20.8079 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000049 method=GET route=/api/v1/agent-roles status=200 duration_ms=8.9356 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000050 method=GET route=/api/v1/agent/conversation-groups status=200 duration_ms=7.3205 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000051 method=GET route=/api/v1/workflows status=200 duration_ms=5.9532 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000052 method=GET route=/api/v1/agent/device/capabilities status=200 duration_ms=11.3666 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000053 method=GET route=/api/v1/agent/conversations status=200 duration_ms=13.4317 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:29 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000054 method=GET route=/api/v1/agent/device/capabilities status=200 duration_ms=7.037 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:30 INFO HTTP 请求 request_id=ASUS/C0aC7zM6tg-000055 method=PUT route=/api/v1/me/preferences status=200 duration_ms=10.4516 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+[WebServer] 2026/12/23 12:49:31 WARN HTTP 请求 request_id=ASUS/C0aC7zM6tg-000048 method=GET route=/api/v1/notifications/stream status=200 duration_ms=1706.4833 workspace_id=3b5b47c3-0d69-4996-b7d1-311176438dd2
+  ok 1 [desktop-renderer-shared-scenarios] › e2e\e03-account-role-menu.spec.ts:9:1 › E-03：账户菜单执行角色选择与 AddMenu 例行任务入口可见可达 (8.9s)
+
+  1 passed (1.3m)

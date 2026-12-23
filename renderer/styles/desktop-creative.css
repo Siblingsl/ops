@@ -1744,6 +1744,10 @@ html[data-presentation='ops-creative-desktop'] .desktop-sidebar-bottom .desktop-
 html[data-presentation='ops-creative-desktop'] .desktop-sidebar-notifications { width: max-content; margin-inline: auto; }
 html[data-presentation='ops-creative-desktop'] .desktop-sidebar-notifications .notification-panel { left: calc(100% + 18px); right: auto; top: auto; bottom: 0; max-width: calc(100vw - var(--desktop-sidebar-width) - 20px); }
 html[data-presentation='ops-creative-desktop'] .desktop-user-popup { left: calc(100% + 18px); bottom: 0; max-width: calc(100vw - var(--desktop-sidebar-width) - 20px); }
+/* E-03 选项 A：账户菜单内的执行角色选择（与 AI 对话页共享）。 */
+html[data-presentation='ops-creative-desktop'] .desktop-user-role-section { display: grid; gap: 5px; padding: 6px 10px; }
+html[data-presentation='ops-creative-desktop'] .desktop-user-role-label { color: var(--ops-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+html[data-presentation='ops-creative-desktop'] .desktop-user-role-select { width: 100%; height: 32px; font-size: 13px; }
 html[data-presentation='ops-creative-desktop'] .desktop-context-switcher { position: absolute; left: 100%; bottom: 0; }
 html[data-presentation='ops-creative-desktop'] .desktop-context-menu { left: 18px; bottom: 0; max-width: calc(100vw - var(--desktop-sidebar-width) - 20px); }
 html[data-presentation='ops-creative-desktop'] .desktop-platform-tabs { display: flex; gap: 4px; margin-top: 5px; border-radius: 9px; padding: 4px; background: var(--ops-subtle); }

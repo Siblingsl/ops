@@ -1,12 +1,16 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Bell, ChevronDown, ChevronRight, Clock, LayoutDashboard, LogOut, Search, Settings2, Sparkles, UserCircle2 } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { cn, platformLabel } from '@/components/ui'
+import { Select, cn, platformLabel } from '@/components/ui'
+import { get } from '@/lib/api'
 import { isElectronDesktop } from '@/lib/desktop-presentation.js'
 import { DESKTOP_ACCOUNT_SWITCHER_REQUEST } from '@/lib/desktop-settings'
-import { useCurrentAccount, useMe } from '@/lib/session'
+import { useAgentBootstrap, type AgentRole } from '@/lib/agent'
+import { useAgentRoleSelection } from '@/lib/agent-role-selection'
+import { useCanWrite, useCurrentAccount, useMe } from '@/lib/session'
 import { useRecentWorks } from '@/lib/v3'
 
 export type MenuItem = {
@@ -131,6 +135,18 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
   const items = settingsItems.filter((item) => !item.adminOnly || me?.is_system_admin)
   const common = items.filter((item) => commonSettings.has(item.to))
   const advanced = items.filter((item) => !commonSettings.has(item.to))
+  // E-03 选项 A：执行角色选择收敛到账户菜单；与 AI 对话页共享选择。
+  // 仅在 agent_roles 开关显式开启且角色列表非空时出现；观察者只读，沿用既有 disabled 规则。
+  const bootstrap = useAgentBootstrap()
+  const agentRolesEnabled = bootstrap.data?.features.agent_roles === true
+  const canWrite = useCanWrite()
+  const rolesQuery = useQuery({
+    queryKey: ['agent-roles'],
+    queryFn: () => get<{ roles: AgentRole[] }>('/agent-roles'),
+    enabled: agentRolesEnabled,
+  })
+  const [selectedRoleID, setSelectedRoleID] = useAgentRoleSelection()
+  const accountMenuRoles = rolesQuery.data?.roles ?? []
   useEffect(() => {
     const h = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false)
     const key = (e: KeyboardEvent) => {
@@ -168,6 +184,25 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
         <div role="menu" className={cn('absolute z-40 w-[260px] animate-fade-in rounded-xl border border-mist-200 bg-white p-1.5 shadow-pop', desktop ? 'desktop-user-popup' : 'right-0 top-[calc(100%+8px)]')}>
           {desktop ? <>
           <button type="button" role="menuitem" aria-label="切换工作区与账号" title={`${me?.workspace?.name ?? ''} / ${current ? `${platformLabel[current.platform]} · ${current.name}` : '选择账号'}`} onClick={() => { setOpen(false); window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST)) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><UserCircle2 className="size-4" /> 切换工作区与账号</button>
+          {agentRolesEnabled && accountMenuRoles.length > 0 && (
+            <div className="desktop-user-role-section" data-testid="desktop-user-role-section">
+              <label className="desktop-user-role-label" htmlFor="desktop-user-role-select">执行角色</label>
+              <Select
+                id="desktop-user-role-select"
+                aria-label="选择执行角色"
+                value={selectedRoleID}
+                disabled={!canWrite || rolesQuery.isLoading}
+                title={!canWrite ? '观察者只能查看，需要编辑者或所有者切换角色' : undefined}
+                onChange={(event) => setSelectedRoleID(event.target.value)}
+                className="desktop-user-role-select"
+              >
+                <option value="">默认（无角色）</option>
+                {accountMenuRoles.map((role) => (
+                  <option key={role.id} value={role.id}>{role.name}{role.status === 'disabled' ? '（已停用）' : ''}</option>
+                ))}
+              </Select>
+            </div>
+          )}
           <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:notifications')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><Bell className="size-4" />通知与 AI 任务 {unread > 0 && <span className="ml-auto text-xs text-xhs">{unread > 99 ? '99+' : unread}</span>}</button>
           <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:palette')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><Search className="size-4" />搜索与命令 <span className="ml-auto text-xs text-mist-400">Ctrl+K</span></button>
           <ThemeToggle onToggle={() => { setOpen(false); ref.current?.querySelector<HTMLButtonElement>('.desktop-user-trigger')?.focus() }} />

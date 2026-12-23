@@ -1,0 +1,26 @@
+[WebServer] 2026/12/23 12:32:14 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/23 12:32:35 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000001 method=GET route=/healthz status=200 duration_ms=0.8884 workspace_id=""
+
+Running 1 test using 1 worker
+
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000003 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000006 method=GET route=/api/v1/agent/plugin-calls/pending status=401 duration_ms=0.5351 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000005 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=12.7134 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000004 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=12.7134 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000007 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=4.7828 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000008 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=3.7876 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000009 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000010 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=4.153 workspace_id=""
+[WebServer] 2026/12/23 12:32:44 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000011 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:45 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000012 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:45 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000014 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:32:45 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000013 method=GET route=/api/v1/auth/status status=200 duration_ms=5.1162 workspace_id=""
+[WebServer] 2026/12/23 12:32:45 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000015 method=GET route=/api/v1/auth/status status=200 duration_ms=2.6211 workspace_id=""
+[WebServer] 2026/12/23 12:32:45 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000016 method=GET route=/api/v1/auth/status status=200 duration_ms=3.1582 workspace_id=""
+[WebServer] 2026/12/23 12:32:47 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000017 method=GET route=/api/v1/agent/computer/commands/pending status=401 duration_ms=0.5037 workspace_id=""
+[WebServer] 2026/12/23 12:32:50 INFO HTTP 请求 request_id=ASUS/LnNGhz9VX9-000018 method=GET route=/api/v1/agent/computer/commands/pending status=401 duration_ms=0.5085 workspace_id=""
+Win32 原生标题栏拖动：DPI=120，窗口 left 291 → 291，top 125 → 125，前台=301fa，目标=202c4，SetForegroundWindow=false
+  -  1 [desktop-windows-electron] › e2e\desktop-window-drag.spec.ts:8:1 › Windows 原生输入可以拖动 Electron 标题栏业务窗口
+
+  1 skipped

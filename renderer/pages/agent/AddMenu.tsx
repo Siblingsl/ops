@@ -57,6 +57,11 @@ export function AddMenu({
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
+  // 触发按钮进入禁用态（如开始发送、附件达上限）时收起浮层，避免残留不可点的菜单。
+  useEffect(() => {
+    if (disabled) setOpen(false)
+  }, [disabled])
+
   useEffect(() => {
     if (!open) return
     const onDown = (event: MouseEvent) => {
@@ -65,11 +70,20 @@ export function AddMenu({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    // 滚动/缩放收起浮层：与既有 DropdownButton 同口径。滚动监听推迟一帧再挂，
+    // 避免刚打开就被同帧滚动误杀（历史上菜单点击后 56ms 内消失的同类问题）。
+    const onScroll = () => setOpen(false)
+    const onResize = () => setOpen(false)
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
+    const raf = requestAnimationFrame(() => document.addEventListener('scroll', onScroll, true))
+    window.addEventListener('resize', onResize)
     return () => {
       document.removeEventListener('mousedown', onDown)
       document.removeEventListener('keydown', onKey)
+      cancelAnimationFrame(raf)
+      document.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('resize', onResize)
     }
   }, [open])
 

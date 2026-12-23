@@ -1,0 +1,63 @@
+[WebServer] 2026/12/23 12:47:24 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+[WebServer] 2026/12/23 12:47:44 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000001 method=GET route=/healthz status=200 duration_ms=0.6126 workspace_id=""
+
+Running 1 test using 1 worker
+
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000002 method=GET route=/api/v1/auth/me status=401 duration_ms=1.6848 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000003 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000006 method=GET route=/api/v1/agent/plugin-calls/pending status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000004 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=15.2251 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000005 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=14.6759 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000007 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=4.5362 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000008 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=6.5335 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000009 method=GET route=/api/v1/desktop/capabilities status=200 duration_ms=6.1028 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000010 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000011 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000012 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000013 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000014 method=GET route=/api/v1/auth/me status=401 duration_ms=0 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000015 method=POST route=/api/v1/auth/register status=200 duration_ms=114.2379 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=11.9137 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=5.4226 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000018 method=GET route=/api/v1/auth/status status=200 duration_ms=3.3317 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000019 method=GET route=/api/v1/auth/status status=200 duration_ms=3.2366 workspace_id=""
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6462 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000021 method=POST route=/api/v1/accounts status=200 duration_ms=21.4611 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9589 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000023 method=POST route=/api/v1/model-providers status=200 duration_ms=12.8855 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1267 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000025 method=PUT route=/api/v1/model-routes status=200 duration_ms=13.2121 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0715 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000027 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=21.6412 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6477 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:00 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9468 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=10.0794 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000031 method=GET route=/api/v1/auth/status status=200 duration_ms=3.1249 workspace_id=""
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=16.4113 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000033 method=GET route=/api/v1/accounts status=200 duration_ms=8.0255 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000035 method=GET route=/api/v1/healthz status=200 duration_ms=1.3051 workspace_id=""
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000034 method=GET route=/api/v1/agent/bootstrap status=200 duration_ms=19.0003 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000037 method=GET route=/api/v1/me/preferences status=200 duration_ms=23.2131 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:01 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000036 method=GET route=/api/v1/notifications status=200 duration_ms=33.9204 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:03 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000039 method=GET route=/api/v1/agent-roles status=200 duration_ms=15.5815 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:03 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000040 method=GET route=/api/v1/agent/computer/commands/pending status=409 duration_ms=10.6849 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:03 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000041 method=GET route=/api/v1/agent/conversation-groups status=200 duration_ms=11.4205 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:03 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000043 method=GET route=/api/v1/agent/device/capabilities status=200 duration_ms=25.0067 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:03 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000042 method=GET route=/api/v1/agent/conversations status=200 duration_ms=30.547 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000044 method=GET route=/api/v1/workflows status=200 duration_ms=19.3622 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000046 method=GET route=/api/v1/agent/device/capabilities status=200 duration_ms=21.9363 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=23.062 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000048 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=14.2268 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=11.92 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000045 method=GET route=/api/v1/agent/today-ops status=200 duration_ms=145.7385 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000050 method=POST route=/api/v1/desktop/devices status=200 duration_ms=30.7663 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000051 method=PUT route=/api/v1/me/preferences status=200 duration_ms=23.2195 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000052 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=16.8712 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000053 method=POST route=/api/v1/desktop/challenges status=200 duration_ms=11.97 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000055 method=POST route=/api/v1/desktop/device-connectors/sync status=200 duration_ms=54.3509 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 INFO HTTP 请求 request_id=ASUS/UJskCIl0Gb-000054 method=POST route=/api/v1/desktop/device-connectors/sync status=200 duration_ms=63.3773 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+[WebServer] 2026/12/23 12:48:04 WARN HTTP 请求 request_id=ASUS/UJskCIl0Gb-000038 method=GET route=/api/v1/notifications/stream status=200 duration_ms=2786.1133 workspace_id=2ae87ea3-bb09-49fc-a829-1dc34790aade
+  ok 1 [desktop-windows-electron] › e2e\e03-add-menu-electron.spec.ts:24:1 › CF-P2-DOC-DRV-01：真实 Electron 窗口 AddMenu 浮层弹出/可达/Escape 关闭 (5.4s)
+
+  1 passed (48.0s)
