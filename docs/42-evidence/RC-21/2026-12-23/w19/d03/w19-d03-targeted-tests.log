@@ -1,0 +1,341 @@
+2026/12/23 15:46:48 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 15:46:48 INFO 已添加本地模拟模型（仅开发模式） workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=76.5963 workspace_id=""
+2026/12/23 15:46:48 INFO 已添加本地模拟模型（仅开发模式） workspace_id=7c23a8b7-7c68-4a28-b573-62f714023b7c
+2026/12/23 15:46:48 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=6.9425 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+=== RUN   TestW16Scenario1ServerRevokedMidFlight
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000003 method=POST route=/api/v1/auth/login status=200 duration_ms=32.0123 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5175 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000005 method=GET route=/api/v1/model-providers status=200 duration_ms=5.8911 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000006 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=17.8068 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000007 method=POST route=/api/v1/accounts status=200 duration_ms=14.687 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000008 method=POST route=/api/v1/accounts status=200 duration_ms=9.8427 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000009 method=POST route=/api/v1/auth/reauth status=200 duration_ms=26.2368 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000010 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=11.7585 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000011 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=17.0397 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000012 method=POST route=/api/v1/agent/conversations status=200 duration_ms=19.9895 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000013 method=POST route=/api/v1/auth/login status=200 duration_ms=31.1016 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5671 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000015 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=12.2968 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000016 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=10.8055 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9112 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2969 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000019 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=15.4308 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000020 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=11.0515 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000021 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=12.4316 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000022 method=DELETE route=/api/v1/agent/browser/grants/{id} status=200 duration_ms=4.9843 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000023 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=3.4508 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000024 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=2.7922 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16Scenario1ServerRevokedMidFlight (0.33s)
+=== RUN   TestW16Scenario2GrantExpiryMidFlight
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000025 method=POST route=/api/v1/auth/login status=200 duration_ms=29.7443 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4542 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000027 method=GET route=/api/v1/model-providers status=200 duration_ms=1.9924 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000028 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.4692 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000029 method=POST route=/api/v1/auth/login status=200 duration_ms=26.6427 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8081 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000031 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=6.3021 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000032 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=5.3447 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5985 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5662 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000035 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=6.8255 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000036 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=6.5438 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000037 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=9.7193 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000038 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=2.9654 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000039 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=2.5646 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16Scenario2GrantExpiryMidFlight (0.15s)
+=== RUN   TestW16Scenario3PacketLossUnknownOutcomeNoReplay
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000040 method=POST route=/api/v1/auth/login status=200 duration_ms=30.4318 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7164 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000042 method=GET route=/api/v1/model-providers status=200 duration_ms=2.0238 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000043 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.1237 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000044 method=POST route=/api/v1/auth/login status=200 duration_ms=30.7974 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5049 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000046 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=6.5191 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000047 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=6.7338 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5095 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3508 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000050 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=7.3403 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000051 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=6.029 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000052 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=9.7871 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO 浏览器命令超时转 unknown_outcome count=1
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000053 method=GET route=/api/v1/agent/browser/commands status=200 duration_ms=2.8577 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000054 method=GET route=/api/v1/agent/browser/commands status=200 duration_ms=2.1618 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000055 method=POST route=/api/v1/agent/browser/commands/{id}/receipt status=409 duration_ms=3.1758 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16Scenario3PacketLossUnknownOutcomeNoReplay (0.17s)
+=== RUN   TestW16Scenario4RevokedGrantCascadeCommands
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000056 method=POST route=/api/v1/auth/login status=200 duration_ms=29.5845 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000057 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6369 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000058 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1339 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000059 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.1921 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000060 method=POST route=/api/v1/auth/login status=200 duration_ms=29.023 workspace_id=""
+2026/12/23 15:46:48 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000061 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8698 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000062 method=POST route=/api/v1/agent/browser/pairings status=200 duration_ms=7.0823 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000063 method=POST route=/api/v1/agent/browser/pairings/{id}/confirm status=200 duration_ms=5.8419 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000064 method=GET route=/api/v1/auth/me status=200 duration_ms=1.756 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1717 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000066 method=POST route=/api/v1/agent/conversations/{id}/browser-grants status=200 duration_ms=7.3754 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000067 method=POST route=/api/v1/agent/browser/commands status=200 duration_ms=6.4467 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000068 method=POST route=/api/v1/agent/browser/commands/{id}/dispatch status=200 duration_ms=9.1567 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000069 method=DELETE route=/api/v1/agent/browser/bindings/{id} status=200 duration_ms=7.2862 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000070 method=POST route=/api/v1/agent/browser/commands status=409 duration_ms=2.2148 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16Scenario4RevokedGrantCascadeCommands (0.15s)
+=== RUN   TestW19D03VoiceTurnLimit
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000071 method=POST route=/api/v1/auth/login status=200 duration_ms=30.161 workspace_id=""
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000072 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4989 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000073 method=GET route=/api/v1/model-providers status=200 duration_ms=2.3341 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000074 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.661 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000075 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.2093 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000076 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=11.4066 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000077 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.6326 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000078 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=2.4905 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:49 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000079 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=11.1982 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceTurnLimit (1.15s)
+=== RUN   TestW19D03VoiceQuotaGateASR
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000080 method=GET route=/api/v1/auth/me status=200 duration_ms=7.478 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000081 method=PUT route=/api/v1/settings status=200 duration_ms=13.8506 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000082 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5717 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000083 method=POST route=/api/v1/auth/login status=200 duration_ms=34.1052 workspace_id=""
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000084 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7597 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000085 method=GET route=/api/v1/model-providers status=200 duration_ms=5.8961 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000086 method=POST route=/api/v1/agent/conversations status=200 duration_ms=17.6441 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000087 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=10.1199 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000088 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=429 duration_ms=7.4889 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000089 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.4391 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000090 method=PUT route=/api/v1/settings status=200 duration_ms=11.9911 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceQuotaGateASR (0.19s)
+=== RUN   TestW19D03VoiceQuotaGateTTS
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000091 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6061 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000092 method=PUT route=/api/v1/settings status=200 duration_ms=8.8215 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000093 method=GET route=/api/v1/auth/me status=200 duration_ms=2.809 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000094 method=POST route=/api/v1/auth/login status=200 duration_ms=36.2898 workspace_id=""
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000095 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4272 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000096 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6362 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000097 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.2224 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000098 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.6733 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000099 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.4503 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000100 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=429 duration_ms=5.0909 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000101 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.8116 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000102 method=PUT route=/api/v1/settings status=200 duration_ms=10.9268 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceQuotaGateTTS (0.16s)
+=== RUN   TestW19D03VoiceQuotaGateRealtimeToken
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000103 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9201 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000104 method=PUT route=/api/v1/settings status=200 duration_ms=9.0413 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000105 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3884 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000106 method=POST route=/api/v1/auth/login status=200 duration_ms=36.5858 workspace_id=""
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000107 method=GET route=/api/v1/auth/me status=200 duration_ms=2.678 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000108 method=GET route=/api/v1/model-providers status=200 duration_ms=2.2564 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000109 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.153 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000110 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=8.2182 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000111 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=429 duration_ms=6.0177 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000112 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.9477 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000113 method=PUT route=/api/v1/settings status=200 duration_ms=11.1905 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceQuotaGateRealtimeToken (0.16s)
+=== RUN   TestW19D03VoiceLedgerRecordsASRAndTTS
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000114 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7837 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000115 method=GET route=/api/v1/auth/me status=200 duration_ms=2.711 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000116 method=POST route=/api/v1/auth/login status=200 duration_ms=35.8871 workspace_id=""
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000117 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4484 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000118 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7643 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000119 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.5511 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000120 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.893 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000121 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=15.9852 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000122 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=7.3955 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000123 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=11.2725 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000124 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3065 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000125 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.0076 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000126 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.6837 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000127 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=11.3511 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000128 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.4398 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceLedgerRecordsASRAndTTS (0.20s)
+=== RUN   TestW19D03VoiceLedgerRecordsTTSFailure
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000129 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2011 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000130 method=POST route=/api/v1/auth/login status=200 duration_ms=31.3299 workspace_id=""
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000131 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2505 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:50 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000132 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6555 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000133 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.3093 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000134 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.9839 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000135 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.3994 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000136 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=8.6995 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000137 method=GET route=/api/v1/auth/me status=200 duration_ms=1.1741 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000138 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.2939 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03VoiceLedgerRecordsTTSFailure (0.12s)
+=== RUN   TestW19D03RealtimeSessionAgeGuard
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000139 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0376 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000140 method=POST route=/api/v1/auth/login status=200 duration_ms=28.0664 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000141 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4211 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000142 method=GET route=/api/v1/model-providers status=200 duration_ms=2.4444 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000143 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.9566 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000144 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.6503 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000145 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=409 duration_ms=2.1376 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000146 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=409 duration_ms=2.6637 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000147 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.8627 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW19D03RealtimeSessionAgeGuard (0.11s)
+=== RUN   TestW16V08RealtimeProxyRelays
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000148 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5969 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000149 method=POST route=/api/v1/auth/login status=200 duration_ms=34.2386 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000150 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5951 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000151 method=GET route=/api/v1/model-providers status=200 duration_ms=2.2229 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000152 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.6276 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000153 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.4757 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000154 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=7.4224 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000156 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.3674 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000155 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=101 duration_ms=15.0622 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V08RealtimeProxyRelays (0.12s)
+=== RUN   TestW16V08RealtimeProxyRejectsBadToken
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000157 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0351 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000158 method=POST route=/api/v1/auth/login status=200 duration_ms=31.4537 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000159 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2666 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000160 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6911 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000161 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.4534 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000162 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.6666 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000163 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=6.9272 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000164 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=422 duration_ms=1.8397 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000165 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=403 duration_ms=2.4965 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000166 method=GET route=/api/v1/agent/voice-sessions/{id}/realtime-ws status=401 duration_ms=2.8286 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000167 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=10.0023 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V08RealtimeProxyRejectsBadToken (0.13s)
+=== RUN   TestW16FeatureGatesAndSessionLifecycle
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000168 method=POST route=/api/v1/auth/login status=200 duration_ms=32.6919 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000169 method=GET route=/api/v1/auth/me status=200 duration_ms=2.72 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000170 method=GET route=/api/v1/model-providers status=200 duration_ms=2.7252 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000171 method=POST route=/api/v1/agent/conversations status=200 duration_ms=15.6432 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000172 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=17.3027 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000173 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.4551 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000174 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=1.6156 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000175 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=409 duration_ms=2.0936 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000176 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.1479 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000177 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.9373 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000178 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.8589 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16FeatureGatesAndSessionLifecycle (0.13s)
+=== RUN   TestW16V01DictationTranscribeEdit
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000179 method=POST route=/api/v1/auth/login status=200 duration_ms=31.2189 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000180 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8096 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000181 method=GET route=/api/v1/model-providers status=200 duration_ms=1.8828 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000182 method=POST route=/api/v1/agent/conversations status=200 duration_ms=10.2564 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000183 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.9206 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000184 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=8.5747 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000185 method=PATCH route=/api/v1/agent/voice-sessions/{id}/turns/{turnId} status=200 duration_ms=6.0455 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000186 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=2.9389 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000187 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.8486 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000188 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=409 duration_ms=2.2258 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000189 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=3.9079 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V01DictationTranscribeEdit (0.12s)
+=== RUN   TestW16V02RealtimeCommitAndDedup
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000190 method=POST route=/api/v1/auth/login status=200 duration_ms=32.8158 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000191 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5103 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000192 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1765 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000193 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.1391 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000194 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.5159 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000195 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=10.0263 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000196 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=2.5936 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000197 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=4.5694 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO 已添加本地模拟模型（仅开发模式） workspace_id=af526f54-a77c-4df4-b5d4-dac9f0c66c2b
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000198 method=POST route=/api/v1/auth/register status=200 duration_ms=67.9192 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000199 method=GET route=/api/v1/auth/me status=200 duration_ms=2.801 workspace_id=af526f54-a77c-4df4-b5d4-dac9f0c66c2b
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000200 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5809 workspace_id=af526f54-a77c-4df4-b5d4-dac9f0c66c2b
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000201 method=GET route=/api/v1/agent/voice-sessions/{id} status=404 duration_ms=2.6323 workspace_id=af526f54-a77c-4df4-b5d4-dac9f0c66c2b
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000202 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=9.2344 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO 已添加本地模拟模型（仅开发模式） workspace_id=2113687c-3223-4e83-84a5-3d2b7232192a
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000203 method=POST route=/api/v1/auth/register status=200 duration_ms=67.6475 workspace_id=""
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000204 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3354 workspace_id=2113687c-3223-4e83-84a5-3d2b7232192a
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000205 method=GET route=/api/v1/auth/me status=200 duration_ms=1.5285 workspace_id=2113687c-3223-4e83-84a5-3d2b7232192a
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000206 method=POST route=/api/v1/workspaces/join status=200 duration_ms=20.9118 workspace_id=2113687c-3223-4e83-84a5-3d2b7232192a
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000207 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6578 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000208 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=403 duration_ms=2.1609 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000209 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.6018 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V02RealtimeCommitAndDedup (0.30s)
+=== RUN   TestW16V05ASRTranscribesWithConfiguredRoute
+2026/12/23 15:46:51 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000210 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7372 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000211 method=POST route=/api/v1/auth/login status=200 duration_ms=33.2195 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000212 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6399 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000213 method=GET route=/api/v1/model-providers status=200 duration_ms=2.0993 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000214 method=POST route=/api/v1/agent/conversations status=200 duration_ms=9.8138 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000215 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=7.6088 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000216 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=14.0828 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000217 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=8.4225 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V05ASRTranscribesWithConfiguredRoute (0.12s)
+=== RUN   TestW16V05ASRFailureKeepsErrorTurn
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000218 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5748 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000219 method=POST route=/api/v1/auth/login status=200 duration_ms=30.311 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000220 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2699 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000221 method=GET route=/api/v1/model-providers status=200 duration_ms=1.8163 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000222 method=POST route=/api/v1/agent/conversations status=200 duration_ms=7.5599 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000223 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.2074 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000224 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=502 duration_ms=10.1291 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000225 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=3.5018 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000226 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.063 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V05ASRFailureKeepsErrorTurn (0.11s)
+=== RUN   TestW16V05ASRMissingRouteRejects
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000227 method=POST route=/api/v1/auth/login status=200 duration_ms=31.7366 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000228 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7343 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000229 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6615 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000230 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.8143 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000231 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.8958 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000232 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=422 duration_ms=4.2505 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000233 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.9926 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V05ASRMissingRouteRejects (0.09s)
+=== RUN   TestW16V07TTSSynthesizesTurn
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000234 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3691 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000235 method=POST route=/api/v1/auth/login status=200 duration_ms=31.2016 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000236 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8465 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000237 method=GET route=/api/v1/model-providers status=200 duration_ms=1.917 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000238 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.8628 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000239 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.0438 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000240 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.4952 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000241 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=200 duration_ms=10.4138 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000242 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=2.986 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000243 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.804 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V07TTSSynthesizesTurn (0.12s)
+=== RUN   TestW16V07TTSFailureKeepsLedger
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000244 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9129 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000245 method=POST route=/api/v1/auth/login status=200 duration_ms=35.398 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000246 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8638 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000247 method=GET route=/api/v1/model-providers status=200 duration_ms=2.652 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000248 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.6634 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000249 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.747 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000250 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.9614 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000251 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=10.4761 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000252 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=2.0068 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000253 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.2945 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V07TTSFailureKeepsLedger (0.13s)
+=== RUN   TestW16V07TTSMissingRouteRejects
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000254 method=POST route=/api/v1/auth/login status=200 duration_ms=30.9485 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000255 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1132 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000256 method=GET route=/api/v1/model-providers status=200 duration_ms=2.1904 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000257 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.094 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000258 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.3008 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000259 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=6.4924 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000260 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=422 duration_ms=3.0279 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000261 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=9.1631 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V07TTSMissingRouteRejects (0.09s)
+=== RUN   TestW16V08RealtimeTokenContract
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000262 method=POST route=/api/v1/auth/login status=200 duration_ms=28.2018 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000263 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3113 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000264 method=GET route=/api/v1/model-providers status=200 duration_ms=2.372 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000265 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.5133 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000266 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=6.3309 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000267 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=422 duration_ms=2.1322 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000268 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.6284 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000269 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.6483 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000270 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=422 duration_ms=3.1315 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000271 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=9.2761 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000272 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.4902 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V08RealtimeTokenContract (0.11s)
+=== RUN   TestW16V08RealtimeTokenIssuedWithRoute
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000273 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6096 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000274 method=POST route=/api/v1/auth/login status=200 duration_ms=30.8386 workspace_id=""
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000275 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1402 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000276 method=GET route=/api/v1/model-providers status=200 duration_ms=2.5619 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000277 method=POST route=/api/v1/agent/conversations status=200 duration_ms=8.942 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000278 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=5.1843 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000279 method=POST route=/api/v1/agent/voice-sessions/{id}/realtime-token status=200 duration_ms=7.4755 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+2026/12/23 15:46:52 INFO HTTP 请求 request_id=ASUS/i6EseqEf2W-000280 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=7.902 workspace_id=ebba0061-8696-4344-ac2e-751ffe12ffbe
+--- PASS: TestW16V08RealtimeTokenIssuedWithRoute (0.11s)
+=== RUN   TestW16ACDIntelligenceSourceOwnerOnlyBoundary
+--- PASS: TestW16ACDIntelligenceSourceOwnerOnlyBoundary (0.01s)
+=== RUN   TestW16ACDPlatformRegistryEndpointContract
+--- PASS: TestW16ACDPlatformRegistryEndpointContract (0.00s)
+PASS
+ok  	ops/internal/app	14.673s

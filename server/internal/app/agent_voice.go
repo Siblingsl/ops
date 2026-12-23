@@ -52,10 +52,10 @@ type voiceTurnView struct {
 	ASRSeconds   float64 `json:"asr_seconds,omitempty"`
 	ASRErrorCode string  `json:"asr_error_code,omitempty"`
 	// DEV-AI27-16 第五批（A1）：TTS 回执（模型/字符量/失败层），供 V07 核对。
-	TTSProvider  string `json:"tts_provider,omitempty"`
-	TTSModel     string `json:"tts_model,omitempty"`
-	TTSCharacters int   `json:"tts_characters,omitempty"`
-	TTSErrorCode string `json:"tts_error_code,omitempty"`
+	TTSProvider   string `json:"tts_provider,omitempty"`
+	TTSModel      string `json:"tts_model,omitempty"`
+	TTSCharacters int    `json:"tts_characters,omitempty"`
+	TTSErrorCode  string `json:"tts_error_code,omitempty"`
 	// DEV-AI27-16 第六批（A2）：realtime 双向音频回执（模型/时长/失败层），供 V08 核对。
 	RealtimeProvider  string `json:"realtime_provider,omitempty"`
 	RealtimeAudioMS   int    `json:"realtime_audio_ms,omitempty"`
@@ -139,7 +139,7 @@ func (s *Server) createVoiceSession(w http.ResponseWriter, r *http.Request) erro
 	var view voiceSessionView
 	if err := s.withTx(r.Context(), func(tx pgx.Tx) error {
 		row := tx.QueryRow(r.Context(), "INSERT INTO agent_voice_session"+
-			" (id, workspace_id, user_id, conversation_id, mode) VALUES ($1,$2,$3,$4,$5) RETURNING " + voiceSessionColumnsPlain,
+			" (id, workspace_id, user_id, conversation_id, mode) VALUES ($1,$2,$3,$4,$5) RETURNING "+voiceSessionColumnsPlain,
 			sessionID, id.WorkspaceID, id.UserID, conversationID, body.Mode)
 		var scanErr error
 		view, scanErr = scanVoiceSession(row)
@@ -166,6 +166,14 @@ type voiceTurnInput struct {
 
 // 27 §11.4.3：单次语音输入 ≤5 分钟 / 20MiB。
 const voiceAudioLimit = 20 << 20
+
+// 27 §11.4.3 防滥用本地限额（真实供应商配额另由上游执行；包级变量便于测试下调）。
+var (
+	// voiceMaxTurnsPerSession 单语音会话回合上限，防止同一会话持续刷上游。
+	voiceMaxTurnsPerSession = 100
+	// voiceRealtimeMaxAge 实时会话服务端硬时长上限（27 §11.4.3：实时会话 ≤30 分钟）。
+	voiceRealtimeMaxAge = 30 * time.Minute
+)
 
 func decodeVoiceTurnInput(w http.ResponseWriter, r *http.Request) (voiceTurnInput, error) {
 	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
@@ -285,6 +293,15 @@ func (s *Server) createVoiceTurn(w http.ResponseWriter, r *http.Request) error {
 	if err != pgx.ErrNoRows {
 		return err
 	}
+	// 单会话回合上限（防滥用；重放不重复计数，已在上面幂等返回）。
+	var turnCount int
+	if err := s.db.QueryRow(r.Context(), `SELECT count(*) FROM agent_voice_turn WHERE session_id=$1`,
+		sessionID).Scan(&turnCount); err != nil {
+		return err
+	}
+	if turnCount >= voiceMaxTurnsPerSession {
+		return apiErr(429, "voice_turn_limit", "本语音会话回合数已达上限，请结束会话后新建")
+	}
 	// turn_index 递增。
 	var turnIndex int
 	if err := s.db.QueryRow(r.Context(), `SELECT COALESCE(MAX(turn_index),0)+1 FROM agent_voice_turn WHERE session_id=$1`,
@@ -299,9 +316,17 @@ func (s *Server) createVoiceTurn(w http.ResponseWriter, r *http.Request) error {
 	transcription := strings.TrimSpace(in.Transcription)
 	asrProvider, asrModel, asrErrorCode := "", "", ""
 	var asrSeconds float64
+	// 语音上游调用账本（复用既有 ai_call 账本；ASR/TTS/realtime 分别记账，27 §11.4.3/V07）。
+	ledgerTask, ledgerProvider, ledgerModel, ledgerStatus, ledgerErrCode := "", "", "", "", ""
+	var ledgerUsage int
+	ledgerRefs := map[string]any{}
 	if len(in.Audio) > 0 {
 		if in.Purpose != "transcribe" {
 			return apiErr(422, "validation_failed", "只有 transcribe 回合可以上传音频")
+		}
+		// 额度闸门：额度不足先停止新上游请求（27 §11.4.3），不凭本机停止播音声称零计费。
+		if err := s.checkLimit(r.Context()); err != nil {
+			return err
 		}
 		// 真实 ASR：沿用既有供应商路由与密钥存储，不静默换供应商、不把失败伪装成空转写。
 		rt, routeErr := s.resolveRoute(r.Context(), "asr")
@@ -311,13 +336,19 @@ func (s *Server) createVoiceTurn(w http.ResponseWriter, r *http.Request) error {
 		actx, client := s.aiClientForRoute(r.Context(), rt)
 		tr, transcribeErr := ai.Transcribe(actx, client, rt.BaseURL, rt.APIKey, rt.Model, in.Filename, in.Audio)
 		asrProvider, asrModel = rt.ProviderName, rt.Model
+		ledgerTask, ledgerProvider, ledgerModel = "asr", rt.ProviderName, rt.Model
+		ledgerRefs = map[string]any{"audio_bytes": len(in.Audio), "filename": in.Filename}
 		if transcribeErr != nil {
 			// 保留 error 回合：前端能准确显示失败层；同 request_id 重放不会重传旧音频（§11.4.3）。
 			nextState = "error"
 			asrErrorCode = "voice_provider_unavailable"
+			ledgerStatus, ledgerErrCode = "failed", asrErrorCode
 		} else {
 			transcription = tr.Text
 			asrSeconds = tr.DurationSeconds
+			ledgerStatus = "ok"
+			ledgerUsage = len([]rune(transcription))
+			ledgerRefs["asr_seconds"] = tr.DurationSeconds
 		}
 	}
 	// A2 realtime 记账：commit_realtime 回合由桌面桥上报双向音频时长；dictation 回合不写。
@@ -336,6 +367,13 @@ func (s *Server) createVoiceTurn(w http.ResponseWriter, r *http.Request) error {
 		"", "", 0, "",
 		realtimeProvider, realtimeAudioMS, realtimeErrCode); err != nil {
 		return err
+	}
+	if ledgerTask != "" {
+		s.recordVoiceCall(r.Context(), ledgerTask, ledgerProvider, ledgerModel, ledgerUsage, ledgerStatus, ledgerErrCode, ledgerRefs)
+	}
+	if in.Purpose == "commit_realtime" {
+		s.recordVoiceCall(r.Context(), "realtime", realtimeProvider, "", 0, "ok", "",
+			map[string]any{"audio_ms": realtimeAudioMS, "provider": realtimeProvider})
 	}
 	v, err := scanVoiceTurn(s.db.QueryRow(r.Context(),
 		"SELECT "+voiceTurnColumns+" FROM agent_voice_turn t WHERE t.id=$1", turnID))
@@ -429,6 +467,10 @@ func (s *Server) synthesizeVoiceTurn(w http.ResponseWriter, r *http.Request) err
 	if len([]rune(text)) > 5000 {
 		return apiErr(422, "voice_text_too_long", "单次合成上限 5000 字符")
 	}
+	// 额度闸门：额度不足先停止新上游请求（27 §11.4.3）。
+	if err := s.checkLimit(r.Context()); err != nil {
+		return err
+	}
 	rt, routeErr := s.resolveRoute(r.Context(), "tts")
 	if routeErr != nil {
 		return apiErr(422, "voice_capability_unsupported", "未配置 TTS 供应商路由；请在模型配置中为 tts 任务指定支持合成的供应商")
@@ -447,6 +489,12 @@ func (s *Server) synthesizeVoiceTurn(w http.ResponseWriter, r *http.Request) err
 		turnID, rt.ProviderName, rt.Model, len([]rune(text)), ttsErrCode); err != nil {
 		return err
 	}
+	ttsStatus := "ok"
+	if speechErr != nil {
+		ttsStatus = "failed"
+	}
+	s.recordVoiceCall(r.Context(), "tts", rt.ProviderName, rt.Model, len([]rune(text)), ttsStatus, ttsErrCode,
+		map[string]any{"voice": body.Voice, "audio_bytes": len(audio)})
 	if speechErr != nil {
 		return apiErr(502, ttsErrCode, "TTS 供应商调用失败；已保留失败记账")
 	}
@@ -459,6 +507,24 @@ func (s *Server) synthesizeVoiceTurn(w http.ResponseWriter, r *http.Request) err
 // fmtInt 是 Content-Length 的小工具（避免为它引 strconv 到多处）。
 func fmtInt(n int) string {
 	return strconv.Itoa(n)
+}
+
+// recordVoiceCall 把 ASR/TTS/realtime 上游调用记入既有 ai_call 账本（复用既有预算口径；
+// 不新增表/路由/外部写入）。用量按字符/音频时长代理记账；失败也落 status=failed，
+// 便于预算核对与失败降级审计。
+func (s *Server) recordVoiceCall(ctx context.Context, taskType, provider, model string, usage int, status, errCode string, refs map[string]any) {
+	id := ident(ctx)
+	if id == nil {
+		return
+	}
+	if refs == nil {
+		refs = map[string]any{}
+	}
+	raw, _ := json.Marshal(refs)
+	_, _ = s.db.Exec(ctx, `INSERT INTO ai_call
+		(workspace_id, task_type, provider, model, context_refs, prompt_tokens, completion_tokens, status, error)
+		VALUES ($1,$2,$3,$4,$5,0,$6,$7,$8)`,
+		id.WorkspaceID, taskType, provider, model, raw, usage, status, truncate(errCode, 500))
 }
 
 // POST /agent/voice-sessions/{id}/realtime-token：realtime 会话凭据（A2，27 §11.4.5）。
@@ -477,9 +543,10 @@ func (s *Server) createVoiceRealtimeToken(w http.ResponseWriter, r *http.Request
 		return errNotFound
 	}
 	var state, mode string
-	if err := s.db.QueryRow(r.Context(), `SELECT state, mode FROM agent_voice_session
+	var createdAt time.Time
+	if err := s.db.QueryRow(r.Context(), `SELECT state, mode, created_at FROM agent_voice_session
 		WHERE id=$1 AND user_id=$2 AND workspace_id=$3`,
-		sessionID, id.UserID, id.WorkspaceID).Scan(&state, &mode); err != nil {
+		sessionID, id.UserID, id.WorkspaceID).Scan(&state, &mode, &createdAt); err != nil {
 		if err == pgx.ErrNoRows {
 			return errNotFound
 		}
@@ -490,6 +557,13 @@ func (s *Server) createVoiceRealtimeToken(w http.ResponseWriter, r *http.Request
 	}
 	if mode != "realtime" {
 		return apiErr(422, "validation_failed", "realtime 凭据只发给 realtime 会话")
+	}
+	if s.now().Sub(createdAt) > voiceRealtimeMaxAge {
+		return apiErr(409, "voice_session_expired", "实时会话已超过 30 分钟硬时长上限，请结束后新建会话")
+	}
+	// 额度闸门：额度不足不签发新 realtime 凭据，避免桥接上游。
+	if err := s.checkLimit(r.Context()); err != nil {
+		return err
 	}
 	rt, routeErr := s.resolveRoute(r.Context(), "realtime")
 	if routeErr != nil {
@@ -570,7 +644,7 @@ func (s *Server) patchVoiceSession(w http.ResponseWriter, r *http.Request) error
 	// W10：结束语音的通知（27 §11.4.3：结束语音≠停止任务；只含状态级摘要）。
 	if body.State == "ended" {
 		s.notify(r.Context(), id.WorkspaceID, id.UserID, "agent_voice", "语音会话已结束",
-			"本次语音输入/实时会话已正常结束", "/agent?conversation=" + sessionID.String(), "voice:ended:" + sessionID.String())
+			"本次语音输入/实时会话已正常结束", "/agent?conversation="+sessionID.String(), "voice:ended:"+sessionID.String())
 	}
 	return ok(w, map[string]any{"state": body.State})
 }
@@ -645,11 +719,12 @@ func (s *Server) realtimeVoiceProxy(w http.ResponseWriter, r *http.Request) erro
 		return apiErr(422, "validation_failed", "token 必填")
 	}
 	var storedToken, expiresAt, state, mode string
+	var createdAt time.Time
 	if err := s.db.QueryRow(r.Context(), `
 		SELECT COALESCE(route_snapshot->>'realtime_token',''),
-		       COALESCE(route_snapshot->>'realtime_token_exp',''), state, mode
+		       COALESCE(route_snapshot->>'realtime_token_exp',''), state, mode, created_at
 		FROM agent_voice_session WHERE id=$1 AND user_id=$2 AND workspace_id=$3`,
-		sessionID, id.UserID, id.WorkspaceID).Scan(&storedToken, &expiresAt, &state, &mode); err != nil {
+		sessionID, id.UserID, id.WorkspaceID).Scan(&storedToken, &expiresAt, &state, &mode, &createdAt); err != nil {
 		if err == pgx.ErrNoRows {
 			return errNotFound
 		}
@@ -667,6 +742,9 @@ func (s *Server) realtimeVoiceProxy(w http.ResponseWriter, r *http.Request) erro
 	}
 	if mode != "realtime" {
 		return apiErr(422, "validation_failed", "只有 realtime 会话可建立代理")
+	}
+	if s.now().Sub(createdAt) > voiceRealtimeMaxAge {
+		return apiErr(409, "voice_session_expired", "实时会话已超过 30 分钟硬时长上限，请结束后新建会话")
 	}
 	rt, routeErr := s.resolveRoute(r.Context(), "realtime")
 	if routeErr != nil {
