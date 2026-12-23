@@ -1,0 +1,7 @@
+# W17-F05 中间态 desktop audit（plist 5.2.2 + es-toolkit 1.53.2 均已 override）
+# 工作目录 F:\code\project\OPS\desktop；命令：pnpm audit --registry=https://registry.npmjs.org
+# 说明：本态 audit 虽清零，但 plist 5.2.2 破坏 Forge 打包链路（见 f05-plist-522-breakage.log），
+#       已按 O14=A 预案回退 plist 子项；本日志仅留存中间复核结果，不代表最终交付状态。
+
+No known vulnerabilities found
+EXIT=0 ELAPSED=00:00:01.8650149

@@ -1,0 +1,17 @@
+# W17-F05 回退后 Forge 工具链加载探针（plist 3.1.1 基线 + es-toolkit 1.53.2）
+# 工作目录 F:\code\project\OPS\desktop；Node v22.23.2；探针 .f05-probe.mjs（已删除）。
+# 动作：动态 import plist / @electron/packager / ink，核对版本、parse/build 可用性与模块图加载。
+
+RESOLVED plist = 3.1.1
+RESOLVED es-toolkit = 1.53.2
+plist typeof(default) = object | parse = function | build = function
+plist.parse ok = {"name":"OPS","n":42}
+plist.build ok = true
+@electron/packager loaded, exports: allOfficialArchsForPlatformAndVersion,defaultSanitizePackageJson,packager,serialHooks
+ink loaded, exports: Box,Newline,Spacer,Static,Text
+EXIT=0 ELAPSED=00:00:18.0485676
+
+## 结论
+- 回退 plist 后，Forge 链（@electron/packager → @electron/universal / osx-sign）静态导入恢复正常；
+- ink 经 es-toolkit 1.53.2 加载正常，es-toolkit 子项 override 不破坏工具链；
+- 真实 `electron-forge package` 打包结果见 f05-package-smoke.log（EXIT=0）。

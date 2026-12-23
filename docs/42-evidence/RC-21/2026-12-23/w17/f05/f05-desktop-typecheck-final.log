@@ -1,0 +1,5 @@
+
+> ops-desktop@0.1.0 typecheck F:\code\project\OPS\desktop
+> tsc --noEmit --project tsconfig.json
+
+EXIT=0 ELAPSED=00:00:10.6157872

@@ -1,0 +1,41 @@
+# W17-F05 plist override 打包链路破坏证据（探针 .f05-probe.mjs，已删除）
+# 工作目录 F:\code\project\OPS\desktop；Node v22.23.2；pnpm 10.14.0
+# 探针动作：动态 import plist / @electron/packager / ink，核对解析版本与默认导入形态。
+# 背景：@electron/packager 20.3.0 及其依赖 @electron/universal / @electron/osx-sign
+#       源码均为 `import plist from 'plist'`（ESM 默认导入）。
+
+## 第一次探针（plist 5.2.2 + es-toolkit 1.53.2）——失败 EXIT=1
+
+RESOLVED plist = 5.2.2
+RESOLVED es-toolkit = 1.53.2
+plist named exports: build,buildBinary,parse,parseBinary,parseOpenStep
+default import typeof plist = undefined
+file:///F:/code/project/OPS/desktop/node_modules/@electron/universal/dist/index.js:7
+import plist from 'plist';
+       ^^^^^
+SyntaxError: The requested module 'plist' does not provide an export named 'default'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///F:/code/project/OPS/desktop/.f05-probe.mjs:26:18
+Node.js v22.23.2
+EXIT=1 ELAPSED=00:00:07.2547021
+
+## 根因
+
+- plist 5.2.2 为纯 ESM（`type: module`），`dist/index.js` 仅导出命名接口
+  （`parse` / `parseOpenStep` / `parseBinary` / `build` / `buildBinary`），**没有 default 导出**。
+- 而 Forge 链 `@electron/universal`（经 `@electron/packager` 传递）静态 `import plist from 'plist'`，
+  Node ESM 链接期即抛 `ERR_MODULE_NOT_EXPORTED_DEFAULT`，模块图无法加载 → 打包链路不可用。
+- 另核对 plist 6.0.1（npm tarball 解包检查 `dist/index.js`）：同为纯 ESM 命名导出、无 default，
+  导出 `parse / parseOpenStep / parseBinary / build / buildBinary / defaultBuildOperations /
+  defaultParseOperations / createJsonReplacer / jsonReplacer`。即 **≥5.0.1 的两个可用 major
+  （5.2.2、6.0.1）均与现有 `@electron/packager 20.3.0` 的默认导入不兼容**，不存在可直接 override
+  且不破坏打包的 plist 修复版本。
+
+## 处置
+
+按任务预案「override 破坏打包不得硬凑，记录并回退该子项」：
+回退 `plist` override（package.json / 锁文件恢复到基线 plist 3.1.1）；保留 `es-toolkit 1.53.2`。
+后续唯一合规路径为升级 `@electron-forge/cli` / `@electron/packager` 上游携带兼容的 plist 版本
+（对应 docs/28 §8.7.2 决策项 2），或等待上游发版；未在本路擅自升级 Forge 大版本。

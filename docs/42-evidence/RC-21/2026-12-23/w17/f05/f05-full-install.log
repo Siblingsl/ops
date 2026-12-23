@@ -1,0 +1,14 @@
+# W17-F05 完整安装同步 node_modules（中间态：plist 5.2.2 + es-toolkit 1.53.2）
+# 工作目录 F:\code\project\OPS\desktop
+# 命令：pnpm install --registry=https://registry.npmjs.org
+# 说明：日志主体为 pnpm 进度输出，落盘时由二次 Tee 覆盖，按终端记录回填摘要。
+
+Lockfile is up to date, resolution step is skipped
+Packages: +4 -1
+Done in 1m 34.6s using pnpm v10.14.0
+
+## 复核
+- node_modules 实际版本：plist 5.2.2、es-toolkit 1.53.2（探针核对）。
+- 本态随后经 Forge 加载探针验证破坏打包链路，plist 子项已回退（见 f05-plist-522-breakage.log）。
+
+EXIT=0 ELAPSED=00:01:35.4419437

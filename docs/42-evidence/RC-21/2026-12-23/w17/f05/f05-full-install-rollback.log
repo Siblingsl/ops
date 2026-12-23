@@ -1,0 +1,14 @@
+# W17-F05 回退后完整安装同步 node_modules（最终态）
+# 工作目录 F:\code\project\OPS\desktop
+# 命令：pnpm install --registry=https://registry.npmjs.org
+# 说明：日志主体为 pnpm 进度输出，落盘时由二次 Tee 覆盖，按终端记录回填摘要。
+
+Lockfile is up to date, resolution step is skipped
+Packages: +2
+Done in 4.9s using pnpm v10.14.0
+
+## 复核（node_modules 实际版本）
+- plist 3.1.1（基线恢复）
+- es-toolkit 1.53.2
+
+EXIT=0 ELAPSED=00:00:05.8283758

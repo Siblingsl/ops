@@ -1,0 +1,26 @@
+# W17-F05 全量套件中唯一失败用例的隔离复跑（flake 复核）
+# 工作目录 F:\code\project\OPS\desktop
+# 命令：node --test --test-name-pattern="windowIdentity 与选窗器同公式" test/computer-worker-scope.test.cjs
+# 背景：全量套件（f05-desktop-test-final.log）1029 例中 1 例失败
+#   `computer-worker-scope.test.cjs:135` P2-5 真实采样：windowIdentity 与选窗器同公式，
+#   断言 target_handle 与主进程同公式不一致（并发负载下两次 Win32 枚举间 hwnd 变化）。
+# 该用例采样真实 Windows 窗口，与 plist/es-toolkit 无关；隔离复跑通过（见下）。
+
+TAP version 13
+# P25_IDENTITY_OK pid=14060 hwnd=197114 handle=462abb742380f7afd1ca4fa05780f5a7 bounds=e639e00463a688f9
+# Subtest: P2-5 真实采样：windowIdentity 与选窗器同公式
+ok 1 - P2-5 真实采样：windowIdentity 与选窗器同公式
+  ---
+  duration_ms: 2473.6597
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2869.5017
+EXIT=0 ELAPSED=00:00:03.0199555

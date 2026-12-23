@@ -1,0 +1,12 @@
+# W17-F05 中间态 desktop build（已被 f05-desktop-build-final.log 取代）
+# 工作目录 F:\code\project\OPS\desktop；命令：pnpm build
+# 说明：同 f05-desktop-typecheck.log，tsc 阶段被并行 D-243 WIP 的 TS2339 阻断，
+#       与本次依赖 override 无关；后续已修复，最终态 build 退出码 0（见 final 日志）。
+
+> ops-desktop@0.1.0 build F:\code\project\OPS\desktop
+> tsc --project tsconfig.json && node scripts/copy-worker-assets.cjs
+
+src/browser-bridge.ts(165,25): error TS2339: Property 'map' does not exist on type 'string[] | ReadonlySet<string>'.
+  Property 'map' does not exist on type 'ReadonlySet<string>'.
+ELIFECYCLE  Command failed with exit code 2.
+EXIT=2 ELAPSED=00:00:12.0495153

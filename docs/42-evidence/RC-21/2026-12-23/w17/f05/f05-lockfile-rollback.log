@@ -1,0 +1,16 @@
+# W17-F05 锁文件回退（移除 plist override，保留 es-toolkit 1.53.2）
+# 工作目录 F:\code\project\OPS\desktop
+# 命令：pnpm install --lockfile-only --registry=https://registry.npmjs.org
+# 说明：日志主体为 pnpm 进度输出，落盘时由二次 Tee 覆盖，按终端记录回填摘要。
+
+WARN `node_modules` is present. Lockfile only installation will make it out-of-date
+WARN deprecated electron-squirrel-startup@1.0.1: This package is archived and deprecated, it will not get any updates.
+WARN 1 deprecated subdependencies found: rimraf@2.6.3
+Done in 3s using pnpm v10.14.0
+
+## 锁文件解析变化（相对 HEAD，最终态）
+- plist 回到基线 3.1.1（5.2.2 条目与 base64-js 传递依赖一并恢复）
+- 唯一保留变动：es-toolkit 1.52.0 → 1.53.2（overrides 段 + packages 解析 + snapshots + ink importer）
+- 无其他无关依赖解析变动。
+
+EXIT=0 ELAPSED=00:00:06.1318680
