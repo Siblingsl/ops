@@ -124,3 +124,13 @@ test('确认弹窗：确认按钮不默认聚焦，授权信息逐项列出', ()
   assert.match(panelSource, /确认申请/)
   assert.match(panelSource, /selectedWorks\.map/)
 })
+
+test('fail-closed：清单绑定失效不是单次重试可恢复，提供重新发起授权入口', () => {
+  // 与后端 409 grant_manifest_mismatch 对齐：明确告知重试无效并回到重新勾选/申请。
+  assert.match(panelSource, /state\.errorCode === 'grant_manifest_mismatch'/)
+  assert.match(panelSource, /重试不会通过/)
+  assert.match(panelSource, /重新发起授权/)
+  assert.match(panelSource, /const restartGrant = \(\) => \{\s*\/\/[^\n]*\n\s*setGrant\(null\)\s*setItems\(\{\}\)/)
+  // 重新发起仍走逐项勾选+确认申请，不引入整清单执行。
+  assert.doesNotMatch(panelSource, /restartGrant[^\n]*executeItem\(/)
+})

@@ -1,0 +1,812 @@
+2026/12/23 20:36:00 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 20:36:00 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=113.6599 workspace_id=""
+2026/12/23 20:36:00 INFO 已添加本地模拟模型（仅开发模式） workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:00 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=11.1345 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+=== RUN   TestHC28_AgentToolCatalog
+--- PASS: TestHC28_AgentToolCatalog (0.00s)
+=== RUN   TestHC28_SystemFieldsNotInToolDefs
+--- PASS: TestHC28_SystemFieldsNotInToolDefs (0.00s)
+=== RUN   TestHC28_NoPublishBatchOrBlacklistedPaths
+--- PASS: TestHC28_NoPublishBatchOrBlacklistedPaths (0.00s)
+=== RUN   TestHC28_RouteClassificationComplete
+--- PASS: TestHC28_RouteClassificationComplete (0.00s)
+=== RUN   TestHC31ComputerViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ComputerViewerToolDefinitionsAreReadOnly (0.19s)
+=== RUN   TestAgentGrantLegacyStoredHashRejectedOnApply
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0925 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7751 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0736 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantLegacyStoredHashRejectedOnApply (0.10s)
+=== RUN   TestAgentGrantHashCanonicalBindsSectionAndBody
+--- PASS: TestAgentGrantHashCanonicalBindsSectionAndBody (0.00s)
+=== RUN   TestAgentGrantSummaryApplyDeterministic
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5089 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8612 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9642 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantSummaryApplyDeterministic (0.05s)
+=== RUN   TestAgentGrantSummaryManifestMismatchReject
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=1.6859 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0408 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8927 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantSummaryManifestMismatchReject (0.04s)
+=== RUN   TestAgentGrantSummaryDoesNotAlterReadonly
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=3.241 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9803 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=3.019 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantSummaryDoesNotAlterReadonly (0.04s)
+=== RUN   TestAgentGrantSummaryRejectsNonAllowedActions
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8927 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=3.812 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantSummaryRejectsNonAllowedActions (0.01s)
+=== RUN   TestAgentGrantSummaryNoBatchOrArrayParams
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=9.4002 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2795 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=5.4936 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantSummaryNoBatchOrArrayParams (0.05s)
+=== RUN   TestAgentGrantFeatureFlagOff
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7298 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000021 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8353 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantFeatureFlagOff (0.05s)
+=== RUN   TestAgentGrantCreateRejectsEmptyAllDuplicates
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=1.3228 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.67 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantCreateRejectsEmptyAllDuplicates (0.01s)
+=== RUN   TestAgentGrantHappyPathPerItemAudit
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1459 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5406 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9546 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8291 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantHappyPathPerItemAudit (0.06s)
+=== RUN   TestAgentGrantRevokeRejectsApply
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9283 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3039 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7887 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantRevokeRejectsApply (0.03s)
+=== RUN   TestAgentGrantExpiredRejectsApply
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6111 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9128 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1931 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantExpiredRejectsApply (0.03s)
+=== RUN   TestAgentGrantCrossWorkspaceAndCrossUserReject
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5945 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1005 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0496 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9933 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantCrossWorkspaceAndCrossUserReject (0.04s)
+=== RUN   TestAgentGrantManifestMismatchAndItemNotInList
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4108 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6808 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3521 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1069 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantManifestMismatchAndItemNotInList (0.05s)
+=== RUN   TestAgentGrantTokenReject
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=2.57 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6959 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000044 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0278 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantTokenReject (0.03s)
+=== RUN   TestAgentGrantFailIsolation
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4841 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5742 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6993 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000048 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6974 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantFailIsolation (0.05s)
+=== RUN   TestAgentGrantRoutesForbiddenWordsScan
+--- PASS: TestAgentGrantRoutesForbiddenWordsScan (0.00s)
+=== RUN   TestAgentGrantNoBatchToolInCatalog
+--- PASS: TestAgentGrantNoBatchToolInCatalog (0.00s)
+=== RUN   TestAgentGrantApplyReturnsRealWorkSummary
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6876 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000050 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8502 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000051 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5073 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantApplyReturnsRealWorkSummary (0.04s)
+=== RUN   TestAgentGrantApplyRejectsMissingOrDeletedWork
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1384 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4239 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=1.922 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantApplyRejectsMissingOrDeletedWork (0.04s)
+=== RUN   TestAgentGrantApplyRejectsChangedObject
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000055 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9495 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000056 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9914 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000057 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7288 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantApplyRejectsChangedObject (0.04s)
+=== RUN   TestAgentGrantCreateRejectsUnknownItem
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000058 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6459 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000059 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7364 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestAgentGrantCreateRejectsUnknownItem (0.01s)
+=== RUN   TestAgentGrantReadonlyNoWriteOrPublishPath
+--- PASS: TestAgentGrantReadonlyNoWriteOrPublishPath (0.00s)
+=== RUN   TestHC31ViewerToolDefinitionsAreReadOnly
+--- PASS: TestHC31ViewerToolDefinitionsAreReadOnly (3.94s)
+=== RUN   TestHC31OwnerCannotAccessMemberAgentRecords
+2026/12/23 20:36:05 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000060 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2814 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:05 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000061 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=444.3262 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:05 INFO 已添加本地模拟模型（仅开发模式） workspace_id=fed5aedb-7b68-4eba-ad9f-037ac9c82e3e
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000062 method=POST route=/api/v1/auth/register status=200 duration_ms=85.894 workspace_id=""
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000063 method=GET route=/api/v1/auth/me status=200 duration_ms=3.196 workspace_id=fed5aedb-7b68-4eba-ad9f-037ac9c82e3e
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000064 method=POST route=/api/v1/workspaces/join status=200 duration_ms=32.2271 workspace_id=fed5aedb-7b68-4eba-ad9f-037ac9c82e3e
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000065 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1713 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000066 method=POST route=/api/v1/agent/conversations status=200 duration_ms=24.7602 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000067 method=GET route=/api/v1/agent/conversations/{id} status=200 duration_ms=94.2708 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000068 method=GET route=/api/v1/agent/conversations/{id} status=404 duration_ms=5.159 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000069 method=POST route=/api/v1/agent/conversations/{id}/messages/{messageId}/edit status=404 duration_ms=3.6547 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000070 method=POST route=/api/v1/agent/actions/{id}/reject status=404 duration_ms=5.847 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000071 method=POST route=/api/v1/agent/actions/{id}/execute status=404 duration_ms=6.4965 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC31OwnerCannotAccessMemberAgentRecords (0.80s)
+=== RUN   TestHC26_WriteToolsProposeCardsOnly
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000072 method=GET route=/api/v1/model-providers status=200 duration_ms=8.1261 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000073 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=20.0091 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000074 method=POST route=/api/v1/accounts status=200 duration_ms=23.8117 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000075 method=POST route=/api/v1/accounts status=200 duration_ms=12.7181 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000076 method=POST route=/api/v1/auth/reauth status=200 duration_ms=32.8313 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000077 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=14.5564 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000078 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=19.7331 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000079 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=30.8323 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000080 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=25.4938 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=38.8268 prefetch_ms=21.5141 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000081 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=86.9899 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000082 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=44.2413 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=30.9612 prefetch_ms=5.9143 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000083 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=167.3543 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:06 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=23.5157 prefetch_ms=4.3414 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 20:36:06 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000084 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=140.5336 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000085 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=85.3792 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000086 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=33.5977 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000087 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=70.6991 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.443 prefetch_ms=2.3364 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000088 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=15.9109 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000089 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.4103 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000090 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.1533 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000091 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=25.4309 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000092 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=40.8386 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000093 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.452 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.8684 prefetch_ms=0.7148 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000094 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.5964 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000095 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=37.2843 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000096 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=27.3512 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000097 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.3188 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000098 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=21.5762 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000099 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=36.061 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000100 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.6791 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000101 method=POST route=/api/v1/agent/conversations status=200 duration_ms=21.7476 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:07 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000102 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.7412 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:10 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000103 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2497.6981 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:12 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000104 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2496.5843 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:14 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000105 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2227.1921 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:17 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000106 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=3073.5965 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:20 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000107 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2802.449 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:22 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000108 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1955.3522 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000109 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1894.271 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000110 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=74.6661 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000111 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=73.0379 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000112 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=94.5675 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000113 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=69.9504 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000114 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=95.2769 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:24 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000115 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=75.9177 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000116 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=109.0654 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000117 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=91.3494 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000118 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=88.9716 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000119 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=89.4881 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000120 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=92.0574 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000121 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=109.9385 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000122 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=126.5295 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000123 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=116.3933 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000124 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=92.7393 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:25 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000125 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=76.0301 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000126 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=78.6552 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000127 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=76.558 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000128 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=60.6781 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000129 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=71.7313 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000130 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=60.9429 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000131 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=64.0261 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC26_WriteToolsProposeCardsOnly (20.27s)
+=== RUN   TestHC27_ExecuteGuardsAndRoutes
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000132 method=GET route=/api/v1/model-providers status=200 duration_ms=5.5356 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000133 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=19.2835 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000134 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=26.905 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=13.3159 prefetch_ms=5.8232 cache_hit=false cache_hits=0 cache_misses=6 cache_size=1 bare=false
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000135 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=55.3429 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000136 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=30.753 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=11.4064 prefetch_ms=4.3341 cache_hit=false cache_hits=0 cache_misses=7 cache_size=1 bare=false
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000137 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=93.8258 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:26 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=12.9433 prefetch_ms=3.3248 cache_hit=false cache_hits=0 cache_misses=8 cache_size=1 bare=false
+2026/12/23 20:36:26 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000138 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=116.005 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000139 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=93.4062 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000140 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=28.6496 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000141 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=74.3278 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.2915 prefetch_ms=4.0897 cache_hit=false cache_hits=0 cache_misses=9 cache_size=1 bare=false
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000142 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.8759 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000143 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=27.9224 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000144 method=GET route=/api/v1/works/{id} status=200 duration_ms=19.9106 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000145 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=75.3694 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000146 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=72.1514 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.2774 prefetch_ms=1.0757 cache_hit=false cache_hits=0 cache_misses=10 cache_size=1 bare=false
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000147 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.0347 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000148 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.3727 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000149 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.8938 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000150 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=21.7371 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000151 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.4108 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000152 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.1501 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000153 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=26.1052 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000154 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.8055 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000155 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.4598 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000156 method=POST route=/api/v1/agent/actions/{id}/execute status=400 duration_ms=2.2832 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:27 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000157 method=POST route=/api/v1/agent/actions/{id}/execute status=400 duration_ms=1.6032 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:28 INFO HTTP 请求 request_id=c420371c-f56b-415b-8ba7-e98b6022970e method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.3091 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c via=agent
+2026/12/23 20:36:28 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000158 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1368.1392 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:28 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000159 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=15.5346 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:30 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000160 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1464.663 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:30 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000161 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=8.5063 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:30 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000162 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=11.3375 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000163 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1962.0051 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000164 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=13.6051 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC27_ExecuteGuardsAndRoutes (5.91s)
+=== RUN   TestHC29_Provenance
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000165 method=GET route=/api/v1/model-providers status=200 duration_ms=4.5085 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000166 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=16.4255 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000167 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.3828 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=13.6041 prefetch_ms=2.2563 cache_hit=false cache_hits=0 cache_misses=11 cache_size=1 bare=false
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000168 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=54.0035 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000169 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=34.5636 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=11.3513 prefetch_ms=2.6648 cache_hit=false cache_hits=0 cache_misses=12 cache_size=1 bare=false
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000170 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=127.8083 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.9047 prefetch_ms=2.1922 cache_hit=false cache_hits=0 cache_misses=13 cache_size=1 bare=false
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000171 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=94.7383 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000172 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=86.8932 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000173 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=24.9933 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000174 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=58.5256 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:32 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=4.2138 prefetch_ms=0.7505 cache_hit=false cache_hits=0 cache_misses=14 cache_size=1 bare=false
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000175 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.7991 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000176 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.2446 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000177 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.5122 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000178 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=36.8537 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000179 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=61.8153 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.4607 prefetch_ms=0.5054 cache_hit=false cache_hits=0 cache_misses=15 cache_size=1 bare=false
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000180 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=19.7718 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000181 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.2332 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000182 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.3273 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000183 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.8075 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000184 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.8915 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000185 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.838 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000186 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=24.6716 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000187 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.8595 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:33 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000188 method=POST route=/api/v1/agent/conversations status=200 duration_ms=12.0452 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:34 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000189 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1419.4331 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:34 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000190 method=POST route=/api/v1/agent/actions/{id}/reject status=200 duration_ms=75.0457 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:37 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000191 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=2337.1236 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:37 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000192 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=14.0198 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:37 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000193 method=POST route=/api/v1/agent/actions/{id}/execute status=409 duration_ms=17.2331 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:40 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000194 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=3517.9425 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000195 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=3466.7348 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC29_Provenance (11.80s)
+=== RUN   TestHC30_Secrets
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000196 method=GET route=/api/v1/auth/me status=200 duration_ms=1.7328 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000197 method=GET route=/api/v1/model-providers status=200 duration_ms=4.8899 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000198 method=POST route=/api/v1/auth/reauth status=200 duration_ms=62.7421 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000199 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=15.9074 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000200 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.8432 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:44 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000201 method=POST route=/api/v1/agent/conversations status=200 duration_ms=11.4011 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=dc15902c-97b5-48ff-b33b-fa6e663c9e88 method=GET route=/api/v1/accounts status=200 duration_ms=4.4087 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c via=agent
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=c854321b-e0c2-42c5-826b-ff547daf45ca method=GET route=/api/v1/model-providers status=200 duration_ms=2.7875 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c via=agent
+2026/12/23 20:36:45 WARN HTTP 请求 request_id=ASUS/hyCjGrd1z9-000202 method=POST route=/api/v1/agent/conversations/{id}/messages status=200 duration_ms=1428.0688 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=7b1f5251-7083-491a-ad09-9e74eaeee24e method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=9.0871 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c via=agent agent_action_id=38d3de9a-7f8f-4c25-80c3-a917755efacb
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000203 method=POST route=/api/v1/agent/actions/{id}/execute status=200 duration_ms=54.0976 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=ccd729ee-ea08-4b67-bbaa-0c56da5ee724 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=403 duration_ms=1.0606 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c via=agent
+2026/12/23 20:36:45 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000204 method=POST route=/api/v1/agent/conversations/{id}/messages status=422 duration_ms=3.2455 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC30_Secrets (1.61s)
+=== RUN   TestC3OfficeStructureValidMinimalPackage
+--- PASS: TestC3OfficeStructureValidMinimalPackage (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMissingContentTypes
+--- PASS: TestC3OfficeStructureRejectsMissingContentTypes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsMalformedXML
+--- PASS: TestC3OfficeStructureRejectsMalformedXML (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDanglingRelTarget
+--- PASS: TestC3OfficeStructureRejectsDanglingRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsDuplicateRelId
+--- PASS: TestC3OfficeStructureRejectsDuplicateRelId (0.00s)
+=== RUN   TestC3OfficeStructureRejectsRelTraversal
+--- PASS: TestC3OfficeStructureRejectsRelTraversal (0.00s)
+=== RUN   TestC3OfficeStructureRejectsUnresolvedPlaceholder
+--- PASS: TestC3OfficeStructureRejectsUnresolvedPlaceholder (0.00s)
+=== RUN   TestC3OfficeStructureExternalRelIsExempt
+--- PASS: TestC3OfficeStructureExternalRelIsExempt (0.00s)
+=== RUN   TestC3OfficeStructureRejectsNonZipBytes
+--- PASS: TestC3OfficeStructureRejectsNonZipBytes (0.00s)
+=== RUN   TestC3OfficeStructureRejectsEmptyRelTarget
+--- PASS: TestC3OfficeStructureRejectsEmptyRelTarget (0.00s)
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径
+=== RUN   TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠
+--- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/绝对路径 (0.00s)
+    --- PASS: TestC3OfficeStructureRejectsAbsoluteAndBackslashRelTarget/反斜杠 (0.00s)
+=== RUN   TestC3OfficeStructureRealRendererOutputPasses
+--- PASS: TestC3OfficeStructureRealRendererOutputPasses (0.51s)
+=== RUN   TestW22B09ExternalSchemeAllowed
+--- PASS: TestW22B09ExternalSchemeAllowed (0.00s)
+=== RUN   TestW22B09ExternalSchemeRejected
+=== RUN   TestW22B09ExternalSchemeRejected/javascript:alert(1)
+=== RUN   TestW22B09ExternalSchemeRejected/file:///etc/passwd
+=== RUN   TestW22B09ExternalSchemeRejected/data:text/plain,hello
+=== RUN   TestW22B09ExternalSchemeRejected/ftp://example.com/file
+=== RUN   TestW22B09ExternalSchemeRejected/notes.html
+=== RUN   TestW22B09ExternalSchemeRejected///example.com/path
+=== RUN   TestW22B09ExternalSchemeRejected/#00
+=== RUN   TestW22B09ExternalSchemeRejected/https://
+=== RUN   TestW22B09ExternalSchemeRejected/http:///example.com
+=== RUN   TestW22B09ExternalSchemeRejected/mailto:
+=== RUN   TestW22B09ExternalSchemeRejected/mailto:?subject=x
+=== RUN   TestW22B09ExternalSchemeRejected/https://user:pass@example.com
+=== RUN   TestW22B09ExternalSchemeRejected/http:example.com
+--- PASS: TestW22B09ExternalSchemeRejected (0.01s)
+    --- PASS: TestW22B09ExternalSchemeRejected/javascript:alert(1) (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/file:///etc/passwd (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/data:text/plain,hello (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/ftp://example.com/file (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/notes.html (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected///example.com/path (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/#00 (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/https:// (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/http:///example.com (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/mailto: (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/mailto:?subject=x (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/https://user:pass@example.com (0.00s)
+    --- PASS: TestW22B09ExternalSchemeRejected/http:example.com (0.00s)
+=== RUN   TestW22B09ExternalRejectsControlAndSeparatorChars
+--- PASS: TestW22B09ExternalRejectsControlAndSeparatorChars (0.00s)
+=== RUN   TestHC21_CrawlOffMakesNoRequests
+--- PASS: TestHC21_CrawlOffMakesNoRequests (5.28s)
+=== RUN   TestHC23_CrawlRequestIdentity
+--- PASS: TestHC23_CrawlRequestIdentity (0.08s)
+=== RUN   TestHC01_SuggestTopicsDoesNotWritePool
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000205 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.8436 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO context pack assemble task_type=topic_suggest workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=1.6266 prefetch_ms=1.0716 cache_hit=false cache_hits=0 cache_misses=16 cache_size=1 bare=false
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000206 method=POST route=/api/v1/accounts/{accountId}/topics/suggest status=200 duration_ms=20.7291 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000207 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.8463 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO context pack assemble task_type=topic_hot_suggest workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=1.1574 prefetch_ms=0.528 cache_hit=false cache_hits=0 cache_misses=17 cache_size=1 bare=false
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000208 method=POST route=/api/v1/accounts/{accountId}/topics/hot-suggest status=200 duration_ms=22.1439 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000209 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.1008 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000210 method=POST route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=17.8833 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000211 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=2.9759 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC01_SuggestTopicsDoesNotWritePool (0.08s)
+=== RUN   TestHC02_OutlineRequiresViewpoint
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000212 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=12.7857 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000213 method=POST route=/api/v1/works/{id}/outline/generate status=409 duration_ms=3.9423 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC02_OutlineRequiresViewpoint (0.02s)
+=== RUN   TestHC02_ConfirmOutlineRequiresViewpoint
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000214 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=14.2566 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000215 method=PUT route=/api/v1/works/{id}/outline status=409 duration_ms=2.7363 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000216 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=16.9499 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000217 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=23.2978 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC02_ConfirmOutlineRequiresViewpoint (0.06s)
+=== RUN   TestHC03_DraftRequiresConfirmedOutline
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000218 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=15.1831 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000219 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=17.9308 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000220 method=POST route=/api/v1/works/{id}/sections status=409 duration_ms=2.8662 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000221 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=13.3306 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000222 method=POST route=/api/v1/sections/{id}/draft status=409 duration_ms=4.0803 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC03_DraftRequiresConfirmedOutline (0.06s)
+=== RUN   TestHC04_PushAndPackRequireConfirmedChecks
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000223 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=13.1297 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:51 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000224 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=4.802 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000225 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=16.4808 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 WARN 请求 JSON 格式错误 err=EOF
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000226 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.1889 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=4.3112 prefetch_ms=1.7515 cache_hit=false cache_hits=0 cache_misses=18 cache_size=1 bare=false
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000227 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.8512 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000228 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.6371 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000229 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=5.7008 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000230 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=14.2241 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000231 method=POST route=/api/v1/works/{id}/xhs/pack status=409 duration_ms=5.713 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000232 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=15.574 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 WARN 请求 JSON 格式错误 err=EOF
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000233 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=36.2542 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=3.6475 prefetch_ms=0.5066 cache_hit=false cache_hits=0 cache_misses=19 cache_size=1 bare=false
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000234 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.4148 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000235 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.2497 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000236 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=5.8631 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC04_PushAndPackRequireConfirmedChecks (0.29s)
+=== RUN   TestHC05_PushIsSingleWorkOnly
+--- PASS: TestHC05_PushIsSingleWorkOnly (0.00s)
+=== RUN   TestHC06_NoPublishOrMassSendAPIs
+--- PASS: TestHC06_NoPublishOrMassSendAPIs (0.39s)
+=== RUN   TestHC07_OnlyHumanMarksPublished
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000237 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=19.4355 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000238 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=20.2067 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=15.172 prefetch_ms=5.4808 cache_hit=false cache_hits=0 cache_misses=20 cache_size=1 bare=false
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000239 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=45.2835 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000240 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=16.9887 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.0573 prefetch_ms=2.037 cache_hit=false cache_hits=0 cache_misses=21 cache_size=1 bare=false
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000241 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=64.5581 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=7.4883 prefetch_ms=2.1328 cache_hit=false cache_hits=0 cache_misses=22 cache_size=1 bare=false
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000242 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=71.8263 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:52 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000243 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=73.9312 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000244 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.0649 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000245 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=34.7383 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=3.65 prefetch_ms=0.9911 cache_hit=false cache_hits=0 cache_misses=23 cache_size=1 bare=false
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000246 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.169 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000247 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.2839 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000248 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.9957 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000249 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=19.4813 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000250 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.5044 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=4.2006 prefetch_ms=1.3868 cache_hit=false cache_hits=0 cache_misses=24 cache_size=1 bare=false
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000251 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.3333 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000252 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.8574 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000253 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.4993 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000254 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.9482 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000255 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.0503 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000256 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.6761 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000257 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=20.8123 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000258 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7649 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:53 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000259 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=56.2773 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000260 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7439 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000261 method=POST route=/api/v1/works/{id}/published status=200 duration_ms=38.573 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC07_OnlyHumanMarksPublished (1.64s)
+=== RUN   TestHC08_ReviewDoesNotWriteTopics
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000262 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=11.8876 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000263 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.3183 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.4372 prefetch_ms=3.8271 cache_hit=false cache_hits=0 cache_misses=25 cache_size=1 bare=false
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000264 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=31.3771 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000265 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=16.0218 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.0458 prefetch_ms=1.9391 cache_hit=false cache_hits=0 cache_misses=26 cache_size=1 bare=false
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000266 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=70.9046 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.5047 prefetch_ms=2.0142 cache_hit=false cache_hits=0 cache_misses=27 cache_size=1 bare=false
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000267 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=67.7144 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000268 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=76.5696 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000269 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=16.5289 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000270 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=34.5231 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=2.502 prefetch_ms=0.6936 cache_hit=false cache_hits=0 cache_misses=28 cache_size=1 bare=false
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000271 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.8892 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000272 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.9987 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000273 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.0779 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000274 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=21.4699 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000275 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=41.8442 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=4.0132 prefetch_ms=0.9773 cache_hit=false cache_hits=0 cache_misses=29 cache_size=1 bare=false
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000276 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.7999 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000277 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.7643 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000278 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.5148 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000279 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.9627 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000280 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=19.0253 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000281 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.3436 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000282 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=22.8231 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:54 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000283 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.8003 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000284 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=34.534 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000285 method=POST route=/api/v1/works/{id}/metrics status=200 duration_ms=20.7241 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000286 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.8014 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=review_analysis workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=1.6204 prefetch_ms=0.5467 cache_hit=false cache_hits=0 cache_misses=30 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000287 method=POST route=/api/v1/accounts/{accountId}/reviews status=200 duration_ms=22.7338 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000288 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=4.6814 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000289 method=POST route=/api/v1/review-reports/{id}/suggestions/{index}/adopt status=200 duration_ms=21.2548 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000290 method=GET route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=3.6547 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000291 method=POST route=/api/v1/review-reports/{id}/suggestions/{index}/adopt status=409 duration_ms=2.4025 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC08_ReviewDoesNotWriteTopics (0.80s)
+=== RUN   TestHC09_DeriveRejectsSamePlatform
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000292 method=POST route=/api/v1/accounts status=200 duration_ms=11.1094 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000293 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=15.3936 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000294 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.8008 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=10.9755 prefetch_ms=5.963 cache_hit=false cache_hits=0 cache_misses=31 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000295 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=33.8704 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000296 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=21.7629 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.5968 prefetch_ms=2.9917 cache_hit=false cache_hits=0 cache_misses=32 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000297 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=97.3311 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.2541 prefetch_ms=1.916 cache_hit=false cache_hits=0 cache_misses=33 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000298 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=81.0459 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000299 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=79.0506 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000300 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=19.388 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000301 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=53.1838 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=3.55 prefetch_ms=0.5278 cache_hit=false cache_hits=0 cache_misses=34 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000302 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.593 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000303 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.761 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000304 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.9155 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000305 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=21.8813 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000306 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.7304 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=2.5785 prefetch_ms=0.6627 cache_hit=false cache_hits=0 cache_misses=35 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000307 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=5.9047 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000308 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.6557 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000309 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.2576 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000310 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.0393 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000311 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=15.1568 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000312 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.421 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000313 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=19.5417 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000314 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.3402 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000315 method=POST route=/api/v1/works/{id}/derive status=422 duration_ms=4.5706 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000316 method=POST route=/api/v1/accounts/{accountId}/disable status=200 duration_ms=9.6816 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC09_DeriveRejectsSamePlatform (0.76s)
+=== RUN   TestHC10_DailyPushLimitNeedsConfirmation
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000317 method=PATCH route=/api/v1/accounts/{accountId} status=422 duration_ms=2.6298 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000318 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=9.4151 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000319 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=12.3625 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000320 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=13.3185 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.8063 prefetch_ms=2.9711 cache_hit=false cache_hits=0 cache_misses=36 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000321 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=26.4363 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000322 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=18.1734 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:55 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.3237 prefetch_ms=1.959 cache_hit=false cache_hits=0 cache_misses=37 cache_size=1 bare=false
+2026/12/23 20:36:55 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000323 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=61.0557 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=10.2212 prefetch_ms=2.0727 cache_hit=false cache_hits=0 cache_misses=38 cache_size=1 bare=false
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000324 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=82.7938 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000325 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=79.434 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000326 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.4671 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000327 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=40.8567 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=3.1271 prefetch_ms=1.0081 cache_hit=false cache_hits=0 cache_misses=39 cache_size=1 bare=false
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000328 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.1521 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000329 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.7341 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000330 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.7723 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000331 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=22.3879 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000332 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=37.6611 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=3.7974 prefetch_ms=0.759 cache_hit=false cache_hits=0 cache_misses=40 cache_size=1 bare=false
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000333 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.5034 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000334 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=6.3583 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000335 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.0947 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000336 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.8473 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000337 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.8222 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000338 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.101 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000339 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=22.9331 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000340 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.9399 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000341 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=10.8496 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000342 method=POST route=/api/v1/works/{id}/wechat/push status=200 duration_ms=35.0026 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000343 method=PATCH route=/api/v1/accounts/{accountId} status=200 duration_ms=10.5097 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC10_DailyPushLimitNeedsConfirmation (0.77s)
+=== RUN   TestHC11_CrossWorkspaceAccountIs404
+2026/12/23 20:36:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f197a27a-fb81-4db0-bc1d-ff62b56b56a7
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000344 method=POST route=/api/v1/auth/register status=200 duration_ms=85.5368 workspace_id=""
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000345 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6294 workspace_id=f197a27a-fb81-4db0-bc1d-ff62b56b56a7
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000346 method=GET route=/api/v1/accounts/{accountId} status=404 duration_ms=2.084 workspace_id=f197a27a-fb81-4db0-bc1d-ff62b56b56a7
+--- PASS: TestHC11_CrossWorkspaceAccountIs404 (0.09s)
+=== RUN   TestHC12_EditorCannotCreateModelProvider
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000347 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.2233 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=80eb1e34-29ce-4f92-877d-0cc5d7c3601c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000348 method=POST route=/api/v1/auth/register status=200 duration_ms=85.1093 workspace_id=""
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000349 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9828 workspace_id=80eb1e34-29ce-4f92-877d-0cc5d7c3601c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000350 method=POST route=/api/v1/workspaces/join status=200 duration_ms=23.0758 workspace_id=80eb1e34-29ce-4f92-877d-0cc5d7c3601c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000351 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7439 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000352 method=POST route=/api/v1/auth/reauth status=200 duration_ms=32.8199 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000353 method=GET route=/api/v1/auth/me status=200 duration_ms=2.9984 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000354 method=POST route=/api/v1/model-providers status=403 duration_ms=1.8676 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC12_EditorCannotCreateModelProvider (0.17s)
+=== RUN   TestHC13_ViewerCannotCreateWork
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000355 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=7.9619 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO invite email (dev, SMTP unset) to=viewer@example.com code=Y7Y47K7V workspace="owner 的工作区"
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000356 method=POST route=/api/v1/workspaces/current/invites/{id}/send-email status=200 duration_ms=14.5781 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:56 INFO 已添加本地模拟模型（仅开发模式） workspace_id=f15cb6fc-d240-435b-9c99-b40685d84b61
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000357 method=POST route=/api/v1/auth/register status=200 duration_ms=84.6436 workspace_id=""
+2026/12/23 20:36:56 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000358 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1843 workspace_id=f15cb6fc-d240-435b-9c99-b40685d84b61
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000359 method=POST route=/api/v1/workspaces/join status=200 duration_ms=21.4084 workspace_id=f15cb6fc-d240-435b-9c99-b40685d84b61
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000360 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5855 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000361 method=POST route=/api/v1/accounts/{accountId}/works status=403 duration_ms=2.0442 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC13_ViewerCannotCreateWork (0.14s)
+=== RUN   TestHC14_TransferOwner
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000362 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8697 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000363 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=10.1622 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO 已添加本地模拟模型（仅开发模式） workspace_id=9afe2917-8be3-42c9-a19e-9e8827c3eb91
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000364 method=POST route=/api/v1/auth/register status=200 duration_ms=78.8121 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000365 method=GET route=/api/v1/auth/me status=200 duration_ms=4.162 workspace_id=9afe2917-8be3-42c9-a19e-9e8827c3eb91
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000366 method=POST route=/api/v1/workspaces/join status=200 duration_ms=22.6762 workspace_id=9afe2917-8be3-42c9-a19e-9e8827c3eb91
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000367 method=GET route=/api/v1/auth/me status=200 duration_ms=5.0308 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000368 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=14.4719 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000369 method=GET route=/api/v1/auth/me status=200 duration_ms=4.4182 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000370 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4227 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000371 method=POST route=/api/v1/workspaces/current/invites status=403 duration_ms=2.5271 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000372 method=POST route=/api/v1/workspaces/current/transfer status=200 duration_ms=12.1951 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC14_TransferOwner (0.17s)
+=== RUN   TestHC15_SystemAdmin
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000373 method=POST route=/api/v1/auth/login status=200 duration_ms=49.9333 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000374 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5099 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO 已添加本地模拟模型（仅开发模式） workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000375 method=POST route=/api/v1/auth/register status=200 duration_ms=130.1017 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000376 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6937 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000377 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8334 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000378 method=GET route=/api/v1/admin/users status=403 duration_ms=2.2608 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000379 method=GET route=/api/v1/admin/users status=200 duration_ms=2.8842 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000380 method=POST route=/api/v1/admin/users/{id}/revoke-sessions status=200 duration_ms=8.9909 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000381 method=PATCH route=/api/v1/admin/users/{id} status=200 duration_ms=12.7334 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000382 method=POST route=/api/v1/auth/login status=403 duration_ms=1.9524 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000383 method=PATCH route=/api/v1/admin/users/{id} status=200 duration_ms=10.5057 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000384 method=GET route=/api/v1/admin/workspaces status=200 duration_ms=5.0905 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000385 method=POST route=/api/v1/admin/workspaces/{id}/enter status=200 duration_ms=9.9028 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000386 method=GET route=/api/v1/auth/me status=200 duration_ms=5.2425 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000387 method=POST route=/api/v1/workspaces/current/invites status=200 duration_ms=8.8009 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000388 method=POST route=/api/v1/admin/workspaces/exit status=200 duration_ms=10.8657 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000389 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=27.8243 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000390 method=POST route=/api/v1/auth/register status=403 duration_ms=0.9494 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000391 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=24.6541 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000392 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=25.0158 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000393 method=POST route=/api/v1/auth/login status=200 duration_ms=38.8219 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000394 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0523 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000395 method=GET route=/api/v1/accounts status=503 duration_ms=1.9541 workspace_id=97d237ca-ad0a-4321-b5db-a69c62b91fdb
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000396 method=PUT route=/api/v1/admin/system-settings status=200 duration_ms=29.4683 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000397 method=POST route=/api/v1/auth/login status=200 duration_ms=42.9166 workspace_id=""
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000398 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1309 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC15_SystemAdmin (0.48s)
+=== RUN   TestHC16_PlannedDateNeverPublishes
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000399 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=13.6517 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000400 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.6708 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.1312 prefetch_ms=3.4536 cache_hit=false cache_hits=0 cache_misses=41 cache_size=1 bare=false
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000401 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=30.8866 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000402 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=21.0101 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.3663 prefetch_ms=3.8483 cache_hit=false cache_hits=0 cache_misses=42 cache_size=1 bare=false
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000403 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=78.4231 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:57 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.4697 prefetch_ms=2.6566 cache_hit=false cache_hits=0 cache_misses=43 cache_size=1 bare=false
+2026/12/23 20:36:57 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000404 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=75.6406 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000405 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=86.9412 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000406 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=26.7118 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000407 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=65.1754 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.5943 prefetch_ms=1.8109 cache_hit=false cache_hits=0 cache_misses=44 cache_size=1 bare=false
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000408 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.0993 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000409 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=12.1202 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000410 method=GET route=/api/v1/works/{id} status=200 duration_ms=18.9787 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000411 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=49.4266 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000412 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=87.43 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=7.1161 prefetch_ms=2.2091 cache_hit=false cache_hits=0 cache_misses=45 cache_size=1 bare=false
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000413 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=14.0233 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000414 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=14.1903 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000415 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=24.4026 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000416 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.783 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000417 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=26.5242 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000418 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=20.3779 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000419 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=25.8716 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000420 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.1737 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000421 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=15.9473 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:58 INFO context pack assemble task_type=daily_brief workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=0 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=46 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO context pack assemble task_type=daily_brief workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=0 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=47 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000422 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.9623 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC16_PlannedDateNeverPublishes (1.86s)
+=== RUN   TestHC17_CopilotNeverWritesBody
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000423 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=17.0113 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000424 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=20.6291 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.1554 prefetch_ms=3.1186 cache_hit=false cache_hits=0 cache_misses=48 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000425 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=49.6409 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000426 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=32.366 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=14.6017 prefetch_ms=3.6781 cache_hit=false cache_hits=0 cache_misses=49 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000427 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=93.6351 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.4101 prefetch_ms=2.1344 cache_hit=false cache_hits=0 cache_misses=50 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000428 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=78.412 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000429 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.3366 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO context pack assemble task_type=copilot_chat workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.9688 prefetch_ms=0.8834 cache_hit=false cache_hits=0 cache_misses=51 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000430 method=POST route=/api/v1/works/{id}/copilot status=200 duration_ms=52.9293 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000431 method=GET route=/api/v1/works/{id} status=200 duration_ms=11.1888 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC17_CopilotNeverWritesBody (0.37s)
+=== RUN   TestHC18_FixSuggestIsPerItem
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000432 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=25.2144 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000433 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.9765 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:36:59 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=9.8045 prefetch_ms=4.159 cache_hit=false cache_hits=0 cache_misses=52 cache_size=1 bare=false
+2026/12/23 20:36:59 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000434 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=47.2197 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000435 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=26.5298 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=13.7375 prefetch_ms=3.8647 cache_hit=false cache_hits=0 cache_misses=53 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000436 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=102.1251 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.9993 prefetch_ms=2.3818 cache_hit=false cache_hits=0 cache_misses=54 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000437 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=79.5407 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000438 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.5778 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000439 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=31.413 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000440 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=53.6943 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=4.4995 prefetch_ms=0.5072 cache_hit=false cache_hits=0 cache_misses=55 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000441 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.0555 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000442 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.4135 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=fix_suggest workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.3573 prefetch_ms=1.2947 cache_hit=false cache_hits=0 cache_misses=56 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000443 method=POST route=/api/v1/check-items/{id}/fix-suggest status=200 duration_ms=29.7688 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000444 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=10.0432 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000445 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=8.1135 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000446 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.0107 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000447 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=22.3544 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000448 method=POST route=/api/v1/works/{id}/checks/complete status=409 duration_ms=7.0461 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC18_FixSuggestIsPerItem (0.56s)
+=== RUN   TestHC19_ReviewGateBeforePushAndPack
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000449 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=17.0269 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000450 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=18.6275 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.7158 prefetch_ms=3.6249 cache_hit=false cache_hits=0 cache_misses=57 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000451 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=32.1847 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000452 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=22.3437 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=10.7867 prefetch_ms=2.4329 cache_hit=false cache_hits=0 cache_misses=58 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000453 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=75.6417 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=8.8057 prefetch_ms=2.7257 cache_hit=false cache_hits=0 cache_misses=59 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000454 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=86.2795 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000455 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=80.9986 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000456 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=25.1044 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000457 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=41.6547 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=6.6132 prefetch_ms=1.2453 cache_hit=false cache_hits=0 cache_misses=60 cache_size=1 bare=false
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000458 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=7.8588 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000459 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.3498 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000460 method=GET route=/api/v1/works/{id} status=200 duration_ms=7.2873 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:00 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000461 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=22.9808 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000462 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=71.6439 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=16.3879 prefetch_ms=2.5135 cache_hit=false cache_hits=0 cache_misses=61 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000463 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=22.0339 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000464 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.0043 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000465 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=24.6433 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000466 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=22.5784 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000467 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.835 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000468 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=21.3994 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000469 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=27.1882 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000470 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.7818 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000471 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=14.3037 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000472 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.6918 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000473 method=POST route=/api/v1/works/{id}/wechat/push status=409 duration_ms=6.0358 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000474 method=POST route=/api/v1/works/{id}/review/approve status=200 duration_ms=22.2416 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000475 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=24.8358 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000476 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=24.3671 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=outline workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=5.0185 prefetch_ms=1.4092 cache_hit=false cache_hits=0 cache_misses=62 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000477 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=26.8187 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000478 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=20.7398 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=8.4068 prefetch_ms=1.2153 cache_hit=false cache_hits=0 cache_misses=63 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000479 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=70.3029 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=8.0883 prefetch_ms=2.0797 cache_hit=false cache_hits=0 cache_misses=64 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000480 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=75.7209 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000481 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=86.161 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000482 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=21.7281 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000483 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=42.3281 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=3.7713 prefetch_ms=1.134 cache_hit=false cache_hits=0 cache_misses=65 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000484 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=15.7579 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000485 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.1242 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000486 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.8405 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000487 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=23.8615 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000488 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=45.3146 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO context pack assemble task_type=fact_flag workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=163ebfce-7006-411e-8390-585f5408905b duration_ms=3.5023 prefetch_ms=1.0124 cache_hit=false cache_hits=0 cache_misses=66 cache_size=1 bare=false
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000489 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=8.8222 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000490 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=9.6496 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:01 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000491 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=24.4844 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000492 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.7555 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000493 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=18.6829 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000494 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=17.0922 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000495 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=27.2145 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000496 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.8013 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000497 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=16.0143 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000498 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.1004 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000499 method=POST route=/api/v1/works/{id}/xhs/pack status=409 duration_ms=5.5859 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000500 method=POST route=/api/v1/works/{id}/review/approve status=200 duration_ms=23.9538 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000501 method=POST route=/api/v1/works/{id}/xhs/pack status=200 duration_ms=23.5376 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC19_ReviewGateBeforePushAndPack (1.70s)
+=== RUN   TestHC20_SuggestedMemoryNotInContext
+2026/12/23 20:37:02 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=7.5209 prefetch_ms=3.0435 cache_hit=false cache_hits=0 cache_misses=67 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO context pack assemble task_type=title workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.0902 prefetch_ms=3.0693 cache_hit=false cache_hits=0 cache_misses=68 cache_size=2 bare=false
+2026/12/23 20:37:02 INFO context pack assemble task_type=topic_suggest workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=2.46 prefetch_ms=0.7859 cache_hit=false cache_hits=0 cache_misses=69 cache_size=3 bare=false
+2026/12/23 20:37:02 INFO context pack assemble task_type=copilot_chat workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=1.8594 prefetch_ms=0.5238 cache_hit=false cache_hits=0 cache_misses=70 cache_size=4 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000502 method=GET route=/api/v1/accounts/{accountId}/memories status=200 duration_ms=3.458 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000503 method=PATCH route=/api/v1/memories/{id} status=200 duration_ms=10.6579 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=section_draft workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=483f45eb-de7e-4439-b9cc-e71a5ce89792 duration_ms=5.683 prefetch_ms=3.6266 cache_hit=false cache_hits=0 cache_misses=71 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000504 method=PATCH route=/api/v1/memories/{id} status=200 duration_ms=6.1111 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC20_SuggestedMemoryNotInContext (0.06s)
+=== RUN   TestHC22V4SingleObjectActions
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000505 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=400 duration_ms=1.8419 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000506 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=400 duration_ms=1.8383 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000507 method=POST route=/api/v1/hot-matches/{id}/convert status=400 duration_ms=1.6761 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000508 method=POST route=/api/v1/plan-slots/{id}/adopt status=400 duration_ms=2.2863 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+--- PASS: TestHC22V4SingleObjectActions (0.01s)
+=== RUN   TestHC25V4NoWechatWrites
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000509 method=POST route=/api/v1/accounts status=200 duration_ms=11.5012 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=account_positioning workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=db618396-1471-4032-8189-cd06ca343f20 duration_ms=2.5292 prefetch_ms=1.1826 cache_hit=false cache_hits=0 cache_misses=72 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000510 method=POST route=/api/v1/accounts/{accountId}/strategy/options status=200 duration_ms=23.8428 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000511 method=POST route=/api/v1/accounts/{accountId}/strategy status=200 duration_ms=66.2862 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=daily_recommend workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=db618396-1471-4032-8189-cd06ca343f20 duration_ms=1.9761 prefetch_ms=1.2871 cache_hit=false cache_hits=0 cache_misses=73 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000512 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=52.3673 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000513 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=22.4055 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000514 method=POST route=/api/v1/topics/{id}/verify status=200 duration_ms=19.3063 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000515 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=5.5861 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000516 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=5.2897 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000517 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=28.6129 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000518 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=409 duration_ms=4.1137 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=daily_recommend workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=db618396-1471-4032-8189-cd06ca343f20 duration_ms=2.9808 prefetch_ms=1.2169 cache_hit=false cache_hits=0 cache_misses=74 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000519 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=48.4557 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000520 method=POST route=/api/v1/daily/{id}/items/{idx}/{action} status=200 duration_ms=14.4614 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=daily_recommend workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=db618396-1471-4032-8189-cd06ca343f20 duration_ms=3.0523 prefetch_ms=1.242 cache_hit=false cache_hits=0 cache_misses=75 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000521 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=63.197 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO context pack assemble task_type=daily_recommend workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c account_id=db618396-1471-4032-8189-cd06ca343f20 duration_ms=2.1245 prefetch_ms=1.6188 cache_hit=false cache_hits=0 cache_misses=76 cache_size=1 bare=false
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000522 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=200 duration_ms=57.3928 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000523 method=POST route=/api/v1/accounts/{accountId}/daily/regenerate status=409 duration_ms=5.5063 workspace_id=d251c677-264a-4bc9-84f4-9b5bd931f51c
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000524 method=POST route=/api/v1/auth/login status=200 duration_ms=40.5096 workspace_id=""
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000525 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000526 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=0.5446 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000527 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=0.5249 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000528 method=PUT route=/api/v1/admin/crawl status=422 duration_ms=1.8548 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+--- PASS: TestHC25V4NoWechatWrites (0.51s)
+=== RUN   TestHC24SensitiveAndReferenceIsolation
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000529 method=POST route=/api/v1/auth/login status=200 duration_ms=41.7449 workspace_id=""
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000530 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2758 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000531 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.1728 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000532 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.0373 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000533 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.0747 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000534 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=1.065 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000535 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=0.5243 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+2026/12/23 20:37:02 INFO HTTP 请求 request_id=ASUS/hyCjGrd1z9-000536 method=PUT route=/api/v1/admin/crawl/platforms/{platform} status=422 duration_ms=0.5053 workspace_id=e2cacb62-49f1-4e33-9b9a-b11171822d10
+--- PASS: TestHC24SensitiveAndReferenceIsolation (0.13s)
+PASS
+ok  	ops/internal/app	70.465s

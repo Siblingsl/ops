@@ -101,6 +101,12 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
     }
   }
 
+  const restartGrant = () => {
+    // 清单绑定已失效时不能靠单次重试恢复；丢弃当前内存凭证，回到重新勾选/申请流程。
+    setGrant(null)
+    setItems({})
+  }
+
   const executeItem = async (itemId: string) => {
     if (!grant?.token) return
     const view = grant.items.find((it) => it.item_id === itemId)
@@ -232,6 +238,9 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                     {state.status === 'failed' && (
                       <p className="text-[12.5px] text-danger">{state.errorMessage || '执行未成功，可单项重试。'}</p>
                     )}
+                    {state.status === 'failed' && state.errorCode === 'grant_manifest_mismatch' && (
+                      <p className="text-[12.5px] leading-relaxed text-gamboge-800">授权绑定已失效，重试不会通过；请重新发起授权并逐项确认。</p>
+                    )}
                     <div className="flex items-center gap-2">
                       {state.status === 'pending' && (
                         <Button size="sm" variant="secondary" onClick={() => void executeItem(it.item_id)} icon={<ShieldCheck className="size-3.5" />}>
@@ -239,7 +248,11 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                         </Button>
                       )}
                       {state.status === 'running' && <Spinner />}
-                      {state.status === 'failed' && (
+                      {state.status === 'failed' && state.errorCode === 'grant_manifest_mismatch' ? (
+                        <Button size="sm" variant="secondary" onClick={restartGrant} icon={<RefreshCw className="size-3.5" />}>
+                          重新发起授权
+                        </Button>
+                      ) : state.status === 'failed' && (
                         <Button size="sm" variant="secondary" onClick={() => void executeItem(it.item_id)} icon={<RefreshCw className="size-3.5" />}>
                           重试此项
                         </Button>
