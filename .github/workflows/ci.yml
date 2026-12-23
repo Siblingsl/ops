@@ -81,6 +81,50 @@ jobs:
             "ops-parser-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-server-a" \
             "ops-parser-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-server-b" || true
 
+  # F-05 依赖安全门禁（docs/28 §8.4 / §8.11）：Go govulncheck + pnpm audit。
+  # prod 审计严格阻断 high/critical，不做任何 advisory 豁免；desktop 全量审计仅放行
+  # scripts/ci-audit-gate.mjs 内 KNOWN_ALLOWLIST 显式登记的 dev/工具链遗留 advisory
+  # （plist GHSA-rwwr-mcmf-whxp，上游兼容阻塞见 docs/28 §8.7.2 / §8.10），
+  # 其余 high/critical 与 stale allowlist 一律失败；审计输出不可解析同样失败。
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.14.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.1"
+          cache: pnpm
+          cache-dependency-path: |
+            desktop/pnpm-lock.yaml
+            renderer/pnpm-lock.yaml
+      - name: Install renderer dependencies
+        working-directory: renderer
+        run: pnpm install --frozen-lockfile
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: pnpm install --frozen-lockfile
+      - name: Install govulncheck (pinned)
+        working-directory: server
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+      - name: Go govulncheck
+        working-directory: server
+        run: govulncheck ./...
+      - name: Renderer production dependency audit
+        run: node scripts/ci-audit-gate.mjs --workspace renderer --prod
+      - name: Desktop production dependency audit
+        run: node scripts/ci-audit-gate.mjs --workspace desktop --prod
+      - name: Desktop full dependency audit (tracked dev-only advisory allowlist)
+        run: node scripts/ci-audit-gate.mjs --workspace desktop --allow-ghsa GHSA-rwwr-mcmf-whxp
+
   desktop:
     runs-on: windows-latest
     timeout-minutes: 30
