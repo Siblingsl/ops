@@ -1,0 +1,72 @@
+{
+  "actions": [
+    {
+      "action": "review",
+      "module": "plist",
+      "resolves": [
+        {
+          "id": 1253785,
+          "path": ".>@electron-forge/cli>@electron-forge/core>@electron/packager>plist",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ]
+    }
+  ],
+  "advisories": {
+    "1253785": {
+      "findings": [
+        {
+          "version": "3.1.1",
+          "paths": [
+            ".>@electron-forge/cli>@electron-forge/core>@electron/packager>plist"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://nvd.nist.gov/vuln/detail/CVE-2026-124078\n- https://github.com/TooTallNate/plist.js/commit/ac871e67aa0b0440da50bf40d58c6deddce9d8c1\n- https://github.com/TooTallNate/plist.js/releases/tag/plist%405.0.1\n- https://www.vulncheck.com/advisories/plist-js-before-uncontrolled-resource-consumption-via-binary-parser\n- https://github.com/advisories/GHSA-rwwr-mcmf-whxp",
+      "created": "2026-11-06T21:31:32.000Z",
+      "id": 1253785,
+      "npm_advisory_id": null,
+      "overview": "plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.",
+      "reported_by": null,
+      "title": "plist has uncontrolled recursion in its binary property-list parser",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-124078"
+      ],
+      "access": "public",
+      "severity": "high",
+      "module_name": "plist",
+      "vulnerable_versions": "<5.0.1",
+      "github_advisory_id": "GHSA-rwwr-mcmf-whxp",
+      "recommendation": "Upgrade to version 5.0.1 or later",
+      "patched_versions": ">=5.0.1",
+      "updated": "2026-12-21T19:18:11.000Z",
+      "cvss": {
+        "score": 7.5,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-674"
+      ],
+      "url": "https://github.com/advisories/GHSA-rwwr-mcmf-whxp"
+    }
+  },
+  "muted": [],
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0
+    },
+    "dependencies": 151,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 151
+  }
+}

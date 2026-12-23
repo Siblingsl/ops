@@ -1,0 +1,80 @@
+2026/12/23 14:07:21 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 14:07:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=104.3517 workspace_id=""
+2026/12/23 14:07:21 INFO 已添加本地模拟模型（仅开发模式） workspace_id=de5d40e7-0c81-411b-baad-119a67bbcb26
+2026/12/23 14:07:21 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=11.1265 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+=== RUN   TestAgentGrantFeatureFlagOff
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7727 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6653 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantFeatureFlagOff (0.07s)
+=== RUN   TestAgentGrantCreateRejectsEmptyAllDuplicates
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=5.7649 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0557 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantCreateRejectsEmptyAllDuplicates (0.01s)
+=== RUN   TestAgentGrantHappyPathPerItemAudit
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2047 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=5.6581 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=5.1383 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7286 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantHappyPathPerItemAudit (0.11s)
+=== RUN   TestAgentGrantRevokeRejectsApply
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1158 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8617 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5602 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantRevokeRejectsApply (0.04s)
+=== RUN   TestAgentGrantExpiredRejectsApply
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3173 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:21 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9709 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3546 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantExpiredRejectsApply (0.03s)
+=== RUN   TestAgentGrantCrossWorkspaceAndCrossUserReject
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3587 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5418 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1341 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8862 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantCrossWorkspaceAndCrossUserReject (0.04s)
+=== RUN   TestAgentGrantManifestMismatchAndItemNotInList
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000021 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7739 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5121 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2873 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3625 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantManifestMismatchAndItemNotInList (0.05s)
+=== RUN   TestAgentGrantTokenReject
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1479 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3378 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=3.399 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantTokenReject (0.03s)
+=== RUN   TestAgentGrantFailIsolation
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3707 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7009 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3849 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=4.7316 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantFailIsolation (0.07s)
+=== RUN   TestAgentGrantRoutesForbiddenWordsScan
+--- PASS: TestAgentGrantRoutesForbiddenWordsScan (0.00s)
+=== RUN   TestAgentGrantNoBatchToolInCatalog
+--- PASS: TestAgentGrantNoBatchToolInCatalog (0.00s)
+=== RUN   TestAgentGrantApplyReturnsRealWorkSummary
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=7.4742 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8386 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2455 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantApplyReturnsRealWorkSummary (0.07s)
+=== RUN   TestAgentGrantApplyRejectsMissingOrDeletedWork
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8038 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=5.9268 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=4.854 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantApplyRejectsMissingOrDeletedWork (0.08s)
+=== RUN   TestAgentGrantApplyRejectsChangedObject
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=5.6944 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6502 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7079 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantApplyRejectsChangedObject (0.04s)
+=== RUN   TestAgentGrantCreateRejectsUnknownItem
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0984 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+2026/12/23 14:07:22 INFO HTTP 请求 request_id=ASUS/sRHY7J4fDf-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0792 workspace_id=c527bdc6-e7d8-4a0e-aa5c-8224af48b215
+--- PASS: TestAgentGrantCreateRejectsUnknownItem (0.01s)
+=== RUN   TestAgentGrantReadonlyNoWriteOrPublishPath
+--- PASS: TestAgentGrantReadonlyNoWriteOrPublishPath (0.00s)
+PASS
+ok  	ops/internal/app	17.200s

@@ -1,0 +1,105 @@
+2026/12/23 14:09:10 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 14:09:10 INFO 已添加本地模拟模型（仅开发模式） workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=103.3538 workspace_id=""
+2026/12/23 14:09:10 INFO 已添加本地模拟模型（仅开发模式） workspace_id=ca386b29-de86-4df4-8e3e-b5765b557f8f
+2026/12/23 14:09:10 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=10.561 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+-test.shuffle 1798006150869408900
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.5814 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4912 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportWorkspaceIsolation (0.05s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5829 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=5.1169 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7319 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=4.0495 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8115 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2287 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:10 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4711 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.05s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3486 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=3.26 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8803 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3611 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2365 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2386 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportLinkText (0.02s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=4.3927 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2122 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportWorkspaceIsolation (0.04s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2495 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000021 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2549 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2852 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=2.641 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3075 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=3.607 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7029 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+    external_imports_test.go:177: imports=2, want 1
+--- FAIL: TestExternalImportPreviewCommitIdempotent (0.04s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1857 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1643 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0091 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7452 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8545 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1499 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportLinkText (0.01s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2716 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4304 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportWorkspaceIsolation (0.03s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1628 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2581 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2421 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3589 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=4.2537 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=5.3759 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=29.0059 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+    external_imports_test.go:177: imports=2, want 1
+--- FAIL: TestExternalImportPreviewCommitIdempotent (0.09s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6799 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=6.1363 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000044 method=GET route=/api/v1/auth/me status=200 duration_ms=6.7537 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=6.2373 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestW14BExternalImportImageRejected (0.02s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8298 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+2026/12/23 14:09:11 INFO HTTP 请求 request_id=ASUS/kIlnYP3LP6-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=8.4032 workspace_id=885bd8ad-1ebe-41ff-8bed-ea3f15e9ba2f
+--- PASS: TestExternalImportLinkText (0.02s)
+FAIL
+FAIL	ops/internal/app	12.468s
+FAIL

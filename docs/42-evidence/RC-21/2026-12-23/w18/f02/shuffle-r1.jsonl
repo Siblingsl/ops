@@ -1,0 +1,6 @@
+{"ImportPath":"ops/internal/app [ops/internal/app.test]","Action":"build-output","Output":"# ops/internal/app [ops/internal/app.test]\n"}
+{"ImportPath":"ops/internal/app [ops/internal/app.test]","Action":"build-output","Output":"internal\\app\\agent_grants.go:8:2: \"encoding/json\" imported and not used\n"}
+{"ImportPath":"ops/internal/app [ops/internal/app.test]","Action":"build-fail"}
+{"Time":"2026-12-23T13:28:22.612735+08:00","Action":"start","Package":"ops/internal/app"}
+{"Time":"2026-12-23T13:28:22.6132814+08:00","Action":"output","Package":"ops/internal/app","Output":"FAIL\tops/internal/app [build failed]\n"}
+{"Time":"2026-12-23T13:28:22.6132814+08:00","Action":"fail","Package":"ops/internal/app","Elapsed":0.001,"FailedBuild":"ops/internal/app [ops/internal/app.test]"}

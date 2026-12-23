@@ -1,0 +1,5 @@
+== 审计门禁：renderer（全量） ==
+  计数：info=0 low=0 moderate=0 high=0 critical=0
+  [STALE] GHSA GHSA-rwwr-mcmf-whxp 已不在本次审计上报中；请从 allowlist 移除（可能已修复）。
+  结果：失败（存在阻断级漏洞或 stale allowlist，详见上文）。
+

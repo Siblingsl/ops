@@ -1,0 +1,94 @@
+2026/12/23 13:25:50 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 13:25:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=109.3796 workspace_id=""
+2026/12/23 13:25:50 INFO 已添加本地模拟模型（仅开发模式） workspace_id=4df8f48e-5c1e-47f1-b9bf-e124068aff89
+2026/12/23 13:25:50 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=13.7933 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+=== RUN   TestAW11ArtifactDownloadRechecksSourceAndSecrets
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000003 method=POST route=/api/v1/agent/conversations status=200 duration_ms=128.3437 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000004 method=POST route=/api/v1/accounts status=200 duration_ms=29.6403 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000005 method=POST route=/api/v1/accounts status=200 duration_ms=31.7505 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000006 method=POST route=/api/v1/auth/reauth status=200 duration_ms=35.0176 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000007 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=18.3738 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000008 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=15.913 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000009 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=46.1369 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:50 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000010 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=40.4053 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:51 INFO context pack assemble task_type=outline workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a account_id=1b3808ec-54c7-4db2-884f-9cab809ace00 duration_ms=1053.2762 prefetch_ms=1031.5958 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 13:25:51 WARN HTTP 请求 request_id=ASUS/6ammvTmw3t-000011 method=POST route=/api/v1/works/{id}/outline/generate status=200 duration_ms=1110.882 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:51 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000012 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=58.5147 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:51 INFO context pack assemble task_type=section_draft workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a account_id=1b3808ec-54c7-4db2-884f-9cab809ace00 duration_ms=30.9249 prefetch_ms=7.929 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 13:25:51 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000013 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=144.9996 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO context pack assemble task_type=section_draft workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a account_id=1b3808ec-54c7-4db2-884f-9cab809ace00 duration_ms=11.5805 prefetch_ms=3.4373 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000014 method=POST route=/api/v1/sections/{id}/draft status=200 duration_ms=100.8978 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000015 method=POST route=/api/v1/works/{id}/assets status=200 duration_ms=106.7165 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000016 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=28.3767 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000017 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=80.4776 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO context pack assemble task_type=fact_flag workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a account_id=1b3808ec-54c7-4db2-884f-9cab809ace00 duration_ms=10.9911 prefetch_ms=4.0955 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000018 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=41.5755 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000019 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=13.9088 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000020 method=GET route=/api/v1/works/{id} status=200 duration_ms=10.6907 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000021 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=34.7758 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000022 method=POST route=/api/v1/works/{id}/checks status=200 duration_ms=71.4501 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000023 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.835 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO context pack assemble task_type=fact_flag workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a account_id=1b3808ec-54c7-4db2-884f-9cab809ace00 duration_ms=10.4328 prefetch_ms=4.3346 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000024 method=GET route=/api/v1/works/{id}/checks/latest status=200 duration_ms=11.8674 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000025 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=21.361 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000026 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=16.7082 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000027 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.5854 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000028 method=PATCH route=/api/v1/check-items/{id} status=200 duration_ms=14.1526 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000029 method=POST route=/api/v1/works/{id}/checks/complete status=200 duration_ms=21.2551 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000030 method=GET route=/api/v1/works/{id} status=200 duration_ms=6.4504 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000031 method=GET route=/api/v1/agent/artifacts/{id}/file status=200 duration_ms=10.5927 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000032 method=GET route=/api/v1/agent/artifacts/{id}/file status=404 duration_ms=5.3655 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000033 method=GET route=/api/v1/agent/artifacts/{id}/file status=422 duration_ms=4.6674 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+--- PASS: TestAW11ArtifactDownloadRechecksSourceAndSecrets (2.55s)
+=== RUN   TestW13M01CandidateNotInjectedThenActiveInjected
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000034 method=GET route=/api/v1/model-providers status=200 duration_ms=4.9213 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000035 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=19.348 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000036 method=POST route=/api/v1/agent/conversations status=200 duration_ms=23.8941 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000037 method=POST route=/api/v1/memories/personal-candidates status=200 duration_ms=13.3373 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=7.6699 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=5.7895 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000040 method=PATCH route=/api/v1/agent/personal-memories/{id} status=200 duration_ms=8.4501 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:52 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=7.7573 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=4.276 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000043 method=GET route=/api/v1/agent/memory-settings status=200 duration_ms=4.3831 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000044 method=PATCH route=/api/v1/agent/memory-settings status=200 duration_ms=9.6492 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=4.154 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6038 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6149 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000048 method=PATCH route=/api/v1/agent/memory-settings status=200 duration_ms=5.5174 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000049 method=GET route=/api/v1/auth/me status=200 duration_ms=1.9869 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000050 method=GET route=/api/v1/auth/me status=200 duration_ms=3.9847 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000051 method=PATCH route=/api/v1/agent/memory-settings status=200 duration_ms=3.9738 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000052 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1445 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000053 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6925 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+--- PASS: TestW13M01CandidateNotInjectedThenActiveInjected (0.22s)
+=== RUN   TestW16V07TTSFailureKeepsLedger
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000054 method=GET route=/api/v1/auth/me status=200 duration_ms=4.37 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000055 method=POST route=/api/v1/auth/login status=200 duration_ms=40.8095 workspace_id=""
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000056 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1691 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000057 method=GET route=/api/v1/model-providers status=200 duration_ms=4.2604 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000058 method=POST route=/api/v1/agent/conversations status=200 duration_ms=16.7132 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000059 method=POST route=/api/v1/agent/conversations/{id}/voice-sessions status=200 duration_ms=11.8447 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000060 method=POST route=/api/v1/agent/voice-sessions/{id}/turns status=200 duration_ms=16.6705 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000061 method=POST route=/api/v1/agent/voice-sessions/{id}/turns/{turnId}/synthesize status=502 duration_ms=11.3242 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000062 method=GET route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=6.9414 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000063 method=PATCH route=/api/v1/agent/voice-sessions/{id} status=200 duration_ms=11.2423 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+--- PASS: TestW16V07TTSFailureKeepsLedger (0.23s)
+=== RUN   TestCX13TopicStockLegacyUnknownAdoption
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000064 method=POST route=/api/v1/accounts/{accountId}/topics status=200 duration_ms=16.1622 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000065 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=12.6569 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000066 method=POST route=/api/v1/topics/{id}/works status=200 duration_ms=66.5525 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000067 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=12.8328 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000068 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=11.8396 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000069 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=9.9634 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000070 method=PATCH route=/api/v1/topics/{id} status=422 duration_ms=12.0895 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000071 method=POST route=/api/v1/topics/{id}/works status=200 duration_ms=20.4434 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+--- PASS: TestCX13TopicStockLegacyUnknownAdoption (0.18s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000072 method=GET route=/api/v1/auth/me status=200 duration_ms=5.7005 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+2026/12/23 13:25:53 INFO HTTP 请求 request_id=ASUS/6ammvTmw3t-000073 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8361 workspace_id=b96f31b9-f3d1-4059-ab39-ba8008b42c5a
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.05s)
+PASS
+ok  	ops/internal/app	11.548s

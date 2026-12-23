@@ -1,0 +1,10 @@
+== 审计门禁：desktop（全量） ==
+  计数：info=0 low=0 moderate=0 high=1 critical=0
+  [ALLOWED-KNOWN] plist <5.0.1
+      severity: high | GHSA: GHSA-rwwr-mcmf-whxp
+      title: plist has uncontrolled recursion in its binary property-list parser
+        plist@3.1.1 → .>@electron-forge/cli>@electron-forge/core>@electron/packager>plist
+      遗留原因: dev / Electron Forge 工具链传递依赖，不随应用分发；当前 @electron/packager 20.3.0 与 plist >=5.0.1（5.2.2/6.0.1，纯 ESM、无 default 导出）ESM 默认导入不兼容，无法在不升级 Forge 大版本前提下本地消除；待上游 @electron-forge/cli / @electron/packager 携带兼容 plist 版本后再 override。
+      文档: docs/28 §8.7.2、§8.10
+  结果：通过（1 条已知遗留豁免已显式登记，无新增阻断级漏洞）。
+

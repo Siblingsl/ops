@@ -1,0 +1,460 @@
+--- FAIL: TestAdversarialDOCXRejectsTooManyEntries (32.18s)
+    adversarial_boundary_test.go:77: 归档条目超过 256 必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsPathTraversalEntry (111.87s)
+    --- FAIL: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir (34.08s)
+        adversarial_boundary_test.go:101: 路径穿越条目必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+    --- FAIL: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep (43.71s)
+        adversarial_boundary_test.go:101: 路径穿越条目必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+    --- FAIL: TestAdversarialDOCXRejectsPathTraversalEntry/absolute (34.08s)
+        adversarial_boundary_test.go:101: 路径穿越条目必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsNonZipBytes (34.31s)
+    adversarial_boundary_test.go:110: 非 ZIP 字节必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsEmptyArchive (42.78s)
+    adversarial_boundary_test.go:118: 空归档必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsDirectoryOnlyEntries (38.12s)
+    adversarial_boundary_test.go:136: 仅目录条目必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsDuplicatePartName (33.46s)
+    adversarial_boundary_test.go:157: 重复部件名必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialDOCXRejectsEmbeddedBinEntry (39.93s)
+    adversarial_boundary_test.go:172: 嵌入二进制条目必须拒绝: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants (442.42s)
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity (31.71s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity (41.75s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion (44.48s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity (39.13s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity (39.71s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity (32.67s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion (33.13s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity (34.38s)
+        adversarial_boundary_test.go:209: 拒绝回执必须携带 ErrorCode
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity (43.45s)
+        adversarial_boundary_test.go:226: app.xml 实体变体拒绝码异常: {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:}
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity (34.36s)
+        adversarial_boundary_test.go:226: app.xml 实体变体拒绝码异常: {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:}
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion (33.84s)
+        adversarial_boundary_test.go:226: app.xml 实体变体拒绝码异常: {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:}
+    --- FAIL: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity (33.80s)
+        adversarial_boundary_test.go:226: app.xml 实体变体拒绝码异常: {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:}
+--- FAIL: TestAdversarialBareDoctypeExternalSystemIsInert (40.17s)
+    adversarial_boundary_test.go:239: 裸 DOCTYPE（未引用实体）当前为惰性接受，不应报错: parser module failed
+--- FAIL: TestAdversarialMainDocumentDoesNotExpandUnknownEntities (32.47s)
+    adversarial_boundary_test.go:251: 合法主文档（含未知实体）应解析: parser module failed
+--- FAIL: TestAdversarialPDFRejectsCorruptBytes (33.02s)
+    adversarial_boundary_test.go:265: 损坏 PDF 必须 fail-closed: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestAdversarialCSVRejectsEmpty (49.95s)
+    adversarial_boundary_test.go:272: 空输入必须在格式分发前拒绝: result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestA21ThirtyTwoMiBWithinSLA (42.92s)
+    qa21_scaling_probe_windows_test.go:276: 32MiB 解析超过 40s 仍未结束
+--- FAIL: TestParseCSVReportsExtractedAndInjectedCharacters (0.11s)
+    runner_test.go:34: document parser worker failed: fatal error: runtime: cannot allocate memory
+        fatal error: runtime: cannot allocate memory
+        
+        runtime stack:
+        runtime.throw({0x14075f052?, 0xfffffffffffff800?})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/panic.go:1229 +0x4d fp=0x490ffe30 sp=0x490ffe00 pc=0x14008a62d
+        runtime.persistentalloc1(0x1200, 0x0?, 0x141109300)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2379 +0x265 fp=0x490ffe88 sp=0x490ffe30 pc=0x140021b05
+        runtime.persistentalloc.func1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2332 +0x28 fp=0x490ffeb8 sp=0x490ffe88 pc=0x140021888
+        runtime.systemstack(0xc0008081e0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:562 +0x49 fp=0x490ffec8 sp=0x490ffeb8 pc=0x140090169
+        
+        goroutine 3 gp=0xc00005cb40 m=10 mp=0xc000081808 [running]:
+        runtime.systemstack_switch()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:516 +0x8 fp=0xc000061d20 sp=0xc000061d10 pc=0x140090108
+        runtime.persistentalloc(0x800?, 0x40?, 0x141109300?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2331 +0x45 fp=0xc000061d68 sp=0xc000061d20 pc=0x140021825
+        runtime.(*spanSetBlockAlloc).alloc(0x140013ca0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mspanset.go:338 +0x49 fp=0xc000061d90 sp=0xc000061d68 pc=0x140048a29
+        runtime.(*spanSet).push(0x1410d6cf0, 0x48cc1848)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mspanset.go:134 +0x11d fp=0xc000061df8 sp=0xc000061d90 pc=0x1400486bd
+        runtime.(*sweepLocked).sweep(0x1410c4340?, 0x0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcsweep.go:793 +0xa72 fp=0xc000061f38 sp=0xc000061df8 pc=0x14003a0d2
+        runtime.sweepone()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcsweep.go:396 +0xdd fp=0xc000061f88 sp=0xc000061f38 pc=0x14003937d
+        runtime.bgsweep(0xc000010080)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcsweep.go:300 +0xa6 fp=0xc000061fc8 sp=0xc000061f88 pc=0x140039106
+        runtime.gcenable.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:214 +0x17 fp=0xc000061fe0 sp=0xc000061fc8 pc=0x14002a4b7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000061fe8 sp=0xc000061fe0 pc=0x140091dc1
+        created by runtime.gcenable in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:214 +0x66
+        
+        goroutine 1 gp=0xc00005c000 m=nil [runnable]:
+        bytes.(*Reader).Read(0xc000017bf0, {0xc000176700, 0x33, 0x33?})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/bytes/reader.go:39 +0x196 fp=0xc000022f48 sp=0xc000022f40 pc=0x14016bcd6
+        io.ReadAtLeast({0x140d66b00, 0xc000017bf0}, {0xc000176700, 0x33, 0x33}, 0x33)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/io/io.go:335 +0xd1 fp=0xc000022f90 sp=0xc000022f48 pc=0x1400e3a51
+        io.ReadFull(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/io/io.go:354
+        github.com/tetratelabs/wazero/internal/wasm/binary.decodeDataSegment(0xc000017bf0, 0x7f, 0xc000d02640)
+        	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/wasm/binary/data.go:75 +0x913 fp=0xc000023120 sp=0xc000022f90 pc=0x140493f33
+        github.com/tetratelabs/wazero/internal/wasm/binary.decodeDataSection(0xc000017bf0, 0x7f)
+        	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/wasm/binary/section.go:212 +0x1ad fp=0xc0000231d0 sp=0xc000023120 pc=0x1404a0f4d
+        github.com/tetratelabs/wazero/internal/wasm/binary.DecodeModule({0xc00019e000, 0x5e9f66, 0x5ea000}, 0x7f, 0x1000, 0x0, 0x1, 0x0)
+        	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/wasm/binary/decoder.go:135 +0x2128 fp=0xc000023650 sp=0xc0000231d0 pc=0x1404961a8
+        github.com/tetratelabs/wazero.(*runtime).CompileModule(0xc000017200, {0x140d68e70, 0xc0000740e0}, {0xc00019e000, 0x5e9f66, 0x5ea000})
+        	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/runtime.go:234 +0x135 fp=0xc000023740 sp=0xc000023650 pc=0x1404a4b75
+        ops/internal/documentparse.runWASIContext({0x140d68e70, 0xc0000740e0}, {0xc000190a80, 0x686f, 0x6a80})
+        	F:/code/project/OPS/server/internal/documentparse/runner.go:187 +0x494 fp=0xc000023cf8 sp=0xc000023740 pc=0x140512694
+        ops/internal/documentparse.runWASI({0xc000190a80, 0x686f, 0x6a80})
+        	F:/code/project/OPS/server/internal/documentparse/runner.go:173 +0xbd fp=0xc000023dc0 sp=0xc000023cf8 pc=0x1405120bd
+        ops/internal/documentparse.RunWorker()
+        	F:/code/project/OPS/server/internal/documentparse/runner.go:162 +0x11c fp=0xc000023e30 sp=0xc000023dc0 pc=0x140511f5c
+        ops/internal/documentparse.TestMain(0xc00007a5a0)
+        	F:/code/project/OPS/server/internal/documentparse/runner_test.go:22 +0x97 fp=0xc000023e60 sp=0xc000023e30 pc=0x140523d77
+        main.main()
+        	_testmain.go:152 +0x172 fp=0xc000023f48 sp=0xc000023e60 pc=0x14053bed2
+        runtime.main()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:290 +0x2c7 fp=0xc000023fe0 sp=0xc000023f48 pc=0x1400532e7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000023fe8 sp=0xc000023fe0 pc=0x140091dc1
+        
+        goroutine 2 gp=0xc00005c780 m=nil [force gc (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00005ffa8 sp=0xc00005ff88 pc=0x14008a76e
+        runtime.goparkunlock(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:468
+        runtime.forcegchelper()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:375 +0xb8 fp=0xc00005ffe0 sp=0xc00005ffa8 pc=0x1400535d8
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00005ffe8 sp=0xc00005ffe0 pc=0x140091dc1
+        created by runtime.init.7 in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:363 +0x1a
+        
+        goroutine 4 gp=0xc00005cd20 m=nil [GC scavenge wait]:
+        runtime.gopark(0x10000?, 0x140d61988?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00006ff78 sp=0xc00006ff58 pc=0x14008a76e
+        runtime.goparkunlock(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:468
+        runtime.(*scavengerState).park(0x1410b9d20)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcscavenge.go:425 +0x49 fp=0xc00006ffa8 sp=0xc00006ff78 pc=0x140036c29
+        runtime.bgscavenge(0xc000010080)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcscavenge.go:658 +0x59 fp=0xc00006ffc8 sp=0xc00006ffa8 pc=0x1400371b9
+        runtime.gcenable.gowrap2()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:215 +0x17 fp=0xc00006ffe0 sp=0xc00006ffc8 pc=0x14002a477
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00006ffe8 sp=0xc00006ffe0 pc=0x140091dc1
+        created by runtime.gcenable in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:215 +0xa5
+        
+        goroutine 5 gp=0xc00005d0e0 m=nil [GOMAXPROCS updater (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000071f88 sp=0xc000071f68 pc=0x14008a76e
+        runtime.goparkunlock(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:468
+        runtime.updateMaxProcsGoroutine()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:7095 +0xe7 fp=0xc000071fe0 sp=0xc000071f88 pc=0x140061e07
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000071fe8 sp=0xc000071fe0 pc=0x140091dc1
+        created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:7083 +0x37
+        
+        goroutine 6 gp=0xc00005d4a0 m=nil [finalizer wait]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00006be20 sp=0xc00006be00 pc=0x14008a76e
+        runtime.runFinalizers()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mfinal.go:210 +0x145 fp=0xc00006bfe0 sp=0xc00006be20 pc=0x140029445
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00006bfe8 sp=0xc00006bfe0 pc=0x140091dc1
+        created by runtime.createfing in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mfinal.go:172 +0x3d
+        
+        goroutine 7 gp=0xc00005d680 m=nil [cleanup wait]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00006df30 sp=0xc00006df10 pc=0x14008a76e
+        runtime.goparkunlock(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:468
+        runtime.(*cleanupQueue).dequeue(0x1410b9f40)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcleanup.go:522 +0xd4 fp=0xc00006df68 sp=0xc00006df30 pc=0x140026014
+        runtime.runCleanups()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcleanup.go:718 +0x45 fp=0xc00006dfe0 sp=0xc00006df68 pc=0x140026685
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00006dfe8 sp=0xc00006dfe0 pc=0x140091dc1
+        created by runtime.(*cleanupQueue).createGs in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcleanup.go:672 +0xa5
+        
+        goroutine 8 gp=0xc00005d860 m=nil [GC worker (idle)]:
+        runtime.gopark(0x14005327e?, 0x140623ad0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000063f40 sp=0xc000063f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc000063fc8 sp=0xc000063f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000063fe0 sp=0xc000063fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000063fe8 sp=0xc000063fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 9 gp=0xc00005da40 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00017df40 sp=0xc00017df20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc00017dfc8 sp=0xc00017df40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc00017dfe0 sp=0xc00017dfc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00017dfe8 sp=0xc00017dfe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 10 gp=0xc00005dc20 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00017ff40 sp=0xc00017ff20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc00017ffc8 sp=0xc00017ff40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc00017ffe0 sp=0xc00017ffc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00017ffe8 sp=0xc00017ffe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 18 gp=0xc0000881e0 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000179f40 sp=0xc000179f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc000179fc8 sp=0xc000179f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000179fe0 sp=0xc000179fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000179fe8 sp=0xc000179fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 19 gp=0xc0000883c0 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00017bf40 sp=0xc00017bf20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc00017bfc8 sp=0xc00017bf40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc00017bfe0 sp=0xc00017bfc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00017bfe8 sp=0xc00017bfe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 20 gp=0xc0000885a0 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000095f40 sp=0xc000095f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc000095fc8 sp=0xc000095f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000095fe0 sp=0xc000095fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000095fe8 sp=0xc000095fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 21 gp=0xc000088780 m=nil [GC worker (idle)]:
+        runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000097f40 sp=0xc000097f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc000097fc8 sp=0xc000097f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000097fe0 sp=0xc000097fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000097fe8 sp=0xc000097fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 22 gp=0xc000088960 m=nil [GC worker (idle)]:
+        runtime.gopark(0x136e0b4d325bc?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc000091f40 sp=0xc000091f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc000091fc8 sp=0xc000091f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000091fe0 sp=0xc000091fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000091fe8 sp=0xc000091fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 23 gp=0xc000088b40 m=7 mp=0xc000080808 [flushing proc caches]:
+        runtime.systemstack_switch()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:516 +0x8 fp=0xc000093c58 sp=0xc000093c48 pc=0x140090108
+        runtime.forEachP(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:2112
+        runtime.gcMarkTermination({0xa0?, 0x136e0b4db0368?, 0xc?, 0x3?})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1545 +0x61f fp=0xc000093ea0 sp=0xc000093c58 pc=0x14002c21f
+        runtime.gcMarkDone()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1173 +0x39e fp=0xc000093f40 sp=0xc000093ea0 pc=0x14002b57e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1912 +0x2d9 fp=0xc000093fc8 sp=0xc000093f40 pc=0x14002d1d9
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc000093fe0 sp=0xc000093fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc000093fe8 sp=0xc000093fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 24 gp=0xc000088d20 m=nil [GC worker (idle)]:
+        runtime.gopark(0x136e0b4d325bc?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00009ff40 sp=0xc00009ff20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc00009ffc8 sp=0xc00009ff40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc00009ffe0 sp=0xc00009ffc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00009ffe8 sp=0xc00009ffe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 25 gp=0xc000088f00 m=nil [GC worker (idle)]:
+        runtime.gopark(0x136e0b4d325bc?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc0000a1f40 sp=0xc0000a1f20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc0000a1fc8 sp=0xc0000a1f40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc0000a1fe0 sp=0xc0000a1fc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc0000a1fe8 sp=0xc0000a1fe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        goroutine 26 gp=0xc0000890e0 m=nil [GC worker (idle)]:
+        runtime.gopark(0x136e0b4d325bc?, 0x0?, 0x0?, 0x0?, 0x0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:462 +0xce fp=0xc00009bf40 sp=0xc00009bf20 pc=0x14008a76e
+        runtime.gcBgMarkWorker(0xc0000761c0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1791 +0xeb fp=0xc00009bfc8 sp=0xc00009bf40 pc=0x14002cfeb
+        runtime.gcBgMarkStartWorkers.gowrap1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x17 fp=0xc00009bfe0 sp=0xc00009bfc8 pc=0x14002ced7
+        runtime.goexit({})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:1771 +0x1 fp=0xc00009bfe8 sp=0xc00009bfe0 pc=0x140091dc1
+        created by runtime.gcBgMarkStartWorkers in goroutine 1
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgc.go:1695 +0x105
+        
+        runtime stack:
+        runtime.throw({0x14075f052?, 0xffffffffffffee00?})
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/panic.go:1229 +0x4d fp=0x5ff648 sp=0x5ff618 pc=0x14008a62d
+        runtime.persistentalloc1(0x1200, 0xc00004d220?, 0x141109300)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2379 +0x265 fp=0x5ff6a0 sp=0x5ff648 pc=0x140021b05
+        runtime.persistentalloc.func1()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2332 +0x28 fp=0x5ff6d0 sp=0x5ff6a0 pc=0x140021888
+        runtime.persistentalloc(0x800?, 0x40?, 0x141109300?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/malloc.go:2331 +0x45 fp=0x5ff718 sp=0x5ff6d0 pc=0x140021825
+        runtime.(*spanSetBlockAlloc).alloc(0xc0000180d0?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mspanset.go:338 +0x49 fp=0x5ff740 sp=0x5ff718 pc=0x140048a29
+        runtime.(*spanSet).push(0x1410d6160, 0x48c03e88)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mspanset.go:134 +0x11d fp=0x5ff7a8 sp=0x5ff740 pc=0x1400486bd
+        runtime.(*sweepLocked).sweep(0x0?, 0x0)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mgcsweep.go:795 +0xac5 fp=0x5ff8e8 sp=0x5ff7a8 pc=0x14003a125
+        runtime.(*mcentral).uncacheSpan(0x5ff940?, 0x5ff938?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcentral.go:237 +0xb3 fp=0x5ff910 sp=0x5ff8e8 pc=0x140024953
+        runtime.(*mcache).releaseAll(0x12a1ed8)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcache.go:322 +0x12c fp=0x5ff968 sp=0x5ff910 pc=0x14002424c
+        runtime.(*mcache).prepareForSweep(0x12a1ed8)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/mcache.go:366 +0x35 fp=0x5ff990 sp=0x5ff968 pc=0x140024355
+        runtime.acquirepNoTrace(0xc00004c008)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:6287 +0x4e fp=0x5ff9a8 sp=0x5ff990 pc=0x14005fd6e
+        runtime.acquirep(0x1410bb168?)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:6261 +0x17 fp=0x5ff9d0 sp=0x5ff9a8 pc=0x14005fc77
+        runtime.stopm()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:3009 +0xb5 fp=0x5ffa00 sp=0x5ff9d0 pc=0x140057ed5
+        runtime.gcstopm()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:3319 +0xd8 fp=0x5ffa28 sp=0x5ffa00 pc=0x140058938
+        runtime.findRunnable()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:3404 +0x33e fp=0x5ffbf8 sp=0x5ffa28 pc=0x140058ede
+        runtime.schedule()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:4164 +0xb1 fp=0x5ffc38 sp=0x5ffbf8 pc=0x14005abb1
+        runtime.goschedImpl(0xc00005c000, 0x1)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:4345 +0x1e5 fp=0x5ffc90 sp=0x5ffc38 pc=0x14005b245
+        runtime.gopreempt_m(...)
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/proc.go:4362
+        runtime.newstack()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/stack.go:1174 +0x41a fp=0x5ffdc0 sp=0x5ffc90 pc=0x14006d4da
+        runtime.morestack()
+        	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/runtime/asm_amd64.s:681 +0x7c fp=0x5ffdc8 sp=0x5ffdc0 pc=0x14009023c
+--- FAIL: TestParseCSVRejectsEncodingAndShapeLimits (128.55s)
+    --- FAIL: TestParseCSVRejectsEncodingAndShapeLimits/encoding (32.99s)
+        runner_test.go:62: want csv_utf8_required, got result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+    --- FAIL: TestParseCSVRejectsEncodingAndShapeLimits/columns (31.78s)
+        runner_test.go:62: want csv_limit_exceeded, got result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+    --- FAIL: TestParseCSVRejectsEncodingAndShapeLimits/rows (30.79s)
+        runner_test.go:62: want csv_limit_exceeded, got result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+    --- FAIL: TestParseCSVRejectsEncodingAndShapeLimits/malformed_quoting (32.98s)
+        runner_test.go:62: want csv_invalid, got result {ParserVersion: Text: Pages:<nil> PageBasis: Rows:<nil> ExtractedChars:0 InjectedChars:0 TruncatedFrom:<nil> TruncatedTo:<nil> ErrorCode:} err parser module failed
+--- FAIL: TestParseDOCXExtractsTextAndRejectsExternalLinksAndMacros (34.50s)
+    runner_test.go:75: parser module failed
+panic: test timed out after 20m0s
+	running tests:
+		TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration (28s)
+		TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/foreign_pages_element (28s)
+
+goroutine 112 [running]:
+testing.(*M).startAlarm.func1()
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2802 +0x605
+created by time.goFunc
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/time/sleep.go:215 +0x45
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc000002200, {0x14076b48e, 0x3d}, 0x140d60790)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2109 +0xb56
+testing.runTests.func1(0xc000002200)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2585 +0x85
+testing.tRunner(0xc000002200, 0xc00017da80)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0x1cb
+testing.runTests({0x14074d630, 0x3}, {0x14075b839, 0x1a}, 0xc00000a030, {0x140686a60, 0x35, 0x35}, {0xc2c2f68b520e71b4, 0x117663bc6ad, ...})
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2583 +0x9f8
+testing.(*M).Run(0xc000094140)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2443 +0xf4c
+ops/internal/documentparse.TestMain(0xc000094140)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:27 +0xb7
+main.main()
+	_testmain.go:152 +0x172
+
+goroutine 205 [chan receive]:
+testing.(*T).Run(0xc008581600, {0x140757b7d, 0x15}, 0xc003e498f0)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2109 +0xb56
+ops/internal/documentparse.TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration(0xc008581600)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:129 +0x137
+testing.tRunner(0xc008581600, 0x140d60790)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0x1cb
+created by testing.(*T).Run in goroutine 1
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2101 +0xb2b
+
+goroutine 206 [runnable]:
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/isa/amd64.(*regAllocFn).Pred(0xc0018e1300, 0xc001b11b38, 0x0)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/isa/amd64/machine_regalloc.go:130 +0xae
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).fixMergeState(0x140d78260, 0xc0018e1300, 0xc001b11b38)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:979 +0x359
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).alloc(0x140d78260, 0xc0018e1300)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:574 +0x165
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).DoAllocation(0x140d78260, 0xc0018e1300)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:360 +0x8a
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/isa/amd64.(*machine).RegAlloc(0xc004442008)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/isa/amd64/machine.go:298 +0xe8
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend.(*compiler).RegAlloc(...)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/compiler.go:189
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend.(*compiler).Compile(0xc004cb5c20, {0x140d68e70, 0xc000162d20})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/compiler.go:168 +0x5a
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileLocalWasmFunction(0x5c00?, {0x140d68e70, 0xc000162d20}, 0xc003e229c0, 0xbc8, 0xc0040b9688, {0x140d72a08, 0xc00442a008}, {0x140d71a28, 0xc004cb5c20}, ...)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:371 +0x2db
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileModule(0xc00009aab0, {0x140d68e70, 0xc000162d20}, 0xc003e229c0, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:247 +0x828
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).CompileModule(0xc00009aab0, {0x140d68e70, 0xc000162d20}, 0xc003e229c0, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:135 +0xf7
+github.com/tetratelabs/wazero.(*runtime).CompileModule(0xc003e49bf0, {0x140d68e70, 0xc000162d20}, {0xc0055f2000, 0x5e9f66, 0x5ea000})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/runtime.go:262 +0x4c2
+ops/internal/documentparse.runWASIContext({0x140d68e70, 0xc000162d20}, {0xc00466d100, 0x680, 0x700})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:187 +0x494
+ops/internal/documentparse.runWASI({0xc00466d100, 0x680, 0x700})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:173 +0xbd
+ops/internal/documentparse.parseInWASI({0x140759411, 0x17}, {0xc0043a4f00, 0x4be, 0x500})
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:829 +0xfa
+ops/internal/documentparse.TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration.func1(0xc0047ca000)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:132 +0x385
+testing.tRunner(0xc0047ca000, 0xc003e498f0)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0x1cb
+created by testing.(*T).Run in goroutine 205
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2101 +0xb2b
+FAIL	ops/internal/documentparse	1200.110s
+FAIL

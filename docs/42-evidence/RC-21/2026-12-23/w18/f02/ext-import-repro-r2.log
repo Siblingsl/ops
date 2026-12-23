@@ -1,0 +1,102 @@
+2026/12/23 14:10:34 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 14:10:34 INFO 已添加本地模拟模型（仅开发模式） workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=110.7149 workspace_id=""
+2026/12/23 14:10:34 INFO 已添加本地模拟模型（仅开发模式） workspace_id=dd7093a2-6349-496a-a3c2-96e671b6cca3
+2026/12/23 14:10:34 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=8.8431 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+-test.shuffle 1798006234457856200
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5353 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8087 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=3.4046 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=3.6935 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=4.498 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7828 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6258 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6595 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.05s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=3.435 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8127 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000013 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3058 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000014 method=GET route=/api/v1/auth/me status=200 duration_ms=2.078 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportLinkText (0.02s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000015 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7708 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000016 method=GET route=/api/v1/auth/me status=200 duration_ms=5.6378 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000017 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2852 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportWorkspaceIsolation (0.04s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000018 method=GET route=/api/v1/auth/me status=200 duration_ms=2.5348 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7844 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000020 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0971 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000021 method=GET route=/api/v1/auth/me status=200 duration_ms=3.5164 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000022 method=GET route=/api/v1/auth/me status=200 duration_ms=3.658 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000023 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1832 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000024 method=GET route=/api/v1/auth/me status=200 duration_ms=4.8185 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000025 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6306 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000026 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7992 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000027 method=GET route=/api/v1/auth/me status=200 duration_ms=3.132 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000028 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8478 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000029 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4665 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportLinkText (0.02s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000030 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7028 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000031 method=GET route=/api/v1/auth/me status=200 duration_ms=3.0394 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000032 method=GET route=/api/v1/auth/me status=200 duration_ms=3.8513 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportWorkspaceIsolation (0.03s)
+=== RUN   TestW14BExternalImportImageJSONRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000033 method=GET route=/api/v1/auth/me status=200 duration_ms=5.3109 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000034 method=GET route=/api/v1/auth/me status=200 duration_ms=3.203 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageJSONRejected (0.01s)
+=== RUN   TestExternalImportXLSXUnavailable
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000035 method=GET route=/api/v1/auth/me status=200 duration_ms=2.1493 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000036 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6345 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportXLSXUnavailable (0.01s)
+=== RUN   TestW14BExternalImportImageRejected
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000037 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7464 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000038 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4894 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestW14BExternalImportImageRejected (0.01s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000039 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7275 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000040 method=GET route=/api/v1/auth/me status=200 duration_ms=2.6412 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+=== RUN   TestExternalImportInvalidProvider
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000041 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4055 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000042 method=GET route=/api/v1/auth/me status=200 duration_ms=2.2014 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportInvalidProvider (0.01s)
+=== RUN   TestExternalImportLinkText
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000043 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3587 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000044 method=GET route=/api/v1/auth/me status=200 duration_ms=1.592 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportLinkText (0.02s)
+=== RUN   TestExternalImportViewerForbidden
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000045 method=GET route=/api/v1/auth/me status=200 duration_ms=2.339 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportViewerForbidden (0.01s)
+=== RUN   TestExternalImportWorkspaceIsolation
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000046 method=GET route=/api/v1/auth/me status=200 duration_ms=2.8826 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+2026/12/23 14:10:34 INFO HTTP 请求 request_id=ASUS/1GaXJADWgA-000047 method=GET route=/api/v1/auth/me status=200 duration_ms=1.8958 workspace_id=47dce1bf-66a6-4600-bd86-96e919a83104
+--- PASS: TestExternalImportWorkspaceIsolation (0.03s)
+PASS
+ok  	ops/internal/app	17.385s

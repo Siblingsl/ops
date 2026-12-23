@@ -1,0 +1,28 @@
+2026/12/23 13:35:22 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 13:35:22 INFO 已添加本地模拟模型（仅开发模式） workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:22 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=95.4088 workspace_id=""
+2026/12/23 13:35:23 INFO 已添加本地模拟模型（仅开发模式） workspace_id=86a3c467-a31c-475c-9f01-4de3fd00bbcc
+2026/12/23 13:35:23 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=8.6157 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000003 method=GET route=/api/v1/auth/me status=200 duration_ms=4.6004 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000004 method=GET route=/api/v1/auth/me status=200 duration_ms=3.3865 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.05s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000005 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2196 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000006 method=GET route=/api/v1/auth/me status=200 duration_ms=3.7738 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000007 method=GET route=/api/v1/auth/me status=200 duration_ms=2.4458 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000008 method=GET route=/api/v1/auth/me status=200 duration_ms=3.1458 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000009 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3382 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000010 method=GET route=/api/v1/auth/me status=200 duration_ms=2.3936 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+=== RUN   TestExternalImportPreviewCommitIdempotent
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000011 method=GET route=/api/v1/auth/me status=200 duration_ms=2.0399 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+2026/12/23 13:35:23 INFO HTTP 请求 request_id=ASUS/5qGm8OH4tI-000012 method=GET route=/api/v1/auth/me status=200 duration_ms=2.7313 workspace_id=d064149c-2b32-444e-befe-4ce05e687829
+--- PASS: TestExternalImportPreviewCommitIdempotent (0.03s)
+PASS
+ok  	ops/internal/app	10.701s

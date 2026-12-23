@@ -1,0 +1,211 @@
+=== RUN   TestAdversarialDOCXRejectsTooManyEntries
+--- PASS: TestAdversarialDOCXRejectsTooManyEntries (4.22s)
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/absolute
+--- PASS: TestAdversarialDOCXRejectsPathTraversalEntry (0.06s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir (0.02s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep (0.02s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/absolute (0.02s)
+=== RUN   TestAdversarialDOCXRejectsNonZipBytes
+--- PASS: TestAdversarialDOCXRejectsNonZipBytes (0.02s)
+=== RUN   TestAdversarialDOCXRejectsEmptyArchive
+--- PASS: TestAdversarialDOCXRejectsEmptyArchive (0.02s)
+=== RUN   TestAdversarialDOCXRejectsDirectoryOnlyEntries
+--- PASS: TestAdversarialDOCXRejectsDirectoryOnlyEntries (0.02s)
+=== RUN   TestAdversarialDOCXRejectsDuplicatePartName
+--- PASS: TestAdversarialDOCXRejectsDuplicatePartName (0.02s)
+=== RUN   TestAdversarialDOCXRejectsEmbeddedBinEntry
+--- PASS: TestAdversarialDOCXRejectsEmbeddedBinEntry (0.02s)
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity
+--- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants (0.26s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity (0.03s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity (0.02s)
+=== RUN   TestAdversarialBareDoctypeExternalSystemIsInert
+--- PASS: TestAdversarialBareDoctypeExternalSystemIsInert (0.02s)
+=== RUN   TestAdversarialMainDocumentDoesNotExpandUnknownEntities
+--- PASS: TestAdversarialMainDocumentDoesNotExpandUnknownEntities (0.02s)
+=== RUN   TestAdversarialPDFRejectsCorruptBytes
+--- PASS: TestAdversarialPDFRejectsCorruptBytes (0.02s)
+=== RUN   TestAdversarialCSVRejectsEmpty
+--- PASS: TestAdversarialCSVRejectsEmpty (0.01s)
+=== RUN   TestAdversarialParseRejectsOversizedPayloadWithoutFilesystemAccess
+--- PASS: TestAdversarialParseRejectsOversizedPayloadWithoutFilesystemAccess (0.01s)
+=== RUN   TestE19ResourceMatrixLargeDOCX
+    e19_resource_matrix_probe_test.go:142: set E19_PROBE=1 to run the E-19 resource matrix probe (slow)
+--- SKIP: TestE19ResourceMatrixLargeDOCX (0.00s)
+=== RUN   TestE19ResourceMatrixBoundary
+    e19_resource_matrix_probe_test.go:155: set E19_PROBE=1 to run the E-19 resource matrix probe (slow)
+--- SKIP: TestE19ResourceMatrixBoundary (0.00s)
+=== RUN   TestE19ResourceMatrixConcurrency
+    e19_resource_matrix_probe_test.go:168: set E19_PROBE=1 to run the E-19 resource matrix probe (slow)
+--- SKIP: TestE19ResourceMatrixConcurrency (0.00s)
+=== RUN   TestE19ResourceMatrixCancelAndDeadline
+    e19_resource_matrix_probe_test.go:220: set E19_PROBE=1 to run the E-19 resource matrix probe (slow)
+--- SKIP: TestE19ResourceMatrixCancelAndDeadline (0.00s)
+=== RUN   TestA21BaselineScalingProbe
+    qa21_scaling_probe_windows_test.go:26: set A21_BASELINE=1 to run the 32MiB scaling baseline (slow)
+--- SKIP: TestA21BaselineScalingProbe (0.00s)
+=== RUN   TestA21CostAttributionProbe
+    qa21_scaling_probe_windows_test.go:89: set A21_BASELINE=1 to run the cost attribution probe
+--- SKIP: TestA21CostAttributionProbe (0.00s)
+=== RUN   TestA21InflateAttributionProbe
+    qa21_scaling_probe_windows_test.go:142: set A21_BASELINE=1 to run the inflate attribution probe
+--- SKIP: TestA21InflateAttributionProbe (0.00s)
+=== RUN   TestA21ThirtyTwoMiBWithinSLA
+    qa21_scaling_probe_windows_test.go:301: DEV-A21_SLA elapsed=7.269s peak_mib=186.7 injected=20000
+--- PASS: TestA21ThirtyTwoMiBWithinSLA (7.37s)
+=== RUN   TestQA26ProbeThirtyTwoMiBDocumentEntryWindowsWorker
+    qa26_32m_worker_probe_windows_test.go:21: DEV-QA26_METRIC_DOCX_32MIB_WINDOWS_WORKER elapsed=6.9002474s ratio=993.4 pages=0x1175f645ba20 extracted=33554287 injected=20000
+--- PASS: TestQA26ProbeThirtyTwoMiBDocumentEntryWindowsWorker (6.99s)
+=== RUN   TestQA26ProbeThirtyTwoMiBWorkerJobPeak
+    qa26_32m_worker_resource_probe_windows_test.go:54: DEV-QA26_32MIB_JOB_PROBE elapsed=6.7173545s compressed_bytes=33779 ratio=993.4 wait_error=<nil> output_bytes=20201 stderr_bytes=0 peak_job_bytes=194945024 peak_query_error=<nil>
+--- PASS: TestQA26ProbeThirtyTwoMiBWorkerJobPeak (6.82s)
+=== RUN   TestParseCSVReportsExtractedAndInjectedCharacters
+--- PASS: TestParseCSVReportsExtractedAndInjectedCharacters (3.56s)
+=== RUN   TestParseCSVRejectsEncodingAndShapeLimits
+=== RUN   TestParseCSVRejectsEncodingAndShapeLimits/encoding
+=== RUN   TestParseCSVRejectsEncodingAndShapeLimits/columns
+=== RUN   TestParseCSVRejectsEncodingAndShapeLimits/rows
+=== RUN   TestParseCSVRejectsEncodingAndShapeLimits/malformed_quoting
+--- PASS: TestParseCSVRejectsEncodingAndShapeLimits (0.42s)
+    --- PASS: TestParseCSVRejectsEncodingAndShapeLimits/encoding (0.01s)
+    --- PASS: TestParseCSVRejectsEncodingAndShapeLimits/columns (0.01s)
+    --- PASS: TestParseCSVRejectsEncodingAndShapeLimits/rows (0.38s)
+    --- PASS: TestParseCSVRejectsEncodingAndShapeLimits/malformed_quoting (0.01s)
+=== RUN   TestParseDOCXExtractsTextAndRejectsExternalLinksAndMacros
+--- PASS: TestParseDOCXExtractsTextAndRejectsExternalLinksAndMacros (0.07s)
+=== RUN   TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration
+=== RUN   TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/foreign_pages_element
+=== RUN   TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/nested_pages_element
+=== RUN   TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/foreign_properties_root
+--- PASS: TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration (0.06s)
+    --- PASS: TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/foreign_pages_element (0.02s)
+    --- PASS: TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/nested_pages_element (0.02s)
+    --- PASS: TestParseDOCXRequiresDirectExtendedPropertiesPagesDeclaration/foreign_properties_root (0.02s)
+=== RUN   TestParseDOCXRejectsCaseInsensitiveDuplicatePartNames
+--- PASS: TestParseDOCXRejectsCaseInsensitiveDuplicatePartNames (0.02s)
+=== RUN   TestParseDOCXRejectsNonCanonicalPartPath
+--- PASS: TestParseDOCXRejectsNonCanonicalPartPath (0.02s)
+=== RUN   TestParseDOCXRejectsEncryptedZIPEntryFlag
+--- PASS: TestParseDOCXRejectsEncryptedZIPEntryFlag (0.02s)
+=== RUN   TestParseDOCXMinimalOPCPackageAndRejectsExternalRootRelationship
+--- PASS: TestParseDOCXMinimalOPCPackageAndRejectsExternalRootRelationship (0.03s)
+=== RUN   TestParseDOCXRejectsIncompleteOPCPackage
+=== RUN   TestParseDOCXRejectsIncompleteOPCPackage/missing_content_types
+=== RUN   TestParseDOCXRejectsIncompleteOPCPackage/missing_root_relationships
+=== RUN   TestParseDOCXRejectsIncompleteOPCPackage/missing_office_document_relationship
+=== RUN   TestParseDOCXRejectsIncompleteOPCPackage/missing_main_document_content_type
+--- PASS: TestParseDOCXRejectsIncompleteOPCPackage (0.07s)
+    --- PASS: TestParseDOCXRejectsIncompleteOPCPackage/missing_content_types (0.02s)
+    --- PASS: TestParseDOCXRejectsIncompleteOPCPackage/missing_root_relationships (0.01s)
+    --- PASS: TestParseDOCXRejectsIncompleteOPCPackage/missing_office_document_relationship (0.02s)
+    --- PASS: TestParseDOCXRejectsIncompleteOPCPackage/missing_main_document_content_type (0.02s)
+=== RUN   TestParseDOCXRejectsForeignOPCMetadataElements
+=== RUN   TestParseDOCXRejectsForeignOPCMetadataElements/foreign_relationship_element
+=== RUN   TestParseDOCXRejectsForeignOPCMetadataElements/foreign_content_type_override
+--- PASS: TestParseDOCXRejectsForeignOPCMetadataElements (0.03s)
+    --- PASS: TestParseDOCXRejectsForeignOPCMetadataElements/foreign_relationship_element (0.02s)
+    --- PASS: TestParseDOCXRejectsForeignOPCMetadataElements/foreign_content_type_override (0.02s)
+=== RUN   TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs
+=== RUN   TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs/missing_main_document_relationship_id
+=== RUN   TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs/duplicate_relationship_ids
+--- PASS: TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs (0.03s)
+    --- PASS: TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs/missing_main_document_relationship_id (0.02s)
+    --- PASS: TestParseDOCXRejectsMissingOrDuplicatePackageRelationshipIDs/duplicate_relationship_ids (0.02s)
+=== RUN   TestParseDOCXMatchesOPCAttributesByExpandedName
+=== RUN   TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_relationship_attributes_do_not_satisfy_required_attributes
+=== RUN   TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_default_attributes_do_not_declare_the_XML_content_type
+=== RUN   TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_override_attributes_do_not_declare_the_main_document_content_type
+=== RUN   TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_target_mode_does_not_shadow_the_unqualified_target_mode
+--- PASS: TestParseDOCXMatchesOPCAttributesByExpandedName (0.07s)
+    --- PASS: TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_relationship_attributes_do_not_satisfy_required_attributes (0.02s)
+    --- PASS: TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_default_attributes_do_not_declare_the_XML_content_type (0.02s)
+    --- PASS: TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_override_attributes_do_not_declare_the_main_document_content_type (0.02s)
+    --- PASS: TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_target_mode_does_not_shadow_the_unqualified_target_mode (0.02s)
+=== RUN   TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict
+=== RUN   TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/specific_override_takes_precedence
+=== RUN   TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/duplicate_XML_defaults_are_rejected
+=== RUN   TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/duplicate_main_document_overrides_are_rejected
+--- PASS: TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict (0.06s)
+    --- PASS: TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/specific_override_takes_precedence (0.02s)
+    --- PASS: TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/duplicate_XML_defaults_are_rejected (0.02s)
+    --- PASS: TestParseDOCXRejectsMainDocumentContentTypeOverrideConflict/duplicate_main_document_overrides_are_rejected (0.02s)
+=== RUN   TestParseDOCXAcceptsMainDocumentContentTypeDefaultMapping
+--- PASS: TestParseDOCXAcceptsMainDocumentContentTypeDefaultMapping (0.02s)
+=== RUN   TestParseDOCXRejectsNonWordprocessingMainDocumentStructure
+=== RUN   TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/foreign_namespace
+=== RUN   TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/wrong_root_element
+=== RUN   TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/missing_main_body
+--- PASS: TestParseDOCXRejectsNonWordprocessingMainDocumentStructure (0.05s)
+    --- PASS: TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/foreign_namespace (0.02s)
+    --- PASS: TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/wrong_root_element (0.02s)
+    --- PASS: TestParseDOCXRejectsNonWordprocessingMainDocumentStructure/missing_main_body (0.02s)
+=== RUN   TestParseDOCXAcceptsStrictWordprocessingMainDocument
+--- PASS: TestParseDOCXAcceptsStrictWordprocessingMainDocument (0.02s)
+=== RUN   TestParseDOCXStreamingKeepsUTF8AndNestedTextRules
+=== RUN   TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/invalid_encoding
+=== RUN   TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/corrupt_zip_checksum
+=== RUN   TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/nested_text_element
+--- PASS: TestParseDOCXStreamingKeepsUTF8AndNestedTextRules (0.05s)
+    --- PASS: TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/invalid_encoding (0.02s)
+    --- PASS: TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/corrupt_zip_checksum (0.02s)
+    --- PASS: TestParseDOCXStreamingKeepsUTF8AndNestedTextRules/nested_text_element (0.02s)
+=== RUN   TestParseDOCXStreamingCountsUTF8NearChunkBoundaries
+--- PASS: TestParseDOCXStreamingCountsUTF8NearChunkBoundaries (0.05s)
+=== RUN   TestParseDOCXRejectsHighCompressionExpandedSizeUnderWASI
+    runner_test.go:478: DEV-QA26_METRIC_DOCX_ZIP_BOMB {"expanded_bytes":100663297,"compressed_bytes":99135,"ratio":1015.4,"parse_ms":64.24,"result":"docx_expanded_size_limit"}
+--- PASS: TestParseDOCXRejectsHighCompressionExpandedSizeUnderWASI (0.32s)
+=== RUN   TestParseDOCXRejectsAggregateExpandedSizeAcrossEntriesUnderWASI
+    runner_test.go:495: DEV-QA26_METRIC_DOCX_AGGREGATE_ZIP_BOMB {"expanded_bytes":100663297,"entry_bytes":[50331036,50331035],"compressed_bytes":99358,"ratio":1013.1,"parse_ms":64.36,"result":"docx_expanded_size_limit"}
+--- PASS: TestParseDOCXRejectsAggregateExpandedSizeAcrossEntriesUnderWASI (0.33s)
+=== RUN   TestParseDOCXAcceptsLargeDocumentEntryAndTruncatesText
+    runner_test.go:510: DEV-QA26_METRIC_DOCX_LARGE_ENTRY {"expanded_bytes":4194304,"compressed_bytes":5233,"ratio":801.5,"parse_ms":452.06,"extracted_chars":4194159,"injected_chars":20000}
+--- PASS: TestParseDOCXAcceptsLargeDocumentEntryAndTruncatesText (0.46s)
+=== RUN   TestParseDOCXAcceptsEightMiBDocumentEntryAndTruncatesText
+    runner_test.go:525: DEV-QA26_METRIC_DOCX_8MIB_ENTRY {"expanded_bytes":8388608,"compressed_bytes":9319,"ratio":900.2,"parse_ms":850.68,"extracted_chars":8388463,"injected_chars":20000}
+--- PASS: TestParseDOCXAcceptsEightMiBDocumentEntryAndTruncatesText (0.87s)
+=== RUN   TestParseFiveMiBDocumentEntryThroughWindowsWorker
+    runner_test.go:543: DEV-QA26_METRIC_DOCX_5MIB_WINDOWS_WORKER {"expanded_bytes":5242880,"compressed_bytes":6271,"ratio":836.1,"parse_ms":3937.23,"extracted_chars":5242735,"injected_chars":20000}
+--- PASS: TestParseFiveMiBDocumentEntryThroughWindowsWorker (3.95s)
+=== RUN   TestParseSixMiBDocumentEntryThroughWindowsWorker
+    runner_test.go:561: DEV-QA26_METRIC_DOCX_6MIB_WINDOWS_WORKER {"expanded_bytes":6291456,"compressed_bytes":7286,"ratio":863.5,"parse_ms":4351.52,"extracted_chars":6291311,"injected_chars":20000}
+--- PASS: TestParseSixMiBDocumentEntryThroughWindowsWorker (4.37s)
+=== RUN   TestParseEightMiBDocumentEntryThroughWindowsWorker
+    runner_test.go:579: DEV-QA26_METRIC_DOCX_8MIB_WINDOWS_WORKER {"expanded_bytes":8388608,"compressed_bytes":9319,"ratio":900.2,"parse_ms":4101.44,"extracted_chars":8388463,"injected_chars":20000}
+--- PASS: TestParseEightMiBDocumentEntryThroughWindowsWorker (4.12s)
+=== RUN   TestParseSixMiBDocumentEntryConcurrentWindowsWorkers
+--- PASS: TestParseSixMiBDocumentEntryConcurrentWindowsWorkers (4.36s)
+=== RUN   TestParsePDFTextLayerAndScannedFile
+--- PASS: TestParsePDFTextLayerAndScannedFile (6.87s)
+=== RUN   TestWASISourceMatchesGeneratedArtifact
+--- PASS: TestWASISourceMatchesGeneratedArtifact (0.02s)
+=== RUN   TestParserRejectsUnknownExtensionWithoutReadingFilesystem
+--- PASS: TestParserRejectsUnknownExtensionWithoutReadingFilesystem (0.03s)
+=== RUN   TestWindowsWASIMemoryAllocatorGrowthAndLimits
+--- PASS: TestWindowsWASIMemoryAllocatorGrowthAndLimits (0.00s)
+PASS
+ok  	ops/internal/documentparse	56.324s

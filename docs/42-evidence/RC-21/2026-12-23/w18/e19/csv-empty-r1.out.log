@@ -1,0 +1,4 @@
+=== RUN   TestAdversarialCSVRejectsEmpty
+--- PASS: TestAdversarialCSVRejectsEmpty (5.32s)
+PASS
+ok  	ops/internal/documentparse	5.464s

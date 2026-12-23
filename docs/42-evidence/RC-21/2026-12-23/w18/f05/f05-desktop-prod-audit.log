@@ -1,0 +1,4 @@
+== 审计门禁：desktop（生产依赖） ==
+  计数：info=0 low=0 moderate=0 high=0 critical=0
+  结果：通过（无 high / critical 漏洞）。
+

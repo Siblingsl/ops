@@ -1,0 +1,58 @@
+=== RUN   TestAdversarialDOCXRejectsTooManyEntries
+--- PASS: TestAdversarialDOCXRejectsTooManyEntries (4.75s)
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/absolute
+--- PASS: TestAdversarialDOCXRejectsPathTraversalEntry (0.07s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir (0.02s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep (0.02s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/absolute (0.03s)
+=== RUN   TestAdversarialDOCXRejectsNonZipBytes
+--- PASS: TestAdversarialDOCXRejectsNonZipBytes (0.02s)
+=== RUN   TestAdversarialDOCXRejectsEmptyArchive
+--- PASS: TestAdversarialDOCXRejectsEmptyArchive (0.02s)
+=== RUN   TestAdversarialDOCXRejectsDirectoryOnlyEntries
+--- PASS: TestAdversarialDOCXRejectsDirectoryOnlyEntries (0.02s)
+=== RUN   TestAdversarialDOCXRejectsDuplicatePartName
+--- PASS: TestAdversarialDOCXRejectsDuplicatePartName (0.02s)
+=== RUN   TestAdversarialDOCXRejectsEmbeddedBinEntry
+--- PASS: TestAdversarialDOCXRejectsEmbeddedBinEntry (0.03s)
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity
+--- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants (0.29s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion (0.03s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity (0.03s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity (0.03s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity (0.02s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion (0.03s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity (0.03s)
+=== RUN   TestAdversarialBareDoctypeExternalSystemIsInert
+--- PASS: TestAdversarialBareDoctypeExternalSystemIsInert (0.03s)
+=== RUN   TestAdversarialMainDocumentDoesNotExpandUnknownEntities
+--- PASS: TestAdversarialMainDocumentDoesNotExpandUnknownEntities (0.03s)
+=== RUN   TestAdversarialPDFRejectsCorruptBytes
+--- PASS: TestAdversarialPDFRejectsCorruptBytes (0.02s)
+=== RUN   TestAdversarialCSVRejectsEmpty
+--- PASS: TestAdversarialCSVRejectsEmpty (0.02s)
+=== RUN   TestAdversarialParseRejectsOversizedPayloadWithoutFilesystemAccess
+--- PASS: TestAdversarialParseRejectsOversizedPayloadWithoutFilesystemAccess (0.02s)
+PASS
+ok  	ops/internal/documentparse	5.462s

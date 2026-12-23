@@ -1,0 +1,26 @@
+=== RUN   TestRulesPositiveAndNegative
+--- PASS: TestRulesPositiveAndNegative (0.00s)
+=== RUN   TestScanTextFindingsAndExcerpt
+--- PASS: TestScanTextFindingsAndExcerpt (0.00s)
+=== RUN   TestCanarySelfCheck
+--- PASS: TestCanarySelfCheck (0.00s)
+=== RUN   TestDecodeTextVariants
+--- PASS: TestDecodeTextVariants (0.00s)
+=== RUN   TestHTMLInputsSkipDataImageButScanTextAttributesAndCSS
+--- PASS: TestHTMLInputsSkipDataImageButScanTextAttributesAndCSS (0.00s)
+=== RUN   TestFindingsTruncatedButHashCoversAll
+--- PASS: TestFindingsTruncatedButHashCoversAll (0.02s)
+=== RUN   TestVisibleTextCoverageRemainsHonest
+--- PASS: TestVisibleTextCoverageRemainsHonest (0.00s)
+PASS
+ok  	ops/internal/domain/privacy	0.091s
+=== RUN   TestImagemetaJPEGStripsMetadataAndKeepsPixels
+--- PASS: TestImagemetaJPEGStripsMetadataAndKeepsPixels (0.00s)
+=== RUN   TestImagemetaPNGStripsTextChunksAndKeepsPixels
+--- PASS: TestImagemetaPNGStripsTextChunksAndKeepsPixels (0.00s)
+=== RUN   TestImagemetaWebPStripsMetadataAndKeepsVP8X
+--- PASS: TestImagemetaWebPStripsMetadataAndKeepsVP8X (0.00s)
+=== RUN   TestImagemetaRejectsUnsupportedAndMalformed
+--- PASS: TestImagemetaRejectsUnsupportedAndMalformed (0.00s)
+PASS
+ok  	ops/internal/domain/privacy/imagemeta	0.058s
