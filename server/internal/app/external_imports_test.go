@@ -90,6 +90,12 @@ func TestExternalImportPreviewCommitIdempotent(t *testing.T) {
 	if err := json.Unmarshal(body, &preview); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
+	// 乱序隔离（A22）：清理本用例落库的批次与事实行，避免重复跑/后续用例在共享库残留，
+	// 导致下次预览按文件摘要命中已有批次（Idempotent=true、Records 被清空）。
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_account_fact WHERE import_id=$1`, preview.ID)
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_import WHERE id=$1`, preview.ID)
+	})
 	if len(preview.Records) != 2 {
 		t.Fatalf("records=%d, want 2", len(preview.Records))
 	}
@@ -227,6 +233,14 @@ func TestExternalImportWorkspaceIsolation(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// 乱序隔离（A22）：本用例在主人工作区落的预览批次/来源若残留，会把后续用例
+	// （如 TestExternalImportPreviewCommitIdempotent 的历史列表 count=1 断言）挤成 2；
+	// 用例结束清理这些夹具行，不污染共享工作区。
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_import WHERE id=$1`, importID)
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_source WHERE id=$1`, sourceID)
+	})
+
 	// 第二个工作区及其成员。
 	ctx := context.Background()
 	var otherWS, otherUser uuid.UUID
@@ -295,6 +309,14 @@ func TestExternalImportLinkText(t *testing.T) {
 	if err := json.Unmarshal(body, &preview); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
+	// 乱序隔离（A22）：预览会落一条 preview 批次；不清理会挤到后续用例的历史列表计数。
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_account_fact WHERE import_id=$1`, preview.ID)
+		_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_import WHERE id=$1`, preview.ID)
+		if preview.SourceID != nil {
+			_, _ = env.srv.db.Exec(context.Background(), `DELETE FROM external_data_source WHERE id=$1`, *preview.SourceID)
+		}
+	})
 	if len(preview.Records) != 1 || preview.Records[0].Kind != "work" {
 		t.Fatalf("records=%+v", preview.Records)
 	}

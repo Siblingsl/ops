@@ -241,6 +241,7 @@ func TestComputerCommandOwnership(t *testing.T) {
 	other.mustJSON(t, "GET", "/api/v1/auth/me", nil, &ome)
 	other.csrf = ome.CSRF
 	other.expectErr(t, "POST", "/api/v1/agent/computer/commands/"+commandID+"/dispatch", map[string]any{}, "not_found")
+	other.restore(env) // 还原父会话，避免 guest 工作区泄漏给后续用例
 }
 
 // ③ pending 清单：LIMIT 10 + 只含本人租户数据。

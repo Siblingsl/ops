@@ -212,6 +212,7 @@ func (s *Server) previewExternalImport(w http.ResponseWriter, r *http.Request) e
 	if err == nil {
 		existing.Mapping = decodeMapping(mappingRaw)
 		existing.Headers = mappingColumnValues(existing.Mapping)
+		existing.Records = decodePreviewRecords(previewRaw)
 		existing.Errors = decodeRowErrors(previewRaw)
 		existing.Idempotent = true
 		return ok(w, existing)
@@ -464,4 +465,20 @@ func decodeRowErrors(raw []byte) []externaldata.RowError {
 		return []externaldata.RowError{}
 	}
 	return stored.Errors
+}
+
+// decodePreviewRecords 从预览 jsonb 中还原解析记录；损坏/空值返回空切片。
+// 幂等回放已有批次时，响应需与首次预览一致地带回记录，不能只返回空 Records。
+func decodePreviewRecords(raw []byte) []externaldata.Record {
+	var stored struct {
+		Records []externaldata.Record `json:"records"`
+	}
+	if len(raw) == 0 {
+		return []externaldata.Record{}
+	}
+	_ = json.Unmarshal(raw, &stored)
+	if stored.Records == nil {
+		return []externaldata.Record{}
+	}
+	return stored.Records
 }

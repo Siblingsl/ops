@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"strings"
@@ -55,6 +56,13 @@ func TestBE01PersonalMemoryDedupAcrossWorkspaces(t *testing.T) {
 	if confirmedA.State != "active" {
 		t.Fatalf("工作区 A 确认后应为 active：%+v", confirmedA)
 	}
+
+	// 乱序隔离（A22）：本用例在首工作区确认的 active 记忆若残留，会注入后续用例
+	// （如 W13M01 的「候选不得注入」断言）——用例结束停用，不留 active 行。
+	t.Cleanup(func() {
+		_, _ = env.srv.db.Exec(context.Background(),
+			`UPDATE agent_personal_memory SET state='disabled', revision=revision+1 WHERE id=$1`, confirmedA.ID)
+	})
 
 	_ = be01CreateAndSwitchWorkspace(t, "BE-01-B")
 	t.Cleanup(func() {
