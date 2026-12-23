@@ -170,7 +170,10 @@ export function PublishTaskBoard({ account, canWrite = true }: { account: { id: 
                     )}
                     {canWrite && (row.state === 'failed' || row.state === 'not_logged_in') && (
                       <div className="mt-2 flex gap-1">
-                        <Button size="sm" variant="secondary" loading={pending === row.id + 'retry'} onClick={() => void change(row, 'retry')}>重试</Button>
+                        {/* C-10（B 降级）：小红书自动填草稿未通过真实账号复验前，不提供重试重跑自动回填；仅保留改为手动/跳过。 */}
+                        {row.platform !== 'xhs' && (
+                          <Button size="sm" variant="secondary" loading={pending === row.id + 'retry'} onClick={() => void change(row, 'retry')}>重试</Button>
+                        )}
                         <Button size="sm" variant="ghost" loading={pending === row.id + 'manual'} onClick={() => void change(row, 'manual')}>改为手动</Button>
                         <Button size="sm" variant="ghost" loading={pending === row.id + 'skip'} onClick={() => void change(row, 'skip')}>跳过</Button>
                       </div>

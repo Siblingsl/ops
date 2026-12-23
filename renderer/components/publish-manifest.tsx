@@ -165,6 +165,13 @@ function readbackLine(name: string, field?: ReadbackField) {
 
 const channelLabels: Record<string, string> = { api: 'API', desktop: '桌面自动填写', manual: '手动' }
 
+// C-10（O6 批准 B 降级）：小红书桌面自动填写通道在真实账号复验通过前，不在发布区
+// 展示自动草稿入口；复验口径沿用既有 calibrated（真实成功回读）信号，不新增“已验证”
+// 伪造字段。RulePack/执行器与既有开关保留，复验通过后再开放入口。
+function xhsDesktopUnverified(platform: string, channel: string, calibrated: boolean): boolean {
+  return platform === 'xhs' && channel === 'desktop' && !calibrated
+}
+
 // REF41 P5：体检状态。只读展示在线/未登录/未体检与最近体检时间，可手动重新体检。
 function HealthBlock({ accountID, platform, label }: { accountID: string; platform: string; label: string }) {
   const [check, setCheck] = useState<PublishHealthCheck | undefined>()
@@ -227,29 +234,44 @@ function CapabilityBlock({ platform, capabilities }: { platform: string; capabil
     <div data-testid={`publish-capability-panel-${platform}`} className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2">
       <div className="mb-1 text-[11.5px] font-semibold text-mist-800">平台能力</div>
       <div className="space-y-1">
-        {current.channels.map((item) => (
-          <div key={item.channel} data-testid={`publish-capability-${platform}-${item.channel}`} className="rounded border border-mist-100 px-1.5 py-1">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-              <span className="text-[10.5px] font-medium text-mist-700">{channelLabels[item.channel] || item.channel}</span>
-              <span className="text-[10.5px] text-mist-400">{item.why}</span>
-              {item.available ? (
-                <span data-testid={`publish-capability-available-${platform}-${item.channel}`} className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10.5px] text-emerald-700">
-                  可用{item.calibrated ? ' · 已校准' : ''}
-                </span>
-              ) : (
-                <button type="button" disabled data-testid={`publish-capability-disabled-${platform}-${item.channel}`}
-                  className="ml-auto rounded bg-mist-100 px-1.5 py-0.5 text-[10.5px] text-mist-500">
-                  不可用
-                </button>
+        {current.channels.map((item) => {
+          if (xhsDesktopUnverified(platform, item.channel, item.calibrated)) {
+            return (
+              <div key={item.channel} data-testid="publish-capability-xhs-downgrade" className="rounded border border-gamboge-100 bg-gamboge-50/50 px-1.5 py-1">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className="text-[10.5px] font-medium text-gamboge-800">桌面自动填写</span>
+                  <span className="ml-auto rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] text-gamboge-800">未复验 · 入口已隐藏</span>
+                </div>
+                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-gamboge-700">
+                  小红书自动填草稿尚未通过真实账号复验：当前仅人工接管（复制标题/正文、打开有序图片文件夹）；RulePack 与执行器保留，复验通过后再开放自动回填。
+                </div>
+              </div>
+            )
+          }
+          return (
+            <div key={item.channel} data-testid={`publish-capability-${platform}-${item.channel}`} className="rounded border border-mist-100 px-1.5 py-1">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <span className="text-[10.5px] font-medium text-mist-700">{channelLabels[item.channel] || item.channel}</span>
+                <span className="text-[10.5px] text-mist-400">{item.why}</span>
+                {item.available ? (
+                  <span data-testid={`publish-capability-available-${platform}-${item.channel}`} className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10.5px] text-emerald-700">
+                    可用{item.calibrated ? ' · 已校准' : ''}
+                  </span>
+                ) : (
+                  <button type="button" disabled data-testid={`publish-capability-disabled-${platform}-${item.channel}`}
+                    className="ml-auto rounded bg-mist-100 px-1.5 py-0.5 text-[10.5px] text-mist-500">
+                    不可用
+                  </button>
+                )}
+              </div>
+              {!item.available && (
+                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-rose-700">
+                  {item.disabled_reason || '暂不可用'}
+                </div>
               )}
             </div>
-            {!item.available && (
-              <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-rose-700">
-                {item.disabled_reason || '暂不可用'}
-              </div>
-            )}
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )
@@ -348,7 +370,8 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
           const open = expanded === platform.id || (compact && expanded === 'all')
           const readback = task?.evidence?.readback
           const channels = capabilities.find((item) => item.platform === platform.id)?.channels ?? []
-          const channelText = channels.map((item) => channelLabels[item.channel] || item.channel).join(' / ') || '读取中…'
+          const summaryChannels = channels.filter((item) => !xhsDesktopUnverified(platform.id, item.channel, item.calibrated))
+          const channelText = summaryChannels.map((item) => channelLabels[item.channel] || item.channel).join(' / ') || '读取中…'
           const compactCode = platform.id === 'wechat_mp' ? 'WX' : platform.id === 'xhs' ? 'RED' : 'TT'
           return (
             <div key={platform.id} data-testid={`publish-platform-${platform.id}`} className={compact ? 'px-3 py-2.5' : 'px-3 py-2'}>

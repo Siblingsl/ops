@@ -316,6 +316,9 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state, o
         )}
       </div>
       <p className="mt-1 text-[10.5px] text-mist-500">不会代发：这里只把标题、正文与有序图片交给你，发布仍由你在小红书里完成。</p>
+      <p data-testid="xhs-manual-fallback-downgrade" className="mt-1 text-[10.5px] text-gamboge-700">
+        小红书自动填草稿尚未通过真实账号复验，当前按人工接管处理；RulePack 与执行器保留，复验通过后再开放自动回填。
+      </p>
     </div>
   )
 }

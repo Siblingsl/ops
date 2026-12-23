@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: 发布区：未复验的 xhs 桌面自动填写通道被降级隐藏，人工通道保留
+ok 1 - 发布区：未复验的 xhs 桌面自动填写通道被降级隐藏，人工通道保留
+  ---
+  duration_ms: 104.4036
+  type: 'test'
+  ...
+# Subtest: 看板：xhs 失败/掉线行不提供重跑自动回填的重试，改为手动/跳过保留
+ok 2 - 看板：xhs 失败/掉线行不提供重跑自动回填的重试，改为手动/跳过保留
+  ---
+  duration_ms: 12.3781
+  type: 'test'
+  ...
+# Subtest: 人工接管包：复制标题/正文/话题与打开图片文件夹能力保留，并明示降级原因
+ok 3 - 人工接管包：复制标题/正文/话题与打开图片文件夹能力保留，并明示降级原因
+  ---
+  duration_ms: 17.9213
+  type: 'test'
+  ...
+# Subtest: 新建账号默认只突出公众号与小红书，头条折叠进更多实验平台
+ok 4 - 新建账号默认只突出公众号与小红书，头条折叠进更多实验平台
+  ---
+  duration_ms: 62.6836
+  type: 'test'
+  ...
+# Subtest: 账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头条账号保持原全量 tab
+ok 5 - 账号切换器按 hasToutiaoAccount 决定是否展示头条，已有头条账号保持原全量 tab
+  ---
+  duration_ms: 9.1034
+  type: 'test'
+  ...
+# Subtest: 已有头条账号的详情卡、默认形态与历史只读能力保持原样
+ok 6 - 已有头条账号的详情卡、默认形态与历史只读能力保持原样
+  ---
+  duration_ms: 11.3986
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+ok 7 - OPT-U03: 错误码映射为可读原因，未知码保留原始错误码
+  ---
+  duration_ms: 1.5282
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+ok 8 - OPT-U03: 正文 + 内联 \#话题 与 publish-page 同口径
+  ---
+  duration_ms: 8.6449
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+ok 9 - OPT-U03: 封面置顶排序，无显式封面时第 1 张即封面位
+  ---
+  duration_ms: 1.1597
+  type: 'test'
+  ...
+# Subtest: OPT-U03: Content-Type → 白名单扩展名
+ok 10 - OPT-U03: Content-Type → 白名单扩展名
+  ---
+  duration_ms: 0.2559
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+ok 11 - OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作品 sections / comic panels / topics 兜底
+  ---
+  duration_ms: 1.2602
+  type: 'test'
+  ...
+# Subtest: OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+ok 12 - OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏
+  ---
+  duration_ms: 7.1906
+  type: 'test'
+  ...
+# Subtest: 桌面发布任务看板具备文档要求的列与逐条操作
+ok 13 - 桌面发布任务看板具备文档要求的列与逐条操作
+  ---
+  duration_ms: 13.2407
+  type: 'test'
+  ...
+# Subtest: 桌面看板与作品发布区不提供批量执行按钮
+ok 14 - 桌面看板与作品发布区不提供批量执行按钮
+  ---
+  duration_ms: 0.9959
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3100.9253

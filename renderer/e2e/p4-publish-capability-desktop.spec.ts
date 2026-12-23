@@ -188,6 +188,11 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
       const panel = page.getByTestId(`publish-capability-panel-${platform}`)
       await expect(panel).toBeVisible({ timeout: 30_000 })
       for (const channel of ['api', 'desktop', 'manual']) {
+        if (platform === 'xhs' && channel === 'desktop') {
+          // C-10（B 降级）：未真实账号复验前 xhs 桌面自动填写入口隐藏，展示降级原因。
+          await expect(page.getByTestId('publish-capability-xhs-downgrade')).toBeVisible()
+          continue
+        }
         await expect(page.getByTestId(`publish-capability-${platform}-${channel}`)).toBeVisible()
       }
     }
@@ -206,10 +211,9 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
     await api(page, baseURL!, 'POST', `/works/${work.id}/xhs/pack`, { basis_revision: readyWork.revision })
     await page.goto(`${baseURL}/works/${work.id}/pack`)
     await page.getByRole('button', { name: '展开', exact: true }).click()
-    await expect(page.getByTestId('publish-capability-xhs-desktop')).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByTestId('publish-capability-disabled-xhs-desktop')).toBeDisabled()
-    await expect(page.getByTestId('publish-capability-reason-xhs-desktop')).toContainText('桌面客户端未连接')
-    await expect(page.getByTestId('publish-capability-reason-xhs-desktop')).toContainText('该账号尚未完成一次成功填写')
+    // C-10（B 降级）：xhs 桌面自动填写未通过真实账号复验，入口隐藏并展示降级原因；不宣称已校准。
+    await expect(page.getByTestId('publish-capability-xhs-downgrade')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('publish-capability-reason-xhs-desktop')).toContainText('尚未通过真实账号复验')
     await expect(page.getByTestId('publish-status-xhs')).toContainText('素材已备好')
 
     const created = await api(page, baseURL!, 'POST', `/works/${work.id}/publish-tasks`, { platforms: ['xhs'], mode: 'api' })
@@ -268,8 +272,9 @@ test('REF41 P4 双端（桌面）能力矩阵、禁用原因与四态文案', as
     // meta 行不得出现“已发布”（P4-A3：badge 与 meta 行共用平台守卫；任务已建，meta 行必在）。
     await expect(page.getByTestId('publish-task-meta-wechat_mp')).not.toContainText('已发布')
     await expect(page.getByTestId('publish-task-meta-toutiao')).not.toContainText('已发布')
-    await expect(page.getByTestId('publish-capability-xhs-desktop')).toBeVisible()
-    await expect(page.getByTestId('publish-capability-reason-xhs-desktop')).toContainText('桌面客户端未连接')
+    // C-10（B 降级）：发布后 xhs 桌面通道仍未通过真实账号复验，入口保持隐藏并展示降级原因。
+    await expect(page.getByTestId('publish-capability-xhs-downgrade')).toBeVisible()
+    await expect(page.getByTestId('publish-capability-reason-xhs-desktop')).toContainText('尚未通过真实账号复验')
     await page.screenshot({ path: '../output/playwright/p4-desktop-capability-published.png', timeout: 30_000 })
 
     const forbidden = page.getByRole('button', { name: /批量发布|全部执行|全部确认|批量确认|一键发布|批量填写|批量提交/ })

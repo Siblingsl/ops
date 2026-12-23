@@ -197,7 +197,8 @@ test('OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发
   // D-222：立即提交按钮的 row.platform !== 'xhs' 守卫必须原样保留。
   assert.ok(board.includes("row.state === 'filled' && row.mode === 'desktop' && row.platform !== 'xhs'"),
     '立即提交的小红书守卫被改动')
-  assert.equal(count(board, "row.platform !== 'xhs'"), 1)
+  // C-10（B 降级）：第二处 row.platform !== 'xhs' 守卫隐藏 xhs 失败/掉线行的重跑重试；立即提交守卫仍是原那一处。
+  assert.equal(count(board, "row.platform !== 'xhs'"), 2)
   // 兜底栏只挂在小红书失败/掉线行。
   assert.ok(board.includes("row.platform === 'xhs' && (row.state === 'failed' || row.state === 'not_logged_in')"))
   assert.match(board, /<XhsManualFallbackBar workId=\{row\.work_id\}/)
