@@ -1,0 +1,106 @@
+2026/12/23 15:28:07 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 15:28:07 INFO 已添加本地模拟模型（仅开发模式） workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=106.8524 workspace_id=""
+2026/12/23 15:28:07 INFO 已添加本地模拟模型（仅开发模式） workspace_id=be4baab2-c690-4721-953b-46b1c0516e94
+2026/12/23 15:28:07 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=9.4538 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+=== RUN   TestE19G7ContextPackRefsTraceableAndPrivate
+--- PASS: TestE19G7ContextPackRefsTraceableAndPrivate (0.00s)
+=== RUN   TestE19G7FitBudgetTruncationContract
+--- PASS: TestE19G7FitBudgetTruncationContract (0.00s)
+=== RUN   TestE19G7FallbackRouteIsolationContract
+--- PASS: TestE19G7FallbackRouteIsolationContract (0.00s)
+=== RUN   TestE19G7CallModelUsesRouteCredentialsAndModel
+--- PASS: TestE19G7CallModelUsesRouteCredentialsAndModel (0.00s)
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request
+=== RUN   TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized
+--- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/bad_request (0.00s)
+    --- PASS: TestE19G7UpstreamRejectionNotSilentlyPassed/unauthorized (0.00s)
+=== RUN   TestE19GoalBudgetConcurrentClaimNoOverdeduct
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000003 method=GET route=/api/v1/model-providers status=200 duration_ms=8.9599 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000004 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=22.9636 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000005 method=POST route=/api/v1/accounts status=200 duration_ms=28.3586 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000006 method=POST route=/api/v1/accounts status=200 duration_ms=9.8385 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000007 method=POST route=/api/v1/auth/reauth status=200 duration_ms=26.2009 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000008 method=PUT route=/api/v1/accounts/{accountId}/wechat-credential status=200 duration_ms=16.3093 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000009 method=POST route=/api/v1/accounts/{accountId}/wechat-credential/test status=200 duration_ms=24.6622 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000010 method=POST route=/api/v1/agent/conversations status=200 duration_ms=33.7687 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000011 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=53.3944 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:07 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000012 method=POST route=/api/v1/agent/conversations/{id}/messages status=202 duration_ms=90.5342 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:08 WARN HTTP 请求 request_id=ASUS/V90NbunMAX-000015 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=1063.834 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:08 WARN HTTP 请求 request_id=ASUS/V90NbunMAX-000014 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=1082.2393 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:08 WARN HTTP 请求 request_id=ASUS/V90NbunMAX-000016 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=1092.7142 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:08 WARN HTTP 请求 request_id=ASUS/V90NbunMAX-000013 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=1101.5751 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+--- PASS: TestE19GoalBudgetConcurrentClaimNoOverdeduct (1.40s)
+=== RUN   TestE19GoalBudgetExhaustedPrecedesBusyGate
+2026/12/23 15:28:09 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000017 method=GET route=/api/v1/model-providers status=200 duration_ms=5.8488 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:09 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000018 method=POST route=/api/v1/agent/conversations status=200 duration_ms=19.4032 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:09 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000019 method=GET route=/api/v1/auth/me status=200 duration_ms=4.1029 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:09 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000020 method=POST route=/api/v1/agent/conversations/{id}/goal status=200 duration_ms=26.253 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:09 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000021 method=POST route=/api/v1/agent/conversations/{id}/messages status=429 duration_ms=9.558 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+--- PASS: TestE19GoalBudgetExhaustedPrecedesBusyGate (0.09s)
+=== RUN   TestE19ProviderCallCancelAbortsWithoutRetry
+--- PASS: TestE19ProviderCallCancelAbortsWithoutRetry (0.00s)
+=== RUN   TestE19ProviderCallInFlightCancelDoesNotRetry
+--- PASS: TestE19ProviderCallInFlightCancelDoesNotRetry (0.25s)
+=== RUN   TestE19ProviderCallFirstTokenTimeoutDoesNotRetry
+--- PASS: TestE19ProviderCallFirstTokenTimeoutDoesNotRetry (1.50s)
+=== RUN   TestE1SchemaConstraints
+2026/12/23 15:28:10 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000022 method=POST route=/api/v1/accounts status=200 duration_ms=19.4676 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+--- PASS: TestE1SchemaConstraints (0.04s)
+=== RUN   TestE1OutboundEventFilterAndDedupe
+2026/12/23 15:28:10 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000023 method=POST route=/api/v1/accounts status=200 duration_ms=9.2627 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+--- PASS: TestE1OutboundEventFilterAndDedupe (0.18s)
+=== RUN   TestE1InboundSignatureChallengeAndWindow
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000024 method=POST route=/api/v1/accounts status=200 duration_ms=10.9377 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000025 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=0 workspace_id=""
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000026 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=1.784 workspace_id=""
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000027 method=POST route=/api/v1/public/feishu/{bot_id} status=401 duration_ms=1.0521 workspace_id=""
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000028 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=2.6349 workspace_id=""
+--- PASS: TestE1InboundSignatureChallengeAndWindow (0.02s)
+=== RUN   TestE1CommandWhitelistAndNoSecrets
+--- PASS: TestE1CommandWhitelistAndNoSecrets (0.00s)
+=== RUN   TestE1NotifySendsOncePerDedupeKey
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000029 method=POST route=/api/v1/accounts status=200 duration_ms=12.3003 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+--- PASS: TestE1NotifySendsOncePerDedupeKey (0.39s)
+=== RUN   TestE1ChatOpsReplyRateLimitTenPerMinute
+--- PASS: TestE1ChatOpsReplyRateLimitTenPerMinute (0.00s)
+=== RUN   TestE1ChatOpsRateLimitAuditsWithoutSilentDrop
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit text_len=12
+2026/12/23 15:28:11 INFO feishu chatops reply rate limited bot=974f6e42-68e4-4ad0-8997-00cc2c730764 chat=oc_e1_rate_audit
+--- PASS: TestE1ChatOpsRateLimitAuditsWithoutSilentDrop (0.04s)
+=== RUN   TestE1InboundReplaySameEventIDDedupes
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000030 method=POST route=/api/v1/accounts status=200 duration_ms=10.9594 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:11 INFO feishu chatops reply bot=c8223350-6740-4df5-92bf-61b19e039497 chat=oc_e16_replay text_len=61
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000031 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=8.0329 workspace_id=""
+2026/12/23 15:28:11 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000032 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=1.4002 workspace_id=""
+--- PASS: TestE1InboundReplaySameEventIDDedupes (0.03s)
+=== RUN   TestE1SendCardPermanent4xxNotRetried
+--- PASS: TestE1SendCardPermanent4xxNotRetried (0.00s)
+=== RUN   TestE1SendCardRetry5xxThenSuccess
+--- PASS: TestE1SendCardRetry5xxThenSuccess (0.20s)
+=== RUN   TestE1SendCardRetry429ThenSuccess
+--- PASS: TestE1SendCardRetry429ThenSuccess (0.60s)
+=== RUN   TestE1CardActionCallbackWhitelistAndRefusal
+2026/12/23 15:28:12 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000033 method=POST route=/api/v1/accounts status=200 duration_ms=15.1756 workspace_id=c53ef4ba-c280-4378-af9a-550ed1a06d45
+2026/12/23 15:28:12 INFO feishu chatops reply bot=05364591-0e85-4e49-8665-c2c78e4f23c2 chat=oc_e16_action text_len=74
+2026/12/23 15:28:12 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000034 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=12.436 workspace_id=""
+2026/12/23 15:28:12 INFO feishu chatops reply bot=05364591-0e85-4e49-8665-c2c78e4f23c2 chat=oc_e16_action text_len=85
+2026/12/23 15:28:12 INFO HTTP 请求 request_id=ASUS/V90NbunMAX-000035 method=POST route=/api/v1/public/feishu/{bot_id} status=200 duration_ms=11.8068 workspace_id=""
+--- PASS: TestE1CardActionCallbackWhitelistAndRefusal (0.05s)
+=== RUN   TestE1TenantTokenBoundaryBlocked
+2026/12/23 15:28:12 INFO feishu chatops reply bot=7401b8cb-2a04-4bcb-aa4a-0aafd85e4bb1 chat=oc_e16_boundary text_len=18
+--- PASS: TestE1TenantTokenBoundaryBlocked (0.01s)
+PASS
+ok  	ops/internal/app	18.047s

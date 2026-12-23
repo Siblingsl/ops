@@ -63,6 +63,10 @@ type Server struct {
 	feishuRateMu sync.Mutex
 	feishuRate   map[string][]time.Time
 
+	// E-16/RC-10 W19：入站事件重放幂等（进程内 TTL，与限流同口径；多实例由网关再限一次）。
+	feishuEventMu sync.Mutex
+	feishuEvents  map[string]time.Time
+
 	// lastPacks keeps the latest context per workspace/task in memory only, for saving prompt regression cases.
 	lastPacks sync.Map
 	// contextPacks：BE-05 账号依据片段短 TTL 缓存（与 lastPacks 分离）。

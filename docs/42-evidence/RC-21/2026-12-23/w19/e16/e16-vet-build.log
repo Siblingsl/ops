@@ -1,0 +1,8 @@
+# ops/internal/externaldata
+internal\externaldata\parse.go:4:2: "bytes" imported and not used
+internal\externaldata\parse.go:12:2: "github.com/xuri/excelize/v2" imported as excelize and not used
+internal\externaldata\parse.go:225:14: undefined: ErrXLSXUnavailable
+# ops/internal/externaldata
+internal\externaldata\parse.go:4:2: "bytes" imported and not used
+internal\externaldata\parse.go:12:2: "github.com/xuri/excelize/v2" imported as excelize and not used
+internal\externaldata\parse.go:225:14: undefined: ErrXLSXUnavailable

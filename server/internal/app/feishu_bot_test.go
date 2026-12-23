@@ -337,3 +337,173 @@ func TestE1ChatOpsRateLimitAuditsWithoutSilentDrop(t *testing.T) {
 		t.Fatalf("reply=%d limited=%d, want 10/1", reply, limited)
 	}
 }
+
+// e1BindChat 落一条 active 绑定（bot + chat）。
+func e1BindChat(t *testing.T, wsID, botID uuid.UUID, chatID, chatType string) {
+	t.Helper()
+	if _, err := env.srv.db.Exec(context.Background(), `INSERT INTO feishu_binding
+		(workspace_id, bot_id, chat_id, chat_type) VALUES ($1,$2,$3,$4)`,
+		wsID, botID, chatID, chatType); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// W19 E-16：同一 event_id 重复投递（重放）只应答一次，不重复回复/审计。
+func TestE1InboundReplaySameEventIDDedupes(t *testing.T) {
+	a := drAccount(t, "xhs", "E16 重放")
+	ws := e1WorkspaceID(t, a)
+	secret := "e16-replay-secret"
+	bot := e1CreateBot(t, ws, "E16 重放", []string{"publish_drift"}, secret)
+	e1BindChat(t, ws, bot, "oc_e16_replay", "p2p")
+
+	body := []byte(`{"header":{"event_id":"e16-replay-001","event_type":"im.message.receive_v1"},` +
+		`"event":{"message":{"chat_id":"oc_e16_replay","chat_type":"p2p","content":"{\"text\":\"/状态\"}"}}}`)
+	for i := 0; i < 2; i++ {
+		req := e1SignedRequest(t, bot.String(), secret, e1Now(), "n-replay-1", body)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Fatalf("replay delivery %d status = %d, want 200", i+1, resp.StatusCode)
+		}
+	}
+	var replies int
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM audit_log WHERE action='feishu_chatops_reply' AND target_id=$1`, bot.String()).Scan(&replies); err != nil {
+		t.Fatal(err)
+	}
+	if replies != 1 {
+		t.Fatalf("replay replies = %d, want 1（重复投递必须幂等）", replies)
+	}
+}
+
+// W19 E-16：出站重试边界——4xx 永久失败不重试（只打 1 次）。
+func TestE1SendCardPermanent4xxNotRetried(t *testing.T) {
+	var hits int32
+	webhook := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&hits, 1)
+		w.WriteHeader(http.StatusBadRequest)
+	}))
+	defer webhook.Close()
+
+	err := env.srv.feishuSendCard(context.Background(), webhook.URL, []byte{}, "标题", "正文", "/ops", "e16-4xx")
+	if err == nil {
+		t.Fatal("4xx must return permanent error")
+	}
+	if got := atomic.LoadInt32(&hits); got != 1 {
+		t.Fatalf("4xx hits = %d, want 1（永久失败不重试）", got)
+	}
+}
+
+// W19 E-16：5xx 按退避重试，第二次成功。
+func TestE1SendCardRetry5xxThenSuccess(t *testing.T) {
+	var hits int32
+	webhook := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		n := atomic.AddInt32(&hits, 1)
+		if n == 1 {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer webhook.Close()
+
+	err := env.srv.feishuSendCard(context.Background(), webhook.URL, []byte{}, "标题", "正文", "/ops", "e16-5xx")
+	if err != nil {
+		t.Fatalf("recovered after retry: %v", err)
+	}
+	if got := atomic.LoadInt32(&hits); got != 2 {
+		t.Fatalf("5xx hits = %d, want 2", got)
+	}
+}
+
+// W19 E-16：429 限流同样允许重试，第三次成功。
+func TestE1SendCardRetry429ThenSuccess(t *testing.T) {
+	var hits int32
+	webhook := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		n := atomic.AddInt32(&hits, 1)
+		if n <= 2 {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer webhook.Close()
+
+	err := env.srv.feishuSendCard(context.Background(), webhook.URL, []byte{}, "标题", "正文", "/ops", "e16-429")
+	if err != nil {
+		t.Fatalf("recovered after 429 retry: %v", err)
+	}
+	if got := atomic.LoadInt32(&hits); got != 3 {
+		t.Fatalf("429 hits = %d, want 3", got)
+	}
+}
+
+// W19 E-16：卡片按钮回调——白名单动作确认，写入/发布类动作拒绝并审计，不代执行。
+func TestE1CardActionCallbackWhitelistAndRefusal(t *testing.T) {
+	a := drAccount(t, "xhs", "E16 卡片")
+	ws := e1WorkspaceID(t, a)
+	secret := "e16-action-secret"
+	bot := e1CreateBot(t, ws, "E16 卡片", []string{"publish_drift"}, secret)
+	e1BindChat(t, ws, bot, "oc_e16_action", "group")
+
+	send := func(eventID, value string) int {
+		t.Helper()
+		body := []byte(`{"header":{"event_id":"` + eventID + `","event_type":"card.action.trigger"},` +
+			`"event":{"action":{"chat_id":"oc_e16_action","value":` + value + `}}}`)
+		req := e1SignedRequest(t, bot.String(), secret, e1Now(), "n-action-1", body)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Fatalf("action callback status = %d, want 200", resp.StatusCode)
+		}
+		return resp.StatusCode
+	}
+
+	// 拒绝：发布动作不执行。
+	send("e16-action-refuse-1", `{"action":"publish","work_id":"w1"}`)
+	var refused, allowed int
+	if err := env.srv.db.QueryRow(context.Background(), `SELECT
+		count(*) FILTER (WHERE action='feishu_chatops_action_refused'),
+		count(*) FILTER (WHERE action='feishu_chatops_action')
+		FROM audit_log WHERE target_id=$1`, bot.String()).Scan(&refused, &allowed); err != nil {
+		t.Fatal(err)
+	}
+	if refused != 1 || allowed != 0 {
+		t.Fatalf("refused=%d allowed=%d, want 1/0", refused, allowed)
+	}
+
+	// 白名单：open_ops 仅确认跳转，不产生写入。
+	send("e16-action-open-1", `{"action":"open_ops"}`)
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT count(*) FROM audit_log WHERE action='feishu_chatops_action' AND target_id=$1`, bot.String()).Scan(&allowed); err != nil {
+		t.Fatal(err)
+	}
+	if allowed != 1 {
+		t.Fatalf("allowed action audits = %d, want 1", allowed)
+	}
+}
+
+// W19 E-16：tenant_access_token 通道在本地/mock 验收中保持阻塞，回复审计标记通道口径。
+func TestE1TenantTokenBoundaryBlocked(t *testing.T) {
+	if env.srv.feishuTenantTokenAvailable() {
+		t.Fatal("tenant_access_token 通道必须保持 blocked（外部阻塞，不伪造真实租户收发）")
+	}
+	botID := uuid.New()
+	env.srv.feishuReply(context.Background(), botID, "oc_e16_boundary", "边界标记检查")
+	var channel, tenantToken string
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT detail->>'channel', detail->>'tenant_token' FROM audit_log
+		 WHERE action='feishu_chatops_reply' AND target_id=$1 ORDER BY id DESC LIMIT 1`, botID.String()).
+		Scan(&channel, &tenantToken); err != nil {
+		t.Fatal(err)
+	}
+	if channel != "webhook_audit_only" || tenantToken != "blocked" {
+		t.Fatalf("channel=%q tenant_token=%q, want webhook_audit_only/blocked", channel, tenantToken)
+	}
+}

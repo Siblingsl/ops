@@ -1,0 +1,6 @@
+# ops/internal/app [ops/internal/app.test]
+internal\app\agent_voice.go:372:5: s.recordVoiceCall undefined (type *Server has no field or method recordVoiceCall)
+internal\app\agent_voice.go:375:5: s.recordVoiceCall undefined (type *Server has no field or method recordVoiceCall)
+internal\app\agent_voice.go:496:4: s.recordVoiceCall undefined (type *Server has no field or method recordVoiceCall)
+FAIL	ops/internal/app [build failed]
+FAIL

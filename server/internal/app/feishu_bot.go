@@ -466,6 +466,11 @@ func (s *Server) feishuSendCard(ctx context.Context, webhook string, secEnc []by
 		if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 			return nil
 		}
+		// 永久失败（4xx，429 除外）：签名/参数/机器人无效，重试无意义，立即停止；
+		// 429/5xx 与网络错误按指数退避重试。
+		if resp.StatusCode >= 400 && resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
+			return fmt.Errorf("feishu permanent status %d", resp.StatusCode)
+		}
 		lastErr = fmt.Errorf("feishu status %d", resp.StatusCode)
 	}
 	return lastErr
@@ -508,6 +513,28 @@ func feishuInboundSignature(secret, timestamp, nonce string, body []byte) string
 	return hex.EncodeToString(mac.Sum(nil))
 }
 
+// feishuInboundEnvelope 是飞书事件/卡片回调入站信封（本地契约，字段做防御式解析）。
+type feishuInboundEnvelope struct {
+	Type      string `json:"type"`
+	Challenge string `json:"challenge"`
+	Header    struct {
+		EventID   string `json:"event_id"`
+		Token     string `json:"token"`
+		EventType string `json:"event_type"`
+	} `json:"header"`
+	Event struct {
+		Message struct {
+			ChatID   string `json:"chat_id"`
+			ChatType string `json:"chat_type"`
+			Content  string `json:"content"`
+		} `json:"message"`
+		Action struct {
+			ChatID string         `json:"chat_id"`
+			Value  map[string]any `json:"value"`
+		} `json:"action"`
+	} `json:"event"`
+}
+
 // postFeishuInbound 入站 webhook：challenge 应答、签名校验、指令白名单。
 func (s *Server) postFeishuInbound(w http.ResponseWriter, r *http.Request) error {
 	botID, err := pathID(r, "bot_id")
@@ -518,21 +545,7 @@ func (s *Server) postFeishuInbound(w http.ResponseWriter, r *http.Request) error
 	if err != nil {
 		return err
 	}
-	var envelope struct {
-		Type      string `json:"type"`
-		Challenge string `json:"challenge"`
-		Header    struct {
-			Token     string `json:"token"`
-			EventType string `json:"event_type"`
-		} `json:"header"`
-		Event struct {
-			Message struct {
-				ChatID   string `json:"chat_id"`
-				ChatType string `json:"chat_type"`
-				Content  string `json:"content"`
-			} `json:"message"`
-		} `json:"event"`
-	}
+	var envelope feishuInboundEnvelope
 	if err := json.Unmarshal(body, &envelope); err != nil {
 		return ok(w, map[string]any{}) // 非 JSON 心跳：静默
 	}
@@ -564,36 +577,116 @@ func (s *Server) postFeishuInbound(w http.ResponseWriter, r *http.Request) error
 	if feishuInboundSignature(secret, timestamp, nonce, body) != got {
 		return apiErr(http.StatusUnauthorized, "feishu_signature_invalid", "签名校验失败")
 	}
-	if envelope.Header.EventType != "im.message.receive_v1" {
+	// 重放幂等：同一 event_id 在 TTL 内重复投递只应答，不重复处理/回复/审计。
+	if s.feishuEventSeen(envelope.Header.EventID) {
 		return ok(w, map[string]any{})
 	}
-	// 解析文本内容。
-	var content struct {
-		Text string `json:"text"`
+	switch envelope.Header.EventType {
+	case "im.message.receive_v1":
+		// 解析文本内容。
+		var content struct {
+			Text string `json:"text"`
+		}
+		_ = json.Unmarshal([]byte(envelope.Event.Message.Content), &content)
+		chatID := envelope.Event.Message.ChatID
+		chatType := envelope.Event.Message.ChatType
+		// 绑定校验：未绑定 chat 拒绝。
+		var bindingRole string
+		var boundAccount *uuid.UUID
+		err = s.db.QueryRow(ctx, `SELECT role, account_id FROM feishu_binding
+			WHERE bot_id=$1 AND chat_id=$2 AND active`, botID, chatID).Scan(&bindingRole, &boundAccount)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ok(w, map[string]any{}) // 未绑定：不回复、不报错（避免探测）。
+		}
+		if err != nil {
+			return err
+		}
+		m := feishuCommandRe.FindStringSubmatch(content.Text)
+		if m == nil {
+			s.feishuReply(ctx, botID, chatID, "支持的指令：/问 <文本>、/选题、/状态、/复盘。不提供发布或确认类操作。")
+			return ok(w, map[string]any{})
+		}
+		reply := s.feishuRunCommand(ctx, wsID, boundAccount, chatType, m[1], strings.TrimSpace(m[2]))
+		s.feishuReply(ctx, botID, chatID, reply)
+		return ok(w, map[string]any{})
+	case "card.action.trigger":
+		s.feishuHandleCardAction(ctx, wsID, botID, envelope)
+		return ok(w, map[string]any{})
+	default:
+		return ok(w, map[string]any{})
 	}
-	_ = json.Unmarshal([]byte(envelope.Event.Message.Content), &content)
-	chatID := envelope.Event.Message.ChatID
-	chatType := envelope.Event.Message.ChatType
-	// 绑定校验：未绑定 chat 拒绝。
+}
+
+// feishuCardActionAllow 是卡片按钮白名单动作键；其余动作一律只拒绝、不执行。
+var feishuCardActionAllow = map[string]bool{"": true, "open_ops": true}
+
+// feishuHandleCardAction 处理卡片按钮回调：签名已在外层校验；只做白名单动作确认，
+// 任何写入/发布/确认类动作都拒绝并审计，ChatOps 侧不代执行。
+func (s *Server) feishuHandleCardAction(ctx context.Context, wsID, botID uuid.UUID, envelope feishuInboundEnvelope) {
+	chatID := envelope.Event.Action.ChatID
+	if chatID == "" {
+		chatID = envelope.Event.Message.ChatID
+	}
 	var bindingRole string
 	var boundAccount *uuid.UUID
-	err = s.db.QueryRow(ctx, `SELECT role, account_id FROM feishu_binding
+	err := s.db.QueryRow(ctx, `SELECT role, account_id FROM feishu_binding
 		WHERE bot_id=$1 AND chat_id=$2 AND active`, botID, chatID).Scan(&bindingRole, &boundAccount)
 	if errors.Is(err, pgx.ErrNoRows) {
-		return ok(w, map[string]any{}) // 未绑定：不回复、不报错（避免探测）。
+		return // 未绑定：静默，不回复不报错。
 	}
 	if err != nil {
-		return err
+		return
 	}
-	m := feishuCommandRe.FindStringSubmatch(content.Text)
-	if m == nil {
-		s.feishuReply(ctx, botID, chatID, "支持的指令：/问 <文本>、/选题、/状态、/复盘。不提供发布或确认类操作。")
-		return ok(w, map[string]any{})
+	actionKey := ""
+	if v, ok := envelope.Event.Action.Value["action"].(string); ok {
+		actionKey = strings.TrimSpace(v)
 	}
-	reply := s.feishuRunCommand(ctx, wsID, boundAccount, chatType, m[1], strings.TrimSpace(m[2]))
-	s.feishuReply(ctx, botID, chatID, reply)
-	return ok(w, map[string]any{})
+	if actionKey == "" {
+		if v, ok := envelope.Event.Action.Value["key"].(string); ok {
+			actionKey = strings.TrimSpace(v)
+		}
+	}
+	detail := map[string]any{"chat_id": chatID, "action": actionKey}
+	if feishuCardActionAllow[actionKey] {
+		s.audit(ctx, "feishu_chatops_action", "feishu_bot", botID.String(), "ok", detail)
+		s.feishuReply(ctx, botID, chatID, "已在 OPS 内打开对应页面；ChatOps 不代执行任何写入或发布操作。")
+		return
+	}
+	s.audit(ctx, "feishu_chatops_action_refused", "feishu_bot", botID.String(), "refused", detail)
+	s.feishuReply(ctx, botID, chatID, "该操作不在 ChatOps 允许范围内；请到 OPS 工作台内执行。")
 }
+
+// feishuEventSeen 标记并判定入站事件 ID 是否在 TTL 内重复出现（重放幂等边界）。
+// 空 event_id 不参与去重（旧版/无 ID 投递保持既有行为）。进程内口径，多实例由网关再限一次。
+func (s *Server) feishuEventSeen(eventID string) bool {
+	if eventID == "" {
+		return false
+	}
+	s.feishuEventMu.Lock()
+	defer s.feishuEventMu.Unlock()
+	if s.feishuEvents == nil {
+		s.feishuEvents = map[string]time.Time{}
+	}
+	cutoff := s.now().Add(-10 * time.Minute)
+	kept := make(map[string]time.Time, len(s.feishuEvents))
+	for id, at := range s.feishuEvents {
+		if at.After(cutoff) {
+			kept[id] = at
+		}
+	}
+	s.feishuEvents = kept
+	if _, ok := kept[eventID]; ok {
+		return true
+	}
+	kept[eventID] = s.now()
+	return false
+}
+
+// feishuTenantTokenAvailable 标记是否已接入真实 tenant_access_token 通道。
+// E-16/RC-10：当前仅 webhook 自定义机器人 + 审计回复；真实应用凭证（app_id/secret、
+// 租户 API 收发）属外部阻塞（UE-16-1）。本方法不读取任何环境变量凭证，代码路径不构造
+// 真实飞书 API 写入；接入前保持 false。
+func (s *Server) feishuTenantTokenAvailable() bool { return false }
 
 // feishuRunCommand 执行白名单指令，返回纯文本回复（群聊不含账号敏感字段）。
 func (s *Server) feishuRunCommand(ctx context.Context, ws uuid.UUID, account *uuid.UUID, chatType, cmd, arg string) string {
@@ -700,10 +793,11 @@ func (s *Server) feishuReply(ctx context.Context, botID uuid.UUID, chatID, text 
 	// 入站回复通过飞书开放平台 API 需要 tenant_access_token；本实现走 webhook 机器人
 	// 的最小闭环：记录待回复文本到 audit_log，由出站通道把回复作为卡摘要发出
 	// （指令结果同时出现在站内通知，飞书侧收到卡）。真实 tenant token 接入需要
-	// 应用凭证，属部署配置项；当前不引入。
+	// 应用凭证，属部署配置项；当前不引入（feishuTenantTokenAvailable() == false）。
 	slog.Info("feishu chatops reply", "bot", botID, "chat", chatID, "text_len", len(text))
 	s.audit(context.WithoutCancel(ctx), "feishu_chatops_reply", "feishu_bot", botID.String(), "ok", map[string]any{
 		"chat_id": chatID, "text": truncate(text, 200),
+		"channel": "webhook_audit_only", "tenant_token": "blocked",
 	})
 }
 
