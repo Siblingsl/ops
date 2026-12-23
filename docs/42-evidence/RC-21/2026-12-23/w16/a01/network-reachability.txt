@@ -1,0 +1,31 @@
+W16-A01 本机直连（不走代理）RSS 可达性矩阵（2026-12-23，Asia/Shanghai）
+=====================================================================
+
+方法：.NET HttpClientHandler{UseProxy=false} 直连 443，12s 超时，UA Mozilla/5.0 (compatible; OPSReference/1.0)。
+与产品 crawl 客户端一致：crawl.Client.Transport.Proxy = nil（Go 直连，不读取 HTTP_PROXY/HTTPS_PROXY）。
+本机系统/环境变量代理：127.0.0.1:10808（仅 WinINET / Invoke-WebRequest 生效；Go 采集链路不经过它）。
+HTTP 0 = 连接/握手/DNS 不可达（超时或重置），非产品链路返回。
+
+| 预设 | URL | 直连结果 | 字节 | 产品链路本次实跑 |
+| --- | --- | --- | --- | --- |
+| 36氪 | https://36kr.com/feed | HTTP 200 | 25361 | 未跑 |
+| 少数派 | https://sspai.com/feed | HTTP 200 | 6257 | ✅ 已跑（RSS2，10 条入库） |
+| 爱范儿 | https://www.ifanr.com/feed | HTTP 200 | 442226 | ✅ 已跑（RSS2，20 条入库） |
+| 阮一峰 | https://www.ruanyifeng.com/blog/atom.xml | HTTP 200（偶发 HTTP 0，网络抖动） | 71103 | ✅ 已跑（Atom，3 条入库） |
+| 虎嗅 | https://www.huxiu.com/rss/0.xml | HTTP 0 不可达 | - | 未跑 |
+| Solidot | https://www.solidot.org/index.rss | HTTP 200 | 21198 | 未跑 |
+| V2EX | https://www.v2ex.com/index.xml | HTTP 0 不可达 | - | 未跑 |
+| 人人都是产品经理 | https://www.woshipm.com/feed/ | HTTP 200 | 444380 | 未跑 |
+| Hacker News | https://news.ycombinator.com/rss | HTTP 0 不可达（robots 解析到 31.13.73.169:443 i/o timeout） | - | 首跑失败已如实记录（见 07 首轮 server.err / 报告阻塞项） |
+| TechCrunch | https://techcrunch.com/feed/ | HTTP 0 不可达 | - | 未跑 |
+| The Verge | https://www.theverge.com/rss/index.xml | HTTP 0 不可达 | - | 未跑 |
+| MIT Tech Review | https://www.technologyreview.com/feed/ | HTTP 200 | 151512 | 未跑 |
+| Forbes | https://www.forbes.com/business/feed/ | HTTP 0 不可达 | - | 未跑 |
+| BBC News | https://feeds.bbci.co.uk/news/rss.xml | HTTP 0 不可达 | - | 未跑 |
+
+备注：
+- 海外/部分国内源在本机直连被 DNS 解析或网络策略阻断；如需在本机跑这些源，应在部署环境提供直连出口，
+  或由 owner 另行决策是否让采集客户端支持显式出网代理（当前实现为 SSRF 防护刻意 Proxy:nil，本次未改）。
+- W13 探测（rss-fetch.json）对 HN/V2EX 记录了 HTTP 200，与本机直连 HTTP 0 不一致；该 200 只反映当时的
+  出网路径，不代表产品直连链路可达。
+- 本矩阵只描述本机网络前置，不代表源站健康状态。

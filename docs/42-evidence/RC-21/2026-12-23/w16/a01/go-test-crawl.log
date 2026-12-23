@@ -1,0 +1,32 @@
+=== RUN   TestClientBoundaries
+--- PASS: TestClientBoundaries (0.01s)
+=== RUN   TestRobotsRules
+--- PASS: TestRobotsRules (0.00s)
+=== RUN   TestURLBoundaries
+--- PASS: TestURLBoundaries (0.00s)
+=== RUN   TestDailyBudget
+--- PASS: TestDailyBudget (0.01s)
+=== RUN   TestPagePublicFieldsExcludeComments
+--- PASS: TestPagePublicFieldsExcludeComments (0.00s)
+=== RUN   TestOPTA04PresetSourcesArePublicAndClientFree
+--- PASS: TestOPTA04PresetSourcesArePublicAndClientFree (0.00s)
+=== RUN   TestOPTA04PresetSourceKeysAreStable
+--- PASS: TestOPTA04PresetSourceKeysAreStable (0.00s)
+=== RUN   TestFeedAtomContentExtracted
+--- PASS: TestFeedAtomContentExtracted (0.00s)
+=== RUN   TestFeedRSS2DescriptionExtracted
+--- PASS: TestFeedRSS2DescriptionExtracted (0.00s)
+=== RUN   TestFeedRSSEncodedTakesPriority
+--- PASS: TestFeedRSSEncodedTakesPriority (0.00s)
+=== RUN   TestFeedEmptyBodyAndBadEntrySurvives
+--- PASS: TestFeedEmptyBodyAndBadEntrySurvives (0.00s)
+=== RUN   TestFeedLegacyFieldsStillHonored
+--- PASS: TestFeedLegacyFieldsStillHonored (0.00s)
+=== RUN   TestCleanFeedBody
+--- PASS: TestCleanFeedBody (0.00s)
+=== RUN   TestBoardParsers
+--- PASS: TestBoardParsers (0.00s)
+=== RUN   TestFeeds
+--- PASS: TestFeeds (0.00s)
+PASS
+ok  	ops/internal/crawl	0.085s

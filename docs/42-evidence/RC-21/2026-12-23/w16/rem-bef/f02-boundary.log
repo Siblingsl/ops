@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 桌面 e2e 不引用已废弃的 web/ 目录或 Web 端口
+ok 1 - 桌面 e2e 不引用已废弃的 web/ 目录或 Web 端口
+  ---
+  duration_ms: 3289.9904
+  type: 'test'
+  ...
+# Subtest: 桌面 Playwright 配置的 testDir 指向自身 e2e
+ok 2 - 桌面 Playwright 配置的 testDir 指向自身 e2e
+  ---
+  duration_ms: 50.5122
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 产物路径按 renderer 深度解析，不得越出仓库根
+ok 3 - 桌面 e2e 产物路径按 renderer 深度解析，不得越出仓库根
+  ---
+  duration_ms: 99.085
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 对 desktop 级依赖使用 ../desktop/ 前缀
+ok 4 - 桌面 e2e 对 desktop 级依赖使用 ../desktop/ 前缀
+  ---
+  duration_ms: 83.7075
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 目录保留完整用例集与独立辅助文件
+ok 5 - 桌面 e2e 目录保留完整用例集与独立辅助文件
+  ---
+  duration_ms: 2.0078
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 只写 output/ 下自己的子树
+ok 6 - 桌面 e2e 只写 output/ 下自己的子树
+  ---
+  duration_ms: 68.3425
+  type: 'test'
+  ...
+# Subtest: 桌面 e2e 不写入其他端的报告目录
+ok 7 - 桌面 e2e 不写入其他端的报告目录
+  ---
+  duration_ms: 80.2633
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3848.4952

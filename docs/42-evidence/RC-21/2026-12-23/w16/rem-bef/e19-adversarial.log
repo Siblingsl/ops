@@ -1,0 +1,116 @@
+=== RUN   TestAdversarialDOCXRejectsTooManyEntries
+--- PASS: TestAdversarialDOCXRejectsTooManyEntries (3.76s)
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep
+=== RUN   TestAdversarialDOCXRejectsPathTraversalEntry/absolute
+--- PASS: TestAdversarialDOCXRejectsPathTraversalEntry (11.00s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir (3.36s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/parent-dir-deep (3.64s)
+    --- PASS: TestAdversarialDOCXRejectsPathTraversalEntry/absolute (4.00s)
+=== RUN   TestAdversarialDOCXRejectsNonZipBytes
+--- PASS: TestAdversarialDOCXRejectsNonZipBytes (5.66s)
+=== RUN   TestAdversarialDOCXRejectsEmptyArchive
+--- PASS: TestAdversarialDOCXRejectsEmptyArchive (3.90s)
+=== RUN   TestAdversarialDOCXRejectsDirectoryOnlyEntries
+--- PASS: TestAdversarialDOCXRejectsDirectoryOnlyEntries (4.74s)
+=== RUN   TestAdversarialDOCXRejectsDuplicatePartName
+--- PASS: TestAdversarialDOCXRejectsDuplicatePartName (3.38s)
+=== RUN   TestAdversarialDOCXRejectsEmbeddedBinEntry
+--- PASS: TestAdversarialDOCXRejectsEmbeddedBinEntry (3.67s)
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion
+=== RUN   TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity
+--- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants (42.43s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|internal-entity (3.59s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|external-entity (3.62s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|entity-explosion (3.35s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/_rels/.rels|long-entity (3.52s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|internal-entity (3.22s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|external-entity (3.87s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|entity-explosion (3.70s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/[Content_Types].xml|long-entity (4.20s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|internal-entity (3.33s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|external-entity (3.42s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|entity-explosion (3.16s)
+    --- PASS: TestAdversarialXMLPartsRejectDTDEntityVariants/docProps/app.xml|long-entity (3.46s)
+=== RUN   TestAdversarialBareDoctypeExternalSystemIsInert
+--- PASS: TestAdversarialBareDoctypeExternalSystemIsInert (3.87s)
+=== RUN   TestAdversarialMainDocumentDoesNotExpandUnknownEntities
+--- PASS: TestAdversarialMainDocumentDoesNotExpandUnknownEntities (3.33s)
+=== RUN   TestAdversarialPDFRejectsCorruptBytes
+--- PASS: TestAdversarialPDFRejectsCorruptBytes (3.08s)
+=== RUN   TestAdversarialCSVRejectsEmpty
+panic: test timed out after 1m30s
+	running tests:
+		TestAdversarialCSVRejectsEmpty (1s)
+
+goroutine 167 [running]:
+testing.(*M).startAlarm.func1()
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2802 +0x354
+created by time.goFunc
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/time/sleep.go:215 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x2e49fd4e6000, {0x7ff6ba5184f6?, 0x7ff6ba20086e?}, 0x7ff6bab1a598)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2109 +0x4c7
+testing.runTests.func1(0x2e49fd4e6000)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2585 +0x3e
+testing.tRunner(0x2e49fd4e6000, 0x2e49fd487c20)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0xc3
+testing.runTests({0x7ff6ba507a50, 0x3}, {0x7ff6ba515a0b, 0x1a}, 0x2e49fd49a018, {0x7ff6bae599e0, 0x35, 0x35}, {0xc2c2ec6cb4961f84, 0x14f51a8a61, ...})
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2583 +0x4f0
+testing.(*M).Run(0x2e49fd4aa1e0)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2443 +0x6ac
+ops/internal/documentparse.TestMain(0x7ff6baeaa780?)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:27 +0x76
+main.main()
+	_testmain.go:152 +0xa5
+
+goroutine 166 [runnable]:
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/isa/amd64.(*instruction).Uses(0x2e49febcaa88, 0x2e4a0180c0b8)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/isa/amd64/instr.go:353 +0x79
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).allocBlock(0x7ff6bab313e0, 0x2e49fd412040, 0x2e49feb70c88)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:666 +0x26a
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).alloc(0x7ff6bab313e0, 0x2e49fd412040)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:570 +0x67
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/regalloc.(*Allocator[...]).DoAllocation(0x7ff6bab313e0, 0x2e49fd412040)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/regalloc/regalloc.go:360 +0x45
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend/isa/amd64.(*machine).RegAlloc(0x2e4a0180c008)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/isa/amd64/machine.go:298 +0xad
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend.(*compiler).RegAlloc(...)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/compiler.go:189
+github.com/tetratelabs/wazero/internal/engine/wazevo/backend.(*compiler).Compile(0x2e4a02dda960, {0x7ff6bab223d8, 0x2e49fd4c0cb0})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/backend/compiler.go:168 +0x3c
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileLocalWasmFunction(0x2e4a001642d0?, {0x7ff6bab223d8, 0x2e49fd4c0cb0}, 0x2e49fd420ea0?, 0x127?, 0x2e4a0072e008, {0x7ff6bab2bba0, 0x2e4a0072c008}, {0x7ff6bab2abc8, 0x2e4a02dda960}, ...)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:371 +0x15d
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileModule(0x2e4a001642d0, {0x7ff6bab223d8, 0x2e49fd4c0cb0}, 0x2e49fd420ea0, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:247 +0x577
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).CompileModule(0x2e4a001642d0, {0x7ff6bab223d8, 0x2e49fd4c0cb0}, 0x2e49fd420ea0, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:135 +0xae
+github.com/tetratelabs/wazero.(*runtime).CompileModule(0x2e49ff64bdd0, {0x7ff6bab223d8, 0x2e49fd4c0cb0}, {0x2e4a01bd8000, 0x5e9f66, 0x5ea000})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/runtime.go:262 +0x206
+ops/internal/documentparse.runWASIContext({0x7ff6bab223d8, 0x2e49fd4c0cb0}, {0x2e4a018ff020, 0x1e, 0x20})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:187 +0x1e7
+ops/internal/documentparse.runWASI({0x2e4a018ff020, 0x1e, 0x20})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:173 +0x86
+ops/internal/documentparse.parseInWASI({0x7ff6ba509f88?, 0x7ff6babbc08b?}, {0x7ff6baeaa780?, 0x755?, 0x754?})
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:829 +0x98
+ops/internal/documentparse.TestAdversarialCSVRejectsEmpty(0x2e49fd4e6e00)
+	F:/code/project/OPS/server/internal/documentparse/adversarial_boundary_test.go:270 +0x6c
+testing.tRunner(0x2e49fd4e6e00, 0x7ff6bab1a598)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0xc3
+created by testing.(*T).Run in goroutine 1
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2101 +0x4a9
+FAIL	ops/internal/documentparse	90.089s
+FAIL

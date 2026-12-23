@@ -1,0 +1,68 @@
+panic: test timed out after 3m0s
+	running tests:
+		TestParseDOCXMatchesOPCAttributesByExpandedName (11s)
+		TestParseDOCXMatchesOPCAttributesByExpandedName/foreign_override_attributes_do_not_declare_the_main_document_content_type (2s)
+
+goroutine 228 [running]:
+testing.(*M).startAlarm.func1()
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2802 +0x354
+created by time.goFunc
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/time/sleep.go:215 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x14c11b5c2200, {0x7ff64a471877?, 0x7ff64a15086e?}, 0x7ff64aa6a650)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2109 +0x4c7
+testing.runTests.func1(0x14c11b5c2200)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2585 +0x3e
+testing.tRunner(0x14c11b5c2200, 0x14c11b717c20)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0xc3
+testing.runTests({0x7ff64a457a50, 0x3}, {0x7ff64a465a0b, 0x1a}, 0x14c11b5ca1b0, {0x7ff64ada99e0, 0x35, 0x35}, {0xc2c2ec4b706522c0, 0x29e96e5a89, ...})
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2583 +0x4f0
+testing.(*M).Run(0x14c11b650500)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2443 +0x6ac
+ops/internal/documentparse.TestMain(0x7ff64adfa780?)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:27 +0x76
+main.main()
+	_testmain.go:152 +0xa5
+
+goroutine 193 [chan receive]:
+testing.(*T).Run(0x14c120f27800, {0x7ff64a476f97?, 0x755?}, 0x14c11b757ce0)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2109 +0x4c7
+ops/internal/documentparse.TestParseDOCXMatchesOPCAttributesByExpandedName(0x14c120f27800)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:318 +0x1e7
+testing.tRunner(0x14c120f27800, 0x7ff64aa6a650)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0xc3
+created by testing.(*T).Run in goroutine 1
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2101 +0x4a9
+
+goroutine 244 [runnable]:
+github.com/tetratelabs/wazero/internal/engine/wazevo/ssa.sortBlocks({0x14c121a15b60?, 0x1?, 0x2?})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/ssa/basic_block_sort.go:7 +0x65
+github.com/tetratelabs/wazero/internal/engine/wazevo/ssa.passSortSuccessors(0x14c11fd28308)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/ssa/pass.go:391 +0x45
+github.com/tetratelabs/wazero/internal/engine/wazevo/ssa.(*builder).runPreBlockLayoutPasses(0x14c11fd28308)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/ssa/pass.go:23 +0x18
+github.com/tetratelabs/wazero/internal/engine/wazevo/ssa.(*builder).RunPasses(0x14c11fd28308)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/ssa/pass.go:16 +0x18
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileLocalWasmFunction(0x14c11b726510?, {0x7ff64aa723d8, 0x14c11bd3c4d0}, 0x14c11bba2680?, 0x76a?, 0x14c11b5c5208, {0x7ff64aa7bba0, 0x14c11fd28308}, {0x7ff64aa7abc8, 0x14c11b635860}, ...)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:359 +0x137
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).compileModule(0x14c11b726510, {0x7ff64aa723d8, 0x14c11bd3c4d0}, 0x14c11bba2680, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:247 +0x577
+github.com/tetratelabs/wazero/internal/engine/wazevo.(*engine).CompileModule(0x14c11b726510, {0x7ff64aa723d8, 0x14c11bd3c4d0}, 0x14c11bba2680, {0x0, 0x0, 0x0}, 0x1)
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/internal/engine/wazevo/engine.go:135 +0xae
+github.com/tetratelabs/wazero.(*runtime).CompileModule(0x14c11b74e120, {0x7ff64aa723d8, 0x14c11bd3c4d0}, {0x14c121332000, 0x5e9f66, 0x5ea000})
+	C:/Users/User/go/pkg/mod/github.com/tetratelabs/wazero@v1.9.0/runtime.go:262 +0x206
+ops/internal/documentparse.runWASIContext({0x7ff64aa723d8, 0x14c11bd3c4d0}, {0x14c11c650300, 0x690, 0x700})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:187 +0x1e7
+ops/internal/documentparse.runWASI({0x14c11c650300, 0x690, 0x700})
+	F:/code/project/OPS/server/internal/documentparse/runner.go:173 +0x86
+ops/internal/documentparse.parseInWASI({0x7ff64a46658d?, 0x7ff64a15078d?}, {0x14c11c625900?, 0x7ff64ac72b10?, 0x7ff64aaaa4b0?})
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:829 +0x98
+ops/internal/documentparse.TestParseDOCXMatchesOPCAttributesByExpandedName.func5(0x14c11ce74600)
+	F:/code/project/OPS/server/internal/documentparse/runner_test.go:321 +0x214
+testing.tRunner(0x14c11ce74600, 0x14c11b757ce0)
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2036 +0xc3
+created by testing.(*T).Run in goroutine 193
+	C:/Users/User/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.windows-amd64/src/testing/testing.go:2101 +0x4a9
+FAIL	ops/internal/documentparse	180.077s
+FAIL

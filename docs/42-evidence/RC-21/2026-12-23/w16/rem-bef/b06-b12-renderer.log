@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: schema 版本与区块枚举固定
+ok 1 - schema 版本与区块枚举固定
+  ---
+  duration_ms: 5.7138
+  type: 'test'
+  ...
+# Subtest: 默认主题 Token 完整且数值收敛
+ok 2 - 默认主题 Token 完整且数值收敛
+  ---
+  duration_ms: 1.1861
+  type: 'test'
+  ...
+# Subtest: normalizeBlocks 过滤非法区块，保留合法区块顺序
+ok 3 - normalizeBlocks 过滤非法区块，保留合法区块顺序
+  ---
+  duration_ms: 0.6667
+  type: 'test'
+  ...
+# Subtest: isAllowedImageURL 仅放行 https/http 与占位符，拒绝脚本/数据/协议链接
+ok 4 - isAllowedImageURL 仅放行 https/http 与占位符，拒绝脚本/数据/协议链接
+  ---
+  duration_ms: 0.5521
+  type: 'test'
+  ...
+# Subtest: validateBlocks 重复 id / 非法类型 / 非法链接必须报错
+ok 5 - validateBlocks 重复 id / 非法类型 / 非法链接必须报错
+  ---
+  duration_ms: 1.165
+  type: 'test'
+  ...
+# Subtest: validateThemeTokens 非法颜色 / 空阴影必须报错，合法主题通过
+ok 6 - validateThemeTokens 非法颜色 / 空阴影必须报错，合法主题通过
+  ---
+  duration_ms: 0.3989
+  type: 'test'
+  ...
+# Subtest: validateTemplate 聚合区块与主题错误
+ok 7 - validateTemplate 聚合区块与主题错误
+  ---
+  duration_ms: 0.4526
+  type: 'test'
+  ...
+# Subtest: 画布：上移/下移/删除按钮带 aria-label，支持拖拽排序
+ok 8 - 画布：上移/下移/删除按钮带 aria-label，支持拖拽排序
+  ---
+  duration_ms: 11.8109
+  type: 'test'
+  ...
+# Subtest: 编辑器页面：属性面板、主题面板、实时预览、保存与撤销齐备，无批量入口
+ok 9 - 编辑器页面：属性面板、主题面板、实时预览、保存与撤销齐备，无批量入口
+  ---
+  duration_ms: 4.0082
+  type: 'test'
+  ...
+# Subtest: 共享契约未侵入 types/api：页面直接引用 shared/layout-template
+ok 10 - 共享契约未侵入 types/api：页面直接引用 shared/layout-template
+  ---
+  duration_ms: 3.8963
+  type: 'test'
+  ...
+# Subtest: 导出文件名：保留中文与字母数字，其余折叠为连字符
+ok 11 - 导出文件名：保留中文与字母数字，其余折叠为连字符
+  ---
+  duration_ms: 4.4709
+  type: 'test'
+  ...
+# Subtest: 权限与导出格式标签覆盖全部契约取值
+ok 12 - 权限与导出格式标签覆盖全部契约取值
+  ---
+  duration_ms: 1.3197
+  type: 'test'
+  ...
+# Subtest: 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+ok 13 - 组件不提供批量/全部执行入口，PDF 桥缺失时优雅降级
+  ---
+  duration_ms: 0.4432
+  type: 'test'
+  ...
+# Subtest: 共享表单仅本人可管理渲染；撤销操作逐条执行
+ok 14 - 共享表单仅本人可管理渲染；撤销操作逐条执行
+  ---
+  duration_ms: 0.194
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 330.2959

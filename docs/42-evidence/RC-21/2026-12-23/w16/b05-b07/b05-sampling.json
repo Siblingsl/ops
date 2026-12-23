@@ -1,0 +1,165 @@
+{
+  "sampled_at": "2026-12-23T03:14:36.453Z",
+  "base": "http://127.0.0.1:18067/api/v1",
+  "gateway_note": "本机网关 127.0.0.1:3425；文本 gpt/auto；agent_chat workbuddy-ai/deepseek-v4.1-flash；image_gen gpt/gpt-image-2.6（本批未走图片生成链路）",
+  "provider": {
+    "provider": {
+      "id": "8202122c-390e-42ce-a539-a59e200a846d",
+      "name": "W16 本机网关",
+      "base_url": "http://127.0.0.1:3425/v1",
+      "models": [
+        "gpt/auto",
+        "workbuddy-ai/deepseek-v4.1-flash",
+        "gpt/gpt-image-2.6"
+      ],
+      "created": true
+    },
+    "routes": [
+      {
+        "task_type": "default",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "title",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "outline",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "section_draft",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "organize_notes",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "metric_screenshot",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "naturalize_suggest",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "agent_chat",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "workbuddy-ai/deepseek-v4.1-flash"
+      }
+    ]
+  },
+  "accounts": [
+    {
+      "id": "3b563b65-d125-465d-b8ca-c4e66264b8c2",
+      "name": "W16-B05 自然化账号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    },
+    {
+      "id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+      "name": "W16-B07 模板账号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    }
+  ],
+  "B05": [
+    {
+      "batch": 1,
+      "title": "W16-B05 自然化采样一",
+      "source_excerpt": "首先，随着新媒体的发展，我们非常重视内容质量。这是态度，是观点，更是立场。其次，AI 工具确实提升了效率，综上所述，人工确认仍然必要。",
+      "work_id": "0906e4f4-2168-4b66-bbc5-7b426deafce7",
+      "analyze_status": 200,
+      "finding_count": 7,
+      "summary": {
+        "by_rule": {
+          "template_ending": 1,
+          "template_opening": 1,
+          "transition_overload": 3,
+          "triple_parallel": 1,
+          "vague_adjective": 1
+        },
+        "findings": 7,
+        "sections_with_findings": 1
+      },
+      "rule_id": "transition_overload",
+      "excerpt": "首先",
+      "section_id": "096af4d9-19fc-4e90-a081-ab9e230e1760",
+      "suggest_elapsed_ms": 7750,
+      "suggest_status": 200,
+      "suggestion_count": 2,
+      "ai_call_id": "7e9ed74f-a719-45c4-b86c-2df21d4e86c8",
+      "first_suggestion": {
+        "label": "自然简洁",
+        "text": "随着新媒体的发展，我们越来越重视内容质量。这不仅是一种态度，也体现了我们的观点和立场。AI 工具确实提升了效率，但内容最终仍需要人工确认。",
+        "note": "去掉顺序连接词，让表达更连贯。"
+      }
+    },
+    {
+      "batch": 2,
+      "title": "W16-B05 自然化采样二",
+      "source_excerpt": "在这个信息爆炸的时代，大家都在说 AI 赋能写作。值得注意的是，这套方法论不仅提升了产出，还降低了成本，甚至改变了团队协作方式。",
+      "work_id": "9f199022-6386-4aa8-9680-48bd8c1b2eef",
+      "analyze_status": 200,
+      "finding_count": 4,
+      "summary": {
+        "by_rule": {
+          "buzzword": 1,
+          "template_opening": 1,
+          "transition_overload": 1,
+          "triple_parallel": 1
+        },
+        "findings": 4,
+        "sections_with_findings": 1
+      },
+      "rule_id": "transition_overload",
+      "excerpt": "值得注意的是",
+      "section_id": "a2acd0f1-42e1-4a08-9997-9cc9d7299c6d",
+      "suggest_elapsed_ms": 5483,
+      "suggest_status": 200,
+      "suggestion_count": 2,
+      "ai_call_id": "723e6b22-ca8f-4115-9b3a-dedf22659820",
+      "first_suggestion": {
+        "label": "自然简洁",
+        "text": "在这个信息爆炸的时代，大家都在谈 AI 赋能写作。这套方法论不仅提升了产出效率，也降低了成本，还改变了团队的协作方式。"
+      }
+    },
+    {
+      "batch": 3,
+      "title": "W16-B05 自然化采样三",
+      "source_excerpt": "众所周知，优质内容离不开扎实的素材。完美的选题、出色的结构、丰富的案例是写作的三板斧。最后，希望这篇文章对你有帮助。",
+      "work_id": "8b81675f-e146-43ac-8c65-974da0940db2",
+      "analyze_status": 200,
+      "finding_count": 5,
+      "summary": {
+        "by_rule": {
+          "template_ending": 1,
+          "template_opening": 1,
+          "transition_overload": 1,
+          "vague_adjective": 2
+        },
+        "findings": 5,
+        "sections_with_findings": 1
+      },
+      "rule_id": "transition_overload",
+      "excerpt": "最后",
+      "section_id": "48ed0667-3471-4644-ba37-da779edc631d",
+      "suggest_elapsed_ms": 3750,
+      "suggest_status": 200,
+      "suggestion_count": 2,
+      "ai_call_id": "183abcf9-288b-4bce-90a4-6b82d4a30ddb",
+      "first_suggestion": {
+        "label": "自然简洁",
+        "text": "优质内容离不开扎实的素材。选题、结构和案例，是写作中值得下功夫的三个方面。希望这篇文章能对你有所帮助。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "measured_at": "2026-12-23T03:16:38.011Z",
+  "gateway": "http://127.0.0.1:3425/v1",
+  "note": "本机网关，非外部官方 API；TTFT 为直连 stream=true 首 chunk 时延。产品 suggest/outline 接口为非流式聚合，未在 HTTP 层暴露 TTFT。nonce 用于避免相同请求命中网关缓存；response_id 重复即提示缓存命中。",
+  "response_id_repeated": false,
+  "samples": [
+    {
+      "model": "gpt/auto",
+      "status": 200,
+      "nonce": "A1",
+      "first_byte_ms": 3062,
+      "total_ms": 4075,
+      "sse_chunks": 5,
+      "bytes": 726,
+      "response_id": "chatcmpl-8437ddc827934ecca42ffb331cdcc158",
+      "content_sample": "已收到请求（编号 A1）。"
+    },
+    {
+      "model": "gpt/auto",
+      "status": 200,
+      "nonce": "A2",
+      "first_byte_ms": 2859,
+      "total_ms": 3721,
+      "sse_chunks": 4,
+      "bytes": 714,
+      "response_id": "chatcmpl-cc65f362a4f84383ad61ce59d8dd9721",
+      "content_sample": "已收到请求（编号 A2）。"
+    },
+    {
+      "model": "gpt/auto",
+      "status": 200,
+      "nonce": "A3",
+      "first_byte_ms": 2052,
+      "total_ms": 2735,
+      "sse_chunks": 4,
+      "bytes": 714,
+      "response_id": "chatcmpl-0d40c931b92946a7a4acdecad1d096e7",
+      "content_sample": "已收到请求（编号 A3）。"
+    },
+    {
+      "model": "workbuddy-ai/deepseek-v4.1-flash",
+      "status": 200,
+      "nonce": "D1",
+      "first_byte_ms": 1952,
+      "total_ms": 2155,
+      "sse_chunks": 4,
+      "bytes": 2249,
+      "response_id": "966c1bac674e47734813c6651fab4867",
+      "content_sample": "已收到请求（编号 Dhe1）。"
+    }
+  ]
+}

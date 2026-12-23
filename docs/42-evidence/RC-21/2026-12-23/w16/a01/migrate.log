@@ -1,0 +1,2 @@
+2026/12/23 10:46:17 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:46:17 INFO 已创建永久超级管理员账号 username=w16admin

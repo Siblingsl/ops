@@ -1,0 +1,35 @@
+2026/12/23 10:58:26 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:58:26 INFO 已添加本地模拟模型（仅开发模式） workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=99.8875 workspace_id=""
+2026/12/23 10:58:26 INFO 已添加本地模拟模型（仅开发模式） workspace_id=47d7e2d0-9ec9-4af9-bdf5-7128da2d728b
+2026/12/23 10:58:26 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=11.0149 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+=== RUN   TestDeviceObserveFlow
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000003 method=GET route=/api/v1/model-providers status=200 duration_ms=8.6179 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000004 method=POST route=/api/v1/model-providers/{id}/selftest status=200 duration_ms=25.915 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceObserveFlow (0.27s)
+=== RUN   TestDeviceWriteRequiresCard
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000005 method=GET route=/api/v1/model-providers status=200 duration_ms=5.3741 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceWriteRequiresCard (0.14s)
+=== RUN   TestDeviceHardForbidden
+--- PASS: TestDeviceHardForbidden (0.00s)
+=== RUN   TestDeviceBudget
+2026/12/23 10:58:26 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000006 method=GET route=/api/v1/model-providers status=200 duration_ms=5.8219 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceBudget (0.41s)
+=== RUN   TestDeviceCardCancel
+2026/12/23 10:58:27 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000007 method=GET route=/api/v1/model-providers status=200 duration_ms=14.9028 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceCardCancel (0.16s)
+=== RUN   TestDeviceHandoffCancelsPendingCard
+2026/12/23 10:58:27 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000008 method=GET route=/api/v1/model-providers status=200 duration_ms=2.6635 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceHandoffCancelsPendingCard (0.16s)
+=== RUN   TestDeviceSnapshotAccess
+2026/12/23 10:58:27 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000009 method=GET route=/api/v1/model-providers status=200 duration_ms=5.0596 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceSnapshotAccess (0.14s)
+=== RUN   TestDeviceReceiptFailureNoRetry
+2026/12/23 10:58:27 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000010 method=GET route=/api/v1/model-providers status=200 duration_ms=5.9686 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceReceiptFailureNoRetry (0.11s)
+=== RUN   TestDeviceObserveImageReachesModel
+2026/12/23 10:58:27 INFO HTTP 请求 request_id=ASUS/UPcYLE1iR3-000011 method=GET route=/api/v1/model-providers status=200 duration_ms=3.5611 workspace_id=1abd3b06-56b5-4b41-8942-89cc7e63379e
+--- PASS: TestDeviceObserveImageReachesModel (0.12s)
+PASS
+ok  	ops/internal/app	30.540s

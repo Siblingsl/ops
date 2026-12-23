@@ -1,0 +1,25 @@
+W16-A01 首跑失败记录（真实产品链路，本机直连）
+=============================================
+
+首次在隔离实例上试采 Hacker News（https://news.ycombinator.com/rss），产品 crawl 客户端直连出口被阻断，
+失败被如实落库并通过 /admin/crawl/sources/{key}/test 返回，未被吞掉、未被记为成功。
+
+观测值（来自首跑隔离库 ops_w16_a01 的 crawl_source / crawl_run 查询）：
+- source_key: rss:hn-w16
+- robots_allow: false
+- fail_count: 1
+- requests: 1（robots.txt 请求即失败，未再请求 feed）
+- http_status: 0
+- items: 0
+- error: Get "https://news.ycombinator.com/robots.txt": dial tcp 31.13.73.169:443: i/o timeout
+
+归因（本机网络前置，非产品代码缺陷）：
+- crawl 客户端为 SSRF 防护刻意设置 Transport.Proxy = nil（直连，不读 HTTP_PROXY/HTTPS_PROXY）。
+- 本机系统/环境代理 127.0.0.1:10808 只对 WinINET / Invoke-WebRequest 生效；Go 采集链路不经代理。
+- 该域名在本机被 DNS 解析到 31.13.73.169（非 HN 真实出口），443 直连超时。
+- W13 探测（rss-fetch.json）记录了 HTTP 200，但与产品直连口径不同：HN/V2EX 在本机直连为不可达；该 200 只反映当时的出网路径，不能据此判定产品直连链路可达。
+
+后续处理：
+- 干净重建隔离库后，改用本机直连可达的少数派 / 爱范儿 / 阮一峰 完成 fetch→parse→入库→展示 实跑，
+  见 07/12/14 与 15/16 证据。
+- 未为绕过直连而修改采集代理策略；是否支持显式出网代理属 owner 决策项，见报告「仍受限项」。

@@ -1,0 +1,10 @@
+$env:OPS_DEV='0'
+$env:OPS_DATABASE_URL='postgres://postgres:123456@127.0.0.1:5432/ops_w16_a01?sslmode=disable'
+$env:OPS_MASTER_KEY='BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc='
+$env:OPS_SYSTEM_ADMIN_USER='w16admin'
+$env:OPS_SYSTEM_ADMIN_PASSWORD='w16a01-throwaway-2026'
+$env:OPS_CRAWL_MODE='allow'
+$env:OPS_COOKIE_SECURE='0'
+$env:OPS_LISTEN=':18067'
+Set-Location 'F:\code\project\OPS\server'
+go run ./cmd/ops serve

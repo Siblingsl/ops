@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: 旧服务器没有 platform_collection 时明确不支持，而不是调用未知端点
+ok 1 - 旧服务器没有 platform_collection 时明确不支持，而不是调用未知端点
+  ---
+  duration_ms: 2.9306
+  type: 'test'
+  ...
+# Subtest: 协议版本不一致时要求升级客户端
+ok 2 - 协议版本不一致时要求升级客户端
+  ---
+  duration_ms: 0.5399
+  type: 'test'
+  ...
+# Subtest: 能力段结构不完整时拒绝，不降级成空清单
+ok 3 - 能力段结构不完整时拒绝，不降级成空清单
+  ---
+  duration_ms: 0.8402
+  type: 'test'
+  ...
+# Subtest: 解析结果为本地固定字段，非数字限额被丢弃
+ok 4 - 解析结果为本地固定字段，非数字限额被丢弃
+  ---
+  duration_ms: 1.5004
+  type: 'test'
+  ...
+# Subtest: 只发起客户端内置且服务端公布过的操作
+ok 5 - 只发起客户端内置且服务端公布过的操作
+  ---
+  duration_ms: 1.1192
+  type: 'test'
+  ...
+# Subtest: 只读路径只接受同源相对路径与允许的接口前缀
+ok 6 - 只读路径只接受同源相对路径与允许的接口前缀
+  ---
+  duration_ms: 3.2929
+  type: 'test'
+  ...
+# Subtest: 生成的取数脚本只做同源 GET，不含写操作与凭据读取
+ok 7 - 生成的取数脚本只做同源 GET，不含写操作与凭据读取
+  ---
+  duration_ms: 1.0563
+  type: 'test'
+  ...
+# Subtest: 响应源把页面返回的 JSON 原文交给适配器，失败时给稳定错误码
+ok 8 - 响应源把页面返回的 JSON 原文交给适配器，失败时给稳定错误码
+  ---
+  duration_ms: 2.244
+  type: 'test'
+  ...
+# Subtest: 响应包装解析：非 JSON body 与缺字段都返回 null
+ok 9 - 响应包装解析：非 JSON body 与缺字段都返回 null
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: PS-T38：滚动续读先注册监听再滚动，滚到底返回“没有更多”而不是网络错误
+ok 10 - PS-T38：滚动续读先注册监听再滚动，滚到底返回“没有更多”而不是网络错误
+  ---
+  duration_ms: 1.4535
+  type: 'test'
+  ...
+# Subtest: P0-1 宿主注入详情/评论只读源，未登记契约时按缺失处理而不是臆造请求
+ok 11 - P0-1 宿主注入详情/评论只读源，未登记契约时按缺失处理而不是臆造请求
+  ---
+  duration_ms: 0.3716
+  type: 'test'
+  ...
+# Subtest: profile 快照信封：present 字段写值，unknown 字段省略，主体键与观测时间齐全
+ok 12 - profile 快照信封：present 字段写值，unknown 字段省略，主体键与观测时间齐全
+  ---
+  duration_ms: 0.351
+  type: 'test'
+  ...
+# Subtest: profile 快照信封：全缺字段时只带主体键、field_states 与观测时间，不补默认值
+ok 13 - profile 快照信封：全缺字段时只带主体键、field_states 与观测时间，不补默认值
+  ---
+  duration_ms: 0.2435
+  type: 'test'
+  ...
+# Subtest: 旧版 meta 缺 accountId 时必须仍可读（不把老用户挡在外面）
+ok 14 - 旧版 meta 缺 accountId 时必须仍可读（不把老用户挡在外面）
+  ---
+  duration_ms: 42.5358
+  type: 'test'
+  ...
+# Subtest: 旧版 meta 的平台或工作区不符时仍要拒绝
+ok 15 - 旧版 meta 的平台或工作区不符时仍要拒绝
+  ---
+  duration_ms: 25.2927
+  type: 'test'
+  ...
+# Subtest: 新版 meta 的 accountId 不符时必须拒绝
+ok 16 - 新版 meta 的 accountId 不符时必须拒绝
+  ---
+  duration_ms: 23.2166
+  type: 'test'
+  ...
+# Subtest: slot 从未登录时返回 meta=null，不报错
+ok 17 - slot 从未登录时返回 meta=null，不报错
+  ---
+  duration_ms: 5.9972
+  type: 'test'
+  ...
+# Subtest: profile 目录按 登录用户/平台/连接 分段，且禁止越界与非法标识
+ok 18 - profile 目录按 登录用户/平台/连接 分段，且禁止越界与非法标识
+  ---
+  duration_ms: 14.2571
+  type: 'test'
+  ...
+# Subtest: meta.json 逐项校验：Origin、工作区、连接或用户变化都不复用目录
+ok 19 - meta.json 逐项校验：Origin、工作区、连接或用户变化都不复用目录
+  ---
+  duration_ms: 3.2725
+  type: 'test'
+  ...
+# Subtest: SingletonLock：只有确认无存活进程才重建，其它情况一律 busy
+ok 20 - SingletonLock：只有确认无存活进程才重建，其它情况一律 busy
+  ---
+  duration_ms: 2.1795
+  type: 'test'
+  ...
+# Subtest: 清理只删本连接的目录，不误删其他连接与账本
+ok 21 - 清理只删本连接的目录，不误删其他连接与账本
+  ---
+  duration_ms: 38.9591
+  type: 'test'
+  ...
+# Subtest: 配额统计与超限判定
+ok 22 - 配额统计与超限判定
+  ---
+  duration_ms: 29.4718
+  type: 'test'
+  ...
+# Subtest: 无主目录扫描只给候选，不自动删除
+ok 23 - 无主目录扫描只给候选，不自动删除
+  ---
+  duration_ms: 12.9404
+  type: 'test'
+  ...
+# Subtest: platform_profile_meta_path 与 profile 目录同级
+ok 24 - platform_profile_meta_path 与 profile 目录同级
+  ---
+  duration_ms: 1.8671
+  type: 'test'
+  ...
+# Subtest: 身份解析必须有稳定 userId，昵称不能代替
+ok 25 - 身份解析必须有稳定 userId，昵称不能代替
+  ---
+  duration_ms: 3.9779
+  type: 'test'
+  ...
+# Subtest: profile 解析：公开可见字段映射到快照字段，逐字段给 present/unknown
+ok 26 - profile 解析：公开可见字段映射到快照字段，逐字段给 present/unknown
+  ---
+  duration_ms: 1.7359
+  type: 'test'
+  ...
+# Subtest: profile 解析：缺字段写 unknown 而不是空串，头像不合规降为 unknown
+ok 27 - profile 解析：缺字段写 unknown 而不是空串，头像不合规降为 unknown
+  ---
+  duration_ms: 1.2202
+  type: 'test'
+  ...
+# Subtest: profile 解析：响应缺失或无稳定 userId 抛稳定错误码，不返回空快照
+ok 28 - profile 解析：响应缺失或无稳定 userId 抛稳定错误码，不返回空快照
+  ---
+  duration_ms: 1.2951
+  type: 'test'
+  ...
+# Subtest: PS-T03：主站登录但创作中心未登录时只报告可读范围
+ok 29 - PS-T03：主站登录但创作中心未登录时只报告可读范围
+  ---
+  duration_ms: 0.8177
+  type: 'test'
+  ...
+# Subtest: CF-PS-04 xhs 能力快照显式上报 noteContent 且不冒充已支持
+ok 30 - CF-PS-04 xhs 能力快照显式上报 noteContent 且不冒充已支持
+  ---
+  duration_ms: 3.2426
+  type: 'test'
+  ...
+# Subtest: CF-PS-07 有正文：详情确实读到非空正文才把 noteContent 判为 supported
+ok 31 - CF-PS-07 有正文：详情确实读到非空正文才把 noteContent 判为 supported
+  ---
+  duration_ms: 4.0559
+  type: 'test'
+  ...
+# Subtest: CF-PS-07 无正文：字段缺失与空串都用 present:false 表示，绝不落空串
+ok 32 - CF-PS-07 无正文：字段缺失与空串都用 present:false 表示，绝不落空串
+  ---
+  duration_ms: 0.8073
+  type: 'test'
+  ...
+# Subtest: CF-PS-07 权限不足 / 解析失败：noteContent 保持 unknown 并留原因码
+ok 33 - CF-PS-07 权限不足 / 解析失败：noteContent 保持 unknown 并留原因码
+  ---
+  duration_ms: 1.1591
+  type: 'test'
+  ...
+# Subtest: CF-PS-07 列表响应不含正文，未做详情探测时能力恒 unknown
+ok 34 - CF-PS-07 列表响应不含正文，未做详情探测时能力恒 unknown
+  ---
+  duration_ms: 1.4835
+  type: 'test'
+  ...
+# Subtest: 作品列表能力只在签名列表响应结构完整时通过核验
+ok 35 - 作品列表能力只在签名列表响应结构完整时通过核验
+  ---
+  duration_ms: 1.2991
+  type: 'test'
+  ...
+# Subtest: 一次签名请求同时核验目录与单篇指标可读，不额外发请求
+ok 36 - 一次签名请求同时核验目录与单篇指标可读，不额外发请求
+  ---
+  duration_ms: 0.5467
+  type: 'test'
+  ...
+# Subtest: 整页都没有可解释计数时不声称单篇指标可读
+ok 37 - 整页都没有可解释计数时不声称单篇指标可读
+  ---
+  duration_ms: 1.5808
+  type: 'test'
+  ...
+# Subtest: 合法空列表可以证明接口可读，缺列表或包含无效行不能通过能力核验
+ok 38 - 合法空列表可以证明接口可读，缺列表或包含无效行不能通过能力核验
+  ---
+  duration_ms: 1.4358
+  type: 'test'
+  ...
+# Subtest: PS-T15/T16：0 保留，缺失与占位为未知，不合理的数值不落成精确值
+ok 39 - PS-T15/T16：0 保留，缺失与占位为未知，不合理的数值不落成精确值
+  ---
+  duration_ms: 0.754
+  type: 'test'
+  ...
+# Subtest: 状态与类型映射：未知值保持 unknown，不推断删除
+ok 40 - 状态与类型映射：未知值保持 unknown，不推断删除
+  ---
+  duration_ms: 0.2848
+  type: 'test'
+  ...
+# Subtest: 列表解析：坏行被计数，整页无效时判结构变化而不是“没有作品”
+ok 41 - 列表解析：坏行被计数，整页无效时判结构变化而不是“没有作品”
+  ---
+  duration_ms: 0.537
+  type: 'test'
+  ...
+# Subtest: PS-T14：只有已发布笔记能生成作品观测，草稿与隐藏不产生指标也不改状态
+ok 42 - PS-T14：只有已发布笔记能生成作品观测，草稿与隐藏不产生指标也不改状态
+  ---
+  duration_ms: 2.4101
+  type: 'test'
+  ...
+# Subtest: PS-T32：分页按 note_id 去重，到页数上限如实报告未完成覆盖
+ok 43 - PS-T32：分页按 note_id 去重，到页数上限如实报告未完成覆盖
+  ---
+  duration_ms: 1.6413
+  type: 'test'
+  ...
+# Subtest: 混合有效和无效作品行时目录不能报告完整
+ok 44 - 混合有效和无效作品行时目录不能报告完整
+  ---
+  duration_ms: 0.4143
+  type: 'test'
+  ...
+# Subtest: PS-T32 加固：平台恒回同一页时按内容重复收口，不空转到页数上限
+ok 45 - PS-T32 加固：平台恒回同一页时按内容重复收口，不空转到页数上限
+  ---
+  duration_ms: 0.3284
+  type: 'test'
+  ...
+# Subtest: PS-T38：有滚动续读能力时第一页导航、后续页滚动，不重复导航回第一页
+ok 46 - PS-T38：有滚动续读能力时第一页导航、后续页滚动，不重复导航回第一页
+  ---
+  duration_ms: 0.739
+  type: 'test'
+  ...
+# Subtest: PS-T38：滚动到底不再有响应时按“没有更多”收口，不虚增页数
+ok 47 - PS-T38：滚动到底不再有响应时按“没有更多”收口，不虚增页数
+  ---
+  duration_ms: 0.4274
+  type: 'test'
+  ...
+# Subtest: PS-T38：滚动续读到页数上限时如实报告 page_budget 与下一页
+ok 48 - PS-T38：滚动续读到页数上限时如实报告 page_budget 与下一页
+  ---
+  duration_ms: 0.4192
+  type: 'test'
+  ...
+# Subtest: PS-T38：断点续采跳过起始页之前的数据，不把它们重复计入覆盖
+ok 49 - PS-T38：断点续采跳过起始页之前的数据，不把它们重复计入覆盖
+  ---
+  duration_ms: 0.6658
+  type: 'test'
+  ...
+# Subtest: 分享文本：可取短链或完整链接，跳出允许域名与私网一律拒绝
+ok 50 - 分享文本：可取短链或完整链接，跳出允许域名与私网一律拒绝
+  ---
+  duration_ms: 2.4444
+  type: 'test'
+  ...
+# Subtest: 短链解析：有界跳转后取编号，跳转到非允许地址时拒绝
+ok 51 - 短链解析：有界跳转后取编号，跳转到非允许地址时拒绝
+  ---
+  duration_ms: 1.9315
+  type: 'test'
+  ...
+# Subtest: PS-T11：作者不符的编号不能当作本人作品
+ok 52 - PS-T11：作者不符的编号不能当作本人作品
+  ---
+  duration_ms: 0.336
+  type: 'test'
+  ...
+# Subtest: A-05 UA-05-2：评论授权阶段分类与服务端口径一致，不把未核验标成已授权
+ok 53 - A-05 UA-05-2：评论授权阶段分类与服务端口径一致，不把未核验标成已授权
+  ---
+  duration_ms: 0.2302
+  type: 'test'
+  ...
+# Subtest: CF-P2-CXEF-06 共享 fixture：六字段 present 标记与去重键跨语言一致
+ok 54 - CF-P2-CXEF-06 共享 fixture：六字段 present 标记与去重键跨语言一致
+  ---
+  duration_ms: 2.8129
+  type: 'test'
+  ...
+# Subtest: CF-P2-CXEF-06 注入式只读源：缺源 / 拒绝 / 读失败 / 空列表 / 结构坏均留原因码
+ok 55 - CF-P2-CXEF-06 注入式只读源：缺源 / 拒绝 / 读失败 / 空列表 / 结构坏均留原因码
+  ---
+  duration_ms: 0.8603
+  type: 'test'
+  ...
+# Subtest: CF-P2-CXEF-06 守卫：不臆造 endpoint、不批量、不落真实昵称
+ok 56 - CF-P2-CXEF-06 守卫：不臆造 endpoint、不批量、不落真实昵称
+  ---
+  duration_ms: 2.2421
+  type: 'test'
+  ...
+# Subtest: REF41 I6: readFollowerTotal reads fans_count and never fabricates a zero
+ok 57 - REF41 I6: readFollowerTotal reads fans_count and never fabricates a zero
+  ---
+  duration_ms: 0.6888
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 873.178

@@ -1,0 +1,7 @@
+{
+  "step": "01-healthz",
+  "status": 200,
+  "elapsed_ms": 0.0,
+  "content_type": "text/plain; charset=utf-8",
+  "body": "ok"
+}

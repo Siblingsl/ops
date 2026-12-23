@@ -1,0 +1,401 @@
+{
+  "sampled_at": "2026-12-23T03:14:36.453Z",
+  "base": "http://127.0.0.1:18067/api/v1",
+  "gateway_note": "本机网关 127.0.0.1:3425；文本 gpt/auto；agent_chat workbuddy-ai/deepseek-v4.1-flash；image_gen gpt/gpt-image-2.6（本批未走图片生成链路）",
+  "provider": {
+    "provider": {
+      "id": "8202122c-390e-42ce-a539-a59e200a846d",
+      "name": "W16 本机网关",
+      "base_url": "http://127.0.0.1:3425/v1",
+      "models": [
+        "gpt/auto",
+        "workbuddy-ai/deepseek-v4.1-flash",
+        "gpt/gpt-image-2.6"
+      ],
+      "created": true
+    },
+    "routes": [
+      {
+        "task_type": "default",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "title",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "outline",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "section_draft",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "organize_notes",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "metric_screenshot",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "naturalize_suggest",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "gpt/auto"
+      },
+      {
+        "task_type": "agent_chat",
+        "provider_id": "8202122c-390e-42ce-a539-a59e200a846d",
+        "model": "workbuddy-ai/deepseek-v4.1-flash"
+      }
+    ]
+  },
+  "accounts": [
+    {
+      "id": "3b563b65-d125-465d-b8ca-c4e66264b8c2",
+      "name": "W16-B05 自然化账号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    },
+    {
+      "id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+      "name": "W16-B07 模板账号",
+      "platform": "wechat_mp",
+      "content_format": "long_article"
+    }
+  ],
+  "B07": {
+    "account_id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+    "account_platform": "wechat_mp",
+    "account_format": "long_article",
+    "templates_status": 200,
+    "builtin_templates": [
+      {
+        "id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+        "name": "观点文",
+        "platform": "",
+        "content_format": "long_article",
+        "builtin": true,
+        "tags": [],
+        "revision": 0
+      },
+      {
+        "id": "b3c4b859-9d9e-5dfd-a287-e7cf13203d43",
+        "name": "教程文",
+        "platform": "",
+        "content_format": "long_article",
+        "builtin": true,
+        "tags": [],
+        "revision": 0
+      },
+      {
+        "id": "9691625c-5d29-5c41-a2e1-27b19a7bb847",
+        "name": "单问深答",
+        "platform": "",
+        "content_format": "qa_article",
+        "builtin": true,
+        "tags": [],
+        "revision": 0
+      },
+      {
+        "id": "846fb206-566f-5104-9f2f-9fa523901772",
+        "name": "攻略笔记",
+        "platform": "",
+        "content_format": "image_note",
+        "builtin": true,
+        "tags": [],
+        "revision": 0
+      },
+      {
+        "id": "c8d492ea-f49d-52df-814a-0991f3bb5acb",
+        "name": "知识卡片",
+        "platform": "",
+        "content_format": "card_post",
+        "builtin": true,
+        "tags": [],
+        "revision": 0
+      }
+    ],
+    "recommended_status": 200,
+    "recommended": [
+      {
+        "template_id": "b3c4b859-9d9e-5dfd-a287-e7cf13203d43",
+        "name": "教程文",
+        "platform": "",
+        "content_format": "long_article",
+        "tag_overlap": 0,
+        "matches_platform": true,
+        "matches_format": true,
+        "score": 4,
+        "reasons": [
+          "平台匹配",
+          "形态匹配"
+        ]
+      },
+      {
+        "template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+        "name": "观点文",
+        "platform": "",
+        "content_format": "long_article",
+        "tag_overlap": 0,
+        "matches_platform": true,
+        "matches_format": true,
+        "score": 4,
+        "reasons": [
+          "平台匹配",
+          "形态匹配"
+        ]
+      },
+      {
+        "template_id": "9691625c-5d29-5c41-a2e1-27b19a7bb847",
+        "name": "单问深答",
+        "platform": "",
+        "content_format": "qa_article",
+        "tag_overlap": 0,
+        "matches_platform": true,
+        "matches_format": false,
+        "score": 2,
+        "reasons": [
+          "平台匹配"
+        ]
+      },
+      {
+        "template_id": "846fb206-566f-5104-9f2f-9fa523901772",
+        "name": "攻略笔记",
+        "platform": "",
+        "content_format": "image_note",
+        "tag_overlap": 0,
+        "matches_platform": true,
+        "matches_format": false,
+        "score": 2,
+        "reasons": [
+          "平台匹配"
+        ]
+      },
+      {
+        "template_id": "c8d492ea-f49d-52df-814a-0991f3bb5acb",
+        "name": "知识卡片",
+        "platform": "",
+        "content_format": "card_post",
+        "tag_overlap": 0,
+        "matches_platform": true,
+        "matches_format": false,
+        "score": 2,
+        "reasons": [
+          "平台匹配"
+        ]
+      }
+    ],
+    "selected_template": {
+      "id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "name": "观点文",
+      "content_format": "long_article",
+      "tags": []
+    },
+    "impact_status": 200,
+    "impact": {
+      "template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "work_count": 0,
+      "check_items": 0,
+      "check_passed": 0,
+      "check_pass_rate": 0,
+      "works_with_check": 0,
+      "works_with_publish": 0,
+      "available_metrics": []
+    },
+    "outline_elapsed_ms": 10298,
+    "outline_status": 200,
+    "ai_call_id": "5e23c31d-dbc3-4827-94c1-fe86a8dddf82",
+    "outline_items": [
+      {
+        "heading": "AI 辅助写作的关键：事实边界、风格一致与人工确认",
+        "key_point": "提出核心观点：AI 可以参与资料整理、内容组织和文字表达，但写作过程需要明确三条边界：事实不能凭空补充，表达不能偏离账号风格，最终内容必须经过人工确认。这三件事共同决定 AI 辅助写作的可靠程度。",
+        "material_ids": []
+      },
+      {
+        "heading": "事实边界：AI 生成的内容不等于已经核实的事实",
+        "key_point": "论据一：AI 辅助写作时，需要区分作者提供的素材、基于素材形成的归纳，以及尚无依据的具体信息。遇到素材没有提供的数据、案例、引语或机构信息，不应自行补全。可以结合资料整理、文章撰写和事实核对等场景展开，说明如何保留事实边界，避免把推测写成事实。",
+        "material_ids": []
+      },
+      {
+        "heading": "风格一致：结构和语气需要符合账号表达习惯",
+        "key_point": "论据二：内容准确并不意味着成稿就符合账号定位。AI 需要依据账号已有的风格样本和写作要求，控制语气、段落结构与表达方式。例如，面对同一组素材，应先明确文章形态和段落任务，再组织语言，避免出现风格突变、空泛口号或不符合账号定位的表达。没有具体风格样本时，不应擅自认定账号的固定表达习惯。",
+        "material_ids": []
+      },
+      {
+        "heading": "人工确认：生成之后仍要完成逐项检查",
+        "key_point": "回到实际操作环节，说明人工确认不是简单通读，而是对事实、表达和结构分别检查：核对信息是否有素材依据，判断语气是否符合账号要求，检查标题承诺的要点是否全部展开，并确认文章是否保留了作者真正想表达的观点。AI 负责辅助处理，作者负责最终判断与发布确认。",
+        "material_ids": []
+      },
+      {
+        "heading": "回应反对意见：人工确认不会抵消 AI 的辅助价值",
+        "key_point": "回应可能的质疑：如果每篇文章都需要人工核对，使用 AI 是否增加了工作量？可以从任务分工解释：AI 承担结构整理、初稿组织和表达调整，人工集中处理事实判断、风格取舍和最终确认。人工参与不是否定 AI 的效率，而是明确哪些判断不应直接交给生成结果。",
+        "material_ids": []
+      },
+      {
+        "heading": "回到核心观点：让事实边界、风格一致和人工确认形成完整流程",
+        "key_point": "总结全文：AI 辅助写作不只是让文字生成得更快，还需要建立清晰的协作流程。事实边界解决内容是否有依据的问题，风格一致解决内容是否符合账号表达的问题，人工确认解决成稿是否可以交付的问题。三者缺一不可，作者始终保留对内容的最终决定权。",
+        "material_ids": []
+      }
+    ],
+    "refs": {
+      "creation_template": "观点文",
+      "cx_basis": {
+        "schema_version": 1,
+        "account_id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+        "work_revision": 2,
+        "profile_hash": "fc4347c826b91a406cd34374e4c1df660e45ed2b3269d910256139de7b1da3a9",
+        "strategy_ref": null,
+        "standard_ref": null,
+        "dna_ref": null,
+        "sources": [
+          {
+            "ref": "profile:493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+            "kind": "profile",
+            "id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+            "revision": null,
+            "as_of_at": "2026-12-23T11:14:07.220159+08:00",
+            "state": "unconfirmed",
+            "purpose": "创作定位"
+          }
+        ],
+        "omitted": [
+          {
+            "ref": "material",
+            "reason": "本次没有选入可用素材；具体事实需由作者补充或核实"
+          }
+        ],
+        "coverage": "partial",
+        "assembled_at": "2026-12-23T03:14:23.9684293Z",
+        "input_hash": "55c367f5d6855ee13b7b961440e258d446cda5fbbb05f28e3c5fabb6c15e7650"
+      },
+      "latency_ms": 10199,
+      "memories": 0,
+      "model": "W16 本机网关 / gpt/auto",
+      "profile": true,
+      "prompt_version": 1,
+      "skills": {
+        "allowed_set_version": "sk-c0.18-c1.7-v1",
+        "assembled_chars": null,
+        "budget": 3600,
+        "context": {
+          "account_id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+          "actor_kind": "user",
+          "surface": "task",
+          "target_format": "long_article",
+          "task_type": "outline",
+          "work_id": "3f4f323d-ddfa-4c53-8f4a-39e975b41a1c"
+        },
+        "items": [],
+        "personal_used_count": 0
+      },
+      "slots": [
+        {
+          "name": "rules",
+          "label": "系统规则",
+          "chars": 297,
+          "budget": 0,
+          "truncated": false,
+          "items": []
+        },
+        {
+          "name": "platform",
+          "label": "平台与形态",
+          "chars": 231,
+          "budget": 500,
+          "truncated": false,
+          "items": [
+            {
+              "label": "平台与形态",
+              "chars": 231,
+              "used": true
+            }
+          ]
+        },
+        {
+          "name": "profile",
+          "label": "定位档案",
+          "chars": 54,
+          "budget": 900,
+          "truncated": false,
+          "items": [
+            {
+              "id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+              "label": "定位与表达档案",
+              "chars": 54,
+              "used": true,
+              "content_hash": "fc4347c826b91a406cd34374e4c1df660e45ed2b3269d910256139de7b1da3a9",
+              "source_kind": "profile",
+              "as_of_at": "2026-12-23T11:14:07.220159+08:00",
+              "state": "unconfirmed",
+              "purpose": "创作定位"
+            }
+          ]
+        },
+        {
+          "name": "style",
+          "label": "风格参考",
+          "chars": 0,
+          "budget": 1500,
+          "truncated": false,
+          "items": []
+        },
+        {
+          "name": "work_brief",
+          "label": "当前作品",
+          "chars": 131,
+          "budget": 500,
+          "truncated": false,
+          "items": [
+            {
+              "label": "当前作品",
+              "chars": 131,
+              "used": true
+            }
+          ]
+        },
+        {
+          "name": "work",
+          "label": "作品内容",
+          "chars": 59,
+          "budget": 3000,
+          "truncated": false,
+          "items": [
+            {
+              "label": "观点与大纲",
+              "chars": 59,
+              "used": true
+            }
+          ]
+        }
+      ],
+      "status": "ok",
+      "style_samples": 0,
+      "style_summary": false,
+      "task_type": "outline",
+      "tokens": 2077
+    },
+    "copy_status": 200,
+    "copy": {
+      "id": "d3437853-a2e8-40dd-9a9e-2667f7f5d0ce",
+      "name": "观点文 副本",
+      "revision": 1,
+      "tags": []
+    },
+    "versions_status": 200,
+    "versions": [
+      {
+        "revision": 1,
+        "snapshot_name": "观点文 副本",
+        "created_at": "2026-12-23T11:14:35+08"
+      }
+    ]
+  }
+}

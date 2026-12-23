@@ -1,0 +1,7 @@
+{
+  "step": "04-admin-crawl",
+  "status": 200,
+  "elapsed_ms": 0.0,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"mode\":\"allow\",\"level\":\"standard\",\"limits\":{\"interval_min\":60,\"max_items\":20,\"daily_requests\":300,\"fail_limit\":3,\"pause_hours\":6},\"summary_fetch\":false,\"retention_days\":14}\n"
+}

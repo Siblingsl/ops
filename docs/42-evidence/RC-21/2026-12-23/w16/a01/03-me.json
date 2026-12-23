@@ -1,0 +1,7 @@
+{
+  "step": "03-me",
+  "status": 200,
+  "elapsed_ms": 0.0,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"admin_override\":false,\"csrf_token\":\"e07c7764738c1a6b8ff83deef7b6f7169a8929ee86698461bb77930960662715\",\"dev\":false,\"is_system_admin\":true,\"prev_login_at\":null,\"prev_login_ip\":null,\"reauth_ok\":true,\"role\":\"owner\",\"session_expires_at\":\"2026-12-30T10:48:09.250311+08:00\",\"user_id\":\"5981f747-db71-41cc-87b9-d26cd9394d8c\",\"username\":\"w16admin\",\"workspace\":{\"id\":\"8f5c8b30-0199-43ca-81fc-17860c2de27b\",\"name\":\"w16admin 的工作区\",\"role\":\"owner\"},\"workspaces\":[{\"id\":\"8f5c8b30-0199-43ca-81fc-17860c2de27b\",\"name\":\"w16admin 的工作区\",\"role\":\"owner\"}]}\n"
+}

@@ -1,0 +1,7 @@
+{
+  "step": "02-login",
+  "status": 200,
+  "elapsed_ms": 0.0,
+  "content_type": "application/json; charset=utf-8",
+  "body": "{\"ok\":true}\n"
+}

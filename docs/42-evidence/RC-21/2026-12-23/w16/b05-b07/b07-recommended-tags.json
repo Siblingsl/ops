@@ -1,0 +1,119 @@
+{
+  "sampled_at": "2026-12-23T03:16:25.315Z",
+  "account": {
+    "id": "493e0a62-ec0f-42d6-b9f3-fdc77230ecae",
+    "name": "W16-B07 模板账号",
+    "platform": "wechat_mp",
+    "content_format": "long_article",
+    "positioning_tags": [
+      "观点",
+      "职场"
+    ]
+  },
+  "manual_template": {
+    "id": "3b52fee5-5e02-442c-9622-d1af33d34835",
+    "name": "W16 观点匹配模板",
+    "tags": [
+      "观点"
+    ]
+  },
+  "recommended_status": 200,
+  "recommended": [
+    {
+      "template_id": "3b52fee5-5e02-442c-9622-d1af33d34835",
+      "name": "W16 观点匹配模板",
+      "platform": "wechat_mp",
+      "content_format": "long_article",
+      "tag_overlap": 1,
+      "matches_platform": true,
+      "matches_format": true,
+      "score": 7,
+      "reasons": [
+        "标签命中：观点",
+        "平台匹配",
+        "形态匹配"
+      ]
+    },
+    {
+      "template_id": "b3c4b859-9d9e-5dfd-a287-e7cf13203d43",
+      "name": "教程文",
+      "platform": "",
+      "content_format": "long_article",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": true,
+      "score": 4,
+      "reasons": [
+        "平台匹配",
+        "形态匹配"
+      ]
+    },
+    {
+      "template_id": "fcd5657f-dbf7-5d3c-afea-fd2b6fecc797",
+      "name": "观点文",
+      "platform": "",
+      "content_format": "long_article",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": true,
+      "score": 4,
+      "reasons": [
+        "平台匹配",
+        "形态匹配"
+      ]
+    },
+    {
+      "template_id": "d3437853-a2e8-40dd-9a9e-2667f7f5d0ce",
+      "name": "观点文 副本",
+      "platform": "",
+      "content_format": "long_article",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": true,
+      "score": 4,
+      "reasons": [
+        "平台匹配",
+        "形态匹配"
+      ]
+    },
+    {
+      "template_id": "9691625c-5d29-5c41-a2e1-27b19a7bb847",
+      "name": "单问深答",
+      "platform": "",
+      "content_format": "qa_article",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": false,
+      "score": 2,
+      "reasons": [
+        "平台匹配"
+      ]
+    },
+    {
+      "template_id": "846fb206-566f-5104-9f2f-9fa523901772",
+      "name": "攻略笔记",
+      "platform": "",
+      "content_format": "image_note",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": false,
+      "score": 2,
+      "reasons": [
+        "平台匹配"
+      ]
+    },
+    {
+      "template_id": "c8d492ea-f49d-52df-814a-0991f3bb5acb",
+      "name": "知识卡片",
+      "platform": "",
+      "content_format": "card_post",
+      "tag_overlap": 0,
+      "matches_platform": true,
+      "matches_format": false,
+      "score": 2,
+      "reasons": [
+        "平台匹配"
+      ]
+    }
+  ]
+}

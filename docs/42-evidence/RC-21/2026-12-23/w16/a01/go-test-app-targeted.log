@@ -1,0 +1,98 @@
+2026/12/23 10:54:52 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:54:52 INFO 已添加本地模拟模型（仅开发模式） workspace_id=86f07578-339f-476e-9cc8-68aa99aac33c
+2026/12/23 10:54:52 INFO HTTP 请求 request_id=ASUS/AgE3t61WO8-000001 method=POST route=/api/v1/auth/setup status=200 duration_ms=65.1083 workspace_id=""
+2026/12/23 10:54:52 INFO 已添加本地模拟模型（仅开发模式） workspace_id=17665f59-f007-4ef4-ad22-c68fc73f88e1
+2026/12/23 10:54:52 INFO 已创建永久超级管理员账号 username=skyeder
+2026/12/23 10:54:52 INFO HTTP 请求 request_id=ASUS/AgE3t61WO8-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=3.2402 workspace_id=86f07578-339f-476e-9cc8-68aa99aac33c
+=== RUN   TestBE02AppendDelegationEventFailureIsObservable
+--- PASS: TestBE02AppendDelegationEventFailureIsObservable (0.00s)
+=== RUN   TestBE02PresentPlanIdempotentCorruptStepsSurfacesError
+--- PASS: TestBE02PresentPlanIdempotentCorruptStepsSurfacesError (0.22s)
+=== RUN   TestBE02UpdatePlanStepWithoutEvidenceStoresEmptyArray
+--- PASS: TestBE02UpdatePlanStepWithoutEvidenceStoresEmptyArray (0.02s)
+=== RUN   TestBE02PresentPlanIdempotentReplayPreservesPlan
+--- PASS: TestBE02PresentPlanIdempotentReplayPreservesPlan (0.02s)
+=== RUN   TestBE02AgentJSONRecorderTruncatesAtCap
+--- PASS: TestBE02AgentJSONRecorderTruncatesAtCap (0.00s)
+=== RUN   TestBE02AdvanceAgentRoutineTxBadTimeOfDaySurfacesError
+--- PASS: TestBE02AdvanceAgentRoutineTxBadTimeOfDaySurfacesError (0.02s)
+=== RUN   TestBE02AdvanceAgentRoutineTxUpdatesNextDue
+--- PASS: TestBE02AdvanceAgentRoutineTxUpdatesNextDue (0.01s)
+=== RUN   TestBE02PauseAgentRoutineTxWriteFailureSurfacesError
+--- PASS: TestBE02PauseAgentRoutineTxWriteFailureSurfacesError (0.01s)
+=== RUN   TestBE02AgentCountPendingFailureIsObservable
+--- PASS: TestBE02AgentCountPendingFailureIsObservable (0.00s)
+=== RUN   TestBE02AgentTagSourceCallFailureIsObservable
+--- PASS: TestBE02AgentTagSourceCallFailureIsObservable (0.02s)
+=== RUN   TestBE02FinishAgentRunWritesLoadedDomains
+--- PASS: TestBE02FinishAgentRunWritesLoadedDomains (0.02s)
+=== RUN   TestBE02FinishPlatformStrikeWriteFailureIsObservable
+--- PASS: TestBE02FinishPlatformStrikeWriteFailureIsObservable (0.00s)
+=== RUN   TestBE02FinishPlatformRunLogFailureIsObservable
+--- PASS: TestBE02FinishPlatformRunLogFailureIsObservable (0.00s)
+=== RUN   TestBE02ReserveCrawlInvalidURLSurfacesError
+--- PASS: TestBE02ReserveCrawlInvalidURLSurfacesError (0.01s)
+=== RUN   TestBE02FinishPlatformBreakerStillPauses
+--- PASS: TestBE02FinishPlatformBreakerStillPauses (0.08s)
+=== RUN   TestBE02ScanCrawlSourceCorruptConfigSurfacesError
+--- PASS: TestBE02ScanCrawlSourceCorruptConfigSurfacesError (0.01s)
+=== RUN   TestBE02CrawlFinishWriteFailureIsObservable
+--- PASS: TestBE02CrawlFinishWriteFailureIsObservable (0.00s)
+=== RUN   TestBE02PurgeHotFailureIsObservable
+--- PASS: TestBE02PurgeHotFailureIsObservable (0.00s)
+=== RUN   TestBE02LoadCrawlBadSettingKeepsDefaultAndObserves
+--- PASS: TestBE02LoadCrawlBadSettingKeepsDefaultAndObserves (0.00s)
+=== RUN   TestBE02OpsOpenedFailureIsObservable
+--- PASS: TestBE02OpsOpenedFailureIsObservable (0.00s)
+=== RUN   TestBE02DailyBackgroundQueryFailureIsObservable
+--- PASS: TestBE02DailyBackgroundQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02SetDatacubeStateFailureIsObservable
+--- PASS: TestBE02SetDatacubeStateFailureIsObservable (0.00s)
+=== RUN   TestBE02WechatMetricsDailyQueryFailureIsObservable
+--- PASS: TestBE02WechatMetricsDailyQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02MarkDelegationParentEndedStillSetsWaitingUser
+--- PASS: TestBE02MarkDelegationParentEndedStillSetsWaitingUser (0.03s)
+=== RUN   TestBE02HotSearchTelemetryFailureIsObservable
+--- PASS: TestBE02HotSearchTelemetryFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectSummariesQueryFailureIsObservable
+--- PASS: TestBE02CollectSummariesQueryFailureIsObservable (0.01s)
+=== RUN   TestBE02QueueHotReferenceQueryFailureIsObservable
+--- PASS: TestBE02QueueHotReferenceQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02PurgeJobRetentionFailureIsObservable
+--- PASS: TestBE02PurgeJobRetentionFailureIsObservable (0.00s)
+=== RUN   TestBE02MemoryUsageBatchWritePreservesUsedOmittedSplit
+--- PASS: TestBE02MemoryUsageBatchWritePreservesUsedOmittedSplit (0.03s)
+=== RUN   TestBE02RollbackRaceAdoptedTopicFailureIsObservable
+--- PASS: TestBE02RollbackRaceAdoptedTopicFailureIsObservable (0.00s)
+=== RUN   TestBE02CancelPlatformSyncOperationFailureIsObservable
+--- PASS: TestBE02CancelPlatformSyncOperationFailureIsObservable (0.00s)
+=== RUN   TestBE02PreviewSignVerifyRoundTrip
+--- PASS: TestBE02PreviewSignVerifyRoundTrip (0.00s)
+=== RUN   TestBE02PreviewAssetWriteFailureSurfacesError
+--- PASS: TestBE02PreviewAssetWriteFailureSurfacesError (0.05s)
+=== RUN   TestBE02GoldenSentencesTrimFailureIsObservable
+--- PASS: TestBE02GoldenSentencesTrimFailureIsObservable (0.00s)
+=== RUN   TestBE02SyncDraftsJobQueryFailureIsObservable
+--- PASS: TestBE02SyncDraftsJobQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectReferencesPurgeFailureIsObservable
+--- PASS: TestBE02CollectReferencesPurgeFailureIsObservable (0.00s)
+=== RUN   TestBE02CollectReferencesQueryFailureIsObservable
+--- PASS: TestBE02CollectReferencesQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02PurgeDeletedSectionsFailureIsObservable
+--- PASS: TestBE02PurgeDeletedSectionsFailureIsObservable (0.00s)
+=== RUN   TestBE02AfterAISuccessMemoryCountFailureIsObservable
+--- PASS: TestBE02AfterAISuccessMemoryCountFailureIsObservable (0.00s)
+=== RUN   TestBE02EmitBrowserCommandEventFailureIsObservable
+--- PASS: TestBE02EmitBrowserCommandEventFailureIsObservable (0.00s)
+=== RUN   TestBE02MarkEmbeddingStaleFailureIsObservable
+--- PASS: TestBE02MarkEmbeddingStaleFailureIsObservable (0.00s)
+=== RUN   TestBE02ReindexEmbeddingsQueryFailureIsObservable
+--- PASS: TestBE02ReindexEmbeddingsQueryFailureIsObservable (0.00s)
+=== RUN   TestBE02LinkAdoptedWorkMaterialsFailureIsObservable
+--- PASS: TestBE02LinkAdoptedWorkMaterialsFailureIsObservable (0.00s)
+=== RUN   TestBE02SeedWorkspaceBaseWordsFailureIsObservable
+--- PASS: TestBE02SeedWorkspaceBaseWordsFailureIsObservable (0.00s)
+=== RUN   TestCrawlBudgetConcurrentClaims
+--- PASS: TestCrawlBudgetConcurrentClaims (0.34s)
+PASS
+ok  	ops/internal/app	4.753s

@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: 手工补录表单：count 口径可选、缺省 unknown、提交 read_unit/share_unit，无批量入库按钮
+ok 1 - 手工补录表单：count 口径可选、缺省 unknown、提交 read_unit/share_unit，无批量入库按钮
+  ---
+  duration_ms: 11.4565
+  type: 'test'
+  ...
+# Subtest: 截图校对表：量级选项覆盖个/万/千/%/未知，count/wan/qian 归一为 count，比率/未知拒绝写入
+ok 2 - 截图校对表：量级选项覆盖个/万/千/%/未知，count/wan/qian 归一为 count，比率/未知拒绝写入
+  ---
+  duration_ms: 2.9367
+  type: 'test'
+  ...
+# Subtest: 归一化倍数冻结：1.2 万 → 12000、3 千 → 3000，量级下拉随字段渲染
+ok 3 - 归一化倍数冻结：1.2 万 → 12000、3 千 → 3000，量级下拉随字段渲染
+  ---
+  duration_ms: 3.5145
+  type: 'test'
+  ...
+# Subtest: 手工补录数值与单位下拉不共用一个 label：数值输入可访问名精确为字段名，单位保留独立名称
+ok 4 - 手工补录数值与单位下拉不共用一个 label：数值输入可访问名精确为字段名，单位保留独立名称
+  ---
+  duration_ms: 3.6866
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 222.025

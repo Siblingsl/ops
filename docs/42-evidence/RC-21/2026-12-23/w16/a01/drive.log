@@ -1,0 +1,13 @@
+01-healthz -> HTTP 200
+02-login -> HTTP 200
+03-me -> HTTP 200
+04-admin-crawl -> HTTP 200
+05-hot-sources-before -> HTTP 200
+06-put-hot-sources -> HTTP 200
+07-test-fetch -> HTTP 200
+11-put-ifanr -> HTTP 200
+12-test-ifanr -> HTTP 200
+08-hot-items -> HTTP 200
+09-crawl-runs -> HTTP 200
+10-hot-sources-after -> HTTP 200
+DONE
