@@ -1,0 +1,26 @@
+[
+  {
+    "model": "auto/deepseek-v4.1-flash",
+    "status": 200,
+    "ms": 1447,
+    "hits": 5,
+    "missing": [],
+    "error": null
+  },
+  {
+    "model": "auto/glm-5.3-flash",
+    "status": 402,
+    "ms": 2087,
+    "hits": 0,
+    "missing": [],
+    "error": "{\"error\":{\"code\":null,\"message\":\"AutoClaw (Zhipu): Insufficient points (HTTP 402)\",\"param\":null,\"type\":\"api_error\"}}\n"
+  },
+  {
+    "model": "zcode/GLM-5.4",
+    "status": 429,
+    "ms": 419,
+    "hits": 0,
+    "missing": [],
+    "error": "{\"error\":{\"code\":null,\"message\":\"ZCode: Start Plan 余额不足，请切换模型或订阅 Coding Plan。 (HTTP 429, 1005, request id 20261223030752b99c3caf60b7f3d65181)\",\"param\":null,\"type\":\"rate_limit_error\"}}\n"
+  }
+]

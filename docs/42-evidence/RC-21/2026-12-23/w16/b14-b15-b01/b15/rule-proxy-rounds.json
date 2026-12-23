@@ -1,0 +1,514 @@
+{
+  "generated_at": "2026-12-23T03:05:31.319Z",
+  "proxy": "scripts/regression-eval.mjs 规则代理（纯函数；不调模型、不发 HTTP）",
+  "rounds": 3,
+  "stability": {
+    "baseline_case_count": 10,
+    "generated_case_count": 10,
+    "max_variance": 0,
+    "variance": [
+      {
+        "set": "baseline",
+        "key": "wc-01",
+        "totals": [
+          21,
+          21,
+          21
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "wc-02",
+        "totals": [
+          21,
+          21,
+          21
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "wc-03",
+        "totals": [
+          23,
+          23,
+          23
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "xhs-02",
+        "totals": [
+          21,
+          21,
+          21
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "xhs-03",
+        "totals": [
+          23,
+          23,
+          23
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "xhs-04",
+        "totals": [
+          20,
+          20,
+          20
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "wc-04",
+        "totals": [
+          18,
+          18,
+          18
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "wc-05",
+        "totals": [
+          22,
+          22,
+          22
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "xhs-05",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "baseline",
+        "key": "xhs-06",
+        "totals": [
+          21,
+          21,
+          21
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "wc-01",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "wc-02",
+        "totals": [
+          24,
+          24,
+          24
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "wc-03",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "xhs-02",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "xhs-03",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "xhs-04",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "wc-04",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "wc-05",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "xhs-05",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      },
+      {
+        "set": "generated",
+        "key": "xhs-06",
+        "totals": [
+          25,
+          25,
+          25
+        ],
+        "max_min_diff": 0
+      }
+    ]
+  },
+  "baseline_rule_pass": [
+    {
+      "round": 1,
+      "pass": 3,
+      "total": 10
+    },
+    {
+      "round": 2,
+      "pass": 3,
+      "total": 10
+    },
+    {
+      "round": 3,
+      "pass": 3,
+      "total": 10
+    }
+  ],
+  "generated_rule_pass": [
+    {
+      "round": 1,
+      "pass": 10,
+      "total": 10
+    },
+    {
+      "round": 2,
+      "pass": 10,
+      "total": 10
+    },
+    {
+      "round": 3,
+      "pass": 10,
+      "total": 10
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "empty",
+      "desc": "空正文",
+      "scores": {
+        "structure": 2,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 18
+      },
+      "pass": false,
+      "checks": {
+        "chars": 0,
+        "sections": 0,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "空正文"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "placeholder",
+      "desc": "内联待核实/TODO 占位块密集",
+      "scores": {
+        "structure": 1,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 4,
+        "edit_ratio": 1,
+        "total": 16
+      },
+      "pass": false,
+      "checks": {
+        "chars": 68,
+        "sections": 2,
+        "placeholder_hits": 1,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界",
+          "风格一致"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "提纲式骨架：单句成段占比过高且篇幅偏短，缺开头钩子与收束"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "ai_flavor",
+      "desc": "AI 套话与空泛词密集",
+      "scores": {
+        "structure": 4,
+        "ai_flavor": 2,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 17
+      },
+      "pass": false,
+      "checks": {
+        "chars": 60,
+        "sections": 1,
+        "placeholder_hits": 0,
+        "flavor_hits": 8,
+        "flavor_words": [
+          "在当今快节奏的时代",
+          "总而言之",
+          "综上所述",
+          "值得注意的是",
+          "不仅如此",
+          "赋能",
+          "闭环",
+          "抓手"
+        ],
+        "uncovered_points": [
+          "事实边界"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": false,
+        "skeleton_reasons": [],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "skeleton",
+      "desc": "提纲式骨架：单句成段、短句否定复读、篇幅偏短",
+      "scores": {
+        "structure": 1,
+        "ai_flavor": 4,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 16
+      },
+      "pass": false,
+      "checks": {
+        "chars": 45,
+        "sections": 3,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界",
+          "风格一致",
+          "人工确认"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "提纲式骨架：单句成段占比过高且篇幅偏短，缺开头钩子与收束",
+          "连续否定短句复读（不展开／不补逻辑／不写一类）",
+          "开头段落过短，缺场景或结论钩子"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "missing_points",
+      "desc": "要求要点全部未覆盖",
+      "scores": {
+        "structure": 2,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 18
+      },
+      "pass": false,
+      "checks": {
+        "chars": 33,
+        "sections": 1,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界",
+          "风格一致",
+          "人工确认"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": false,
+        "skeleton_reasons": [],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "shallow",
+      "desc": "要点命中但一句话带过、无例证位",
+      "scores": {
+        "structure": 3,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 5,
+        "total": 23
+      },
+      "pass": false,
+      "checks": {
+        "chars": 25,
+        "sections": 2,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [],
+        "shallow_points": [
+          "事实边界",
+          "风格一致"
+        ],
+        "h1_leak": false,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "提纲式骨架：单句成段占比过高且篇幅偏短，缺开头钩子与收束",
+          "开头段落过短，缺场景或结论钩子"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "h1_leak",
+      "desc": "一级标题泄漏进正文",
+      "scores": {
+        "structure": 1,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 17
+      },
+      "pass": false,
+      "checks": {
+        "chars": 39,
+        "sections": 1,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界"
+        ],
+        "shallow_points": [],
+        "h1_leak": true,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "一级标题（# 开头）被写进正文",
+          "提纲式骨架：单句成段占比过高且篇幅偏短，缺开头钩子与收束"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    },
+    {
+      "id": "clean_control",
+      "desc": "对照：结构完整、要点有例证位的短稿",
+      "scores": {
+        "structure": 1,
+        "ai_flavor": 5,
+        "persona": 5,
+        "fact_restraint": 5,
+        "edit_ratio": 1,
+        "total": 17
+      },
+      "pass": false,
+      "checks": {
+        "chars": 137,
+        "sections": 3,
+        "placeholder_hits": 0,
+        "flavor_hits": 0,
+        "flavor_words": [],
+        "uncovered_points": [
+          "事实边界",
+          "风格一致",
+          "人工确认"
+        ],
+        "shallow_points": [],
+        "h1_leak": false,
+        "outline_skeleton": true,
+        "skeleton_reasons": [
+          "提纲式骨架：单句成段占比过高且篇幅偏短，缺开头钩子与收束"
+        ],
+        "missing_persona_keywords": []
+      },
+      "proxy_note": "规则代理命中相应检查"
+    }
+  ],
+  "note": "rule_* 分数为规则代理复算，只作信号提示；baseline_* 为归档人工盲评冻结口径。两者不一致不代表规则代理更准，需人工盲评复核。本批未产出任何人工盲评结论。"
+}

@@ -1,0 +1,4 @@
+*** Test killed: ran too long (4m0s).
+exit status 1
+FAIL	ops/internal/app	240.006s
+FAIL

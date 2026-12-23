@@ -1,0 +1,11 @@
+provider,model,status,latency_ms,prompt_tokens,completion_tokens
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,12346,775,1412
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,12504,772,1444
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,6037,773,1097
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,8394,772,1546
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,5975,774,1072
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,6159,773,1037
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,7879,772,1558
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,8312,733,1385
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,8890,733,1569
+本地真实视觉网关(127.0.0.1:3425),auto/deepseek-v4.1-flash,ok,6447,733,1154

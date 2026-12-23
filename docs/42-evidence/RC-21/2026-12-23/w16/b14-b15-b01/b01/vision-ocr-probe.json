@@ -1,0 +1,48 @@
+{
+  "probed_at": "2026-12-23T03:07:49.520Z",
+  "gateway": "http://127.0.0.1:3425/v1",
+  "image": "test-image.png",
+  "expected": [
+    "B-01 可见文字核验",
+    "事实边界",
+    "风格一致",
+    "人工确认",
+    "2026-1223"
+  ],
+  "note": "直连本机网关 vision 可行性核验；业务隐私 OCR 入口未接通，结果不代表 B-01 UB-01-3 已验收。",
+  "results": [
+    {
+      "model": "auto/deepseek-v4.1-flash",
+      "status": 200,
+      "elapsed_ms": 1447,
+      "content": "B-01 可见文字核验\n事实边界 · 风格一致 · 人工确认\n样本编号 2026-1223",
+      "expected_hits": [
+        "B-01 可见文字核验",
+        "事实边界",
+        "风格一致",
+        "人工确认",
+        "2026-1223"
+      ],
+      "expected_missing": [],
+      "error": null
+    },
+    {
+      "model": "auto/glm-5.3-flash",
+      "status": 402,
+      "elapsed_ms": 2087,
+      "content": null,
+      "expected_hits": [],
+      "expected_missing": [],
+      "error": "{\"error\":{\"code\":null,\"message\":\"AutoClaw (Zhipu): Insufficient points (HTTP 402)\",\"param\":null,\"type\":\"api_error\"}}\n"
+    },
+    {
+      "model": "zcode/GLM-5.4",
+      "status": 429,
+      "elapsed_ms": 419,
+      "content": null,
+      "expected_hits": [],
+      "expected_missing": [],
+      "error": "{\"error\":{\"code\":null,\"message\":\"ZCode: Start Plan 余额不足，请切换模型或订阅 Coding Plan。 (HTTP 429, 1005, request id 20261223030752b99c3caf60b7f3d65181)\",\"param\":null,\"type\":\"rate_limit_error\"}}\n"
+    }
+  ]
+}

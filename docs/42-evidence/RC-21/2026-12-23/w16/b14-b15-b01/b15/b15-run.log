@@ -1,0 +1,79 @@
+{
+  "baseline_pass": [
+    {
+      "round": 1,
+      "pass": 3,
+      "total": 10
+    },
+    {
+      "round": 2,
+      "pass": 3,
+      "total": 10
+    },
+    {
+      "round": 3,
+      "pass": 3,
+      "total": 10
+    }
+  ],
+  "generated_pass": [
+    {
+      "round": 1,
+      "pass": 10,
+      "total": 10
+    },
+    {
+      "round": 2,
+      "pass": 10,
+      "total": 10
+    },
+    {
+      "round": 3,
+      "pass": 10,
+      "total": 10
+    }
+  ],
+  "max_variance": 0,
+  "edge": [
+    {
+      "id": "empty",
+      "pass": false,
+      "total": 18
+    },
+    {
+      "id": "placeholder",
+      "pass": false,
+      "total": 16
+    },
+    {
+      "id": "ai_flavor",
+      "pass": false,
+      "total": 17
+    },
+    {
+      "id": "skeleton",
+      "pass": false,
+      "total": 16
+    },
+    {
+      "id": "missing_points",
+      "pass": false,
+      "total": 18
+    },
+    {
+      "id": "shallow",
+      "pass": false,
+      "total": 23
+    },
+    {
+      "id": "h1_leak",
+      "pass": false,
+      "total": 17
+    },
+    {
+      "id": "clean_control",
+      "pass": false,
+      "total": 17
+    }
+  ]
+}

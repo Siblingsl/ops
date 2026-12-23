@@ -126,6 +126,13 @@ type conversionFidelity struct {
 
 var conversionNumberRe = regexp.MustCompile(`\d+(?:\.\d+)?%?`)
 
+// conversionPlaceholderRe 覆盖 prompt 明确禁止写进正文的未完成占位；
+// 待核实信息应进入 retained_facts / Unverified，而不是内联成正文占位块。
+var conversionPlaceholderRe = regexp.MustCompile(`【待补充|【待核实|TODO|TBD`)
+
+// conversionPlaceholderLabel 标出某段正文内联了占位标注，需人工补齐后再采用。
+const conversionPlaceholderLabel = "内联未完成占位标注，需人工补齐"
+
 // assessConversionFidelity 校验目标产物：缺必填段、出现源文未出现的数字/案例即标 needs_review，
 // 不静默通过；待核实条目写入 Unverified，由前端在输出中列「待核实」。
 func assessConversionFidelity(sourceText string, targetSections []conversionOutputSection) conversionFidelity {
@@ -148,6 +155,9 @@ func assessConversionFidelity(sourceText string, targetSections []conversionOutp
 		if strings.TrimSpace(sec.Heading) == "" && strings.TrimSpace(sec.ContentMD) == "" {
 			missing = append(missing, "第 "+strconv.Itoa(i+1)+" 段为空")
 			continue
+		}
+		if conversionPlaceholderRe.MatchString(sec.ContentMD) {
+			unverified = append(unverified, "第 "+strconv.Itoa(i+1)+" 段："+conversionPlaceholderLabel)
 		}
 		for _, n := range conversionNumberRe.FindAllString(sec.ContentMD, -1) {
 			if sourceNumbers[n] {

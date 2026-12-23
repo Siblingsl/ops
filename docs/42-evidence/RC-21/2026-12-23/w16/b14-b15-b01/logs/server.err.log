@@ -1,0 +1,74 @@
+2026/12/23 10:49:00 INFO 数据库连接池已配置 max_conns=20 max_conn_idle_time=5m0s max_conn_lifetime=1h0m0s statement_timeout=30s idle_in_transaction_session_timeout=60s timezone=Asia/Shanghai
+2026/12/23 10:49:01 WARN 开发模式：微信接口和模型都使用本地模拟服务器 mock=http://127.0.0.1:8091 drafts=http://127.0.0.1:8091/mock/drafts
+2026/12/23 10:49:01 INFO 服务已启动 listen=:18068 version=0.1.0-mvp dev=true
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000001 method=POST route=/api/v1/auth/login status=200 duration_ms=49.7825 workspace_id=""
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000002 method=GET route=/api/v1/auth/me status=200 duration_ms=4.9159 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000003 method=GET route=/api/v1/accounts status=200 duration_ms=3.4818 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000004 method=POST route=/api/v1/accounts status=200 duration_ms=50.0409 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000005 method=GET route=/api/v1/accounts status=200 duration_ms=1.686 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000006 method=POST route=/api/v1/accounts status=200 duration_ms=3.2491 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000007 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=56.3369 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000008 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=11.8776 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000009 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.6651 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000010 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=14.1368 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000011 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.1269 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000012 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=27.7019 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000013 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=7.0425 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000014 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=8.1378 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000015 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.1038 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000016 method=POST route=/api/v1/accounts/{accountId}/works status=200 duration_ms=4.7054 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:21 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000017 method=PATCH route=/api/v1/works/{id} status=200 duration_ms=5.1935 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000018 method=GET route=/api/v1/works/{id} status=200 duration_ms=1.0487 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000019 method=PUT route=/api/v1/works/{id}/outline status=200 duration_ms=5.933 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000020 method=GET route=/api/v1/works/{id} status=200 duration_ms=1.6674 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000021 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=6.5573 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000022 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=4.6785 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000023 method=PATCH route=/api/v1/sections/{id} status=200 duration_ms=5.499 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000024 method=GET route=/api/v1/works/{id} status=200 duration_ms=2.1792 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000025 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=9.8817 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:22 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=126.637 prefetch_ms=78.8172 cache_hit=false cache_hits=0 cache_misses=1 cache_size=1 bare=false
+2026/12/23 10:50:34 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000026 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=12557.6731 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:34 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000027 method=GET route=/api/v1/works/{id} status=200 duration_ms=30.2407 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:34 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000028 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=12.3832 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:34 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=12.6498 prefetch_ms=5.4345 cache_hit=false cache_hits=0 cache_misses=2 cache_size=1 bare=false
+2026/12/23 10:50:47 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000029 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=12553.1245 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:47 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000030 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.2653 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:47 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000031 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=4.0624 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:47 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=21.4325 prefetch_ms=7.718 cache_hit=false cache_hits=0 cache_misses=3 cache_size=1 bare=false
+2026/12/23 10:50:53 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000032 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=6092.0239 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:53 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000033 method=GET route=/api/v1/works/{id} status=200 duration_ms=2.7248 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:53 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000034 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=2.2454 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:50:53 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=2.2382 prefetch_ms=0.5349 cache_hit=false cache_hits=0 cache_misses=4 cache_size=1 bare=false
+2026/12/23 10:51:01 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000035 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=8414.5483 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:01 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000036 method=GET route=/api/v1/works/{id} status=200 duration_ms=1.711 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:01 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000037 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=2.3359 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:01 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=1.5979 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=5 cache_size=1 bare=false
+2026/12/23 10:51:07 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000038 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=5995.4872 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:07 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000039 method=GET route=/api/v1/works/{id} status=200 duration_ms=4.4365 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:07 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000040 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=3.6089 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:08 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=2.5016 prefetch_ms=0.5163 cache_hit=false cache_hits=0 cache_misses=6 cache_size=1 bare=false
+2026/12/23 10:51:14 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000041 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=6178.2166 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:14 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000042 method=GET route=/api/v1/works/{id} status=200 duration_ms=2.1418 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:14 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000043 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=2.2706 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:14 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=e53e22c0-da25-4eb8-8614-367ee5c3b67c duration_ms=1.3648 prefetch_ms=0 cache_hit=false cache_hits=0 cache_misses=7 cache_size=1 bare=false
+2026/12/23 10:51:22 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000044 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=7898.4197 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000045 method=GET route=/api/v1/works/{id} status=200 duration_ms=5.268 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000046 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=1.1947 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000047 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=2.3793 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:22 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000048 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=2.6885 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:22 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=30018856-0e8c-4461-814c-b782d9964c2e duration_ms=1.6324 prefetch_ms=0.576 cache_hit=false cache_hits=0 cache_misses=8 cache_size=1 bare=false
+2026/12/23 10:51:30 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000049 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=8331.4582 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:30 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000050 method=GET route=/api/v1/works/{id} status=200 duration_ms=1.8702 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:30 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000051 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=1.567 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:30 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=30018856-0e8c-4461-814c-b782d9964c2e duration_ms=2.4598 prefetch_ms=0.5338 cache_hit=false cache_hits=0 cache_misses=9 cache_size=1 bare=false
+2026/12/23 10:51:39 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000052 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=8909.4779 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:39 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000053 method=GET route=/api/v1/works/{id} status=200 duration_ms=3.1058 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:39 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000054 method=POST route=/api/v1/works/{id}/conversions/preview status=200 duration_ms=2.8822 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:39 INFO context pack assemble task_type=content_conversion workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b account_id=30018856-0e8c-4461-814c-b782d9964c2e duration_ms=2.4099 prefetch_ms=0.5885 cache_hit=false cache_hits=0 cache_misses=10 cache_size=1 bare=false
+2026/12/23 10:51:45 WARN HTTP 请求 request_id=ASUS/sT1SMesNRQ-000055 method=POST route=/api/v1/works/{id}/conversions status=200 duration_ms=6466.3428 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:45 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000056 method=GET route=/api/v1/works/{id} status=200 duration_ms=1.9471 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:45 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000057 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=1.0715 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:45 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000058 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=0 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:46 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000059 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=1.0279 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:46 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000060 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=1.1121 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b
+2026/12/23 10:51:46 INFO HTTP 请求 request_id=ASUS/sT1SMesNRQ-000061 method=POST route=/api/v1/works/{id}/conversions/preview status=422 duration_ms=1.0472 workspace_id=67ccbd15-4a56-46b3-9785-464d5ccc967b

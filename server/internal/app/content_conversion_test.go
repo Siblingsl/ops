@@ -144,6 +144,14 @@ func TestContentConversionFidelityChecks(t *testing.T) {
 	if !fake.NeedsReview || len(fake.Unverified) == 0 {
 		t.Fatalf("无来源数字必须进入待核实: %+v", fake)
 	}
+
+	// 内联占位标注：正文写出【待核实】/TODO/TBD 必须标 needs_review，不静默通过。
+	placeholder := assessConversionFidelity(src, []conversionOutputSection{
+		{Heading: "结论", ContentMD: "材料不全，【待核实：具体案例来源未提供】。"},
+	})
+	if !placeholder.NeedsReview || len(placeholder.Unverified) == 0 {
+		t.Fatalf("内联占位标注必须进入待核实: %+v", placeholder)
+	}
 }
 
 func TestContentConversionDecodeBodyRejectsArray(t *testing.T) {
