@@ -241,10 +241,10 @@ function CapabilityBlock({ platform, capabilities }: { platform: string; capabil
               <div key={item.channel} data-testid="publish-capability-xhs-downgrade" className="rounded border border-gamboge-100 bg-gamboge-50/50 px-1.5 py-1">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="text-[10.5px] font-medium text-gamboge-800">桌面自动填写</span>
-                  <span className="ml-auto rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] text-gamboge-800">未复验 · 入口已隐藏</span>
+                  <span className="ml-auto rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] text-gamboge-800">未校准 · 入口已隐藏</span>
                 </div>
                 <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-gamboge-700">
-                  小红书自动填草稿尚未通过真实账号复验：当前仅人工接管（复制标题/正文、打开有序图片文件夹）；RulePack 与执行器保留，复验通过后再开放自动回填。
+                  小红书自动填草稿尚未完成真实草稿保存回读校准（或适配器版本已变化）：当前仅人工接管（复制标题/正文、打开有序图片文件夹）；RulePack 与执行器保留，真实草稿保存成功并回读通过后将自动校准并恢复自动回填。
                 </div>
               </div>
             )

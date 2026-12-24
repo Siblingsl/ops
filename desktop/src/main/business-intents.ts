@@ -211,13 +211,15 @@ async function runBusinessPlatformMetricsRefreshIntent(
   const d = requireDeps();
   const responder = businessIntentResponder(window, intent.requestId);
   if (!responder.canRespond()) return;
-  const sendResult = (status: PlatformIntentResult['status'], message?: string, operationId?: string) => {
+  const sendResult = (status: PlatformIntentResult['status'], message?: string, operationId?: string, errorCode?: string, nextAllowedAt?: string) => {
     responder.send<PlatformIntentResult>(PLATFORM_INTENT_RESULT_CHANNEL, {
       kind: intent.type,
       accountId: intent.accountId,
       status,
       ...(operationId ? { operationId } : {}),
-      ...(message ? { message: message.slice(0, 200) } : {})
+      ...(message ? { message: message.slice(0, 200) } : {}),
+      ...(errorCode ? { errorCode } : {}),
+      ...(nextAllowedAt ? { nextAllowedAt } : {})
     });
   };
 
@@ -237,7 +239,7 @@ async function runBusinessPlatformMetricsRefreshIntent(
     }
   });
   if (!response.ok) {
-    sendResult('failed', response.error.message);
+    sendResult('failed', response.error.message, undefined, response.error.code, response.error.nextAllowedAt);
     return;
   }
 

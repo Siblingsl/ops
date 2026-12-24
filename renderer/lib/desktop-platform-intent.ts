@@ -7,6 +7,18 @@ export type DesktopPlatformIntentRequest =
 
 const RESULT_TIMEOUT_MS = 35_000
 
+export class DesktopPlatformIntentError extends Error {
+  readonly code?: string
+  readonly nextAllowedAt?: string
+
+  constructor(message: string, code?: string, nextAllowedAt?: string) {
+    super(message)
+    this.name = 'DesktopPlatformIntentError'
+    this.code = code
+    this.nextAllowedAt = nextAllowedAt
+  }
+}
+
 function intentUrl(request: DesktopPlatformIntentRequest, requestId: string): string {
   const accountId = encodeURIComponent(request.accountId)
   if (request.type === 'platform-account-sync') {
@@ -51,7 +63,7 @@ export function requestDesktopPlatformIntent(request: DesktopPlatformIntentReque
       if (result.kind !== request.type || result.accountId !== request.accountId || result.requestId !== requestId) return
       if (request.type === 'platform-sync-resume' && result.operationId !== request.operationId) return
       if (result.status === 'failed') {
-        finish(undefined, new Error(failedMessage(result.kind, result.message)))
+        finish(undefined, new DesktopPlatformIntentError(failedMessage(result.kind, result.message), result.errorCode, result.nextAllowedAt))
         return
       }
       finish(result)

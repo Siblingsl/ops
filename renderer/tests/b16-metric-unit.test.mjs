@@ -33,16 +33,20 @@ test('手工补录表单：count 口径可选、缺省 unknown、提交 read_uni
 });
 
 test('截图校对表：量级选项覆盖个/万/千/%/未知，count/wan/qian 归一为 count，比率/未知拒绝写入', async () => {
+  const unitSrc = await readSource('lib/metric-unit.ts');
   const src = await readSource('pages/review-screenshots.tsx');
   for (const label of ['个', '万', '千', '%', '未知']) {
-    assert.ok(src.includes(label), `缺少量级选项 ${label}`);
+    assert.ok(unitSrc.includes(label), `缺少量级选项 ${label}`);
   }
-  // 比率类与未选单位必须拒绝写入计数字段。
-  assert.ok(src.includes("unit === 'percent'"));
-  assert.ok(src.includes("unit === 'unknown'"));
+  // 比率类与未选单位必须拒绝写入计数字段（含原始文本带 % 但误选计数单位的情况）。
+  assert.ok(unitSrc.includes("unit === 'percent'"));
+  assert.ok(unitSrc.includes("unit === 'unknown'"));
+  assert.ok(unitSrc.includes("t.includes('%')"));
   // magnitudeToDBUnit：count/wan/qian → count；percent/unknown → null。
-  assert.match(src, /export function magnitudeToDBUnit\(unit: MagnitudeUnit\): string \| null/);
-  assert.match(src, /if \(unit === 'count' \|\| unit === 'wan' \|\| unit === 'qian'\) return 'count'/);
+  assert.match(unitSrc, /export function magnitudeToDBUnit\(unit: MagnitudeUnit\): string \| null/);
+  assert.match(unitSrc, /if \(unit === 'count' \|\| unit === 'wan' \|\| unit === 'qian'\) return 'count'/);
+  // 页面复用纯逻辑模块并保留既有 UI 绑定。
+  assert.ok(src.includes("from '@/lib/metric-unit'"));
   // 确认入库时按 reads/shares 字段映射 read_unit/share_unit。
   assert.ok(src.includes("if (f.key === 'reads') readUnit = dbUnit"));
   assert.ok(src.includes("if (f.key === 'shares') shareUnit = dbUnit"));
@@ -53,12 +57,45 @@ test('截图校对表：量级选项覆盖个/万/千/%/未知，count/wan/qian 
   assert.ok(!/confirmAll|importAll|batchImport/.test(src));
 });
 
-test('归一化倍数冻结：1.2 万 → 12000、3 千 → 3000，量级下拉随字段渲染', async () => {
-  const src = await readSource('pages/review-screenshots.tsx');
-  assert.match(src, /MAGNITUDE_MULTIPLIER/);
-  assert.match(src, /wan: 10000/);
-  assert.match(src, /qian: 1000/);
-  assert.match(src, /MAGNITUDE_OPTIONS\.map\(/);
+test('归一化倍数冻结与本地换算边界：1.2 万 → 12000、3 千 → 3000、10万+ → 100000，非法输入给错误', async () => {
+  const unitSrc = await readSource('lib/metric-unit.ts');
+  assert.match(unitSrc, /MAGNITUDE_MULTIPLIER/);
+  assert.match(unitSrc, /wan: 10000/);
+  assert.match(unitSrc, /qian: 1000/);
+  const { parseMagnitudeToken, normalizeCountValue, previewCountValue, magnitudeToDBUnit } = await import('../lib/metric-unit.ts');
+  const ok = (raw, unit, value) => {
+    const result = normalizeCountValue(raw, unit);
+    assert.equal(result.error, undefined, `${raw}/${unit} 不应报错`);
+    assert.equal(result.value, value, `${raw}/${unit} 归一化`);
+  };
+  ok('1.2 万', 'wan', 12000);
+  ok('3千', 'qian', 3000);
+  ok('10万+', 'wan', 100000);
+  ok('1,234', 'count', 1234);
+  ok(' .5 ', 'qian', 500);
+  ok('0', 'count', 0);
+  assert.equal(parseMagnitudeToken('1.2 万'), 'wan');
+  assert.equal(parseMagnitudeToken('10万+'), 'wan');
+  assert.equal(parseMagnitudeToken('3千'), 'qian');
+  assert.equal(parseMagnitudeToken('4.5%'), 'percent');
+  assert.equal(parseMagnitudeToken(''), 'unknown');
+  assert.equal(normalizeCountValue('', 'count').value, null);
+  assert.equal(normalizeCountValue('', 'count').error, undefined);
+  const percent = normalizeCountValue('4.5%', 'count');
+  assert.equal(percent.ratio, true);
+  assert.match(percent.error ?? '', /比率单位/);
+  assert.match(normalizeCountValue('12', 'unknown').error ?? '', /选择单位/);
+  for (const raw of ['万', '+', '-1', 'abc', '1.2.3']) {
+    const result = normalizeCountValue(raw, 'wan');
+    assert.equal(result.value, null, `${raw} 不应换算成数值`);
+    assert.ok(result.error, `${raw} 应返回错误`);
+  }
+  assert.match(normalizeCountValue('1000000000000', 'wan').error ?? '', /安全整数/);
+  assert.equal(previewCountValue(10000, 'wan'), '1万');
+  assert.equal(previewCountValue(12000, 'wan'), '12000');
+  assert.equal(previewCountValue(null, 'wan'), '');
+  assert.equal(magnitudeToDBUnit('wan'), 'count');
+  assert.equal(magnitudeToDBUnit('percent'), null);
 });
 
 test('手工补录数值与单位下拉不共用一个 label：数值输入可访问名精确为字段名，单位保留独立名称', async () => {

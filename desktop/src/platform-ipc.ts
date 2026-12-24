@@ -36,6 +36,8 @@ export interface PlatformIPCEnvelope {
 export interface PlatformIPCError {
   code: string;
   message: string;
+  // 仅 platform_target_cooldown 允许透传服务端 next_allowed_at 的规范化 UTC ISO 时间。
+  nextAllowedAt?: string;
 }
 
 export class PlatformIPCErrorException extends Error {
@@ -106,16 +108,31 @@ export async function withTimeout<T>(promise: Promise<T>, ms: number = PLATFORM_
   }
 }
 
+function validNextAllowedAt(value: unknown): string | undefined {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 40) return undefined;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : undefined;
+}
+
 // toIPCError 把内部异常压成稳定错误码 + 安全文案。
 // 任何带路径、堆栈、上游响应的信息都不外泄：未知错误统一成 ipc_failed。
 export function toIPCError(error: unknown): PlatformIPCError {
   if (error instanceof PlatformIPCErrorException) {
     return { code: error.code, message: error.message };
   }
-  if (error && typeof error === 'object' && 'code' in error && typeof (error as { code: unknown }).code === 'string') {
-    const code = (error as { code: string }).code;
-    if (/^(platform_|ipc_)[a-z_]+$/.test(code)) {
-      return { code, message: '本机操作失败，请稍后重试' };
+  if (error && typeof error === 'object') {
+    const candidate = error as { code?: unknown; message?: unknown; userSafe?: unknown; nextAllowedAt?: unknown };
+    if (candidate.userSafe === true && candidate.code === 'platform_target_cooldown'
+      && typeof candidate.message === 'string' && candidate.message.trim()) {
+      const nextAllowedAt = validNextAllowedAt(candidate.nextAllowedAt);
+      return {
+        code: 'platform_target_cooldown',
+        message: candidate.message.trim().slice(0, 200),
+        ...(nextAllowedAt ? { nextAllowedAt } : {})
+      };
+    }
+    if (typeof candidate.code === 'string' && /^(platform_|ipc_)[a-z_]+$/.test(candidate.code)) {
+      return { code: candidate.code, message: '本机操作失败，请稍后重试' };
     }
   }
   return { code: 'ipc_failed', message: '本机操作失败，请稍后重试' };

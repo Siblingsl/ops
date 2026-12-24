@@ -13,18 +13,18 @@ async function readSource(relative) {
 
 // B-16：单位枚举与归一化常量（截图识别 + 手工补录共用）。
 test('量级单位选项覆盖 个/万/千/%/未知，倍数与归一化口径冻结', async () => {
-  const src = await readSource('pages/review-screenshots.tsx');
+  const unitSrc = await readSource('lib/metric-unit.ts');
   for (const label of ['个', '万', '千', '%', '未知']) {
-    assert.ok(src.includes(label), `缺少单位选项 ${label}`);
+    assert.ok(unitSrc.includes(label), `缺少单位选项 ${label}`);
   }
-  assert.match(src, /MAGNITUDE_OPTIONS/);
-  assert.match(src, /wan: 10000/);
-  assert.match(src, /qian: 1000/);
+  assert.match(unitSrc, /MAGNITUDE_OPTIONS/);
+  assert.match(unitSrc, /wan: 10000/);
+  assert.match(unitSrc, /qian: 1000/);
   // 比率类与未选单位必须拒绝写入计数字段。
-  assert.ok(src.includes("unit === 'percent'"));
-  assert.ok(src.includes("unit === 'unknown'"));
+  assert.ok(unitSrc.includes("unit === 'percent'"));
+  assert.ok(unitSrc.includes("unit === 'unknown'"));
   // 1.2 万 → 12000、3 千 → 3000 的倍数口径。
-  assert.match(src, /MAGNITUDE_MULTIPLIER/);
+  assert.match(unitSrc, /MAGNITUDE_MULTIPLIER/);
 });
 
 test('截图校对表：OCR 量级预填、逐字段单位选择、归一化预览、确认带口径', async () => {

@@ -13,6 +13,7 @@ const {
   validatePayloadShape,
   withTimeout
 } = require('../.build/platform-ipc.js');
+const { desktopApiErrorFromPayload } = require('../.build/api-error.js');
 
 const accountId = '33333333-3333-4333-8333-333333333333';
 
@@ -123,4 +124,33 @@ test('错误结构只含稳定错误码与安全文案，不泄露路径或堆�
 
   const arbitraryCode = toIPCError(Object.assign(new Error('x'), { code: 'EACCES' }));
   assert.equal(arbitraryCode.code, 'ipc_failed');
+});
+
+test('W26：平台目标冷却只透传稳定错误码、安全文案与 next_allowed_at', () => {
+  const payload = {
+    error: {
+      code: 'platform_target_cooldown',
+      message: '同一作品的手动指标刷新至少间隔 15 分钟',
+      detail: { next_allowed_at: '2026-12-24T05:35:00+08:00', secret: 'raw-body' }
+    }
+  };
+  const parsed = desktopApiErrorFromPayload(payload, 429);
+  assert.equal(parsed.code, 'platform_target_cooldown');
+  assert.equal(parsed.status, 429);
+  assert.equal(parsed.message, '同一作品的手动指标刷新至少间隔 15 分钟');
+  assert.equal(parsed.nextAllowedAt, '2026-12-23T21:35:00.000Z');
+  assert.deepEqual(toIPCError(parsed), {
+    code: 'platform_target_cooldown',
+    message: '同一作品的手动指标刷新至少间隔 15 分钟',
+    nextAllowedAt: '2026-12-23T21:35:00.000Z'
+  });
+  // 非法 next_allowed_at 不进入 IPC；普通错误与其它平台错误仍保持通用安全文案。
+  const invalid = desktopApiErrorFromPayload({
+    error: { code: 'platform_target_cooldown', message: '同一作品的手动指标刷新至少间隔 15 分钟', detail: { next_allowed_at: 'bad' } }
+  }, 429);
+  assert.equal(invalid.nextAllowedAt, undefined);
+  assert.deepEqual(toIPCError(invalid), { code: 'platform_target_cooldown', message: '同一作品的手动指标刷新至少间隔 15 分钟' });
+  const other = desktopApiErrorFromPayload({ error: { code: 'platform_login_required', message: 'secret upstream detail', detail: { next_allowed_at: '2026-12-24T05:35:00Z' } } }, 401);
+  assert.equal(other.nextAllowedAt, undefined);
+  assert.deepEqual(toIPCError(other), { code: 'platform_login_required', message: '本机操作失败，请稍后重试' });
 });

@@ -8,6 +8,7 @@ import { Button, Empty, Input, PageLoading, platformFormatLabel, platformLabelOf
 import { errorMessage, get, post, put } from '@/lib/api'
 import { relTime } from '@/lib/format'
 import { contentStateLabel, fieldNameLabel, fieldStateLabel, platformErrorCopy } from '@/lib/platform-errors'
+import { cooldownDeadline, formatPlatformCooldown, isPlatformTargetCooldown, platformCooldownMessage } from '@/lib/platform-cooldown'
 import { requestDesktopPlatformIntent } from '@/lib/desktop-platform-intent'
 import { hasDesktopBridgeMethod } from '@/lib/platform-bridge'
 import { useMe } from '@/lib/session'
@@ -151,7 +152,7 @@ function PlatformMirrorLinkDialog({ account, mirror, onClose, onLinked }: {
   )
 }
 
-function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDraft, metricRefreshReason, onRefreshMetrics }: {
+function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDraft, metricRefreshReason, metricCooldownUntil, onRefreshMetrics }: {
   account: Account
   mirrorID: string
   canWrite: boolean
@@ -159,9 +160,18 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
   onLink: (mirror: PlatformWorkMirror) => void
   onCreateDraft: (mirror: PlatformWorkMirror) => void
   metricRefreshReason: string | null
+  metricCooldownUntil: number
   onRefreshMetrics: (mirrorID: string) => Promise<string>
 }) {
   const [metricOperationID, setMetricOperationID] = useState('')
+  const [now, setNow] = useState(() => Date.now())
+  const cooldownActive = metricCooldownUntil > now
+  useEffect(() => {
+    setNow(Date.now())
+    if (!metricCooldownUntil || metricCooldownUntil <= Date.now()) return
+    const timer = window.setInterval(() => setNow(Date.now()), 15_000)
+    return () => window.clearInterval(timer)
+  }, [metricCooldownUntil])
   const query = useQuery({
     queryKey: ['platform-work-mirror', account.id, mirrorID],
     queryFn: async () => (await get<{ work: PlatformWorkMirror }>(`/accounts/${account.id}/platform-works/${mirrorID}`)).work,
@@ -265,10 +275,14 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
             {metricOperation.data?.operation.status === 'running' ? '正在刷新这篇作品的指标…' : '已排入这篇作品的指标刷新；进度可在账号设置查看。'}
           </span>}
           <div className="text-right">
-            <Button variant="ghost" disabled={!!metricRefreshReason || !!metricOperationID || !mirror} onClick={() => {
+            <Button variant="ghost" data-cooldown={cooldownActive ? 'true' : 'false'} title={cooldownActive ? '同一作品 15 分钟冷却中' : undefined}
+              disabled={!!metricRefreshReason || !!metricOperationID || !mirror || cooldownActive} onClick={() => {
               if (!mirror) return
               void onRefreshMetrics(mirror.id).then(setMetricOperationID).catch((error) => toast.error(errorMessage(error)))
             }}>刷新此篇指标</Button>
+            {cooldownActive && <p data-testid="mirror-metrics-cooldown" role="status" className="mt-1 max-w-xs text-xs text-gamboge-700">
+              {formatPlatformCooldown(metricCooldownUntil, now)}
+            </p>}
             {metricRefreshReason && <p className="mt-1 max-w-xs text-xs text-mist-500">{metricRefreshReason}</p>}
           </div>
           {canWrite && !mirror.bindings.length && !mirror.is_bound && <Button variant="secondary" onClick={() => onLink(mirror)}>关联现有作品</Button>}
@@ -288,6 +302,7 @@ function MirrorDetail({ account, mirrorID, canWrite, onClose, onLink, onCreateDr
 export function PlatformWorksView({ account, canWrite }: { account: Account; canWrite: boolean }) {
   const [search, setSearch] = useState('')
   const [selectedID, setSelectedID] = useState('')
+  const [metricCooldowns, setMetricCooldowns] = useState<Record<string, number>>({})
   const [linkingMirror, setLinkingMirror] = useState<PlatformWorkMirror | null>(null)
   const client = useQueryClient()
   const completedSyncRefresh = useRef(new Set<string>())
@@ -347,19 +362,33 @@ export function PlatformWorksView({ account, canWrite }: { account: Account; can
                           : connection.sync_capabilities?.metrics !== 'supported' ? '平台作品指标读取能力尚未核验。'
                             : null
 
+  useEffect(() => {
+    setSelectedID('')
+    setMetricCooldowns({})
+  }, [account.id])
+
   const refreshSingleWorkMetrics = async (mirrorID: string): Promise<string> => {
     if (metricRefreshReason || !connection) throw new Error(metricRefreshReason || '平台连接不可用。')
-    const result = await requestDesktopPlatformIntent({
-      type: 'platform-metrics-refresh',
-      accountId: account.id,
-      connectionRevision: connection.authorization_revision,
-      platformWorkId: mirrorID,
-    })
-    if (result.status === 'no_targets') throw new Error('当前没有可刷新指标的作品。')
-    if (!result.operationId) throw new Error('服务端没有返回指标刷新操作编号。')
-    if (result.status === 'existing') toast.info('已有同目标的指标刷新操作，正在刷新进度。')
-    else toast.success('已建立这篇作品的指标刷新操作')
-    return result.operationId
+    try {
+      const result = await requestDesktopPlatformIntent({
+        type: 'platform-metrics-refresh',
+        accountId: account.id,
+        connectionRevision: connection.authorization_revision,
+        platformWorkId: mirrorID,
+      })
+      if (result.status === 'no_targets') throw new Error('当前没有可刷新指标的作品。')
+      if (!result.operationId) throw new Error('服务端没有返回指标刷新操作编号。')
+      if (result.status === 'existing') toast.info('已有同目标的指标刷新操作，正在刷新进度。')
+      else toast.success('已建立这篇作品的指标刷新操作')
+      return result.operationId
+    } catch (error) {
+      if (isPlatformTargetCooldown(error)) {
+        const deadline = cooldownDeadline(error) ?? Date.now() + 15 * 60_000
+        setMetricCooldowns((previous) => ({ ...previous, [mirrorID]: deadline }))
+        throw new Error(platformCooldownMessage(error))
+      }
+      throw error
+    }
   }
   const works = useInfiniteQuery({
     queryKey: ['platform-work-mirrors', account.id, search],
@@ -438,7 +467,7 @@ export function PlatformWorksView({ account, canWrite }: { account: Account; can
         </button>)}</div>}
     {works.hasNextPage && <div className="desktop-works-platform-foot flex justify-center"><Button variant="secondary" loading={works.isFetchingNextPage} onClick={() => void works.fetchNextPage()}>加载更多平台作品</Button></div>}
     {selectedID && <MirrorDetail key={selectedID} account={account} mirrorID={selectedID} canWrite={canWrite} onClose={() => setSelectedID('')}
-      metricRefreshReason={metricRefreshReason} onRefreshMetrics={refreshSingleWorkMetrics}
+      metricRefreshReason={metricRefreshReason} metricCooldownUntil={metricCooldowns[selectedID] ?? 0} onRefreshMetrics={refreshSingleWorkMetrics}
       onLink={(mirror) => setLinkingMirror(mirror)} onCreateDraft={(mirror) => void createDraft(mirror)} />}
     {linkingMirror && <PlatformMirrorLinkDialog account={account} mirror={linkingMirror} onClose={() => setLinkingMirror(null)}
       onLinked={() => { setLinkingMirror(null); setSelectedID('') }} />}

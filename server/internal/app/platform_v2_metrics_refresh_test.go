@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"strings"
 	"testing"
 	"time"
 
@@ -233,7 +234,9 @@ func TestPlatformMetricsRefreshExplicitRejectsWithinCooldown(t *testing.T) {
 	}
 	var body struct {
 		Error struct {
-			Detail struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+			Detail  struct {
 				NextAllowedAt string `json:"next_allowed_at"`
 			} `json:"detail"`
 		} `json:"error"`
@@ -241,7 +244,16 @@ func TestPlatformMetricsRefreshExplicitRejectsWithinCooldown(t *testing.T) {
 	if err := json.Unmarshal(response, &body); err != nil {
 		t.Fatal(err)
 	}
+	if body.Error.Code != "platform_target_cooldown" {
+		t.Fatalf("cooldown rejection code=%q body=%s", body.Error.Code, response)
+	}
+	if !strings.Contains(body.Error.Message, "15 分钟") {
+		t.Fatalf("cooldown message must explain the 15-minute cooldown: %q", body.Error.Message)
+	}
 	if body.Error.Detail.NextAllowedAt == "" {
 		t.Fatalf("cooldown rejection must carry next_allowed_at: %s", response)
+	}
+	if _, err := time.Parse(time.RFC3339Nano, body.Error.Detail.NextAllowedAt); err != nil {
+		t.Fatalf("next_allowed_at must be RFC3339: %q (%v)", body.Error.Detail.NextAllowedAt, err)
 	}
 }

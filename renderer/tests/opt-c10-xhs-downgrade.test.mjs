@@ -22,10 +22,13 @@ test('发布区：未复验的 xhs 桌面自动填写通道被降级隐藏，人
   assert.match(source, /function xhsDesktopUnverified\(platform: string, channel: string, calibrated: boolean\)/)
   assert.match(source, /platform === 'xhs' && channel === 'desktop' && !calibrated/)
 
-  // 降级提示行：明确人工接管范围、RulePack/执行器保留、复验后再开放。
+  // 降级提示行：明确未校准范围、自动校准恢复 A 口径、人工接管范围与 RulePack/执行器保留。
   assert.match(source, /data-testid="publish-capability-xhs-downgrade"/)
-  assert.match(source, /尚未通过真实账号复验/)
+  assert.match(source, /未校准 · 入口已隐藏/)
+  assert.match(source, /尚未完成真实草稿保存回读校准/)
+  assert.match(source, /真实草稿保存成功并回读通过后将自动校准并恢复自动回填/)
   assert.match(source, /RulePack 与执行器保留/)
+  assert.doesNotMatch(source, /复验通过后再开放自动回填/)
 
   // 汇总通道文案排除未复验的 xhs 桌面通道，避免头部仍把“桌面自动填写”列为可用入口。
   assert.match(source, /const summaryChannels = channels\.filter\(\(item\) => !xhsDesktopUnverified\(platform\.id, item\.channel, item\.calibrated\)\)/)
@@ -69,7 +72,8 @@ test('人工接管包：复制标题/正文/话题与打开图片文件夹能力
     assert.ok(source.includes(testid), `人工接管包缺少控件：${testid}`)
   }
 
-  assert.match(source, /尚未通过真实账号复验/)
+  assert.match(source, /尚未完成真实草稿保存回读/)
+  assert.match(source, /真实草稿保存成功并回读通过后将自动校准并恢复自动回填/)
   assert.match(source, /RulePack 与执行器保留/)
   // 不代发红线文案保留。
   assert.match(source, /不会代发/)

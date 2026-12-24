@@ -11,56 +11,17 @@ import { useAIStatus } from '@/lib/v3'
 
 export type MetricKey = 'impressions' | 'reads' | 'likes' | 'wows' | 'favorites' | 'comments' | 'shares' | 'follows_gained'
 
-// 数量量级单位（B-16）：个/万/千 为计数类，% 为比率类（计数字段不接受），unknown 需用户选择。
-export type MagnitudeUnit = 'count' | 'wan' | 'qian' | 'percent' | 'unknown'
+import {
+  MAGNITUDE_OPTIONS,
+  magnitudeToDBUnit,
+  normalizeCountValue,
+  parseMagnitudeToken,
+  previewCountValue,
+  type MagnitudeUnit,
+} from '@/lib/metric-unit'
 
-export const MAGNITUDE_OPTIONS: { value: MagnitudeUnit; label: string }[] = [
-  { value: 'count', label: '个' },
-  { value: 'wan', label: '万' },
-  { value: 'qian', label: '千' },
-  { value: 'percent', label: '%' },
-  { value: 'unknown', label: '未知' },
-]
-
-const MAGNITUDE_MULTIPLIER: Record<'count' | 'wan' | 'qian', number> = { count: 1, wan: 10000, qian: 1000 }
-
-// 从原始单元格文本识别量级 token（"1.2万" → wan、"3千" → qian、"4.5%" → percent）。
-export function parseMagnitudeToken(raw: string): MagnitudeUnit {
-  const t = String(raw ?? '').trim().replace(/[，,]/g, '')
-  if (!t) return 'unknown'
-  if (t.endsWith('%')) return 'percent'
-  if (t.endsWith('万') || /[wW]$/.test(t)) return 'wan'
-  if (t.endsWith('千')) return 'qian'
-  return 'count'
-}
-
-// 按声明量级把单元格归一化为整数计数值；比率类/未选单位/非法数字返回 error。
-export function normalizeCountValue(raw: string, unit: MagnitudeUnit): { value: number | null; ratio: boolean; error?: string } {
-  const t = String(raw ?? '').trim().replace(/[，,]/g, '').replace(/\+$/, '')
-  if (!t) return { value: null, ratio: false }
-  if (unit === 'percent') return { value: null, ratio: true, error: '比率单位（%）不适用于计数字段，请核对后再保存' }
-  if (unit === 'unknown') return { value: null, ratio: false, error: '请为有数值的字段选择单位' }
-  const num = Number(t.replace(/[万千%wW]/g, ''))
-  if (!Number.isFinite(num) || num < 0) return { value: null, ratio: false, error: '不是有效非负数字' }
-  const mult = MAGNITUDE_MULTIPLIER[unit as 'count' | 'wan' | 'qian'] ?? 1
-  const value = Math.round(num * mult)
-  if (!Number.isSafeInteger(value)) return { value: null, ratio: false, error: '超出安全整数范围' }
-  return { value, ratio: false }
-}
-
-// 量级 token 对应的预览文案（仅展示，不改写入库值）。
-export function previewCountValue(value: number | null, unit: MagnitudeUnit): string {
-  if (value == null) return ''
-  if (unit === 'wan' && value % 10000 === 0) return `${value / 10000}万`
-  if (unit === 'qian' && value % 1000 === 0) return `${value / 1000}千`
-  return String(value)
-}
-
-// 计数量级归一化后落库的 DB 口径单位（count 为 schema 允许值；users/times 由人工口径选择给出）。
-export function magnitudeToDBUnit(unit: MagnitudeUnit): string | null {
-  if (unit === 'count' || unit === 'wan' || unit === 'qian') return 'count'
-  return null
-}
+export { MAGNITUDE_OPTIONS, magnitudeToDBUnit, normalizeCountValue, parseMagnitudeToken, previewCountValue }
+export type { MagnitudeUnit }
 export const metricFields: Record<Platform, { key: MetricKey; label: string }[]> = {
   wechat_mp: [
     { key: 'reads', label: '阅读' }, { key: 'likes', label: '点赞' }, { key: 'wows', label: '在看' },

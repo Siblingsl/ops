@@ -2,6 +2,7 @@ import { app, safeStorage } from 'electron';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { ManagementRequestRegistry } from '../request-context';
+import { desktopApiErrorFromPayload } from '../api-error';
 import { ChannelMixin } from './channel';
 import type { AuthInfo, StoredAccount, StoredWorkspace, ConfigDocument } from '../desktop-client';
 
@@ -14,11 +15,7 @@ import type { AuthInfo, StoredAccount, StoredWorkspace, ConfigDocument } from '.
 export const API_PREFIX = '/api/v1';
 
 export function apiErrorMessage(payload: unknown, status: number): string {
-  if (payload && typeof payload === 'object' && 'error' in payload) {
-    const error = (payload as { error?: { message?: unknown; code?: unknown } }).error;
-    if (error && typeof error.message === 'string') return error.message.slice(0, 300);
-  }
-  return `线上服务请求失败（HTTP ${status}）。`;
+  return desktopApiErrorFromPayload(payload, status).message;
 }
 
 export function ConfigMixin<T extends abstract new (...args: any[]) => ChannelMixin>(Base: T) {
@@ -88,7 +85,7 @@ export function ConfigMixin<T extends abstract new (...args: any[]) => ChannelMi
           signal
         });
         const payload = await response.json().catch(() => null) as unknown;
-        if (!response.ok) throw new Error(apiErrorMessage(payload, response.status));
+        if (!response.ok) throw desktopApiErrorFromPayload(payload, response.status);
         return payload as T;
       } finally {
         if (marker) this.managementRequests.discard(marker);

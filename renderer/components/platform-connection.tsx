@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { del, errorMessage, get, patch, post, put } from '@/lib/api'
 import { fmtTime } from '@/lib/format'
 import { platformErrorCopy } from '@/lib/platform-errors'
+import { isPlatformTargetCooldown, platformCooldownMessage } from '@/lib/platform-cooldown'
 import type { PlatformAccountSnapshot, PlatformAvailability, PlatformConnection, PlatformObservation, PlatformSyncCoverage, PlatformSyncCoverageStage, PlatformSyncOperation, WorkspaceRole } from '@/lib/types'
 import { useMe } from '@/lib/session'
 import { DESKTOP_LOCAL_SETTINGS_REQUEST, useSettingsDraft } from '@/lib/desktop-settings'
@@ -354,7 +355,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
       else toast.success('已建立作品指标刷新操作')
       void operationsRefetch.current()
     } catch (error) {
-      toast.error(errorMessage(error))
+      toast.error(isPlatformTargetCooldown(error) ? platformCooldownMessage(error) : errorMessage(error))
     } finally {
       pendingPlatformIntent.current = false
       if (activeAccountId.current === requestAccountId) setBusy('')
@@ -592,6 +593,9 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
     <div className="text-[13px] text-mist-600">
       {snapshotQuery.isError && <p role="alert" className="text-danger">平台资料读取失败：{errorMessage(snapshotQuery.error)} <button className="underline" onClick={() => void snapshotQuery.refetch()}>重试资料</button></p>}
       {snapshotQuery.data?.snapshot ? <div className="space-y-1.5">
+        {connection.availability !== 'ready' && <p role="status" data-testid="platform-profile-stale-note" className="rounded border border-gamboge-200 bg-gamboge-50 px-2 py-1 text-[12px] text-gamboge-800">
+          当前连接为“{availability.text}”，以下为上次成功核对的最后已知资料，不代表当前登录态。
+        </p>}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{snapshotQuery.data.snapshot.display_name || '平台未提供昵称'}</span>
           {snapshotQuery.data.snapshot.public_account_id && <span className="text-mist-500">公开账号号：{snapshotQuery.data.snapshot.public_account_id}</span>}

@@ -1055,10 +1055,16 @@ function parsePlatformIntentResult(raw: unknown): PlatformIntentResult | null { 
   if (!['queued', 'existing', 'no_targets', 'failed'].includes(String(value.status))) return null;
   if (value.message !== undefined && (typeof value.message !== 'string' || value.message.length > 200)) return null;
   if (value.operationId !== undefined && !isUuid(value.operationId)) return null;
+  if (value.errorCode !== undefined && (typeof value.errorCode !== 'string' || !/^(platform_|ipc_)[a-z_]+$/.test(value.errorCode))) return null;
+  if (value.nextAllowedAt !== undefined) {
+    if (typeof value.nextAllowedAt !== 'string' || value.nextAllowedAt.length === 0 || value.nextAllowedAt.length > 40
+      || !Number.isFinite(Date.parse(value.nextAllowedAt))) return null;
+  }
 
   const kind = value.kind as PlatformIntentResult['kind'];
   const status = value.status as PlatformIntentResult['status'];
   if (kind === 'platform-sync-resume' && (status !== 'queued' && status !== 'failed' || !isUuid(value.operationId))) return null;
+  const nextAllowedAt = typeof value.nextAllowedAt === 'string' ? new Date(value.nextAllowedAt).toISOString() : undefined;
 
   return {
     kind,
@@ -1066,7 +1072,9 @@ function parsePlatformIntentResult(raw: unknown): PlatformIntentResult | null { 
     accountId: value.accountId,
     status,
     ...(isUuid(value.operationId) ? { operationId: value.operationId } : {}),
-    ...(typeof value.message === 'string' ? { message: value.message } : {})
+    ...(typeof value.message === 'string' ? { message: value.message } : {}),
+    ...(typeof value.errorCode === 'string' ? { errorCode: value.errorCode } : {}),
+    ...(nextAllowedAt ? { nextAllowedAt } : {})
   };
 }
 

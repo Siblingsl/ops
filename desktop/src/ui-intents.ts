@@ -21,6 +21,9 @@ export type PlatformIntentResult = {
   status: 'queued' | 'existing' | 'no_targets' | 'failed'
   operationId?: string
   message?: string
+  // W26：仅透传平台稳定错误码与冷却截止时间（UTC ISO），不传原始响应。
+  errorCode?: string
+  nextAllowedAt?: string
 }
 
 export type DesktopClientHealth = {

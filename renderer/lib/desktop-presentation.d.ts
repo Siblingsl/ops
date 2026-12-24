@@ -6,6 +6,8 @@ export type DesktopPlatformIntentResult = {
   status: 'queued' | 'existing' | 'no_targets' | 'failed'
   operationId?: string
   message?: string
+  errorCode?: string
+  nextAllowedAt?: string
 }
 
 export type DesktopClientHealth = {

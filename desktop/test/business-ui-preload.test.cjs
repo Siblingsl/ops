@@ -171,6 +171,7 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
   emit(handlers, channel, { kind: 'platform-account-sync', requestId, accountId, status: 'queued' });
   emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'existing', operationId });
   emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: '指标刷新服务未就绪。' });
+  emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: '同一作品的手动指标刷新至少间隔 15 分钟', errorCode: 'platform_target_cooldown', nextAllowedAt: '2026-12-24T05:35:00+08:00' });
   emit(handlers, channel, { kind: 'platform-sync-resume', requestId, accountId, status: 'queued', operationId });
 
   // Only the resume result requires an operation ID and only queued/failed are valid.
@@ -183,17 +184,22 @@ test('exposes one-shot long-image capture intent with a build ID and read-only s
   emit(handlers, channel, { kind: 'platform-account-sync', requestId, accountId, status: 'running' });
   emit(handlers, channel, { kind: 'platform-account-sync', requestId, accountId, status: 'failed', message: 'x'.repeat(201) });
   emit(handlers, channel, { kind: 'platform-account-sync', requestId, accountId, status: 'failed', message: '同步服务未就绪。' });
+  // W26：非法 errorCode / nextAllowedAt 直接丢弃，不投递给渲染层。
+  emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: 'x', errorCode: 'BAD CODE' });
+  emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: 'x', nextAllowedAt: 'not-a-date' });
+  emit(handlers, channel, { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: 'x', nextAllowedAt: 'x'.repeat(41) });
 
   assert.deepEqual(results, [
     { kind: 'platform-account-sync', requestId, accountId, status: 'queued' },
     { kind: 'platform-metrics-refresh', requestId, accountId, status: 'existing', operationId },
     { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: '指标刷新服务未就绪。' },
+    { kind: 'platform-metrics-refresh', requestId, accountId, status: 'failed', message: '同一作品的手动指标刷新至少间隔 15 分钟', errorCode: 'platform_target_cooldown', nextAllowedAt: '2026-12-23T21:35:00.000Z' },
     { kind: 'platform-sync-resume', requestId, accountId, status: 'queued', operationId },
     { kind: 'platform-account-sync', requestId, accountId, status: 'failed', message: '同步服务未就绪。' },
   ]);
   unsubscribeResult();
   emit(handlers, channel, { kind: 'platform-account-sync', requestId, accountId, status: 'queued' });
-  assert.equal(results.length, 5);
+  assert.equal(results.length, 6);
 
   const healthResults = [];
   const unsubscribeHealth = exposed.opsDesktopUI.onClientHealth((health) => healthResults.push(health));
