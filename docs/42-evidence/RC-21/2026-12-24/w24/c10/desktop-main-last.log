@@ -1,0 +1,6 @@
+2026-12-24T03:25:28.561Z [computer-executor] tick 失败：该工作台功能尚未开放
+2026-12-24T03:25:55.644Z [publish-auto] 领到任务 {"platform":"xhs","taskId":"9dbb5f50-8592-4280-b0da-18bfc050ad8f","mode":"desktop","manifestRevision":2}
+2026-12-24T03:26:05.734Z [publish-auto] heartbeat ok 9dbb5f50-8592-4280-b0da-18bfc050ad8f
+2026-12-24T03:26:09.628Z [publish-auto] 完成 {"state":"awaiting_user","errorCode":null}
+2026-12-24T03:26:15.211Z Debugger ending on ws://127.0.0.1:56706/efbc7b96-33fc-4c03-af23-8f97f56c926c
+2026-12-24T03:26:15.211Z For help, see: https://nodejs.org/learn/getting-started/debugging

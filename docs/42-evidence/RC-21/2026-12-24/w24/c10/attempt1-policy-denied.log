@@ -1,0 +1,6 @@
+TASK 2026-12-24T03:23:25.041Z queued|0| 
+TASK 2026-12-24T03:23:52.621Z filling|1| 
+TASK 2026-12-24T03:24:01.233Z failed|1|policy_denied 浏览器任务策略拒绝：policy_missing_or_expired
+BOARD_TEXT 发布任务看板 任务状态只读可见；重试、跳过都是逐条操作。 这里没有批量填写、批量提交或全部执行入口；已发布状态只由作品公开回填同步。 待排队 0 空 填写中 0 空 已填入待你点 0 空 已提交 0 空 已预约 0 空 已发布 0 空 失败 1 小红书 v4 1/2 打开 policy_denied 浏览器任务策略拒绝：policy_missing_or_expired（错误码 policy_denied） 复制标题 复制正文（含内联 #话题） 打开有序图片文件夹 不会代发：这里只把标题、正文与有序图片交给你，发布仍由你在小红书里完成。 小红书自动填草稿尚未通过真实账号复验，当前按人工接管处理；RulePack 与执行器保留，复验通过后再开放自动回填。 改为手动 跳过 登记已发布 掉线 0 空 已停止/跳过 0 空
+EVENTS [{"id":"b02737f8-1f8f-4ba8-92bc-fe833ca03a8d","task_id":"9dbb5f50-8592-4280-b0da-18bfc050ad8f","from_state":null,"to_state":"ready","state_version":1,"event_kind":"transition","evidence":{},"note":"","idempotency_key":"c8a9f402-98df-4be3-99fa-387823b0effa","request_hash":"249570ad269839a2fb3b662b2bb82b0d0b7f9fe71f00f6ae662392133c89c255","actor":"bf72a533-219f-4bb3-a163-0b5821ee445f","at":"2026-12-24T11:04:04.420604+08:00"},{"id":"03cfa658-ef89-4b1d-818d-50c1d07d8f8d","task_id":"9dbb5f50-8592-4280-b0da-18bfc050ad8f","from_state":"ready","to_state":"queued","state_version":2,"event_kind":"transition","evidence":{},"note":"","idempotency_key":"b1f9a621-7c1b-497b-b111-ad7ddeb38e27","request_hash":"c3bbb1791609841e85b458b9f9844dcdaa659398d468ecbeed57538c92c195ed","actor":"bf72a533-219f-4bb3-a16
+

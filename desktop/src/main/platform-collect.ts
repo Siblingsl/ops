@@ -445,7 +445,13 @@ export async function runPlatformCollect(accountId: string, preClaimedRun?: Plat
     };
   }
   if (run.wire_protocol_version === 2) {
-    return runPlatformV2Collect(accountId, run, client);
+    // 真实账号的正文阶段要逐篇打开详情/评论，耗时可能超过 60 秒租约；整个 v2 采集期间
+    // 必须持续续租，否则服务端会把 run 判过期（platform_run_expired）并中止操作。
+    const wrapped = await client.withHeartbeat(() => runPlatformV2Collect(accountId, run, client));
+    if (wrapped.canceled) {
+      return { performed: true, runId: run.id, runStatus: 'canceled', accepted: 0, rejected: 0, stopReason: 'canceled', errorCode: null, adoptErrors: 0, adoptReason: null };
+    }
+    return wrapped.value!;
   }
   if (run.platform !== 'xhs' && run.platform !== 'wechat_mp') {
     // 两个平台之外的任务一律拒绝，不猜测平台。
@@ -922,7 +928,8 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
     const expectedMetrics = new Set([...targets.local.keys(), ...targets.mirrors.keys()]);
     if (run.task_kind === 'account_sync' && stage === 'profile') {
       if (platform === 'xhs') {
-        return runXhsProfileStage(client, run, source, externalAccountKey, observedAt);
+        // 必须 await：本函数 finally 会关闭 cdp，先返回 Promise 会让 profile 阶段拿到已关闭会话。
+        return await runXhsProfileStage(client, run, source, externalAccountKey, observedAt);
       }
       // 公众号账号资料采集尚未实现：保持原 stub 行为，不伪造字段。
       return submitV2Control(client, run, {

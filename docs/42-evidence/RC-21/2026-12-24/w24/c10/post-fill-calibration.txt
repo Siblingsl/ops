@@ -1,0 +1,11 @@
+-[ RECORD 1 ]---+--------------------------------------------------------------------------------------------------
+account_id      | 5dc0fe90-0524-417e-ac80-6950e780acd5
+platform        | xhs
+channel         | desktop
+calibrated_at   | 2026-12-24 03:26:15.809039+00
+calibrated_by   | bf72a533-219f-4bb3-a163-0b5821ee445f
+adapter_version | xhs-fill-v1
+last_success_at | 2026-12-24 03:26:15.809039+00
+last_failure_at | 2026-12-24 03:23:59.769918+00
+detail          | {"error_code": "policy_denied", "error_message": "浏览器任务策略拒绝：policy_missing_or_expired"}
+

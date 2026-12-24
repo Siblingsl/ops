@@ -1,0 +1,297 @@
+{
+  "task": {
+    "id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+    "workspace_id": "82f265e3-7aac-40ef-921e-380ae6901420",
+    "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+    "work_id": "1d185b5e-cf3f-4851-8cbf-f9dc6e618c39",
+    "platform": "xhs",
+    "state": "filled",
+    "state_version": 7,
+    "mode": "desktop",
+    "attempt": 2,
+    "max_attempts": 2,
+    "filled_at": "2026-12-24T11:26:09.614168+08:00",
+    "last_error_code": "",
+    "last_error_message": "",
+    "evidence": {
+      "adapter_version": "xhs-fill-v1",
+      "draft_saved": true,
+      "draft_saved_at": "2026-12-24T03:26:09.066Z",
+      "platform": "xhs",
+      "readback": {
+        "adapter_version": "xhs-fill-v1",
+        "checked_at": "2026-12-24T03:26:07.657Z",
+        "fields": {
+          "body": {
+            "actual_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e",
+            "actual_len": 58,
+            "expected_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e",
+            "expected_len": 58,
+            "ok": true
+          },
+          "cover": {
+            "actual_ratio": "0.75",
+            "expected_present": true,
+            "expected_ratio": "0.75",
+            "ok": true,
+            "present": true
+          },
+          "schedule": {
+            "actual": "",
+            "expected": "",
+            "ok": true
+          },
+          "tags": {
+            "actual_count": 1,
+            "expected_count": 1,
+            "first": "验收测试",
+            "ok": true
+          },
+          "title": {
+            "actual_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71",
+            "expected_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71",
+            "ok": true
+          }
+        },
+        "ok": true,
+        "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e"
+      },
+      "readback_ok": true,
+      "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e",
+      "transport": "desktop"
+    },
+    "idempotency_key": "da26d311-030d-4326-9e3b-eba723e2af48",
+    "created_by": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+    "created_at": "2026-12-24T11:04:04.420604+08:00",
+    "updated_at": "2026-12-24T11:26:15.809039+08:00",
+    "last_event_kind": "readback",
+    "last_event_at": "2026-12-24T11:26:15.809039+08:00"
+  },
+  "tasks": [
+    {
+      "id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "workspace_id": "82f265e3-7aac-40ef-921e-380ae6901420",
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "work_id": "1d185b5e-cf3f-4851-8cbf-f9dc6e618c39",
+      "platform": "xhs",
+      "state": "filled",
+      "state_version": 7,
+      "mode": "desktop",
+      "attempt": 2,
+      "max_attempts": 2,
+      "filled_at": "2026-12-24T11:26:09.614168+08:00",
+      "last_error_code": "",
+      "last_error_message": "",
+      "evidence": {
+        "adapter_version": "xhs-fill-v1",
+        "draft_saved": true,
+        "draft_saved_at": "2026-12-24T03:26:09.066Z",
+        "platform": "xhs",
+        "readback": {
+          "adapter_version": "xhs-fill-v1",
+          "checked_at": "2026-12-24T03:26:07.657Z",
+          "fields": {
+            "body": {
+              "actual_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e",
+              "actual_len": 58,
+              "expected_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e",
+              "expected_len": 58,
+              "ok": true
+            },
+            "cover": {
+              "actual_ratio": "0.75",
+              "expected_present": true,
+              "expected_ratio": "0.75",
+              "ok": true,
+              "present": true
+            },
+            "schedule": {
+              "actual": "",
+              "expected": "",
+              "ok": true
+            },
+            "tags": {
+              "actual_count": 1,
+              "expected_count": 1,
+              "first": "验收测试",
+              "ok": true
+            },
+            "title": {
+              "actual_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71",
+              "expected_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71",
+              "ok": true
+            }
+          },
+          "ok": true,
+          "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e"
+        },
+        "readback_ok": true,
+        "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e",
+        "transport": "desktop"
+      },
+      "idempotency_key": "da26d311-030d-4326-9e3b-eba723e2af48",
+      "created_by": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "created_at": "2026-12-24T11:04:04.420604+08:00",
+      "updated_at": "2026-12-24T11:26:15.809039+08:00",
+      "last_event_kind": "readback",
+      "last_event_at": "2026-12-24T11:26:15.809039+08:00"
+    }
+  ],
+  "events": [
+    {
+      "id": "b02737f8-1f8f-4ba8-92bc-fe833ca03a8d",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": null,
+      "to_state": "ready",
+      "state_version": 1,
+      "event_kind": "transition",
+      "evidence": {},
+      "note": "",
+      "idempotency_key": "c8a9f402-98df-4be3-99fa-387823b0effa",
+      "request_hash": "249570ad269839a2fb3b662b2bb82b0d0b7f9fe71f00f6ae662392133c89c255",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:04:04.420604+08:00"
+    },
+    {
+      "id": "03cfa658-ef89-4b1d-818d-50c1d07d8f8d",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "ready",
+      "to_state": "queued",
+      "state_version": 2,
+      "event_kind": "transition",
+      "evidence": {},
+      "note": "",
+      "idempotency_key": "b1f9a621-7c1b-497b-b111-ad7ddeb38e27",
+      "request_hash": "c3bbb1791609841e85b458b9f9844dcdaa659398d468ecbeed57538c92c195ed",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:23:04.1231+08:00"
+    },
+    {
+      "id": "9bc3f3eb-3601-49e4-be02-aa4d8074f5bc",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "queued",
+      "to_state": "filling",
+      "state_version": 3,
+      "event_kind": "fill",
+      "evidence": {
+        "device_id": "0f1131be-aa1c-4dd6-916c-d6b9ef0960b7",
+        "lease_expires_at": "2026-12-24T03:24:49.8554751Z"
+      },
+      "note": "",
+      "idempotency_key": "ff3f1e32-670b-4df0-a255-d49f6341c260",
+      "request_hash": "0c72ea253d0ab8c55b6336ec116788d05011003607ed16aafaa289e106b6bcef",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:23:53.359299+08:00"
+    },
+    {
+      "id": "d7069b86-a4ab-4ee5-9cee-7508cc2e9dd9",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "filling",
+      "to_state": "failed",
+      "state_version": 4,
+      "event_kind": "transition",
+      "evidence": {},
+      "note": "",
+      "idempotency_key": "2625e788-e9c7-4adc-8e92-43e803c9be0b",
+      "request_hash": "d57847ed33bcaaa6125ded517d13aed9a91a9f6b9ebce4bb450133fb3d76f7c1",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:24:05.633034+08:00"
+    },
+    {
+      "id": "b48fef85-2e99-49ed-b51c-89929f0b2ddb",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "failed",
+      "to_state": "queued",
+      "state_version": 5,
+      "event_kind": "retry",
+      "evidence": {},
+      "note": "",
+      "idempotency_key": "6b6d7696-50dc-4bc1-905f-2972d6776f82",
+      "request_hash": "198cefcf5d9e12d1a28de020b8e227d6fb7e29991c28c47cc3928bae0be014c1",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:25:23.846793+08:00"
+    },
+    {
+      "id": "cc40607d-ba8b-4d74-b0a4-f12af94baddc",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "queued",
+      "to_state": "filling",
+      "state_version": 6,
+      "event_kind": "fill",
+      "evidence": {
+        "device_id": "0f1131be-aa1c-4dd6-916c-d6b9ef0960b7",
+        "lease_expires_at": "2026-12-24T03:26:55.613199Z"
+      },
+      "note": "",
+      "idempotency_key": "59ed45f4-a76f-495d-a491-d6289bfa4c3f",
+      "request_hash": "fc7eda4962c47c55d0695c181c77425cd5cd5f8182ab835b7cd83376716f39a0",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:25:59.867+08:00"
+    },
+    {
+      "id": "c1e9503f-324d-4691-971a-42a4724239c9",
+      "task_id": "9dbb5f50-8592-4280-b0da-18bfc050ad8f",
+      "from_state": "filling",
+      "to_state": "filled",
+      "state_version": 7,
+      "event_kind": "readback",
+      "evidence": {
+        "platform": "xhs",
+        "readback": {
+          "ok": true,
+          "fields": {
+            "body": {
+              "ok": true,
+              "actual_len": 58,
+              "actual_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e",
+              "expected_len": 58,
+              "expected_hash": "d65cd8e80cf78179af66ca0c2ea9ed095cffde5687f9121cafa0c7d7a4a6740e"
+            },
+            "tags": {
+              "ok": true,
+              "first": "验收测试",
+              "actual_count": 1,
+              "expected_count": 1
+            },
+            "cover": {
+              "ok": true,
+              "present": true,
+              "actual_ratio": "0.75",
+              "expected_ratio": "0.75",
+              "expected_present": true
+            },
+            "title": {
+              "ok": true,
+              "actual_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71",
+              "expected_hash": "2bfef40fdb043af13883e97a8c7d5209589d22802e50c0bc6e4bda496b8eab71"
+            },
+            "schedule": {
+              "ok": true,
+              "actual": "",
+              "expected": ""
+            }
+          },
+          "checked_at": "2026-12-24T03:26:07.657Z",
+          "adapter_version": "xhs-fill-v1",
+          "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e"
+        },
+        "transport": "desktop",
+        "draft_saved": true,
+        "readback_ok": true,
+        "draft_saved_at": "2026-12-24T03:26:09.066Z",
+        "adapter_version": "xhs-fill-v1",
+        "screenshot_asset_id": "7c6b6537-da6c-4252-80c8-e7594cad157e"
+      },
+      "note": "",
+      "idempotency_key": "adb4891d-3f77-4618-8978-20993a2c887a",
+      "request_hash": "2cf3d1340fcfb6d6d05ba42b492ad7c5bf28bb8be7e5170bd71e50f8542b3879",
+      "actor": "bf72a533-219f-4bb3-a163-0b5821ee445f",
+      "at": "2026-12-24T11:26:15.809039+08:00"
+    }
+  ],
+  "boardText": "发布任务看板\n\n任务状态只读可见；重试、跳过都是逐条操作。\n\n这里没有批量填写、批量提交或全部执行入口；已发布状态只由作品公开回填同步。\n待排队\n0\n\n空\n\n填写中\n0\n\n空\n\n已填入待你点\n1\n小红书\nv7\n2/2\n打开\n\n小红书任务不会由 OPS 点发布；请到小红书草稿箱确认并人工发布。\n\n登记已发布\n已提交\n0\n\n空\n\n已预约\n0\n\n空\n\n已发布\n0\n\n空\n\n失败\n0\n\n空\n\n掉线\n0\n\n空\n\n已停止/跳过\n0\n\n空",
+  "error": {
+    "code": "",
+    "message": ""
+  }
+}

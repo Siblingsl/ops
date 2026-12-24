@@ -1,0 +1,6 @@
+TASK 2026-12-24T03:25:29.208Z queued|1| 
+TASK 2026-12-24T03:25:55.656Z filling|2| 
+TASK 2026-12-24T03:26:11.635Z filled|2| 
+BOARD_TEXT 发布任务看板 任务状态只读可见；重试、跳过都是逐条操作。 这里没有批量填写、批量提交或全部执行入口；已发布状态只由作品公开回填同步。 待排队 0 空 填写中 0 空 已填入待你点 1 小红书 v7 2/2 打开 小红书任务不会由 OPS 点发布；请到小红书草稿箱确认并人工发布。 登记已发布 已提交 0 空 已预约 0 空 已发布 0 空 失败 0 空 掉线 0 空 已停止/跳过 0 空
+EVENTS [{"id":"b02737f8-1f8f-4ba8-92bc-fe833ca03a8d","task_id":"9dbb5f50-8592-4280-b0da-18bfc050ad8f","from_state":null,"to_state":"ready","state_version":1,"event_kind":"transition","evidence":{},"note":"","idempotency_key":"c8a9f402-98df-4be3-99fa-387823b0effa","request_hash":"249570ad269839a2fb3b662b2bb82b0d0b7f9fe71f00f6ae662392133c89c255","actor":"bf72a533-219f-4bb3-a163-0b5821ee445f","at":"2026-12-24T11:04:04.420604+08:00"},{"id":"03cfa658-ef89-4b1d-818d-50c1d07d8f8d","task_id":"9dbb5f50-8592-4280-b0da-18bfc050ad8f","from_state":"ready","to_state":"queued","state_version":2,"event_kind":"transition","evidence":{},"note":"","idempotency_key":"b1f9a621-7c1b-497b-b111-ad7ddeb38e27","request_hash":"c3bbb1791609841e85b458b9f9844dcdaa659398d468ecbeed57538c92c195ed","actor":"bf72a533-219f-4bb3-a16
+
