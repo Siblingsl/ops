@@ -57,9 +57,9 @@ export function defaultSettings(): DeviceSettings {
     quality: 'balanced',
     aiConsent: false,
     pollWhileIdle: false,
-    // P0-12 实测：phonebeam@0.1.2 `/embed.js` 404、无 `<phone-beam>` 自定义元素，
-    // 默认走 iframe 兜底；`component` 保留可配置。主文档 §7.7 默认 `component`，
-    // 该口径偏差已登记到工单交付报告（DEV-DC01-D2）。
+    // P0-12 历史实测：phonebeam@0.1.2 `/embed.js` 404、无 `<phone-beam>` 自定义元素；
+    // 0.1.17 已提供组件，但默认仍保持 iframe（session.embed 同源纯画面，无需跨源 token/allow-origin）；
+    // `component` 保留可配置。主文档 §7.7 默认 `component`，该口径偏差已登记（DEV-DC01-D2）。
     embedMode: 'iframe',
   };
 }

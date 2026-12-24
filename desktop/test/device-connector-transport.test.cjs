@@ -50,7 +50,7 @@ test('打包态 exe 按 asar.unpacked 路径拼接；开发态 packagedExe 返�
   assert.equal(packagedExe(), undefined);
 });
 
-test('resolveRuntime 读取包版本 0.1.2、许可与来源地址', () => {
+test('resolveRuntime 读取包版本 0.1.17、许可与来源地址', () => {
   const rt = resolveRuntime(FIXTURE_CMD);
   assert.equal(rt.version, EXPECTED_VERSION);
   assert.equal(rt.versionSupported, true);

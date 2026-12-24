@@ -36,6 +36,8 @@ const SWIPE_SETTLE_EXTRA_MS = 300;
 const AUDIT_LIMIT = 50;
 const ERROR_MESSAGE_LIMIT = 200;
 const WS_MAX_PAYLOAD_BYTES = 1_048_576;
+/** PhoneBeam 0.1.17 起单控制端租约：主进程发控制前先 takeover，避免被内嵌页持有租约时 control_rejected。 */
+const WS_TAKEOVER_MESSAGE = { type: 'takeover' };
 
 /** §2.3 / 附录 A：15 个合法按键名。 */
 const KEY_NAMES = new Set([
@@ -479,13 +481,28 @@ export class DeviceCommandRunner {
     const started = Date.now();
     const ws = await this.openSocket(session.wsUrl);
     let postSha256: string | undefined;
+    let controlRejected = '';
+    ws.on('message', (data: unknown, isBinary?: unknown) => {
+      if (isBinary) return;
+      try {
+        const raw = typeof data === 'string' ? data : Buffer.isBuffer(data) ? data.toString('utf8') : '';
+        const msg = JSON.parse(raw) as { type?: string; message?: string; reason?: string };
+        if (msg.type === 'control_rejected') controlRejected = msg.message || msg.reason || 'not_controller';
+      } catch {
+        // 非 JSON 文本帧忽略。
+      }
+    });
     try {
       try {
+        ws.send(JSON.stringify(WS_TAKEOVER_MESSAGE));
         ws.send(JSON.stringify(validation.wsMessage));
       } catch {
         throw new RunnerError('device_transport_error', 'WS 消息发送失败。');
       }
       await this.sleep(settleMs(cmd.action_kind, validation.wsMessage));
+      if (controlRejected) {
+        throw new RunnerError('device_action_failed', `设备控制权未获取：${truncateMessage(controlRejected)}`);
+      }
       // 写后可选快照（§7.6）：取 JPEG 帧并计算摘要；快照失败不回写 sha256，不阻断已成功的动作。
       postSha256 = await this.capturePostSnapshot(session);
     } finally {

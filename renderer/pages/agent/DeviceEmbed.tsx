@@ -1,5 +1,5 @@
 // DEV-DC02-R1（docs/45 §7.4 / §7.11.C / §8.10）：内嵌显示面宿主封装。
-// P0 实测口径（DC00）：phonebeam@0.1.2 本构建 /embed.js 404、未暴露 `<phone-beam>`
+// P0 历史实测（DC00，phonebeam@0.1.2）：`/embed.js` 404、未暴露 `<phone-beam>`。
 // 自定义元素/事件/方法；故默认 embedMode='iframe'（session.embed 纯画面），控制条/文本/
 // 按键经主进程 deviceSendInput（WS）兜底。component 模式仅作为将来 embed.js 可用时的
 // 可配置保留项，不作为默认依赖。

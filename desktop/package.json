@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "electron-squirrel-startup": "1.0.1",
-    "phonebeam": "0.1.2",
+    "phonebeam": "0.1.17",
     "pngjs": "7.0.0",
     "ws": "8.23.1"
   },

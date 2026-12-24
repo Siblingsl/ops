@@ -1,9 +1,9 @@
 # 45 · 安卓与 iOS 设备连接器环境开发文档（Android / iOS Device Connector）
 
-> 日期：2026-12-17｜版本：v1.4（**D-01 / D-02 已按 owner 2026-12-17 指示锁定：在项目内用 pnpm 安装 `phonebeam@0.1.2`，使用其内嵌式能力（首选 `<phone-beam>` Web Component，`session.embed` iframe 兜底）**；其余 D-03～D-10 待拍板；并行工单拆解见 `docs/45-1-安卓与iOS设备连接器并行开发任务拆解.md`）
+> 日期：2026-12-24｜版本：v1.14（**D-01 / D-02 已按 owner 2026-12-17 指示锁定：在项目内用 pnpm 安装 `phonebeam` 精确版本，使用其内嵌式能力；2026-12-24 owner 指示升级至 `phonebeam@0.1.17`（原 0.1.2 冻结口径保留在历史证据中），已验证 Android 真机会话、`/embed.js` 与单控制端租约协议**；其余 D-03～D-10 待拍板；并行工单拆解见 `docs/45-1-安卓与iOS设备连接器并行开发任务拆解.md`）
 > 对应需求：`需求.txt` 第 2 条「添加安卓与 ios 连接器环境实现自动操作（就是在项目内显示出真实设备的画面，然后 ai 可以自动化操作）」
 > 对应规划：`docs/design/未实现功能实施规划-2026-12-15.md` §6 E-13；`docs/design/未实现功能盘点-2026-12-15.md` A2
-> 参考运行时：npm `phonebeam@0.1.2`（GPL-3.0-only，Windows x64 单文件 Rust 二进制；Node 包装 `npm/index.js` 零依赖；内嵌 `<phone-beam>` Web Component 与 `?embed=1` 纯画面 iframe）
+> 参考运行时：npm `phonebeam@0.1.17`（GPL-3.0-only，Windows x64 单文件 Rust 二进制；Node 包装 `npm/index.js` 零依赖；内嵌 `<phone-beam>` Web Component 与 `?embed=1` 纯画面 iframe；新增会话 token / `--allow-origin` 访问控制与单控制端租约）
 > 约束基线：`AGENTS.md`、`docs/04`、`docs/05`、`docs/06`、`docs/16`、`docs/23`、`docs/90`（D-117 逐张确认、D-169、D-188、D-222 发布边界、D-228 Studio v7、D-231 壳层冻结）
 > 基线核对（2026-12-17）：最新迁移 `00143_creation_template_platform.sql`；`Shell.tsx` 桌面导航固定 3 组 10 项；智能体 feature flag 列表见 `server/internal/app/agent_workbench.go:24`；`computer_use` 已有「租约 + 命令账本 + 逐张确认卡」完整先例；桌面设置 `localPanel` 现有 4 项（connection / ai / account-device / diagnostics）。
 
@@ -104,7 +104,7 @@
 
 | 项 | 事实 |
 |---|---|
-| npm 包 | `phonebeam`，最新 `0.1.2`；`0.0.0-stage`→`0.1.0`→`0.1.1`→`0.1.2` 全部发布于 **2026-12-17（UTC 00:32～01:02）**；维护者 `skyeder` 一人 |
+| npm 包 | `phonebeam`，当前采用 **0.1.17**（2026-12-21 发布，`latest`）；2026-12-17 首次调研时为 0.1.2（`0.0.0-stage`→`0.1.0`→`0.1.1`→`0.1.2`）；维护者 `skyeder` 一人 |
 | 仓库 | `github.com/Siblingsl/phonebeam`，Public，1 star、0 fork、2 commits；`README.md`、`llms.txt`、`src/`（Rust）、`vendor/`、`resources/third_party/scrcpy`、`npm/` |
 | 许可证 | **GPL-3.0-only**（`package.json` 与 `LICENSE` 一致） |
 | npm 包内容（实解 tarball） | `package.json`、`LICENSE`、`README.md`、`README.en.md`、`llms.txt`、`npm/cli.js`（4.4 KB）、`npm/index.js`（5.2 KB，零依赖，仅 `spawn` 包二进制）、`npm/index.d.ts`、`npm/bin/phonebeam.exe`（**2,931,200 字节**，Windows x64 原生二进制，无法从 npm 包直接审计源码） |
@@ -147,14 +147,14 @@
 | G8 | 中文/Unicode 文本输入可靠性未知（Android `input text` 系常见坑；iOS HID 文本注入能力未知） | `device_text` 可能只支持 ASCII | P0-6/7 必测中文输入（`<phone-beam>` 的 `el.text()` 与主进程 WS `{"type":"text"}` 各测一次）；不支持时 v1 明确限制为 ASCII 并在工具描述写明，中文改用人工粘贴 |
 | G9 | 运行时刚发布（0.1.x，2026-12-17）、GPL-3.0-only、二进制不可审计；**D-01 已选定随包分发** | 法律与供应链风险随「pnpm 安装 + 随包分发」变成必答题 | §2.5 合规义务清单、§9.6；P0-8 断网/抓包审计；`THIRD-PARTY-NOTICES.md`；对外发布前法务评审 |
 | G10 | 没有设备电量、型号、系统版本、锁定状态 | UI 信息有限，无法判断锁屏 | 列表只显示 list 返回字段；授权前 UI 提示「请先由本人解锁」；模型规则禁止尝试解锁（§6.6） |
-| G11 | 官方 `embed.js` 是 GPL 代码且经 Shadow DOM 隔离、样式/行为随上游版本变化；`<phone-beam>` 的可用属性与事件是上游契约 | 我们的 Studio v7 只能控制宿主容器（圆角/边框/阴影/叠层），不能改组件内部；未来升级可能破版 | 冻结 `phonebeam@0.1.2`（D-02）；`DeviceEmbed.tsx` 统一封装（脚本加载、元素创建、事件桥接、方法白名单）；P0-12/13 验证所有要用到的属性/方法/事件与手势；升级必须重跑 P0 并改本文版本号 |
+| G11 | 官方 `embed.js` 是 GPL 代码且经 Shadow DOM 隔离、样式/行为随上游版本变化；`<phone-beam>` 的可用属性与事件是上游契约 | 我们的 Studio v7 只能控制宿主容器（圆角/边框/阴影/叠层），不能改组件内部；未来升级可能破版 | 冻结精确版本 `phonebeam@0.1.17`（D-02 更新；原 0.1.2 P0 为历史证据）；`DeviceEmbed.tsx` 统一封装；升级必须重跑 P0 并改本文版本号 |
 
 ### 2.5 安装方式、打包与许可证结论（D-01/D-02 已拍板，2026-12-17）
 
 **owner 决策**：在项目内直接用 `pnpm` 安装 `phonebeam`，使用它的内嵌式功能。工程落地如下：
 
 1. **依赖安装（只装在 `desktop/`，不要装到 `renderer/`）**
-   - `desktop/package.json` 的 `dependencies` 增加**精确版本** `"phonebeam": "0.1.2"`（不带 `^`/`~`，D-02 冻结；不采用 `pnpm add phonebeam` 默认写法以免写入范围符）；
+   - `desktop/package.json` 的 `dependencies` 保持**精确版本** `"phonebeam": "0.1.17"`（不带 `^`/`~`，D-02 冻结；不采用 `pnpm add phonebeam` 默认写法以免写入范围符）；
    - 提交 `desktop/pnpm-lock.yaml`（含 integrity）；`desktop/.npmrc` 已是 `node-linker=hoisted`（`node_modules` 扁平复制，`forge.config.cjs` 的打包白名单与 `node_modules/.pnpm` 忽略规则无需改）；`desktop/pnpm-workspace.yaml` 的 `onlyBuiltDependencies` 无需追加——实读 `phonebeam` 的 `scripts` 只有 `prepack`（发布前复制二进制，安装时不执行）；
    - 不把 `phonebeam` 安装到 `renderer/`，不 `import 'phonebeam'` 进渲染器 bundle：渲染器只在运行时从 `http://127.0.0.1:<port>/embed.js` 加载内嵌组件（与上游 JS 保持运行期隔离，也符合「renderer 是唯一前端、依赖锁文件在 renderer」的约定）。
 2. **electron-forge 打包（`desktop/forge.config.cjs`）**
@@ -163,7 +163,7 @@
    - 开发态不传 `exe`，包内 `resolveExe()` 自己找到 `desktop/node_modules/phonebeam/npm/bin/phonebeam.exe`（`options.exe` → `PHONEBEAM_EXE` → 包内 `npm/bin/phonebeam.exe` → 源码 `target/` → PATH）；
    - **P0-11 必须验证**：`cd desktop; pnpm package` 后检查 `out/**/resources/app.asar.unpacked/node_modules/phonebeam/npm/bin/phonebeam.exe` 存在且安装包启动后能对真机开会话（不能只验证 `pnpm start` 开发态）。
 3. **GPL-3.0-only 分发义务（对外分发含 `phonebeam` 的安装包前必须全部满足）**
-   - 关于/设置页（设置 → 手机设备 的运行时卡片 + 「关于/第三方许可」）展示：`PhoneBeam`、版本 `0.1.2`、`GPL-3.0-only`、源码获取地址 `https://github.com/Siblingsl/phonebeam`、LICENSE 全文入口；
+   - 关于/设置页（设置 → 手机设备 的运行时卡片 + 「关于/第三方许可」）展示：`PhoneBeam`、版本 `0.1.17`、`GPL-3.0-only`、源码获取地址 `https://github.com/Siblingsl/phonebeam`、LICENSE 全文入口；
    - 新增并提交 `desktop/THIRD-PARTY-NOTICES.md`：列出组件名、版本、许可证、来源 URL、使用方式（pnpm 依赖 + 内嵌 `<phone-beam>` + 主进程调用 npm 包装）、随包路径与二进制 SHA-256；
    - 不对 PhoneBeam 施加 GPL 禁止的额外限制（不得加禁止逆向/禁止修改条款）；若我们修改其源码，修改部分必须以 GPL-3.0-only 公开；
    - **对外商业发布前做一次法务/开源合规评审**：GPL 组件随 Electron 安装包分发（聚合 vs 衍生）需要专业确认。为降低风险，代码上保持清晰隔离：`require('phonebeam')` 只出现在 `desktop/src/device-connector/phonebeam-transport.ts` 一个文件；渲染器不把 `embed.js` 打进自身 bundle，只在运行时从 `127.0.0.1` 加载；`DeviceTransport` 适配层保留，可随时换 scrcpy / 外部运行时。
@@ -1007,12 +1007,13 @@ export interface DeviceSessionInfo {
   // session.embed / session.ws / session.health / session.stop() / session.onEnded(cb) / session.child
   ```
 - `startPhoneBeam` 失败时其 Promise 自带 reject（退出码 + stderr 尾部 20 行）；外层 25s 超时只用于 UI 提示，**超时后不立即重启**，先查 `/health` 与 `listPhoneDevices()` 避免重复拉起进程（包的包装函数在 ready 前不暴露 child，见 §12 风险）。
+- **0.1.17 访问控制与单控制端租约（2026-12-24 实测）**：无 `--allow-origin` 时 `session.allowed_origins=[]`，`?embed=1` 同源页面与主进程无 Origin 的 WS 连接均放行；`/embed.js` 返回 200。`/ws` 存在单控制端租约：某连接 `acquire` 或隐式控制后其他连接控制会收到 `control_rejected`。OPS 主进程（`command-runner.ts` 与 `ipc/device.ts` 的回退输入发送器）在发送控制动作前先发 `{type:"takeover"}`；`command-runner` 同时监听 `control_rejected` 并把写类命令回执记为失败 `device_action_failed`，不再静默成功。未在 `startPhoneBeam` 传 `token`/`allowOrigins`（`component` 跨源模式未启用）。
 
 ### 7.2 运行时定位与环境自检
 
 | 检查项 | 做法 | 返回 |
 |---|---|---|
-| PhoneBeam 运行时（pnpm 包） | 版本读 `desktop/node_modules/phonebeam/package.json` 的 `version`（期望 `0.1.2`）+ 二进制用包内 `resolveExe(options.exe)`（顺序：显式 `exe` → `PHONEBEAM_EXE` → 包内 `npm/bin/phonebeam.exe` → 源码 `target/` → PATH）；打包态 `exe` = `app.asar.unpacked/.../phonebeam.exe`；可选高级覆盖 `deviceConnector.exePath`（排最前） | `{ ok, path, version, source: 'bundled'|'override'|'env'|'missing', license: 'GPL-3.0-only', versionSupported: version==='0.1.2' }`；非 `0.1.2` 记 `versionSupported=false`（只读降级提示，§附录 A） |
+| PhoneBeam 运行时（pnpm 包） | 版本读 `desktop/node_modules/phonebeam/package.json` 的 `version`（期望 `0.1.17`）+ 二进制用包内 `resolveExe(options.exe)`（顺序：显式 `exe` → `PHONEBEAM_EXE` → 包内 `npm/bin/phonebeam.exe` → 源码 `target/` → PATH）；打包态 `exe` = `app.asar.unpacked/.../phonebeam.exe`；可选高级覆盖 `deviceConnector.exePath`（排最前） | `{ ok, path, version, source: 'bundled'|'override'|'env'|'missing', license: 'GPL-3.0-only', versionSupported: version==='0.1.17' }`；非 `0.1.17` 记 `versionSupported=false`（只读降级提示，§附录 A）；0.1.17 exe 自报 `phonebeam 0.1.17`，O-1 关闭 |
 | Android ADB | `where adb` + `adb version`（超时 3s） | `{ ok, path, version }`；缺失时 UI 给安装指引链接，不自动下载安装 |
 | Apple Mobile Device 服务 | Windows：查服务 `Apple Mobile Device Service`（`sc query "Apple Mobile Device Service"`）或 `%ProgramFiles%\Common Files\Apple\Mobile Device Support\` 存在 | `{ ok, detail }`；仅提示，不自动安装 iTunes |
 | 设备列表 | `listPhoneDevices({exe})`（外层超时 6s，串行，失败退避 10s） | `DeviceSummary[]`；异常时保留包 reject message（stderr 尾部）给诊断 |
@@ -1038,9 +1039,9 @@ export interface DeviceSessionInfo {
 
 ### 7.4 内嵌显示面（`renderer/lib/device-embed.ts` + `DeviceEmbed.tsx`）
 
-**总体**：画面解码与显示完全交给 `phonebeam@0.1.2` 的官方内嵌组件 `<phone-beam>`（Shadow DOM 封装，内部自带 WebCodecs 解码、尺寸/旋转自适应、指针手势），我们只写宿主封装与 Studio v7 外壳；默认**不自写** WebCodecs 解码器。
+**总体**：画面解码与显示完全交给 `phonebeam@0.1.17` 的官方内嵌能力（Shadow DOM 封装、WebCodecs 解码、尺寸/旋转自适应、指针手势），我们只写宿主封装与 Studio v7 外壳；默认**不自写** WebCodecs 解码器。
 
-> **实测口径（P0-12，2026-12-17）**：phonebeam@0.1.2 `/embed.js` 404、无独立 `<phone-beam>` 自定义元素，下述组件挂载 / `el.status` / 组件方法路径在本构建不可用；**当前默认启用本节第 5 条后备方案（iframe + 主进程 WS 输入）**，组件路径仅保留可配置，待上游补出组件入口并复测 P0-12/13 后再切。
+> **实测口径（P0-12 历史，2026-12-17）**：phonebeam@0.1.2 `/embed.js` 404、无独立 `<phone-beam>` 自定义元素，当时默认启用 iframe 后备方案。**2026-12-24 升级 0.1.17 实测**：`/embed.js` 返回 200、`?embed=1` 正常；但 renderer 页面与 `http://127.0.0.1:<port>` 跨源，0.1.17 的 `<phone-beam>` WS 握手需 `?token=` 或 `--allow-origin`，当前未接线，故 `embedMode` 仍默认 `iframe`（同源纯画面，无需 token）；`component` 保留可配置，启用前需补 token/Origin 接线并复测。
 
 1. **脚本加载（按 origin 去重）**：
    - `session.embedUrl`（`http://127.0.0.1:<port>/?embed=1`）取 origin：`new URL(embedUrl).origin` → 脚本地址 `${origin}/embed.js`；
@@ -1139,7 +1140,7 @@ export interface DeviceSessionInfo {
 | `deviceSaveScreenshot(sessionId)` | — | `{ ok, path }`（主进程截屏面 `capturePage().toPNG()` → `dialog.showSaveDialog`，默认名 `ops-device-<name>-YYYYMMDD-HHmmss.png`） |
 | `devicePickRuntimeExe()` | — | `{ ok, path? }`（仅文件选择对话框，筛选 `phonebeam.exe`；写入 `exePath` 高级覆盖） |
 | `deviceLocalAudit()` | — | `{ ok, entries: 最近 10 条本机执行摘要（时间/动作/成功/错误码） }`（不含截图与文本内容；主进程内存 ring buffer 保留最近 50 条，不落盘、不上报） |
-| `deviceGetLicense()` | — | `{ ok, name:'PhoneBeam', version:'0.1.2', license:'GPL-3.0-only', sourceUrl, text(主进程读包内 LICENSE 全文，≤64KB), noticesPath }`（设置页「查看许可」与「关于 → 第三方许可」共用此接口渲染模态） |
+| `deviceGetLicense()` | — | `{ ok, name:'PhoneBeam', version:'0.1.17', license:'GPL-3.0-only', sourceUrl, text(主进程读包内 LICENSE 全文，≤64KB), noticesPath }`（设置页「查看许可」与「关于 → 第三方许可」共用此接口渲染模态） |
 
 **本地 IPC 错误码（`{ok:false, code, message}` 的 code 取值）**：`desktop_only`（Web 端或桥不存在）、`device_grant_active`（有 AI 租约时尝试关闭投屏）、`device_local_not_found`（deviceKey 未匹配到本机设备）、`device_session_not_found`、`device_list_timeout`、`device_start_timeout`、`device_invalid_args`、`device_internal`。主进程 handler 校验调用方 `event.senderFrame.url` 属于 OPS 业务窗主框架，否则拒绝 `device_invalid_args`（preload 不暴露 `ipcRenderer` 本身）。
 
@@ -1157,13 +1158,13 @@ export interface DeviceSessionInfo {
 
 ```powershell
 cd desktop
-pnpm add phonebeam@0.1.2 --save-exact     # 写入 dependencies："phonebeam": "0.1.2"
+pnpm add phonebeam@0.1.17 --save-exact     # 写入 dependencies："phonebeam": "0.1.17"
 # 提交：desktop/package.json + desktop/pnpm-lock.yaml（含 integrity）
 ```
 
 - 必须在 `desktop/` 安装（不是 `renderer/`、不是仓库根）：`desktop/tsconfig.json` 为 `module: CommonJS` + `esModuleInterop`，`import { startPhoneBeam, listPhoneDevices } from 'phonebeam'` 可直接编译进 `.build/device-connector/phonebeam-transport.js`；
 - `desktop/.npmrc` 已是 `node-linker=hoisted`，`node_modules/phonebeam/...` 以扁平结构存在，现有 `forge.config.cjs` 的 `ignore`（`/^\/node_modules\/\.pnpm(\/|$)/`）不会影响它；`pnpm-workspace.yaml` 的 `onlyBuiltDependencies` 不需要加 `phonebeam`（实读其 `scripts` 只有 `prepack`，安装期不执行）；
-- 不允许 `pnpm add phonebeam`（会写 `^0.1.2`）；升级版本必须改本文 §2.1/§2.5/§16 并重跑 P0-11～13。
+- 不允许 `pnpm add phonebeam`（会写 `^` 范围符）；升级版本必须改本文 §2.1/§2.5/§16 并重跑 P0-11～13；2026-12-24 已按 owner 指示由 0.1.2 精确升级至 0.1.17。
 
 **`desktop/forge.config.cjs` 变更（打包解包）**
 
@@ -1193,7 +1194,7 @@ Get-FileHash 'out\OPS Desktop-win32-x64\resources\app.asar.unpacked\node_modules
 ```
 
 **运行时与许可展示**（设置 → 手机设备 卡片 2 / 关于页）：
-「PhoneBeam 0.1.2 · 第三方开源运行时 · GPL-3.0-only · 随 OPS 分发 · [查看 LICENSE] [源码仓库]」；链接指向本地 `LICENSE` 文本视图（来自 `node_modules/phonebeam/LICENSE` 复制进关于页资源或运行时读取）与外链仓库地址；README 说明 OPS 未修改 PhoneBeam。
+「PhoneBeam 0.1.17 · 第三方开源运行时 · GPL-3.0-only · 随 OPS 分发 · [查看 LICENSE] [源码仓库]」；链接指向本地 `LICENSE` 文本视图（来自 `node_modules/phonebeam/LICENSE` 复制进关于页资源或运行时读取）与外链仓库地址；README 说明 OPS 未修改 PhoneBeam。
 
 ### 7.11 轮询节奏、桌面通道函数与降级开关（实现对照表）
 
@@ -1276,7 +1277,7 @@ export const postDeviceCommandReceipt = (id: string, body: DeviceReceiptBody) =>
 │ 并在你逐张确认的前提下交给 AI 操作。画面与指令只在本机流转。                │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 1 环境自检                                                              │
-│   ● PhoneBeam 运行时    0.1.2 · 已随 OPS 安装（GPL-3.0-only）  [查看许可] │
+│   ● PhoneBeam 运行时    0.1.17 · 已随 OPS 安装（GPL-3.0-only）  [查看许可] │
 │                         [高级：覆盖运行时路径…]                         │
 │   ● Android ADB         1.0.41 未检测到            [查看安装指引]        │
 │   ● Apple Mobile Device 服务   已安装（运行中）                          │
@@ -1436,7 +1437,7 @@ export const postDeviceCommandReceipt = (id: string, body: DeviceReceiptBody) =>
 | 服务端 flag 关 | 设置/设备坞 | 「设备连接器尚未启用（服务端未打开 device_connector）。」 | 不显示操作按钮 |
 | 本地总开关关 | 设置 | 「手机设备连接器未开启」 | [开启手机设备] |
 | Web 端访问 `/agent/devices` 或 `/settings/local/devices` | 页面 | 「手机设备连接器仅在 OPS 桌面端可用。」 | [下载桌面端] |
-| 运行时缺失/二进制被拦截/版本不符 | 设置/设备坞 | 「未找到随 OPS 安装的手机投屏运行时（PhoneBeam 0.1.2），可能被杀毒软件隔离；可在设置 → 手机设备 查看或高级覆盖路径。」 | [去设置] |
+| 运行时缺失/二进制被拦截/版本不符 | 设置/设备坞 | 「未找到随 OPS 安装的手机投屏运行时（PhoneBeam 0.1.17），可能被杀毒软件隔离；可在设置 → 手机设备 查看或高级覆盖路径。」 | [去设置] |
 | 内嵌组件加载失败（embed.js 失败/超时） | 画面区 | 「画面组件加载失败，请重新连接手机。」 | [重新连接]（重新启动会话） |
 | `<phone-beam>` 报错 / WS 断开 | 画面区/状态条 | 「画面连接已断开，正在重连…」/「连接已断开」 | [重新连接] |
 | ADB 未安装 | 设置 | 「未检测到 adb：Android 投屏需要 Android Platform Tools。」 | [查看安装指引] |
@@ -1572,8 +1573,8 @@ renderer/
 
 ### 9.6 许可证合规再述（D-01 已拍板：pnpm 安装 + 内嵌式 + 随包分发）
 
-- **事实**：`phonebeam@0.1.2` 为 GPL-3.0-only；D-01 决定在 `desktop/` 用 pnpm 安装并随 OPS 安装包分发（`node_modules/phonebeam` 含 `bin/phonebeam.exe` 与 `npm/index.js`），渲染器运行时加载其 `embed.js` 使用 `<phone-beam>`。
-- **必须履行**（与 §2.5 第 3 条一致）：设置「手机设备」运行时卡片 + 「关于 → 第三方许可」展示 `PhoneBeam 0.1.2 · GPL-3.0-only · 随 OPS 分发`、LICENSE 全文、源码仓库地址与「OPS 未修改其代码」声明；`desktop/THIRD-PARTY-NOTICES.md` 记录版本/许可证/来源/路径/SHA-256；不添加 GPL 禁止的额外限制。
+- **事实**：`phonebeam@0.1.17` 为 GPL-3.0-only（2026-12-24 由 0.1.2 升级）；D-01 决定在 `desktop/` 用 pnpm 安装并随 OPS 安装包分发（`node_modules/phonebeam` 含 `bin/phonebeam.exe` 与 `npm/index.js`、`npm/embed.js`）。
+- **必须履行**（与 §2.5 第 3 条一致）：设置「手机设备」运行时卡片 + 「关于 → 第三方许可」展示 `PhoneBeam 0.1.17 · GPL-3.0-only · 随 OPS 分发`、LICENSE 全文、源码仓库地址与「OPS 未修改其代码」声明；`desktop/THIRD-PARTY-NOTICES.md` 记录版本/许可证/来源/路径/SHA-256；不添加 GPL 禁止的额外限制。
 - **代码隔离**：`require('phonebeam')` 仅出现在 `phonebeam-transport.ts`；`embed.js` 不复制进 renderer bundle、不进 `renderer/package.json`；若未来修改 PhoneBeam 源码，修改部分必须按 GPL-3.0-only 公开并回写本文。
 - **发布门禁**：对外商业分发前完成法务/开源合规评审（GPL 组件与 Electron 聚合边界）；评审前允许内部开发/测试分发，但安装包「关于」页必须已具备上述许可信息。
 
@@ -1903,9 +1904,9 @@ func deviceConnectorTools() []AgentTool { return []AgentTool{
 
 ```powershell
 cd desktop
-pnpm add phonebeam@0.1.2 --save-exact
-# package.json → "dependencies": { "phonebeam": "0.1.2", ... }；pnpm-lock.yaml 一并提交
-# node_modules/phonebeam/{package.json, LICENSE, README.md, README.en.md, llms.txt, npm/index.js, npm/index.d.ts, npm/cli.js, npm/bin/phonebeam.exe}
+pnpm add phonebeam@0.1.17 --save-exact
+# package.json → "dependencies": { "phonebeam": "0.1.17", ... }；pnpm-lock.yaml 一并提交
+# node_modules/phonebeam/{package.json, LICENSE, README.md, README.en.md, llms.txt, npm/index.js, npm/index.d.ts, npm/embed.js, npm/embed.d.ts, npm/cli.js, npm/bin/phonebeam.exe}
 ```
 
 **2) 主进程（`phonebeam-transport.ts` 唯一引用处）**
@@ -1967,7 +1968,7 @@ packagerConfig: {
 - 不 `require('phonebeam')` 于 `renderer/`；不复制 `embed.js` / `index.html` 源码进仓库；
 - 不自写 WebCodecs 解码页/协议客户端替代 `<phone-beam>`（仅主进程 AI 输入与兜底方案用协议）；
 - 不传 `window: true` / `open: true`（不弹 Chrome `--app` 窗口）；
-- 不把 `phonebeam` 写成 `^0.1.2` 或升级版本（升级须改本文并重跑 P0-11～13）。
+- 不把 `phonebeam` 写成 `^` 范围符或擅自升级版本（升级须改本文并重跑 P0-11～13；当前精确版本 0.1.17）。
 
 ---
 
@@ -1977,9 +1978,9 @@ packagerConfig: {
 - [ ] 所有写类设备动作只能经「单张确认卡 → 用户确认 → `/agent/device/commands`」入队；无任何批量入口
 - [ ] 工具返回、日志、审计、UI 中都没有完整 serial / UDID
 - [ ] flag 关 / 本地开关关 / 模型无 vision / 设备离线 / 运行时缺失，五类降级全部有如实文案且不画假按钮
-- [ ] `desktop/package.json` 为 `"phonebeam": "0.1.2"`（精确版本），`pnpm-lock.yaml` 已提交；`forge.config.cjs` 已 `asar.unpack` `**/node_modules/phonebeam/**`，`pnpm package` 产物中 `app.asar.unpacked/.../phonebeam.exe` 存在并跑通 R-12
+- [ ] `desktop/package.json` 为 `"phonebeam": "0.1.17"`（精确版本），`pnpm-lock.yaml` 已提交；`forge.config.cjs` 已 `asar.unpack` `**/node_modules/phonebeam/**`，`pnpm package` 产物中 `app.asar.unpacked/.../phonebeam.exe` 存在并跑通 R-12
 - [ ] `require('phonebeam')` 只出现在 `phonebeam-transport.ts`；`renderer/` 无 `phonebeam` 依赖/源码拷贝；`embed.js` 仅运行时从 `http://127.0.0.1:<port>` 加载
-- [ ] 设置「手机设备」与「关于/第三方许可」展示 PhoneBeam 0.1.2、GPL-3.0-only、LICENSE 全文与源码仓库；`desktop/THIRD-PARTY-NOTICES.md` 已提交（含 SHA-256）
+- [ ] 设置「手机设备」与「关于/第三方许可」展示 PhoneBeam 0.1.17、GPL-3.0-only、LICENSE 全文与源码仓库；`desktop/THIRD-PARTY-NOTICES.md` 已提交（含 SHA-256）
 - [ ] 新增路由、迁移、flag 已在 D 编号与守卫基线登记
 - [ ] mock E2E 与真机验收分开记录；未验项有风险说明
 - [ ] Studio v7 token 检查（无紫色/糖果字面量）、1440 light/dark + 1024 + 960 截图已归档
@@ -1993,8 +1994,8 @@ packagerConfig: {
 
 | 编号 | 议题 | 结论 / 推荐默认 | 备选 / 影响 |
 |---|---|---|---|
-| D-01 | PhoneBeam 安装与分发方式 | **已拍板（2026-12-17 owner）**：`desktop/` 用 pnpm 安装 `phonebeam@0.1.2`（精确版本），随 OPS 安装包分发（`asar.unpack`）；画面用内嵌式——首选官方 `<phone-beam>` Web Component（运行时加载 `embed.js`），`session.embed` iframe 兜底；主进程用包 API `listPhoneDevices/startPhoneBeam`。配套履行 §2.5 GPL 义务与 §7.10 打包细则 | 若后续法务不接受随包分发的 GPL 边界：切回「外部可选运行时」（只改依赖/打包配置与 `phonebeam-transport.ts`，`DeviceTransport` 与 UI 不变）或 Android 换 scrcpy（Apache-2.0） |
-| D-02 | 运行时版本策略 | **已拍板（2026-12-17）**：精确版本 `"phonebeam": "0.1.2"`（`--save-exact`），锁 `desktop/pnpm-lock.yaml`；非 `0.1.2` 记 `versionSupported=false`（只读降级提示，禁用写类）；升级须改本文并重跑 P0-11～13 | 允许浮动版本：不接受 |
+| D-01 | PhoneBeam 安装与分发方式 | **已拍板（2026-12-17 owner）**：`desktop/` 用 pnpm 安装 `phonebeam`（精确版本，2026-12-24 升级至 0.1.17），随 OPS 安装包分发（`asar.unpack`）；画面用内嵌式——首选官方 `<phone-beam>` Web Component（运行时加载 `embed.js`），`session.embed` iframe 兜底；主进程用包 API `listPhoneDevices/startPhoneBeam`。配套履行 §2.5 GPL 义务与 §7.10 打包细则 | 若后续法务不接受随包分发的 GPL 边界：切回「外部可选运行时」（只改依赖/打包配置与 `phonebeam-transport.ts`，`DeviceTransport` 与 UI 不变）或 Android 换 scrcpy（Apache-2.0） |
+| D-02 | 运行时版本策略 | **已拍板（2026-12-17；2026-12-24 owner 指示升级后更新）**：精确版本 `"phonebeam": "0.1.17"`（`--save-exact`），锁 `desktop/pnpm-lock.yaml`；非 `0.1.17` 记 `versionSupported=false`（只读降级提示，禁用写类）；升级须改本文并重跑 P0-11～13 | 允许浮动版本：不接受 |
 | D-03 | 支持平台 | v1 仅 Windows 桌面端（与 Electron 打包目标一致，包内仅带 Windows x64 exe）；macOS 留到打包 macOS 时另评 | — |
 | D-04 | v1 设备能力范围 | vision-only：observe 截图 + tap/swipe/scroll/text/key；**不做**应用启动/深链/UI 树/多指/剪贴板；人工先打开 App | 加 UI 树（Android）进 v1：+2–3 周 |
 | D-05 | 确认粒度 | 每个写动作 1 张确认卡，无批量（遵守 D-117） | 若需批量授权须改 D-117/AGENTS 红线，另立大决策 |
@@ -2010,6 +2011,7 @@ packagerConfig: {
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.14 | 2026-12-24 | PhoneBeam 由 0.1.2 升级至 0.1.17（owner 指示）：`desktop/package.json` 精确版本与 lockfile 更新（integrity `sha512-PlPS…RlEw==`，exe 3,494,912 B SHA-256 `82030dba…878c`，exe 自报 0.1.17，O-1 版本串观察关闭）；`EXPECTED_VERSION`/`EXPECTED_PHONEBEAM_VERSION`、UI 许可/版本展示与 `desktop/THIRD-PARTY-NOTICES.md` 同步，`verify-package.cjs` 补 `npm/embed.js`/`embed.d.ts` 校验。适配 0.1.17 访问控制与单控制端租约：主进程 `command-runner.ts` 与 `ipc/device.ts` 发控制前先 `takeover`，`command-runner` 监听 `control_rejected` 回执 `device_action_failed`；默认 `embedMode` 仍为 iframe（同源无需 token）。实测：Android 真机（`phonebeam@0.1.17`）会话 ready、`/health` 字段兼容、`/embed.js` 200、A 持租约时 B 控制被 `control_rejected`、takeover 后成功；未重新真机验证 iOS 投屏与桌面全链路 E2E（以 CI 为准）。 |
 | v1.13 | 2026-12-21 | E-13R 设备连接器已知限制收口（§17）：UE-13-1 文本字符集强校验落地（服务端 `device_text` 拒绝非 ASCII，错误码 `device_invalid_args`/422；`DeviceTextInput` 前置拦截 + 提示；既有「桥 ok 不落字」放行测试按卡片说明同步改为断言拒绝，未放宽）；UE-13-2 真机硬禁区 E2E 标 **阻塞（外部：真实手机）**，复验步骤与期望登记 §17，`TestDeviceHardForbidden` 与 UI 守卫未改；UE-13-3 版本串核对：npm 包 0.1.2 / exe 自报 0.1.0 为上游 Rust 二进制版本串未同步，登记上游观察项 O-1，未改 `desktop/package.json`/lockfile；UE-13-4 GPL 合规清单整理进 `desktop/THIRD-PARTY-NOTICES.md`（运行时依赖许可证、聚合边界事实、分发前法务复核检查表），状态 **待法务复核**，不出具法律担保 |
 | v1.12 | 2026-12-19 | §10.6.1 补第七轮收口（R-6/R-7/R-8 新打包产物复验）：环境恢复后（Magpie `127.0.0.1:3425` 正常、iPhone 重新 USB 附着、Android 在线、PostgreSQL :5440 + API :8080 按已知 env 拉起），因 `gpt/auto` 当前上游后端不支持工具调用（`rt-setup-model.cjs` 自检 `tools_ok=false`）改用 `workbuddy-ai/deepseek-v4.1-flash`（自检 `core_ok=true/tools_ok=true/vision_ok=true`，`default`/`agent_chat` 路由指向之，`evidence/env/model-selftest.json` 已更新）；`dev/rt-r678-ai.cjs --target=packaged --evid=../packaged/evidence-r12-r7` 单次连续 **R6 PASS / R7 PASS / R8 PASS**（2026-12-19 15:44:29–15:47:05，默认随包运行时路径，`fatal=null`，`revoked_after_R6=1/R7=1`，全程无重试；证据 `docs/42-evidence/DEV-DC06-RT/packaged/evidence-r12-r7/`：R6 tap (45%,36%) 打开「WLAN 和互联网」页且 adb 焦点 oracle 通过；R7 iOS tap (27%,19%) 由桌面进入「天气」应用详情页；R8 取消卡 + 接管 `human_owned`/租约 `revoked`/DB `rejected`/命令 0）；harness 只加两处健壮性修正（上游瞬时 `ai_key_invalid` 等失败后等待重发同一消息 + DB oracle 前置检查，不改产品代码、不改判定口径、不伪造）；**删除 E-13 已知限制中的「待新产物复验」一项**（剩余：文本仅 ASCII、真机会话级硬禁区未端到端复验、O-1 版本串、GPL 法务复核），E-13 正式交付表述保持一致；同步 `docs/04 §13.3`、`docs/05 §18.5`、`docs/08 DEV-DC06-F1`、`docs/90 D-233`、`docs/42-evidence/DEV-DC06-RT/README.md` 第七轮与 `sanitization-check.md` |
 | v1.11 | 2026-12-19 | §10.6.1 补第七轮（收口）：**R-5 iOS 反控转通过**——`back` 在 iOS 为左边缘 swipe（`src/ios.rs`），第四轮发在无导航栈的桌面/照片 pager/Safari 故无 oracle，本轮在「设置 → 电池」页返回设置主列表 `mean_diff` 12.694（静止 0.004），六项 oracle 全过 + 控制条 13 键/rotate 拒（`evidence/r5-ios-control/r5-ios-control-packaged.json`，打包态新产物 23:31）；**文本 ASCII-only 口径固化**——上游 `hid.rs` 仅 US ASCII 且无剪贴板通道，Android/iOS 一致，`DeviceTextInput` 占位与 `device_text` 工具描述写明中文请人工粘贴（未加强校验，登记为未做项）；**证据脱敏清洗**（`sanitization-check.md`：38 文件 422 处等义替换、媒体 0 命中、残片清零、探索脚本与探针目录删除）；**新打包产物 R-12 镜像/控制条复验通过**（`packaged/evidence-r12/r12-mirror/`）；**R-6/R-7/R-8 在新产物上未取得落盘 PASS 证据**（机器断连 + 重启后 iPhone 未接 USB/模型网关上游不可达），最新 PASS 证据仍为第五轮 22:04 产物 `packaged/evidence-r12-r5/ai-default2/`，如实标注未复验。**E-13 正式交付（2026-12-19，带已知限制）**：`docs/04 §13`、`docs/08 DEV-DC06-F1`、`docs/90 D-233`、`docs/42-evidence/DEV-DC06-RT/README.md` 第七轮同步；§5.2 示例中真实 serial/UDID 前缀改为占位符（注：该条所记 R-6/R-7/R-8 新产物复验缺口已由 v1.12 补验全 PASS 关闭） |

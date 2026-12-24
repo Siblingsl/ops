@@ -17,7 +17,7 @@ import { resolveRuntime } from './phonebeam-transport';
 import type { RuntimeStatus } from './types';
 
 /** 期望的 PhoneBeam 包版本（与 D1 `EXPECTED_VERSION` 对齐）。 */
-export const EXPECTED_PHONEBEAM_VERSION = '0.1.2';
+export const EXPECTED_PHONEBEAM_VERSION = '0.1.17';
 export const RUNTIME_LICENSE = 'GPL-3.0-only';
 export const RUNTIME_SOURCE_URL = 'https://github.com/Siblingsl/phonebeam';
 

@@ -31,8 +31,8 @@ import type {
   RuntimeStatus,
 } from './types';
 
-/** 期望的 PhoneBeam 包版本（§7.2；非 0.1.2 记 `versionSupported=false`，只读降级提示）。 */
-export const EXPECTED_VERSION = '0.1.2';
+/** 期望的 PhoneBeam 包版本（§7.2；非 0.1.17 记 `versionSupported=false`，只读降级提示）。 */
+export const EXPECTED_VERSION = '0.1.17';
 
 const RUNTIME_LICENSE = 'GPL-3.0-only';
 const RUNTIME_SOURCE_URL = 'https://github.com/Siblingsl/phonebeam';
@@ -190,7 +190,7 @@ function classifyStartError(err: unknown): DeviceTransportError {
 
 /**
  * phonebeam 的外层设备状态 → OPS 契约状态（docs/45 §7.1 DeviceSummary.state）。
- * 实测 phonebeam@0.1.2：Android 已授权报 `device`，iOS 已连接报 `usb`（未信任报 `unpaired`）。
+ * 实测 phonebeam@0.1.17：Android 已授权报 `device`，iOS 已连接报 `usb`（未信任报 `unpaired`）。
  * 若原样透传 `usb`，服务端 device sync 会按枚举校验整包 422 `device_invalid_args`，
  * 导致 agent_device 为空、选择器置灰（DEV-DC06 D-3）。
  */

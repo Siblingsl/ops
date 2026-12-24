@@ -109,8 +109,21 @@ function makeSocketFactory(behavior = {}) {
       sent: [],
       on(ev, cb) { handlers[ev] = cb; },
       send(data) {
-        this.sent.push(JSON.parse(data));
+        const parsed = JSON.parse(data);
+        this.sent.push(parsed);
         if (behavior.sendError) throw behavior.sendError;
+        if (behavior.rejectControl && parsed.type !== 'takeover') {
+          setImmediate(() => {
+            if (handlers.message) {
+              handlers.message(Buffer.from(JSON.stringify({
+                type: 'control_rejected',
+                code: 'not_controller',
+                reason: 'not_controller',
+                message: 'not the controller: another client holds the device lease',
+              })));
+            }
+          });
+        }
       },
       close() { if (handlers.close) handlers.close(); },
       terminate() { if (handlers.close) handlers.close(); },
@@ -177,7 +190,7 @@ function receiptCall(gatewayCalls) {
 test('syncDeviceConnectors：POST /desktop/device-connectors/sync，body 透传', async () => {
   const { client, gatewayCalls } = makeRunner();
   const body = {
-    runtime: { name: 'phonebeam', version: '0.1.2', available: true, source: 'bundled', ai_consent: true },
+    runtime: { name: 'phonebeam', version: '0.1.17', available: true, source: 'bundled', ai_consent: true },
     devices: [{ platform: 'android', external_id: 'MOCK-A', name: 'ONEPLUS', state: 'device', connection: 'usb', os_version: '' }],
   };
   await client.syncDeviceConnectors(body);
@@ -320,11 +333,22 @@ test('tap：先 CAS 派发，WS 发送 {type:tap,x,y}，成功回执含 duration
     extraHeaders: undefined,
   });
   const socket = ws.sockets[0];
-  assert.deepEqual(socket.sent, [{ type: 'tap', x: 0.52, y: 0.38 }]);
+  assert.deepEqual(socket.sent, [{ type: 'takeover' }, { type: 'tap', x: 0.52, y: 0.38 }]);
   const receipt = receiptCall(gatewayCalls);
   assert.equal(receipt.body.ok, true);
   assert.equal(typeof receipt.body.result.duration_ms, 'number');
   assert.match(receipt.body.result.post_snapshot_sha256, /^[0-9a-f]{64}$/);
+});
+
+test('0.1.17 租约：控制被 control_rejected 时回执 device_action_failed，不假成功', async () => {
+  const { runner, gatewayCalls, ws } = makeRunner({ ws: makeSocketFactory({ rejectControl: true }) });
+  await runner.executeOnce(pendingCommand());
+  const socket = ws.sockets[0];
+  assert.deepEqual(socket.sent, [{ type: 'takeover' }, { type: 'tap', x: 0.52, y: 0.38 }]);
+  const receipt = receiptCall(gatewayCalls);
+  assert.equal(receipt.body.ok, false);
+  assert.equal(receipt.body.error_code, 'device_action_failed');
+  assert.match(receipt.body.error_message, /设备控制权未获取/);
 });
 
 test('swipe：WS 发送 {type:swipe,x1,y1,x2,y2,duration_ms}，稳定等待 duration+300ms', async () => {
@@ -333,7 +357,7 @@ test('swipe：WS 发送 {type:swipe,x1,y1,x2,y2,duration_ms}，稳定等待 dura
     action_kind: 'swipe',
     payload: { x1: 0.2, y1: 0.8, x2: 0.7, y2: 0.3, duration_ms: 300 },
   }));
-  assert.deepEqual(ws.sockets[0].sent, [{ type: 'swipe', x1: 0.2, y1: 0.8, x2: 0.7, y2: 0.3, duration_ms: 300 }]);
+  assert.deepEqual(ws.sockets[0].sent, [{ type: 'takeover' }, { type: 'swipe', x1: 0.2, y1: 0.8, x2: 0.7, y2: 0.3, duration_ms: 300 }]);
   assert.ok(timers.pendingMs().includes(600), 'swipe 等待 300+300=600ms');
   assert.equal(receiptCall(gatewayCalls).body.ok, true);
 });
@@ -344,7 +368,7 @@ test('scroll：WS 发送 {type:scroll,x,y,dx,dy}', async () => {
     action_kind: 'scroll',
     payload: { x: 0.5, y: 0.5, dx: 0, dy: -1 },
   }));
-  assert.deepEqual(ws.sockets[0].sent, [{ type: 'scroll', x: 0.5, y: 0.5, dx: 0, dy: -1 }]);
+  assert.deepEqual(ws.sockets[0].sent, [{ type: 'takeover' }, { type: 'scroll', x: 0.5, y: 0.5, dx: 0, dy: -1 }]);
   assert.equal(receiptCall(gatewayCalls).body.ok, true);
 });
 
@@ -354,14 +378,14 @@ test('text：WS 发送 {type:text,text}', async () => {
     action_kind: 'text',
     payload: { text: '你好 phonebeam' },
   }));
-  assert.deepEqual(ws.sockets[0].sent, [{ type: 'text', text: '你好 phonebeam' }]);
+  assert.deepEqual(ws.sockets[0].sent, [{ type: 'takeover' }, { type: 'text', text: '你好 phonebeam' }]);
   assert.equal(receiptCall(gatewayCalls).body.ok, true);
 });
 
 test('key：WS 发送 {type:key,name}；iOS rotate 拒绝 device_action_not_supported', async () => {
   const { runner, gatewayCalls, ws } = makeRunner();
   await runner.executeOnce(pendingCommand({ action_kind: 'key', payload: { name: 'back' } }));
-  assert.deepEqual(ws.sockets[0].sent, [{ type: 'key', name: 'back' }]);
+  assert.deepEqual(ws.sockets[0].sent, [{ type: 'takeover' }, { type: 'key', name: 'back' }]);
   assert.equal(receiptCall(gatewayCalls).body.ok, true);
 
   const second = makeRunner();

@@ -55,7 +55,7 @@ export interface RuntimeStatus {
   version: string;
   source: RuntimeSource;
   license: string;
-  /** 是否为期望的 0.1.2；非 0.1.2 为只读降级提示，不阻断自检展示。 */
+  /** 是否为期望的 0.1.17；非 0.1.17 为只读降级提示，不阻断自检展示。 */
   versionSupported: boolean;
   sourceUrl: string;
 }

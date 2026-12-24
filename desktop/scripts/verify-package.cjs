@@ -67,6 +67,8 @@ function main() {
   const relFiles = [
     'npm/bin/phonebeam.exe',
     'npm/index.js',
+    'npm/embed.js',
+    'npm/embed.d.ts',
     'package.json',
     'LICENSE',
   ];
@@ -114,7 +116,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log('[verify-package] 全部通过：phonebeam 0.1.2 运行时已随包解包，exe 哈希一致，LICENSE 随包。');
+  console.log('[verify-package] 全部通过：phonebeam 0.1.17 运行时已随包解包，exe 哈希一致，LICENSE 随包。');
   process.exit(0);
 }
 

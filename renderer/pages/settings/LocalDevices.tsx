@@ -322,8 +322,8 @@ export default function LocalDevices() {
   const runtimeText = !runtime
     ? '正在检测 PhoneBeam 运行时…'
     : runtime.runtime.ok
-      ? `${runtime.runtime.version || '0.1.2'} · 已随 OPS 安装（${runtime.runtime.license || 'GPL-3.0-only'}）`
-      : '未找到随 OPS 安装的手机投屏运行时（PhoneBeam 0.1.2），可能被杀毒软件隔离'
+      ? `${runtime.runtime.version || '0.1.17'} · 已随 OPS 安装（${runtime.runtime.license || 'GPL-3.0-only'}）`
+      : '未找到随 OPS 安装的手机投屏运行时（PhoneBeam 0.1.17），可能被杀毒软件隔离'
   const adbText = !runtime ? '正在检测…' : runtime.android.ok ? `adb ${runtime.android.detail}` : '未检测到 adb：Android 投屏需要 Android Platform Tools。'
   const iosText = !runtime ? '正在检测…' : runtime.ios.ok ? '已安装（运行中）' : (runtime.ios.detail || '未检测到 Apple Mobile Device 服务。')
   const consentOn = settings?.aiConsent ?? false

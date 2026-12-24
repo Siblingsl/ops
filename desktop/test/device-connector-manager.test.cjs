@@ -84,7 +84,7 @@ function makeTransport(devices = [DEVICE_A]) {
       return {
         ok: true,
         path: 'phonebeam.exe',
-        version: '0.1.2',
+        version: '0.1.17',
         source: 'bundled',
         license: 'GPL-3.0-only',
         versionSupported: true,

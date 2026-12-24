@@ -125,6 +125,8 @@ function createFallbackInputSender(registry: SessionRegistry) {
       ws.once('error', () => { clearTimeout(timer); reject(new Error('device_action_failed')); });
     });
     try {
+      // PhoneBeam 0.1.17 起单控制端租约：先接管再发动作，避免内嵌 iframe 持有租约时被 control_rejected。
+      ws.send(JSON.stringify({ type: 'takeover' }));
       ws.send(JSON.stringify(action));
     } finally {
       try { ws.close(); } catch { /* 连接已关闭 */ }
