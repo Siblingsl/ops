@@ -1,0 +1,608 @@
+{
+  "capturedAt": "2026-12-24T05:07:37.075Z",
+  "operation": {
+    "operation": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "available_actions": [],
+      "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+      "counters": {
+        "changed": 3,
+        "content_received": 0,
+        "created": 0,
+        "discovered": 2,
+        "failed": 0,
+        "metrics_adopted": 0,
+        "metrics_observed": 2,
+        "pending_confirmation": 2,
+        "skipped": 0,
+        "unchanged": 0
+      },
+      "coverage": {
+        "catalog": {
+          "consistency": "best_effort",
+          "failed": 0,
+          "partition": "notes",
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "complete",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "content": {
+          "capability_state": "supported",
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "complete",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "metrics": {
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "complete",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "profile": {
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "complete",
+          "succeeded": 0,
+          "total_count": null
+        }
+      },
+      "created_at": "2026-12-24T04:47:57.548092Z",
+      "effective_mode": "incremental",
+      "expires_at": "2026-12-31T13:02:10.689282+08:00",
+      "frozen_scope": {
+        "content_capability_state": "supported",
+        "external_account_key": "xhs_user_id:***",
+        "platform": "xhs",
+        "requested_mode": "incremental",
+        "scope_upper_bound": "2026-12-24T04:47:57.5480926Z"
+      },
+      "id": "5502d787-f674-44b4-a876-72b0161d8de3",
+      "kind": "account_sync",
+      "last_error": {
+        "code": "platform_login_required"
+      },
+      "next_allowed_at": null,
+      "pause_reason": null,
+      "revision": 19,
+      "scope_upper_bound": "2026-12-24T04:47:57.5480926Z",
+      "stage": "complete",
+      "status": "succeeded"
+    }
+  },
+  "operations": {
+    "items": [
+      {
+        "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+        "available_actions": [],
+        "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+        "counters": {
+          "changed": 3,
+          "content_received": 0,
+          "created": 0,
+          "discovered": 2,
+          "failed": 0,
+          "metrics_adopted": 0,
+          "metrics_observed": 2,
+          "pending_confirmation": 2,
+          "skipped": 0,
+          "unchanged": 0
+        },
+        "coverage": {
+          "catalog": {
+            "consistency": "best_effort",
+            "failed": 0,
+            "partition": "notes",
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "content": {
+            "capability_state": "supported",
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "metrics": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "profile": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          }
+        },
+        "created_at": "2026-12-24T04:47:57.548092Z",
+        "effective_mode": "incremental",
+        "expires_at": "2026-12-31T13:02:10.689282+08:00",
+        "frozen_scope": {
+          "content_capability_state": "supported",
+          "external_account_key": "xhs_user_id:***",
+          "platform": "xhs",
+          "requested_mode": "incremental",
+          "scope_upper_bound": "2026-12-24T04:47:57.5480926Z"
+        },
+        "id": "5502d787-f674-44b4-a876-72b0161d8de3",
+        "kind": "account_sync",
+        "last_error": {
+          "code": "platform_login_required"
+        },
+        "next_allowed_at": null,
+        "pause_reason": null,
+        "revision": 19,
+        "scope_upper_bound": "2026-12-24T04:47:57.5480926Z",
+        "stage": "complete",
+        "status": "succeeded"
+      },
+      {
+        "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+        "available_actions": [],
+        "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+        "counters": {
+          "changed": 0,
+          "content_received": 0,
+          "created": 0,
+          "discovered": 0,
+          "failed": 0,
+          "metrics_adopted": 0,
+          "metrics_observed": 1,
+          "pending_confirmation": 1,
+          "skipped": 0,
+          "unchanged": 0
+        },
+        "coverage": {
+          "catalog": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "content": {
+            "capability_state": "supported",
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "metrics": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "profile": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          }
+        },
+        "created_at": "2026-12-24T03:34:19.69009Z",
+        "effective_mode": "explicit",
+        "expires_at": "2026-12-31T11:34:19.69009+08:00",
+        "frozen_scope": {
+          "content_capability_state": "supported",
+          "external_account_key": "xhs_user_id:***",
+          "platform": "xhs",
+          "requested_mode": "explicit",
+          "scope_upper_bound": "2026-12-24T03:34:19.6900907Z",
+          "target_count": 1,
+          "target_scope": "explicit",
+          "targets": [
+            {
+              "external_id": "***",
+              "platform_work_id": "a2a6a7e6-3952-4a5a-878d-5a5b608135e9"
+            }
+          ],
+          "targets_as_of": "2026-12-24T03:34:19.680997Z"
+        },
+        "id": "99db211c-43a5-459c-b54a-f666155bccb9",
+        "kind": "metrics_refresh",
+        "last_error": null,
+        "next_allowed_at": null,
+        "pause_reason": null,
+        "revision": 4,
+        "scope_upper_bound": "2026-12-24T03:34:19.6900907Z",
+        "stage": "complete",
+        "status": "succeeded"
+      },
+      {
+        "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+        "available_actions": [],
+        "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+        "counters": {
+          "changed": 0,
+          "content_received": 0,
+          "created": 0,
+          "discovered": 0,
+          "failed": 0,
+          "metrics_adopted": 0,
+          "metrics_observed": 0,
+          "pending_confirmation": 0,
+          "skipped": 0,
+          "unchanged": 0
+        },
+        "coverage": {
+          "catalog": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "content": {
+            "capability_state": "supported",
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "metrics": {
+            "reason": null,
+            "state": "complete",
+            "target_count": 0
+          },
+          "profile": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          }
+        },
+        "created_at": "2026-12-24T03:18:21.671091Z",
+        "effective_mode": "due_and_recent",
+        "expires_at": "2026-12-31T11:18:21.671091+08:00",
+        "frozen_scope": {
+          "content_capability_state": "supported",
+          "external_account_key": "xhs_user_id:***",
+          "platform": "xhs",
+          "requested_mode": "due_and_recent",
+          "scope_upper_bound": "2026-12-24T03:18:21.6710918Z",
+          "target_count": 0,
+          "target_scope": "due_and_recent",
+          "targets_as_of": "2026-12-24T03:18:21.6580678Z"
+        },
+        "id": "25332cb5-9424-4168-a024-33babbb72961",
+        "kind": "metrics_refresh",
+        "last_error": null,
+        "next_allowed_at": null,
+        "pause_reason": null,
+        "revision": 1,
+        "scope_upper_bound": "2026-12-24T03:18:21.6710918Z",
+        "stage": "complete",
+        "status": "succeeded"
+      },
+      {
+        "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+        "available_actions": [],
+        "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+        "counters": {
+          "changed": 1,
+          "content_received": 2,
+          "created": 0,
+          "discovered": 2,
+          "failed": 1,
+          "metrics_adopted": 0,
+          "metrics_observed": 2,
+          "pending_confirmation": 2,
+          "skipped": 0,
+          "unchanged": 2
+        },
+        "coverage": {
+          "catalog": {
+            "consistency": "best_effort",
+            "failed": 0,
+            "partition": "notes",
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "content": {
+            "capability_state": "supported",
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "metrics": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "profile": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          }
+        },
+        "created_at": "2026-12-24T03:09:40.751976Z",
+        "effective_mode": "incremental",
+        "expires_at": "2026-12-31T11:09:40.751976+08:00",
+        "frozen_scope": {
+          "content_capability_state": "supported",
+          "external_account_key": "xhs_user_id:***",
+          "platform": "xhs",
+          "requested_mode": "incremental",
+          "scope_upper_bound": "2026-12-24T03:09:40.7519762Z"
+        },
+        "id": "42abb79b-7a78-485d-9d5c-75fa6f348354",
+        "kind": "account_sync",
+        "last_error": null,
+        "next_allowed_at": null,
+        "pause_reason": null,
+        "revision": 16,
+        "scope_upper_bound": "2026-12-24T03:09:40.7519762Z",
+        "stage": "complete",
+        "status": "succeeded"
+      },
+      {
+        "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+        "available_actions": [],
+        "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+        "counters": {
+          "changed": 1,
+          "content_received": 0,
+          "created": 2,
+          "discovered": 2,
+          "failed": 0,
+          "metrics_adopted": 0,
+          "metrics_observed": 2,
+          "pending_confirmation": 2,
+          "skipped": 0,
+          "unchanged": 0
+        },
+        "coverage": {
+          "catalog": {
+            "consistency": "best_effort",
+            "failed": 0,
+            "partition": "notes",
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "content": {
+            "capability_state": "supported",
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "metrics": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "not_started",
+            "succeeded": 0,
+            "total_count": null
+          },
+          "profile": {
+            "failed": 0,
+            "pending": 0,
+            "range": null,
+            "reason": null,
+            "state": "complete",
+            "succeeded": 0,
+            "total_count": null
+          }
+        },
+        "created_at": "2026-12-24T01:59:41.853598Z",
+        "effective_mode": "initial",
+        "expires_at": "2026-12-31T09:59:41.853598+08:00",
+        "frozen_scope": {
+          "content_capability_state": "supported",
+          "external_account_key": "xhs_user_id:***",
+          "platform": "xhs",
+          "requested_mode": "incremental",
+          "scope_upper_bound": "2026-12-24T01:59:41.8535986Z"
+        },
+        "id": "3d459d90-60ee-421a-a878-256e9d14afd2",
+        "kind": "account_sync",
+        "last_error": {
+          "code": "platform_run_expired"
+        },
+        "next_allowed_at": null,
+        "pause_reason": null,
+        "revision": 35,
+        "scope_upper_bound": "2026-12-24T01:59:41.8535986Z",
+        "stage": "complete",
+        "status": "failed"
+      }
+    ],
+    "next_cursor": null
+  },
+  "connection": {
+    "connection": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "adoption_revision": 1,
+      "authorization_revision": 1,
+      "auto_adopt": false,
+      "auto_collect": false,
+      "availability": "ready",
+      "consented_at": "2026-12-24T09:57:30.350037+08:00",
+      "external_account_key": "xhs_user_id:***",
+      "failure_count": 0,
+      "id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+      "is_holder": true,
+      "last_seen_at": "2026-12-24T13:07:19.565562+08:00",
+      "last_verified_at": "2026-12-24T13:01:31.599402+08:00",
+      "next_due_at": "2026-12-25T13:07:39.728297+08:00",
+      "platform": "xhs",
+      "platform_consent_version": 1,
+      "state": "active",
+      "sync_capabilities": {
+        "catalog": "supported",
+        "content": "supported",
+        "metrics": "supported"
+      }
+    }
+  },
+  "profile": {
+    "snapshot": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "adapter_version": "xhs-1",
+      "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+      "bio": null,
+      "display_name": "造***",
+      "field_states": {
+        "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+        "bio": "unknown",
+        "display_name": "造***",
+        "public_account_id": "5472***084",
+        "remote_account_type": "present",
+        "verified_type": "unknown"
+      },
+      "mapping_version": 1,
+      "observed_at": "2026-12-24T13:02:47.627+08:00",
+      "public_account_id": "5472***084",
+      "remote_account_type": "creator",
+      "revision": 3,
+      "safe_fields": {},
+      "verified_type": null
+    },
+    "state": "available"
+  },
+  "works": {
+    "items": [
+      {
+        "canonical_url": null,
+        "content_error_code": null,
+        "content_observed_at": "2026-12-24T11:13:16.992+08:00",
+        "content_state": "complete",
+        "cover_ref": null,
+        "created_at": "2026-12-24T02:52:50.113906Z",
+        "external_id": "***",
+        "field_coverage": {
+          "author_display": "unknown",
+          "body_structure": "unknown",
+          "body_text": "present",
+          "canonical_url": "unknown",
+          "cover_ref": "unknown",
+          "media_refs": "unknown",
+          "published_at": "present",
+          "remote_updated_at": "unknown",
+          "summary": "unknown",
+          "tags": "unknown",
+          "title": "present",
+          "topics": "unknown"
+        },
+        "id": "a2a6a7e6-3952-4a5a-878d-5a5b608135e9",
+        "is_bound": false,
+        "last_seen_at": "2026-12-24T13:04:45.577628+08:00",
+        "latest_metric_as_of_at": "2026-12-24T13:04:34.355+08:00",
+        "latest_metric_observed_at": "2026-12-24T13:04:34.355+08:00",
+        "published_at": "2026-11-24T12:33:00+08:00",
+        "remote_content_type": "image_note",
+        "remote_status": "published",
+        "remote_updated_at": null,
+        "revision": 3,
+        "summary": "",
+        "title": "工位上的松弛感"
+      },
+      {
+        "canonical_url": null,
+        "content_error_code": null,
+        "content_observed_at": "2026-12-24T11:15:46.612+08:00",
+        "content_state": "complete",
+        "cover_ref": null,
+        "created_at": "2026-12-24T02:52:50.113906Z",
+        "external_id": "***",
+        "field_coverage": {
+          "author_display": "unknown",
+          "body_structure": "unknown",
+          "body_text": "present",
+          "canonical_url": "unknown",
+          "cover_ref": "unknown",
+          "media_refs": "unknown",
+          "published_at": "present",
+          "remote_updated_at": "unknown",
+          "summary": "unknown",
+          "tags": "unknown",
+          "title": "present",
+          "topics": "unknown"
+        },
+        "id": "4f17bf43-5a6e-4f7a-aa06-632f21b52c7f",
+        "is_bound": false,
+        "last_seen_at": "2026-12-24T13:04:45.577628+08:00",
+        "latest_metric_as_of_at": "2026-12-24T13:04:34.355+08:00",
+        "latest_metric_observed_at": "2026-12-24T13:04:34.355+08:00",
+        "published_at": "2026-08-12T20:53:00+08:00",
+        "remote_content_type": "image_note",
+        "remote_status": "published",
+        "remote_updated_at": null,
+        "revision": 3,
+        "summary": "",
+        "title": "哪个更真实？"
+      }
+    ],
+    "next_cursor": null
+  }
+}

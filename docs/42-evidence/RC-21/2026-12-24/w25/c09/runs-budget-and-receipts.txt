@@ -1,0 +1,300 @@
+-[ RECORD 1 ]----------+-----------------------------------------------------------------------------------------
+id                     | 86a0e02b-a9ed-4bf4-884d-4638452fbc1d
+operation_stage        | profile
+task_kind              | account_sync
+status                 | succeeded
+coalesce               | 
+budget_query_count     | 0
+budget_work_attempts   | 0
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 1
+budget_result_bytes    | 905
+receipt_count          | 2
+created_at             | 2026-12-23 05:02:42.303727+00
+finished_at            | 2026-12-23 05:02:58.332613+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |             {                                                                           +
+                       |                 "state": "accepted",                                                    +
+                       |                 "row_no": 0                                                             +
+                       |             }                                                                           +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 1,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "1adb1416d5ca4dc0a9b31bbd55f76aebc45a47adcee6d881b0cd6c94c26c1c24",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "e5b9371d-95b2-4b30-9d1b-995ff94e0c21",                           +
+                       |         "run_status": "running",                                                        +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     },                                                                                  +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 1,                                                                 +
+                       |         "body_hash": "dbb3526312ad53b98a6bb9ed247309112c27462d770f98073c5afad4cd09fd98",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "c40d32f4-b827-4439-9afe-bd841198f3d3",                           +
+                       |         "run_status": "succeeded",                                                      +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+-[ RECORD 2 ]----------+-----------------------------------------------------------------------------------------
+id                     | aa56bfeb-acca-44b0-b732-2cfdbb367834
+operation_stage        | catalog
+task_kind              | account_sync
+status                 | succeeded
+coalesce               | 
+budget_query_count     | 1
+budget_work_attempts   | 2
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 2
+budget_result_bytes    | 3417
+receipt_count          | 2
+created_at             | 2026-12-23 05:03:54.585935+00
+finished_at            | 2026-12-23 05:04:45.658482+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |             {                                                                           +
+                       |                 "state": "accepted",                                                    +
+                       |                 "row_no": 0                                                             +
+                       |             },                                                                          +
+                       |             {                                                                           +
+                       |                 "state": "accepted",                                                    +
+                       |                 "row_no": 1                                                             +
+                       |             }                                                                           +
+                       |         ],                                                                              +
+                       |         "pending": 2,                                                                   +
+                       |         "accepted": 4,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "d0ab3626d5bdbc56ac0eb6381b4f995a237a4813e4f177a04d6ecd7caddc12a4",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "ce23247b-6fd0-4ae2-a7da-3052c40b852a",                           +
+                       |         "run_status": "running",                                                        +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 2,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 2,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     },                                                                                  +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 1,                                                                 +
+                       |         "body_hash": "34b570eba30d5e124c195e15f73f6a1c1026f9856df6cf03b93ec503ef390b65",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "5cc6cf78-f32f-4ca4-9d8a-758124caeb08",                           +
+                       |         "run_status": "succeeded",                                                      +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+-[ RECORD 3 ]----------+-----------------------------------------------------------------------------------------
+id                     | 5e9a9f9b-8065-4193-aa24-404ada59572a
+operation_stage        | content
+task_kind              | account_sync
+status                 | succeeded
+coalesce               | 
+budget_query_count     | 0
+budget_work_attempts   | 0
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 0
+budget_result_bytes    | 240
+receipt_count          | 1
+created_at             | 2026-12-23 05:05:58.025361+00
+finished_at            | 2026-12-23 05:06:05.467795+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "64a39b09b34229830b9fd05542020b1637b19b12cf58e636c83579d07c08c61a",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "6fa8c645-66dd-4c08-b316-0b2944620af2",                           +
+                       |         "run_status": "succeeded",                                                      +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+-[ RECORD 4 ]----------+-----------------------------------------------------------------------------------------
+id                     | a69227f4-3178-4ad8-ae7e-db56b1d35b32
+operation_stage        | profile
+task_kind              | account_sync
+status                 | failed
+coalesce               | platform_login_required
+budget_query_count     | 0
+budget_work_attempts   | 0
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 0
+budget_result_bytes    | 311
+receipt_count          | 1
+created_at             | 2026-12-24 04:48:31.578705+00
+finished_at            | 2026-12-24 04:48:41.773739+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "3f4c14dde9c74ca87791073ee51e333e5cdead133cd661db30b371d62b111359",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "bd6a9693-dece-45d3-be72-aa10fc8377e4",                           +
+                       |         "run_status": "failed",                                                         +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+-[ RECORD 5 ]----------+-----------------------------------------------------------------------------------------
+id                     | 30de25d1-af51-4983-9281-54acf7273406
+operation_stage        | metrics
+task_kind              | account_sync
+status                 | succeeded
+coalesce               | 
+budget_query_count     | 0
+budget_work_attempts   | 0
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 0
+budget_result_bytes    | 221
+receipt_count          | 1
+created_at             | 2026-12-24 05:06:59.61273+00
+finished_at            | 2026-12-24 05:07:39.728297+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "e8836466334ff758db3fd9155e639b8b330dd5fdb08bd01a29e6e84c304c4745",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "0a89c67a-4016-4fb1-8726-121c61343e62",                           +
+                       |         "run_status": "succeeded",                                                      +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+-[ RECORD 6 ]----------+-----------------------------------------------------------------------------------------
+id                     | 5b25b23e-42f8-4603-9626-02bebf2aa38c
+operation_stage        | metrics
+task_kind              | collect
+status                 | succeeded
+coalesce               | 
+budget_query_count     | 1
+budget_work_attempts   | 1
+budget_static_requests | 0
+budget_static_bytes    | 0
+budget_result_rows     | 1
+budget_result_bytes    | 1303
+receipt_count          | 2
+created_at             | 2026-12-24 05:20:31.809649+00
+finished_at            | 2026-12-24 05:20:52.365252+00
+receipts               | [                                                                                       +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |             {                                                                           +
+                       |                 "state": "accepted",                                                    +
+                       |                 "row_no": 0                                                             +
+                       |             }                                                                           +
+                       |         ],                                                                              +
+                       |         "pending": 1,                                                                   +
+                       |         "accepted": 1,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 0,                                                                 +
+                       |         "body_hash": "54ab59ce3e6caef391e1fc0a92edd72d5d1cc5bd16008b18f9cd94ad893ae8db",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "5b826a83-a9b9-40d9-8efa-a7d50ae5788e",                           +
+                       |         "run_status": "running",                                                        +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 1,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     },                                                                                  +
+                       |     {                                                                                   +
+                       |         "rows": [                                                                       +
+                       |         ],                                                                              +
+                       |         "pending": 0,                                                                   +
+                       |         "accepted": 0,                                                                  +
+                       |         "rejected": 0,                                                                  +
+                       |         "batch_seq": 1,                                                                 +
+                       |         "body_hash": "e865cb27b8a72271e7dcb101ec9cf10d4ef7f38a44f800b3ef53348747910fbb",+
+                       |         "duplicate": 0,                                                                 +
+                       |         "receipt_id": "d883927d-614d-448d-ba2b-3d7cfa61c477",                           +
+                       |         "run_status": "succeeded",                                                      +
+                       |         "adopt_errors": 0,                                                              +
+                       |         "adopt_reason": "",                                                             +
+                       |         "metrics_adopted": 0,                                                           +
+                       |         "mirrors_created": 0,                                                           +
+                       |         "mirrors_updated": 0,                                                           +
+                       |         "content_received": 0,                                                          +
+                       |         "metrics_observed": 0,                                                          +
+                       |         "followers_observed": 0                                                         +
+                       |     }                                                                                   +
+                       | ]
+
+

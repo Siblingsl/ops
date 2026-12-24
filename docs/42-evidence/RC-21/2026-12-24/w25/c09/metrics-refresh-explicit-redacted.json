@@ -1,0 +1,189 @@
+{
+  "capturedAt": "2026-12-24T05:20:49.116Z",
+  "operation": {
+    "operation": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "available_actions": [],
+      "connection_id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+      "counters": {
+        "changed": 0,
+        "content_received": 0,
+        "created": 0,
+        "discovered": 0,
+        "failed": 0,
+        "metrics_adopted": 0,
+        "metrics_observed": 1,
+        "pending_confirmation": 1,
+        "skipped": 0,
+        "unchanged": 0
+      },
+      "coverage": {
+        "catalog": {
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "not_started",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "content": {
+          "capability_state": "supported",
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "not_started",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "metrics": {
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "complete",
+          "succeeded": 0,
+          "total_count": null
+        },
+        "profile": {
+          "failed": 0,
+          "pending": 0,
+          "range": null,
+          "reason": null,
+          "state": "not_started",
+          "succeeded": 0,
+          "total_count": null
+        }
+      },
+      "created_at": "2026-12-24T05:20:04.428267Z",
+      "effective_mode": "explicit",
+      "expires_at": "2026-12-31T13:20:04.428267+08:00",
+      "frozen_scope": {
+        "content_capability_state": "supported",
+        "external_account_key": "xhs_user_id:***",
+        "platform": "xhs",
+        "requested_mode": "explicit",
+        "scope_upper_bound": "2026-12-24T05:20:04.4282673Z",
+        "target_count": 1,
+        "target_scope": "explicit",
+        "targets": [
+          {
+            "external_id": "***",
+            "platform_work_id": "a2a6a7e6-3952-4a5a-878d-5a5b608135e9"
+          }
+        ],
+        "targets_as_of": "2026-12-24T05:20:04.4225562Z"
+      },
+      "id": "2c285105-3ed7-4061-aac5-ffd52a2a5958",
+      "kind": "metrics_refresh",
+      "last_error": null,
+      "next_allowed_at": null,
+      "pause_reason": null,
+      "revision": 4,
+      "scope_upper_bound": "2026-12-24T05:20:04.4282673Z",
+      "stage": "complete",
+      "status": "succeeded"
+    }
+  },
+  "works": {
+    "items": [
+      {
+        "canonical_url": null,
+        "content_error_code": null,
+        "content_observed_at": "2026-12-24T11:13:16.992+08:00",
+        "content_state": "complete",
+        "cover_ref": null,
+        "created_at": "2026-12-24T02:52:50.113906Z",
+        "external_id": "***",
+        "field_coverage": {
+          "author_display": "unknown",
+          "body_structure": "unknown",
+          "body_text": "present",
+          "canonical_url": "unknown",
+          "cover_ref": "unknown",
+          "media_refs": "unknown",
+          "published_at": "present",
+          "remote_updated_at": "unknown",
+          "summary": "unknown",
+          "tags": "unknown",
+          "title": "present",
+          "topics": "unknown"
+        },
+        "id": "a2a6a7e6-3952-4a5a-878d-5a5b608135e9",
+        "is_bound": false,
+        "last_seen_at": "2026-12-24T13:04:45.577628+08:00",
+        "latest_metric_as_of_at": "2026-12-24T13:20:40.943+08:00",
+        "latest_metric_observed_at": "2026-12-24T13:20:40.943+08:00",
+        "published_at": "2026-11-24T12:33:00+08:00",
+        "remote_content_type": "image_note",
+        "remote_status": "published",
+        "remote_updated_at": null,
+        "revision": 3,
+        "summary": "",
+        "title": "工位上的松弛感"
+      },
+      {
+        "canonical_url": null,
+        "content_error_code": null,
+        "content_observed_at": "2026-12-24T11:15:46.612+08:00",
+        "content_state": "complete",
+        "cover_ref": null,
+        "created_at": "2026-12-24T02:52:50.113906Z",
+        "external_id": "***",
+        "field_coverage": {
+          "author_display": "unknown",
+          "body_structure": "unknown",
+          "body_text": "present",
+          "canonical_url": "unknown",
+          "cover_ref": "unknown",
+          "media_refs": "unknown",
+          "published_at": "present",
+          "remote_updated_at": "unknown",
+          "summary": "unknown",
+          "tags": "unknown",
+          "title": "present",
+          "topics": "unknown"
+        },
+        "id": "4f17bf43-5a6e-4f7a-aa06-632f21b52c7f",
+        "is_bound": false,
+        "last_seen_at": "2026-12-24T13:04:45.577628+08:00",
+        "latest_metric_as_of_at": "2026-12-24T13:04:34.355+08:00",
+        "latest_metric_observed_at": "2026-12-24T13:04:34.355+08:00",
+        "published_at": "2026-08-12T20:53:00+08:00",
+        "remote_content_type": "image_note",
+        "remote_status": "published",
+        "remote_updated_at": null,
+        "revision": 3,
+        "summary": "",
+        "title": "哪个更真实？"
+      }
+    ],
+    "next_cursor": null
+  },
+  "profile": {
+    "snapshot": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "adapter_version": "xhs-1",
+      "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+      "bio": null,
+      "display_name": "造***",
+      "field_states": {
+        "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+        "bio": "unknown",
+        "display_name": "造***",
+        "public_account_id": "5472***084",
+        "remote_account_type": "present",
+        "verified_type": "unknown"
+      },
+      "mapping_version": 1,
+      "observed_at": "2026-12-24T13:02:47.627+08:00",
+      "public_account_id": "5472***084",
+      "remote_account_type": "creator",
+      "revision": 3,
+      "safe_fields": {},
+      "verified_type": null
+    },
+    "state": "available"
+  }
+}

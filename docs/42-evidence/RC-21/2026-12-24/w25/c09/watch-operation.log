@@ -1,0 +1,12 @@
+2026-12-24T05:06:51.356Z OP waiting_budget|metrics|budget||{"changed":3,"content_received":0,"created":0,"discovered":2,"failed":0,"metrics_adopted":0,"metrics_observed":2,"pending_confirmation":2,"skipped":0,"unchanged":0}
+2026-12-24T05:06:52.499Z MAIN_OUT [computer-executor] tick 失败：该工作台功能尚未开放
+2026-12-24T05:06:55.429Z OP queued|metrics|||{"changed":3,"content_received":0,"created":0,"discovered":2,"failed":0,"metrics_adopted":0,"metrics_observed":2,"pending_confirmation":2,"skipped":0,"unchanged":0}
+2026-12-24T05:07:22.565Z MAIN_ERR [platform-auto] 领到任务 {"platform":"xhs","taskKind":"account_sync"}
+2026-12-24T05:07:24.849Z OP running|metrics|||{"changed":3,"content_received":0,"created":0,"discovered":2,"failed":0,"metrics_adopted":0,"metrics_observed":2,"pending_confirmation":2,"skipped":0,"unchanged":0}
+2026-12-24T05:07:35.376Z MAIN_ERR [collect-v2] follower total unavailable platform_capability_denied: 该签名接口没有登记触发页面
+2026-12-24T05:07:35.636Z MAIN_ERR [platform-auto] 完成 {"runStatus":"succeeded","accepted":0,"rejected":0,"errorCode":null,"adoptErrors":0,"adoptReason":null}
+2026-12-24T05:07:37.010Z OP succeeded|complete|||{"changed":3,"content_received":0,"created":0,"discovered":2,"failed":0,"metrics_adopted":0,"metrics_observed":2,"pending_confirmation":2,"skipped":0,"unchanged":0}
+2026-12-24T05:07:37.011Z DONE succeeded complete 
+2026-12-24T05:07:37.076Z RESULT {"opStatus":"succeeded","stage":"complete","availability":"ready","failureCount":0,"profileState":"available","rev":3,"worksTotal":2}
+2026-12-24T05:07:38.217Z MAIN_OUT [computer-executor] tick 失败：net::ERR_BLOCKED_BY_CLIENT
+2026-12-24T05:07:45.269Z DONE

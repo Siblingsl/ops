@@ -1,0 +1,11 @@
+2026-12-24T05:02:01.483Z LAUNCH
+2026-12-24T05:02:07.027Z AUTH {"loginStatus":200,"ws":"W19隔离验收工作区"}
+2026-12-24T05:02:10.514Z CLICK_RESUME_DISABLED false
+2026-12-24T05:02:10.630Z RESUME_CLICKED
+2026-12-24T05:02:12.655Z OP queued|profile||{"changed":0,"content_received":0,"created":0,"discovered":0,"failed":0,"metrics_adopted":0,"metrics_observed":0,"pending_confirmation":0,"skipped":0,"unchanged":0}
+2026-12-24T05:02:40.744Z OP running|profile||{"changed":0,"content_received":0,"created":0,"discovered":0,"failed":0,"metrics_adopted":0,"metrics_observed":0,"pending_confirmation":0,"skipped":0,"unchanged":0}
+2026-12-24T05:02:52.955Z OP queued|catalog||{"changed":1,"content_received":0,"created":0,"discovered":0,"failed":0,"metrics_adopted":0,"metrics_observed":0,"pending_confirmation":0,"skipped":0,"unchanged":0}
+2026-12-24T05:02:54.993Z OP waiting_budget|catalog||{"changed":1,"content_received":0,"created":0,"discovered":0,"failed":0,"metrics_adopted":0,"metrics_observed":0,"pending_confirmation":0,"skipped":0,"unchanged":0}
+2026-12-24T05:02:57.586Z AFTER_CONTINUE {"opStatus":"waiting_budget","stage":"catalog","availability":"ready","failureCount":0,"profileState":"available","rev":3,"worksTotal":2}
+2026-12-24T05:02:57.745Z CLOSING
+2026-12-24T05:03:05.755Z DONE

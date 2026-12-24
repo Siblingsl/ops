@@ -165,9 +165,10 @@ function readbackLine(name: string, field?: ReadbackField) {
 
 const channelLabels: Record<string, string> = { api: 'API', desktop: '桌面自动填写', manual: '手动' }
 
-// C-10（O6 批准 B 降级）：小红书桌面自动填写通道在真实账号复验通过前，不在发布区
-// 展示自动草稿入口；复验口径沿用既有 calibrated（真实成功回读）信号，不新增“已验证”
-// 伪造字段。RulePack/执行器与既有开关保留，复验通过后再开放入口。
+// C-10（D-250.6 / D-258）：小红书桌面自动填写通道未校准前不在发布区展示自动草稿入口；
+// 口径沿用既有 calibrated（真实成功回读 + 同适配器版本）信号，不新增“已验证”伪造字段。
+// 真实成功后自动校准，降级说明块自动消失并恢复普通可用/已校准分支；RulePack/执行器与
+// 既有开关保留，单次单项确认与不自动发布红线不变。
 function xhsDesktopUnverified(platform: string, channel: string, calibrated: boolean): boolean {
   return platform === 'xhs' && channel === 'desktop' && !calibrated
 }

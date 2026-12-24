@@ -1,0 +1,25 @@
+-[ RECORD 1 ]---+-------------------------------------
+platform        | xhs
+channel         | desktop
+calibrated_at   | 2026-12-24 03:26:15.809039+00
+calibrated_by   | bf72a533-219f-4bb3-a163-0b5821ee445f
+last_success_at | 2026-12-24 03:26:15.809039+00
+last_failure_at | 2026-12-24 03:23:59.769918+00
+adapter_version | xhs-fill-v1
+
+-[ RECORD 1 ]-------+-------------------------------------
+id                  | 9dbb5f50-8592-4280-b0da-18bfc050ad8f
+state               | filled
+state_version       | 7
+mode                | desktop
+attempt             | 2
+filled_at           | 2026-12-24 03:26:09.614168+00
+submitted_at        | 
+published_at        | 
+draft_saved         | true
+draft_saved_at      | 2026-12-24T03:26:09.066Z
+readback_ok         | true
+adapter_version     | xhs-fill-v1
+screenshot_asset_id | 7c6b6537-da6c-4252-80c8-e7594cad157e
+
+

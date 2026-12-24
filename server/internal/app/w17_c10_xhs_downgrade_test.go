@@ -7,9 +7,10 @@ import (
 	"ops/internal/platformfmt"
 )
 
-// C-10（O6 批准 B 降级）：小红书桌面自动填写通道在真实账号复验通过前，不得被能力模型
-// 报告为可用或已校准；人工通道与既有 RulePack/执行器能力保留。复验口径沿用既有 calibrated
-// （真实成功回读）信号，不新增“已验证”伪造字段；真实账号复验仍外部阻塞，本测试不宣称自动回填通过。
+// C-10（D-250.6 / D-258）：小红书桌面自动填写通道未校准前不得被能力模型
+// 报告为可用或已校准；人工通道与既有 RulePack/执行器能力保留。校准沿用既有 calibrated
+// 信号（真实成功回读 + 同适配器版本），真实成功后自动校准并恢复自动草稿入口；
+// 不新增“已验证”伪造字段，也不放开单次单项确认/不自动发布红线。
 
 func TestC10XhsDesktopUnverifiedNeverAvailable(t *testing.T) {
 	spec, ok := publishCapabilitySpecFor("xhs", "desktop")
@@ -34,6 +35,15 @@ func TestC10XhsDesktopUnverifiedNeverAvailable(t *testing.T) {
 		if strings.TrimSpace(out.DisabledReason) == "" {
 			t.Fatalf("%s：禁用原因不得为空，必须向用户说明降级原因", tc.name)
 		}
+	}
+
+	// 真实成功回读且适配器版本一致后，既有校准信号自动恢复自动草稿入口（A）。
+	recovered := buildPublishCapability(spec, publishCapabilitySignals{
+		DesktopOnline: true, AccountLogin: true, CalibrationOK: true,
+		AdapterVersion: "xhs-fill-v1", CurrentVersion: "xhs-fill-v1",
+	})
+	if !recovered.Available || !recovered.Calibrated || recovered.DisabledReason != "" {
+		t.Fatalf("已校准的 xhs 桌面通道应恢复可用/已校准: %#v", recovered)
 	}
 
 	// 人工接管通道必须保持可用：降级只隐藏自动回填入口，不删除复制/人工发布能力。

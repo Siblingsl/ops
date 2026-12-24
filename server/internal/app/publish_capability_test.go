@@ -276,14 +276,14 @@ func TestP4ChannelStateWriteOnSuccessAndFailure(t *testing.T) {
 		t.Fatal(err)
 	}
 	var adapterVersion string
-	var lastSuccess, lastFailure *time.Time
-	if err := env.srv.db.QueryRow(ctx, `SELECT adapter_version,last_success_at,last_failure_at
+	var lastSuccess, lastFailure, calibratedAt *time.Time
+	if err := env.srv.db.QueryRow(ctx, `SELECT adapter_version,last_success_at,last_failure_at,calibrated_at
 		FROM publish_channel_state WHERE account_id=$1 AND platform='xhs' AND channel='desktop'`,
-		account.ID).Scan(&adapterVersion, &lastSuccess, &lastFailure); err != nil {
+		account.ID).Scan(&adapterVersion, &lastSuccess, &lastFailure, &calibratedAt); err != nil {
 		t.Fatal(err)
 	}
-	if adapterVersion != "xhs-fill-v1" || lastSuccess == nil || lastFailure != nil {
-		t.Fatalf("成功校准未落账: version=%q success=%v failure=%v", adapterVersion, lastSuccess, lastFailure)
+	if adapterVersion != "xhs-fill-v1" || lastSuccess == nil || lastFailure != nil || calibratedAt == nil {
+		t.Fatalf("成功校准未落账: version=%q success=%v failure=%v calibrated=%v", adapterVersion, lastSuccess, lastFailure, calibratedAt)
 	}
 
 	if err := env.srv.withTx(ctx, func(tx pgx.Tx) error {
@@ -410,6 +410,26 @@ func TestP4CapabilitiesHTTPAndDisabledReasons(t *testing.T) {
 	desktop = find(caps, "xhs", "desktop")
 	if desktop.Available || !strings.Contains(desktop.DisabledReason, "适配器版本已变化") {
 		t.Fatalf("版本失效能力错误: %#v", desktop)
+	}
+
+	// D-258：真实成功回读（同适配器版本）后自动校准，HTTP 能力恢复可用/已校准，不再带降级原因。
+	successTask := &PublishTask{AccountID: xhsOffline.ID, Platform: "xhs", Mode: "desktop"}
+	if err := env.srv.withTx(ctx, func(tx pgx.Tx) error {
+		return env.srv.recordPublishChannelSuccess(ctx, tx, successTask, map[string]any{
+			"readback": map[string]any{"ok": true, "adapter_version": publishCurrentAdapterVersion("xhs", "desktop")},
+		}, userID)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var calibratedAt *time.Time
+	if err := env.srv.db.QueryRow(ctx, `SELECT calibrated_at FROM publish_channel_state
+		WHERE account_id=$1 AND platform='xhs' AND channel='desktop'`, xhsOffline.ID).Scan(&calibratedAt); err != nil {
+		t.Fatal(err)
+	}
+	caps = load(xhsOffline.ID)
+	desktop = find(caps, "xhs", "desktop")
+	if !desktop.Available || !desktop.Calibrated || desktop.DisabledReason != "" || calibratedAt == nil {
+		t.Fatalf("成功校准后应恢复可用/已校准: calibrated=%v capability=%#v", calibratedAt, desktop)
 	}
 
 	// labels 是唯一文案来源。

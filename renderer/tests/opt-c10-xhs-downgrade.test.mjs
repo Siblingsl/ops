@@ -1,6 +1,7 @@
-// C-10（O6 批准 B 降级）：小红书自动填草稿未通过真实账号复验前，UI 不展示自动草稿执行入口；
-// 保留一键复制/打开图片文件夹/明确降级原因/独立开关与既有 RulePack 能力。只锁源码契约，
-// 不重跑界面；真实账号复验仍外部阻塞，本用例不宣称自动回填通过。
+// C-10（D-250.6 / D-258）：小红书自动填草稿未校准前，UI 不展示自动草稿执行入口；
+// 保留一键复制/打开图片文件夹/明确降级原因/独立开关与既有 RulePack 能力；真实成功回读且
+// 适配器版本一致的 calibrated=true 时自动恢复普通可用/已校准分支与自动草稿入口。
+// 只锁源码契约，不重跑界面；不放开单次单项确认与不自动发布红线。
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -32,6 +33,11 @@ test('发布区：未复验的 xhs 桌面自动填写通道被降级隐藏，人
 
   // 人工通道渲染分支不被降级改动波及。
   assert.match(source, /channelLabels\[item\.channel\] \|\| item\.channel/)
+
+  // D-258：calibrated=true 时不再命中降级分支，回到普通分支显示“可用 · 已校准”。
+  assert.match(source, /if \(xhsDesktopUnverified\(platform, item\.channel, item\.calibrated\)\) \{[\s\S]{0,1200}data-testid="publish-capability-xhs-downgrade"/)
+  assert.match(source, /data-testid={`publish-capability-available-\$\{platform\}-\$\{item\.channel\}`}/)
+  assert.match(source, /可用\{item\.calibrated \? ' · 已校准' : ''\}/)
 })
 
 test('看板：xhs 失败/掉线行不提供重跑自动回填的重试，改为手动/跳过保留', async () => {

@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-24T04:48:39.637Z",
+  "profile": {
+    "snapshot": {
+      "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+      "adapter_version": "xhs-1",
+      "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+      "bio": null,
+      "display_name": "造***",
+      "field_states": {
+        "avatar_ref": "https://sns-avatar-qc.xhscdn.com/avatar/***",
+        "bio": "unknown",
+        "display_name": "造***",
+        "public_account_id": "5472***084",
+        "remote_account_type": "present",
+        "verified_type": "unknown"
+      },
+      "mapping_version": 1,
+      "observed_at": "2026-12-24T11:10:21.651+08:00",
+      "public_account_id": "5472***084",
+      "remote_account_type": "creator",
+      "revision": 2,
+      "safe_fields": {},
+      "verified_type": null
+    },
+    "state": "available"
+  },
+  "connection": {
+    "account_id": "5dc0fe90-0524-417e-ac80-6950e780acd5",
+    "adoption_revision": 1,
+    "authorization_revision": 1,
+    "auto_adopt": false,
+    "auto_collect": false,
+    "availability": "login_required",
+    "consented_at": "2026-12-24T09:57:30.350037+08:00",
+    "external_account_key": "xhs_user_id:***",
+    "failure_count": 1,
+    "id": "f1b2ee87-e48b-42dc-9544-92f1a47beb3a",
+    "is_holder": true,
+    "last_seen_at": "2026-12-24T12:48:22.614395+08:00",
+    "last_verified_at": "2026-12-24T09:57:30.494104+08:00",
+    "next_due_at": "2026-12-25T11:35:11.590576+08:00",
+    "platform": "xhs",
+    "platform_consent_version": 1,
+    "state": "active",
+    "sync_capabilities": {
+      "catalog": "supported",
+      "content": "supported",
+      "metrics": "supported"
+    }
+  },
+  "note": "失效态 GET /platform-profile 返回旧快照（最后已知资料），state 仍为 available；降级信号在 connection/operation。"
+}
