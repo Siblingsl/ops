@@ -117,8 +117,8 @@ export function Dialog({ open, onClose, title, desc, children, footer, width = '
         {title && (
           <div className="flex items-start justify-between gap-4 px-6 pb-2 pt-5">
             <div>
-              <h2 className="desktop-dialog-title font-display text-lg font-bold text-mist-900">{title}</h2>
-              {desc && <p className="mt-1 text-[13px] leading-relaxed text-mist-500">{desc}</p>}
+              <h2 className="desktop-dialog-title font-display text-lg font-semibold text-mist-900">{title}</h2>
+              {desc && <p className="mt-1 text-sm leading-relaxed text-mist-500">{desc}</p>}
             </div>
             <button onClick={close} className="-mr-2 rounded-md p-1.5 text-mist-400 hover:bg-mist-100 hover:text-mist-700 cursor-pointer" aria-label="关闭">
               <X className="size-4" />
@@ -151,8 +151,8 @@ export function Drawer({ open, onClose, title, desc, children, footer, width = '
       <div role="dialog" aria-modal="true" aria-labelledby={titleID} className={cn('flex h-full max-w-full flex-col bg-white shadow-pop', exiting ? 'animate-drawer-panel-out' : 'animate-drawer-panel-in', width)}>
         <div className="flex items-start justify-between gap-4 border-b border-mist-100 px-6 py-4">
           <div>
-            <h2 id={titleID} className="desktop-dialog-title font-display text-lg font-bold text-mist-900">{title}</h2>
-            {desc && <p className="mt-1 text-[13px] text-mist-500">{desc}</p>}
+            <h2 id={titleID} className="desktop-dialog-title font-display text-lg font-semibold text-mist-900">{title}</h2>
+            {desc && <p className="mt-1 text-sm text-mist-500">{desc}</p>}
           </div>
           <button onClick={onClose} className="-mr-2 rounded-md p-1.5 text-mist-400 hover:bg-mist-100 hover:text-mist-700 cursor-pointer" aria-label="关闭">
             <X className="size-4" />
@@ -233,7 +233,7 @@ export function PasswordPrompt({ onDone, submit }: { onDone: (ok: boolean) => vo
         <Button variant="ghost" onClick={() => onDone(false)}>取消</Button>
         <Button variant="primary" loading={busy} onClick={go} disabled={!pw}>确认</Button>
       </>}>
-      <p className="mb-3 text-[13px] leading-relaxed text-mist-500">修改凭证、模型密钥等敏感操作需要再次输入登录密码，5 分钟内有效。</p>
+      <p className="mb-3 text-sm leading-relaxed text-mist-500">修改凭证、模型密钥等敏感操作需要再次输入登录密码，5 分钟内有效。</p>
       <div className="relative">
         <Input type={show ? 'text' : 'password'} autoFocus value={pw} onChange={(e) => setPw(e.target.value)} onKeyDown={(e) => isEnterWithoutComposition(e.nativeEvent) && !busy && pw && go()} placeholder="登录密码" invalid={!!err} className="pr-9" />
         <button type="button" aria-label={show ? '隐藏密码' : '显示密码'} title={show ? '隐藏密码' : '显示密码'}

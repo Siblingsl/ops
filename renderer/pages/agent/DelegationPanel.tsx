@@ -171,7 +171,7 @@ export function DelegationPanel({ conversationId, onStopped, onNavigateArtifact,
   return <section className="mt-4 rounded-xl border border-mist-200 bg-white p-3" data-testid="delegation-panel">
     <button type="button" className="flex w-full items-center justify-between text-left"
       aria-expanded={expanded} onClick={() => setExpanded((v) => !v)}>
-      <span className="text-[13px] font-semibold text-ink-700">
+      <span className="text-sm font-semibold text-ink-700">
         协作任务（{active.length} 项进行中 / {done.length} 项完成）
       </span>
       {expanded ? <ChevronDown className="size-4 text-mist-400" /> : <ChevronRight className="size-4 text-mist-400" />}
@@ -196,7 +196,7 @@ export function DelegationPanel({ conversationId, onStopped, onNavigateArtifact,
           {group.delegations.map((d) => <li key={d.id} className="rounded-lg border border-mist-100 p-2" data-testid={`delegation-${d.id}`} data-state={d.state}>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-[13px] text-ink-700">{d.task}</p>
+                <p className="truncate text-sm text-ink-700">{d.task}</p>
                 <p className={`mt-0.5 text-xs ${stateTone[d.state] ?? 'text-mist-500'}`}>
                   {stateLabels[d.state] ?? d.state}
                   {d.state === 'running' && <LoaderCircle className="ml-1 inline size-3 animate-spin" aria-hidden="true" />}

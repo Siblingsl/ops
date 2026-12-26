@@ -35,7 +35,8 @@ test('桌面复盘看板：混合节点标题单行提示，全 day7 保持默�
 test('桌面看板节点标注样式：仅非第 7 天行预留右侧按钮空间，标题单行不换行', async () => {
   const css = await readSource('styles/desktop-creative.css');
   assert.match(css, /\.desktop-review-source-cell--node \{ padding-right: 22px; \}/);
-  assert.match(css, /\.desktop-review-node-label \{ margin-left: 6px; color: var\(--ops-muted\); font-size: 11px; \}/);
+  // UI 审计 T4（docs/51）：全局最小字号 12px，节点标注由 11px 提到 12px（保持 muted 色）。
+  assert.match(css, /\.desktop-review-node-label \{ margin-left: 6px; color: var\(--ops-muted\); font-size: 12px; \}/);
   assert.match(css, /\.desktop-review-board-heading-mixed \{ white-space: nowrap; \}/);
 });
 

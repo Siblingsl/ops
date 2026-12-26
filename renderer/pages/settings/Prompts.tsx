@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { FlaskConical } from 'lucide-react'
+import { FlaskConical, Lock } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Badge, Button, Card, CardHeader, cn, Empty, Field, PageHeader, PageLoading, PageState, Tabs, Textarea } from '@/components/ui'
@@ -39,60 +39,60 @@ function PromptInfoCard({ total }: { total: number }) {
       className="order-2 min-h-[484px] min-w-0 self-start overflow-hidden"
     >
       <div
-        className="px-[18px] pb-[13px] pt-4"
+        className="px-5 pb-3 pt-4"
         style={{ background: 'radial-gradient(130% 140% at 100% 0%, color-mix(in srgb, var(--ops-accent-soft) 72%, transparent) 0%, transparent 60%), var(--ops-surface)' }}
       >
-        <div className="text-[11px] font-semibold tracking-[0.08em] text-mist-400">PROMPT TEMPLATES</div>
-        <h2 className="mt-1 font-display text-[20px] font-bold leading-[1.3] tracking-[-0.025em] text-mist-900">版本与边界</h2>
-        <p className="mt-1 max-w-[420px] text-[11.5px] leading-[1.55] text-mist-500">模板只可编辑任务指令；系统规则由服务端统一注入，任何保存都不会改动它。</p>
-        <div className="mt-2.5 grid grid-cols-3 gap-[7px]">
-          <div data-testid="prompt-info-stat-tasks" className="rounded-[9px] border border-mist-200/80 bg-white/80 px-2.5 py-2">
-            <b className="block text-[16px] font-bold leading-none tracking-[-0.04em] tabular-nums text-mist-900">{total}</b>
-            <span className="mt-0.5 block text-[10px] leading-[1.3] text-mist-500">可编辑任务</span>
+        <div className="text-xs font-semibold text-mist-400">PROMPT TEMPLATES</div>
+        <h2 className="mt-1 text-lg font-bold leading-[1.3] text-mist-900">版本与边界</h2>
+        <p className="mt-1 max-w-[420px] text-xs leading-[1.55] text-mist-500">模板只可编辑任务指令；系统规则由服务端统一注入，任何保存都不会改动它。</p>
+        <div className="mt-2.5 grid grid-cols-3 gap-2">
+          <div data-testid="prompt-info-stat-tasks" className="rounded-lg border border-mist-200/80 bg-white/80 px-2.5 py-2">
+            <b className="block text-lg font-bold leading-none tabular-nums text-mist-900">{total}</b>
+            <span className="mt-0.5 block text-xs leading-[1.3] text-mist-500">可编辑任务</span>
           </div>
-          <div data-testid="prompt-info-stat-rules" className="rounded-[9px] border border-mist-200/80 bg-white/80 px-2.5 py-2">
-            <b className="block text-[16px] font-bold leading-none tracking-[-0.04em] tabular-nums text-mist-900">6</b>
-            <span className="mt-0.5 block text-[10px] leading-[1.3] text-mist-500">系统规则</span>
+          <div data-testid="prompt-info-stat-rules" className="rounded-lg border border-mist-200/80 bg-white/80 px-2.5 py-2">
+            <b className="block text-lg font-bold leading-none tabular-nums text-mist-900">6</b>
+            <span className="mt-0.5 block text-xs leading-[1.3] text-mist-500">系统规则</span>
           </div>
-          <div data-testid="prompt-info-stat-version" className="rounded-[9px] border border-mist-200/80 bg-white/80 px-2.5 py-2">
-            <b className="block text-[16px] font-bold leading-none tracking-[-0.04em] tabular-nums text-mist-900">N+1</b>
-            <span className="mt-0.5 block text-[10px] leading-[1.3] text-mist-500">保存后版本</span>
+          <div data-testid="prompt-info-stat-version" className="rounded-lg border border-mist-200/80 bg-white/80 px-2.5 py-2">
+            <b className="block text-lg font-bold leading-none tabular-nums text-mist-900">N+1</b>
+            <span className="mt-0.5 block text-xs leading-[1.3] text-mist-500">保存后版本</span>
           </div>
         </div>
       </div>
-      <div className="border-t border-mist-200/70 px-[18px] pb-3 pt-[11px]">
-        <h3 className="mb-[7px] flex items-center justify-between gap-2 text-[11.5px] font-semibold text-mist-900">
+      <div className="border-t border-mist-200/70 px-5 pb-3 pt-3">
+        <h3 className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-mist-900">
           <span>版本流程</span>
-          <span className="text-[9.5px] font-medium text-mist-400">只追加 · 不覆盖</span>
+          <span className="text-xs font-medium text-mist-400">只追加 · 不覆盖</span>
         </h3>
-        <div className="grid gap-[5px]">
+        <div className="grid gap-1">
           {VERSION_FLOW.map(([title, desc], index) => (
-            <div key={title} data-testid="prompt-flow-step" className="flex items-start gap-[7px] text-[10.5px] leading-[1.45] text-mist-500">
-              <span className="mt-px inline-grid size-4 shrink-0 place-items-center rounded-full bg-mist-100 font-mono text-[8.5px] text-mist-500">{index + 1}</span>
+            <div key={title} data-testid="prompt-flow-step" className="flex items-start gap-2 text-xs leading-[1.45] text-mist-500">
+              <span className="mt-px inline-grid size-4 shrink-0 place-items-center rounded-full bg-mist-100 font-mono text-xs text-mist-500">{index + 1}</span>
               <span><strong className="font-semibold text-mist-900">{title}</strong> {desc}</span>
             </div>
           ))}
         </div>
       </div>
-      <div className="border-t border-mist-200/70 px-[18px] pb-4 pt-[11px]">
-        <h3 className="mb-[7px] flex items-center justify-between gap-2 text-[11.5px] font-semibold text-mist-900">
+      <div className="border-t border-mist-200/70 px-5 pb-4 pt-3">
+        <h3 className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-mist-900">
           <span>系统规则</span>
-          <span className="text-[9.5px] font-medium text-mist-400">服务端注入 · 只读</span>
+          <span className="text-xs font-medium text-mist-400">服务端注入 · 只读</span>
         </h3>
-        <div data-testid="prompt-rule-preview" className="grid gap-[5px]">
+        <div data-testid="prompt-rule-preview" className="grid gap-1">
           {SYSTEM_RULE_PREVIEW.map((rule) => (
-            <div key={rule} className="flex items-start gap-1.5 text-[10.5px] leading-[1.45] text-mist-500">
+            <div key={rule} className="flex items-start gap-1.5 text-xs leading-[1.45] text-mist-500">
               <span className="mt-1 size-1 shrink-0 rounded-full bg-mist-300" aria-hidden="true" />
               <span>{rule}</span>
             </div>
           ))}
         </div>
-        <div data-testid="prompt-rule-limit" className="mt-2 flex items-start gap-[7px] rounded-lg border border-mist-200/80 bg-mist-50/60 px-2 py-[7px] text-[9.5px] leading-[1.5] text-mist-500">
-          <span aria-hidden="true" className="mt-px shrink-0 text-mist-400">🔒</span>
+        <div data-testid="prompt-rule-limit" className="mt-2 flex items-start gap-2 rounded-lg border border-mist-200/80 bg-mist-50/60 px-2 py-2 text-xs leading-[1.5] text-mist-500">
+          <Lock className="mt-px size-3.5 shrink-0 text-mist-400" aria-hidden="true" />
           <span>系统规则不在可编辑正文内；含「系统规则」字样或超过 8,000 字的任务指令会被服务端拒绝。</span>
         </div>
       </div>
-      <p className="mt-auto border-t border-mist-200/70 px-[18px] py-3 text-[10px] leading-[1.5] text-mist-400">保存后立即生效；没有「批量保存」「批量应用」或覆盖旧版本入口。</p>
+      <p className="mt-auto border-t border-mist-200/70 px-5 py-3 text-xs leading-[1.5] text-mist-400">保存后立即生效；没有「批量保存」「批量应用」或覆盖旧版本入口。</p>
     </Card>
   )
 }
@@ -156,18 +156,18 @@ export default function Prompts() {
                   className={cn('flex items-center gap-3 px-5 py-3 transition-colors hover:bg-mist-50/60', editing?.task_type === t.task_type && 'bg-mist-50/70')}>
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                      <span className="truncate text-[14px] font-medium text-mist-800">{t.label}</span>
-                      <span data-testid="prompt-row-version" className="inline-flex h-[18px] items-center rounded-[5px] bg-mist-100 px-1.5 font-mono text-[10px] font-semibold text-mist-500">v{t.version}</span>
-                      <span data-testid="prompt-row-task" className="truncate font-mono text-[10.5px] text-mist-400">{t.task_type}</span>
+                      <span className="truncate text-base font-medium text-mist-800">{t.label}</span>
+                      <span data-testid="prompt-row-version" className="inline-flex h-[18px] items-center rounded-md bg-mist-100 px-1.5 font-mono text-xs font-semibold text-mist-500">v{t.version}</span>
+                      <span data-testid="prompt-row-task" className="truncate font-mono text-xs text-mist-400">{t.task_type}</span>
                     </div>
-                    <div data-testid="prompt-row-preview" className="mt-1 line-clamp-2 text-[12px] leading-[1.45] text-mist-400">{t.content.slice(0, 80)}</div>
+                    <div data-testid="prompt-row-preview" className="mt-1 line-clamp-2 text-xs leading-[1.45] text-mist-400">{t.content.slice(0, 80)}</div>
                   </div>
                   <Button size="sm" variant="ghost" onClick={() => open(t)}>编辑</Button>
                 </li>
               ))}
             </ul>
             )}
-            <p className="border-t border-mist-100 px-5 py-3 text-[11.5px] leading-relaxed text-mist-500">{list.length} 个模板 · 当前每个任务只展示最新活动版本，保存不会覆盖旧版本</p>
+            <p className="border-t border-mist-100 px-5 py-3 text-xs leading-relaxed text-mist-500">{list.length} 个模板 · 当前每个任务只展示最新活动版本，保存不会覆盖旧版本</p>
           </Card>
           {!editing && <PromptInfoCard total={list.length} />}
           {editing && (
@@ -178,7 +178,7 @@ export default function Prompts() {
                 <Field label="任务指令">
                   <Textarea rows={12} value={text} onChange={(e) => setText(e.target.value)} />
                 </Field>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] leading-relaxed text-mist-500">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-mist-500">
                   <span>{status}</span>
                   <span className="tabular-nums text-mist-400">{runeLen(text)} 字</span>
                 </div>

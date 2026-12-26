@@ -297,7 +297,7 @@ export function InBrowsePanel({ visible, conversationId, onTabsChange }: { visib
           title={label.full || label.label}
           aria-label={label.full || label.label}
           onClick={() => void invoke('inbrowse:switch-tab', tab.id)}
-          className={`max-w-[180px] shrink-0 truncate rounded-md px-2 py-1 text-[12px] ${tab.id === snapshot.activeTabId ? 'bg-white text-ink-700 shadow-sm' : 'text-mist-500 hover:bg-white/60'} ${dragOverTabID === tab.id ? 'border border-primary' : 'border border-transparent'}`}>
+          className={`max-w-[180px] shrink-0 truncate rounded-md px-2 py-1 text-xs ${tab.id === snapshot.activeTabId ? 'bg-white text-ink-700 shadow-sm' : 'text-mist-500 hover:bg-white/60'} ${dragOverTabID === tab.id ? 'border border-primary' : 'border border-transparent'}`}>
           {label.label}
         </button>
       })}
@@ -320,7 +320,7 @@ export function InBrowsePanel({ visible, conversationId, onTabsChange }: { visib
             aria-label="地址栏"
             placeholder="输入网址，回车访问"
             spellCheck={false}
-            className="min-w-0 flex-1 bg-transparent text-[13px] text-ink-700 outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-ink-700 outline-none"
           />
         </div>
       </form>
@@ -339,50 +339,50 @@ export function InBrowsePanel({ visible, conversationId, onTabsChange }: { visib
       </button>
       <button type="button" className={btn} aria-label="关闭页面" data-testid="inbrowse-close" onClick={() => { const active = snapshot.activeTabId; if (active) void invoke('inbrowse:close-tab', active) }}><X className="size-4" /></button>
     </div>
-    {captureError && <div className="shrink-0 border-b border-mist-100 bg-white px-3 py-1 text-[12px] text-danger" data-testid="inbrowse-capture-error" role="alert">{captureError}</div>}
-    {navigationError && <div className="shrink-0 border-b border-mist-100 bg-amber-50 px-3 py-1 text-[12px] text-amber-700" data-testid="inbrowse-navigation-error" role="alert">{navigationError}</div>}
-    {snapshot.pickerActive && <div className="shrink-0 border-b border-mist-200 bg-white px-3 py-1 text-[12px] text-mist-600" data-testid="inbrowse-picker-hint" role="status">
+    {captureError && <div className="shrink-0 border-b border-mist-100 bg-white px-3 py-1 text-xs text-danger" data-testid="inbrowse-capture-error" role="alert">{captureError}</div>}
+    {navigationError && <div className="shrink-0 border-b border-mist-100 bg-amber-50 px-3 py-1 text-xs text-amber-700" data-testid="inbrowse-navigation-error" role="alert">{navigationError}</div>}
+    {snapshot.pickerActive && <div className="shrink-0 border-b border-mist-200 bg-white px-3 py-1 text-xs text-mist-600" data-testid="inbrowse-picker-hint" role="status">
       在页面上点击要引用的元素；Esc 取消。
     </div>}
-    {pickErrorText && <div className="shrink-0 border-b border-mist-100 bg-danger/5 px-3 py-1 text-[12px] text-danger" data-testid="inbrowse-picker-error" role="alert">{pickErrorText}</div>}
+    {pickErrorText && <div className="shrink-0 border-b border-mist-100 bg-danger/5 px-3 py-1 text-xs text-danger" data-testid="inbrowse-picker-error" role="alert">{pickErrorText}</div>}
     {picked && <div className="shrink-0 border-b border-mist-200 bg-white px-3 py-2" data-testid="inbrowse-picked">
       <div className="flex items-center justify-between gap-2">
-        <p className="truncate text-[12px] text-mist-500">已选择：{picked.tag} · {picked.title || picked.url}</p>
-        <button type="button" className="text-[12px] text-mist-500 hover:text-mist-800" aria-label="关闭元素结果" onClick={clearPicked}>关闭</button>
+        <p className="truncate text-xs text-mist-500">已选择：{picked.tag} · {picked.title || picked.url}</p>
+        <button type="button" className="text-xs text-mist-500 hover:text-mist-800" aria-label="关闭元素结果" onClick={clearPicked}>关闭</button>
       </div>
-      <code className="mt-1 block break-all rounded bg-mist-50 px-2 py-1 text-[12px] text-ink-700" data-testid="inbrowse-picked-selector">{picked.selector}</code>
-      {picked.text && <p className="mt-1 line-clamp-2 text-[12px] text-mist-600" data-testid="inbrowse-picked-text">{picked.text}</p>}
+      <code className="mt-1 block break-all rounded bg-mist-50 px-2 py-1 text-xs text-ink-700" data-testid="inbrowse-picked-selector">{picked.selector}</code>
+      {picked.text && <p className="mt-1 line-clamp-2 text-xs text-mist-600" data-testid="inbrowse-picked-text">{picked.text}</p>}
       <div className="mt-1.5 flex gap-2">
-        <button type="button" className="rounded-md bg-primary px-2.5 py-1 text-[12px] text-white" data-testid="inbrowse-picked-use" onClick={usePicked}>加入上下文</button>
-        <button type="button" className="rounded-md border border-mist-200 px-2.5 py-1 text-[12px] text-mist-600" data-testid="inbrowse-picked-annotate" onClick={annotatePicked} aria-expanded={pickedNoteOpen}>写批注</button>
+        <button type="button" className="rounded-md bg-primary px-2.5 py-1 text-xs text-white" data-testid="inbrowse-picked-use" onClick={usePicked}>加入上下文</button>
+        <button type="button" className="rounded-md border border-mist-200 px-2.5 py-1 text-xs text-mist-600" data-testid="inbrowse-picked-annotate" onClick={annotatePicked} aria-expanded={pickedNoteOpen}>写批注</button>
       </div>
       {pickedNoteOpen && <div className="mt-2 rounded-lg border border-mist-200 bg-mist-50 p-2 shadow-sm" style={{ width: 280, maxWidth: '100%' }}
         data-testid="inbrowse-picked-annotation" role="dialog" aria-label="页面元素批注">
-        <p className="text-[12px] text-mist-600">用一句话说明要 Agent 关注什么；保存后只生成输入台引用，不会自动发送。</p>
+        <p className="text-xs text-mist-600">用一句话说明要 Agent 关注什么；保存后只生成输入台引用，不会自动发送。</p>
         <textarea aria-label="页面元素批注" data-testid="inbrowse-picked-note" value={pickedNote} maxLength={160} rows={2}
           onChange={(event) => setPickedNote(event.target.value)}
           placeholder="例如：只改标题，不要动正文"
-          className="mt-1 w-full rounded-md border border-mist-200 bg-white p-1.5 text-[12px] text-ink-700" />
+          className="mt-1 w-full rounded-md border border-mist-200 bg-white p-1.5 text-xs text-ink-700" />
         <div className="mt-1 flex justify-end gap-1.5">
-          <button type="button" className="rounded-md border border-mist-200 px-2 py-1 text-[12px] text-mist-600"
+          <button type="button" className="rounded-md border border-mist-200 px-2 py-1 text-xs text-mist-600"
             data-testid="inbrowse-picked-annotate-cancel" onClick={() => { setPickedNoteOpen(false); setPickedNote('') }}>取消</button>
-          <button type="button" className="rounded-md bg-primary px-2 py-1 text-[12px] text-white disabled:opacity-50"
+          <button type="button" className="rounded-md bg-primary px-2 py-1 text-xs text-white disabled:opacity-50"
             data-testid="inbrowse-picked-annotate-save" disabled={!pickedNote.trim()} onClick={commitPickedAnnotation}>引用到输入台</button>
         </div>
       </div>}
     </div>}
-    {snapshot.lastBlockedDownload && <div className="shrink-0 border-b border-mist-100 bg-danger/5 px-3 py-1 text-[12px] text-danger" data-testid="inbrowse-blocked-download" role="alert">
+    {snapshot.lastBlockedDownload && <div className="shrink-0 border-b border-mist-100 bg-danger/5 px-3 py-1 text-xs text-danger" data-testid="inbrowse-blocked-download" role="alert">
       已拦截可执行文件下载：{snapshot.lastBlockedDownload.filename}
       <span className="ml-1 text-mist-600">为安全起见，不在内置浏览器保存或运行。</span>
     </div>}
     {annotateOpen && <div className="shrink-0 border-b border-mist-200 bg-white px-3 py-2" data-testid="inbrowse-annotate-form">
-      <p className="mb-1 truncate text-[12px] text-mist-500">批注来源：{activeTab?.title || activeTab?.url || '当前页'}</p>
+      <p className="mb-1 truncate text-xs text-mist-500">批注来源：{activeTab?.title || activeTab?.url || '当前页'}</p>
       <textarea aria-label="批注备注" value={note} onChange={(event) => setNote(event.target.value)} rows={2}
         placeholder="写下这页值得记的一点；保存后可在来源面板回查。"
-        className="w-full rounded-lg border border-mist-200 p-2 text-[13px] text-ink-700" />
-      {annotateError && <p className="mt-1 text-[12px] text-danger" role="alert">{annotateError}</p>}
+        className="w-full rounded-lg border border-mist-200 p-2 text-sm text-ink-700" />
+      {annotateError && <p className="mt-1 text-xs text-danger" role="alert">{annotateError}</p>}
       <div className="mt-1 flex gap-2">
-        <button type="button" className="rounded-md bg-primary px-2.5 py-1 text-[12px] text-white disabled:opacity-50"
+        <button type="button" className="rounded-md bg-primary px-2.5 py-1 text-xs text-white disabled:opacity-50"
           disabled={!note.trim() || savingNote}
           onClick={() => {
             const origin = (() => { try { return activeTab?.url ? new URL(activeTab.url).origin : '' } catch { return '' } })()
@@ -394,26 +394,26 @@ export function InBrowsePanel({ visible, conversationId, onTabsChange }: { visib
               .catch((err) => setAnnotateError(err instanceof Error ? err.message : String(err)))
               .finally(() => setSavingNote(false))
           }}>{savingNote ? '保存中…' : '保存批注'}</button>
-        <button type="button" className="rounded-md border border-mist-200 px-2.5 py-1 text-[12px] text-mist-600"
+        <button type="button" className="rounded-md border border-mist-200 px-2.5 py-1 text-xs text-mist-600"
           onClick={() => { setAnnotateOpen(false); setAnnotateError('') }}>取消</button>
       </div>
     </div>}
-    <div className="flex shrink-0 items-center gap-2 border-b border-mist-100 bg-mist-50 px-3 py-1 text-[12px] text-mist-500">
+    <div className="flex shrink-0 items-center gap-2 border-b border-mist-100 bg-mist-50 px-3 py-1 text-xs text-mist-500">
       <span data-testid="inbrowse-title" title={activeLabel?.full || undefined}>{activeLabel?.label || '空白页'}</span>
       {activeLoading && <span className="text-mist-400">加载中…</span>}
     </div>
     {/* 27 §14.5：下载逐文件确认后才落盘，这里只如实展示结果，不提供自动打开/上传。 */}
-    {!!snapshot.downloads?.length && <div className="shrink-0 border-b border-mist-100 bg-white px-3 py-1 text-[12px] text-mist-500" data-testid="inbrowse-downloads">
+    {!!snapshot.downloads?.length && <div className="shrink-0 border-b border-mist-100 bg-white px-3 py-1 text-xs text-mist-500" data-testid="inbrowse-downloads">
       <span data-testid="inbrowse-download-latest">最近下载：{snapshot.downloads[0].filename} · {downloadStateLabel[snapshot.downloads[0].state]}</span>
       {snapshot.downloads.length > 1 && <span className="ml-1">（共 {snapshot.downloads.length} 条）</span>}
       <span className="ml-1 text-mist-400">不会自动打开或上传</span>
     </div>}
     {/* 27 §7.8 弹窗处理：deny 不静默——主进程回执 lastBlockedPopup，这里给可读提示。 */}
-    {snapshot.lastBlockedPopup && <div className="shrink-0 border-b border-mist-100 bg-amber-50 px-3 py-1 text-[12px] text-amber-700" data-testid="inbrowse-blocked-popup">
+    {snapshot.lastBlockedPopup && <div className="shrink-0 border-b border-mist-100 bg-amber-50 px-3 py-1 text-xs text-amber-700" data-testid="inbrowse-blocked-popup">
       <span data-testid="inbrowse-blocked-popup-reason">{blockedPopupReasonLabel[snapshot.lastBlockedPopup.reason]}</span>
       <span className="ml-1 text-amber-500/80" title={snapshot.lastBlockedPopup.url}>{snapshot.lastBlockedPopup.url.slice(0, 60)}</span>
     </div>}
-    {snapshot.viewError && <div className="shrink-0 border-b border-danger/30 bg-danger/5 px-3 py-2 text-[12px] text-danger" data-testid="inbrowse-view-error" role="alert">
+    {snapshot.viewError && <div className="shrink-0 border-b border-danger/30 bg-danger/5 px-3 py-2 text-xs text-danger" data-testid="inbrowse-view-error" role="alert">
       <p className="font-medium">内置浏览视图不可用</p>
       <p className="mt-0.5 text-mist-600">{snapshot.viewError.reason.startsWith('create_failed') ? '无法创建内置浏览视图。' : `页面渲染进程已退出（${snapshot.viewError.reason}），当前页面可能未保存。`}</p>
       <button type="button" className="mt-1.5 rounded-md border border-danger/40 bg-white px-2.5 py-1 text-danger" onClick={() => void rebuildView()}>重建视图</button>
@@ -421,7 +421,7 @@ export function InBrowsePanel({ visible, conversationId, onTabsChange }: { visib
     {/* bounds 区域由主进程 WebContentsView 覆盖（原生层）；此处 div 仅占位测量。 */}
     <div ref={viewportRef} className="relative min-h-0 flex-1" data-testid="inbrowse-viewport" data-url={activeUrl}>
       {capture && <div className="absolute inset-0 z-10 flex flex-col bg-white" data-testid="inbrowse-capture-preview">
-        <div className="flex items-center justify-between border-b border-mist-200 px-3 py-1.5 text-[12px] text-mist-500">
+        <div className="flex items-center justify-between border-b border-mist-200 px-3 py-1.5 text-xs text-mist-500">
           <span>当前页截图（原生视图无法被窗口截图捕获时的兜底）</span>
           <button type="button" className={btn} aria-label="关闭截图预览" onClick={() => setCapture('')}><X className="size-4" /></button>
         </div>

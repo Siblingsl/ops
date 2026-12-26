@@ -38,7 +38,7 @@
   gap: 6px;
   height: 20px;
   padding: 0 10px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 12px;
   line-height: 20px;
   white-space: nowrap;
@@ -86,7 +86,7 @@
   gap: 6px;
   height: 20px;
   padding: 0 8px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-subtle);
   color: var(--ops-text);
   font-size: 12px;
@@ -125,7 +125,7 @@
 .device-action-card-thumb {
   width: 56px;
   height: 112px;
-  border-radius: 10px;
+  border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--ops-border);
   background: var(--ops-subtle);
@@ -153,7 +153,7 @@
 .device-action-card-post {
   width: 56px;
   height: 112px;
-  border-radius: 10px;
+  border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--ops-border);
   background: var(--ops-subtle);
@@ -190,7 +190,7 @@
 .device-action-card-btn {
   height: 34px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 13px;
   line-height: 34px;
   cursor: pointer;
@@ -248,7 +248,7 @@
   overflow-y: auto;
   background: var(--ops-surface);
   border: 1px solid var(--ops-border);
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: var(--ops-shadow-pop);
   padding: 20px;
   display: flex;
@@ -257,7 +257,7 @@
 }
 
 .device-picker-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ops-text);
 }

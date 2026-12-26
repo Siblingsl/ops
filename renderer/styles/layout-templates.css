@@ -20,7 +20,7 @@
 
 .lt-panel {
   border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 70%, transparent);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--mist-50, #f8fafc);
   padding: 16px;
   display: flex;
@@ -46,7 +46,7 @@
   align-items: center;
   gap: 8px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
   background: #fff;
   color: var(--mist-700, #334155);
@@ -100,7 +100,7 @@
 }
 
 .lt-block-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--mist-500, #64748b);
 }
 
@@ -187,7 +187,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--mist-200, #e2e8f0) 80%, transparent);
   background: #fff;
   cursor: pointer;

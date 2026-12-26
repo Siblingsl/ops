@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react'
+import { X } from 'lucide-react'
 import { LAYOUT_BLOCK_TYPE_LABELS, type LayoutBlock } from '../../../shared/layout-template'
 
 interface CanvasProps {
@@ -102,7 +103,7 @@ export function Canvas({ blocks, selectedBlockId, onSelect, onMove, onReorder, o
                 onRemove(block.id)
               }}
             >
-              ✕
+              <X aria-hidden className="size-3.5" />
             </button>
           </div>
         </div>

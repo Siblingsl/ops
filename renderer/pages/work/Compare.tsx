@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { marked } from 'marked'
-import { AlertTriangle, ArrowRight, BookOpenCheck, FileText, History, Info, LayoutPanelLeft, Loader2, Lock, RefreshCw, Square } from 'lucide-react'
+import { AlertTriangle, ArrowRight, BookOpenCheck, Check, FileText, History, Info, LayoutPanelLeft, Loader2, Lock, RefreshCw, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -485,7 +485,7 @@ export default function Compare() {
           <div className="cmp-title-row">
             <input className="cmp-title-input" value={title} disabled={disabled} placeholder="未命名作品" aria-label="作品标题"
               onChange={(e) => setTitle(e.target.value)} onBlur={() => { if (title !== work.title) void saveField({ title }) }} />
-            <span className="cmp-save-hint"><span aria-hidden>✓</span>{fieldSaving ? '保存中…' : '自动保存'}</span>
+            <span className="cmp-save-hint"><Check aria-hidden className="size-3.5" />{fieldSaving ? '保存中…' : '自动保存'}</span>
           </div>
           {internalName && <div className="cmp-internal"><Info className="size-3" /> 内部名称：{work.title || '未命名作品'} · 只用于识别作品，不写入微头条正文</div>}
           {toutiao && !internalName && <div className="cmp-internal"><Info className="size-3" /> 发布标题上限待真实账号实测（V-025）；内部名称不进入正文</div>}

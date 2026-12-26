@@ -84,7 +84,7 @@ export function WorkImportDialog({ accountId, onClose, onImported }: { accountId
           <Input aria-label="发布日期" type="date" value={publishedDate} onChange={e => setPublishedDate(e.target.value)} />
         </Field>
         <Field label="旧文正文" hint="支持 Markdown 小标题，也可直接粘贴公众号富文本。">
-          <Textarea ref={bodyRef} aria-label="旧文正文" value={body} onPaste={paste} onChange={e => { setBody(e.target.value); setSections(null) }} rows={12} className="resize-y font-mono text-[13px]" placeholder={'粘贴或输入旧文正文，例如：\n\n## 小标题\n正文内容……'} />
+          <Textarea ref={bodyRef} aria-label="旧文正文" value={body} onPaste={paste} onChange={e => { setBody(e.target.value); setSections(null) }} rows={12} className="resize-y font-mono text-sm" placeholder={'粘贴或输入旧文正文，例如：\n\n## 小标题\n正文内容……'} />
         </Field>
         {sections && <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border border-mist-200 bg-mist-50 p-3">
           {sections.map(section => <section key={`${section.heading}-${section.content_md.slice(0, 32)}`} data-testid="import-preview-section" className="rounded-md bg-white p-3">

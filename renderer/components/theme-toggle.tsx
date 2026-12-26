@@ -26,7 +26,7 @@ export function ThemeToggle({ onToggle }: { onToggle?: () => void }) {
       onClick={toggleTheme}
       aria-label={theme === 'light' ? '切换到深色主题' : '切换到浅色主题'}
       title={theme === 'light' ? '深色主题' : '浅色主题'}
-      className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"
+      className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 hover:bg-mist-50"
     >
       {theme === 'light' ? <Moon className="size-4" /> : <Sun className="size-4" />}
       <span>{theme === 'light' ? '切换到深色主题' : '切换到浅色主题'}</span>

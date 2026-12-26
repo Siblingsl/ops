@@ -17,7 +17,7 @@
 }
 
 .vd-head p {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
   margin: 0;
@@ -28,7 +28,7 @@
   flex-direction: column;
   gap: 10px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 12px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .vd-section-head h4 {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   margin: 0;
 }
@@ -63,7 +63,7 @@
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .vd-target.is-planned {
@@ -71,7 +71,7 @@
 }
 
 .vd-target-label {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -79,10 +79,10 @@
   width: 100%;
   resize: vertical;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px 12px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -99,7 +99,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .vd-check {
@@ -134,7 +134,7 @@
 .vd-review-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .vd-review-table th,
@@ -145,7 +145,7 @@
 }
 
 .vd-note {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
   margin: 0;

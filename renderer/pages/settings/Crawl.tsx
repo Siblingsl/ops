@@ -53,9 +53,9 @@ function KpiCard({ label, value, meta, tone }: {
   const toneClass = tone === 'ok' ? 'text-emerald-600' : tone === 'danger' ? 'text-danger' : tone === 'warn' ? 'text-gamboge-700' : 'text-mist-900'
   return (
     <div className="rounded-xl border border-mist-200/80 bg-white p-3.5 shadow-card">
-      <div className="text-[11px] font-semibold text-mist-500">{label}</div>
-      <div className={`mt-1 text-[19px] font-semibold leading-tight ${toneClass}`}>{value}</div>
-      <div className="mt-1 truncate text-[10.5px] text-mist-400">{meta}</div>
+      <div className="text-xs font-semibold text-mist-500">{label}</div>
+      <div className={`mt-1 text-lg font-semibold leading-tight ${toneClass}`}>{value}</div>
+      <div className="mt-1 truncate text-xs text-mist-400">{meta}</div>
     </div>
   )
 }
@@ -103,17 +103,17 @@ function PlatformRow({ value, refresh, dev }: { value: Platform; refresh: () => 
   return (
     <div className="border-b border-mist-100 px-5 py-4 last:border-0">
       <div className="flex flex-wrap items-center gap-1.5">
-        <strong className="text-[13px] font-semibold text-mist-900">{form.platform === 'xhs_page' ? '小红书' : '公众号'}页面读取</strong>
+        <strong className="text-sm font-semibold text-mist-900">{form.platform === 'xhs_page' ? '小红书' : '公众号'}页面读取</strong>
         <Badge tone="red">真实平台固定停用</Badge>
         <Badge tone="gray">08:00–23:00</Badge>
       </div>
-      <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">仅读取免登录可见的单篇页面；碰到验证码或登录要求会自动停止，不会尝试绕过。</p>
+      <p className="mt-1 text-xs leading-relaxed text-mist-500">仅读取免登录可见的单篇页面；碰到验证码或登录要求会自动停止，不会尝试绕过。</p>
       {paused && (
-        <div role="alert" className="mt-2 flex items-start gap-2.5 rounded-lg border border-danger/25 bg-danger/5 px-3.5 py-2.5 text-[13px] leading-relaxed text-danger">
+        <div role="alert" className="mt-2 flex items-start gap-2.5 rounded-lg border border-danger/25 bg-danger/5 px-3.5 py-2.5 text-sm leading-relaxed text-danger">
           <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           <div className="min-w-0">
             <strong className="font-semibold">平台读取风控熔断</strong>
-            <p className="mt-0.5 text-[11.5px] leading-relaxed text-mist-600">已暂停至 {formatTime(value.paused_until)}；7 天内 {value.strikes_7d} 次风控命中。系统不会重试、换身份或尝试绕过验证码。</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-mist-600">已暂停至 {formatTime(value.paused_until)}；7 天内 {value.strikes_7d} 次风控命中。系统不会重试、换身份或尝试绕过验证码。</p>
           </div>
         </div>
       )}
@@ -131,8 +131,8 @@ function PlatformRow({ value, refresh, dev }: { value: Platform; refresh: () => 
         ))}
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] text-mist-400">今日 {value.today_requests} 次 · 七天内风控 {value.strikes_7d} 次{paused ? ` · 暂停至 ${formatTime(value.paused_until)}` : ''}</p>
-        <Button size="sm" className="h-[27px] rounded-[7px] px-2 text-[11px]" loading={busy} onClick={save}>{busy ? '保存中…' : '保存平台参数'}</Button>
+        <p className="text-xs text-mist-400">今日 {value.today_requests} 次 · 七天内风控 {value.strikes_7d} 次{paused ? ` · 暂停至 ${formatTime(value.paused_until)}` : ''}</p>
+        <Button size="sm" className="h-[27px] rounded-lg px-2 text-xs" loading={busy} onClick={save}>{busy ? '保存中…' : '保存平台参数'}</Button>
       </div>
       {dev && <label className="mt-2 flex gap-2 text-sm"><input type="checkbox" checked={form.enabled} onChange={e => setForm({ ...form, enabled: e.target.checked })} />启用本地 mock 页面读取（仍遵守限额）</label>}
     </div>
@@ -172,8 +172,8 @@ function SourceRow({ source, onChange, disabled }: { source: CrawlSource; onChan
   }
   return <div className={`space-y-2 border-b border-mist-100 border-l-[3px] px-5 py-4 ${stateClass}`}>
     <div className="flex flex-wrap items-center gap-1.5">
-      <strong className="text-[13px] font-semibold text-mist-900">{source.name}</strong>
-      <span className="break-all font-mono text-[10px] text-mist-400">{source.key}</span>
+      <strong className="text-sm font-semibold text-mist-900">{source.name}</strong>
+      <span className="break-all font-mono text-xs text-mist-400">{source.key}</span>
       <Badge tone={source.enabled ? 'green' : 'gray'}>{source.enabled ? '开启' : '关闭'}</Badge>
       {source.robots_allow === false
         ? <Badge tone="red">robots 禁止</Badge>
@@ -181,28 +181,28 @@ function SourceRow({ source, onChange, disabled }: { source: CrawlSource; onChan
           ? <Badge tone="green">robots 允许</Badge>
           : <Badge tone="gray">robots 待检查</Badge>}
       {activePause && <Badge tone="gamboge">风控暂停</Badge>}
-      {source.fail_count > 0 && <span className="text-[10.5px] font-medium text-gamboge-700">连续失败 {source.fail_count}</span>}
+      {source.fail_count > 0 && <span className="text-xs font-medium text-gamboge-700">连续失败 {source.fail_count}</span>}
     </div>
     {sensitive ? <Notice>只读取免登录可见的单篇页面；碰到验证码或登录要求会自动停止，不会尝试绕过。当前 robots 禁止读取，保持停用；请使用手动粘贴参考。</Notice> : <div className="flex flex-wrap items-end gap-3">
       <Field label="最短间隔（分钟）"><Input type="number" min={10} value={interval} onChange={(e) => setInterval(Number(e.target.value))} /></Field>
       <Field label="每次条数"><Input type="number" min={1} max={100} value={maxItems} onChange={(e) => setMaxItems(Number(e.target.value))} /></Field>
-      <Button size="sm" className="h-[27px] rounded-[7px] px-2 text-[11px]" loading={busy} disabled={disabled && !source.enabled} onClick={() => save(!source.enabled)}>{source.enabled ? '关闭来源' : '开启来源'}</Button>
-      <Button size="sm" className="h-[27px] rounded-[7px] px-2 text-[11px]" disabled={busy || !source.enabled || disabled} onClick={() => save(source.enabled)}>保存限额</Button>
-      <Button size="sm" variant="ghost" className="h-[27px] rounded-[7px] px-2 text-[11px]" disabled={busy || disabled || !source.enabled} onClick={test}>试采一次</Button>
+      <Button size="sm" className="h-[27px] rounded-lg px-2 text-xs" loading={busy} disabled={disabled && !source.enabled} onClick={() => save(!source.enabled)}>{source.enabled ? '关闭来源' : '开启来源'}</Button>
+      <Button size="sm" className="h-[27px] rounded-lg px-2 text-xs" disabled={busy || !source.enabled || disabled} onClick={() => save(source.enabled)}>保存限额</Button>
+      <Button size="sm" variant="ghost" className="h-[27px] rounded-lg px-2 text-xs" disabled={busy || disabled || !source.enabled} onClick={test}>试采一次</Button>
     </div>}
-    {lastError && <p role="alert" data-testid={`crawl-source-error-${source.key}`} className="mt-1 text-[11.5px] leading-relaxed text-danger">{lastError}</p>}
-    <p className="text-[11px] text-mist-400">
+    {lastError && <p role="alert" data-testid={`crawl-source-error-${source.key}`} className="mt-1 text-xs leading-relaxed text-danger">{lastError}</p>}
+    <p className="text-xs text-mist-400">
       {source.workspace_id ? '工作区来源' : '全站来源'} · 最近成功：{source.last_ok_at ? formatTime(source.last_ok_at) : '尚无'}
       {activePause ? ` · 暂停至 ${formatTime(source.paused_until)}` : ''}
     </p>
     {source.error && <Notice tone="red" className="mt-1">{source.error}</Notice>}
     {preview && (
       <div className="mt-1 overflow-hidden rounded-lg border border-emerald-200 bg-emerald-50/35">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 px-3 py-1.5 text-[10.5px] font-semibold text-emerald-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-700">
           <span>试采预览 · {preview.split('\n').length} 条 · 服务端最多 10 条</span>
           <span className="font-normal text-emerald-600/80">只展示标题，不渲染外链</span>
         </div>
-        <pre className="whitespace-pre-wrap px-3 py-2 font-mono text-[10.5px] leading-relaxed text-mist-700">{preview}</pre>
+        <pre className="whitespace-pre-wrap px-3 py-2 font-mono text-xs leading-relaxed text-mist-700">{preview}</pre>
       </div>
     )}
     <HotFallbackDialog open={!!fallbackIssue} onClose={() => setFallbackIssue(null)} issues={fallbackIssue ? [fallbackIssue] : []} accountId={account?.id} />
@@ -217,7 +217,7 @@ function SourceHealth() {
       <CardHeader title="来源健康度" desc="按 crawl_run 只读汇总，不发起采集请求。" action={<Button size="sm" onClick={() => q.refetch()}>刷新统计</Button>} />
       <div className="space-y-3 px-5 py-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-medium text-mist-500">统计窗口</span>
+          <span className="text-xs font-medium text-mist-500">统计窗口</span>
           <Select className="h-8 w-[96px]" value={days} onChange={e => setDays(Number(e.target.value) as 7 | 30)}>
             <option value={7}>最近 7 天</option>
             <option value={30}>最近 30 天</option>
@@ -228,9 +228,9 @@ function SourceHealth() {
           <Empty icon={<Database className="size-5" />} title="暂无来源健康度" desc="没有可统计的全站来源；单源在窗口内没有记录时仍保留该行。" className="min-h-[180px]" />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] table-fixed border-collapse text-left text-[12px]">
+            <table className="w-full min-w-[860px] table-fixed border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-mist-100 text-[11px] text-mist-500">
+                <tr className="border-b border-mist-100 text-xs text-mist-500">
                   {['来源', '采集次数', '成功率', '条目数', '匹配数', '转选题数', '推荐采纳数'].map((x, i) => <th key={x} className={`px-3 py-2 font-medium ${i === 0 ? 'text-left' : 'text-right'}`}>{x}</th>)}
                 </tr>
               </thead>
@@ -239,7 +239,7 @@ function SourceHealth() {
                   const stats = days === 7 ? row.days_7 : row.days_30
                   return (
                     <tr key={row.key} className="border-t border-mist-100">
-                      <td className="px-3 py-2"><div className="font-medium text-mist-800">{row.name}</div><div className="font-mono text-[10px] text-mist-400">{row.key}</div></td>
+                      <td className="px-3 py-2"><div className="font-medium text-mist-800">{row.name}</div><div className="font-mono text-xs text-mist-400">{row.key}</div></td>
                       <td className="px-3 py-2 text-right tabular-nums">{stats.runs || '暂无数据'}</td>
                       <td className="px-3 py-2 text-right tabular-nums">{stats.success_rate === null ? '—' : `${(stats.success_rate * 100).toFixed(1)}%`}</td>
                       <td className="px-3 py-2 text-right tabular-nums">{stats.items}</td>
@@ -254,7 +254,7 @@ function SourceHealth() {
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-[11px] text-mist-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-xs text-mist-400">
         <span>热点保留 {q.data?.retention_days ?? '—'} 天 · 生成于 {q.data ? formatTime(q.data.generated_at) : '—'}</span>
         <span className="font-mono">GET /admin/crawl/health</span>
       </div>
@@ -291,11 +291,11 @@ export default function Crawl() {
       </div>}
     />
     <section aria-label="不可关闭的采集安全边界" className="flex flex-wrap items-center gap-2 rounded-xl bg-mist-900 px-4 py-3 text-white">
-      <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold"><LockKeyhole className="size-3.5" />安全锁 · 不可关闭</span>
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-[10.5px] text-white/85">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold"><LockKeyhole className="size-3.5" />安全锁 · 不可关闭</span>
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-xs text-white/85">
         {['固定 User-Agent', 'robots 先检查', '限速 + 熔断', '验证码 / 登录即停'].map((item) => <span key={item} className="rounded-md bg-white/10 px-1.5 py-0.5">{item}</span>)}
       </div>
-      <span className="text-[10.5px] text-white/60">页面只调限额，不提供关闭入口</span>
+      <span className="text-xs text-white/60">页面只调限额，不提供关闭入口</span>
     </section>
     {query.isError ? <Notice tone="red">{errorMessage(query.error)}</Notice> : !form ? <Spinner /> : <>
       {query.data && <CrawlKpis settings={form} sources={query.data.sources} />}
@@ -327,12 +327,12 @@ export default function Crawl() {
               <Input type="number" min={1} max={60} value={form.retention_days} onChange={(e) => setForm({ ...form, retention_days: Number(e.target.value) })} />
             </Field>
           </div>
-          <label className="flex items-start gap-2 rounded-lg border border-dashed border-mist-200 bg-mist-50/60 px-3 py-2 text-[12px] text-mist-600">
+          <label className="flex items-start gap-2 rounded-lg border border-dashed border-mist-200 bg-mist-50/60 px-3 py-2 text-xs text-mist-600">
             <input className="mt-0.5" type="checkbox" disabled={form.level !== 'standard'} checked={form.summary_fetch} onChange={(e) => setForm({ ...form, summary_fetch: e.target.checked })} />
-            <span>原文摘要抓取（仅 title/meta；每日最多 20 次，仍占用全站每日请求）{form.level !== 'standard' && <span className="block text-[10.5px] text-gamboge-700">仅标准档可开启</span>}</span>
+            <span>原文摘要抓取（仅 title/meta；每日最多 20 次，仍占用全站每日请求）{form.level !== 'standard' && <span className="block text-xs text-gamboge-700">仅标准档可开启</span>}</span>
           </label>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-[11px] text-mist-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-xs text-mist-400">
           <span>保存后下一次调度生效 · 不立即采集</span>
           <Button variant="primary" loading={busy} onClick={save}>保存参数</Button>
         </div>
@@ -349,7 +349,7 @@ export default function Crawl() {
         {query.data?.platforms.length
           ? query.data.platforms.map(p => <PlatformRow key={`${p.platform}-${p.enabled}-${p.interval_min}-${p.daily_max}`} value={p} refresh={refresh} dev={false} />)
           : <Empty icon={<Globe2 className="size-5" />} title="没有可配置的平台读取记录" desc="需要数据库迁移先创建 xhs_page / wechat_page 两行；本页不伪造配置。" className="min-h-[200px]" />}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-[11px] text-mist-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-xs text-mist-400">
           <span>仅本地 08:00–23:00 分配读取 · 真实平台固定停用</span>
           <span className="font-mono">{'PUT /admin/crawl/platforms/{platform}'}</span>
         </div>
@@ -366,7 +366,7 @@ export default function Crawl() {
         {sources.length
           ? sources.map((source) => <SourceRow key={`${source.key}-${source.interval_min}-${source.max_items}`} source={source} onChange={refresh} disabled={form.mode !== 'allow' || query.data?.settings.level === 'off'} />)
           : <Empty icon={<Database className="size-5" />} title="暂无全站采集来源" desc="全站来源由部署与数据库配置；工作区 RSS 与联网搜索在「热点来源」页维护，本页不重复编辑。" className="min-h-[220px]" />}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-[11px] text-mist-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-xs text-mist-400">
           <span>逐行启停 · 逐项保存 · 无批量入口</span>
           <span className="font-mono">{'PUT /admin/crawl/sources/{key}'}</span>
         </div>
@@ -380,9 +380,9 @@ export default function Crawl() {
           <Empty icon={<Clock3 className="size-5" />} title="还没有采集日志" desc="来源从未运行，或运行记录已被保留策略清理。日志是只读证据，不在本页删除。" className="min-h-[200px]" />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] table-fixed border-collapse text-left text-[12px]">
+            <table className="w-full min-w-[920px] table-fixed border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-mist-100 text-[11px] text-mist-500">
+                <tr className="border-b border-mist-100 text-xs text-mist-500">
                   {['来源', '时间', '请求', 'HTTP', '条数', '错误'].map((x, i) => <th key={x} className={`px-3 py-2 font-medium ${i >= 2 && i <= 4 ? 'text-right' : 'text-left'}`}>{x}</th>)}
                 </tr>
               </thead>
@@ -391,7 +391,7 @@ export default function Crawl() {
                   const ok = !r.error && r.http_status >= 200 && r.http_status < 300
                   return (
                     <tr key={r.id} className="border-t border-mist-100">
-                      <td className="px-3 py-2"><div className="break-all font-medium text-mist-800">{r.source_key}</div><div className="text-[10.5px] text-mist-400">{sourceName(r.source_key)}</div></td>
+                      <td className="px-3 py-2"><div className="break-all font-medium text-mist-800">{r.source_key}</div><div className="text-xs text-mist-400">{sourceName(r.source_key)}</div></td>
                       <td className="px-3 py-2 text-mist-500">{formatTime(r.started_at)}</td>
                       <td className="px-3 py-2 text-right tabular-nums">{r.requests}</td>
                       <td className="px-3 py-2 text-right tabular-nums">{r.http_status || '—'}</td>
@@ -405,7 +405,7 @@ export default function Crawl() {
           </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-[11px] text-mist-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 px-5 py-3 text-xs text-mist-400">
         <span>日志只读 · 试采也会写入运行记录</span>
         <span className="font-mono">GET /admin/crawl/runs</span>
       </div>
@@ -529,12 +529,12 @@ export function HotSources() {
               <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
                 <input type="checkbox" aria-label={s.name} title={!owner ? roleReadOnlyHint.owner : busy ? '正在保存…' : undefined} disabled={!owner || busy} checked={selected.includes(s.key)} onChange={(e) => setSelected((v) => e.target.checked ? [...v, s.key] : v.filter((key) => key !== s.key))} className="mt-0.5 size-4 shrink-0 rounded border-mist-300 accent-ink-600" />
                 <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-ink-800">
+                  <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink-800">
                     {s.name}
                     {s.kind === 'search' && <Badge tone="ink">联网搜索</Badge>}
                     {activePause ? <Badge tone="red">临时暂停</Badge> : s.error?.trim() ? <Badge tone="red">异常</Badge> : <Badge tone={selected.includes(s.key) ? 'green' : 'gray'}>{selected.includes(s.key) ? '已启用' : '已关闭'}</Badge>}
                   </span>
-                  <span className="mt-0.5 block text-[11.5px] text-mist-400">
+                  <span className="mt-0.5 block text-xs text-mist-400">
                     {s.kind === 'search' ? '联网搜索' : s.workspace_id ? '工作区 RSS' : '全站公开来源'} · 每 {s.interval_min} 分钟 · 每次最多 {s.max_items} 条
                   </span>
                 </span>
@@ -564,7 +564,7 @@ export function HotSources() {
               return <div key={preset.key} className="space-y-2 rounded-lg border border-mist-200 bg-white p-3">
                 <div className="flex flex-wrap items-center gap-2"><strong className="text-sm text-ink-800">{preset.name}</strong><Badge>{preset.category}</Badge></div>
                 <p className="text-xs leading-relaxed text-mist-600">{preset.description}</p>
-                <p className="break-all text-[11.5px] text-mist-400">{preset.url}</p>
+                <p className="break-all text-xs text-mist-400">{preset.url}</p>
                 <Button size="sm" disabled={filled || blocked} disabledHint={!owner ? roleReadOnlyHint.owner : filled ? '该地址已在下方表单中' : '最多 10 个自定义 RSS'} onClick={() => setRSS((v) => [...v, { key: '', name: preset.name, url: preset.url }])}>{filled ? '已填入' : '一键填入'}</Button>
               </div>
             })}

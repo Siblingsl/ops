@@ -40,8 +40,8 @@ function MemorySwitchRow({ title, desc, label, checked, disabled, onChange }: {
 }) {
   return <div className="flex items-start justify-between gap-4 px-5 py-4">
     <span className="min-w-0">
-      <span className="block text-[13.5px] font-medium text-mist-800">{title}</span>
-      <span className="mt-0.5 block text-[12.5px] leading-relaxed text-mist-500">{desc}</span>
+      <span className="block text-sm font-medium text-mist-800">{title}</span>
+      <span className="mt-0.5 block text-xs leading-relaxed text-mist-500">{desc}</span>
     </span>
     <Switch label={label} checked={checked} disabled={disabled} onChange={onChange} />
   </div>
@@ -162,9 +162,9 @@ export default function Memory() {
           </div> : <>
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="gamboge">{stateLabels[m.state]}</Badge>
-              <span className="text-[11.5px] text-mist-400">更新于 {m.updated_at}</span>
+              <span className="text-xs text-mist-400">更新于 {m.updated_at}</span>
             </div>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-ink-700">{m.text}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">{m.text}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" variant="primary" disabled={busy} onClick={() => void patchMemory(m.id, { action: 'confirm', expected_revision: m.revision })}>确认保存</Button>
               <Button size="sm" variant="secondary" disabled={busy} onClick={() => setEditing({ id: m.id, text: m.text, revision: m.revision })}>修改后保存</Button>
@@ -182,9 +182,9 @@ export default function Memory() {
         {actives.map((m) => <li key={m.id} className="rounded-xl border border-mist-200 bg-white p-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={m.state === 'active' ? 'green' : m.state === 'source_unavailable' ? 'red' : 'gray'}>{stateLabels[m.state]}</Badge>
-            <span className="text-[11.5px] text-mist-400">更新于 {m.updated_at}</span>
+            <span className="text-xs text-mist-400">更新于 {m.updated_at}</span>
           </div>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink-700">{m.text}</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-700">{m.text}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {m.state === 'active' && <Button size="sm" variant="secondary" disabled={busy} onClick={() => void patchMemory(m.id, { action: 'disable', expected_revision: m.revision })}>停用</Button>}
             <Button size="sm" variant="ghost" className="text-danger" disabled={busy} onClick={() => void api('DELETE', '/agent/personal-memories/' + m.id).then(reload)}>删除</Button>

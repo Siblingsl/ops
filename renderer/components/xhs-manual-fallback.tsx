@@ -303,7 +303,7 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state, o
 
   return (
     <div data-testid="xhs-manual-fallback-bar" className="mt-1.5 rounded-lg border border-gamboge-200 bg-gamboge-50/60 px-2 py-2">
-      <p data-testid="xhs-manual-fallback-reason" className="text-[11px] leading-relaxed text-gamboge-800">{reason}</p>
+      <p data-testid="xhs-manual-fallback-reason" className="text-xs leading-relaxed text-gamboge-800">{reason}</p>
       <div className="mt-1.5 flex flex-wrap gap-1">
         <Button size="sm" variant="secondary" loading={busy === 'title'} data-testid="xhs-fallback-copy-title"
           icon={<Copy className="size-3.5" />} onClick={() => void copyTitle()}>复制标题</Button>
@@ -315,8 +315,8 @@ export function XhsManualFallbackBar({ workId, errorCode, errorMessage, state, o
           <Button size="sm" variant="ghost" data-testid="xhs-fallback-register" onClick={onRegister}>去登记已发布</Button>
         )}
       </div>
-      <p className="mt-1 text-[10.5px] text-mist-500">不会代发：这里只把标题、正文与有序图片交给你，发布仍由你在小红书里完成。</p>
-      <p data-testid="xhs-manual-fallback-downgrade" className="mt-1 text-[10.5px] text-gamboge-700">
+      <p className="mt-1 text-xs text-mist-500">不会代发：这里只把标题、正文与有序图片交给你，发布仍由你在小红书里完成。</p>
+      <p data-testid="xhs-manual-fallback-downgrade" className="mt-1 text-xs text-gamboge-700">
         小红书自动填草稿当前未校准（尚未完成真实草稿保存回读，或适配器版本已变化），本次按人工接管处理；RulePack 与执行器保留，真实草稿保存成功并回读通过后将自动校准并恢复自动回填。
       </p>
     </div>

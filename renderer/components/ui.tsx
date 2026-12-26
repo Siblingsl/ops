@@ -21,10 +21,11 @@ const variants: Record<Variant, string> = {
   // 藤黄：人工确认点专用
   human: 'bg-gamboge-400 text-mist-900 hover:bg-gamboge-300 active:bg-gamboge-500 shadow-sm font-semibold',
 }
+/* 控件高度 3 档（UI 审计 L2）：28 紧凑 / 32 默认 / 44 主行动与弹窗 footer。 */
 const sizes: Record<Size, string> = {
-  sm: 'h-8 px-3 text-[13px] gap-1.5 rounded-md',
-  md: 'h-9 px-4 text-sm gap-2 rounded-lg',
-  lg: 'h-11 px-5 text-[15px] gap-2 rounded-lg',
+  sm: 'h-7 px-3 text-sm gap-1.5 rounded-md',
+  md: 'h-8 px-4 text-base gap-2 rounded-lg',
+  lg: 'h-11 px-5 text-base gap-2 rounded-lg',
 }
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -124,7 +125,7 @@ export function MoreMenu({ items, label = '更多', className }: { items: MoreMe
           {items.map((it) => (
             <button key={it.label} type="button" role="menuitem" disabled={it.disabled || it.loading} title={it.hint}
               onClick={() => { setOpen(false); it.onClick() }}
-              className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] text-mist-700 hover:bg-mist-100 disabled:cursor-not-allowed disabled:opacity-45 [&>svg]:size-3.5">
+              className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm text-mist-700 hover:bg-mist-100 disabled:cursor-not-allowed disabled:opacity-45 [&>svg]:size-3.5">
               {it.icon}{it.label}
             </button>
           ))}
@@ -151,8 +152,8 @@ export function IconButton({ className, label, ...rest }: React.ButtonHTMLAttrib
 }
 
 const fieldBase =
-  'w-full rounded-lg border border-mist-200 bg-white px-3 text-sm text-mist-800 placeholder:text-mist-400 transition-colors ' +
-  'focus:border-ink-400 focus:outline-none focus:ring-3 focus:ring-ink-100 disabled:bg-mist-50 disabled:text-mist-500'
+  'w-full rounded-lg border border-mist-200 bg-white px-3 text-base text-mist-800 placeholder:text-mist-500 transition-colors ' +
+  'focus:border-ink-500 focus:outline-none focus:ring-2 focus:ring-ink-100 disabled:bg-mist-50 disabled:text-mist-500'
 
 /**
  * 角色只读时的统一悬停说明（ST-05）：页面级 Notice 说明"为什么不能改"，
@@ -170,7 +171,7 @@ function disabledTitle(disabled: boolean | undefined, hint: string | undefined, 
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; disabledHint?: string }>(
   function Input({ className, invalid, disabledHint, title, ...rest }, ref) {
-    return <input ref={ref} title={disabledTitle(rest.disabled, disabledHint, title)} className={cn(fieldBase, 'h-9', invalid && 'border-orange-400 focus:ring-orange-100', className)} {...rest} />
+    return <input ref={ref} title={disabledTitle(rest.disabled, disabledHint, title)} className={cn(fieldBase, 'h-8', invalid && 'border-orange-400 focus:ring-orange-100', className)} {...rest} />
   },
 )
 
@@ -182,7 +183,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttrib
 
 export function Select({ className, children, disabledHint, title, ...rest }: React.SelectHTMLAttributes<HTMLSelectElement> & { disabledHint?: string }) {
   return (
-    <select className={cn(fieldBase, 'h-9 pr-8 appearance-none bg-[length:16px] bg-[right_8px_center] bg-no-repeat', className)}
+    <select className={cn(fieldBase, 'h-8 cursor-pointer pr-8 appearance-none bg-[length:16px] bg-[right_8px_center] bg-no-repeat', className)}
       title={disabledTitle(rest.disabled, disabledHint, title)}
       style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f7881' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
       {...rest}>
@@ -209,7 +210,7 @@ export function Field({ label, hint, error, counter, children, className, requir
       {(label || counter) && (
         <div className="mb-1.5 flex items-baseline justify-between gap-3">
           {label && (
-            <span className="inline-flex items-center gap-1 text-[13px] font-medium text-mist-700">
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-mist-700">
               {label}
               {required && <span className="ml-0.5 text-danger">*</span>}
             </span>
@@ -239,8 +240,8 @@ export function CardHeader({ title, desc, action, className, titleClassName }: {
   return (
     <div className={cn('flex items-start justify-between gap-4 border-b border-mist-100 px-5 py-4', className)}>
       <div className="min-w-0">
-        <h3 className={cn('font-semibold text-mist-900', titleClassName ?? 'text-[15px]')}>{title}</h3>
-        {desc && <p className="mt-0.5 text-[13px] text-mist-500">{desc}</p>}
+        <h3 className={cn('font-semibold text-mist-900', titleClassName ?? 'text-lg')}>{title}</h3>
+        {desc && <p className="mt-0.5 text-sm text-mist-500">{desc}</p>}
       </div>
       {action && <div className="flex shrink-0 items-center gap-2">{action}</div>}
     </div>
@@ -248,21 +249,22 @@ export function CardHeader({ title, desc, action, className, titleClassName }: {
 }
 
 type Tone = 'gray' | 'ink' | 'gamboge' | 'green' | 'red' | 'wechat' | 'xhs' | 'toutiao' | 'blue'
+// 语义色只做「浅底 + 深色字」，不叠整圈彩色 ring（UI 审计 C6）。
 const tones: Record<Tone, string> = {
-  gray: 'bg-mist-100 text-mist-600',
-  ink: 'bg-ink-50 text-ink-700 ring-1 ring-inset ring-ink-100',
-  gamboge: 'bg-gamboge-50 text-gamboge-700 ring-1 ring-inset ring-gamboge-200',
-  green: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-100',
-  red: 'bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-100',
+  gray: 'bg-mist-100 text-mist-700',
+  ink: 'bg-ink-50 text-ink-700',
+  gamboge: 'bg-gamboge-50 text-gamboge-700',
+  green: 'bg-emerald-50 text-emerald-700',
+  red: 'bg-orange-50 text-orange-700',
   wechat: 'bg-[#e8f8ef] text-[#078a46]',
   xhs: 'bg-[#ffecef] text-[#d81b3a]',
   toutiao: 'bg-[#fff0ed] text-[#d9362b]',
-  blue: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-100',
+  blue: 'bg-sky-50 text-sky-700',
 }
 
 export function Badge({ tone = 'gray', className, children }: { tone?: Tone; className?: string; children: React.ReactNode }) {
   return (
-    <span className={cn('inline-flex h-5 items-center gap-1 whitespace-nowrap rounded px-1.5 text-[11.5px] font-medium', tones[tone], className)}>
+    <span className={cn('inline-flex h-5 items-center gap-1 whitespace-nowrap rounded px-1.5 text-xs font-medium', tones[tone], className)}>
       {children}
     </span>
   )
@@ -343,7 +345,7 @@ const legacyPlatformToneClass: Record<string, string> = {
 }
 
 export function PlatformMark({ platform, size = 'md' }: { platform: Platform; size?: 'sm' | 'md' | 'lg' }) {
-  const s = size === 'sm' ? 'size-5 text-[10px] rounded' : size === 'lg' ? 'size-10 text-sm rounded-xl' : 'size-7 text-[11px] rounded-lg'
+  const s = size === 'sm' ? 'size-5 text-xs rounded' : size === 'lg' ? 'size-10 text-sm rounded-xl' : 'size-7 text-xs rounded-lg'
   const desc = platformDescriptor(platform)
   const toneClass = legacyPlatformToneClass[platform] ?? platformToneClass[desc?.tone ?? ''] ?? 'bg-ink-700'
   const label = desc?.short_label || (platform ? platform.charAt(0).toUpperCase() : '?')
@@ -408,8 +410,8 @@ export function Empty({ icon, title, desc, action, className }: { icon?: React.R
   return (
     <div className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
       {icon && <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-mist-100 text-mist-400">{icon}</div>}
-      <p className="font-display text-[17px] font-semibold text-mist-800">{title}</p>
-      {desc && <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-mist-500">{desc}</p>}
+      <p className="font-display text-lg font-semibold text-mist-800">{title}</p>
+      {desc && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-mist-500">{desc}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   )
@@ -474,7 +476,7 @@ export function Tabs<T extends string>({ value, onChange, items, className, role
           role={role ? 'tab' : undefined}
           aria-selected={role ? value === it.value : undefined}
           onClick={() => onChange(it.value)}
-          className={cn('inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-all',
+          className={cn('inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-all',
             value === it.value ? 'bg-white text-mist-900 shadow-sm' : 'text-mist-500 hover:text-mist-800')}
         >
           {it.label}
@@ -488,8 +490,8 @@ export function Tabs<T extends string>({ value, onChange, items, className, role
 /** HumanGate marks a step that only a person may perform (藤黄). */
 export function HumanGate({ code, children, className, action }: { code: string; children: React.ReactNode; className?: string; action?: React.ReactNode }) {
   return (
-    <div className={cn('flex items-start gap-3 rounded-lg border border-gamboge-200 bg-gamboge-50 px-4 py-3 text-[13px] text-gamboge-700', className)}>
-      <span className="mt-px shrink-0 rounded bg-gamboge-400 px-1.5 py-px text-[11px] font-bold text-mist-900">{code}</span>
+    <div className={cn('flex items-start gap-3 rounded-lg border border-gamboge-200 bg-gamboge-50 px-4 py-3 text-sm text-gamboge-700', className)}>
+      <span className="mt-px shrink-0 rounded bg-gamboge-400 px-1.5 py-px text-xs font-bold text-mist-900">{code}</span>
       <div className="min-w-0 flex-1 leading-relaxed">{children}</div>
       {action && <div className="shrink-0">{action}</div>}
     </div>
@@ -504,7 +506,7 @@ export function Notice({ tone = 'gray', icon, children, className, ...rest }: { 
     gamboge: 'bg-gamboge-50 border-gamboge-200 text-gamboge-700',
   }[tone]
   return (
-    <div {...rest} className={cn('flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-[13px] leading-relaxed', t, className)}>
+    <div {...rest} className={cn('flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-sm leading-relaxed', t, className)}>
       {icon && <span className="mt-0.5 shrink-0">{icon}</span>}
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -512,7 +514,7 @@ export function Notice({ tone = 'gray', icon, children, className, ...rest }: { 
 }
 
 export function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="rounded border border-mist-200 bg-mist-50 px-1 font-mono text-[11px] text-mist-500">{children}</kbd>
+  return <kbd className="rounded border border-mist-200 bg-mist-50 px-1 font-mono text-xs text-mist-500">{children}</kbd>
 }
 
 export function PageHeader({ title, desc, action, eyebrow }: { title: React.ReactNode; desc?: React.ReactNode; action?: React.ReactNode; eyebrow?: React.ReactNode }) {
@@ -520,8 +522,8 @@ export function PageHeader({ title, desc, action, eyebrow }: { title: React.Reac
   return (
     <div className={cn('mb-6 flex flex-wrap items-end justify-between gap-4', embedded && 'settings-embedded-page-header')}>
       <div className="min-w-0">
-        {eyebrow && <div className="mb-1 text-xs font-medium tracking-wide text-ink-600">{eyebrow}</div>}
-        {!embedded && <h1 className="page-header-title font-display text-[26px] font-bold leading-tight text-mist-900">{title}</h1>}
+        {eyebrow && <div className="mb-1 text-xs font-medium text-ink-600">{eyebrow}</div>}
+        {!embedded && <h1 className="page-header-title font-display text-3xl font-semibold leading-tight text-mist-900">{title}</h1>}
         {desc && <p className="mt-1.5 text-sm text-mist-500">{desc}</p>}
       </div>
       {action && <div className="flex items-center gap-2">{action}</div>}

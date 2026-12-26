@@ -14,6 +14,8 @@ test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page 
   await page.addInitScript(() => {
     const userAgent = navigator.userAgent
     Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${userAgent} Electron/44.8.0` })
+    // 原型几何基线在 64px 折叠左轨下实测（L1：默认 224 带文字，可折叠为 64 图标 rail）。
+    localStorage.setItem('ops-desktop-nav', 'collapsed')
   })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(`/a/${account.id}`)

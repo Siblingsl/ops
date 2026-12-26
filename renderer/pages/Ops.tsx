@@ -2,7 +2,7 @@ import { DailyStatsCard } from './ops/DailyStats'
 import { DailyPanel } from './ops/Daily'
 import { References } from './ops/References'
 import { useQuery } from '@tanstack/react-query'
-import { Sparkles } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -360,7 +360,7 @@ function StrategyEditor({
                     }
                   />
                   {(b.links ?? []).length >= 5 && (
-                    <p className="mt-1 text-[11.5px] text-gamboge-700" data-testid="benchmark-links-limit">已达 5 条上限，新增链接会被忽略。</p>
+                    <p className="mt-1 text-xs text-gamboge-700" data-testid="benchmark-links-limit">已达 5 条上限，新增链接会被忽略。</p>
                   )}
                 </Field>
                 <Button
@@ -831,7 +831,7 @@ function StrategyPanel({ account, desktopView, onDesktopViewChange }: { account:
                 </Field>
                 <Button
                   variant="primary"
-                  icon={<Sparkles className="size-4" />}
+                  icon={<Lightbulb className="size-4" />}
                   disabled={!question.domain.trim() || !question.experiences.trim()}
                   onClick={generate}
                 >

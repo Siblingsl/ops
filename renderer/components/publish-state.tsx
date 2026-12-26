@@ -137,7 +137,7 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
     }
   }
 
-  if (loading) return <Card className="p-4 text-[13px] text-mist-500" aria-busy="true">正在读取发布进度…</Card>
+  if (loading) return <Card className="p-4 text-sm text-mist-500" aria-busy="true">正在读取发布进度…</Card>
   if (!data) return <Card className="p-4"><Notice tone="gamboge">发布进度暂不可用，请检查网络后重新打开作品。</Notice></Card>
 
   const submitHandoff = () => transition('submitted', { submitted_ref: { handoff_note: handoffNote.trim() } })
@@ -155,10 +155,10 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
     <Card className="p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="font-display text-[16px] font-bold text-mist-900">发布进度</h3>
-          <p className="mt-1 text-[13px] text-mist-500">记录你在平台完成的交接和预约。作品公开状态仍由下方“回填已发布”登记。</p>
+          <h3 className="font-display text-lg font-bold text-mist-900">发布进度</h3>
+          <p className="mt-1 text-sm text-mist-500">记录你在平台完成的交接和预约。作品公开状态仍由下方“回填已发布”登记。</p>
         </div>
-        <span className="rounded-full bg-mist-100 px-2.5 py-1 text-[12px] font-medium text-mist-700">{stateName} · v{data.version}</span>
+        <span className="rounded-full bg-mist-100 px-2.5 py-1 text-xs font-medium text-mist-700">{stateName} · v{data.version}</span>
       </div>
 
       {data.state === null && (
@@ -174,7 +174,7 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
 
       {data.state === 'submitted' && (
         <div className="mt-4 space-y-3">
-          <p className="text-[13px] text-mist-600">交接说明：{data.submitted_ref?.handoff_note || '未填写'} · {fmtTime(data.submitted_ref?.recorded_at)}</p>
+          <p className="text-sm text-mist-600">交接说明：{data.submitted_ref?.handoff_note || '未填写'} · {fmtTime(data.submitted_ref?.recorded_at)}</p>
           <Field label="平台预约时间" hint="仅记录你在平台后台完成的预约，不会创建自动发布任务。">
             <Input type="datetime-local" value={scheduledAt} onChange={(event) => setScheduledAt(event.target.value)} />
           </Field>
@@ -191,7 +191,7 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
                 {assets.map((asset) => <option key={asset.id} value={asset.id}>{asset.alt_text || asset.id}</option>)}
               </Select>
             </Field>
-            <label className="flex items-start gap-2 text-[13px] text-mist-600">
+            <label className="flex items-start gap-2 text-sm text-mist-600">
               <input type="checkbox" checked={confirmedScreenshot} onChange={(event) => setConfirmedScreenshot(event.target.checked)} />
               我确认这张图片是平台预约完成后的截图
             </label>
@@ -205,8 +205,8 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
       {data.state === 'scheduled' && (
         <div className="mt-4 space-y-3">
           <Notice tone="ink">预约时间：{fmtTime(data.scheduled_at)}。系统不会在该时间自动发布。</Notice>
-          {data.schedule_evidence?.url && <p className="break-all text-[13px] text-mist-500">后台凭证：{data.schedule_evidence.url}</p>}
-          {data.schedule_evidence?.asset_id && <p className="text-[13px] text-mist-500">预约截图资产：{data.schedule_evidence.asset_id}</p>}
+          {data.schedule_evidence?.url && <p className="break-all text-sm text-mist-500">后台凭证：{data.schedule_evidence.url}</p>}
+          {data.schedule_evidence?.asset_id && <p className="text-sm text-mist-500">预约截图资产：{data.schedule_evidence.asset_id}</p>}
           {canManage && <Field label="取消预约原因"><Textarea value={reason} onChange={(event) => setReason(event.target.value)} rows={2} maxLength={500} placeholder="说明为什么取消预约" /></Field>}
           {canManage && <Button variant="secondary" loading={busy} onClick={() => transition('submitted', { reason: reason.trim() })} disabled={!reason.trim()}>取消预约并退回已交接</Button>}
         </div>
@@ -214,7 +214,7 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
 
       {(data.state === 'public' || data.state === 'registered') && (
         <div className="mt-4 space-y-3">
-          <p className="text-[13px] text-mist-600">公开记录来自原发布回填入口：{data.publication.at ? fmtTime(data.publication.at) : '时间未知'}{data.publication.url ? ` · ${data.publication.url}` : ' · 未填写链接'}</p>
+          <p className="text-sm text-mist-600">公开记录来自原发布回填入口：{data.publication.at ? fmtTime(data.publication.at) : '时间未知'}{data.publication.url ? ` · ${data.publication.url}` : ' · 未填写链接'}</p>
           {data.state === 'registered' && data.registration.valid ? <Notice tone="ink">已登记正式指标基线，指标修订或质量状态变化后会自动失效。</Notice> : <>
             <Field label="正式指标基线" hint="只列出当前 approved 且包含至少一个可用指标的正式快照；未知单位不用于阅读数或分享数。">
               <Select aria-label="正式指标基线" value={metricId} onChange={(event) => setMetricId(event.target.value)}>
@@ -227,12 +227,12 @@ export function PublishStatePanel({ work, canManage }: { work: Work; canManage: 
         </div>
       )}
 
-      {!canManage && <p className="mt-4 text-[12px] text-mist-500">当前角色只读；需要工作区编辑者或所有者记录进度。</p>}
+      {!canManage && <p className="mt-4 text-xs text-mist-500">当前角色只读；需要工作区编辑者或所有者记录进度。</p>}
 
       {data.history.length > 0 && <div className="mt-5 border-t border-mist-100 pt-4">
-        <h4 className="mb-2 text-[13px] font-semibold text-mist-700">进度记录</h4>
+        <h4 className="mb-2 text-sm font-semibold text-mist-700">进度记录</h4>
         <ol className="space-y-2">
-          {data.history.map((event) => <li key={event.id} className="text-[12px] text-mist-500">
+          {data.history.map((event) => <li key={event.id} className="text-xs text-mist-500">
             <span className="font-medium text-mist-700">{eventLabel[event.event_kind]}</span> · {event.from_state ? `${stateLabel[event.from_state] || event.from_state} → ` : ''}{stateLabel[event.to_state] || event.to_state} · {fmtTime(event.at)}
             {event.note && <span> · {event.note}</span>}
           </li>)}

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ChevronDown, ClipboardList, FlaskConical, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, ClipboardList, FlaskConical, Plus, ThumbsDown, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -48,23 +48,23 @@ function BatchReplay({ cases, label }: { cases: EvalCase[]; label: (t: string) =
     <Card className="min-w-0 overflow-hidden">
       <CardHeader title="批量重放（当前模型）" desc="把保存的用例用当前模型与模板逐条重跑，检验真实输出质量与 JSON 合规率。调用计入 AI 用量（标记为对比测试）；不会自动修改提示词。"
         action={<Button size="sm" variant="primary" icon={<ClipboardList className="size-4" />} loading={busy} disabled={!types.length} onClick={start}>开始重放</Button>} />
-      {types.length === 0 ? <p className="px-5 py-4 text-[13px] text-mist-400">还没有测试用例。先在左侧保存用例。</p> : (
+      {types.length === 0 ? <p className="px-5 py-4 text-sm text-mist-400">还没有测试用例。先在左侧保存用例。</p> : (
         <div className="flex flex-wrap gap-2 px-5 py-4">
           {types.map((t) => (
             <button key={t} type="button" onClick={() => toggle(t)}
-              className={cn('cursor-pointer rounded-full border px-3 py-1 text-[12.5px] transition',
+              className={cn('cursor-pointer rounded-full border px-3 py-1 text-xs transition',
                 selected.includes(t) ? 'border-ink-600 bg-ink-600 text-white' : 'border-mist-200 bg-mist-100 text-mist-600 hover:bg-mist-200')}>
               {label(t)} · {counts[t]}
             </button>
           ))}
-          {!selected.length && <span className="self-center text-[12px] text-mist-400">不勾选则重放全部任务类型</span>}
+          {!selected.length && <span className="self-center text-xs text-mist-400">不勾选则重放全部任务类型</span>}
         </div>
       )}
       {result && (
         <div className="space-y-3 border-t border-mist-100 px-5 py-4">
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {result.tasks.map((t) => (
-              <div key={t.task_type} className="min-w-0 rounded-lg border border-mist-100 bg-mist-50/60 p-3 text-[12.5px]">
+              <div key={t.task_type} className="min-w-0 rounded-lg border border-mist-100 bg-mist-50/60 p-3 text-xs">
                 <div className="font-semibold text-mist-800">{label(t.task_type)}</div>
                 <div className="mt-1 text-mist-500">
                   {t.cases} 条 · JSON 合规 {t.json_ok}/{t.cases - t.failed} · 失败 {t.failed} · 平均 {t.avg_chars} 字
@@ -74,12 +74,12 @@ function BatchReplay({ cases, label }: { cases: EvalCase[]; label: (t: string) =
           </div>
           <div className="scrollbar-thin max-h-80 divide-y divide-mist-100 overflow-y-auto rounded-lg border border-mist-100">
             {result.rows.map((r) => (
-              <div key={r.case_id} className="min-w-0 px-3 py-2.5 text-[12.5px]">
+              <div key={r.case_id} className="min-w-0 px-3 py-2.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="min-w-0 truncate font-medium text-mist-800">{r.name}</span>
                   <Badge tone={r.ok ? 'green' : 'red'}>{r.ok ? '成功' : '失败'}</Badge>
                   {r.json_ok != null && <Badge tone={r.json_ok ? 'green' : 'red'}>{r.json_ok ? 'JSON 合规' : 'JSON 不合规'}</Badge>}
-                  <span className="ml-auto shrink-0 font-mono text-[11px] text-mist-400">{r.chars} 字 · {r.latency_ms}ms</span>
+                  <span className="ml-auto shrink-0 font-mono text-xs text-mist-400">{r.chars} 字 · {r.latency_ms}ms</span>
                 </div>
                 {r.error && <p className="mt-0.5 text-danger">{r.error}</p>}
                 <p className="mt-0.5 line-clamp-2 whitespace-pre-wrap text-mist-500">{r.output}</p>
@@ -131,10 +131,10 @@ function MetricCards({ m, pending }: { m: Metrics; pending: number }) {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
       {items.map((x, i) => (
         <Card key={x.label} className="relative min-w-0 p-4">
-          <span className="absolute right-4 top-3 font-mono text-[10.5px] tabular-nums text-mist-300">{String(i + 1).padStart(2, '0')}</span>
-          <div className="text-[12px] text-mist-500">{x.label}</div>
-          <div className="mt-1 font-display text-[28px] font-bold leading-tight tabular-nums text-mist-900">{x.value}</div>
-          <div className="mt-2 text-[11.5px] leading-snug text-mist-400">{x.def}</div>
+          <span className="absolute right-4 top-3 font-mono text-xs tabular-nums text-mist-300">{String(i + 1).padStart(2, '0')}</span>
+          <div className="text-xs text-mist-500">{x.label}</div>
+          <div className="mt-1 text-3xl font-bold leading-tight tabular-nums text-mist-900">{x.value}</div>
+          <div className="mt-2 text-xs leading-snug text-mist-400">{x.def}</div>
         </Card>
       ))}
     </div>
@@ -157,18 +157,18 @@ export function QualityBoard() {
     <div className="min-w-0 space-y-5">
       <Card className="flex flex-wrap items-center gap-3 px-4 py-3">
         <Tabs value={days} onChange={setDays} items={[{ value: '7', label: '近 7 天' }, { value: '30', label: '近 30 天' }, { value: '90', label: '近 90 天' }]} />
-        <span className="text-[12.5px] text-mist-500">提示词对比测试的调用不计入这里的统计</span>
+        <span className="text-xs text-mist-500">提示词对比测试的调用不计入这里的统计</span>
       </Card>
       {data.metrics && <MetricCards m={data.metrics} pending={data.avg_pending_per_work} />}
       <Card className="overflow-hidden">
         <CardHeader title="各任务效果" desc="采纳率 = 直接采纳或改后采纳 / 有反馈的次数；改动比例越低说明生成结果越接近你最终想要的。点一行查看最近调用。" />
         {data.tasks.length === 0 ? <Empty title="这段时间还没有 AI 调用" /> : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-[13px]">
-              <thead className="bg-mist-50/60 text-left text-[11.5px] text-mist-500">
+            <table className="w-full min-w-[900px] text-sm">
+              <thead className="bg-mist-50/60 text-left text-xs text-mist-500">
                 <tr>
                   <th className="whitespace-nowrap px-5 py-2 font-medium">任务</th><th className="whitespace-nowrap px-3 py-2 font-medium">调用</th><th className="whitespace-nowrap px-3 py-2 font-medium">采纳率</th>
-                  <th className="whitespace-nowrap px-3 py-2 font-medium">重来率</th><th className="whitespace-nowrap px-3 py-2 font-medium">平均改动</th><th className="whitespace-nowrap px-3 py-2 font-medium">👎</th>
+                  <th className="whitespace-nowrap px-3 py-2 font-medium">重来率</th><th className="whitespace-nowrap px-3 py-2 font-medium">平均改动</th><th className="whitespace-nowrap px-3 py-2 font-medium"><ThumbsDown className="size-3.5" aria-label="点踩数" /></th>
                   <th className="whitespace-nowrap px-3 py-2 font-medium">备用模型</th><th className="whitespace-nowrap px-3 py-2 font-medium">主要原因</th>
                 </tr>
               </thead>
@@ -213,21 +213,21 @@ export function QualityBoard() {
       {drill && (
         <Card className="overflow-hidden">
           <CardHeader title="最近调用" desc="反馈只保存结果和原因标签，不保存正文。" />
-          {calls.isPending ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400">正在读取最近调用…</p>
-            : calls.isError ? <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-[12.5px] text-red-600" role="alert" data-testid="quality-calls-error">
+          {calls.isPending ? <p className="px-5 py-6 text-center text-xs text-mist-400">正在读取最近调用…</p>
+            : calls.isError ? <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs text-red-600" role="alert" data-testid="quality-calls-error">
                 <span>{errorMessage(calls.error)}</span>
                 <Button size="sm" variant="ghost" onClick={() => void calls.refetch()}>重试</Button>
               </div>
-            : !calls.data?.length ? <p className="px-5 py-6 text-center text-[12.5px] text-mist-400" data-testid="quality-drill-empty">没有调用记录</p>
-            : <ul className="divide-y divide-mist-100 text-[12.5px]">
+            : !calls.data?.length ? <p className="px-5 py-6 text-center text-xs text-mist-400" data-testid="quality-drill-empty">没有调用记录</p>
+            : <ul className="divide-y divide-mist-100 text-xs">
                 {(calls.data ?? []).map((c) => (
                   <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 transition-colors hover:bg-mist-50/60">
                     <span className="w-20 text-mist-400">{relTime(c.at)}</span>
                     <span className="w-28 truncate text-mist-600">{c.account || '—'}</span>
-                    <span className="w-44 truncate font-mono text-[11.5px] text-mist-500">{c.model}</span>
+                    <span className="w-44 truncate font-mono text-xs text-mist-500">{c.model}</span>
                     <span className="tabular-nums text-mist-500">{c.tokens} token · {(c.latency_ms / 1000).toFixed(1)}s</span>
                     <Badge tone={c.outcome === 'accepted' || c.outcome === 'edited' ? 'green' : c.outcome ? 'gamboge' : 'gray'}>{outcomeLabel[c.outcome] ?? c.outcome}</Badge>
-                    {c.rating === -1 && <Badge tone="red">👎 {c.reasons.join('、')}</Badge>}
+                    {c.rating === -1 && <Badge tone="red"><ThumbsDown className="size-3.5" aria-hidden="true" />{c.reasons.join('、')}</Badge>}
                     {c.edit_ratio != null && <span className="text-mist-400">改动 {pct(c.edit_ratio)}</span>}
                   </li>
                 ))}
@@ -237,28 +237,28 @@ export function QualityBoard() {
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="min-w-0 p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="shrink-0 whitespace-nowrap text-[14px] font-semibold text-mist-900">每周趋势</h3>
-            <Select value={trendTask} onChange={(e) => setTrendTask(e.target.value)} className="h-8 w-40 shrink-0 text-[12.5px]">
+            <h3 className="shrink-0 whitespace-nowrap text-base font-semibold text-mist-900">每周趋势</h3>
+            <Select value={trendTask} onChange={(e) => setTrendTask(e.target.value)} className="h-8 w-40 shrink-0 text-xs">
               <option value="">全部任务</option>
               {data.tasks.map((t) => <option key={t.task_type} value={t.task_type}>{t.label}</option>)}
             </Select>
           </div>
           <div className="flex h-40 items-end justify-center gap-2">
-            {data.trend.length === 0 && <p className="self-center text-[12.5px] text-mist-400">这段时间没有调用</p>}
+            {data.trend.length === 0 && <p className="self-center text-xs text-mist-400">这段时间没有调用</p>}
             {data.trend.map((t) => (
               <div key={t.week} className="flex min-w-0 max-w-[64px] flex-1 flex-col items-center gap-1" title={`${t.week}：${t.calls} 次，采纳率 ${pct(t.adoption_rate)}`}>
-                <span className="text-[10.5px] tabular-nums text-mist-500">{pct(t.adoption_rate)}</span>
+                <span className="text-xs tabular-nums text-mist-500">{pct(t.adoption_rate)}</span>
                 <div className="w-full rounded-t bg-ink-400" style={{ height: `${(t.calls / maxCalls) * 110}px` }} />
-                <span className="text-[10px] text-mist-400">{t.week.slice(5)}</span>
+                <span className="text-xs text-mist-400">{t.week.slice(5)}</span>
               </div>
             ))}
           </div>
         </Card>
         <Card className="min-w-0 p-5">
-          <h3 className="mb-1 text-[14px] font-semibold text-mist-900">体验事件</h3>
-          <p className="mb-3 text-[12px] text-mist-500">只统计在「偏好设置」里主动开启记录的成员；只有事件名，没有内容。</p>
-          {Object.keys(data.ux_events).length === 0 ? <p className="text-[12.5px] text-mist-400">暂无数据</p> : (
-            <ul className="space-y-1 text-[12.5px]">
+          <h3 className="mb-1 text-base font-semibold text-mist-900">体验事件</h3>
+          <p className="mb-3 text-xs text-mist-500">只统计在「偏好设置」里主动开启记录的成员；只有事件名，没有内容。</p>
+          {Object.keys(data.ux_events).length === 0 ? <p className="text-xs text-mist-400">暂无数据</p> : (
+            <ul className="space-y-1 text-xs">
               {Object.entries(data.ux_events).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => (
                 <li key={k} className="flex justify-between"><span className="font-mono text-mist-600">{k}</span><span className="tabular-nums text-mist-500">{n}</span></li>
               ))}
@@ -315,7 +315,7 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
   return (
     <div className="grid min-w-0 gap-5 lg:grid-cols-[320px_1fr]">
       <Card className="min-w-0 p-4">
-        <p className="mb-3 text-[12.5px] leading-relaxed text-mist-500">改提示词前，先把真实的调用上下文存成测试用例，再用新旧两版各跑一次，人工对比哪版更好。</p>
+        <p className="mb-3 text-xs leading-relaxed text-mist-500">改提示词前，先把真实的调用上下文存成测试用例，再用新旧两版各跑一次，人工对比哪版更好。</p>
         {owner ? (
           <div className="mb-4 flex gap-2">
             <Select value={task} onChange={(e) => setTask(e.target.value)} className="min-w-0 flex-1">
@@ -323,22 +323,22 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
             </Select>
             <Button icon={<Plus className="size-4" />} data-testid="prompt-add-case" loading={adding} disabled={adding} onClick={addCase}>保存用例</Button>
           </div>
-        ) : <p className="mb-4 text-[12.5px] leading-relaxed text-mist-500">只读模式：用例可查看，保存与对比跑批由所有者执行。</p>}
-        {(cases.isPending) ? <p data-testid="prompt-eval-cases-loading" className="py-6 text-center text-[12.5px] text-mist-400">正在读取测试用例…</p>
-          : cases.isError ? <div role="alert" data-testid="prompt-eval-cases-error" className="space-y-2 py-4 text-[12.5px] text-red-600">
+        ) : <p className="mb-4 text-xs leading-relaxed text-mist-500">只读模式：用例可查看，保存与对比跑批由所有者执行。</p>}
+        {(cases.isPending) ? <p data-testid="prompt-eval-cases-loading" className="py-6 text-center text-xs text-mist-400">正在读取测试用例…</p>
+          : cases.isError ? <div role="alert" data-testid="prompt-eval-cases-error" className="space-y-2 py-4 text-xs text-red-600">
               <p>{errorMessage(cases.error)}</p>
               <Button size="sm" variant="outline" onClick={() => void cases.refetch()}>重试</Button>
             </div>
-          : (cases.data ?? []).length === 0 ? <p data-testid="prompt-eval-cases-empty" className="py-6 text-center text-[12.5px] text-mist-400">还没有测试用例</p> : (
+          : (cases.data ?? []).length === 0 ? <p data-testid="prompt-eval-cases-empty" className="py-6 text-center text-xs text-mist-400">还没有测试用例</p> : (
           <ul className="space-y-1">
             {(cases.data ?? []).map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => { setSel(c); setTplB(candidate && c.task_type === initialTask ? candidate : tpls.data?.find((x) => x.task_type === c.task_type)?.content ?? '') }}
-                  className={cn('relative flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-lg px-2.5 py-2 text-left text-[13px]', sel?.id === c.id ? 'bg-ink-50 text-ink-800' : 'hover:bg-mist-50')}>
+                  className={cn('relative flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-lg px-2.5 py-2 text-left text-sm', sel?.id === c.id ? 'bg-ink-50 text-ink-800' : 'hover:bg-mist-50')}>
                   {sel?.id === c.id && <span aria-hidden className="absolute inset-y-1 left-0 w-[3px] rounded-r bg-ink-500" />}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{c.name}</span>
-                    <span className="text-[11.5px] text-mist-400">{label(c.task_type)} · {relTime(c.created_at)}</span>
+                    <span className="text-xs text-mist-400">{label(c.task_type)} · {relTime(c.created_at)}</span>
                   </span>
                   {owner && (
                     <Trash2 className="size-3.5 shrink-0 text-mist-300 hover:text-danger" onClick={async (e) => {
@@ -356,12 +356,12 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
         )}
       </Card>
       {owner && <BatchReplay cases={cases.data ?? []} label={label} />}
-      {!owner && <Card className="min-w-0 p-4"><p className="text-[12.5px] text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：质量看板可查看，批量重放与提示词对比由所有者执行。</p></Card>}
+      {!owner && <Card className="min-w-0 p-4"><p className="text-xs text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：质量看板可查看，批量重放与提示词对比由所有者执行。</p></Card>}
       {sel ? (
         <div className="min-w-0 space-y-4">
           {owner ? (
             <Card className="min-w-0 p-4">
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-[11.5px]">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-md bg-mist-100 px-2 py-0.5 font-medium text-mist-600">A 当前版本</span>
                 <span aria-hidden className="text-mist-300">→</span>
                 <span className="rounded-md bg-ink-50 px-2 py-0.5 font-medium text-ink-700">B 候选提示词</span>
@@ -371,16 +371,16 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
               </Field>
               <div className="mt-3 flex justify-end"><Button variant="primary" icon={<FlaskConical className="size-4" />} loading={busy} disabled={!tplB.trim()} onClick={run}>新旧各跑一次</Button></div>
             </Card>
-          ) : <p data-testid="quality-verdict-readonly" className="text-[12.5px] text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：新旧对比跑批与结论标记由所有者执行；你仍可查看历史对比结果。</p>}
-          {runs.isPending ? <p className="py-4 text-center text-[12.5px] text-mist-400">正在读取历史对比…</p>
-            : runs.isError ? <div role="alert" data-testid="prompt-eval-runs-error" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-100 bg-red-50/60 px-3 py-2 text-[12.5px] text-red-600">
+          ) : <p data-testid="quality-verdict-readonly" className="text-xs text-mist-500">你是{me?.role === 'viewer' ? '观察者' : '编辑者'}：新旧对比跑批与结论标记由所有者执行；你仍可查看历史对比结果。</p>}
+          {runs.isPending ? <p className="py-4 text-center text-xs text-mist-400">正在读取历史对比…</p>
+            : runs.isError ? <div role="alert" data-testid="prompt-eval-runs-error" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-100 bg-red-50/60 px-3 py-2 text-xs text-red-600">
                 <span>{errorMessage(runs.error)}</span>
                 <Button size="sm" variant="ghost" onClick={() => void runs.refetch()}>重试</Button>
               </div>
-            : !runs.data?.length ? <p className="py-4 text-center text-[12.5px] text-mist-400">还没有对比结果；修改候选提示词后点「新旧各跑一次」。</p>
+            : !runs.data?.length ? <p className="py-4 text-center text-xs text-mist-400">还没有对比结果；修改候选提示词后点「新旧各跑一次」。</p>
             : (runs.data ?? []).map((r) => (
             <Card key={r.id} className="min-w-0 p-4">
-              <div className="mb-2 flex items-center justify-between text-[12px] text-mist-500">
+              <div className="mb-2 flex items-center justify-between text-xs text-mist-500">
                 <span>{relTime(r.created_at)} · A=v{r.template_version_a}，B=候选</span>
                 {owner && (
                   <div data-testid="quality-verdict-actions" className="flex gap-1">
@@ -393,8 +393,8 @@ export function PromptEval({ initialTask = '', candidate }: { initialTask?: stri
               <div className="grid gap-3 lg:grid-cols-2">
                 {[['A（当前）', r.output_a], ['B（候选）', r.output_b]].map(([t, o]) => (
                   <div key={t} className="rounded-lg border border-mist-100 bg-mist-50/50 p-3">
-                    <div className="mb-1 text-[11.5px] font-semibold text-mist-500">{t}</div>
-                    <pre className="scrollbar-thin max-h-72 overflow-y-auto whitespace-pre-wrap font-sans text-[12.5px] leading-relaxed text-mist-800">{o}</pre>
+                    <div className="mb-1 text-xs font-semibold text-mist-500">{t}</div>
+                    <pre className="scrollbar-thin max-h-72 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-relaxed text-mist-800">{o}</pre>
                   </div>
                 ))}
               </div>

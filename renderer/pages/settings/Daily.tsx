@@ -46,7 +46,7 @@ export default function DailySettings(){
        {!owner && <Notice tone="ink">只有工作区所有者可以修改每日推荐默认设置；账号可在运营方案中覆盖。</Notice>}
      </div>
      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3.5">
-       <p className="text-[12px] text-mist-500">建议保持「打开账号时准备」，避免早高峰排队。</p>
+       <p className="text-xs text-mist-500">建议保持「打开账号时准备」，避免早高峰排队。</p>
        {owner && <Button loading={busy} onClick={() => void save()}>保存默认设置</Button>}
      </div>
    </Card>}

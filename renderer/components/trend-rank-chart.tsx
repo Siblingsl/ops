@@ -113,7 +113,7 @@ export function TrendRankChart({ title, points }: { title: string; points: Trend
               key={item.name}
               type="button"
               aria-pressed={pinned === item.name}
-              className={`group inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-[12px] transition ${on ? 'bg-mist-100 text-mist-800' : 'text-mist-600 hover:bg-mist-50 hover:text-mist-800'}`}
+              className={`group inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-xs transition ${on ? 'bg-mist-100 text-mist-800' : 'text-mist-600 hover:bg-mist-50 hover:text-mist-800'}`}
               title={`固定查看「${item.name}」`}
               onMouseEnter={() => { setHover(null); setLegendHover(item.name) }}
               onMouseLeave={() => setLegendHover('')}
@@ -127,7 +127,7 @@ export function TrendRankChart({ title, points }: { title: string; points: Trend
             </button>
           )
         })}
-        {pinned && <button type="button" className="text-[11.5px] text-mist-400 underline-offset-2 hover:text-mist-600 hover:underline" onClick={() => setPinned('')}>取消固定</button>}
+        {pinned && <button type="button" className="text-xs text-mist-400 underline-offset-2 hover:text-mist-600 hover:underline" onClick={() => setPinned('')}>取消固定</button>}
       </div>
 
       <div ref={boxRef} className="relative w-full" style={{ minHeight: HEIGHT }}>
@@ -223,7 +223,7 @@ export function TrendRankChart({ title, points }: { title: string; points: Trend
 
             {hover && hoverSeries && hoverPoint && (
               <div
-                className="pointer-events-none absolute z-10 min-w-36 rounded-lg border border-mist-200 bg-white/95 px-2.5 py-1.5 text-[11.5px] shadow-pop"
+                className="pointer-events-none absolute z-10 min-w-36 rounded-lg border border-mist-200 bg-white/95 px-2.5 py-1.5 text-xs shadow-pop"
                 style={{ left: tooltipLeft, top: tooltipTop, transform: hover.y < 66 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)' }}
               >
                 <div className="flex items-center gap-1.5 font-medium text-mist-800">
@@ -243,7 +243,7 @@ export function TrendRankChart({ title, points }: { title: string; points: Trend
         )}
       </div>
 
-      <figcaption className="mt-1 text-[11.5px] leading-5 text-mist-500">
+      <figcaption className="mt-1 text-xs leading-5 text-mist-500">
         纵轴为名次，越靠上排名越前；圆点是实际采样，线只连接已观测到的名次。
         {timeCount < 3 && ` 采样点还少（${timeCount} 个时间点），曲线会随采集补全。`}
       </figcaption>

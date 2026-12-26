@@ -23,7 +23,7 @@
 }
 
 .conv-head p {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
   margin: 0;
@@ -42,7 +42,7 @@
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: none;
   font: inherit;
   text-align: left;
@@ -65,7 +65,7 @@
 }
 
 .conv-target-label {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -80,7 +80,7 @@
   flex-direction: column;
   gap: 10px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 12px;
 }
 
@@ -92,13 +92,13 @@
 }
 
 .conv-preview-head h4 {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   margin: 0;
 }
 
 .conv-note {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
 }
@@ -107,7 +107,7 @@
 .conv-outline h5,
 .conv-facts h5,
 .conv-history h5 {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   margin: 0 0 6px;
 }
@@ -117,7 +117,7 @@
 .conv-facts ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--ops-text);
 }
@@ -125,7 +125,7 @@
 .conv-diff {
   margin: 0;
   padding-left: 18px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--ops-muted);
 }
@@ -143,7 +143,7 @@
 }
 
 .conv-result p {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   margin: 0 0 6px;
 }
@@ -162,7 +162,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .conv-muted {

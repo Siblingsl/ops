@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { Inbox, Lightbulb, Plus, Sparkles, Wand2 } from 'lucide-react'
+import { Inbox, Lightbulb, Plus, Wand2 } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -65,7 +65,7 @@ function ConvertDialog({ item, accountId, suggestion, work, onLinked, onClose }:
       <div className="space-y-4">
         {created ? <Notice>素材已存入，可重试关联当前作品，或取消关联后完成。</Notice> : <>
         <Tabs value={to} onChange={setTo} items={[{ value: 'topic', label: '转为选题' }, { value: 'material', label: '存为素材' }]} />
-        {suggestion?.reason && <Notice tone="ink" icon={<Sparkles className="size-4" />}>AI 建议{suggestion.as === 'topic' ? '作为选题' : '作为素材'}：{suggestion.reason}</Notice>}
+        {suggestion?.reason && <Notice tone="ink" icon={<Wand2 className="size-4" />}>AI 建议{suggestion.as === 'topic' ? '作为选题' : '作为素材'}：{suggestion.reason}</Notice>}
         {to === 'topic' ? (
           <>
             <Field label="选题标题"><Input value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
@@ -167,7 +167,7 @@ export function InboxPanel({ accountId, work, onLinked }: { accountId: string; w
         </Card>
       )}
       <Notice icon={<Inbox className="size-4" />}>收件箱里的灵感需要你一条一条处理：可以先让 AI 建议归类，再决定转为选题、存为素材，或者丢掉。系统每天也会为新灵感预先生成归类建议，但不会替你转换。</Notice>
-      <p className="text-[12px] text-mist-400">当前收件箱共 {total} 条灵感</p>
+      <p className="text-xs text-mist-400">当前收件箱共 {total} 条灵感</p>
       {list.length === 0 ? <Card><Empty icon={<Inbox className="size-5" />} title="收件箱是空的" desc="任何页面按 Ctrl+Shift+I 都能快速记一条灵感，手机上可以用右下角按钮。"
         action={canWrite ? <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => openQuickCollect('inbox')}>记一条灵感</Button> : undefined} /></Card> : (
         <div className="inbox-panel-list grid gap-3">
@@ -175,11 +175,11 @@ export function InboxPanel({ accountId, work, onLinked }: { accountId: string; w
             const sug = suggestions[it.id] ?? it.suggestion
             return (
               <Card key={it.id} className="p-4">
-                <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-mist-800">{it.content}</p>
-                <div className="mt-1.5 text-[11.5px] text-mist-400">{relTime(it.created_at)} · {{ quick: '随手记', share: '分享', palette: '命令面板', mobile: '手机' }[it.source] ?? it.source}</div>
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-mist-800">{it.content}</p>
+                <div className="mt-1.5 text-xs text-mist-400">{relTime(it.created_at)} · {{ quick: '随手记', share: '分享', palette: '命令面板', mobile: '手机' }[it.source] ?? it.source}</div>
                 {sug && (
-                  <div className="mt-2 rounded-lg bg-ink-50/60 px-2.5 py-1.5 text-[12.5px] text-ink-800">
-                    <Sparkles className="mr-1 inline size-3.5" />建议{sug.as === 'topic' ? `作为选题「${sug.title}」` : '作为素材'}{sug.reason && `：${sug.reason}`}
+                  <div className="mt-2 rounded-lg bg-ink-50/60 px-2.5 py-1.5 text-xs text-ink-800">
+                    <Wand2 className="mr-1 inline size-3.5" />建议{sug.as === 'topic' ? `作为选题「${sug.title}」` : '作为素材'}{sug.reason && `：${sug.reason}`}
                   </div>
                 )}
                 {canWrite && (

@@ -54,14 +54,14 @@
   background: transparent;
   color: var(--ops-text);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 26px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .desktop-agent-header-title-input { outline: none; }
-.desktop-agent-header-title-input:focus-visible { border-radius: 4px; outline: 2px solid var(--ops-accent); outline-offset: 2px; }
+.desktop-agent-header-title-input:focus-visible { border-radius: 6px; outline: 2px solid var(--ops-accent); outline-offset: 2px; }
 .desktop-agent-header-sub {
   display: flex;
   min-width: 0;
@@ -76,7 +76,7 @@
 .desktop-agent-header-account { overflow: hidden; text-overflow: ellipsis; }
 .desktop-agent-header-flag {
   flex: 0 0 auto;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ops-confirm-soft);
   padding: 0 6px;
   color: var(--ops-confirm);
@@ -94,7 +94,7 @@
 .desktop-agent-side-tag {
   flex: 0 0 auto;
   margin-left: 4px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ops-confirm-soft);
   padding: 0 4px;
   color: var(--ops-confirm);
@@ -103,7 +103,7 @@
 .desktop-agent-header-model-warning {
   flex: 0 0 auto;
   border: 1px solid var(--ops-danger);
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   padding: 0 6px;
   color: var(--ops-danger-ink);
@@ -137,7 +137,7 @@
   left: 0;
   width: 320px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   padding: 12px;
   box-shadow: var(--shadow-pop);
@@ -213,7 +213,7 @@
   height: 20px;
   align-items: center;
   gap: 5px;
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 0 7px;
   font-size: 12px;
   font-weight: 500;
@@ -320,7 +320,7 @@
   margin: 10px 0 0;
   color: var(--ops-text);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 26px;
 }
@@ -343,7 +343,7 @@
   grid-template-rows: 28px 20px minmax(0, 1fr);
   align-content: start;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   padding: 16px;
   color: var(--ops-text);
@@ -386,8 +386,8 @@
   gap: 20px;
   margin: 0 auto 16px;
 }
-.desktop-agent-today-ops-kicker { color: var(--ops-accent); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
-.desktop-agent-today-ops-header h2 { margin: 4px 0 3px; font-size: 26px; line-height: 34px; letter-spacing: -0.02em; }
+.desktop-agent-today-ops-kicker { color: var(--ops-accent); font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.desktop-agent-today-ops-header h2 { margin: 4px 0 3px; font-size: 28px; line-height: 34px; letter-spacing: 0; }
 .desktop-agent-today-ops-header p { margin: 0; color: var(--ops-muted); font-size: 12px; line-height: 19px; }
 .desktop-agent-today-ops-state { display: flex; width: 100%; max-width: 720px; flex: 1; align-items: center; margin: 40px auto 0; }
 .desktop-agent-today-ops-state > * { width: 100%; }
@@ -400,7 +400,7 @@
   gap: 8px;
   margin: 0 auto 16px;
   border: 1px solid var(--ops-border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--ops-surface) 82%, var(--ops-canvas));
   padding: 9px 12px;
   color: var(--ops-muted);
@@ -408,7 +408,7 @@
 }
 .desktop-agent-today-ops-summary > span { display: inline-flex; align-items: baseline; gap: 4px; }
 .desktop-agent-today-ops-summary > span + span { border-left: 1px solid var(--ops-border); padding-left: 8px; }
-.desktop-agent-today-ops-summary strong { color: var(--ops-text); font-size: 15px; font-variant-numeric: tabular-nums; }
+.desktop-agent-today-ops-summary strong { color: var(--ops-text); font-size: 14px; font-variant-numeric: tabular-nums; }
 .desktop-agent-today-ops-summary .is-danger strong { color: var(--ops-danger, #D94B62); }
 .desktop-agent-today-ops-grid {
   display: grid;
@@ -425,7 +425,7 @@
   min-width: 0;
   flex-direction: column;
   border: 1px solid var(--ops-border);
-  border-radius: 11px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--ops-surface) 92%, var(--ops-canvas));
   box-shadow: 0 1px 1px rgb(15 23 42 / 0.04);
   padding: 13px 14px 11px;
@@ -438,9 +438,9 @@
   border-bottom: 1px solid var(--ops-border);
   padding-bottom: 9px;
 }
-.desktop-agent-today-ops-card-head h3 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: 0.01em; }
+.desktop-agent-today-ops-card-head h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0; }
 .desktop-agent-today-ops-card-head > span { color: var(--ops-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.desktop-agent-today-ops-card-head > span strong { color: var(--ops-text); font-size: 17px; font-weight: 650; }
+.desktop-agent-today-ops-card-head > span strong { color: var(--ops-text); font-size: 16px; font-weight: 600; }
 .desktop-agent-today-ops-card-head > span.is-error { color: var(--ops-danger, #D94B62); }
 .desktop-agent-today-ops-list { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 2px; margin: 7px 0 4px; padding: 0; list-style: none; }
 .desktop-agent-today-ops-list li { min-width: 0; }
@@ -449,7 +449,7 @@
   min-width: 0;
   align-items: center;
   gap: 8px;
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 7px 6px;
   color: inherit;
   text-decoration: none;
@@ -458,7 +458,7 @@
 .desktop-agent-today-ops-item:hover { background: var(--ops-subtle); }
 .desktop-agent-today-ops-item:focus-visible { outline: 2px solid var(--ops-accent); outline-offset: 1px; }
 .desktop-agent-today-ops-item-main { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
-.desktop-agent-today-ops-item-title { display: flex; align-items: center; gap: 6px; overflow: hidden; font-size: 12.5px; font-weight: 600; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-agent-today-ops-item-title { display: flex; align-items: center; gap: 6px; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
 .desktop-agent-today-ops-item-title::before { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--ops-muted); content: ''; }
 .desktop-agent-today-ops-item.is-danger .desktop-agent-today-ops-item-title::before { background: var(--ops-danger, #D94B62); }
 .desktop-agent-today-ops-item.is-attention .desktop-agent-today-ops-item-title::before { background: var(--ops-accent); }
@@ -467,11 +467,11 @@
 .desktop-agent-today-ops-item-meta { display: block; color: var(--ops-faint, var(--ops-muted)); font-size: 12px; line-height: 15px; }
 .desktop-agent-today-ops-item > svg { flex: 0 0 auto; color: var(--ops-faint, var(--ops-muted)); }
 .desktop-agent-today-ops-empty { display: flex; flex: 1; flex-direction: column; justify-content: center; padding: 8px 6px; color: var(--ops-muted); }
-.desktop-agent-today-ops-empty p { margin: 0; color: var(--ops-text); font-size: 12.5px; font-weight: 550; }
+.desktop-agent-today-ops-empty p { margin: 0; color: var(--ops-text); font-size: 12px; font-weight: 500; }
 .desktop-agent-today-ops-empty small { margin-top: 4px; font-size: 12px; line-height: 17px; }
 .desktop-agent-today-ops-block-error { display: flex; flex: 1; align-items: flex-start; gap: 8px; padding: 12px 4px; color: var(--ops-danger, #D94B62); }
 .desktop-agent-today-ops-block-error > svg { width: 15px; height: 15px; flex: 0 0 15px; margin-top: 3px; }
-.desktop-agent-today-ops-block-error p { margin: 0; color: var(--ops-text); font-size: 12.5px; font-weight: 550; }
+.desktop-agent-today-ops-block-error p { margin: 0; color: var(--ops-text); font-size: 12px; font-weight: 500; }
 .desktop-agent-today-ops-block-error small { display: block; margin: 3px 0 9px; color: var(--ops-muted); font-size: 12px; line-height: 17px; }
 .desktop-agent-today-ops-block-error button { border: 0; background: transparent; padding: 0; color: var(--ops-accent); cursor: pointer; font: inherit; font-size: 12px; text-decoration: underline; }
 .desktop-agent-today-ops-more {
@@ -502,11 +502,15 @@
 .desktop-agent-side-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .desktop-agent-panel-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 2px;
   margin-top: 10px;
   border-bottom: 1px solid var(--ops-border);
 }
+/* 任务面板「设备」页签内容容器（未选中时由 [hidden] 收起，保持内部 DeviceDock 挂载）。 */
+.desktop-agent-panel-device { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; }
+.desktop-agent-panel-device[hidden] { display: none; }
 .desktop-agent-panel-tabs button {
   position: relative;
   display: inline-flex;
@@ -524,7 +528,7 @@
 .desktop-agent-panel-tabs button:hover { color: var(--ops-text); }
 .desktop-agent-panel-tabs button[aria-selected='true'] { color: var(--ops-accent); font-weight: 600; }
 .desktop-agent-panel-tabs button[aria-selected='true']::after { position: absolute; right: 6px; bottom: -1px; left: 6px; height: 2px; background: var(--ops-accent); content: ''; }
-.desktop-agent-panel-tabs button:focus-visible { border-radius: 4px; outline: 2px solid var(--ops-accent); outline-offset: 2px; }
+.desktop-agent-panel-tabs button:focus-visible { border-radius: 6px; outline: 2px solid var(--ops-accent); outline-offset: 2px; }
 .desktop-agent-panel-tab-count {
   min-width: 17px;
   border-radius: 999px;
@@ -553,7 +557,7 @@
 .desktop-agent-segmented button {
   height: 22px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   padding: 0 10px;
   color: var(--ops-muted);
@@ -574,7 +578,7 @@
   align-items: flex-start;
   gap: 10px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   padding: 12px 14px;
   color: var(--ops-text);
@@ -602,7 +606,7 @@
   max-height: 380px;
   overflow: hidden;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   box-shadow: var(--shadow-pop);
   color: var(--ops-text);
@@ -619,7 +623,7 @@
 .agent-composer-tabs button {
   height: 24px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   padding: 0 8px;
   color: var(--ops-muted);
@@ -654,7 +658,7 @@
 .agent-composer-row-actions button {
   height: 24px;
   border: 1px solid var(--ops-border);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ops-surface);
   padding: 0 8px;
   color: var(--ops-text);
@@ -668,7 +672,7 @@
 .agent-composer-hint { margin: 0; border-top: 1px solid var(--ops-border); padding: 6px 10px; color: var(--ops-confirm); font-size: 12px; line-height: 18px; }
 .agent-composer-foot { margin: 0; border-top: 1px solid var(--ops-border); padding: 5px 10px; color: var(--ops-muted); font-size: 12px; line-height: 18px; }
 
-.desktop-agent-panel-empty { margin: 4px 0 14px; border: 1px dashed var(--ops-border); border-radius: 10px; padding: 12px; background: var(--ops-subtle); }
+.desktop-agent-panel-empty { margin: 4px 0 14px; border: 1px dashed var(--ops-border); border-radius: 8px; padding: 12px; background: var(--ops-subtle); }
 .desktop-agent-panel-empty p { margin: 0 0 10px; color: var(--ops-muted); font-size: 12px; line-height: 18px; }
 .desktop-agent-panel-empty > div { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -710,7 +714,7 @@
   flex: 0 0 16px;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ops-subtle);
   color: var(--ops-muted);
   font-size: 12px;
@@ -730,7 +734,7 @@
 .desktop-agent-timeline-object { overflow: hidden; max-width: 220px; border: 1px solid var(--ops-border); border-radius: 6px; padding: 1px 8px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- FN-02 待你处理中心 ---------- */
-.desktop-agent-pending { border: 1px solid var(--ops-border); border-radius: 10px; padding: 10px 12px; background: var(--ops-subtle); }
+.desktop-agent-pending { border: 1px solid var(--ops-border); border-radius: 8px; padding: 10px 12px; background: var(--ops-subtle); }
 .desktop-agent-pending h4 { margin: 0 0 6px; color: var(--ops-confirm); font-size: 13px; font-weight: 600; line-height: 20px; }
 .desktop-agent-pending ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .desktop-agent-pending li { display: flex; min-height: 28px; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; }
@@ -746,7 +750,7 @@
 /* ---------- FN-04 卡片摘要与审阅抽屉 ---------- */
 .desktop-agent-action-summary {
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   padding: 12px 14px;
 }
@@ -785,12 +789,12 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   color: var(--ops-muted);
   cursor: pointer;
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
 }
 .desktop-agent-review-head button:hover { background: var(--ops-subtle); color: var(--ops-text); }
 .desktop-agent-review-body { min-height: 0; flex: 1 1 auto; overflow-y: auto; padding: 16px; }
@@ -828,8 +832,8 @@
 .desktop-agent-mode-trigger { display: inline-flex; height: 32px; align-items: center; gap: 4px; border: 1px solid var(--ops-border); border-radius: 8px; padding: 0 9px; background: var(--ops-surface); color: var(--ops-text); font-size: 12px; cursor: pointer; }
 .desktop-agent-mode-trigger:disabled { cursor: not-allowed; opacity: .45; }
 .desktop-agent-mode-trigger > svg { width: 12px; height: 12px; }
-.desktop-agent-mode-menu { position: absolute; z-index: 40; bottom: calc(100% + 8px); left: 0; width: 260px; border: 1px solid var(--ops-border); border-radius: 14px; padding: 6px; background: var(--ops-surface); color: var(--ops-text); box-shadow: var(--shadow-pop); }
-.desktop-agent-mode-menu button { display: block; width: 100%; border: 0; border-radius: 9px; padding: 8px 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.desktop-agent-mode-menu { position: absolute; z-index: 40; bottom: calc(100% + 8px); left: 0; width: 260px; border: 1px solid var(--ops-border); border-radius: 12px; padding: 6px; background: var(--ops-surface); color: var(--ops-text); box-shadow: var(--shadow-pop); }
+.desktop-agent-mode-menu button { display: block; width: 100%; border: 0; border-radius: 8px; padding: 8px 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
 .desktop-agent-mode-menu button:hover, .desktop-agent-mode-menu button:focus-visible { background: var(--ops-subtle); outline: none; }
 .desktop-agent-mode-menu strong, .desktop-agent-mode-menu small { display: block; }
 .desktop-agent-mode-menu strong { font-size: 13px; }
@@ -848,7 +852,7 @@
 .desktop-agent-run-input-menu strong { font-size: 13px; }
 .desktop-agent-run-input-menu small { margin-top: 2px; color: var(--ops-muted); font-size: 12px; }
 
-.desktop-agent-error-card { display: flex; gap: 10px; border: 1px solid var(--ops-border); border-left: 3px solid var(--ops-danger); border-radius: 10px; padding: 10px 12px; background: var(--ops-surface); }
+.desktop-agent-error-card { display: flex; gap: 10px; border: 1px solid var(--ops-border); border-left: 3px solid var(--ops-danger); border-radius: 8px; padding: 10px 12px; background: var(--ops-surface); }
 .desktop-agent-error-icon { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--ops-danger); }
 .desktop-agent-error-body { min-width: 0; flex: 1; }
 .desktop-agent-error-body strong { display: block; font-size: 13px; }
@@ -863,7 +867,7 @@
 .desktop-agent-error-more { margin-top: 6px; border: 0; padding: 0; background: transparent; color: var(--ops-accent); font-size: 12px; text-align: left; cursor: pointer; }
 
 /* ---------- IX-11 首次使用引导（一行，不打扰） ---------- */
-.desktop-agent-onboarding { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ops-border); border-radius: 10px; padding: 6px 10px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; line-height: 18px; }
+.desktop-agent-onboarding { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ops-border); border-radius: 8px; padding: 6px 10px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; line-height: 18px; }
 .desktop-agent-onboarding > span:first-child { flex: 1 1 auto; min-width: 0; }
 .desktop-agent-onboarding a, .desktop-agent-onboarding button[class*='underline'] { color: var(--ops-accent); flex: 0 0 auto; }
 .desktop-agent-onboarding-note { color: var(--ops-muted); flex: 0 0 auto; }

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy, Loader2, Smartphone, Sparkles, TriangleAlert, Wand2 } from 'lucide-react'
+import { ArrowRight, Check, Copy, Lightbulb, Loader2, Smartphone, TriangleAlert, Wand2 } from 'lucide-react'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
@@ -129,7 +129,7 @@ function LayoutSuggest({ work, onApplied }: { work: Work; onApplied: () => Promi
       </div>
       <div className="pv-panel-actions">
         <Button size="sm" variant="ghost" loading={busy === 'rules'} disabled={!!busy || locked} icon={<Wand2 className="size-3.5" />} onClick={() => load(false)}>{list ? '重新看看' : '看看'}</Button>
-        <Button size="sm" variant="ghost" loading={busy === 'ai'} disabled={!!busy || locked} icon={<Sparkles className="size-3.5" />} onClick={() => load(true)}>{callId ? '再让 AI 看看' : 'AI 看看'}</Button>
+        <Button size="sm" variant="ghost" loading={busy === 'ai'} disabled={!!busy || locked} icon={<Lightbulb className="size-3.5" />} onClick={() => load(true)}>{callId ? '再让 AI 看看' : 'AI 看看'}</Button>
       </div>
       {busy === 'ai' && <div className="pv-ai-busy" role="status" data-testid="pv-ai-busy"><Loader2 className="size-3.5 animate-spin" />AI 正在结合上下文给建议…</div>}
       {callId && <div className="pv-ai-feedback" data-testid="pv-ai-feedback"><AIFeedback callId={callId} /></div>}

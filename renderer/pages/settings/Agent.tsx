@@ -107,20 +107,20 @@ function AgentRoleManager({ owner }: { owner: boolean }) {
       <div className="divide-y divide-mist-100">
         {roles.data?.roles.map((role) => <div key={role.id} data-testid={`agent-role-row-${role.id}`} className="px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13.5px] font-medium text-mist-800">{role.name}</span>
+            <span className="text-sm font-medium text-mist-800">{role.name}</span>
             {role.builtin_key && <Badge tone="blue">内置</Badge>}
             <Badge tone={role.status === 'active' ? 'green' : 'gray'}>{role.status === 'active' ? '生效' : '已停用'}</Badge>
-            <span className="text-[12px] text-mist-400">轮数 {role.max_rounds} / 秒数 {role.max_seconds}</span>
+            <span className="text-xs text-mist-400">轮数 {role.max_rounds} / 秒数 {role.max_seconds}</span>
             <div className="ml-auto flex items-center gap-1.5">
               <Button size="sm" variant="ghost" data-testid={`agent-role-edit-${role.id}`} disabled={!owner || save.isPending} disabledHint={roleReadOnlyHint.owner} onClick={() => openEdit(role)}><Pencil className="size-3.5" />编辑</Button>
               <Button size="sm" variant="ghost" data-testid={`agent-role-toggle-${role.id}`} disabled={!owner || toggle.isPending} disabledHint={roleReadOnlyHint.owner} onClick={() => toggle.mutate(role)}><Power className="size-3.5" />{role.status === 'active' ? '停用' : '启用'}</Button>
               {!role.builtin_key && <Button size="sm" variant="ghost" data-testid={`agent-role-delete-${role.id}`} disabled={!owner || remove.isPending} disabledHint={roleReadOnlyHint.owner} onClick={() => { if (window.confirm(`删除角色「${role.name}」？`)) remove.mutate(role) }}><Trash2 className="size-3.5" />删除</Button>}
             </div>
           </div>
-          {role.persona && <p className="mt-1 text-[12.5px] leading-relaxed text-mist-500">{role.persona}</p>}
+          {role.persona && <p className="mt-1 text-xs leading-relaxed text-mist-500">{role.persona}</p>}
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {role.tool_allowlist.length === 0 ? <span className="text-[12px] text-mist-400">未授予工具，不能执行任何工具调用</span>
-              : role.tool_allowlist.map((tool) => <code key={tool} className="rounded bg-mist-100 px-1.5 py-0.5 text-[11.5px] text-mist-600">{tool}</code>)}
+            {role.tool_allowlist.length === 0 ? <span className="text-xs text-mist-400">未授予工具，不能执行任何工具调用</span>
+              : role.tool_allowlist.map((tool) => <code key={tool} className="rounded bg-mist-100 px-1.5 py-0.5 text-xs text-mist-600">{tool}</code>)}
           </div>
         </div>)}
       </div>
@@ -180,10 +180,10 @@ export default function Agent() {
             {options.map((option) => <div key={option.key} className="flex flex-wrap items-start justify-between gap-4 px-5 py-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[13.5px] font-medium text-mist-800">{option.title}</span>
+                  <span className="text-sm font-medium text-mist-800">{option.title}</span>
                   <Badge tone={settings[option.key] ? 'green' : 'gray'}>{settings[option.key] ? '已开启' : '已关闭'}</Badge>
                 </div>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-mist-500">{option.desc}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-mist-500">{option.desc}</p>
               </div>
               <Switch label={option.title} checked={settings[option.key]} disabled={!owner || save.isPending} disabledHint={roleReadOnlyHint.owner} onChange={(value) => save.mutate({ [option.key]: value })} />
             </div>)}

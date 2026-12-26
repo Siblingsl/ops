@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { CalendarClock, Check, Copy, Inbox, Library, Link2, Pencil, Plus, Scissors, Search, Tag, Trash2, Wand2, X } from 'lucide-react'
+import { CalendarClock, Check, Copy, Inbox, Library, Link2, Pencil, Plus, Scissors, Tag, Trash2, Wand2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -8,6 +8,7 @@ import { AIFeedback, sendFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
 import { StarButton } from '@/components/star-button'
 import { InboxPanel } from '@/components/inbox-panel'
+import { FilterBar, FilterMore, FilterMoreField, FilterSearch, FilterSelect } from '@/components/filter-bar'
 import { Badge, Button, Card, cn, Empty, Field, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, StatusBadge, Tabs, Textarea } from '@/components/ui'
 import { VoiceButton } from '@/components/voice'
 import { errorMessage, get, patch, post } from '@/lib/api'
@@ -91,8 +92,8 @@ function MaterialDialog({ open, onClose, accountId, editing }: { open: boolean; 
           {(Object.keys(kindMeta) as MaterialKind[]).map((k) => (
             <button key={k} type="button" onClick={() => setKind(k)}
               className={cn('flex h-full cursor-pointer flex-col rounded-lg border px-2.5 py-2 text-left transition', kind === k ? 'border-ink-400 bg-ink-50 ring-3 ring-ink-100' : 'border-mist-200 hover:border-mist-300')}>
-              <div className="text-[13.5px] font-semibold text-mist-800">{kindMeta[k].label}</div>
-              <div className="mt-0.5 text-[11px] leading-snug text-mist-500">{kindMeta[k].desc}</div>
+              <div className="text-sm font-semibold text-mist-800">{kindMeta[k].label}</div>
+              <div className="mt-0.5 text-xs leading-snug text-mist-500">{kindMeta[k].desc}</div>
             </button>
           ))}
         </div>
@@ -101,12 +102,12 @@ function MaterialDialog({ open, onClose, accountId, editing }: { open: boolean; 
         </Field>
         <Field label="来源" hint={kind === 'data' ? '数据类素材请写明出处，便于发布前核实' : undefined}><Input value={source} onChange={(e) => setSource(e.target.value)} placeholder="例如：2025 年某某报告第 3 页" /></Field>
         <Field label={<span className="flex items-center justify-between">标签
-          <button type="button" disabled={!content.trim() || suggesting} onClick={suggest} className="inline-flex cursor-pointer items-center gap-1 text-[12px] font-normal text-ink-700 hover:underline disabled:opacity-40">
+          <button type="button" disabled={!content.trim() || suggesting} onClick={suggest} className="inline-flex cursor-pointer items-center gap-1 text-xs font-normal text-ink-700 hover:underline disabled:opacity-40">
             <Wand2 className="size-3.5" />{suggesting ? '分析中…' : 'AI 建议类型与标签'}
           </button></span>}>
           <Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="用空格分隔" />
           {sug && (sug.kind !== kind || sug.tags.some((t) => !tagList.includes(t))) && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-mist-400">建议（点击应用）：</span>
               {sug.kind !== kind && (
                 <button type="button" onClick={() => setKind(sug.kind)} className="cursor-pointer rounded-full border border-ink-200 bg-ink-50 px-2 py-0.5 text-ink-700 hover:border-ink-400">类型：{kindMeta[sug.kind].label}</button>
@@ -121,7 +122,7 @@ function MaterialDialog({ open, onClose, accountId, editing }: { open: boolean; 
         <Field label="有效期（可选）" hint="例如政策、价格类数据会过时。过期后写作时会提醒你核实，不会自动删除。">
           <Input type="date" value={validUntil ?? ''} onChange={(e) => setValidUntil(e.target.value)} className="w-48" />
         </Field>
-        <label className="flex items-center gap-2 text-[13px] text-mist-600"><input type="checkbox" className="accent-ink-600" checked={shared} onChange={(e) => setShared(e.target.checked)} />共享素材（所有账号都能引用）</label>
+        <label className="flex items-center gap-2 text-sm text-mist-600"><input type="checkbox" className="accent-ink-600" checked={shared} onChange={(e) => setShared(e.target.checked)} />共享素材（所有账号都能引用）</label>
       </div>
     </Dialog>
   )
@@ -171,7 +172,7 @@ function ExtractDrawer({ open, onClose, accountId }: { open: boolean; onClose: (
       <Textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder="粘贴原文（最多 2 万字，超过 6000 字会转入后台处理）" />
       <div className="mt-2 flex items-center gap-2">
         <Button variant="primary" icon={<Scissors className="size-4" />} loading={busy} disabled={!text.trim()} onClick={run}>开始提炼</Button>
-        <span className="text-[12px] text-mist-400">{text.length} 字</span>
+        <span className="text-xs text-mist-400">{text.length} 字</span>
         {lastJob && items.length === 0 && (
           <Button size="sm" variant="ghost" className="ml-auto" onClick={() => {
             const r = lastJob.result as { items?: Candidate[]; ai_call_id?: string } | null
@@ -188,14 +189,14 @@ function ExtractDrawer({ open, onClose, accountId }: { open: boolean; onClose: (
           {callId && <div className="mt-2"><AIFeedback callId={callId} /></div>}
           <div className="mt-3 space-y-3">
             {items.map((c, i) => dropped[i] ? (
-              <div key={i} className="flex items-center gap-2 rounded-xl border border-dashed border-mist-200 px-3 py-2 text-[12.5px] text-mist-400">
+              <div key={i} className="flex items-center gap-2 rounded-xl border border-dashed border-mist-200 px-3 py-2 text-xs text-mist-400">
                 <span className="min-w-0 flex-1 truncate">已丢弃：{c.content}</span>
                 <button type="button" className="cursor-pointer text-ink-700 hover:underline" onClick={() => setDropped((d) => ({ ...d, [i]: false }))}>撤销</button>
               </div>
             ) : (
               <div key={i} className={cn('rounded-xl border p-3', saved[i] ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
                 <div className="mb-2 flex items-center gap-2">
-                  <Select value={c.kind} disabled={saved[i]} onChange={(e) => edit(i, { kind: e.target.value as MaterialKind })} className="h-7 w-24 text-[12.5px]">
+                  <Select value={c.kind} disabled={saved[i]} onChange={(e) => edit(i, { kind: e.target.value as MaterialKind })} className="h-7 w-24 text-xs">
                     {(Object.keys(kindMeta) as MaterialKind[]).map((k) => <option key={k} value={k}>{kindMeta[k].label}</option>)}
                   </Select>
                   <div className="flex flex-wrap gap-1">{c.tags.map((t) => <Badge key={t}>{t}</Badge>)}</div>
@@ -207,7 +208,7 @@ function ExtractDrawer({ open, onClose, accountId }: { open: boolean; onClose: (
                   </div>
                 </div>
                 <Textarea rows={3} value={c.content} disabled={saved[i]} onChange={(e) => edit(i, { content: e.target.value })} />
-                {c.source_hint && <p className="mt-1 text-[11.5px] text-mist-400">出处线索：{c.source_hint}</p>}
+                {c.source_hint && <p className="mt-1 text-xs text-mist-400">出处线索：{c.source_hint}</p>}
               </div>
             ))}
           </div>
@@ -240,16 +241,16 @@ function DuplicatesDrawer({ open, onClose, accountId }: { open: boolean; onClose
           {data!.map((g, gi) => (
             <div key={gi} className="rounded-xl border border-mist-200 p-3">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <strong className="text-[12.5px] text-mist-800">第 {gi + 1} 组</strong>
-                <span className="text-[11.5px] text-mist-500">共 {g.length} 条，保留其中一条</span>
+                <strong className="text-xs text-mist-800">第 {gi + 1} 组</strong>
+                <span className="text-xs text-mist-500">共 {g.length} 条，保留其中一条</span>
               </div>
               <div className="space-y-2">
                 {g.map((m) => (
-                  <label key={m.id} className={cn('flex cursor-pointer gap-2 rounded-lg border p-2 text-[13px]', (keep[gi] ?? g[0].id) === m.id ? 'border-ink-300 bg-ink-50/50' : 'border-mist-100')}>
+                  <label key={m.id} className={cn('flex cursor-pointer gap-2 rounded-lg border p-2 text-sm', (keep[gi] ?? g[0].id) === m.id ? 'border-ink-300 bg-ink-50/50' : 'border-mist-100')}>
                     <input type="radio" className="mt-1 accent-ink-600" checked={(keep[gi] ?? g[0].id) === m.id} onChange={() => setKeep((k) => ({ ...k, [gi]: m.id }))} />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-3 text-mist-700">{m.content}</span>
-                      <span className="mt-0.5 block text-[11.5px] text-mist-400">{kindMeta[m.kind].label} · 被引用 {m.usage_count ?? 0} 次 · {relTime(m.created_at)}</span>
+                      <span className="mt-0.5 block text-xs text-mist-400">{kindMeta[m.kind].label} · 被引用 {m.usage_count ?? 0} 次 · {relTime(m.created_at)}</span>
                     </span>
                   </label>
                 ))}
@@ -305,8 +306,8 @@ function TagSuggestDrawer({ items, onClose }: { items: MaterialPreview[]; onClos
           const s = sugs[m.id]
           return (
             <div key={m.id} className={cn('rounded-xl border p-3', s === 'done' ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
-              <p className="line-clamp-3 text-[13px] text-mist-700">{m.content}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]">
+              <p className="line-clamp-3 text-sm text-mist-700">{m.content}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
                 {s === undefined && <span className="text-mist-400">分析中…</span>}
                 {s === 'error' && <span className="text-danger">这条没能给出建议，可以稍后再试</span>}
                 {s === 'done' && <Badge tone="ink"><Check className="size-3" />已应用</Badge>}
@@ -344,7 +345,7 @@ function UsagePopover({ m }: { m: Pick<Material, 'id' | 'usage_count'> }) {
       {open && (
         <div className="absolute left-0 top-full z-20 mt-1 w-64 rounded-lg border border-mist-200 bg-white p-1.5 shadow-pop" onMouseLeave={() => setOpen(false)}>
           {(data ?? []).map((u) => (
-            <Link key={u.work_id} to={`/works/${u.work_id}`} className="flex items-center gap-2 rounded px-2 py-1.5 text-[12.5px] hover:bg-mist-50">
+            <Link key={u.work_id} to={`/works/${u.work_id}`} className="flex items-center gap-2 rounded px-2 py-1.5 text-xs hover:bg-mist-50">
               <span className="min-w-0 flex-1 truncate text-mist-700">{u.title || '未命名作品'}</span>
               <StatusBadge status={u.status as WorkStatus} />
             </Link>
@@ -390,6 +391,14 @@ export default function Materials() {
   const focus = params.get('focus')
   const focusRef = useRef<HTMLDivElement>(null)
   const inv = useInvalidate()
+  // L5：筛选无结果时给唯一「清除筛选」行动；空库时只保留一个与页头同动作的入口。
+  const materialFiltered = !!(q || kind || usage || tag !== null || scope !== 'all')
+  const clearMaterialFilters = () => {
+    const next = new URLSearchParams(params)
+    for (const key of ['q', 'kind', 'usage', 'tag', 'scope']) next.delete(key)
+    setVisibleCount(50)
+    setParams(next, { replace: true })
+  }
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['materials', acc?.id, scope, q, usage],
     queryFn: () => get<MaterialPreview[]>(`/materials?account_id=${acc!.id}${scope !== 'all' ? `&scope=${scope}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}${usage ? `&usage=${usage}` : ''}`),
@@ -441,7 +450,6 @@ export default function Materials() {
   const tagCounts = new Map<string, number>()
   for (const m of data ?? []) for (const t of m.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1)
   const cloud = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24)
-  const maxCount = cloud[0]?.[1] ?? 1
   const untagged = (data ?? []).filter((m) => m.tags.length === 0).length
   const list = (data ?? []).filter((m) => (!kind || m.kind === kind) && (tag === null || (tag === '' ? m.tags.length === 0 : m.tags.includes(tag))))
   const selectedMaterial = list.find((m) => m.id === selectedMaterialId) ?? list[0] ?? null
@@ -484,25 +492,33 @@ export default function Materials() {
           <Button className="desktop-material-action" icon={<Inbox className="size-4" />} onClick={() => setInboxOpen(true)}>收件箱整理</Button>
           <Button className="desktop-material-action" variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加素材</Button>
         </> : <>
-          <Button icon={<Copy className="size-4" />} onClick={() => setDups(true)}>相似素材</Button>
-          <Button icon={<Scissors className="size-4" />} onClick={() => setExtract(true)}>从长文提炼</Button>
+          <Button variant="ghost" icon={<Copy className="size-4" />} onClick={() => setDups(true)}>相似素材</Button>
+          <Button variant="ghost" icon={<Scissors className="size-4" />} onClick={() => setExtract(true)}>从长文提炼</Button>
           <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加素材</Button>
         </> : undefined} />
       {desktopPresentation && <Tabs role="tablist" ariaLabel="素材类型" className="desktop-material-type-tabs"
         value={kind || 'all'} onChange={(value) => updateFilter('kind', value === 'all' ? null : value)}
         items={[{ value: 'all', label: '全部' }, ...Object.entries(kindMeta).map(([value, meta]) => ({ value, label: meta.label }))]} />}
-      <div className={cn('mb-5 flex flex-wrap items-center gap-3', desktopPresentation && 'desktop-materials-filterbar')}>
+      <FilterBar className={cn('mb-5', desktopPresentation && 'desktop-materials-filterbar')}>
         {!desktopPresentation && <Tabs value={scope} onChange={value => updateFilter('scope', value === 'all' ? null : value)} items={[{ value: 'all', label: '全部' }, { value: 'account', label: '本账号' }, { value: 'shared', label: '共享' }]} />}
-        {!desktopPresentation && <Select value={kind} onChange={(e) => updateFilter('kind', e.target.value || null)} className="w-32">
-          <option value="">全部类型</option>
-          {(Object.keys(kindMeta) as MaterialKind[]).map((k) => <option key={k} value={k}>{kindMeta[k].label}</option>)}
-        </Select>}
-        {!desktopPresentation && <Select value={usage} onChange={(e) => updateFilter('usage', e.target.value || null)} className="w-36">
-          <option value="">引用情况不限</option>
-          <option value="unused">从未被引用</option>
-          <option value="used">已被引用</option>
-          <option value="expired">已过有效期</option>
-        </Select>}
+        {!desktopPresentation && (
+          <FilterSelect aria-label="素材类型" value={kind} onChange={(e) => updateFilter('kind', e.target.value || null)} width={128}>
+            <option value="">全部类型</option>
+            {(Object.keys(kindMeta) as MaterialKind[]).map((k) => <option key={k} value={k}>{kindMeta[k].label}</option>)}
+          </FilterSelect>
+        )}
+        {!desktopPresentation && (
+          <FilterMore label="更多筛选">
+            <FilterMoreField label="引用情况">
+              <FilterSelect aria-label="引用情况" value={usage} onChange={(e) => updateFilter('usage', e.target.value || null)}>
+                <option value="">引用情况不限</option>
+                <option value="unused">从未被引用</option>
+                <option value="used">已被引用</option>
+                <option value="expired">已过有效期</option>
+              </FilterSelect>
+            </FilterMoreField>
+          </FilterMore>
+        )}
         {/* DV2-73：桌面常驻「提炼素材」入口放在筛选工具栏，不占页头；复用 ?extract=1 的 setExtract 状态与同一个 ExtractDrawer。 */}
         {desktopPresentation && canWrite && (
           <Button size="sm" variant="outline" data-testid="materials-p06-extract-entry" icon={<Scissors className="size-4" />} onClick={() => setExtract(true)}>提炼素材</Button>
@@ -510,16 +526,21 @@ export default function Materials() {
         {canWrite && (
           <Button size="sm" variant={selecting ? 'secondary' : 'ghost'} onClick={() => { setSelecting(!selecting); setPicked([]) }}>{selecting ? '退出多选' : '多选'}</Button>
         )}
-        <div className={cn('relative w-full sm:ml-auto sm:w-72', desktopPresentation && 'desktop-materials-search')}>
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-400" />
-          <Input aria-label={desktopPresentation ? '搜索素材' : '搜索素材内容、来源和标签'} value={q} onChange={(e) => updateFilter('q', e.target.value || null)} placeholder={desktopPresentation ? '搜索素材内容与来源' : '搜索内容、来源、标签'} className="pl-9" />
-        </div>
-        {desktopPresentation ? <Select aria-label="素材范围" className="desktop-material-scope" value={scope === 'all' ? '' : scope} onChange={(e) => updateFilter('scope', e.target.value || null)}>
-          <option value="">本账号 + 工作区共享</option>
-          <option value="account">本账号</option>
-          <option value="shared">工作区共享</option>
-        </Select> : null}
-      </div>
+        <FilterSearch
+          className={cn(!desktopPresentation && 'w-60', desktopPresentation && 'desktop-materials-search')}
+          aria-label={desktopPresentation ? '搜索素材' : '搜索素材内容、来源和标签'}
+          value={q}
+          onChange={(e) => updateFilter('q', e.target.value || null)}
+          placeholder={desktopPresentation ? '搜索素材内容与来源' : '搜索内容、来源、标签'}
+        />
+        {desktopPresentation ? (
+          <FilterSelect aria-label="素材范围" className="desktop-material-scope" value={scope === 'all' ? '' : scope} onChange={(e) => updateFilter('scope', e.target.value || null)}>
+            <option value="">本账号 + 工作区共享</option>
+            <option value="account">本账号</option>
+            <option value="shared">工作区共享</option>
+          </FilterSelect>
+        ) : null}
+      </FilterBar>
       {dupCount > 0 && canWrite && (
         <Notice tone="gamboge" icon={<Copy className="size-4" />} className="mb-4">
           发现 {dupCount} 组可能重复的素材。
@@ -529,20 +550,20 @@ export default function Materials() {
       {!desktopPresentation && (cloud.length > 0 || untagged > 0) && (
         <div className="mb-4 flex flex-wrap items-center gap-1.5">
           <Tag className="size-3.5 text-mist-400" />
-          <button type="button" onClick={() => updateFilter('tag', null)} className={cn('cursor-pointer rounded-full px-2.5 py-0.5 text-[12px]', tag === null ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>全部标签</button>
+          <button type="button" onClick={() => updateFilter('tag', null)} className={cn('cursor-pointer rounded-full px-2.5 py-0.5 text-xs', tag === null ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>全部标签</button>
           {untagged > 0 && (
-            <button type="button" onClick={() => updateFilter('tag', tag === '' ? null : '')} className={cn('cursor-pointer rounded-full px-2.5 py-0.5 text-[12px]', tag === '' ? 'bg-ink-600 text-white' : 'border border-dashed border-mist-300 text-mist-500 hover:border-ink-300')}>未打标签 {untagged}</button>
+            <button type="button" onClick={() => updateFilter('tag', tag === '' ? null : '')} className={cn('cursor-pointer rounded-full px-2.5 py-0.5 text-xs', tag === '' ? 'bg-ink-600 text-white' : 'border border-dashed border-mist-300 text-mist-500 hover:border-ink-300')}>未打标签 {untagged}</button>
           )}
-          {cloud.map(([t, n]) => (
-            <button key={t} type="button" onClick={() => updateFilter('tag', tag === t ? null : t)} style={{ fontSize: `${11.5 + Math.round((n / maxCount) * 3)}px` }}
-              className={cn('cursor-pointer rounded-full px-2.5 py-0.5', tag === t ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>
+          {cloud.map(([t, n], index) => (
+            <button key={t} type="button" onClick={() => updateFilter('tag', tag === t ? null : t)}
+              className={cn('cursor-pointer rounded-full px-2.5 py-0.5 text-xs', index < 3 && 'font-medium', tag === t ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>
               {t}<span className="ml-1 opacity-60">{n}</span>
             </button>
           ))}
         </div>
       )}
       {selecting && (
-        <div className={cn('sticky top-16 z-10 mb-4 flex items-center gap-3 rounded-xl border border-ink-200 bg-white/95 px-4 py-2 text-[13px] shadow-sm backdrop-blur', desktopPresentation && 'desktop-materials-pickbar')}>
+        <div className={cn('sticky top-16 z-10 mb-4 flex items-center gap-3 rounded-xl border border-ink-200 bg-white/95 px-4 py-2 text-sm shadow-sm backdrop-blur', desktopPresentation && 'desktop-materials-pickbar')}>
           <span className="text-mist-600">已选 {picked.length} 条（最多 10 条）</span>
           <Button size="sm" variant="primary" icon={<Wand2 className="size-3.5" />} disabled={picked.length === 0}
             onClick={() => setTagging((data ?? []).filter((m) => picked.includes(m.id)))}>为选中的建议标签</Button>
@@ -551,9 +572,11 @@ export default function Materials() {
       {desktopPresentation ? <div className="desktop-materials-layout" data-testid="desktop-materials-layout">
         <section className="desktop-material-list" data-testid="desktop-material-list" aria-label="素材列表">
           {error ? <div data-testid="desktop-materials-error"><PageState loading={false} error={error} onRetry={() => void refetch()} /></div> : isLoading ? <PageLoading /> : list.length === 0 ? (
-            <Empty className="desktop-material-empty" icon={<Library className="size-5" />} title={q || kind || usage || tag !== null ? '没有符合条件的素材' : '素材库还是空的'}
-              desc="把你的经历、观点、案例和数据存进来。"
-              action={!(q || kind || usage || tag !== null) && canWrite && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button>} />
+            <Empty className="desktop-material-empty" icon={<Library className="size-5" />} title={materialFiltered ? '没有符合条件的素材' : '素材库还是空的'}
+              desc={materialFiltered ? '换个关键词或筛选条件试试。' : '粘贴一段旧文，拆成素材；也可手动记录经历与观点。'}
+              action={materialFiltered
+                ? <Button variant="outline" onClick={clearMaterialFilters}>清除筛选</Button>
+                : canWrite ? <Button variant="outline" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button> : undefined} />
           ) : <>
             {list.slice(0, visibleCount).map((m) => {
               const headline = materialHeadline(m.content)
@@ -611,9 +634,11 @@ export default function Materials() {
           </> : <Empty className="desktop-material-detail-empty" icon={<Library className="size-5" />} title="素材详情" desc="选择一条素材，在这里查看来源、标签与引用情况。" />}
         </aside>
       </div> : isLoading ? <PageLoading /> : list.length === 0 ? (
-        <Card><Empty icon={<Library className="size-5" />} title={q || kind || usage || tag !== null ? '没有符合条件的素材' : '素材库还是空的'}
-          desc="把你的经历、观点、案例和数据存进来。也可以粘贴过去写的长文，让 AI 拆成一条条素材。"
-          action={!q && canWrite && <div className="flex gap-2"><Button icon={<Scissors className="size-4" />} onClick={() => setExtract(true)}>从长文提炼</Button><Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button></div>} /></Card>
+        <Card><Empty icon={<Library className="size-5" />} title={materialFiltered ? '没有符合条件的素材' : '素材库还是空的'}
+          desc={materialFiltered ? '换个关键词或筛选条件试试。' : '粘贴一段旧文，拆成素材；也可手动记录经历与观点。'}
+          action={materialFiltered
+            ? <Button variant="outline" onClick={clearMaterialFilters}>清除筛选</Button>
+            : canWrite ? <Button variant="outline" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一条素材</Button> : undefined} /></Card>
       ) : (
         <div className="columns-1 gap-4 md:columns-2 xl:columns-3 2xl:columns-4">
           {list.slice(0, visibleCount).map((m) => (
@@ -633,7 +658,7 @@ export default function Materials() {
                     </div>
                   )}
                 </div>
-                <p className="whitespace-pre-wrap text-[14px] leading-relaxed text-mist-700">{m.content}</p>
+                <p className="whitespace-pre-wrap text-base leading-relaxed text-mist-700">{m.content}</p>
                 <Button size="sm" variant="ghost" disabled={reading} onClick={() => void read(m.id)}>查看全文</Button>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-mist-100 pt-2.5 text-xs text-mist-400">
                   <UsagePopover m={m} />
@@ -663,7 +688,7 @@ export default function Materials() {
             {detail.expired && <Badge tone="red">已过期</Badge>}
           </div>
           <p className="whitespace-pre-wrap">{detail.content}</p>
-          <p className="mt-3 text-[12px] text-mist-500">来源：{detail.source || '未记录'}{detail.tags.length ? ` · 标签：${detail.tags.join('、')}` : ''}</p>
+          <p className="mt-3 text-xs text-mist-500">来源：{detail.source || '未记录'}{detail.tags.length ? ` · 标签：${detail.tags.join('、')}` : ''}</p>
         </>}
       </Drawer>
       <ExtractDrawer open={extract} onClose={() => setExtract(false)} accountId={acc.id} />

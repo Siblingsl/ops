@@ -74,12 +74,12 @@ export default function JobRunsSettings() {
       {(runs.isPending || runs.error) && <PageState loading={runs.isPending} error={runs.error} onRetry={() => void runs.refetch()} />}
       <Card className="mb-4" data-testid="job-runs-card">
         <CardHeader title="最近执行" desc="按计划时间倒序；执行记录只读。"
-          action={<span className="text-[11.5px] tabular-nums text-mist-400">{items.length} 条 · 上限 50</span>} />
+          action={<span className="text-xs tabular-nums text-mist-400">{items.length} 条 · 上限 50</span>} />
         {items.length === 0
           ? (runs.data && <div className="p-4"><Empty title="还没有任务执行记录" desc="调度器运行后这里会出现 job_run 台账。" /></div>)
           : <div className="overflow-x-auto">
-            <table className="w-full min-w-[800px] table-fixed text-left text-[13px]">
-              <thead className="bg-mist-50/60 text-[11px] font-medium text-mist-500">
+            <table className="w-full min-w-[800px] table-fixed text-left text-sm">
+              <thead className="bg-mist-50/60 text-xs font-medium text-mist-500">
                 <tr className="border-b border-mist-100">
                   <th className="w-[23%] px-5 py-2.5">任务 / 计划时间</th>
                   <th className="w-[12%] px-3 py-2.5">状态</th>
@@ -92,15 +92,15 @@ export default function JobRunsSettings() {
               <tbody className="divide-y divide-mist-100">
                 {items.map(run => <tr key={run.id} data-testid={`job-run-${run.id}`} className="align-top hover:bg-mist-50/40">
                   <td className="px-5 py-2">
-                    <div className="truncate text-[13px] leading-4 font-medium text-ink-800" title={run.job_key}>{run.job_key}</div>
-                    <div className="mt-0.5 text-[11px] leading-3 tabular-nums text-mist-400">计划 {formatScheduledAt(run.scheduled_at)}</div>
+                    <div className="truncate text-sm leading-4 font-medium text-ink-800" title={run.job_key}>{run.job_key}</div>
+                    <div className="mt-0.5 text-xs leading-3 tabular-nums text-mist-400">计划 {formatScheduledAt(run.scheduled_at)}</div>
                   </td>
                   <td className="px-3 py-2">{statusBadge(run.status)}</td>
                   <td className="px-3 py-2 tabular-nums text-mist-600">{run.duration_ms !== null ? `${run.duration_ms}ms` : '—'}</td>
                   <td className="px-3 py-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {run.catch_up ? <Badge tone="gamboge">补跑</Badge> : <span className="text-mist-600">定时</span>}
-                      <span className="text-[11.5px] text-mist-400">· {run.workspace_id ? '工作区' : '系统'}</span>
+                      <span className="text-xs text-mist-400">· {run.workspace_id ? '工作区' : '系统'}</span>
                     </div>
                   </td>
                   <td className="px-3 py-2">
@@ -112,7 +112,7 @@ export default function JobRunsSettings() {
                     {isOwner && CATCHABLE.has(run.job_key)
                       ? <Button variant="ghost" size="sm" loading={busyKey === run.job_key} data-testid={`job-run-now-${run.job_key}`}
                         onClick={() => void runNow(run.job_key)}>{busyKey === run.job_key ? '补跑中' : '立即补跑'}</Button>
-                      : isOwner ? <span className="whitespace-nowrap text-[11.5px] text-mist-400">不在白名单 · 不补跑</span> : <span className="text-mist-400">—</span>}
+                      : isOwner ? <span className="whitespace-nowrap text-xs text-mist-400">不在白名单 · 不补跑</span> : <span className="text-mist-400">—</span>}
                   </td>
                 </tr>)}
               </tbody>
@@ -168,7 +168,7 @@ export function AlertRulesCard() {
       {Object.keys(RULE_LABELS).map((key) => {
         const rule = rules.data?.rules.find((item) => item.key === key)
         const draft = drafts[key] ?? { threshold: String(rule?.threshold ?? 0), window_minutes: String(rule?.window_minutes ?? 60) }
-        return <div key={key} className="flex flex-wrap items-center gap-3 px-5 py-3 text-[13px]" data-testid={`alert-rule-${key}`}>
+        return <div key={key} className="flex flex-wrap items-center gap-3 px-5 py-3 text-sm" data-testid={`alert-rule-${key}`}>
           <span className="font-medium text-ink-800 w-28">{RULE_LABELS[key]}</span>
           <label className="text-xs text-mist-600">阈值
             <input className="ml-1 w-16 rounded border border-mist-200 px-2 py-1 text-xs" value={draft.threshold}

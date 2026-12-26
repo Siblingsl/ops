@@ -71,7 +71,7 @@ export function DeriveDialog({ open, onClose, workId, platform, format }: { open
                   <Select id="derive-target-format" value={targetFormat} onChange={(event) => setTargetFormat(event.target.value)}>
                     {formats.map((f) => <option key={f} value={f}>{platformFormatLabel(a.platform, f)}{a.content_format === f ? '（账号默认形态）' : ''}</option>)}
                   </Select>
-                  <p className="mt-1 text-[11px] leading-relaxed text-mist-500">新作品使用所选形态；不会改变账号默认形态。</p>
+                  <p className="mt-1 text-xs leading-relaxed text-mist-500">新作品使用所选形态；不会改变账号默认形态。</p>
                 </div>}
               </div>
             )

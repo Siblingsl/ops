@@ -247,7 +247,7 @@ export function XhsCardMaker({ workId, pages, open, onClose, onAdded, warn }: {
               <div className="mt-2 flex flex-wrap gap-1">
                 {cards.map((_, i) => (
                   <button key={i} type="button" onClick={() => setIdx(i)}
-                    className={cn('size-7 cursor-pointer rounded text-[12px]', i === idx ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>{i + 1}</button>
+                    className={cn('size-7 cursor-pointer rounded text-xs', i === idx ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200')}>{i + 1}</button>
                 ))}
               </div>
             )}
@@ -257,7 +257,7 @@ export function XhsCardMaker({ workId, pages, open, onClose, onAdded, warn }: {
               <div className="flex flex-wrap gap-1.5">
                 {cardTemplates.map((t) => (
                   <button key={t.id} type="button" onClick={() => set({ template: t.id })}
-                    className={cn('cursor-pointer rounded-md border px-2.5 py-1 text-[12.5px]', cur.template === t.id ? 'border-ink-400 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>{t.label}</button>
+                    className={cn('cursor-pointer rounded-md border px-2.5 py-1 text-xs', cur.template === t.id ? 'border-ink-400 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>{t.label}</button>
                 ))}
               </div>
             </Field>

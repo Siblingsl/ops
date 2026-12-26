@@ -37,11 +37,11 @@ export function SectionConflictDialog({ server, heading, content, onClose, onRes
     footer={<><Button onClick={() => onResolve(false)}>使用另一处的版本</Button><Button variant="primary" onClick={() => onResolve(true)}>保留我现在的版本</Button></>}>
     <div className="grid gap-4 md:grid-cols-2">
       <div><div className="mb-1.5 text-xs font-medium text-mist-500">另一处保存的（{server && fmtTime(server.updated_at)}）</div>
-        {server && server.heading !== heading && <div className="mb-1 text-[13px] font-semibold text-mist-800">小标题：{server.heading || '（无）'}</div>}
-        <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 text-[13px]">{server?.content_md}</div></div>
+        {server && server.heading !== heading && <div className="mb-1 text-sm font-semibold text-mist-800">小标题：{server.heading || '（无）'}</div>}
+        <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 text-sm">{server?.content_md}</div></div>
       <div><div className="mb-1.5 text-xs font-medium text-ink-600">我现在的（含断网期间暂存在本机的修改）</div>
-        {server && server.heading !== heading && <div className="mb-1 text-[13px] font-semibold text-ink-800">小标题：{heading || '（无）'}</div>}
-        <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg bg-ink-50/60 p-3 text-[13px]">{content}</div></div>
+        {server && server.heading !== heading && <div className="mb-1 text-sm font-semibold text-ink-800">小标题：{heading || '（无）'}</div>}
+        <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg bg-ink-50/60 p-3 text-sm">{content}</div></div>
     </div>
   </Dialog>
 }
@@ -84,7 +84,7 @@ export function SaveToMaterial({ text, work, onClose }: { text: string; work: Pi
           </Select>
         </Field>
         <Field label="内容"><Textarea rows={4} value={content} onChange={(e) => setContent(e.target.value)} /></Field>
-        <label className="flex items-center gap-2 text-[13px] text-mist-600"><input type="checkbox" className="accent-ink-600" checked={shared} onChange={(e) => setShared(e.target.checked)} />设为共享素材（所有账号都能引用）</label>
+        <label className="flex items-center gap-2 text-sm text-mist-600"><input type="checkbox" className="accent-ink-600" checked={shared} onChange={(e) => setShared(e.target.checked)} />设为共享素材（所有账号都能引用）</label>
       </div>
     </Dialog>
   )

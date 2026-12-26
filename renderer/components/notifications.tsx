@@ -219,7 +219,7 @@ export function NotificationBell({ sidebar = false, children }: { sidebar?: bool
           open ? 'border-ink-300 shadow-card' : 'border-mist-200 hover:border-mist-300')}>
         {active > 0 ? <Loader2 className="size-4 animate-spin text-ink-600" /> : <Bell className="size-4" />}
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-xhs px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-xhs px-1 text-xs font-bold text-white">
             {unread > 99 ? '99+' : unread}
           </span>
         )}

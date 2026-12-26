@@ -196,23 +196,35 @@ export default function Agent() {
   const pendingQuestion = questions.find((question) => question.status === 'pending' && Date.now() < new Date(question.expires_at).getTime())
   const pendingActions = actions.filter((action) => ['pending', 'needs_input'].includes(action.status)).length
   const devicePendingCards = actions.filter((action) => action.tool_name === 'device_command' && (action.status === 'pending' || action.status === 'needs_input')).length
+  const deviceActions = useMemo(() => actions.filter((item) => item.tool_name === 'device_command'), [actions])
+  const locateDeviceAction = useCallback((id: string) => {
+    if (!id) return
+    const card = document.getElementById(`agent-action-${id}`)
+    if (!card) return
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    card.focus({ preventScroll: true })
+    card.setAttribute('data-highlight', '1.5s')
+    window.setTimeout(() => card.removeAttribute('data-highlight'), 1_500)
+  }, [])
 
   // URL ?device=<short_id> 预选；&pick=1 会话就绪后自动打开 DevicePicker（§8.3.C）。
   useEffect(() => {
     if (!deviceDockEnabled) return
     if (deviceParam || pickParam) {
       setDeviceDockOpen(true)
+      if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
       if (pickParam) setDevicePickerOpen(true)
     }
-  }, [deviceDockEnabled, deviceParam, pickParam])
+  }, [deviceDockEnabled, deviceParam, pickParam, workbenchUI])
 
   // AI 发起 device_target_request：自动弹出 DevicePicker（去重由 hook + sessionStorage 负责）。
   useEffect(() => {
     if (pendingRequest) {
       setDeviceDockOpen(true)
       setDevicePickerOpen(true)
+      if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
     }
-  }, [pendingRequest])
+  }, [pendingRequest, workbenchUI])
 
   // 工具栏绿点：存在已连接设备（§8.2）。
   useEffect(() => {
@@ -350,9 +362,12 @@ ${draft.text}` : draft.text))
       }
       if (action === 'search-conversations') {
         setWorkbenchListCollapsed(false)
-        const containerWidth = document.querySelector('.desktop-agent-workbench')?.clientWidth ?? 0
-        if (containerWidth < 1456) setMobileListOpen(true)
-        window.setTimeout(() => document.querySelector<HTMLInputElement>('[aria-label="搜索对话"]')?.focus(), 50)
+        const containerWidth = document.querySelector('.desktop-agent-workbench')?.clientWidth ?? window.innerWidth
+        if (containerWidth < 1000) setMobileListOpen(true)
+        window.setTimeout(() => {
+          const scope = containerWidth < 1000 ? document : (document.querySelector('[data-testid="desktop-agent-list"]') ?? document)
+          scope.querySelector<HTMLInputElement>('[aria-label="搜索对话"]')?.focus()
+        }, 50)
       }
       if (action === 'find-message') {
         openLocalSearch()
@@ -1011,13 +1026,13 @@ ${draft.text}` : draft.text))
             onBlur={(event) => {
               const title = event.target.value.trim()
               if (title && title !== conversation.title) void renameConversation(title)
-            }} className="min-w-0 max-w-[320px] truncate border-0 bg-transparent text-[13px] font-semibold text-mist-800 outline-none" />
-        : <span className="text-[13px] font-semibold text-mist-800">AI 对话</span>}
-      {conversation && !desktopPresentation && <span className="hidden text-[12px] text-mist-400 xl:inline">本对话 {detail?.usage.prompt_tokens ?? 0} 输入 / {detail?.usage.completion_tokens ?? 0} 输出 token</span>}
+            }} className="min-w-0 max-w-[320px] truncate border-0 bg-transparent text-sm font-semibold text-mist-800 outline-none" />
+        : <span className="text-sm font-semibold text-mist-800">AI 对话</span>}
+      {conversation && !desktopPresentation && <span className="hidden text-xs text-mist-400 xl:inline">本对话 {detail?.usage.prompt_tokens ?? 0} 输入 / {detail?.usage.completion_tokens ?? 0} 输出 token</span>}
     </>
   )
   const renderTitle = () => desktopPresentation
-    ? <span className="text-[13px] font-semibold text-mist-800">AI 对话</span>
+    ? <span className="text-sm font-semibold text-mist-800">AI 对话</span>
     : renderConversationTitle()
   const handleRunErrorAction = (action: string) => {
     if (action === 'retry') { regenerate(); return }
@@ -1064,7 +1079,7 @@ ${draft.text}` : draft.text))
         <IconButton label="对话设置" onClick={() => setSettingsOpen(true)}><Settings2 className="size-4" /></IconButton>
       </>, toolbarSlot)}
       <div className={`relative flex h-full min-h-0 overflow-hidden bg-[var(--ops-canvas)] ${desktopPresentation ? 'desktop-agent-workspace' : ''} ${workbenchUI ? 'desktop-agent-workbench desktop-agent-p01-shell' : ''}`} data-list-collapsed={workbenchListCollapsed} data-panel-open={workbenchPanelOpen} data-agent-block={workbenchUI ? 'shell' : undefined}>
-      {desktopPresentation && <aside className="desktop-agent-list desktop-agent-p01-list" aria-label="AI 对话列表" data-testid="desktop-agent-list" data-agent-block="conversation-list">
+      {desktopPresentation && <aside id="agent-conversation-list" className="desktop-agent-list desktop-agent-p01-list" aria-label="AI 对话列表" data-testid="desktop-agent-list" data-agent-block="conversation-list">
         <AgentConversationList currentID={conversationId} search={search} setSearch={setSearch} onSelect={openConversation} onNew={newConversation} sidebarTitle="AI 对话" desktopPresentation organizeEnabled={organizeEnabled} goalsEnabled={goalsEnabled} />
       </aside>}
       <section className={`flex min-w-0 flex-1 flex-col ${workbenchUI ? 'desktop-agent-workbench-main' : ''}`} data-agent-block={workbenchUI ? 'conversation' : undefined}>
@@ -1075,14 +1090,16 @@ ${draft.text}` : draft.text))
             shareAction={bootstrapData.features.conversation_share === true && conversation ? (
               <ConversationShareExport conversationId={conversation.id} conversationTitle={conversation.title} canManage={!bootstrapData.read_only} />
             ) : undefined}
-            deviceAction={deviceDockEnabled ? (
+            deviceAction={deviceDockEnabled && !workbenchUI ? (
               <IconButton label="手机设备" className="relative" data-testid="agent-device-toggle" aria-pressed={deviceDockOpen} onClick={() => setDeviceDockOpen((value) => !value)}>
                 <Smartphone className="size-4" />
                 {onlineDeviceCount > 0 && <span className="device-dock-toggle-dot" aria-hidden="true" />}
               </IconButton>
             ) : undefined}
-            leading={<IconButton label={workbenchListCollapsed ? '打开对话列表' : '收起会话列表'} className="desktop-agent-workbench-list-button md:hidden" onClick={() => {
-              if (workbenchListCollapsed) setWorkbenchListCollapsed(false); else { setWorkbenchPanelOpen(false); setMobileListOpen(true) }
+            leading={<IconButton label={workbenchListCollapsed ? '打开对话列表' : '收起会话列表'} aria-expanded={!workbenchListCollapsed} aria-controls="agent-conversation-list" className="desktop-agent-workbench-list-button" onClick={() => {
+              const containerWidth = document.querySelector('.desktop-agent-workbench')?.clientWidth ?? window.innerWidth
+              if (containerWidth < 1000) { setWorkbenchPanelOpen(false); setMobileListOpen(true); return }
+              setMobileListOpen(false); setWorkbenchListCollapsed((value) => !value)
             }}><Menu className="size-4" /></IconButton>}
             sideChat={conversation?.kind === 'side'} onOpenMainConversation={conversation?.kind === 'side' && conversation.parent_id ? () => openConversation(conversation.parent_id!) : undefined} />
           : <header className={`flex min-h-14 shrink-0 items-center gap-2 border-b border-mist-200 bg-white px-3 sm:px-5 ${desktopPresentation ? 'desktop-agent-chat-header' : 'lg:hidden'}`}>
@@ -1146,6 +1163,20 @@ ${draft.text}` : draft.text))
         inputQueuePaused={inputQueuePaused} onUpdateInput={updateQueuedInput} onCancelInput={cancelQueuedInput} onRestoreInput={restoreNeedsReviewInput} onResumeInputs={resumeInputQueue}
         onQuoteArtifact={quoteArtifact} memoryFeaturesEnabled={bootstrapData.features.personal_memories === true} messages={detail?.messages ?? []} browserGrant={browserGrant} browserPaused={browserPaused}
         onBrowserTakeOver={() => void takeOverBrowser()} onBrowserHandBack={() => void handBackBrowser()} onStopRun={() => void stop()}
+        deviceEnabled={deviceDockEnabled} deviceOnlineCount={onlineDeviceCount}
+        devicePanel={deviceDockEnabled ? (
+          <DeviceDock
+            embedded
+            conversationId={conversationId}
+            open={workbenchPanelOpen && workbenchPanelTab === 'device'}
+            preselectShortId={deviceParam}
+            pendingCardCount={devicePendingCards}
+            deviceActions={deviceActions}
+            onLocateAction={locateDeviceAction}
+            onClose={() => setWorkbenchPanelTab('task')}
+            onPickDevice={(shortId) => { setPickerPreselect(shortId); setDeviceDockOpen(true); setWorkbenchPanelTab('device'); setDevicePickerOpen(true) }}
+          />
+        ) : undefined}
         onEmptyGoal={() => { setWorkbenchPanelTab('task'); openGoalPanel() }} onEmptyContext={() => setContextPickerOpen(true)}
         onOpenEvidence={(ref) => {
           if (ref.kind === 'artifact_version') { setArtifactsOpen(true); return }
@@ -1161,12 +1192,15 @@ ${draft.text}` : draft.text))
         }}
       />}
 
-      {deviceDockEnabled && (
+      {/* 非工作台形态的兼容回退；工作台形态下设备坞已作为页签嵌入任务面板（见上方 devicePanel）。 */}
+      {deviceDockEnabled && !workbenchUI && (
         <DeviceDock
           conversationId={conversationId}
           open={deviceDockOpen}
           preselectShortId={deviceParam}
           pendingCardCount={devicePendingCards}
+          deviceActions={deviceActions}
+          onLocateAction={locateDeviceAction}
           onClose={() => setDeviceDockOpen(false)}
           onPickDevice={(shortId) => { setPickerPreselect(shortId); setDeviceDockOpen(true); setDevicePickerOpen(true) }}
         />
@@ -1179,7 +1213,11 @@ ${draft.text}` : draft.text))
           requestId={pendingRequest?.request_id}
           preselectShortId={pickerPreselect ?? deviceParam}
           onClose={() => setDevicePickerOpen(false)}
-          onGranted={() => { setDevicePickerOpen(false); setDeviceDockOpen(true) }}
+          onGranted={() => {
+            setDevicePickerOpen(false)
+            setDeviceDockOpen(true)
+            if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
+          }}
         />
       )}
 
@@ -1234,7 +1272,7 @@ ${draft.text}` : draft.text))
         onAdd={(item) => setSkillRequests((old) => old.some((skill) => skill.skill_id === item.skill_id && skill.work_id === item.work_id) || old.length >= 3 ? old : [...old, item])} />
       <AgentCompactDialog open={compactDialogOpen} onClose={() => setCompactDialogOpen(false)} busy={busy} onCompact={compactRun} />
       <Dialog open={privacyOpen} onClose={() => { setPrivacyOpen(false); savePrefs.mutate({ agent_privacy_notice_seen: true }) }} title="智能体隐私说明" desc="对话仅你本人可见。工作区所有者和系统管理员也无法查看你的对话；卡片执行会照常写入操作日志，并标记为来自智能体。" footer={<Button variant="primary" onClick={() => { setPrivacyOpen(false); savePrefs.mutate({ agent_privacy_notice_seen: true }) }}>我知道了</Button>}>
-        <p className="text-[13px] leading-relaxed text-mist-600">不要在对话或附件中发送 API 密钥、平台密钥、密码或邀请码。智能体读取的信息会按系统规则传给当前选择的模型供应商。</p>
+        <p className="text-sm leading-relaxed text-mist-600">不要在对话或附件中发送 API 密钥、平台密钥、密码或邀请码。智能体读取的信息会按系统规则传给当前选择的模型供应商。</p>
       </Dialog>
       {todayOpsEnabled && todayOpsOpen && <TodayOpsPanel accountID={selectedAccount} onClose={() => setTodayOpsOpen(false)} />}
       </div>

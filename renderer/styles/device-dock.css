@@ -15,7 +15,7 @@
   min-height: 0;
   padding: 12px;
   border: 1px solid var(--ops-border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--ops-surface);
   box-shadow: var(--shadow-card);
   color: var(--ops-text);
@@ -53,7 +53,7 @@
   height: 32px;
   padding: 0 8px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-canvas);
   color: var(--ops-text);
   font-size: 12px;
@@ -71,7 +71,7 @@
   width: 32px;
   height: 32px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   color: var(--ops-muted);
   cursor: pointer;
@@ -89,7 +89,7 @@
   width: 32px;
   height: 32px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   color: var(--ops-muted);
   cursor: pointer;
@@ -221,7 +221,7 @@
   height: 34px;
   padding: 0 13px;
   border: 1px solid var(--ops-primary);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-primary);
   color: var(--ops-primary-fg);
   font-size: 13px;
@@ -253,7 +253,7 @@
   min-height: 34px;
   height: 34px;
   padding: 0 13px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -334,7 +334,7 @@
     bottom: 0;
     z-index: 40;
     width: 360px;
-    border-radius: 18px 0 0 18px;
+    border-radius: 16px 0 0 16px;
   }
 }
 
@@ -350,4 +350,490 @@
   .device-dock-pick {
     transition: none;
   }
+}
+
+/* 嵌入任务面板「设备」页签：覆盖上方 ≤1319px 浮动定位与遮罩规则（双类选择器提权），铺满页签区。 */
+.device-dock.device-dock--embedded {
+  position: relative;
+  inset: auto;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ops-surface);
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 重排版结构：投屏舞台（独立于 AI 授权） + 设备/授权卡片区                          */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-header { flex-shrink: 0; }
+.device-dock-header-title { flex: 1; min-width: 0; }
+
+.device-dock-body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.device-dock-stage {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.device-dock-stage.device-dock-stage .device-dock-caption,
+.device-dock-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--ops-subtle);
+  color: var(--ops-text);
+  white-space: nowrap;
+}
+
+.device-dock-mode-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ops-success);
+}
+
+.device-dock-mode-pill--ai { color: var(--ops-accent); }
+
+.device-dock-mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.device-dock-stage-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ops-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-dock-stage-lease {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-dock-mirror-stage {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-subtle);
+}
+
+.device-dock-mirror-stage .device-dock-screen {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+}
+
+.device-dock .device-dock-mirror-stage .device-screen-shell {
+  width: auto;
+  height: clamp(200px, 26vh, 290px);
+  max-width: 100%;
+  max-height: none;
+  margin: 0 auto;
+  aspect-ratio: 9 / 18.5;
+  border-radius: 12px;
+}
+
+.device-dock-screen:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0B0F17;
+}
+
+.device-dock-screen:fullscreen .device-screen-shell {
+  height: 100vh;
+  max-height: 100vh;
+}
+
+/* 控制条适配窄面板：按钮保持 32px 不压缩，分组自动换行、去阴影。 */
+.device-dock .device-control-bar-wrap { width: 100%; gap: 5px; }
+.device-dock .device-control-status {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  font-size: 12px;
+  text-align: center;
+}
+.device-dock .device-control-status span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.device-dock .device-control-status span:first-child { flex: 0 0 auto; }
+.device-dock .device-control-status span:last-child { flex: 0 1 auto; font-size: 12px; color: var(--ops-muted); }
+.device-dock .device-control-bar {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 12px;
+  box-shadow: none;
+  row-gap: 4px;
+}
+.device-dock .device-control-group { gap: 3px; }
+.device-dock .device-control-divider { margin: 0 1px; height: 18px; }
+.device-dock .device-control-btn { flex: 0 0 30px; width: 30px; height: 30px; }
+
+/* 设备与 AI 授权卡片：双列紧凑设备项 + 原引导/主按钮/接管停止全保留。 */
+.device-dock-ai-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-surface);
+}
+
+.device-dock-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.device-dock-section-title { font-size: 12px; font-weight: 600; color: var(--ops-text); }
+.device-dock-section-count { font-size: 12px; color: var(--ops-muted); }
+
+.device-dock .device-dock-device-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.device-dock .device-dock-device-row {
+  padding: 7px 9px;
+  border-left-width: 1px;
+  border-radius: 8px;
+}
+
+.device-dock .device-dock-device-row[aria-pressed='true'] {
+  border-color: var(--ops-accent);
+  background: var(--ops-accent-soft);
+}
+
+.device-dock .device-dock-device-name { font-size: 12px; }
+.device-dock .device-dock-device-meta {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-dock-ai-card .device-dock-empty { gap: 8px; padding: 2px 0 0; }
+.device-dock-ai-card .device-dock-empty-text { font-size: 12px; }
+.device-dock-ai-card .device-dock-pick { width: 100%; }
+.device-dock-ai-note { font-size: 12px; line-height: 1.5; color: var(--ops-muted); }
+.device-dock-reassign { width: 100%; }
+
+/* -------------------------------------------------------------------------- */
+/* 面板内放大（仅在设备页签投屏框内放大画面，不做全屏覆盖层）                   */
+/* -------------------------------------------------------------------------- */
+
+.device-dock-stage-expand-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: var(--ops-surface);
+  color: var(--ops-muted);
+  cursor: pointer;
+}
+
+.device-dock-stage-expand-btn:hover {
+  color: var(--ops-accent);
+  border-color: var(--ops-accent);
+}
+
+/* 面板内放大：只放大设备页签投屏框（红框区域）内的手机画面，不做全窗口覆盖层。 */
+.device-dock-stage--expanded .device-dock-mirror-stage {
+  padding: 6px;
+}
+
+.device-dock .device-dock-stage.device-dock-stage--expanded .device-dock-mirror-stage .device-screen-shell {
+  width: auto;
+  height: clamp(340px, 50vh, 520px);
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 9 / 18.5;
+}
+
+.device-dock-stage--expanded .device-dock-stage-expand-btn {
+  border-color: var(--ops-accent);
+  background: var(--ops-accent-soft);
+  color: var(--ops-accent);
+}
+
+/* -------------------------------------------------------------------------- */
+/* AI 授权专注视图：隐藏设备卡片，在同一个投屏框内自动放大 + AI 操作记录        */
+/* -------------------------------------------------------------------------- */
+
+.device-dock--ai-focus .device-dock-mirror-stage {
+  padding: 6px;
+}
+
+.device-dock--ai-focus .device-dock-mirror-stage .device-screen-shell {
+  height: clamp(300px, 42vh, 440px);
+}
+
+/* 授权后再次点放大按钮：仍在投屏框内进一步放大。 */
+.device-dock--ai-focus .device-dock-stage.device-dock-stage--expanded .device-dock-mirror-stage .device-screen-shell {
+  height: clamp(360px, 50vh, 520px);
+}
+
+/* AI 专注视图底部安全按钮（人工接管/停止）常驻可见，仅操作记录列表内部滚动。 */
+.device-dock--ai-focus.device-dock--embedded {
+  overflow: hidden;
+}
+
+.device-dock--ai-focus .device-dock-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.device-dock--ai-focus .device-dock-ai-ops {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 6px;
+}
+
+.device-dock--ai-focus .device-dock-ai-ops-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.device-dock-ai-ops-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.device-dock-ai-ops-head-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.device-dock-ai-safe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: var(--ops-surface);
+  color: var(--ops-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.device-dock-ai-safe-btn:hover {
+  background: var(--ops-subtle);
+  border-color: var(--ops-accent);
+}
+
+.device-dock-ai-safe-btn--danger {
+  border-color: var(--ops-danger);
+  color: var(--ops-danger);
+}
+
+/* AI 专注时收起手动按键行以减少干扰，但保留相位状态行（device-control-state）；
+ * 仅人工接管（human_owned）后恢复完整手动控制条。 */
+.device-dock--ai-focus .device-dock-stage:not(.device-dock-stage--human-controls) .device-control-bar {
+  display: none;
+}
+
+.device-dock-ai-ops {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--ops-border);
+  border-radius: 12px;
+  background: var(--ops-surface);
+}
+
+.device-dock-ai-ops-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.device-dock-ai-ops-count {
+  font-size: 12px;
+  color: var(--ops-muted);
+}
+
+.device-dock-ai-ops-count--pending {
+  color: var(--ops-confirm, var(--ops-accent));
+  font-weight: 600;
+}
+
+.device-dock-ai-pending-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--ops-confirm, var(--ops-accent));
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--ops-text);
+}
+
+.device-dock-ai-locate-btn {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid var(--ops-accent);
+  border-radius: 8px;
+  background: var(--ops-surface);
+  color: var(--ops-accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.device-dock-ai-ops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: clamp(140px, 25vh, 280px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.device-dock-ai-op-item { flex: 0 0 auto; }
+
+.device-dock-ai-op-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--ops-border);
+  border-radius: 8px;
+  background: var(--ops-canvas);
+  color: var(--ops-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-dock-ai-op-row:hover {
+  border-color: var(--ops-accent);
+  background: var(--ops-subtle);
+}
+
+.device-dock-ai-op-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.device-dock-ai-op-badge {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.device-dock-ai-op-badge--pending { color: var(--ops-confirm, var(--ops-accent)); }
+.device-dock-ai-op-badge--running { color: var(--ops-accent); }
+.device-dock-ai-op-badge--success { color: var(--ops-success); }
+.device-dock-ai-op-badge--danger { color: var(--ops-danger); }
+.device-dock-ai-op-badge--muted { color: var(--ops-muted); }
+
+.device-dock-ai-op-time {
+  font-size: 12px;
+  color: var(--ops-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.device-dock-ai-op-summary {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ops-text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.device-dock-ai-op-meta {
+  font-size: 12px;
+  color: var(--ops-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-dock-ai-op-meta--error { color: var(--ops-danger); }
+
+.device-dock-ai-ops-empty {
+  margin: 0;
+  padding: 12px 8px;
+  border: 1px dashed var(--ops-border);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ops-muted);
+  text-align: center;
+}
+
+.device-dock-ai-ops .device-dock-reassign {
+  height: 30px;
+  min-height: 30px;
+  font-size: 12px;
 }

@@ -54,7 +54,7 @@ const metricUnitLabel = (readUnit?: string, shareUnit?: string, key?: MetricKey)
 
 function WindowDetail({ window }: { window: CXReviewWindow }) {
   const metrics: [MetricKey, string][] = [['favorite_rate', '收藏率'], ['follow_rate', '涨粉率'], ['interaction_rate', '严格互动率']]
-  return <div className="rounded-[13px] border border-[var(--ops-border)] bg-white p-[13px_14px] shadow-card">
+  return <div className="rounded-xl border border-[var(--ops-border)] bg-white p-[12px_16px] shadow-card">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="font-semibold text-mist-800">{windowNames[window.window] ?? window.window}</div>
       <Badge>{window.window}</Badge>
@@ -64,20 +64,20 @@ function WindowDetail({ window }: { window: CXReviewWindow }) {
       快照 {window.metric_ref.metric_id} · 修订 {window.metric_ref.revision} · {window.metric_ref.source} · {fmtTime(window.metric_ref.captured_at)} · {window.metric_ref.quality}
       <div>阅读单位：{unitNames[window.metric_ref.read_unit] ?? window.metric_ref.read_unit}；分享单位：{unitNames[window.metric_ref.share_unit] ?? window.metric_ref.share_unit}</div>
     </div> : <div className="mt-2 text-sm text-mist-500">本窗口没有可用的正式指标快照。</div>}
-    <div className="mt-[9px] grid gap-[7px] sm:grid-cols-3">
+    <div className="mt-2 grid gap-2 sm:grid-cols-3">
       {metrics.map(([key, label]) => {
         const ratio = window.ratios[key]
         const baseline = window.baseline[key]
-        return <div key={key} className="rounded-[9px] bg-[var(--ops-subtle)] p-[8px_9px]">
+        return <div key={key} className="rounded-lg bg-[var(--ops-subtle)] p-[8px_8px]">
           <div className="text-xs text-mist-500">{label}</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-mist-900">{pct(ratio.value)}</div>
-          {ratio.value == null && ratio.missing_reasons.length > 0 && <div className="mt-1 text-[11px] text-mist-500">{ratio.missing_reasons.map((reason) => missingNames[reason] ?? reason).join('、')}</div>}
-          <div className="mt-1 text-[11px] text-mist-500">同口径基准 {baseline.median == null ? '不足 5 个有效样本' : pct(baseline.median)} · {baseline.sample_size} 个有效 / 排除 {baseline.excluded_count}</div>
-          {baseline.read_unit && <div className="text-[11px] text-mist-400">单位：{metricUnitLabel(baseline.read_unit, baseline.share_unit, key)}</div>}
+          {ratio.value == null && ratio.missing_reasons.length > 0 && <div className="mt-1 text-xs text-mist-500">{ratio.missing_reasons.map((reason) => missingNames[reason] ?? reason).join('、')}</div>}
+          <div className="mt-1 text-xs text-mist-500">同口径基准 {baseline.median == null ? '不足 5 个有效样本' : pct(baseline.median)} · {baseline.sample_size} 个有效 / 排除 {baseline.excluded_count}</div>
+          {baseline.read_unit && <div className="text-xs text-mist-400">单位：{metricUnitLabel(baseline.read_unit, baseline.share_unit, key)}</div>}
         </div>
       })}
     </div>
-    <div className="mt-2 text-[11px] text-mist-400">保留快照 {window.coverage.retained_snapshots} 条，正式质量快照 {window.coverage.formal_snapshots} 条；只使用当前保留记录。</div>
+    <div className="mt-2 text-xs text-mist-400">保留快照 {window.coverage.retained_snapshots} 条，正式质量快照 {window.coverage.formal_snapshots} 条；只使用当前保留记录。</div>
     {window.missing_reasons.length > 0 && <div className="mt-1 text-xs text-amber-700">缺失：{window.missing_reasons.map((reason) => missingNames[reason] ?? reason).join('、')}</div>}
   </div>
 }
@@ -106,7 +106,7 @@ function ExperimentCard({ item, refresh }: { item: Experiment; refresh: () => vo
     } catch (error) { toast.error(errorMessage(error)) } finally { setBusy(false) }
   }
   const resultMessage = snapshot?.interpretation === 'observational' ? '这是观察性比较，不能证明因果关系。' : ''
-  return <article className="rounded-[12px] border border-[var(--ops-border)] bg-white p-[11px_12px]" data-testid={`cx-review-experiment-${item.id}`}>
+  return <article className="rounded-xl border border-[var(--ops-border)] bg-white p-[12px_12px]" data-testid={`cx-review-experiment-${item.id}`}>
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div><div className="font-semibold text-mist-900">{item.hypothesis}</div>
         <div className="mt-1 text-xs text-mist-500">变量：{variableNames[item.variable] ?? item.variable} · {metricNames[item.metric_key]} · {windowNames[item.window] ?? item.window}</div>
@@ -227,9 +227,9 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
   useEffect(() => { if (shareUnits.length && !shareUnits.includes(shareUnit)) setShareUnit(shareUnits[0]) }, [shareUnits.join('|'), shareUnit])
 
   return <section className="my-6 space-y-4" data-testid="cx-review-multitime">
-    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
-      <CardHeader title="多时点复盘" desc="按作品发布时间计算四个小时窗口；每个窗口只选一条正式快照，展示同账号、同形态、同单位的历史中位数。" className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
-      <div className="space-y-4 p-[16px_18px]">
+    <Card className="[&.rounded-xl]:rounded-2xl [&.border]:border-0">
+      <CardHeader title="多时点复盘" desc="按作品发布时间计算四个小时窗口；每个窗口只选一条正式快照，展示同账号、同形态、同单位的历史中位数。" className="[&_h3]:text-base [&_p]:text-xs [&_p]:leading-[1.65] [&.px-5]:px-5 [&.py-4]:py-4" />
+      <div className="space-y-4 p-[16px_20px]">
         <div className="flex flex-wrap items-end gap-3">
           <Field label="查看作品" className="min-w-64 flex-1">
             <Select value={workId} onChange={(event) => setWorkId(event.target.value)}>
@@ -237,18 +237,18 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
               {publishedWorks.map((work) => <option key={work.id} value={work.id}>{work.title || '未命名'} · {work.published_at ? fmtTime(work.published_at) : ''}</option>)}
             </Select>
           </Field>
-          {windows.data && <div className="text-xs text-mist-500">发布版本 {windows.data.publication_basis.publish_revision} · 采样 {windows.data.sampling.mode} · 当前保留 {windows.data.sampling.retained_snapshot_count} 条</div>}
+          {windows.data && <div className="text-xs text-mist-500">当前保留 {windows.data.sampling.retained_snapshot_count} 条正式快照，按发布时间窗口比较。</div>}
           <Button size="sm" variant="ghost" icon={<RefreshCw className="size-3.5" />} loading={windows.isFetching} disabled={!workId} onClick={() => void windows.refetch()}>刷新窗口</Button>
         </div>
         {windows.isError && <p className="text-sm text-danger">读取窗口失败：{errorMessage(windows.error)}</p>}
         {!publishedWorks.length && <p className="text-sm text-mist-500">当前账号还没有带发布时间的已发布作品。</p>}
-        {windows.data && <div className="grid grid-cols-1 gap-[11px] min-[1101px]:grid-cols-2">{windows.data.windows.map((window) => <WindowDetail key={window.window} window={window} />)}</div>}
+        {windows.data && <div className="grid grid-cols-1 gap-3 min-[1101px]:grid-cols-2">{windows.data.windows.map((window) => <WindowDetail key={window.window} window={window} />)}</div>}
       </div>
     </Card>
 
-    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
-      <CardHeader title="同口径作品比较" desc="先选指标和窗口；单位不同的样本分组展示，避免把人数与次数混在一起。" className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
-      <div className="space-y-3 p-[16px_18px]">
+    <Card className="[&.rounded-xl]:rounded-2xl [&.border]:border-0">
+      <CardHeader title="同口径作品比较" desc="先选指标和窗口；单位不同的样本分组展示，避免把人数与次数混在一起。" className="[&_h3]:text-base [&_p]:text-xs [&_p]:leading-[1.65] [&.px-5]:px-5 [&.py-4]:py-4" />
+      <div className="space-y-3 p-[16px_20px]">
         <div className="grid gap-3 sm:grid-cols-3">
           <Field label="时间窗口"><Select value={windowKey} onChange={(event) => setWindowKey(event.target.value)}>{['T1', 'T3', 'T7', 'T30'].map((key) => <option key={key} value={key}>{windowNames[key]}</option>)}</Select></Field>
           <Field label="比较指标"><Select value={metricKey} onChange={(event) => setMetricKey(event.target.value as MetricKey)}>{Object.entries(metricNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</Select></Field>
@@ -258,7 +258,7 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
         {compare.isError && <p className="text-sm text-danger">读取比较失败：{errorMessage(compare.error)}</p>}
         {readUnits.length > 1 && <p className="text-xs text-mist-500">当前仅显示阅读单位为“{unitNames[readUnit] ?? readUnit}”{metricKey === 'interaction_rate' ? `、分享单位为“${unitNames[shareUnit] ?? shareUnit}”` : ''}的作品；其他单位留在各自组内，不参与本表比较。</p>}
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[700px] text-left text-[11px] [&_th]:px-[9px] [&_th]:py-2 [&_td]:px-[9px] [&_td]:py-2">
+          <table className="w-full min-w-[700px] text-left text-xs [&_th]:px-2 [&_th]:py-2 [&_td]:px-2 [&_td]:py-2">
             <thead><tr className="border-b border-mist-200 text-xs text-mist-500"><th className="py-2">作品</th><th>发布</th><th>指标</th><th>单位</th><th>快照来源 / 时间</th><th>缺失原因</th></tr></thead>
             <tbody>{comparisonRows.map((item) => {
               const rate = rateFor(item, metricKey)
@@ -274,13 +274,13 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
           {!!selectedRows.length && !comparisonRows.length && <p className="py-4 text-sm text-mist-500">所选单位组没有可比较的作品。</p>}
         </div>
         {compare.hasNextPage && <Button size="sm" variant="outline" loading={compare.isFetchingNextPage} onClick={() => void compare.fetchNextPage()}>加载更多作品</Button>}
-        <p className="text-[11px] text-mist-400">服务端最多返回最近 20 篇；不包含未来作品或删除稿。所有比例以未舍入值计算，界面保留两位小数。</p>
+        <p className="text-xs text-mist-400">仅展示最近 20 篇已发布作品，不含未来作品或删除稿；比例按未舍入数值计算，界面保留两位小数。</p>
       </div>
     </Card>
 
-    <Card className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
-      <CardHeader title="单变量观察实验" desc="每个账号同时只能有一个进行中实验。实验只做观察比较，结论由你逐项确认。" action={<Button size="sm" variant="primary" icon={<FlaskConical className="size-3.5" />} onClick={() => setCreateOpen((open) => !open)}>{createOpen ? '收起表单' : '新建实验'}</Button>} className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]" />
-      {createOpen && <form className="grid gap-3 border-b border-mist-100 p-[16px_18px] md:grid-cols-2" onSubmit={(event) => void createExperiment(event)} data-testid="cx-review-experiment-form">
+    <Card className="[&.rounded-xl]:rounded-2xl [&.border]:border-0">
+      <CardHeader title="单变量观察实验" desc="每个账号同时只能有一个进行中实验。实验只做观察比较，结论由你逐项确认。" action={<Button size="sm" variant="primary" icon={<FlaskConical className="size-3.5" />} onClick={() => setCreateOpen((open) => !open)}>{createOpen ? '收起表单' : '新建实验'}</Button>} className="[&_h3]:text-base [&_p]:text-xs [&_p]:leading-[1.65] [&.px-5]:px-5 [&.py-4]:py-4" />
+      {createOpen && <form className="grid gap-3 border-b border-mist-100 p-[16px_20px] md:grid-cols-2" onSubmit={(event) => void createExperiment(event)} data-testid="cx-review-experiment-form">
         <Field label="实验假设" className="md:col-span-2"><Textarea required minLength={1} maxLength={1000} rows={2} value={draft.hypothesis} onChange={(event) => setDraft({ ...draft, hypothesis: event.target.value })} placeholder="例如：在相近内容下，具体标题与收藏率可能同时变化" /></Field>
         <Field label="单一变量"><Select value={draft.variable} onChange={(event) => setDraft({ ...draft, variable: event.target.value })}>{Object.entries(variableNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</Select></Field>
         <Field label="指标口径"><Select value={draft.metric_key} onChange={(event) => setDraft({ ...draft, metric_key: event.target.value as MetricKey })}>{Object.entries(metricNames).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</Select></Field>
@@ -298,7 +298,7 @@ export function ReviewCX21({ accountId, platform, contentFormat, works, proposal
         <Field label="结果结束"><Input type="date" required value={draft.result_to} onChange={(event) => setDraft({ ...draft, result_to: event.target.value })} /></Field>
         <div className="flex flex-wrap items-center justify-between gap-2 md:col-span-2"><p className="text-xs text-mist-500">创建后会冻结时区、形态、单位、日期范围与纳入规则；形态变量必须显式选择两个不同形态。</p><Button type="submit" variant="human" loading={saving}>创建这一项实验</Button></div>
       </form>}
-      <div className="space-y-3 p-[16px_18px]">
+      <div className="space-y-3 p-[16px_20px]">
         {experiments.isError && <p className="text-sm text-danger">读取实验失败：{errorMessage(experiments.error)}</p>}
         {experimentItems.map((item) => <ExperimentCard key={item.id} item={item} refresh={refreshExperiments} />)}
         {experiments.hasNextPage && <Button size="sm" variant="outline" loading={experiments.isFetchingNextPage} onClick={() => void experiments.fetchNextPage()}>加载更多实验</Button>}

@@ -179,18 +179,18 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
   }
 
   return <div className="mt-3 rounded-xl border border-mist-200 bg-mist-50/50 p-3" data-testid={`plugin-oauth-${conn.id}`} data-oauth-state={status?.state ?? (loadError ? 'error' : 'loading')}>
-    <div className="flex flex-wrap items-center gap-2 text-[12px]">
+    <div className="flex flex-wrap items-center gap-2 text-xs">
       <KeyRound className="size-3.5 text-mist-500" />
       <span className="font-semibold text-mist-700">OAuth 授权</span>
       {status
-        ? <span className={status.state === 'authorized' ? 'rounded-full border border-[var(--ops-success-line)] bg-[var(--ops-success-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-success)]' : status.state === 'needs_reauth' ? 'rounded-full border border-gamboge-200 bg-gamboge-50 px-2 py-0.5 text-[11px] text-gamboge-700' : status.state === 'authorizing' ? 'rounded-full border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-2 py-0.5 text-[11px] text-[var(--ops-accent)]' : 'rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500'}>
+        ? <span className={status.state === 'authorized' ? 'rounded-full border border-[var(--ops-success-line)] bg-[var(--ops-success-soft)] px-2 py-0.5 text-xs text-[var(--ops-success)]' : status.state === 'needs_reauth' ? 'rounded-full border border-gamboge-200 bg-gamboge-50 px-2 py-0.5 text-xs text-gamboge-700' : status.state === 'authorizing' ? 'rounded-full border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-2 py-0.5 text-xs text-[var(--ops-accent)]' : 'rounded-full border border-mist-200 bg-white px-2 py-0.5 text-xs text-mist-500'}>
           {oauthStateLabels[status.state] ?? status.state}
         </span>
-        : loadError ? <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-[11px] text-orange-700">无法读取</span>
-        : <span className="rounded-full border border-mist-200 bg-white px-2 py-0.5 text-[11px] text-mist-500">读取中…</span>}
+        : loadError ? <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-xs text-orange-700">无法读取</span>
+        : <span className="rounded-full border border-mist-200 bg-white px-2 py-0.5 text-xs text-mist-500">读取中…</span>}
       {busy && <Loader2 className="size-3.5 animate-spin text-mist-400" />}
       {status?.state === 'authorized' && status.expires_at &&
-        <span className="text-[11px] text-mist-400">令牌到期 {new Date(status.expires_at).toLocaleString()}</span>}
+        <span className="text-xs text-mist-400">令牌到期 {new Date(status.expires_at).toLocaleString()}</span>}
       <span className="flex-1" />
       {status?.state === 'authorized' && <Button size="sm" variant="ghost" disabled={busy} onClick={() => void revoke()}>撤销授权</Button>}
       {(status?.state === 'unauthorized' || status?.state === 'needs_reauth') && !showForm &&
@@ -198,22 +198,22 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
           {status.state === 'needs_reauth' ? '重新授权' : '开始授权'}
         </Button>}
     </div>
-    {loadError && <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] leading-relaxed text-orange-700" role="alert" data-testid="plugin-oauth-error">
+    {loadError && <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs leading-relaxed text-orange-700" role="alert" data-testid="plugin-oauth-error">
       <span>{loadError}</span>
       <Button size="sm" variant="ghost" disabled={busy} onClick={() => void load()}>重试</Button>
     </p>}
     {status?.state === 'needs_reauth' && !showForm &&
-      <p className="mt-1.5 text-[11.5px] leading-relaxed text-gamboge-700">令牌缺失或已失效；重新授权后连接恢复，验证失败原因见上方错误行。</p>}
+      <p className="mt-1.5 text-xs leading-relaxed text-gamboge-700">令牌缺失或已失效；重新授权后连接恢复，验证失败原因见上方错误行。</p>}
     {showForm && <div className="mt-3 space-y-3" data-testid="plugin-oauth-form">
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="text-[11.5px] font-medium text-mist-600">client_id（必填；在 MCP 服务方后台创建，非秘密）</span>
-          <input className="mt-1 w-full rounded-md border border-mist-200 bg-white px-3 py-2 text-[12.5px] font-mono" value={clientId}
+          <span className="text-xs font-medium text-mist-600">client_id（必填；在 MCP 服务方后台创建，非秘密）</span>
+          <input className="mt-1 w-full rounded-md border border-mist-200 bg-white px-3 py-2 text-xs font-mono" value={clientId}
             onChange={(e) => setClientId(e.target.value)} placeholder="例如：ops-desktop" />
         </label>
         <label className="block">
-          <span className="text-[11.5px] font-medium text-mist-600">scopes（可选，空格分隔）</span>
-          <input className="mt-1 w-full rounded-md border border-mist-200 bg-white px-3 py-2 text-[12.5px] font-mono" value={scopes}
+          <span className="text-xs font-medium text-mist-600">scopes（可选，空格分隔）</span>
+          <input className="mt-1 w-full rounded-md border border-mist-200 bg-white px-3 py-2 text-xs font-mono" value={scopes}
             onChange={(e) => setScopes(e.target.value)} placeholder="例如：read:docs" />
         </label>
       </div>
@@ -221,11 +221,11 @@ function OAuthSection({ conn, onRevoked }: { conn: PluginConnection; onRevoked: 
         <Button size="sm" variant="primary" loading={busy} onClick={() => void start()}>在系统浏览器中授权</Button>
         <Button size="sm" variant="ghost" disabled={busy} onClick={() => setShowForm(false)}>取消</Button>
       </div>
-      <p className="text-[11.5px] leading-relaxed text-mist-500">
+      <p className="text-xs leading-relaxed text-mist-500">
         授权在系统浏览器完成，OPS 通过本机回环端口接收结果；令牌经系统加密保存在本机，不会上传。需要 client_secret 的服务器暂不支持（public client 路径）。
       </p>
     </div>}
-    {message && <p className="mt-2 text-[11.5px] leading-relaxed text-gamboge-700" role="alert">{message}</p>}
+    {message && <p className="mt-2 text-xs leading-relaxed text-gamboge-700" role="alert">{message}</p>}
   </div>
 }
 
@@ -240,32 +240,32 @@ function PluginDetails({ conn }: { conn: PluginConnection }) {
       ]
     : [['HTTPS 地址', conn.url || '—']]
   return <details className="group mt-3 rounded-lg border border-mist-100 bg-mist-50/40 px-3 py-2" data-testid={`conn-details-${conn.id}`}>
-    <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[12px] font-medium text-mist-600 [&::-webkit-details-marker]:hidden">
+    <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-mist-600 [&::-webkit-details-marker]:hidden">
       <ChevronRight className="size-3.5 shrink-0 transition-transform group-open:rotate-90" />
       配置与目录{tools.length ? ` · ${tools.length} 个工具` : ''}
     </summary>
     <div className="mt-3 space-y-3">
-      <div className="grid gap-x-4 gap-y-1.5 text-[11.5px] sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-1.5 text-xs sm:grid-cols-2">
         {fields.map(([label, value]) => <div key={label} className="min-w-0">
           <span className="text-mist-500">{label}</span>
-          <p className="mt-0.5 break-all font-mono text-[11.5px] text-mist-700">{value}</p>
+          <p className="mt-0.5 break-all font-mono text-xs text-mist-700">{value}</p>
         </div>)}
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-mist-500">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist-500">
         <span>传输方式 <b className="text-mist-700">{transportLabel(conn.transport)}</b></span>
         <span>配置 revision <b className="text-mist-700">{conn.revision}</b></span>
         <span>catalog_revision <b className="text-mist-700">{conn.catalog_revision || '—'}</b></span>
         <span>server <b className="text-mist-700">{conn.server_name || '—'} / {conn.server_version || '—'}</b></span>
       </div>
       <div className="border-t border-mist-100 pt-3">
-        <div className="mb-2 flex items-center gap-1.5 text-[11.5px] text-mist-500"><BookOpen className="size-3.5" />工具目录</div>
+        <div className="mb-2 flex items-center gap-1.5 text-xs text-mist-500"><BookOpen className="size-3.5" />工具目录</div>
         {tools.length
           ? <div className="max-w-full overflow-x-auto">
             <div className="flex w-max gap-1.5 pr-1">
-              {tools.map((name) => <span key={name} className="whitespace-nowrap rounded-md border border-mist-200 bg-white px-1.5 py-1 font-mono text-[11px] text-mist-700">{name}</span>)}
+              {tools.map((name) => <span key={name} className="whitespace-nowrap rounded-md border border-mist-200 bg-white px-1.5 py-1 font-mono text-xs text-mist-700">{name}</span>)}
             </div>
           </div>
-          : <p className="text-[11.5px] leading-relaxed text-mist-500">尚无工具目录。验证成功后服务端保存工具名、schema 与哈希，不保存秘密。</p>}
+          : <p className="text-xs leading-relaxed text-mist-500">尚无工具目录。验证成功后服务端保存工具名、schema 与哈希，不保存秘密。</p>}
       </div>
     </div>
   </details>
@@ -274,34 +274,34 @@ function PluginDetails({ conn }: { conn: PluginConnection }) {
 function PluginsSideRail({ bridgeReady }: { bridgeReady: boolean }) {
   return <aside className="min-w-0 space-y-3" aria-label="连接说明与安全边界">
     <section className="rounded-xl border border-mist-200 bg-white p-4 shadow-card">
-      <div className="flex items-center gap-2 text-[12.5px] font-semibold text-mist-700"><Link2 className="size-4 text-mist-500" />本机握手</div>
-      <div className="mt-3 rounded-lg border border-mist-100 bg-mist-50/60 px-3 py-2 text-[11.5px] text-mist-600">
+      <div className="flex items-center gap-2 text-xs font-semibold text-mist-700"><Link2 className="size-4 text-mist-500" />本机握手</div>
+      <div className="mt-3 rounded-lg border border-mist-100 bg-mist-50/60 px-3 py-2 text-xs text-mist-600">
         <div className="flex items-center gap-2"><span className={bridgeReady ? 'size-1.5 rounded-full bg-emerald-500' : 'size-1.5 rounded-full bg-danger'} /><span>OPS Desktop 客户端</span><span className="ml-auto font-medium">{bridgeReady ? '已连接' : '缺失'}</span></div>
         <p className="mt-2 leading-relaxed">验证连接只在本机执行：stdio 子进程与 HTTPS 握手都由 OPS Desktop 启动；服务端只接收目录与错误。</p>
       </div>
-      <ul className="mt-3 space-y-1.5 text-[11.5px] leading-relaxed text-mist-600">
+      <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-mist-600">
         <li className="flex gap-1.5"><Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" /><span><b>启动</b>：stdio spawn / HTTPS 握手</span></li>
         <li className="flex gap-1.5"><Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" /><span><b>initialize</b>：协议版本与 server_info</span></li>
         <li className="flex gap-1.5"><Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" /><span><b>tools/list</b>：工具名 / 哈希 / schema</span></li>
         <li className="flex gap-1.5"><Check className="mt-0.5 size-3.5 shrink-0 text-emerald-600" /><span><b>回写</b>：目录 + revision，验证后即停</span></li>
       </ul>
-      <div className="mt-3 border-t border-mist-100 pt-3 text-[11.5px]">
+      <div className="mt-3 border-t border-mist-100 pt-3 text-xs">
         <div className="flex justify-between gap-2 text-mist-500"><span>验证后保留常驻进程</span><b className="text-mist-700">否</b></div>
         <div className="mt-1 flex justify-between gap-2 text-mist-500"><span>失败时推进状态</span><b className="text-mist-700">否 · 只记 last_error</b></div>
       </div>
     </section>
     <section className="rounded-xl border border-mist-200 bg-white p-4 shadow-card">
-      <div className="flex items-center gap-2 text-[12.5px] font-semibold text-mist-700"><KeyRound className="size-4 text-mist-500" />OAuth 安全边界</div>
-      <p className="mt-3 text-[11.5px] leading-relaxed text-mist-600">授权在系统浏览器完成，OPS 通过本机回环端口接收结果；令牌经系统加密保存在本机，不会上传。需要 client_secret 的服务器暂不支持（public client 路径）。</p>
-      <div className="mt-3 space-y-1.5 border-t border-mist-100 pt-3 text-[11.5px]">
+      <div className="flex items-center gap-2 text-xs font-semibold text-mist-700"><KeyRound className="size-4 text-mist-500" />OAuth 安全边界</div>
+      <p className="mt-3 text-xs leading-relaxed text-mist-600">授权在系统浏览器完成，OPS 通过本机回环端口接收结果；令牌经系统加密保存在本机，不会上传。需要 client_secret 的服务器暂不支持（public client 路径）。</p>
+      <div className="mt-3 space-y-1.5 border-t border-mist-100 pt-3 text-xs">
         <div className="flex justify-between gap-2 text-mist-500"><span>client_secret UI 录入</span><b className="text-mist-700">不支持</b></div>
         <div className="flex justify-between gap-2 text-mist-500"><span>令牌明文进 IPC</span><b className="text-mist-700">否</b></div>
         <div className="flex justify-between gap-2 text-mist-500"><span>client_id / scopes</span><b className="text-mist-700">仅本机记忆</b></div>
       </div>
     </section>
     <section className="rounded-xl border border-mist-200 bg-white p-4 shadow-card">
-      <div className="flex items-center gap-2 text-[12.5px] font-semibold text-mist-700"><LockKeyhole className="size-4 text-mist-500" />调用与批量边界</div>
-      <ul className="mt-3 space-y-1.5 text-[11.5px] leading-relaxed text-mist-600">
+      <div className="flex items-center gap-2 text-xs font-semibold text-mist-700"><LockKeyhole className="size-4 text-mist-500" />调用与批量边界</div>
+      <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-mist-600">
         <li>只有 <b className="text-mist-700">enabled</b> 连接可被调用</li>
         <li>启用 / 停用 / 撤销逐连接执行</li>
         <li>没有批量启用 / 批量撤销</li>
@@ -435,9 +435,9 @@ export default function Plugins() {
   return <div className="mx-auto w-full max-w-[1200px] space-y-5 p-4 sm:p-6" data-testid="settings-plugins-page">
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <p className="text-[11px] font-medium text-mist-400">设置 / 插件与工具 / 隐藏深链</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-900">插件与工具</h1>
-        <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-mist-600">MCP 连接注册与调用。安装与启用分离；启用前需验证连接。</p>
+        <p className="text-xs font-medium text-mist-400">设置 / 插件与工具 / 隐藏深链</p>
+        <h1 className="mt-1 text-2xl font-bold text-ink-900">插件与工具</h1>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-mist-600">MCP 连接注册与调用。安装与启用分离；启用前需验证连接。</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <BackToSettings />
@@ -453,12 +453,12 @@ export default function Plugins() {
           <h2 className="text-sm font-semibold text-ink-700">添加 MCP 连接</h2>
           <label className="block">
             <span className="text-xs text-mist-600">连接名称</span>
-            <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-[13px]" value={draft.name}
+            <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm" value={draft.name}
               onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="例如：文档检索" />
           </label>
           <label className="block">
             <span className="text-xs text-mist-600">传输方式</span>
-            <select className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-[13px]"
+            <select className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm"
               value={draft.transport} onChange={(e) => setDraft({ ...draft, transport: e.target.value as 'stdio' | 'http' })}>
               <option value="stdio">本机 stdio</option>
               <option value="http">远程 HTTP (https)</option>
@@ -467,19 +467,19 @@ export default function Plugins() {
           {draft.transport === 'stdio' && <>
             <label className="block">
               <span className="text-xs text-mist-600">命令（不拼接 shell）</span>
-              <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-[13px] font-mono" value={draft.command}
+              <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm font-mono" value={draft.command}
                 onChange={(e) => setDraft({ ...draft, command: e.target.value })} placeholder="例如：node /path/to/server.js" />
             </label>
             <label className="block">
               <span className="text-xs text-mist-600">参数（每行一个）</span>
-              <textarea className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-[13px] font-mono" rows={3}
+              <textarea className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm font-mono" rows={3}
                 value={draft.argsText} onChange={(e) => setDraft({ ...draft, argsText: e.target.value })}
                 placeholder={'--port\n8080'} />
             </label>
           </>}
           {draft.transport === 'http' && <label className="block">
             <span className="text-xs text-mist-600">HTTPS 地址</span>
-            <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-[13px] font-mono" value={draft.url}
+            <input className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm font-mono" value={draft.url}
               onChange={(e) => setDraft({ ...draft, url: e.target.value })} placeholder="https://mcp.example.com/v1" />
           </label>}
           <Button size="sm" variant="primary" disabled={busy || !draft.name.trim()} onClick={() => void create()}>
@@ -490,14 +490,14 @@ export default function Plugins() {
         <section className="min-w-0 space-y-3" data-testid="plugin-connection-list">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-sm font-semibold text-ink-700">连接列表（{connections.length}）</h2>
-            <span className="text-[11.5px] text-mist-400">按最近更新 · 最多 100 个</span>
+            <span className="text-xs text-mist-400">按最近更新 · 最多 100 个</span>
           </div>
           {loading ? <div className="space-y-3" data-testid="plugin-list-loading" aria-label="正在读取连接">
             {[0, 1, 2].map((i) => <div key={i} className="h-[118px] animate-pulse rounded-xl border border-mist-200 bg-white shadow-card"><div className="m-4 h-3 w-40 rounded bg-mist-100" /><div className="mx-4 mt-3 h-3 w-64 rounded bg-mist-50" /><div className="mx-4 mt-3 h-3 w-32 rounded bg-mist-50" /></div>)}
           </div> : connections.length === 0 && !error ? <section className="rounded-xl border border-mist-200 bg-white px-6 py-12 text-center shadow-card">
             <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-mist-100 text-mist-500"><Link2 className="size-5" /></div>
-            <h3 className="mt-4 text-[14px] font-semibold text-ink-700">还没有已注册的 MCP 连接。</h3>
-            <p className="mx-auto mt-1 max-w-md text-[12px] leading-relaxed text-mist-500">添加一个本机 stdio 或远程 HTTPS MCP 连接；创建后先验证，再单独启用。</p>
+            <h3 className="mt-4 text-base font-semibold text-ink-700">还没有已注册的 MCP 连接。</h3>
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-mist-500">添加一个本机 stdio 或远程 HTTPS MCP 连接；创建后先验证，再单独启用。</p>
             <div className="mt-4"><Button size="sm" variant="primary" aria-label="添加第一个连接" onClick={() => setShowAdd(true)}>添加连接</Button></div>
           </section> : null}
           {!loading && connections.map((conn) => {
@@ -511,19 +511,19 @@ export default function Plugins() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="max-w-full truncate text-[14px] font-semibold text-ink-700" title={conn.name}>{conn.name}</span>
-                      <span className={transportHref ? 'rounded border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--ops-accent)]' : 'rounded border border-mist-200 bg-mist-100 px-1.5 py-0.5 font-mono text-[10.5px] text-mist-600'}>{conn.transport}</span>
-                      <span className={`rounded border px-1.5 py-0.5 text-[10.5px] font-medium ${tone.chip}`}>{stateLabels[conn.state] ?? conn.state}</span>
+                      <span className="max-w-full truncate text-base font-semibold text-ink-700" title={conn.name}>{conn.name}</span>
+                      <span className={transportHref ? 'rounded border border-[var(--ops-accent-line)] bg-[var(--ops-accent-soft)] px-1.5 py-0.5 font-mono text-xs text-[var(--ops-accent)]' : 'rounded border border-mist-200 bg-mist-100 px-1.5 py-0.5 font-mono text-xs text-mist-600'}>{conn.transport}</span>
+                      <span className={`rounded border px-1.5 py-0.5 text-xs font-medium ${tone.chip}`}>{stateLabels[conn.state] ?? conn.state}</span>
                     </div>
                     {conn.server_name
-                      ? <p className="mt-1 text-[11.5px] text-mist-500">服务器：{conn.server_name} v{conn.server_version} · 协议 {conn.protocol_version}</p>
-                      : <p className="mt-1 text-[11.5px] text-mist-400">尚未握手 · 没有服务器信息</p>}
+                      ? <p className="mt-1 text-xs text-mist-500">服务器：{conn.server_name} v{conn.server_version} · 协议 {conn.protocol_version}</p>
+                      : <p className="mt-1 text-xs text-mist-400">尚未握手 · 没有服务器信息</p>}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-mist-400">rev {conn.revision}</span>
+                <span className="shrink-0 font-mono text-xs text-mist-400">rev {conn.revision}</span>
               </div>
-              {conn.last_error && <p className="mt-2 break-words text-[11.5px] leading-relaxed text-danger" role="alert">{conn.last_error}</p>}
-              {conn.catalog_revision && <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-mist-500">
+              {conn.last_error && <p className="mt-2 break-words text-xs leading-relaxed text-danger" role="alert">{conn.last_error}</p>}
+              {conn.catalog_revision && <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-500">
                 <span className="inline-flex items-center gap-1 rounded border border-mist-200 bg-mist-50 px-1.5 py-0.5"><BookOpen className="size-3.5" />目录 {conn.catalog_revision}</span>
                 <span>{parseToolNames(conn.tools_catalog).length} 个工具</span>
                 <span className="text-mist-400">只上报名称 / 哈希 / schema，不含秘密</span>

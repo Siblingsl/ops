@@ -55,7 +55,7 @@ function markdownToHtml(markdown: string, title: string): string {
     `<title>${escapeHtml(title || '对话导出')}</title>`,
     '<style>:root{--pdf-text:#1f2937;--pdf-bg:#ffffff}',
     'body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:32px;color:var(--pdf-text);background:var(--pdf-bg)}',
-    'h1{font-size:20px;margin:0 0 16px}h2{font-size:15px;margin:20px 0 8px}p{font-size:14px;line-height:1.7;margin:8px 0}</style>',
+    'h1{font-size: 16px;margin:0 0 16px}h2{font-size: 14px;margin:20px 0 8px}p{font-size: 14px;line-height:1.7;margin:8px 0}</style>',
     `</head><body>${body}</body></html>`,
   ].join('\n')
 }
@@ -167,9 +167,9 @@ export function ConversationShareExport({ conversationId, conversationTitle, can
   return (
     <div className="conversation-share-export">
       {canManage && (
-        <Button size="sm" variant="ghost" onClick={() => setDrawerOpen((open) => !open)} aria-expanded={drawerOpen}>
+        <Button size="sm" variant="ghost" className="conversation-share-export-share" aria-label="共享" title="共享对话" onClick={() => setDrawerOpen((open) => !open)} aria-expanded={drawerOpen}>
           <Link2 aria-hidden="true" />
-          共享
+          <span className="conversation-share-export-label">共享</span>
         </Button>
       )}
       <MoreMenu

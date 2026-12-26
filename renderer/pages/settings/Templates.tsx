@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Copy, History, BarChart3, Sparkles } from 'lucide-react'
+import { Copy, History, BarChart3, Wand2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import '@/styles/template-library.css'
@@ -127,16 +127,16 @@ export default function Templates() {
                 <li key={item.template.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-mist-200/70 bg-mist-50/50 px-4 py-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[14px] font-medium text-mist-800">{item.template.name}</span>
+                      <span className="text-base font-medium text-mist-800">{item.template.name}</span>
                       {item.template.builtin && <Badge tone="gray">内置</Badge>}
-                      <span className="text-[11px] text-mist-400">打分 {item.score}</span>
+                      <span className="text-xs text-mist-400">打分 {item.score}</span>
                     </div>
                     <div className="tpl-reason mt-0.5">{item.reasons.join(' · ')}</div>
                   </div>
                   <Button
                     size="sm"
                     variant="outline"
-                    icon={<Sparkles className="size-3.5" />}
+                    icon={<Wand2 className="size-3.5" />}
                     onClick={() => setDetailTemplateId(item.template.id)}
                   >
                     查看
@@ -221,7 +221,7 @@ export default function Templates() {
             <CardHeader title={`详情：${detail.name}`} desc="历史版本快照与效果归因统计（只读）" />
             <div className="grid gap-5 min-[1181px]:grid-cols-2">
               <section>
-                <h3 className="mb-2 text-[12px] font-semibold text-mist-900">历史版本</h3>
+                <h3 className="mb-2 text-xs font-semibold text-mist-900">历史版本</h3>
                 {versions.isLoading ? <PageLoading /> : (versions.data ?? []).length === 0 ? (
                   <Empty title="暂无版本快照" desc="保存模板后会自动记录一条版本快照。" />
                 ) : (
@@ -229,8 +229,8 @@ export default function Templates() {
                     {(versions.data ?? []).map((v) => (
                       <li key={v.id} className="tpl-version-item">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[12px] font-semibold text-mist-700">v{v.revision}</span>
-                          <span className="text-[11px] text-mist-400">{v.created_at}</span>
+                          <span className="font-mono text-xs font-semibold text-mist-700">v{v.revision}</span>
+                          <span className="text-xs text-mist-400">{v.created_at}</span>
                         </div>
                         <div className="tpl-card-meta mt-0.5">{v.note || '快照'}</div>
                       </li>
@@ -239,7 +239,7 @@ export default function Templates() {
                 )}
               </section>
               <section>
-                <h3 className="mb-2 text-[12px] font-semibold text-mist-900">效果归因</h3>
+                <h3 className="mb-2 text-xs font-semibold text-mist-900">效果归因</h3>
                 {impact.isLoading ? <PageLoading /> : !impact.data ? (
                   <Empty title="暂无归因数据" desc="使用该模板创作并完成检查后，这里会显示通过率等指标。" />
                 ) : (

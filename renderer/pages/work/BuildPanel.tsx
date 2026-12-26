@@ -378,11 +378,11 @@ export function BuildPanel({ work, coordinator, setWork, canWrite }: { work: Wor
         <input type="checkbox" checked={targets.includes(target)} disabled={busy} onChange={() => toggleTarget(target)} />{targetLabels[target]}
       </label>)}
     </div>
-    <p className="text-[11px] text-mist-400">长图在本机隔离 Electron 窗口生成，并按固定像素和内存预算分段；下载仍受服务端隐私策略门禁控制。</p>
+    <p className="text-xs text-mist-400">长图在本机隔离 Electron 窗口生成，并按固定像素和内存预算分段；下载仍受服务端隐私策略门禁控制。</p>
     <div className="flex flex-wrap items-center gap-2">
       <Button size="sm" variant="primary" loading={busy} disabled={busy || !canWrite || work.locked || targets.length === 0} onClick={() => void start()}>生成校验报告</Button>
       <Button size="sm" variant="secondary" loading={busy} disabled={busy || !canWrite || work.locked || targets.length === 0} onClick={() => void start(undefined, true)} title="跳过历史复用，强制新建">重新生成</Button>
-      {history.length > 0 && <span className="text-[11px] text-mist-400">保留最近 {history.length} 次构建</span>}
+      {history.length > 0 && <span className="text-xs text-mist-400">保留最近 {history.length} 次构建</span>}
     </div>
     {error && <Notice tone="red">{error}</Notice>}
     {notice && <Notice tone="gamboge">{notice}</Notice>}

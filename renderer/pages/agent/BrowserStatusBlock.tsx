@@ -275,30 +275,30 @@ function PairingWizard() {
 
   if (phase === 'loading') {
     return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
-      <p className="text-[12px] text-mist-500">正在读取浏览器桥状态…</p>
+      <p className="text-xs text-mist-500">正在读取浏览器桥状态…</p>
     </div>
   }
   if (phase === 'unsupported') {
     return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
-      <p className="text-[12px] text-mist-600">需要 OPS Desktop 客户端：桥短码只在本机生成，浏览器版无法配对。</p>
+      <p className="text-xs text-mist-600">需要 OPS Desktop 客户端：桥短码只在本机生成，浏览器版无法配对。</p>
     </div>
   }
   if (phase === 'bridge-down') {
     return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
-      <p className="text-[12px] text-gamboge-700">浏览器桥未在本会话运行；OPS 桌面端重启后会自动重试。</p>
+      <p className="text-xs text-gamboge-700">浏览器桥未在本会话运行；OPS 桌面端重启后会自动重试。</p>
       <Button size="sm" variant="secondary" className="mt-2" onClick={() => setPollEpoch((e) => e + 1)}>重新检测</Button>
     </div>
   }
   if (phase === 'done') {
     return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
-      <p className="text-[12px] text-primary">配对完成：本机会话与服务端绑定均已建立，连接状态将自动刷新。</p>
+      <p className="text-xs text-primary">配对完成：本机会话与服务端绑定均已建立，连接状态将自动刷新。</p>
     </div>
   }
   if (phase === 'waiting-extension') {
     return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
-      <p className="text-[12px] text-mist-600" data-testid="pairing-not-installed"><strong>未安装扩展</strong>：未检测到 Chrome 扩展连接。请打开 Chrome、确认 OPS 扩展已安装并启用，且本机宿主已注册。</p>
-      {snapshot?.pairing?.expired && <p className="mt-1 text-[12px] text-gamboge-700">上一枚短码已过期（5 分钟有效）；扩展重连后会自动生成新短码。</p>}
-      {error && <p className="mt-1 text-[12px] text-gamboge-700" role="alert">{error}</p>}
+      <p className="text-xs text-mist-600" data-testid="pairing-not-installed"><strong>未安装扩展</strong>：未检测到 Chrome 扩展连接。请打开 Chrome、确认 OPS 扩展已安装并启用，且本机宿主已注册。</p>
+      {snapshot?.pairing?.expired && <p className="mt-1 text-xs text-gamboge-700">上一枚短码已过期（5 分钟有效）；扩展重连后会自动生成新短码。</p>}
+      {error && <p className="mt-1 text-xs text-gamboge-700" role="alert">{error}</p>}
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <Button size="sm" variant="secondary" onClick={() => setPollEpoch((e) => e + 1)}>检测连接</Button>
         {(snapshot?.extension_instance_id || snapshot?.host_pid) && <Button size="sm" variant="ghost" onClick={() => void copyDiagnostic()}>
@@ -310,15 +310,15 @@ function PairingWizard() {
   const pairing = snapshot?.pairing ?? null
   return <div className="mt-2 rounded-lg border border-mist-200 bg-white p-3" data-testid="pairing-wizard">
     {phase === 'bridge-paired'
-      ? <p className="text-[12px] text-mist-600" data-testid="pairing-not-connected"><strong>未连接</strong>：本机桥已与 Chrome 扩展配对；点击下方按钮完成服务端绑定登记。</p>
+      ? <p className="text-xs text-mist-600" data-testid="pairing-not-connected"><strong>未连接</strong>：本机桥已与 Chrome 扩展配对；点击下方按钮完成服务端绑定登记。</p>
       : <>
-        <p className="text-[12px] text-mist-600" data-testid="pairing-not-connected"><strong>未连接</strong>：已检测到 Chrome 扩展，请在扩展弹窗点击连接并核对下方短码。</p>
-        <p className="my-2 text-center text-2xl font-bold tracking-[0.5em] text-primary" data-testid="pairing-code">{pairing?.code ?? '------'}</p>
+        <p className="text-xs text-mist-600" data-testid="pairing-not-connected"><strong>未连接</strong>：已检测到 Chrome 扩展，请在扩展弹窗点击连接并核对下方短码。</p>
+        <p className="my-2 text-center text-2xl font-bold text-primary" data-testid="pairing-code">{pairing?.code ?? '------'}</p>
       </>}
-    {error && <p className="mb-1 text-[12px] text-gamboge-700" role="alert">{error}</p>}
+    {error && <p className="mb-1 text-xs text-gamboge-700" role="alert">{error}</p>}
     <Button size="sm" variant="primary" aria-label={phase === 'bridge-paired' ? '完成服务端绑定' : '确认配对'} disabled={phase === 'confirming'} onClick={() => void confirm()}>
       {phase === 'confirming' ? '确认中…' : phase === 'bridge-paired' ? '完成服务端绑定' : '确认配对'}
     </Button>
-    {phase === 'code' && <p className="mt-1 text-[12px] text-mist-500">短码仅用于人工核对，不是认证凭据。确认后 OPS 与扩展建立本机会话，并在服务端登记绑定。</p>}
+    {phase === 'code' && <p className="mt-1 text-xs text-mist-500">短码仅用于人工核对，不是认证凭据。确认后 OPS 与扩展建立本机会话，并在服务端登记绑定。</p>}
   </div>
 }

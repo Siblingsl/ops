@@ -134,7 +134,7 @@ export function QuickCollect() {
       <Dialog open={open} onClose={() => setOpen(false)} title="随手记"
         desc={mode === 'inbox' ? '先记下来，不用分类。之后在选题池「收件箱」里逐条转成选题或素材。' : acc ? `存入素材库，默认归属当前账号「${acc.name}」` : '请先选择账号'}
         footer={<>
-          <span className="mr-auto text-[11.5px] text-mist-400">Ctrl+Enter 保存</span>
+          <span className="mr-auto text-xs text-mist-400">Ctrl+Enter 保存</span>
           <Button variant="ghost" onClick={() => setOpen(false)}>取消</Button>
           <Button variant="primary" loading={busy} disabled={!text.trim() || (mode === 'material' && !acc)} onClick={save}>保存</Button>
         </>}>

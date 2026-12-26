@@ -20,7 +20,7 @@
   height: min(800px, calc(100dvh - 96px));
   overflow: hidden;
   border: 1px solid var(--ops-border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--ops-canvas);
   color: var(--ops-text);
   /* 负 spread 收住向上扩散：窗口上方是原生标题栏覆盖层，网页阴影压不到它，会露出色块。 */
@@ -28,7 +28,7 @@
 }
 
 .desktop-settings-navigation { display: flex; min-height: 0; flex-direction: column; padding: 22px 12px 12px; background: var(--ops-subtle); border-right: 1px solid var(--ops-border); }
-.desktop-settings-search { display: flex; align-items: center; gap: 7px; flex-shrink: 0; margin: 0 3px 12px; padding: 9px 10px; border: 1px solid var(--ops-border); border-radius: 9px; background: var(--ops-surface); color: var(--ops-muted); }
+.desktop-settings-search { display: flex; align-items: center; gap: 7px; flex-shrink: 0; margin: 0 3px 12px; padding: 9px 10px; border: 1px solid var(--ops-border); border-radius: 8px; background: var(--ops-surface); color: var(--ops-muted); }
 .desktop-settings-search svg { width: 15px; height: 15px; flex-shrink: 0; }
 .desktop-settings-search input { width: 100%; min-width: 0; outline: none; background: transparent; color: var(--ops-text); font-size: 13px; }
 .desktop-settings-search:focus-within { outline: 2px solid var(--ops-accent); outline-offset: 1px; }
@@ -39,7 +39,7 @@
 .desktop-settings-group-label svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--ops-muted); }
 .desktop-settings-group-title { min-width: 0; overflow-wrap: anywhere; }
 .desktop-settings-group-meta { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; }
-.desktop-settings-group-count { display: inline-flex; height: 20px; align-items: center; justify-content: center; padding: 0 6px; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10.5px; font-weight: 600; line-height: 1; }
+.desktop-settings-group-count { display: inline-flex; height: 20px; align-items: center; justify-content: center; padding: 0 6px; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; font-weight: 600; line-height: 1; }
 .desktop-settings-group-items { padding-left: 8px; }
 .desktop-settings-group-items button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; color: var(--ops-muted); font-size: 13px; line-height: 1.4; cursor: pointer; }
 .desktop-settings-group-items button:hover { background: var(--ops-surface); color: var(--ops-text); }
@@ -50,7 +50,7 @@
 .desktop-settings-pane { display: flex; min-width: 0; min-height: 0; flex-direction: column; container: desktop-settings / inline-size; }
 .desktop-settings-heading { display: flex; flex-shrink: 0; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; }
 .desktop-settings-heading span { color: var(--ops-muted); font-size: 12px; }
-.desktop-settings-heading h1 { margin-top: 5px; color: var(--ops-text); font-size: 23px; line-height: 1.4; font-weight: 650; }
+.desktop-settings-heading h1 { margin-top: 5px; color: var(--ops-text); font-size: 22px; line-height: 1.4; font-weight: 600; }
 .desktop-settings-heading button { display: inline-flex; width: 32px; height: 32px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px; color: var(--ops-muted); cursor: pointer; }
 .desktop-settings-heading button:hover { background: var(--ops-subtle); color: var(--ops-text); }
 .desktop-settings-heading button svg { width: 19px; height: 19px; }
@@ -74,7 +74,7 @@
 .desktop-platform-connection-notices p { min-width: 0; }
 .desktop-platform-connection-progress { border-color: var(--ops-border); padding-block: 12px; background: transparent; }
 .desktop-platform-disconnected > p:first-child { border-left: 2px solid var(--ops-accent); border-radius: 0 8px 8px 0; padding: 10px 12px; background: var(--ops-subtle); }
-.desktop-platform-disconnected > p:not(:first-child) { font-size: 12.5px; }
+.desktop-platform-disconnected > p:not(:first-child) { font-size: 12px; }
 .desktop-platform-field { overflow-wrap: anywhere; }
 .desktop-platform-field > div:first-child { margin-bottom: 7px; }
 .desktop-platform-details { padding-top: 3px; }
@@ -93,7 +93,7 @@
 .desktop-account-actions details[open] > summary::after { content: '收起'; }
 .desktop-account-actions summary:focus-visible { outline: 2px solid var(--ops-accent); outline-offset: -2px; }
 .desktop-current-account-settings input, .desktop-current-account-settings textarea { min-width: 0; }
-.desktop-settings-footer { flex-shrink: 0; border-top: 1px solid var(--ops-border); padding: 10px 28px; color: var(--ops-muted); font-size: 11px; }
+.desktop-settings-footer { flex-shrink: 0; border-top: 1px solid var(--ops-border); padding: 10px 28px; color: var(--ops-muted); font-size: 12px; }
 
 @container desktop-settings (max-width: 760px) {
   .desktop-settings-body .grid { grid-template-columns: minmax(0, 1fr) !important; }
@@ -125,7 +125,7 @@
   .desktop-settings-navigation { padding: 15px 8px 8px; }
   .desktop-settings-group-label, .desktop-settings-group-items button { font-size: 12px; padding: 8px; }
   .desktop-settings-heading { padding: 18px 16px 14px; }
-  .desktop-settings-heading h1 { font-size: 20px; }
+  .desktop-settings-heading h1 { font-size: 16px; }
   .desktop-settings-body { padding: 0 16px 18px; }
   .desktop-settings-footer { padding: 9px 16px; }
 }
@@ -137,10 +137,10 @@
   gap: 4px;
   padding: 0 9px;
   border: 1px solid var(--ops-border);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--ops-surface);
   color: var(--ops-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
 }
@@ -180,7 +180,7 @@
 .desktop-retained-card {
   min-width: 0;
   border: 1px solid var(--ops-border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--ops-subtle);
   padding: 10px;
   text-align: left;

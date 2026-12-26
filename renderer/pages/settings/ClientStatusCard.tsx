@@ -43,8 +43,8 @@ function Row({ title, desc, children }: { title: string; desc?: React.ReactNode;
   return (
     <div className="flex items-start justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
-        <div className="text-[13.5px] font-medium text-mist-800">{title}</div>
-        {desc && <p className="mt-0.5 text-[12.5px] leading-relaxed text-mist-500">{desc}</p>}
+        <div className="text-sm font-medium text-mist-800">{title}</div>
+        {desc && <p className="mt-0.5 text-xs leading-relaxed text-mist-500">{desc}</p>}
       </div>
       <div className="shrink-0">{children}</div>
     </div>

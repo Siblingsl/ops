@@ -138,8 +138,8 @@ export function BeatsEditor({ work, canWrite }: BeatsEditorProps) {
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-start gap-3 border-b border-mist-100 p-4">
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[15px] font-bold text-mist-900">时间码分镜</h2>
-            <p className="mt-1 text-[12px] leading-relaxed text-mist-500">
+            <h2 className="font-display text-base font-bold text-mist-900">时间码分镜</h2>
+            <p className="mt-1 text-xs leading-relaxed text-mist-500">
               钩子 → 铺垫 → 核心观点 → 演示 → 高潮 → 收束互动；AI 与字幕反推只产出草稿，人工确认后才落库。
             </p>
           </div>
@@ -160,7 +160,7 @@ export function BeatsEditor({ work, canWrite }: BeatsEditorProps) {
 
         <div className="space-y-3 p-4">
           <details className="rounded-lg border border-mist-100 p-3">
-            <summary className="cursor-pointer text-[12px] font-medium text-mist-700">从 SRT/VTT 字幕反推分镜</summary>
+            <summary className="cursor-pointer text-xs font-medium text-mist-700">从 SRT/VTT 字幕反推分镜</summary>
             <div className="mt-3 space-y-2">
               <Textarea
                 rows={5}

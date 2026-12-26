@@ -135,7 +135,7 @@ export function WechatDraftPanel({ account, canDelete }: { account: Account; can
           <Button size="sm" variant="secondary" onClick={() => void load(offset)}>重试读取</Button>
         </div>
       ) : loading && total === null ? (
-        <div className="space-y-2 p-5 text-[13px] text-mist-500">正在读取草稿箱…</div>
+        <div className="space-y-2 p-5 text-sm text-mist-500">正在读取草稿箱…</div>
       ) : total === 0 ? (
         <Empty title="草稿箱为空" desc="当前公众号没有草稿。写入草稿后会出现在这里。" />
       ) : (
@@ -145,10 +145,10 @@ export function WechatDraftPanel({ account, canDelete }: { account: Account; can
               <div key={item.media_id} className="flex items-start gap-3 px-5 py-3" data-testid="wechat-draft-row">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="truncate text-[13.5px] font-medium text-ink-800">{item.title || '（无标题草稿）'}</span>
-                    <span className="text-[11.5px] text-mist-400">#{item.media_id.slice(0, 10)}…</span>
+                    <span className="truncate text-sm font-medium text-ink-800">{item.title || '（无标题草稿）'}</span>
+                    <span className="text-xs text-mist-400">#{item.media_id.slice(0, 10)}…</span>
                   </div>
-                  <div className="mt-1 text-[12px] text-mist-500">最后修改 {draftTime(item)}</div>
+                  <div className="mt-1 text-xs text-mist-500">最后修改 {draftTime(item)}</div>
                 </div>
                 {canDelete ? (
                   <Button
@@ -162,19 +162,19 @@ export function WechatDraftPanel({ account, canDelete }: { account: Account; can
                     {deleting === item.media_id ? '删除中…' : '删除'}
                   </Button>
                 ) : (
-                  <span className="text-[12px] text-mist-400">只读</span>
+                  <span className="text-xs text-mist-400">只读</span>
                 )}
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-mist-100 px-5 py-3 text-[12px] text-mist-500">
+          <div className="flex items-center justify-between gap-3 border-t border-mist-100 px-5 py-3 text-xs text-mist-500">
             <span>{total === null ? '—' : `第 ${pageStart}–${pageEnd} 篇 / 共 ${total} 篇`}</span>
             <div className="flex gap-2">
               <Button size="sm" variant="ghost" disabled={loading || offset === 0} onClick={() => void load(Math.max(0, offset - PAGE_SIZE))}>上一页</Button>
               <Button size="sm" variant="ghost" disabled={loading || total === null || offset + PAGE_SIZE >= total} onClick={() => void load(offset + PAGE_SIZE)}>下一页</Button>
             </div>
           </div>
-          {!canDelete && <p className="px-5 pb-4 text-[12px] text-mist-400">删除仅工作区所有者可操作；其他成员只能查看。</p>}
+          {!canDelete && <p className="px-5 pb-4 text-xs text-mist-400">删除仅工作区所有者可操作；其他成员只能查看。</p>}
         </>
       )}
     </Card>

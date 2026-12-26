@@ -1,5 +1,5 @@
 import {
-  ArrowDown, ArrowUp, BookmarkPlus, Check, History, ImagePlus, Loader2, MessageSquare, Minimize2, Mic, Quote, Repeat2, Sparkles, Square, Trash2, Wand2,
+  ArrowDown, ArrowUp, BookmarkPlus, Check, History, ImagePlus, Loader2, MessageSquare, Minimize2, Mic, Quote, Repeat2, Square, Trash2, Wand2,
 } from 'lucide-react'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -571,18 +571,18 @@ export const SectionBlock = memo(function SectionBlock({
       <div className="desktop-section-heading flex items-center gap-2 border-b border-mist-100 px-4 py-2.5 sm:px-5">
         <span className="font-mono text-xs text-mist-400">{String(index + 1).padStart(2, '0')}</span>
         {xhs ? (
-          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-mist-600">{section.key_point || `第 ${index + 1} 段`}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-medium text-mist-600">{section.key_point || `第 ${index + 1} 段`}</span>
         ) : (
           <input value={heading} disabled={readOnly} onChange={(e) => {
             clearUndo()
             setHeading(e.target.value)
             void writeDraft(section.id, { content: content.current, heading: e.target.value, revision: revision.current, at: Date.now() })
           }} onBlur={() => heading !== section.heading && persist({ heading })}
-            placeholder="段落小标题" className="min-w-0 flex-1 bg-transparent font-display text-[16px] font-bold text-mist-900 outline-none placeholder:text-mist-300" />
+            placeholder="段落小标题" className="min-w-0 flex-1 bg-transparent text-lg font-bold text-mist-900 outline-none placeholder:text-mist-300" />
         )}
         {othersEditing && othersEditing.length > 0 ? (
-          <span className="shrink-0 rounded-full bg-danger/10 px-2 py-0.5 text-[11px] text-danger" title="仍可编辑，但同时修改可能产生冲突">{othersEditing.join('、')} 正在编辑</span>
-        ) : othersHere && othersHere.length > 0 && <span className="shrink-0 rounded-full bg-gamboge-100 px-2 py-0.5 text-[11px] text-gamboge-800">{othersHere.join('、')} 正在看这段</span>}
+          <span className="shrink-0 rounded-full bg-danger/10 px-2 py-0.5 text-xs text-danger" title="仍可编辑，但同时修改可能产生冲突">{othersEditing.join('、')} 正在编辑</span>
+        ) : othersHere && othersHere.length > 0 && <span className="shrink-0 rounded-full bg-gamboge-100 px-2 py-0.5 text-xs text-gamboge-800">{othersHere.join('、')} 正在看这段</span>}
         <div className="desktop-section-header-tools flex items-center gap-2">
           <SectionMaterials work={work} section={section} readOnly={readOnly} onWork={setWork}
             triggerEvent={desktopPresentation ? `ops:section-materials:${section.id}` : undefined} />
@@ -597,7 +597,7 @@ export const SectionBlock = memo(function SectionBlock({
           )}
         </div>
       </div>
-      {section.key_point && !xhs && <div className="desktop-section-keypoint px-4 pt-2.5 text-[12.5px] text-mist-400 sm:px-5">要点：{section.key_point}</div>}
+      {section.key_point && !xhs && <div className="desktop-section-keypoint px-4 pt-2.5 text-xs text-mist-400 sm:px-5">要点：{section.key_point}</div>}
       <div className="desktop-section-body px-4 py-3 sm:px-5">
         {selfCheck && selfCheck.sectionId === section.id && !readOnly && (
           <Notice tone="ink" className="mb-3">
@@ -615,7 +615,7 @@ export const SectionBlock = memo(function SectionBlock({
           </Notice>
         )}
         {streaming?.kind === 'draft' ? (
-          <div className="min-h-[4em] whitespace-pre-wrap text-[15px] leading-[1.9] text-mist-700">
+          <div className="min-h-[4em] whitespace-pre-wrap text-base leading-[1.9] text-mist-700">
             {streaming.text}<span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-ink-500" />
             {!streaming.text && (
               <span className="text-mist-400">
@@ -634,7 +634,7 @@ export const SectionBlock = memo(function SectionBlock({
           </div>
         )}
         {hoverHit && (
-          <div className="pointer-events-none fixed z-50 max-w-72 rounded-lg border border-orange-200 bg-white px-3 py-2 text-[12px] shadow-pop"
+          <div className="pointer-events-none fixed z-50 max-w-72 rounded-lg border border-orange-200 bg-white px-3 py-2 text-xs shadow-pop"
             style={{ left: hoverHit.x + 12, top: hoverHit.y + 16 }}>
             <div className="font-medium text-orange-700">「{hoverHit.hit.word}」{lintCategoryLabel[hoverHit.hit.category] ?? hoverHit.hit.category}</div>
             {hoverHit.hit.reason && <div className="mt-0.5 text-mist-600">{hoverHit.hit.reason}</div>}
@@ -642,13 +642,13 @@ export const SectionBlock = memo(function SectionBlock({
           </div>
         )}
         {ghost && (
-          <div className="mt-1 flex items-start gap-2 rounded-md bg-mist-50 px-2.5 py-1.5 text-[14px] leading-relaxed">
+          <div className="mt-1 flex items-start gap-2 rounded-md bg-mist-50 px-2.5 py-1.5 text-base leading-relaxed">
             <span className="flex-1 text-mist-400">{ghost.text || (ghost.loading ? '正在想下一句…' : '')}</span>
-            <span className="shrink-0 pt-0.5 text-[11px] text-mist-400">{ghost.loading ? <Loader2 className="size-3 animate-spin" /> : 'Tab 接受 · Esc 放弃'}</span>
+            <span className="shrink-0 pt-0.5 text-xs text-mist-400">{ghost.loading ? <Loader2 className="size-3 animate-spin" /> : 'Tab 接受 · Esc 放弃'}</span>
           </div>
         )}
         {streaming?.kind === 'edit' && (
-          <div className="mt-3 rounded-lg border border-ink-100 bg-ink-50/50 p-3 text-[14px] leading-relaxed text-mist-700">
+          <div className="mt-3 rounded-lg border border-ink-100 bg-ink-50/50 p-3 text-base leading-relaxed text-mist-700">
             <div className="mb-1 flex items-center gap-1.5 text-xs font-medium text-ink-600"><Loader2 className="size-3 animate-spin" />{streaming.stage === 'context' ? '正在组织上下文…' : '正在生成…'}</div>
             {streaming.text}
           </div>
@@ -659,14 +659,14 @@ export const SectionBlock = memo(function SectionBlock({
             {(() => {
               const live = section.content_md || content.current
               const hits = proposal.original ? live.split(proposal.original).length - 1 : 0
-              if (hits === 0) return <p className="mb-2 text-[12px] font-medium text-danger">原文已经不在这一段里，应用前会要求你重新生成。</p>
-              if (hits > 1) return <p className="mb-2 text-[12px] font-medium text-gamboge-700">原文在这段里出现 {hits} 处；没有选区时会改第一处，建议先手动选中要改的那一处。</p>
+              if (hits === 0) return <p className="mb-2 text-xs font-medium text-danger">原文已经不在这一段里，应用前会要求你重新生成。</p>
+              if (hits > 1) return <p className="mb-2 text-xs font-medium text-gamboge-700">原文在这段里出现 {hits} 处；没有选区时会改第一处，建议先手动选中要改的那一处。</p>
               const at = live.indexOf(proposal.original)
               const before = live.slice(Math.max(0, at - 20), at)
               const after = live.slice(at + proposal.original.length, at + proposal.original.length + 20)
-              return <p className="mb-2 text-[12px] text-mist-500">…{before}<span className="font-medium text-mist-700">【此处】</span>{after}…</p>
+              return <p className="mb-2 text-xs text-mist-500">…{before}<span className="font-medium text-mist-700">【此处】</span>{after}…</p>
             })()}
-            <div className="grid gap-3 text-[13.5px] leading-relaxed md:grid-cols-2">
+            <div className="grid gap-3 text-sm leading-relaxed md:grid-cols-2">
               <div><div className="mb-1 text-xs font-medium text-mist-400">原文</div><p className="whitespace-pre-wrap text-mist-500 line-through decoration-mist-300">{proposal.original}</p></div>
               <div><div className="mb-1 text-xs font-medium text-ink-600">建议</div><p className="whitespace-pre-wrap text-mist-800">{proposal.text || '（删除以上原文）'}</p></div>
             </div>
@@ -694,12 +694,12 @@ export const SectionBlock = memo(function SectionBlock({
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {pending.map((p) => (
               <button key={p.index} type="button" disabled={readOnly} onClick={() => setPendingOpen(p)} title="点击处理：选素材替换、手动填写或删掉这句"
-                className="pending-mark cursor-pointer text-[12px] hover:brightness-95">{p.need || '待核实'}</button>
+                className="pending-mark cursor-pointer text-xs hover:brightness-95">{p.need || '待核实'}</button>
             ))}
           </div>
         )}
         {showHits && wordHits.length > 0 && (
-          <ul className="mt-2 space-y-1 rounded-lg border border-orange-100 bg-orange-50/40 p-2 text-[12px]">
+          <ul className="mt-2 space-y-1 rounded-lg border border-orange-100 bg-orange-50/40 p-2 text-xs">
             {wordHits.map((h, i) => (
               <li key={i} className="flex flex-wrap gap-x-2">
                 <span className="font-medium text-orange-700">「{h.word}」</span>
@@ -720,10 +720,10 @@ export const SectionBlock = memo(function SectionBlock({
                   onChange={(e) => setInstruction(e.target.value)}
                   onFocus={() => setChipsOpen(true)}
                   placeholder="本段临时指令（可选），起草/改写/扩写/缩写都会带上"
-                  className="h-8 min-w-0 flex-1 rounded-md border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-800 outline-none placeholder:text-mist-400 focus:border-ink-300"
+                  className="h-8 min-w-0 flex-1 rounded-md border border-mist-200 bg-white px-2.5 text-xs text-mist-800 outline-none placeholder:text-mist-400 focus:border-ink-300"
                 />
                 <select aria-label="本段模型档位" value={tier} onChange={(e) => setTier(e.target.value as typeof tier)} title="只对这一段的下一次生成生效；默认跟随偏好设置"
-                  className="h-8 shrink-0 cursor-pointer rounded-md border border-mist-200 bg-white px-1.5 text-[12px] text-mist-600 outline-none focus:border-ink-300">
+                  className="h-8 shrink-0 cursor-pointer rounded-md border border-mist-200 bg-white px-1.5 text-xs text-mist-600 outline-none focus:border-ink-300">
                   <option value="">档位：跟随偏好</option>
                   <option value="economy">经济</option>
                   <option value="standard">标准</option>
@@ -736,7 +736,7 @@ export const SectionBlock = memo(function SectionBlock({
                     key={c}
                     type="button"
                     onClick={() => setInstruction((prev) => (prev.includes(c) ? prev : prev.trim() ? `${prev.trim()}，${c}` : c))}
-                    className="cursor-pointer rounded-md border border-mist-200 bg-mist-50 px-2 py-0.5 text-[11.5px] text-mist-600 hover:border-ink-200 hover:bg-ink-50 hover:text-ink-700"
+                    className="cursor-pointer rounded-md border border-mist-200 bg-mist-50 px-2 py-0.5 text-xs text-mist-600 hover:border-ink-200 hover:bg-ink-50 hover:text-ink-700"
                   >{c}</button>
                 ))}
               </div>}
@@ -749,14 +749,14 @@ export const SectionBlock = memo(function SectionBlock({
             ) : (
               <>
                 {isEmpty ? (
-                  <Button size="sm" variant="primary" icon={<Sparkles className="size-3.5" />} onClick={draft} ref={draftButton}
+                  <Button size="sm" variant="primary" icon={<Wand2 className="size-3.5" />} onClick={draft} ref={draftButton}
                     disabled={!work.outline_confirmed_at} title="Ctrl/⌘+Enter">起草本段</Button>
                 ) : (
                   <>
                     <Button className="desktop-section-rewrite" size="sm" variant="ghost" icon={<Repeat2 className="size-3.5" />} onClick={() => edit('rewrite')}>{selection ? '改写选中' : '改写本段'}</Button>
                     <Button className="desktop-section-expand" size="sm" variant="ghost" icon={<Wand2 className="size-3.5" />} onClick={() => edit('expand')}>扩写</Button>
                     <Button className="desktop-section-shorten" size="sm" variant="ghost" icon={<Minimize2 className="size-3.5" />} onClick={() => edit('shorten')}>缩写</Button>
-                    <Button className="desktop-section-redraft" size="sm" variant="ghost" icon={<Sparkles className="size-3.5" />} onClick={draft} ref={draftButton}
+                    <Button className="desktop-section-redraft" size="sm" variant="ghost" icon={<Wand2 className="size-3.5" />} onClick={draft} ref={draftButton}
                       disabled={!work.outline_confirmed_at} title="按大纲重写这一段（Ctrl/⌘+Enter）">重新起草</Button>
                     {desktopPresentation && <>
                       <Button size="sm" variant="ghost" onClick={() => { editor.current?.focus(); void requestGhost() }}>续写</Button>
@@ -774,7 +774,7 @@ export const SectionBlock = memo(function SectionBlock({
                     ...(!isEmpty ? [
                       { label: '扩写本段', icon: <Wand2 />, onClick: () => void edit('expand') },
                       { label: '缩写本段', icon: <Minimize2 />, onClick: () => void edit('shorten') },
-                      { label: '重新起草这一段', icon: <Sparkles />, onClick: () => void draft() },
+                      { label: '重新起草这一段', icon: <Wand2 />, onClick: () => void draft() },
                     ] : []),
                     { label: '本段素材', icon: <BookmarkPlus />, onClick: () => window.dispatchEvent(new Event(`ops:section-materials:${section.id}`)) },
                     ...(!isEmpty ? [{ label: '整段存入素材库', icon: <BookmarkPlus />, onClick: () => setToMaterial(content.current) }] : []),
@@ -851,8 +851,8 @@ export const SectionBlock = memo(function SectionBlock({
         <div className="space-y-3">
           {(imgSuggest ?? []).map((s, i) => (
             <div key={i} className="rounded-lg border border-mist-200 p-3">
-              <div className="text-[13.5px] font-medium text-mist-800">{s.description}</div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-mist-600">{s.prompt}</p>
+              <div className="text-sm font-medium text-mist-800">{s.description}</div>
+              <p className="mt-1.5 text-sm leading-relaxed text-mist-600">{s.prompt}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button size="sm" variant="ghost" onClick={async () => { await copyText(s.prompt); toast.success('提示词已复制') }}>复制提示词</Button>
                 <Button size="sm" variant="secondary" loading={imgBusy} onClick={async () => {

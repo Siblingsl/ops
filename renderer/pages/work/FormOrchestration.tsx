@@ -45,7 +45,7 @@ export function FormOrchestrationDialog({
           <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-ink-50 text-ink-700"><Images className="size-4" /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-medium text-mist-900">本作品组图产物</span>
-            <span className="mt-1 block text-[12px] leading-relaxed text-mist-500">
+            <span className="mt-1 block text-xs leading-relaxed text-mist-500">
               走 xhs_cards 构建（options.cards）；不新建作品、不改 content_format。
               {cardsOk ? '将滚动到编辑器内的组图计划与交付入口。' : '仅小红书图文笔记可用；当前作品不适用。'}
             </span>
@@ -56,12 +56,12 @@ export function FormOrchestrationDialog({
           <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-ink-50 text-ink-700"><GitBranch className="size-4" /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-medium text-mist-900">跨平台派生独立稿</span>
-            <span className="mt-1 block text-[12px] leading-relaxed text-mist-500">
+            <span className="mt-1 block text-xs leading-relaxed text-mist-500">
               调用现有派生：每次只创建一篇目标平台作品，源稿正文与修订不变；同平台互转不可用。
             </span>
           </span>
         </button>
-        <p className="text-[11px] leading-relaxed text-mist-500">不会一次生成多种形态；需要另一种产物或另一篇派生时，请再次打开本入口逐项选择。</p>
+        <p className="text-xs leading-relaxed text-mist-500">不会一次生成多种形态；需要另一种产物或另一篇派生时，请再次打开本入口逐项选择。</p>
       </div>
     </Dialog>
   )

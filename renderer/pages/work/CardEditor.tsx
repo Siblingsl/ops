@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUp, ImagePlus, RefreshCw, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, ImagePlus, RefreshCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -73,10 +73,10 @@ export default function CardEditor() {
       }} />}
       <Card id="step-cards" className="scroll-mt-24 p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-[17px] font-bold text-mist-900">卡片清单</h2>
+          <h2 className="text-lg font-bold text-mist-900">卡片清单</h2>
           {work.outline_confirmed_at ? <Badge tone="green">已确认 · H-03</Badge> : <Badge tone="gamboge">H-03 确认大纲后生成卡片</Badge>}
           <div className="ml-auto">
-            <a href="#step-outline" className="text-[13px] text-ink-600 hover:underline">修改大纲</a>
+            <a href="#step-outline" className="text-sm text-ink-600 hover:underline">修改大纲</a>
           </div>
         </div>
         {!work.outline_confirmed_at && (
@@ -89,7 +89,7 @@ export default function CardEditor() {
           total={ordered.length} onMove={offset => move(i, offset)} onGenerate={prompt => gen(sec.id, prompt)} onChanged={refresh} />
       ))}
       {ordered.length === 0 && (
-        <Card className="p-8 text-center text-[13px] text-mist-400">还没有卡片：先在创作页写下核心观点并生成大纲。</Card>
+        <Card className="p-8 text-center text-sm text-mist-400">还没有卡片：先在创作页写下核心观点并生成大纲。</Card>
       )}
       <p className="text-center text-xs text-mist-400">
         配图由 AI 生成并标注；公众号写入图片消息草稿需要每张卡片都有配图，小红书发布包含卡片图与文案。
@@ -176,14 +176,14 @@ function CardRow({ sectionId, index, card, heading, body, revision, readOnly, ca
             )}
           </div>
           <textarea rows={3} value={b} placeholder="卡片正文：两三行以内，可直接照做或收藏" disabled={!editable}
-            className={cn('w-full resize-y rounded-lg border border-mist-200 bg-white px-3 py-2 text-[13.5px] leading-relaxed focus:border-ink-300 focus:outline-none',
+            className={cn('w-full resize-y rounded-lg border border-mist-200 bg-white px-3 py-2 text-sm leading-relaxed focus:border-ink-300 focus:outline-none',
               !editable && 'bg-mist-50 text-mist-500')}
             onChange={(e) => setB(e.target.value)} onBlur={() => void save()} />
           {canWrite && !readOnly && <label className="mt-3 block text-xs text-mist-500">
             配图提示词（可选）
             <Input className="mt-1" value={prompt} disabled={blocked} onChange={e => setPrompt(e.target.value)} placeholder="留空则按卡片文案生成；例如：绿色书桌与笔记本，保持留白" />
           </label>}
-          {image && <div className="mt-2 flex items-center gap-1 text-[11.5px] text-mist-400"><Sparkles className="size-3" />AI 生成配图</div>}
+          {image && <div className="mt-2 flex items-center gap-1 text-xs text-mist-400"><ImagePlus className="size-3" />AI 生成配图</div>}
         </div>
       </div>
     </Card>

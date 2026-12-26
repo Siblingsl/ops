@@ -66,7 +66,7 @@ export function CoverCropDialog({ open, onClose, src, width, height, initial, on
           <div className="mb-3 inline-flex rounded-lg bg-mist-100 p-1">
             {coverRatios.map((x) => (
               <button key={x.key} onClick={() => { setActive(x.key); setZoom(1); setCrop({ x: 0, y: 0 }) }}
-                className={cn('h-7 cursor-pointer rounded-md px-3 text-[13px] font-medium', active === x.key ? 'bg-white shadow-sm' : 'text-mist-500')}>
+                className={cn('h-7 cursor-pointer rounded-md px-3 text-sm font-medium', active === x.key ? 'bg-white shadow-sm' : 'text-mist-500')}>
                 {x.key.replace('_', ':')} {x.label}
               </button>
             ))}
@@ -82,13 +82,13 @@ export function CoverCropDialog({ open, onClose, src, width, height, initial, on
             <div className="mb-1.5 text-xs font-medium text-mist-500">消息列表大图</div>
             <div className="overflow-hidden rounded-lg border border-mist-200 bg-white">
               <CropPreview src={src} box={boxes['2.35_1']} aspect={2.35} />
-              <div className="px-2.5 py-2 text-[12.5px] font-semibold leading-snug text-mist-800">文章标题会显示在这里</div>
+              <div className="px-2.5 py-2 text-xs font-semibold leading-snug text-mist-800">文章标题会显示在这里</div>
             </div>
           </div>
           <div>
             <div className="mb-1.5 text-xs font-medium text-mist-500">转发卡片小图</div>
             <div className="flex items-center gap-2.5 rounded-lg border border-mist-200 bg-white p-2.5">
-              <div className="min-w-0 flex-1 text-[12px] leading-snug text-mist-700">文章标题会显示在这里，两行以内</div>
+              <div className="min-w-0 flex-1 text-xs leading-snug text-mist-700">文章标题会显示在这里，两行以内</div>
               <CropPreview src={src} box={boxes['1_1']} aspect={1} className="w-12 shrink-0 rounded" />
             </div>
           </div>

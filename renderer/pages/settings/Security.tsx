@@ -76,7 +76,7 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
           <Field label="再输入一次" hint="两次必须一致。" error={mismatch ? '两次输入不一致' : undefined}><Input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" invalid={mismatch} /></Field>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3">
-          <p className="min-w-0 flex-1 text-[11.5px] leading-relaxed text-mist-500">忘记密码时请联系服务管理员重置；修改后其他设备上的登录失效。</p>
+          <p className="min-w-0 flex-1 text-xs leading-relaxed text-mist-500">忘记密码时请联系服务管理员重置；修改后其他设备上的登录失效。</p>
           <Button variant="primary" loading={busy} disabled={!old || runeLen(pw) < 12 || pw !== pw2} onClick={submit} icon={<KeyRound className="size-4" />}>修改密码</Button>
         </div>
       </Card>}
@@ -105,7 +105,7 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
             <Notice icon={<Mail className="size-4" />}>发送失败不会阻塞邀请码生成；可复制邀请码手动发送。</Notice>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3">
-            <p className="min-w-0 flex-1 text-[11.5px] leading-relaxed text-mist-500">配置后可在「成员与邀请」把邀请码发到邮箱。</p>
+            <p className="min-w-0 flex-1 text-xs leading-relaxed text-mist-500">配置后可在「成员与邀请」把邀请码发到邮箱。</p>
             <Button
               variant="primary"
               icon={<Mail className="size-4" />}
@@ -142,14 +142,14 @@ export default function Security({ section = 'all' }: { section?: 'all' | 'passw
       {section === 'password' && <Notice>忘记密码时请联系服务管理员重置。修改密码会使其他设备上的登录失效。</Notice>}
       {section === 'all' && <Card>
         <CardHeader title="忘记密码" />
-        <div className="space-y-3 p-5 text-[13.5px] leading-relaxed text-mist-600">
+        <div className="space-y-3 p-5 text-sm leading-relaxed text-mist-600">
           <p>界面不提供「忘记密码」。忘记时在服务器上按用户名重置：</p>
-          <pre className="flex items-center gap-2 overflow-x-auto rounded-lg bg-mist-900 px-4 py-3 font-mono text-[13px] text-mist-100"><Terminal className="size-4 shrink-0 text-mist-400" />docker compose exec app ops reset-password &lt;username&gt;</pre>
+          <pre className="flex items-center gap-2 overflow-x-auto rounded-lg bg-mist-900 px-4 py-3 font-mono text-sm text-mist-100"><Terminal className="size-4 shrink-0 text-mist-400" />docker compose exec app ops reset-password &lt;username&gt;</pre>
           <p className="text-xs text-mist-400">本地：<code className="rounded bg-mist-100 px-1">go run ./cmd/ops reset-password &lt;username&gt;</code>。重置后该用户所有登录失效。</p>
         </div>
       </Card>}
       {section === 'all' && sys && (
-        <Card className="p-5 text-[13px] text-mist-600">
+        <Card className="p-5 text-sm text-mist-600">
           <div className="grid gap-2 sm:grid-cols-3">
             <div><span className="text-mist-400">版本 </span>{sys.version}</div>
             <div><span className="text-mist-400">数据占用 </span>{fmtBytes(sys.data_bytes)}</div>
@@ -223,7 +223,7 @@ function MCPTokenCard() {
           <span className="text-mist-500">{token.scopes.join('、')}</span>
           <Badge tone={token.status === 'active' ? 'green' : 'gray'}>{token.status === 'active' ? '启用' : '已撤销'}</Badge>
           <span className="text-mist-400">{token.last_used_at ? `最近使用 ${fmtTime(token.last_used_at, true)}` : `创建于 ${fmtTime(token.created_at, true)}`}</span>
-          {token.status === 'active' && <button type="button" className="ml-auto text-[11.5px] text-danger underline-offset-2 hover:underline"
+          {token.status === 'active' && <button type="button" className="ml-auto text-xs text-danger underline-offset-2 hover:underline"
             onClick={async () => {
               try {
                 const { del } = await import('@/lib/api')
@@ -238,7 +238,7 @@ function MCPTokenCard() {
         {(tokens.data?.tokens ?? []).length === 0 && <p className="text-xs text-mist-500">还没有令牌。</p>}
       </div>
     </div>
-    <div className="border-t border-mist-100 px-5 py-3 text-[11.5px] text-mist-500">撤销立即生效；令牌无法恢复，只能重新创建。</div>
+    <div className="border-t border-mist-100 px-5 py-3 text-xs text-mist-500">撤销立即生效；令牌无法恢复，只能重新创建。</div>
   </Card>
 }
 
@@ -324,7 +324,7 @@ function BrowserPolicyCard() {
         </Field>
         <Field label="有效期（分钟，≤2880）" hint="单次最长 2880 分钟；到期后自动失效。"><Input value={minutes} onChange={(e) => setMinutes(e.target.value)} /></Field>
         <Field className="@[720px]:col-span-2" label="URL 模式（每行一条，https://域名/路径前缀）" hint="必须是 https://域名/路径前缀；不支持全站通配。">
-          <textarea className="w-full rounded-lg border border-mist-200 bg-white px-2.5 py-2 text-[12px] leading-relaxed outline-none focus:border-ink-300 focus:ring-2 focus:ring-ink-100" rows={3} value={patterns}
+          <textarea className="w-full rounded-lg border border-mist-200 bg-white px-2.5 py-2 text-xs leading-relaxed outline-none focus:border-ink-300 focus:ring-2 focus:ring-ink-100" rows={3} value={patterns}
             onChange={(e) => setPatterns(e.target.value)} placeholder={"https://mp.weixin.qq.com/cgi-bin/home\nhttps://www.xiaohongshu.com/user/profile"} />
         </Field>
       </div>

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Bell, ChevronDown, ChevronRight, Clock, LayoutDashboard, LogOut, Search, Settings2, Sparkles, UserCircle2 } from 'lucide-react'
+import { Bell, ChevronDown, ChevronRight, Clock, LayoutDashboard, LogOut, Search, Settings2, UserCircle2 } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Select, cn, platformLabel } from '@/components/ui'
@@ -12,6 +12,17 @@ import { useAgentBootstrap, type AgentRole } from '@/lib/agent'
 import { useAgentRoleSelection } from '@/lib/agent-role-selection'
 import { useCanWrite, useCurrentAccount, useMe } from '@/lib/session'
 import { useRecentWorks } from '@/lib/v3'
+import { UsageMenuEntry } from './today-usage'
+
+// I1：品牌标记使用中性的「P + Gamboge 圆点」SVG，Sparkles 只留给真正的 AI 生成动作。
+function BrandGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+      <path d="M9 22V10h6.5a4.5 4.5 0 010 9H12" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <circle cx="22.5" cy="21.5" r="2.6" fill="var(--ops-confirm, #C5791E)" />
+    </svg>
+  )
+}
 
 export type MenuItem = {
   label: string
@@ -34,7 +45,7 @@ export function Brand({ desktop }: { desktop: boolean }) {
     // 品牌从标题栏下移到侧栏顶部：折叠态竖排（图标 + 文字），展开态横排，两态共用同一槽位居中。
     return (
       <div className="desktop-rail-brand" title="OPS 灵感空间">
-        <span className="desktop-rail-brand-mark"><Sparkles aria-hidden="true" /></span>
+        <span className="desktop-rail-brand-mark"><BrandGlyph className="size-[18px]" /></span>
         <span className="desktop-rail-brand-text">
           <span className="desktop-rail-brand-ops">OPS</span>
           <span className="desktop-rail-brand-name">灵感空间</span>
@@ -45,15 +56,12 @@ export function Brand({ desktop }: { desktop: boolean }) {
   return (
     <div className="flex h-14 shrink-0 items-center px-5">
       <div className="flex items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-ink-600 text-white shadow-[0_8px_20px_-10px_rgb(47_93_98/0.85)]">
-          <svg viewBox="0 0 32 32" className="size-[22px]" aria-hidden>
-            <path d="M9 22V10h6.5a4.5 4.5 0 010 9H12" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-            <circle cx="22.5" cy="21.5" r="2.6" fill="#E0A526" />
-          </svg>
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-600 text-white shadow-[0_8px_20px_-10px_rgb(47_93_98/0.85)]">
+          <BrandGlyph className="size-[22px]" />
         </div>
         <div className="min-w-0">
-          <div className="font-display text-[17px] font-bold leading-tight tracking-tight text-mist-900">内容运营助手</div>
-          <div className="mt-0.5 text-[11px] text-mist-400">写得清楚，发得合规</div>
+          <div className="text-lg font-semibold leading-tight text-mist-900">内容运营助手</div>
+          <div className="mt-0.5 text-xs text-mist-500">写得清楚，发得合规</div>
         </div>
       </div>
     </div>
@@ -83,7 +91,7 @@ export function NavItem({ to, icon: Icon, children, end }: { to: string; icon: t
       onClick={() => setHint(null)}
       className={({ isActive }) =>
         cn(
-          'group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[14.5px] transition-all',
+          'group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-base transition-all',
           isActive
             ? 'bg-ink-600 font-semibold text-white shadow-[0_10px_24px_-12px_rgb(47_93_98/0.9)]'
             : 'font-medium text-mist-600 hover:bg-mist-100/90 hover:text-mist-900',
@@ -111,10 +119,10 @@ export function RecentWorks() {
   if (recent.length === 0) return null
   return (
     <div className="pt-5">
-      <div className="mb-1.5 flex items-center gap-1.5 px-3 text-[11px] font-semibold tracking-[0.16em] text-mist-400"><Clock className="size-3" />最近打开</div>
+      <div className="mb-1.5 flex items-center gap-1.5 px-3 text-xs font-medium text-mist-500"><Clock className="size-3" />最近打开</div>
       {recent.map((r) => (
         <Link key={r.link} to={r.link} title={r.title}
-          className={cn('block truncate rounded-xl px-3 py-1.5 text-[13px] transition', loc.pathname.startsWith(r.link) ? 'bg-mist-100 font-medium text-mist-900' : 'text-mist-600 hover:bg-mist-100/90 hover:text-mist-900')}>
+          className={cn('block truncate rounded-xl px-3 py-1.5 text-sm transition', loc.pathname.startsWith(r.link) ? 'bg-mist-100 font-medium text-mist-900' : 'text-mist-600 hover:bg-mist-100/90 hover:text-mist-900')}>
           {r.title}
         </Link>
       ))}
@@ -173,17 +181,17 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
           open || inSettings ? 'border-ink-300 shadow-card' : 'border-mist-200 hover:border-mist-300',
         )}
       >
-        <div className="flex size-7 items-center justify-center rounded-full bg-ink-700 text-[11px] font-bold text-white">
+        <div className="flex size-7 items-center justify-center rounded-full bg-ink-700 text-xs font-bold text-white">
           {username?.[0]?.toUpperCase() || '?'}
         </div>
-        <span className="hidden max-w-[6.5rem] truncate text-[13px] font-medium text-mist-800 sm:block">{username || '用户'}</span>
+        <span className="hidden max-w-[6.5rem] truncate text-sm font-medium text-mist-800 sm:block">{username || '用户'}</span>
         <Settings2 className={cn('size-3.5 shrink-0 text-mist-400', (open || inSettings) && 'text-ink-600')} />
       </button>
-      {desktop && unread > 0 && <span data-testid="desktop-user-unread" aria-label={`${unread} 条未读通知`} className="pointer-events-none absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-xhs px-1 text-[10px] font-bold text-white">{unread > 99 ? '99+' : unread}</span>}
+      {desktop && unread > 0 && <span data-testid="desktop-user-unread" aria-label={`${unread} 条未读通知`} className="pointer-events-none absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-xhs px-1 text-xs font-bold text-white">{unread > 99 ? '99+' : unread}</span>}
       {open && (
         <div role="menu" className={cn('absolute z-40 w-[260px] animate-fade-in rounded-xl border border-mist-200 bg-white p-1.5 shadow-pop', desktop ? 'desktop-user-popup' : 'right-0 top-[calc(100%+8px)]')}>
           {desktop ? <>
-          <button type="button" role="menuitem" aria-label="切换工作区与账号" title={`${me?.workspace?.name ?? ''} / ${current ? `${platformLabel[current.platform]} · ${current.name}` : '选择账号'}`} onClick={() => { setOpen(false); window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST)) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><UserCircle2 className="size-4" /> 切换工作区与账号</button>
+          <button type="button" role="menuitem" aria-label="切换工作区与账号" title={`${me?.workspace?.name ?? ''} / ${current ? `${platformLabel[current.platform]} · ${current.name}` : '选择账号'}`} onClick={() => { setOpen(false); window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST)) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 hover:bg-mist-50"><UserCircle2 className="size-4" /> 切换工作区与账号</button>
           {agentRolesEnabled && accountMenuRoles.length > 0 && (
             <div className="desktop-user-role-section" data-testid="desktop-user-role-section">
               <label className="desktop-user-role-label" htmlFor="desktop-user-role-select">执行角色</label>
@@ -203,12 +211,14 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
               </Select>
             </div>
           )}
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:notifications')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><Bell className="size-4" />通知与 AI 任务 {unread > 0 && <span className="ml-auto text-xs text-xhs">{unread > 99 ? '99+' : unread}</span>}</button>
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:palette')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><Search className="size-4" />搜索与命令 <span className="ml-auto text-xs text-mist-400">Ctrl+K</span></button>
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:notifications')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 hover:bg-mist-50"><Bell className="size-4" />通知与 AI 任务 {unread > 0 && <span className="ml-auto text-xs text-xhs">{unread > 99 ? '99+' : unread}</span>}</button>
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); window.dispatchEvent(new Event('ops:palette')) }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 hover:bg-mist-50"><Search className="size-4" />搜索与命令 <span className="ml-auto text-xs text-mist-400">Ctrl+K</span></button>
           <ThemeToggle onToggle={() => { setOpen(false); ref.current?.querySelector<HTMLButtonElement>('.desktop-user-trigger')?.focus() }} />
-          <button type="button" role="menuitem" onClick={() => { setOpen(false); navigate('/settings/preferences') }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-700 hover:bg-mist-50"><Settings2 className="size-4" /> 设置…</button>
+          <button type="button" role="menuitem" onClick={() => { setOpen(false); navigate('/settings/preferences') }} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 hover:bg-mist-50"><Settings2 className="size-4" /> 设置…</button>
           </> : <>
-          <div className="px-2.5 pb-1.5 pt-1.5 text-[11px] font-semibold tracking-wider text-mist-400">工作区设置</div>
+          <UsageMenuEntry />
+          <div className="my-1 border-t border-mist-100" />
+          <div className="px-2.5 pb-1.5 pt-1.5 text-xs font-medium text-mist-500">工作区设置</div>
           {common.map((item) => (
             <button
               key={item.to}
@@ -216,7 +226,7 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
               role="menuitem"
               onClick={() => { setOpen(false); navigate(item.to) }}
               className={cn(
-                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] transition',
+                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition',
                 loc.pathname.startsWith(item.to) ? 'bg-ink-50 font-medium text-ink-700' : 'text-mist-700 hover:bg-mist-50',
               )}
             >
@@ -232,7 +242,7 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
               localStorage.setItem('ops-settings-advanced-open', next ? '1' : '0')
               return next
             })}
-            className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13px] font-medium text-mist-500 hover:bg-mist-50"
+            className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm font-medium text-mist-500 hover:bg-mist-50"
           >
             高级设置
             {advancedOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
@@ -244,7 +254,7 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
               role="menuitem"
               onClick={() => { setOpen(false); navigate(item.to) }}
               className={cn(
-                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] transition',
+                'flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition',
                 loc.pathname.startsWith(item.to) ? 'bg-ink-50 font-medium text-ink-700' : 'text-mist-700 hover:bg-mist-50',
               )}
             >
@@ -258,7 +268,7 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
             type="button"
             role="menuitem"
             onClick={() => { setOpen(false); onLogout() }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-mist-600 transition hover:bg-mist-50 hover:text-danger"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-600 transition hover:bg-mist-50 hover:text-danger"
           >
             <LogOut className="size-4 opacity-80" />
             退出登录
@@ -316,7 +326,7 @@ export function ContextMenu({ x, y, items, onClose }: { x: number; y: number; it
             disabled={item.disabled}
             onClick={() => { onClose(); item.onClick?.() }}
             className={cn(
-              'flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13px] transition',
+              'flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition',
               item.danger ? 'text-danger hover:bg-orange-50' : 'text-mist-700 hover:bg-mist-50',
               item.disabled && 'cursor-not-allowed opacity-40',
             )}

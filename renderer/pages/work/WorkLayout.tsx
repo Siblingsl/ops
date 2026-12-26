@@ -108,11 +108,11 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-workbar > .
   align-items: center;
   gap: 6px;
   color: var(--ops-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
 }
-.w00-eyebrow .w00-back { margin-left: -6px; border-radius: 7px; padding: 4px; color: var(--ops-soft-text); }
+.w00-eyebrow .w00-back { margin-left: -6px; border-radius: 8px; padding: 4px; color: var(--ops-soft-text); }
 .w00-eyebrow .w00-back:hover { background: var(--ops-subtle); color: var(--ops-text); }
 .w00-eyebrow-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ops-accent); }
 .w00-eyebrow-sep { color: var(--ops-border); }
@@ -122,7 +122,7 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title > :fi
   max-width: 100%;
   font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
   line-height: 1.22;
 }
 html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-title input { height: 38px; font-size: 28px; font-weight: 700; }
@@ -134,7 +134,7 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-subtitle { 
 .w00-toolbar-left { display: flex; min-width: 0; align-items: center; gap: 8px; }
 .w00-toolbar-left .work-template > span:first-child { display: none; }
 .w00-toolbar-left .work-template select { height: 32px; width: 142px; border-radius: 8px; padding: 0 10px; font-size: 12px; font-weight: 600; }
-.w00-toolbar-hint { color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
+.w00-toolbar-hint { color: var(--ops-soft-text); font-size: 12px; white-space: nowrap; }
 .w00-toolbar-actions { display: flex; min-width: 0; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; margin-left: auto; }
 .w00-toolbar-actions > button,
 .w00-toolbar-actions > div > button,
@@ -146,7 +146,7 @@ html[data-presentation='ops-creative-desktop'] .w00-work-layout .w00-subtitle { 
   padding: 0 9px;
   background: var(--ops-surface);
   color: var(--ops-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   box-shadow: none;
 }
@@ -165,20 +165,21 @@ html[data-presentation='ops-creative-desktop'] .w00-toolbar-actions .desktop-wor
   height: 33px;
   min-height: 33px;
   border-color: var(--ops-primary);
-  border-radius: 9px;
+  border-radius: 8px;
   padding-inline: 13px;
   background: var(--ops-primary);
   color: var(--ops-primary-fg);
 }
 html[data-presentation='ops-creative-desktop'] .w00-flow { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 20px; border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 36%, var(--ops-surface)); }
-html[data-presentation='ops-creative-desktop'] .w00-flow-label { flex: 0 0 auto; color: var(--ops-soft-text); font-size: 11.5px; font-weight: 600; letter-spacing: .01em; }
+html[data-presentation='ops-creative-desktop'] .w00-flow-label { flex: 0 0 auto; color: var(--ops-soft-text); font-size: 12px; font-weight: 600; letter-spacing: 0; }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav { display: flex; width: fit-content; min-width: 0; flex-wrap: wrap; align-items: center; gap: 2px; border-radius: 0; padding: 0; background: transparent; }
-html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 30px; gap: 6px; border-radius: 999px; padding: 0 10px; background: transparent; color: var(--ops-muted); font-size: 12.5px; font-weight: 550; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 30px; gap: 6px; border-radius: 999px; padding: 0 10px; background: transparent; color: var(--ops-muted); font-size: 12px; font-weight: 500; }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a:hover { background: var(--ops-surface); color: var(--ops-text); }
-html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] { background: var(--ops-primary); color: var(--ops-primary-fg); box-shadow: none; font-weight: 650; }
-html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 10px; font-weight: 800; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] { background: var(--ops-primary); color: var(--ops-primary-fg); box-shadow: none; font-weight: 600; }
+html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; font-weight: 800; }
 html[data-presentation='ops-creative-desktop'] .w00-flow nav a[aria-current='page'] > span:first-child { background: rgb(255 255 255 / .22); color: var(--ops-on-strong); }
-.w00-flow-note { margin-left: auto; color: var(--ops-soft-text); font-size: 11px; white-space: nowrap; }
+.w00-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.w00-flow-note { flex: 0 0 auto; margin-left: auto; padding-left: 8px; color: var(--ops-muted); font-size: 12px; white-space: nowrap; }
 html[data-presentation='ops-creative-desktop'] .w00-family { border-top: 1px solid var(--ops-border); background: color-mix(in srgb, var(--ops-subtle) 26%, var(--ops-surface)); padding: 0 20px; }
 html[data-presentation='ops-creative-desktop'] .w00-family > button { height: 36px; }
 .w00-publish { flex: 0 0 auto; padding: 0 20px 6px; }
@@ -190,44 +191,44 @@ html[data-presentation='ops-creative-desktop'] .w00-body-focus .w00-outlet { fle
 .w00-overview { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 18px; align-items: start; padding: 0 20px; }
 html[data-presentation='ops-creative-desktop'] .w00-outlet.w00-outlet-overview { flex: 0 0 auto; height: auto; min-height: 0; padding-top: 18px; padding-bottom: 24px; }
 .w00-overview-rail { min-height: 0; padding: 20px 0 4px; }
-.w00-overview-rail-title { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px 8px; color: var(--ops-text); font-size: 12px; font-weight: 650; }
-.w00-overview-rail-title span { color: var(--ops-soft-text); font-size: 10.5px; font-weight: 400; }
-.w00-overview-step { display: flex; width: 100%; align-items: center; gap: 7px; border-radius: 6px; padding: 6px 8px; color: var(--ops-muted); font-size: 11.5px; text-align: left; }
+.w00-overview-rail-title { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px 8px; color: var(--ops-text); font-size: 12px; font-weight: 600; }
+.w00-overview-rail-title span { color: var(--ops-soft-text); font-size: 12px; font-weight: 400; }
+.w00-overview-step { display: flex; width: 100%; align-items: center; gap: 7px; border-radius: 6px; padding: 6px 8px; color: var(--ops-muted); font-size: 12px; text-align: left; }
 .w00-overview-step:hover { background: var(--ops-subtle); color: var(--ops-text); }
 .w00-overview-step.active { background: var(--ops-accent-soft); color: var(--ops-accent); font-weight: 600; }
 .w00-overview-step.done { color: var(--ops-muted); }
-.w00-overview-step-dot { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 999px; background: transparent; color: var(--ops-soft-text); font-size: 9px; font-weight: 700; }
+.w00-overview-step-dot { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 999px; background: transparent; color: var(--ops-soft-text); font-size: 12px; font-weight: 700; }
 .w00-overview-step.done .w00-overview-step-dot { background: transparent; color: var(--ops-accent); }
 .w00-overview-step.active .w00-overview-step-dot { background: var(--ops-accent-soft); color: var(--ops-accent); }
-.w00-overview-step-extra { margin-left: auto; color: var(--ops-soft-text); font-size: 10px; }
+.w00-overview-step-extra { margin-left: auto; color: var(--ops-soft-text); font-size: 12px; }
 .w00-overview-step.active .w00-overview-step-extra { color: var(--ops-accent); }
-.w00-overview-group { margin: 18px 0 6px 8px; color: var(--ops-soft-text); font-size: 10.5px; }
-.w00-overview-toc { display: flex; width: 100%; min-width: 0; align-items: flex-start; gap: 6px; border-radius: 5px; padding: 4px 8px; color: var(--ops-muted); font-size: 10.5px; text-align: left; }
+.w00-overview-group { margin: 18px 0 6px 8px; color: var(--ops-soft-text); font-size: 12px; }
+.w00-overview-toc { display: flex; width: 100%; min-width: 0; align-items: flex-start; gap: 6px; border-radius: 6px; padding: 4px 8px; color: var(--ops-muted); font-size: 12px; text-align: left; }
 .w00-overview-toc:hover { background: var(--ops-subtle); color: var(--ops-text); }
-.w00-overview-toc-num { flex: 0 0 auto; color: var(--ops-soft-text); font-family: ui-monospace, monospace; font-size: 9.5px; line-height: 1.55; }
+.w00-overview-toc-num { flex: 0 0 auto; color: var(--ops-soft-text); font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.55; }
 .w00-overview-toc-text { min-width: 0; line-height: 1.55; }
 .w00-overview-props { display: grid; gap: 5px; margin-top: 20px; border-top: 1px solid var(--ops-border); padding: 10px 8px 0; }
-.w00-overview-props button { display: flex; align-items: center; gap: 6px; color: var(--ops-muted); font-size: 11px; text-align: left; }
+.w00-overview-props button { display: flex; align-items: center; gap: 6px; color: var(--ops-muted); font-size: 12px; text-align: left; }
 .w00-overview-props button:hover { color: var(--ops-accent-ink); }
 .w00-overview-doc { min-width: 0; border-radius: 8px; background: var(--ops-surface); padding: 26px 32px 30px; }
-.w00-overview-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--ops-soft-text); font-size: 11px; }
-.w00-overview-format { border-radius: 4px; padding: 2px 6px; background: var(--ops-accent-soft); color: var(--ops-accent-ink); font-size: 10.5px; font-weight: 600; }
-.w00-overview-title { margin: 0 0 9px; color: var(--ops-text); font-family: var(--font-serif, Georgia, serif); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; }
-.w00-overview-summary { margin: 0 0 16px; color: var(--ops-muted); font-size: 12.5px; line-height: 1.8; }
-.w00-overview-viewpoint { margin: 14px 0 18px; border-radius: 4px; border-left: 2px solid var(--ops-primary); background: color-mix(in srgb, var(--ops-accent-soft) 70%, var(--ops-surface)); padding: 10px 12px; color: var(--ops-text); font-size: 12px; line-height: 1.8; }
-.w00-overview-viewpoint b { color: var(--ops-accent-ink); font-size: 11px; }
+.w00-overview-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--ops-soft-text); font-size: 12px; }
+.w00-overview-format { border-radius: 6px; padding: 2px 6px; background: var(--ops-accent-soft); color: var(--ops-accent-ink); font-size: 12px; font-weight: 600; }
+.w00-overview-title { margin: 0 0 9px; color: var(--ops-text); font-size: 22px; font-weight: 700; letter-spacing: 0; line-height: 1.45; }
+.w00-overview-summary { margin: 0 0 16px; color: var(--ops-muted); font-size: 12px; line-height: 1.8; }
+.w00-overview-viewpoint { margin: 14px 0 18px; border-radius: 6px; border-left: 2px solid var(--ops-primary); background: color-mix(in srgb, var(--ops-accent-soft) 70%, var(--ops-surface)); padding: 10px 12px; color: var(--ops-text); font-size: 12px; line-height: 1.8; }
+.w00-overview-viewpoint b { color: var(--ops-accent-ink); font-size: 12px; }
 .w00-overview-viewpoint p { margin: 4px 0 0; }
 .w00-overview-section { margin-top: 20px; }
-.w00-overview-section h3 { margin: 0 0 7px; color: var(--ops-text); font-size: 14px; font-weight: 650; }
-.w00-overview-section p { margin: 0; color: var(--ops-text); font-size: 12.5px; line-height: 1.95; white-space: pre-wrap; }
-.w00-overview-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 7px; color: var(--ops-soft-text); font-size: 10.5px; }
+.w00-overview-section h3 { margin: 0 0 7px; color: var(--ops-text); font-size: 14px; font-weight: 600; }
+.w00-overview-section p { margin: 0; color: var(--ops-text); font-size: 12px; line-height: 1.95; white-space: pre-wrap; }
+.w00-overview-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 7px; color: var(--ops-soft-text); font-size: 12px; }
 .w00-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; border-top: 1px solid var(--ops-border); padding-top: 14px; }
 .w00-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .w00-overview-card { min-width: 0; border: 1px solid var(--ops-border); border-radius: 8px; background: var(--ops-surface); padding: 10px; }
-.w00-overview-card-img { width: 100%; aspect-ratio: 3 / 4; border-radius: 5px; object-fit: cover; }
-.w00-overview-card-placeholder { display: flex; aspect-ratio: 3 / 4; align-items: center; justify-content: center; border-radius: 5px; background: var(--ops-subtle); color: var(--ops-soft-text); font-size: 11px; }
-.w00-overview-card-title { margin-top: 8px; color: var(--ops-text); font-size: 12px; font-weight: 650; }
-.w00-overview-card-body { margin: 4px 0 0; color: var(--ops-muted); font-size: 11px; line-height: 1.7; }
+.w00-overview-card-img { width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; object-fit: cover; }
+.w00-overview-card-placeholder { display: flex; aspect-ratio: 3 / 4; align-items: center; justify-content: center; border-radius: 6px; background: var(--ops-subtle); color: var(--ops-soft-text); font-size: 12px; }
+.w00-overview-card-title { margin-top: 8px; color: var(--ops-text); font-size: 12px; font-weight: 600; }
+.w00-overview-card-body { margin: 4px 0 0; color: var(--ops-muted); font-size: 12px; line-height: 1.7; }
 .w00-overview-empty { border: 1px dashed var(--ops-border); border-radius: 8px; padding: 28px; color: var(--ops-soft-text); font-size: 12px; text-align: center; }
 @media (max-width: 1020px) {
   .w00-overview { grid-template-columns: 176px minmax(0, 1fr); gap: 18px; padding: 0 20px; }
@@ -250,8 +251,8 @@ html[data-presentation='ops-creative-desktop'] .w00-outlet.w00-outlet-overview {
   .w00-toolbar { margin-top: 6px; padding-top: 7px; }
   html[data-presentation='ops-creative-desktop'] .w00-flow { min-height: 40px; gap: 8px; padding-inline: 16px; }
   html[data-presentation='ops-creative-desktop'] .w00-flow nav { flex-wrap: nowrap; }
-  html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 28px; padding-inline: 8px; font-size: 11px; }
-  html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { width: 15px; height: 15px; font-size: 9px; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow nav a { height: 28px; padding-inline: 8px; font-size: 12px; }
+  html[data-presentation='ops-creative-desktop'] .w00-flow nav a > span:first-child { width: 15px; height: 15px; font-size: 12px; }
   .w00-publish { padding-inline: 16px; }
   .w00-publish [data-testid^='publish-platform-'] { padding-right: 54px; }
   .w00-outlet { padding: 10px 12px 14px; }
@@ -310,9 +311,9 @@ function PlanPopover({ work, onSaved }: { work: Work; onSaved: (w: Work) => void
               {work.assignee_id && !assignee && <option value={work.assignee_id}>当前负责人</option>}
             </Select>
           </Field>
-          <label className="flex items-start gap-2 text-[13px] text-mist-700">
+          <label className="flex items-start gap-2 text-sm text-mist-700">
             <Switch label="发布前需要审阅" checked={!!work.review_required} disabled={!canWrite} onChange={(v) => save({ review_required: v })} />
-            <span>发布前需要审阅<span className="block text-[11.5px] text-mist-400">检查确认后进入「待审阅」，由所有者或指定的审阅人审阅通过后才能写入草稿或生成发布包（H-09）。</span></span>
+            <span>发布前需要审阅<span className="block text-xs text-mist-400">检查确认后进入「待审阅」，由所有者或指定的审阅人审阅通过后才能写入草稿或生成发布包（H-09）。</span></span>
           </label>
           {work.review_required && (
             <Field label="审阅人" hint="负责人不能审阅自己负责的作品；不指定时由所有者审阅">
@@ -351,8 +352,8 @@ function TemplateSwitch({ work, onSaved }: { work: Work; onSaved: (w: Work) => v
   }
   return (
     <div className="work-template flex shrink-0 items-center gap-1" title="切换模板只影响后续 AI 生成，不改已写段落">
-      <span className="hidden text-[11.5px] text-mist-500 xl:inline">模板</span>
-      <Select aria-label="切换创作模板" className="h-8 w-[118px] text-[12.5px]" disabled={!canWrite || work.locked}
+      <span className="hidden text-xs text-mist-500 xl:inline">模板</span>
+      <Select aria-label="切换创作模板" className="h-8 w-[118px] text-xs" disabled={!canWrite || work.locked}
         value={work.template_id ?? ''} onChange={(e) => void pick(e.target.value)}>
         <option value="">通用写法</option>
         {list.map((t) => <option key={t.id} value={t.id}>{t.name}{t.builtin ? '（内置）' : ''}</option>)}
@@ -386,7 +387,7 @@ function FamilyStrip({ work, desktop = false }: { work: Work; desktop?: boolean 
   }
   return (
     <div className={cn('border-t border-mist-100 bg-mist-50/60 px-5 py-2', desktop && 'w00-family')}>
-      <button type="button" aria-expanded={!collapsed} aria-controls="work-family-content" onClick={toggle} className="flex cursor-pointer items-center gap-1.5 text-[12px] text-mist-500 hover:text-mist-800">
+      <button type="button" aria-expanded={!collapsed} aria-controls="work-family-content" onClick={toggle} className="flex cursor-pointer items-center gap-1.5 text-xs text-mist-500 hover:text-mist-800">
         <Layers className="size-3.5" />版本族 · {list.length} 个版本
         {list.some((m) => m.needs_sync) && <Badge tone="gamboge">有版本需要同步</Badge>}
         {collapsed ? <ChevronDown className="size-3.5" /> : <ChevronUp className="size-3.5" />}
@@ -397,17 +398,17 @@ function FamilyStrip({ work, desktop = false }: { work: Work; desktop?: boolean 
           {list.map((m) => (
             <li key={m.id} className="w-52 shrink-0">
               <Link to={`/works/${m.id}`} tabIndex={collapsed ? -1 : undefined}
-                className={cn('block rounded-lg border bg-white p-2.5 text-[12.5px] transition hover:border-ink-300', m.id === work.id ? 'border-ink-400 ring-1 ring-ink-200' : 'border-mist-200')}>
+                className={cn('block rounded-lg border bg-white p-2.5 text-xs transition hover:border-ink-300', m.id === work.id ? 'border-ink-400 ring-1 ring-ink-200' : 'border-mist-200')}>
                 <div className="flex items-center gap-1.5">
                   <PlatformMark platform={m.platform} />
                   <span className="truncate text-mist-500">{m.account}</span>
-                  {m.depth === 0 ? <Badge tone="gray" className="ml-auto">源</Badge> : m.depth > 1 && <span className="ml-auto text-[10.5px] text-mist-400">第 {m.depth} 层</span>}
+                  {m.depth === 0 ? <Badge tone="gray" className="ml-auto">源</Badge> : m.depth > 1 && <span className="ml-auto text-xs text-mist-400">第 {m.depth} 层</span>}
                 </div>
                 <div className="mt-1 truncate font-medium text-mist-800">{m.title || '未命名'}</div>
                 <div className="mt-1.5 flex items-center gap-1.5">
                   <StatusBadge status={m.status} />
                   {m.needs_sync && <Badge tone="gamboge">需要同步</Badge>}
-                  {m.id === work.id && <span className="ml-auto text-[11px] text-ink-600">当前</span>}
+                  {m.id === work.id && <span className="ml-auto text-xs text-ink-600">当前</span>}
                 </div>
               </Link>
             </li>
@@ -494,8 +495,8 @@ function Versions({ work, open, onClose, onRestored }: { work: Work; open: boole
             <Notice tone={preview.restore.requires_h03 ? 'gamboge' : 'gray'}>{preview.restore.requires_h03 ? '大纲语义变化，恢复后需重新确认 H-03。' : '大纲语义未变化，保留当前 H-03 确认。'}</Notice>
             {preview.restore.preserved_additional_assets > 0 && <Notice tone="gray">快照后新增的 {preview.restore.preserved_additional_assets} 张作品图片会保留在历史图片之后。</Notice>}
           </div>}
-          <h3 className="font-display text-xl font-bold">{preview.snap.title || '未命名'}</h3>
-          {preview.snap.viewpoint && <p className="mt-2 rounded-lg bg-mist-50 p-3 text-[13px] text-mist-600">观点：{preview.snap.viewpoint}</p>}
+          <h3 className="text-xl font-bold">{preview.snap.title || '未命名'}</h3>
+          {preview.snap.viewpoint && <p className="mt-2 rounded-lg bg-mist-50 p-3 text-sm text-mist-600">观点：{preview.snap.viewpoint}</p>}
           {!preview.restore.legacy_text_only && <div className="mt-3 flex flex-wrap gap-2 text-xs text-mist-500">
             <Badge tone="gray">{preview.snap.content_format}</Badge>
             <Badge tone="gray">{preview.snap.cards?.length ?? 0} 张卡片</Badge>
@@ -506,13 +507,13 @@ function Versions({ work, open, onClose, onRestored }: { work: Work; open: boole
             {preview.snap.sections?.map((s: { heading: string; content_md: string }, i: number) => (
               <div key={i}>
                 {s.heading && <div className="mb-1 font-semibold text-mist-800">{s.heading}</div>}
-                <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-mist-600">{s.content_md || '（空）'}</p>
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-mist-600">{s.content_md || '（空）'}</p>
               </div>
             ))}
           </div>
           {preview.snap.panels?.length > 0 && <div className="mt-4 space-y-2 border-t border-mist-100 pt-4">
             <h4 className="text-sm font-semibold text-mist-800">漫画分格与气泡</h4>
-            {preview.snap.panels.map((panel: { id: string; scene: string; dialogue: string; bubbles?: { text: string }[] }, i: number) => <div key={panel.id} className="rounded-lg bg-mist-50 p-3 text-[13px]">
+            {preview.snap.panels.map((panel: { id: string; scene: string; dialogue: string; bubbles?: { text: string }[] }, i: number) => <div key={panel.id} className="rounded-lg bg-mist-50 p-3 text-sm">
               <div className="font-medium">第 {i + 1} 格{panel.scene ? ` · ${panel.scene}` : ''}</div>
               {panel.dialogue && <div className="mt-1">{panel.dialogue}</div>}
               {!!panel.bubbles?.length && <div className="mt-1 text-mist-500">气泡：{panel.bubbles.map((bubble) => bubble.text).join(' / ')}</div>}
@@ -525,7 +526,7 @@ function Versions({ work, open, onClose, onRestored }: { work: Work; open: boole
             <li key={v.version_no}>
               <button onClick={() => show(v.version_no)} className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-mist-50">
                 <span className="w-10 font-mono text-xs text-mist-400">v{v.version_no}</span>
-                <span className="min-w-0 flex-1 truncate text-[13.5px] text-mist-800">{v.title || '未命名'}</span>
+                <span className="min-w-0 flex-1 truncate text-sm text-mist-800">{v.title || '未命名'}</span>
                 <Badge tone={v.reason === 'ai' ? 'ink' : v.reason === 'check' ? 'gamboge' : 'gray'}>{reasonLabel[v.reason]}</Badge>
                 <span className="w-28 text-right text-xs text-mist-400">{fmtTime(v.created_at)}</span>
               </button>
@@ -812,11 +813,11 @@ export default function WorkLayout() {
         if (isEnterWithoutComposition(e.nativeEvent)) { e.preventDefault(); void saveTitle() }
         if (e.key === 'Escape') { setRenaming(false); setTitleDraft(work.title) }
       }}
-      className="w00-title-input w-full rounded border border-ink-300 px-1.5 py-0.5 text-[14.5px] font-semibold text-mist-900 outline-none" />
+      className="w00-title-input w-full rounded border border-ink-300 px-1.5 py-0.5 text-base font-semibold text-mist-900 outline-none" />
   ) : (
     <button type="button" disabled={!canWrite || work.locked} onClick={() => { setTitleDraft(work.title); setRenaming(true) }}
       title={work.title ? `${work.title}${canWrite && !work.locked ? '（点击修改标题）' : ''}` : undefined}
-      className={cn('w00-title-button block max-w-full truncate text-left text-[14.5px] font-semibold text-mist-900', canWrite && !work.locked && 'cursor-pointer rounded px-1 hover:bg-mist-100')}>
+      className={cn('w00-title-button block max-w-full truncate text-left text-base font-semibold text-mist-900', canWrite && !work.locked && 'cursor-pointer rounded px-1 hover:bg-mist-100')}>
       {work.title || <span className="text-mist-400">未命名作品 · 点击命名</span>}
     </button>
   )
@@ -826,7 +827,7 @@ export default function WorkLayout() {
       {editorPath && desktopPresentation && <span className="w00-saved-pill shrink-0">已保存 {new Date(work.updated_at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}</span>}
       {todos.length > 0 && todosDone < todos.length && (
         <Link to={`/works/${work.id}/${wx ? 'push' : 'pack'}`} title="在平台后台还要完成的事项"
-          className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-[11.5px] text-gamboge-700 hover:bg-gamboge-100 sm:inline">
+          className="hidden shrink-0 rounded-full bg-gamboge-50 px-2 py-0.5 text-xs text-gamboge-700 hover:bg-gamboge-100 sm:inline">
           待办 {todosDone}/{todos.length}
         </Link>
       )}
@@ -842,10 +843,10 @@ export default function WorkLayout() {
         <div className="w00-presence hidden shrink-0 items-center gap-1 md:flex" title={presence.map((p) => `${p.username} 正在查看`).join('\n')}>
           <div className="flex -space-x-1.5">
             {presence.slice(0, 3).map((p) => (
-              <span key={p.user_id} className="flex size-6 items-center justify-center rounded-full border-2 border-white bg-gamboge-400 text-[10px] font-bold text-mist-900">{p.username[0]?.toUpperCase()}</span>
+              <span key={p.user_id} className="flex size-6 items-center justify-center rounded-full border-2 border-white bg-gamboge-400 text-xs font-bold text-mist-900">{p.username[0]?.toUpperCase()}</span>
             ))}
           </div>
-          <span className="text-[11.5px] text-mist-500">{presence.length === 1 ? `${presence[0].username} 也在这里` : `${presence.length} 人也在这里`}</span>
+          <span className="text-xs text-mist-500">{presence.length === 1 ? `${presence[0].username} 也在这里` : `${presence.length} 人也在这里`}</span>
         </div>
       )}
     </>
@@ -913,7 +914,7 @@ export default function WorkLayout() {
             <PlatformMark platform={work.platform} size="sm" />
             <div className="desktop-work-title min-w-0">
               {titleControl}
-              <div className="truncate text-[11.5px] text-mist-500" title={subtitle}>{subtitle}</div>
+              <div className="truncate text-xs text-mist-500" title={subtitle}>{subtitle}</div>
             </div>
             {metaNodes}
             <div className={cn('work-header-actions ml-auto flex shrink-0 items-center gap-1', !focus && 'lg:ml-0')}>
@@ -929,10 +930,10 @@ export default function WorkLayout() {
           <nav aria-label="发布进度">
             {steps.map((s, i) => (
               <NavLink key={s.to} to={s.to} end={s.end}
-                className={({ isActive }) => cn('flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] transition',
+                className={({ isActive }) => cn('flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm transition',
                   isActive ? 'bg-ink-600 font-medium text-white' : 'text-mist-500 hover:bg-mist-100 hover:text-mist-800')}>
                 {({ isActive }) => <>
-                  <span className={cn('flex size-4 items-center justify-center rounded-full text-[10px] font-bold',
+                  <span className={cn('flex size-4 items-center justify-center rounded-full text-xs font-bold',
                     isActive ? 'bg-white/25' : s.done ? 'bg-ink-100 text-ink-700' : 'bg-mist-200 text-mist-500')}>
                     {s.done && !isActive ? <Check className="size-2.5" /> : i + 1}
                   </span>
@@ -941,7 +942,7 @@ export default function WorkLayout() {
               </NavLink>
             ))}
           </nav>
-          <span className="w00-flow-note">与左栏共用「创作」完成判定 · 点步骤可跳转</span>
+          <span className="w00-flow-note">点击步骤可直接跳转</span>
         </div>}
         {!focus && !comparePath && <FamilyStrip work={work} desktop={desktopPresentation} />}
         {!canWrite && (
@@ -952,27 +953,27 @@ export default function WorkLayout() {
           </div>
         )}
         {work.locked && (
-          <div className="flex items-center gap-3 border-t border-emerald-100 bg-emerald-50 px-5 py-2 text-[13px] text-emerald-800">
+          <div className="flex items-center gap-3 border-t border-emerald-100 bg-emerald-50 px-5 py-2 text-sm text-emerald-800">
             <Lock className="size-4" />已发布的作品默认只读。修改不会同步到平台。
             {canWrite && <Button size="sm" variant="secondary" className="ml-auto" onClick={unlock}>解锁编辑</Button>}
           </div>
         )}
         {work.source_updated && !comparePath && (
-          <div className="border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-[13px] text-gamboge-700">
+          <div className="border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-sm text-gamboge-700">
             {comic
               ? '源稿已更新。衍生漫画不会自动同步，请在漫画编辑器中核对并改写旁白、对白。'
               : '源稿已更新。衍生作品不会自动重新改写，可以在「对照改写」中对需要的段落重新改写。'}
           </div>
         )}
         {platformSourceChanged && work.revision > 1 && (
-          <div className="flex flex-wrap items-center gap-3 border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-[13px] text-gamboge-800">
+          <div className="flex flex-wrap items-center gap-3 border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-sm text-gamboge-800">
             平台来源内容和本地草稿都已修改；系统不会自动合并。
             <Button size="sm" variant="secondary" className="ml-auto" disabled={platformSource.isLoading || !platformSourceDiff}
               onClick={() => setPlatformSourceDiffOpen(true)}>查看差异</Button>
           </div>
         )}
         {work.draft_maybe_published && (
-          <div className="flex items-center gap-3 border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-[13px] text-gamboge-800">
+          <div className="flex items-center gap-3 border-t border-gamboge-100 bg-gamboge-50 px-5 py-2 text-sm text-gamboge-800">
             草稿可能已从公众号草稿箱消失（或许已发表）。系统不会自动改状态。
             <Button size="sm" variant="secondary" className="ml-auto" onClick={async () => {
               try {
@@ -981,11 +982,11 @@ export default function WorkLayout() {
                 await q.refetch()
               } catch (e) { toast.error(errorMessage(e)) }
             }}>重新同步</Button>
-            <Link to={`/works/${work.id}/push`} className="text-[13px] font-medium underline">去回填</Link>
+            <Link to={`/works/${work.id}/push`} className="text-sm font-medium underline">去回填</Link>
           </div>
         )}
         {work.human_edit_ratio != null && (
-          <div className="border-t border-mist-100 bg-mist-50/80 px-5 py-1.5 text-[12px] text-mist-500">
+          <div className="border-t border-mist-100 bg-mist-50/80 px-5 py-1.5 text-xs text-mist-500">
             人工修改比例约 {Math.round(work.human_edit_ratio * 100)}%（相对 AI 初稿，仅自查参考）
           </div>
         )}
@@ -1005,7 +1006,7 @@ export default function WorkLayout() {
       </div>
       <Versions work={work} open={versions} onClose={() => setVersions(false)} onRestored={setWork} />
       {readonlyHelp && <Dialog open onClose={() => setReadonlyHelp(false)} title="观察者权限">
-        <p className="text-[13px] leading-7 text-mist-600">观察者可以阅读作品、发表评论和导出内容，但不能编辑段落、生成内容、检查确认、派生、复制或推送。需要编辑权限时，请联系工作区所有者调整成员角色。</p>
+        <p className="text-sm leading-7 text-mist-600">观察者可以阅读作品、发表评论和导出内容，但不能编辑段落、生成内容、检查确认、派生、复制或推送。需要编辑权限时，请联系工作区所有者调整成员角色。</p>
       </Dialog>}
       {forms && <FormOrchestrationDialog open onClose={() => setForms(false)} work={work} onDerive={() => setDerive(true)} />}
       {derive && <DeriveDialog open onClose={() => setDerive(false)} workId={work.id} platform={work.platform} format={work.content_format} />}
@@ -1014,11 +1015,11 @@ export default function WorkLayout() {
         <div className="grid gap-4 md:grid-cols-2">
           <section className="min-w-0">
             <h3 className="mb-2 text-sm font-semibold text-mist-800">平台当前内容：移除或变更部分</h3>
-            <pre className="max-h-[55vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-mist-200 bg-mist-50 p-4 font-sans text-[13px] leading-6">{platformSourceDiff.source || '（此处没有待移除的文字）'}</pre>
+            <pre className="max-h-[55vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-mist-200 bg-mist-50 p-4 font-sans text-sm leading-6">{platformSourceDiff.source || '（此处没有待移除的文字）'}</pre>
           </section>
           <section className="min-w-0">
             <h3 className="mb-2 text-sm font-semibold text-mist-800">本地草稿：新增或变更部分</h3>
-            <pre className="max-h-[55vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-mist-200 bg-white p-4 font-sans text-[13px] leading-6">{platformSourceDiff.local || '（此处没有新增的文字）'}</pre>
+            <pre className="max-h-[55vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-mist-200 bg-white p-4 font-sans text-sm leading-6">{platformSourceDiff.local || '（此处没有新增的文字）'}</pre>
           </section>
         </div>
       </Dialog>}

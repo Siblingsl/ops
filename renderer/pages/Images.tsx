@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ExternalLink, Images as ImagesIcon, Search, Sparkles } from 'lucide-react'
+import { ExternalLink, Images as ImagesIcon, Wand2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Button, Card, cn, Empty, Input, Notice, PageHeader, PageState, Select, Skeleton, Textarea } from '@/components/ui'
+import { FilterBar, FilterMore, FilterMoreField, FilterSearch, FilterSelect } from '@/components/filter-bar'
+import { Button, Card, cn, Empty, Notice, PageHeader, PageState, Skeleton, Textarea } from '@/components/ui'
 import { errorMessage, get, patch, post, rawRequest } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { fmtNum, relTime } from '@/lib/format'
@@ -83,7 +84,7 @@ export default function ImagesPage() {
   }, [worksQ.data, q.data])
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
   const list = q.data ?? []
-  const visibleList = desktopPresentation && imageQuery.trim()
+  const visibleList = imageQuery.trim()
     ? list.filter((asset) => `${asset.alt_text} ${asset.work_title} ${asset.account_name}`.toLocaleLowerCase().includes(imageQuery.trim().toLocaleLowerCase()))
     : list
   // MT-03：图库本身要能直接复用，不必记住图片再切回编辑器找一遍。
@@ -119,25 +120,39 @@ export default function ImagesPage() {
 
   return (
     <div className={cn('animate-fade-in', desktopPresentation ? 'desktop-image-page' : 'mx-auto max-w-6xl')}>
-      <PageHeader eyebrow={desktopPresentation ? undefined : '工作区'} title="图片库" desc={desktopPresentation ? '当前工作区的图片，打开详情即可查看来源、替代文字与复用位置。' : '汇总所有作品里的图片。要在别的作品里用，打开那篇作品的编辑器，点「从图片库选择」即可复用，不用重新上传。'} />
-      <Card className={cn('mb-4 flex flex-wrap items-center gap-2 p-3', desktopPresentation && 'desktop-image-toolbar')}>
-        {desktopPresentation && <label className="desktop-image-search"><Search aria-hidden="true" /><Input data-testid="desktop-image-search" value={imageQuery} onChange={(e) => setImageQuery(e.target.value)} placeholder="搜索图片描述" aria-label="搜索图片描述" /></label>}
-        {!desktopPresentation && <Select className="h-8 w-40 text-[12.5px]" value={account} onChange={(e) => set('account', e.target.value)} aria-label="按账号筛选">
+      <PageHeader eyebrow={desktopPresentation ? undefined : '工作区'} title="图片库" desc={desktopPresentation ? '当前工作区的图片，打开详情即可查看来源、替代文字与复用位置。' : '汇总所有作品里的图片；在作品编辑器点「从图片库选择」即可复用。'}
+        action={<Link to="/"><Button variant="primary">去写作品</Button></Link>} />
+      <FilterBar as="card" className={cn('mb-4', desktopPresentation && 'desktop-image-toolbar')}>
+        <FilterSearch
+          className={cn(desktopPresentation && 'desktop-image-search', !desktopPresentation && 'w-60')}
+          data-testid="desktop-image-search"
+          value={imageQuery}
+          onChange={(e) => setImageQuery(e.target.value)}
+          placeholder="搜索图片描述"
+          aria-label="搜索图片描述"
+        />
+        {!desktopPresentation && <FilterSelect width={160} value={account} onChange={(e) => set('account', e.target.value)} aria-label="按账号筛选">
           <option value="">全部账号</option>
           {(accounts ?? []).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-        </Select>}
-        <Select className={cn('h-8 w-48 text-[12.5px]', desktopPresentation && 'desktop-image-work-select')} value={workId} onChange={(e) => set('work', e.target.value)} aria-label="按作品筛选">
+        </FilterSelect>}
+        <FilterSelect width={desktopPresentation ? undefined : 192} className={desktopPresentation ? 'desktop-image-work-select' : undefined} value={workId} onChange={(e) => set('work', e.target.value)} aria-label="按作品筛选">
           <option value="">全部作品</option>
           {[...works.entries()].map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           {worksQ.data?.truncated && <option value="" disabled data-testid="work-options-truncated">仅显示前 1200 篇，更多作品请用搜索</option>}
-        </Select>
-        {!desktopPresentation && <Select className="h-8 w-36 text-[12.5px]" value={ai} onChange={(e) => set('ai', e.target.value)} aria-label="按来源筛选">
-          <option value="">全部图片</option>
-          <option value="0">实拍 / 上传</option>
-          <option value="1">AI 生成</option>
-        </Select>}
-        {!desktopPresentation && <span className="ml-auto text-[12px] text-mist-400">{fmtNum(visibleList.length)} 张</span>}
-      </Card>
+        </FilterSelect>
+        {!desktopPresentation && (
+          <FilterMore label="更多筛选">
+            <FilterMoreField label="图片来源">
+              <FilterSelect value={ai} onChange={(e) => set('ai', e.target.value)} aria-label="按来源筛选">
+                <option value="">全部图片</option>
+                <option value="0">实拍 / 上传</option>
+                <option value="1">AI 生成</option>
+              </FilterSelect>
+            </FilterMoreField>
+          </FilterMore>
+        )}
+        {!desktopPresentation && <span className="ml-auto text-xs text-mist-400">{fmtNum(visibleList.length)} 张</span>}
+      </FilterBar>
       {worksQ.isError && (
         <Notice tone="gamboge" role="alert" data-testid="works-error-notice" className="mb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -162,10 +177,10 @@ export default function ImagesPage() {
       ) : visibleList.length === 0 ? (
         <Card className="desktop-image-empty-card">
           <Empty className="desktop-image-empty" icon={<ImagesIcon className="size-5" />} title={account || workId || ai || imageQuery.trim() ? '没有符合条件的图片' : '图片库还是空的'}
-            desc={account || workId || ai || imageQuery.trim() ? '换个筛选条件试试。' : '在作品编辑器里上传或生成配图后，会自动汇总到这里。'}
+            desc={account || workId || ai || imageQuery.trim() ? '换个筛选条件试试。' : '在作品编辑器上传或生成配图后，会自动汇总到这里。'}
             action={account || workId || ai || imageQuery.trim()
-              ? <Button size="sm" onClick={() => { setParams({}, { replace: true }); setImageQuery('') }}>清除筛选</Button>
-              : <Link to="/"><Button size="sm" variant="primary">去写作品</Button></Link>} />
+              ? <Button variant="outline" onClick={() => { setParams({}, { replace: true }); setImageQuery('') }}>清除筛选</Button>
+              : <Link to="/"><Button variant="outline">去写作品</Button></Link>} />
         </Card>
       ) : (
         <div className={desktopPresentation ? 'desktop-image-grid' : 'grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'} data-testid={desktopPresentation ? 'desktop-image-grid' : undefined}>
@@ -173,10 +188,10 @@ export default function ImagesPage() {
             <button key={a.id} type="button" onClick={() => { setAltText(a.alt_text ?? ''); setOpen(a) }}
               className="group relative cursor-pointer overflow-hidden rounded-xl border border-mist-200 bg-mist-50 text-left transition hover:border-ink-400">
               <img src={`${assetUrl(a.url)}?variant=256`} alt={a.alt_text || ''} loading="lazy" className="aspect-square w-full object-cover" />
-              {a.ai_generated && <span className="absolute left-1.5 top-1.5 rounded bg-mist-900/70 px-1.5 text-[10.5px] text-white desktop-image-ai-badge">AI</span>}
+              {a.ai_generated && <span className="absolute left-1.5 top-1.5 rounded bg-mist-900/70 px-1.5 text-xs text-white desktop-image-ai-badge">AI</span>}
               <div className="bg-white px-2 py-1.5">
-                <div className="truncate text-[12.5px] font-medium text-mist-800">{a.work_title || '未命名'}</div>
-                <div className="truncate text-[11px] text-mist-400">{a.account_name || '—'}{a.created_at && ` · ${relTime(a.created_at)}`}</div>
+                <div className="truncate text-xs font-medium text-mist-800">{a.work_title || '未命名'}</div>
+                <div className="truncate text-xs text-mist-400">{a.account_name || '—'}{a.created_at && ` · ${relTime(a.created_at)}`}</div>
               </div>
             </button>
           ))}
@@ -186,7 +201,7 @@ export default function ImagesPage() {
         <Dialog open onClose={() => setOpen(null)} title={open.work_title || '未命名'} desc={`${open.account_name} · ${open.width}×${open.height} · ${open.ai_generated ? 'AI 生成' : '上传'}`} width="max-w-3xl" className="desktop-image-detail-dialog"
           footer={<div className="desktop-image-detail-actions flex flex-wrap items-center justify-between gap-2">
             {canWrite && <div className="flex gap-2">
-              <Button variant="ghost" icon={<Sparkles className="size-3.5" />} loading={suggestingAlt} disabled={savingAlt || suggestingAlt}
+              <Button variant="ghost" icon={<Wand2 className="size-3.5" />} loading={suggestingAlt} disabled={savingAlt || suggestingAlt}
                 onClick={async () => {
                   setSuggestingAlt(true)
                   try {
@@ -227,7 +242,7 @@ export default function ImagesPage() {
             </div>
           </div>}>
           <img src={assetUrl(open.url)} alt={open.alt_text || ''} className="desktop-image-detail-preview max-h-[55vh] w-full rounded-lg object-contain" />
-          <p className="mt-2 text-[12px] text-mist-500" data-testid="image-source">
+          <p className="mt-2 text-xs text-mist-500" data-testid="image-source">
             来自《{open.work_title || '未命名'}》{open.account_name ? ` · ${open.account_name}` : ''}。{!targetWorkId
               ? '要在别的作品里复用，先在作品编辑器里点「从图片库选择」。'
               : open.work_id === targetWorkId
@@ -235,13 +250,13 @@ export default function ImagesPage() {
                 : `可以直接加入《${targetLabel}》，同一张图不会重复占用上传额度。`}
           </p>
           <div className="mt-4 space-y-2">
-            <label htmlFor="image-alt-text" className="text-[13px] font-medium text-mist-700">替代文字</label>
+            <label htmlFor="image-alt-text" className="text-sm font-medium text-mist-700">替代文字</label>
             {canWrite
               ? <Textarea id="image-alt-text" value={altText} onChange={(e) => setAltText(e.target.value)} rows={3} placeholder="描述图片中重要的主体和信息" disabled={savingAlt || suggestingAlt} />
               : <>
                 <p className="text-sm text-mist-500">{open.alt_text || '尚未填写替代文字'}</p>
                 {/* P07 §9.4 设计增强：只读角色显式提示，权限仍以服务端 403 为准。 */}
-                <p className="text-[12px] text-mist-500" data-testid="image-readonly-hint">当前角色只读：可以查看与复制图片，不能修改替代文字或复用图片。</p>
+                <p className="text-xs text-mist-500" data-testid="image-readonly-hint">当前角色只读：可以查看与复制图片，不能修改替代文字或复用图片。</p>
               </>}
           </div>
         </Dialog>

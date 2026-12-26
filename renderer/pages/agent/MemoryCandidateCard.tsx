@@ -66,8 +66,8 @@ export function MemoryCandidateCard({
       const similar = similarBy[c.id] ?? []
       const hasSimilar = similar.length > 0
       return <div key={c.id} className="rounded-lg border border-mist-200 bg-white p-3" data-testid={`memory-candidate-${c.id}`}>
-        <p className="text-[13px] text-ink-700">{c.text}</p>
-        {hasSimilar && <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-[12px]" data-testid={`memory-similar-${c.id}`}>
+        <p className="text-sm text-ink-700">{c.text}</p>
+        {hasSimilar && <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs" data-testid={`memory-similar-${c.id}`}>
           <p className="font-medium text-amber-700">已有相似记忆（字面匹配，非语义判断）：</p>
           {similar.slice(0, 2).map((s) => <p key={s.id} className="mt-1 text-mist-600">{s.text}</p>)}
           <div className="mt-2 flex flex-wrap gap-2">

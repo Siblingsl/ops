@@ -198,18 +198,18 @@ export default function IntelligencePage() {
               {capturing ? '读取中…' : '从桌面浏览摘取本帖'}
             </Button>
           )}
-          <span className="text-[11px] text-mist-400">仅读取内置浏览当前打开的 Reddit 帖子可见内容，预览确认后单条保存。</span>
+          <span className="text-xs text-mist-400">仅读取内置浏览当前打开的 Reddit 帖子可见内容，预览确认后单条保存。</span>
         </div>
       )}
       {desktopDraft && (
         <Card className="mb-3 p-4" data-testid="intelligence-desktop-draft">
-          <p className="text-[13px] font-semibold text-mist-900">预览：确认后保存为情报信号</p>
-          <p className="mt-1 text-[12px] text-mist-700">r/{desktopDraft.subreddit} · {desktopDraft.title}</p>
-          <p className="mt-0.5 text-[11px] text-mist-500">
+          <p className="text-sm font-semibold text-mist-900">预览：确认后保存为情报信号</p>
+          <p className="mt-1 text-xs text-mist-700">r/{desktopDraft.subreddit} · {desktopDraft.title}</p>
+          <p className="mt-0.5 text-xs text-mist-500">
             {desktopDraft.url} · 分数 {desktopDraft.score ?? '未知'} · 评论 {desktopDraft.num_comments ?? '未知'}
           </p>
           {desktopDraft.comments.length > 0 && (
-            <ul className="mt-1 list-disc pl-4 text-[11px] text-mist-600">
+            <ul className="mt-1 list-disc pl-4 text-xs text-mist-600">
               {desktopDraft.comments.slice(0, 5).map((item, idx) => <li key={idx}>{item}</li>)}
             </ul>
           )}

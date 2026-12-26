@@ -434,7 +434,7 @@ export const PlainEditor = forwardRef<EditorHandle, Props>(function PlainEditor(
         document.execCommand('insertText', false, text)
       }}
       rows={3}
-      className="w-full resize-none overflow-hidden bg-transparent text-[15px] leading-[1.85] text-mist-800 outline-none placeholder:text-mist-400"
+      className="w-full resize-none overflow-hidden bg-transparent text-base leading-[1.85] text-mist-800 outline-none placeholder:text-mist-400"
     />
   )
 })

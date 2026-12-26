@@ -66,7 +66,7 @@ export function AgentSettingsDialog(props: AgentSettingsDialogProps) {
   return (
     <Dialog open={open} onClose={onClose} title="对话设置" desc="选择本对话使用的模型与操作账号。">
       <div className="space-y-4">
-        <label className="block space-y-1.5 text-[13px] font-medium text-mist-700">模型
+        <label className="block space-y-1.5 text-sm font-medium text-mist-700">模型
           <Select aria-label="选择模型" value={selectedModel} disabled={!canWrite || !allowModelPick || busy} onChange={(event) => void updateSelection('model', event.target.value)}>
             {!selectedModel && <option value="">选择模型</option>}
             {bootstrapData.default_model_unsupported && <option value="" disabled>默认模型未通过工具调用自检</option>}
@@ -75,20 +75,20 @@ export function AgentSettingsDialog(props: AgentSettingsDialogProps) {
           </Select>
           {bootstrapData.models.length === 0 && <span className="block text-xs font-normal text-mist-500">暂无可用于智能体的模型，请先到模型配置页完成能力自检。</span>}
         </label>
-        <label className="block space-y-1.5 text-[13px] font-medium text-mist-700">操作账号
+        <label className="block space-y-1.5 text-sm font-medium text-mist-700">操作账号
           <Select aria-label="选择账号" value={selectedAccount} disabled={!canWrite || busy || accountsLoading} onChange={(event) => void updateSelection('account', event.target.value)}>
             <option value="">不指定账号</option>
             {accountList.map((account) => <option key={account.id} value={account.id}>{account.name}</option>)}
           </Select>
         </label>
-        {bootstrapData.features.agent_roles && <label className="block space-y-1.5 text-[13px] font-medium text-mist-700">执行角色
+        {bootstrapData.features.agent_roles && <label className="block space-y-1.5 text-sm font-medium text-mist-700">执行角色
           <Select aria-label="选择角色" data-testid="agent-role-select" value={selectedRoleID} disabled={!canWrite || busy || rolesLoading} onChange={(event) => setSelectedRoleID(event.target.value)}>
             <option value="">默认（不限定角色）</option>
             {roles.filter((role) => role.status === 'active').map((role) => <option key={role.id} value={role.id}>{role.name}{role.builtin_key ? ' · 内置' : ''}</option>)}
           </Select>
           <span className="block text-xs font-normal text-mist-500">角色限定工具白名单与轮数预算；写入仍逐张卡片确认。</span>
         </label>}
-        {bootstrapData.features.plans && desktopPresentation && !workbenchUI && conversationKind !== 'side' && <div className="space-y-2"><span className="block text-[13px] font-medium text-mist-700">模式</span><AgentModeSelect value={selectedMode} disabled={!canWrite || busy} readOnly={bootstrapData.read_only} onChange={(mode) => void changeMode(mode)} />{runtimeSummary && <p className="text-xs text-mist-500" data-testid="agent-runtime-config">{runtimeSummary}</p>}{runCostSummary && <p className="text-xs text-mist-500" data-testid="agent-run-cost">{runCostSummary}</p>}</div>}
+        {bootstrapData.features.plans && desktopPresentation && !workbenchUI && conversationKind !== 'side' && <div className="space-y-2"><span className="block text-sm font-medium text-mist-700">模式</span><AgentModeSelect value={selectedMode} disabled={!canWrite || busy} readOnly={bootstrapData.read_only} onChange={(mode) => void changeMode(mode)} />{runtimeSummary && <p className="text-xs text-mist-500" data-testid="agent-runtime-config">{runtimeSummary}</p>}{runCostSummary && <p className="text-xs text-mist-500" data-testid="agent-run-cost">{runCostSummary}</p>}</div>}
         {/* AG-03：历史消息按创建时的账号保存，切换账号不会改写已发生的对话。 */}
         {accountSwitched && <div data-testid="agent-account-switched"><Notice tone="gamboge">
           新消息将使用「{selectedAccountName}」，当前对话的历史仍属于「{historyAccountName}」。想从干净的上下文开始，请新建对话。
@@ -122,16 +122,16 @@ export function AgentLocalSearchDialog(props: AgentLocalSearchDialogProps) {
           <Button type="submit" variant="primary" disabled={!text.trim() || busy}>{busy ? '搜索中…' : '查找'}</Button>
         </div>
       </form>
-      {busy && <p role="status" className="mt-3 text-[13px] text-mist-500">正在搜索已保存的消息…</p>}
-      {error && <p role="alert" className="mt-3 text-[13px] text-danger">{error}</p>}
-      {!busy && !error && text.trim() && <p role="status" className="mt-3 text-[12px] text-mist-500">找到 {results.length} 条消息</p>}
+      {busy && <p role="status" className="mt-3 text-sm text-mist-500">正在搜索已保存的消息…</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
+      {!busy && !error && text.trim() && <p role="status" className="mt-3 text-xs text-mist-500">找到 {results.length} 条消息</p>}
       <div className="mt-3 max-h-80 space-y-1 overflow-y-auto">
         {results.map((message) => <button key={message.id} type="button" className="block w-full rounded-lg border border-mist-200 p-3 text-left hover:border-ink-300 hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-ink-500" onClick={() => onJump(message)}>
-          <span className="text-[12px] font-medium text-mist-500">{message.role === 'user' ? '你' : '助手'} · 第 {message.seq} 条</span>
-          <span className="mt-1 block whitespace-pre-wrap break-words text-[13px] leading-5 text-mist-800">{message.content.slice(0, 220)}</span>
+          <span className="text-xs font-medium text-mist-500">{message.role === 'user' ? '你' : '助手'} · 第 {message.seq} 条</span>
+          <span className="mt-1 block whitespace-pre-wrap break-words text-sm leading-5 text-mist-800">{message.content.slice(0, 220)}</span>
         </button>)}
-        {!text.trim() && <p className="py-5 text-center text-[13px] text-mist-500">输入关键词，搜索此对话的完整历史。</p>}
-        {!busy && !error && text.trim() && !results.length && <p className="py-5 text-center text-[13px] text-mist-500">没有匹配的消息</p>}
+        {!text.trim() && <p className="py-5 text-center text-sm text-mist-500">输入关键词，搜索此对话的完整历史。</p>}
+        {!busy && !error && text.trim() && !results.length && <p className="py-5 text-center text-sm text-mist-500">没有匹配的消息</p>}
       </div>
     </Dialog>
   )
@@ -148,7 +148,7 @@ export function AgentCompactDialog({ open, onClose, busy, onCompact }: AgentComp
   return (
     <Dialog open={open} onClose={onClose} title="压缩这段对话？" desc="压缩只影响下一次运行的上下文，不会删除消息。原始消息仍可查看、检索和导出。"
       footer={<><Button variant="ghost" onClick={onClose}>取消</Button><Button variant="primary" loading={busy} onClick={() => { onClose(); void onCompact() }}>开始压缩</Button></>}>
-      <p className="text-[13px] leading-relaxed text-mist-600">会保留任务目标、约束与已确认结论；未确认的内容不会被当作结论。压缩失败时保留原上下文。</p>
+      <p className="text-sm leading-relaxed text-mist-600">会保留任务目标、约束与已确认结论；未确认的内容不会被当作结论。压缩失败时保留原上下文。</p>
     </Dialog>
   )
 }
@@ -173,7 +173,7 @@ export function Unavailable({ bootstrap, navigate }: { bootstrap: AgentBootstrap
       ? '作为所有者，你可以到设置页自行开启。'
       : '请联系工作区所有者开启观察者权限。'
     actionButton = isOwner && (
-      <button type="button" onClick={goToAgentSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-[13px] text-white shadow hover:bg-ink-700">
+      <button type="button" onClick={goToAgentSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-sm text-white shadow hover:bg-ink-700">
         去智能体设置
       </button>
     )
@@ -183,7 +183,7 @@ export function Unavailable({ bootstrap, navigate }: { bootstrap: AgentBootstrap
       ? '作为所有者，你可以到设置页自行开启。'
       : '请联系工作区所有者开启。'
     actionButton = isOwner && (
-      <button type="button" onClick={goToAgentSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-[13px] text-white shadow hover:bg-ink-700">
+      <button type="button" onClick={goToAgentSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-sm text-white shadow hover:bg-ink-700">
         去智能体设置
       </button>
     )
@@ -191,7 +191,7 @@ export function Unavailable({ bootstrap, navigate }: { bootstrap: AgentBootstrap
     title = '还没有配置可用于对话的模型'
     subtitle = '请先配置支持工具调用的模型。历史对话仍可查看。'
     actionButton = (
-      <button type="button" onClick={goToModelSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-[13px] text-white shadow hover:bg-ink-700">
+      <button type="button" onClick={goToModelSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-sm text-white shadow hover:bg-ink-700">
         去模型配置
       </button>
     )
@@ -199,7 +199,7 @@ export function Unavailable({ bootstrap, navigate }: { bootstrap: AgentBootstrap
     title = '模型已经配置好了，但还没有完成能力自检'
     subtitle = '完成一次自检后就能开始对话。历史对话仍可查看。'
     actionButton = (
-      <button type="button" onClick={goToModelSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-[13px] text-white shadow hover:bg-ink-700">
+      <button type="button" onClick={goToModelSettings} className="inline-flex mt-3 cursor-pointer items-center gap-1 rounded-md bg-ink-600 px-3 py-2 text-sm text-white shadow hover:bg-ink-700">
         去模型配置并自检
       </button>
     )

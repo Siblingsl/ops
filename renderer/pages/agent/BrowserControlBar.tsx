@@ -62,7 +62,7 @@ export function BrowserControlBar({
 
   const action = actionLabels[activity.name] ?? (activity.label || activity.name)
   return <div
-    className="desktop-agent-browser-control flex h-9 shrink-0 items-center gap-2 border-b border-mist-200 bg-white px-3 text-[12px] text-mist-700"
+    className="desktop-agent-browser-control flex h-9 shrink-0 items-center gap-2 border-b border-mist-200 bg-white px-3 text-xs text-mist-700"
     data-testid="browser-control-bar" role="status" aria-live="polite"
   >
     <span className="font-medium text-ink-800">{paused ? '你已接管' : 'Agent 控制中'}</span>

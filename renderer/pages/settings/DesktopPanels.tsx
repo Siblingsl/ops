@@ -37,15 +37,15 @@ export function BudgetSettings() {
       <CardHeader title="今日用量" desc="按北京时间统计；费用按供应商单价估算。" action={<Badge tone="ink">今日</Badge>} />
       <div className="grid grid-cols-3 gap-4 p-5">
         <div className="rounded-lg bg-mist-50 px-4 py-3">
-          <div className="text-[11.5px] text-mist-500">今日 token</div>
+          <div className="text-xs text-mist-500">今日 token</div>
           <strong className="mt-1 block text-2xl tabular-nums text-mist-900">{fmtNum(usage.data.today_tokens)}</strong>
         </div>
         <div className="rounded-lg bg-mist-50 px-4 py-3">
-          <div className="text-[11.5px] text-mist-500">今日调用</div>
+          <div className="text-xs text-mist-500">今日调用</div>
           <strong className="mt-1 block text-2xl tabular-nums text-mist-900">{fmtNum(usage.data.total.calls)}<span className="ml-1 text-sm font-normal text-mist-500">次</span></strong>
         </div>
         <div className="rounded-lg bg-mist-50 px-4 py-3">
-          <div className="text-[11.5px] text-mist-500">今日估算费用</div>
+          <div className="text-xs text-mist-500">今日估算费用</div>
           <strong className="mt-1 block text-2xl tabular-nums text-mist-900">{usage.data.total.cost == null ? '—' : `¥${usage.data.total.cost.toFixed(3)}`}</strong>
         </div>
       </div>
@@ -59,9 +59,9 @@ export function BudgetSettings() {
       <div className="space-y-4 p-5">
         {limit.enabled
           ? <Field label="每日上限（token）" hint="最低 1,000；按整数 token 保存，次日 00:00 自动重置。"><Input type="number" min={1000} step={1000} value={limit.daily_tokens} disabled={busy} onChange={(event) => setLimit({ ...limit, daily_tokens: Number(event.target.value) })} /></Field>
-          : <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-[12.5px] text-mist-500">当前未启用每日上限；开启后可设置工作区每天可用的 token 总量。</p>}
+          : <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-xs text-mist-500">当前未启用每日上限；开启后可设置工作区每天可用的 token 总量。</p>}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 pt-3">
-          <p className="text-[11.5px] text-mist-500">上限达到 80% / 100% 时会在通知与任务中心提示；不会阻断手动操作。</p>
+          <p className="text-xs text-mist-500">上限达到 80% / 100% 时会在通知与任务中心提示；不会阻断手动操作。</p>
           <Button variant="primary" loading={busy} disabled={limit.enabled && (!Number.isInteger(limit.daily_tokens) || limit.daily_tokens < 1000)} onClick={() => void save()}>保存每日上限</Button>
         </div>
       </div>

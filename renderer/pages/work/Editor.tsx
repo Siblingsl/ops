@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, BookOpenCheck, CheckCircle2, Circle, Layers, PanelRightOpen, PenLine, Plus, Stethoscope, Wand2, X } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, CheckCircle2, Circle, Layers, PanelRightOpen, PenLine, Plus, Ruler, Stethoscope, Wand2, X, Zap } from 'lucide-react'
 import { isValidElement, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -151,7 +151,7 @@ function RenderSyntaxCheck({ work, setWork, coordinator }: { work: Work; setWork
       {findingList(report.issues, '需要修正')}
       {findingList(report.converted, '渲染时会转换')}
       {findingList(report.warnings, '需要核对')}
-      <p className="text-[11px] text-mist-400">规则 {report.rules_version} · 输入版本 {report.basis_revision} · {report.input_hash.slice(0, 12)}</p>
+      <p className="text-xs text-mist-400">规则 {report.rules_version} · 输入版本 {report.basis_revision} · {report.input_hash.slice(0, 12)}</p>
     </div>}
   </div>
 }
@@ -161,22 +161,22 @@ function RenderSyntaxCheck({ work, setWork, coordinator }: { work: Work; setWork
 function SeriesStrip({ sc }: { sc: SeriesContext }) {
   const cell = (label: string, n: SeriesNeighbour | null) => (
     <div className="min-w-0 flex-1 rounded-lg bg-mist-50 px-3 py-2">
-      <div className="text-[11px] text-mist-400">{label}</div>
+      <div className="text-xs text-mist-400">{label}</div>
       {n ? (
         <>
-          <div className="truncate text-[12.5px] font-medium text-mist-800">
+          <div className="truncate text-xs font-medium text-mist-800">
             {n.work_id ? <Link to={`/works/${n.work_id}`} className="hover:text-ink-700 hover:underline">《{n.title}》</Link> : `《${n.title}》`}
           </div>
-          <p className="line-clamp-2 text-[12px] leading-snug text-mist-500">{n.viewpoint || '还没有观点'}</p>
+          <p className="line-clamp-2 text-xs leading-snug text-mist-500">{n.viewpoint || '还没有观点'}</p>
         </>
-      ) : <div className="text-[12px] text-mist-400">没有了</div>}
+      ) : <div className="text-xs text-mist-400">没有了</div>}
     </div>
   )
   return (
     <div className="desktop-series-strip mt-3 rounded-xl border border-mist-200 p-3">
-      <div className="mb-2 flex items-center gap-2 text-[12.5px] text-mist-600">
+      <div className="mb-2 flex items-center gap-2 text-xs text-mist-600">
         <Layers className="size-3.5 text-ink-500" />系列「{sc.name}」{sc.position > 0 && <span className="text-mist-400">第 {sc.position} / {sc.total} 篇</span>}
-        <span className="ml-auto text-[11.5px] text-mist-400">起草时会参考上下篇观点，避免重复</span>
+        <span className="ml-auto text-xs text-mist-400">起草时会参考上下篇观点，避免重复</span>
       </div>
       <div className="flex gap-2">{cell('上一篇', sc.prev)}{cell('下一篇', sc.next)}</div>
     </div>
@@ -316,15 +316,15 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
   ].map(m => [m.id, m] as const)).values()].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)) : materials ?? []
   const referenceControls = <>
     <div className="mb-2 flex items-center justify-between">
-      <span className="text-[13px] font-medium text-mist-700">参考素材 <span className="font-normal text-mist-400">· AI 只会把这些当作事实来源</span></span>
+      <span className="text-sm font-medium text-mist-700">参考素材 <span className="font-normal text-mist-400">· AI 只会把这些当作事实来源</span></span>
       {!readOnly && <Button size="sm" variant="ghost" icon={<Plus className="size-3.5" />} onClick={() => { setMatQ(''); setPicking(true) }}>选择素材</Button>}
     </div>
     {selected.length === 0 ? (
-      <p className="rounded-lg border border-dashed border-mist-200 px-3 py-3 text-[13px] text-mist-400">{ids.length ? `已关联 ${ids.length} 条素材，打开素材选择框可查看。` : '还没有选择素材。没有素材时，AI 遇到需要数据的地方会写成「【待核实：…】」让你补充。'}</p>
+      <p className="rounded-lg border border-dashed border-mist-200 px-3 py-3 text-sm text-mist-400">{ids.length ? `已关联 ${ids.length} 条素材，打开素材选择框可查看。` : '还没有选择素材。没有素材时，AI 遇到需要数据的地方会写成「【待核实：…】」让你补充。'}</p>
     ) : (
       <div className="flex flex-wrap gap-2">
         {selected.map((m) => (
-          <span key={m.id} className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-mist-100 py-1 pl-2.5 pr-1 text-[12.5px] text-mist-700">
+          <span key={m.id} className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-mist-100 py-1 pl-2.5 pr-1 text-xs text-mist-700">
             <Badge tone="ink">{kindLabel[m.kind]}</Badge>
             <span className="max-w-64 truncate">{m.content}</span>
             {!readOnly && <button type="button" onClick={() => toggle(m.id)} className="cursor-pointer rounded p-0.5 text-mist-400 hover:bg-mist-200 hover:text-mist-700"><X className="size-3" /></button>}
@@ -336,7 +336,7 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
   return (
     <Card id="step-viewpoint" className={cn('scroll-mt-24 p-5', hidden && 'hidden')}>
       <div className="mb-3 flex items-center gap-2">
-        <h2 className="font-display text-[17px] font-bold text-mist-900">核心观点</h2>
+        <h2 className="text-lg font-bold text-mist-900">核心观点</h2>
         <Badge tone="gamboge">H-02 必须由你来写</Badge>
       </div>
       {desktopPresentation ? (
@@ -348,7 +348,7 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
                 placeholder={work.topic_angle
                   ? `选题角度：${work.topic_angle}\n——这只是提示，请用你自己的话写下观点。`
                   : '用一两句话写下你自己的观点。AI 会围绕它组织大纲，不会替你决定立场。'}
-                className="font-display text-[16px] leading-relaxed" />
+                className="text-lg leading-relaxed" />
             </div>
           </div>
           <div className="desktop-vp-foot"><span>800ms 自动保存 · 观点冲突由你选择保留哪版</span>{!readOnly && <button type="button" onClick={saveWithToast}>立即保存</button>}</div>
@@ -368,7 +368,7 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
               placeholder={work.topic_angle
                 ? `选题角度：${work.topic_angle}\n——这只是提示，请用你自己的话写下观点。`
                 : '用一两句话写下你自己的观点。AI 会围绕它组织大纲，不会替你决定立场。'}
-              className="font-display text-[16px] leading-relaxed" />
+              className="text-lg leading-relaxed" />
           </div>
           {seriesCtx.data && <details open><summary className="hidden">系列关联</summary><SeriesStrip sc={seriesCtx.data} /></details>}
           <details className="mt-4" open>
@@ -396,7 +396,7 @@ function ViewpointCard({ work, setWork, readOnly, loadMaterials = false, desktop
               <input type="checkbox" className="mt-1 accent-ink-600" checked={ids.includes(m.id)} onChange={() => toggle(m.id)} />
               <div className="min-w-0">
                 <div className="flex items-center gap-2"><Badge tone="ink">{kindLabel[m.kind]}</Badge>{m.shared && <Badge>共享</Badge>}</div>
-                <p className="mt-1 text-[13px] leading-relaxed text-mist-700">{m.content}</p>
+                <p className="mt-1 text-sm leading-relaxed text-mist-700">{m.content}</p>
                 {m.source && <p className="mt-0.5 text-xs text-mist-400">来源：{m.source}</p>}
               </div>
             </label>
@@ -493,7 +493,7 @@ function OrganizeNotesCard({ work, setWork, readOnly, desktopPresentation = fals
     <div className="space-y-4">
       <Field label="要点或口述转写"><Textarea rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="每行一条要点，或粘贴语音转写全文" disabled={busy || !!text} /></Field>
       {(busy || text) && (
-        <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-mist-200 bg-mist-50/60 p-3 text-[13.5px] leading-relaxed text-mist-800">
+        <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-mist-200 bg-mist-50/60 p-3 text-sm leading-relaxed text-mist-800">
           {text || <span className="text-mist-400">整理中…</span>}
         </div>
       )}
@@ -505,8 +505,8 @@ function OrganizeNotesCard({ work, setWork, readOnly, desktopPresentation = fals
     <>
       <Card className="flex items-center gap-3 p-4">
         <div className="min-w-0 flex-1">
-          <div className="text-[14px] font-semibold text-mist-800">口述 / 要点扩写</div>
-          <p className="text-[12.5px] text-mist-500">粘贴要点或语音转写，AI 只整理不扩写事实。</p>
+          <div className="text-base font-semibold text-mist-800">口述 / 要点扩写</div>
+          <p className="text-xs text-mist-500">粘贴要点或语音转写，AI 只整理不扩写事实。</p>
         </div>
         <Button size="sm" variant="secondary" icon={<Wand2 className="size-3.5" />} onClick={() => setOpen(true)}>开始整理</Button>
       </Card>
@@ -594,20 +594,20 @@ function QuickDraftModeCard({ work, setWork }: { work: Work; setWork: (w: Work) 
     <button key={m} type="button" aria-pressed={mode === m}
       data-testid={m === 'quick' ? 'writing-mode-quick' : 'writing-mode-structured'}
       onClick={() => setMode(m)}
-      className={cn('cursor-pointer rounded-lg border px-2.5 py-1 text-[12.5px] transition',
+      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition',
         mode === m ? 'border-ink-400 bg-ink-50 font-medium text-ink-800' : 'border-mist-200 text-mist-500 hover:border-mist-300 hover:text-mist-700')}>
-      {m === 'quick' ? '⚡ 快写模式' : '📐 结构化深写模式'}
+      {m === 'quick' ? <><Zap className="size-3.5" aria-hidden="true" />快写模式</> : <><Ruler className="size-3.5" aria-hidden="true" />结构化深写模式</>}
     </button>
   )
   return <Card className="p-4" data-testid="editor-writing-mode">
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-[13px] font-medium text-mist-700">这篇怎么开始</span>
+      <span className="text-sm font-medium text-mist-700">这篇怎么开始</span>
       <Badge tone="ink">双模式</Badge>
       <div role="group" aria-label="写作模式" className="flex flex-wrap items-center gap-1.5">
         {modeButton('quick')}
         {modeButton('structured')}
       </div>
-      <span className="ml-auto text-[11.5px] text-mist-400">{mode === 'quick' ? '一句话想法，两步出整篇初稿' : '先定观点，再逐段打磨'}</span>
+      <span className="ml-auto text-xs text-mist-400">{mode === 'quick' ? '一句话想法，两步出整篇初稿' : '先定观点，再逐段打磨'}</span>
     </div>
     {mode === 'quick' ? (
       <div className="mt-3 space-y-3">
@@ -616,7 +616,7 @@ function QuickDraftModeCard({ work, setWork }: { work: Work; setWork: (w: Work) 
             placeholder="例如：想把「每天写 300 字」这件事坚持 30 天，最难的其实不是写，而是开始前的那 5 分钟。" />
         </Field>
         {(busy || text) && (
-          <div className="scrollbar-thin max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-mist-200 bg-mist-50/60 p-3 text-[13.5px] leading-relaxed text-mist-800">
+          <div className="scrollbar-thin max-h-72 overflow-y-auto whitespace-pre-wrap rounded-lg border border-mist-200 bg-mist-50/60 p-3 text-sm leading-relaxed text-mist-800">
             {text || <span className="text-mist-400">快写中…</span>}
           </div>
         )}
@@ -629,19 +629,19 @@ function QuickDraftModeCard({ work, setWork }: { work: Work; setWork: (w: Work) 
                 <Button size="sm" variant="primary" loading={applying} onClick={() => void apply()}>确认并写入正文</Button>
               </>
               : <Button size="sm" variant="primary" disabled={!notes.trim()} icon={<Wand2 className="size-3.5" />} onClick={() => void run()}>一键生成完整初稿</Button>}
-          <span className="text-[11.5px] text-mist-400">生成后你还可以逐段修改；写入前不会改动作品。</span>
+          <span className="text-xs text-mist-400">生成后你还可以逐段修改；写入前不会改动作品。</span>
         </div>
       </div>
     ) : (
       <div className="mt-2">
-        <p className="text-[12.5px] leading-relaxed text-mist-500">先写核心观点 → 生成/手写大纲 → 确认大纲 → 逐段精修。下面的观点与大纲入口保持原样。</p>
+        <p className="text-xs leading-relaxed text-mist-500">先写核心观点 → 生成/手写大纲 → 确认大纲 → 逐段精修。下面的观点与大纲入口保持原样。</p>
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
           <Button size="sm" variant="secondary" onClick={() => {
             document.getElementById('step-viewpoint')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
             document.querySelector<HTMLTextAreaElement>('[data-testid="viewpoint-input"]')?.focus()
           }}>先写核心观点</Button>
           <Button size="sm" variant="ghost" onClick={() => emitEditor({ type: 'outline' })}>去写大纲</Button>
-          <span className="ml-auto text-[11px] text-mist-400">结构化模式不生成批量初稿</span>
+          <span className="ml-auto text-xs text-mist-400">结构化模式不生成批量初稿</span>
         </div>
       </div>
     )}
@@ -687,7 +687,7 @@ function CardPostEditor({ work, setWork, coordinator }: { work: Work; setWork: (
             <li key={step.id}>
               <a href={`#${step.id}`} data-done={step.done ? '1' : undefined} data-active={step.id === activeId ? '1' : undefined}
                 onClick={(e) => { e.preventDefault(); go(step.id) }}
-                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] transition',
+                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition',
                   step.id === activeId ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900')}>
                 {step.done ? <CheckCircle2 className="size-4 text-ink-500" /> : <Circle className={cn('size-4', step.id === activeId ? 'text-ink-400' : 'text-mist-400')} />}
                 <span className="flex-1">{step.label}</span>
@@ -695,19 +695,19 @@ function CardPostEditor({ work, setWork, coordinator }: { work: Work; setWork: (
             </li>
           ))}
         </ol>
-        <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">卡片目录</div>
+        <div className="desktop-steps-group text-xs font-semibold text-mist-400">卡片目录</div>
         <ol className="mt-1 space-y-0.5">
           {work.sections.map((section, index) => (
             <li key={section.id}>
               <button type="button" onClick={() => document.getElementById(`card-${section.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-[11px] leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
-                <span className="shrink-0 font-mono text-[10px] text-mist-400">{String(index + 1).padStart(2, '0')}</span>
+                className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-xs leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
+                <span className="shrink-0 font-mono text-xs text-mist-400">{String(index + 1).padStart(2, '0')}</span>
                 <span className="line-clamp-2 min-w-0">{section.heading || `卡 ${index + 1}`}</span>
               </button>
             </li>
           ))}
         </ol>
-        <div className="desktop-reading-meta text-[11.5px] text-mist-500">
+        <div className="desktop-reading-meta text-xs text-mist-500">
           <div className="flex items-baseline justify-between gap-2"><span>卡片规格</span><span>{cards.length}/{work.sections.length}</span></div>
           <div className="flex items-baseline justify-between gap-2"><span>已有配图</span><span>{images}</span></div>
           <div className="flex items-baseline justify-between gap-2"><span>小红书标题</span><span>{runeLen(work.title)}/20 字</span></div>
@@ -775,7 +775,7 @@ const LazyMount = memo(function LazyMount({ id, enabled, children, preview }: { 
   }, [shown, id])
   if (shown) return <>{children}</>
   return (
-    <div ref={ref} id={`sec-${id}`} className="min-h-[160px] rounded-xl border border-mist-200/80 bg-white px-5 py-4 text-[14px] leading-relaxed text-mist-400 shadow-card">
+    <div ref={ref} id={`sec-${id}`} className="min-h-[160px] rounded-xl border border-mist-200/80 bg-white px-5 py-4 text-base leading-relaxed text-mist-400 shadow-card">
       <p className="line-clamp-4 whitespace-pre-wrap">{preview || '（空段落）'}</p>
     </div>
   )
@@ -1157,7 +1157,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
                 <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); if (desktopPresentation && s.id === 'step-outline') setOutlineOpen(true); else scrollTo(s.id) }}
                   data-done={s.done ? '1' : undefined} data-active={s.id === activeStep ? '1' : undefined}
                   className={cn(
-                    'desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] transition',
+                    'desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition',
                     s.id === activeStep ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900',
                   )}>
                   {s.done ? <CheckCircle2 className="size-4 text-ink-500" /> : <Circle className={cn('size-4', s.id === activeStep ? 'text-ink-400' : 'text-mist-400')} />}
@@ -1168,13 +1168,13 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             ))}
           </ol>
           {work.sections.length > 0 && <>
-            <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">文档目录</div>
+            <div className="desktop-steps-group text-xs font-semibold text-mist-400">文档目录</div>
             <ol className="mt-1 space-y-0.5">
               {work.sections.map((section, index) => (
                 <li key={section.id}>
                   <button type="button" onClick={() => { setActiveId(section.id); scrollTo(`sec-${section.id}`) }}
-                    className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-[11px] leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
-                    <span className="shrink-0 font-mono text-[10px] text-mist-400">{String(index + 1).padStart(2, '0')}</span>
+                    className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-xs leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
+                    <span className="shrink-0 font-mono text-xs text-mist-400">{String(index + 1).padStart(2, '0')}</span>
                     <span className="line-clamp-2 min-w-0">{section.heading || `第 ${index + 1} 段`}</span>
                   </button>
                 </li>
@@ -1182,14 +1182,14 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             </ol>
           </>}
           {work.sections.length === 0 && <>
-            <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">文档目录</div>
-            <p className="desktop-toc-empty px-2 py-1 text-[10.5px] leading-relaxed text-mist-400">大纲确认后逐段起草</p>
+            <div className="desktop-steps-group text-xs font-semibold text-mist-400">文档目录</div>
+            <p className="desktop-toc-empty px-2 py-1 text-xs leading-relaxed text-mist-400">大纲确认后逐段起草</p>
           </>}
           <div className="desktop-editor-properties-nav">
             <button type="button" onClick={() => window.dispatchEvent(new Event('ops:viewpoint-properties'))}>作品属性与关系</button>
             <button type="button" onClick={() => window.dispatchEvent(new Event('ops:title-properties'))}>标题、摘要与配图</button>
           </div>
-          <div className="desktop-steps-group desktop-reading-meta text-[11.5px] text-mist-500">
+          <div className="desktop-steps-group desktop-reading-meta text-xs text-mist-500">
             {/* 字数已经在编辑器底部条常驻显示，这里只说「读完要多久」和「离目标还差多少」。 */}
             <div className="flex items-baseline justify-between gap-2">
               <span>阅读时长</span>
@@ -1204,9 +1204,9 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
                 <div className={cn('h-full rounded-full transition-all', totalChars >= target ? 'bg-ink-500' : 'bg-gamboge-400')} style={{ width: `${Math.min(100, (totalChars / target) * 100)}%` }} />
               </div>
             )}
-            {target > 0 && <div className="mt-1 text-[10.5px]">剩余约 {Math.max(0, target - totalChars)} 字</div>}
+            {target > 0 && <div className="mt-1 text-xs">剩余约 {Math.max(0, target - totalChars)} 字</div>}
             {remainHints.length > 0 && (
-              <ul className="desktop-remain-list mt-1.5 space-y-1 text-[10.5px] leading-relaxed text-mist-500">
+              <ul className="desktop-remain-list mt-1.5 space-y-1 text-xs leading-relaxed text-mist-500">
                 {remainHints.map((h) => <li key={h}>· {h}</li>)}
               </ul>
             )}
@@ -1218,7 +1218,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
             <Button size="sm" variant="secondary" className="desktop-next-empty mt-2.5 w-full" onClick={() => void addSection()}>下一段空稿<ArrowRight className="size-3.5" /></Button>
           )}
           {allDrafted && (
-            <div className="mt-2.5 rounded-lg border border-ink-100 bg-ink-50/60 p-2.5 text-[12px] text-ink-800">
+            <div className="mt-2.5 rounded-lg border border-ink-100 bg-ink-50/60 p-2.5 text-xs text-ink-800">
               <div className="font-medium">全文已起草，进入修改阶段</div>
               <div className="mt-0.5 text-mist-500">先通读看衔接，再体检挑表达问题。</div>
               <div className="mt-2 flex gap-1.5">
@@ -1236,7 +1236,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
           <Button size="sm" variant="ghost" className="ml-auto" aria-label="关闭位置提示" onClick={() => setResumedSection(null)} icon={<X className="size-3.5" />} />
         </div></Notice>}
         {focus && (
-          <div className="flex items-center gap-3 text-[12px] text-mist-500">
+          <div className="flex items-center gap-3 text-xs text-mist-500">
             <span>专注模式 · F11 退出</span>
             {!work.outline_confirmed_at && !readOnly && <Button size="sm" variant="human" onClick={() => setOutlineOpen(true)}>确认大纲后起草</Button>}
             {/* NW-C5：专注模式看不到左栏，保存状态要在这里也可见。 */}
@@ -1271,7 +1271,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         </div>}
         {desktopPresentation && !isBlankStart && <TitleCard work={work} setWork={setWorkStable} readOnly={readOnly} desktopPresentation hidden={focus} coordinator={coordinator} />}
         {desktopPresentation && isBlankStart && (
-          <HumanGate code="H-02" action={!readOnly ? <Button size="sm" variant="secondary" onClick={() => {
+          <HumanGate code="人工确认" action={!readOnly ? <Button size="sm" variant="secondary" onClick={() => {
             document.getElementById('step-viewpoint')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
             document.querySelector<HTMLTextAreaElement>('[data-testid="viewpoint-input"]')?.focus()
           }}>写核心观点</Button> : undefined}>
@@ -1288,7 +1288,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
         {!desktopPresentation && <OutlineCard work={work} setWork={setWorkStable} readOnly={readOnly} onConfirmed={onOutlineConfirmed} hidden={focus} />}
         <section id="step-sections" className="scroll-mt-24 space-y-4">
           <div className={cn('desktop-section-heading-row flex flex-wrap items-center gap-2 pt-2', desktopPresentation && isBlankStart && 'hidden')}>
-            <h2 className="font-display text-[17px] font-bold text-mist-900">正文</h2>
+            <h2 className="text-lg font-bold text-mist-900">正文</h2>
             <span className="text-xs text-mist-400">{drafted}/{work.sections.length} 段已起草 · 没有批量起草</span>
             {!readOnly && emptySections.length > 0 && work.outline_confirmed_at && (
               <Button size="sm" variant="ghost" className="ml-auto" onClick={() => jumpNextEmpty()}>跳到下一段空稿（{emptySections.length}）</Button>
@@ -1317,7 +1317,7 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
                 </LazyMount>
               ))}
               {!readOnly && (
-                <button type="button" onClick={addSection} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-mist-200 py-3 text-[13px] text-mist-500 transition hover:border-ink-300 hover:text-ink-600">
+                <button type="button" onClick={addSection} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-mist-200 py-3 text-sm text-mist-500 transition hover:border-ink-300 hover:text-ink-600">
                   <Plus className="size-4" />新增段落
                 </button>
               )}
@@ -1362,16 +1362,16 @@ function ArticleEditor({ coordinator }: { coordinator: WorkSaveCoordinator }) {
       </Dialog>}
       {!focus && !showSidebar && (
         <button type="button" onClick={() => toggleSidebar(true)} title="打开助手侧栏：素材推荐、副驾驶、体检、待核实、批注、动态"
-          className="fixed right-4 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer flex-col items-center gap-1 rounded-xl border border-mist-200 bg-white px-2 py-3 text-[11px] text-mist-500 shadow-pop transition hover:text-ink-700 xl:flex">
+          className="fixed right-4 top-1/2 z-20 hidden -translate-y-1/2 cursor-pointer flex-col items-center gap-1 rounded-xl border border-mist-200 bg-white px-2 py-3 text-xs text-mist-500 shadow-pop transition hover:text-ink-700 xl:flex">
           <PanelRightOpen className="size-4" />助手
-          {pendingAll.length > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-[10px] font-bold text-mist-900">{pendingAll.length}</span>}
+          {pendingAll.length > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-xs font-bold text-mist-900">{pendingAll.length}</span>}
         </button>
       )}
       {!focus && (
         <button type="button" onClick={() => toggleSidebar(true)} aria-label="打开助手工具"
-          className="fixed right-4 top-1/2 z-20 flex -translate-y-1/2 cursor-pointer flex-col items-center gap-1 rounded-xl border border-mist-200 bg-white px-2 py-3 text-[11px] text-mist-500 shadow-pop transition hover:text-ink-700 xl:hidden">
+          className="fixed right-4 top-1/2 z-20 flex -translate-y-1/2 cursor-pointer flex-col items-center gap-1 rounded-xl border border-mist-200 bg-white px-2 py-3 text-xs text-mist-500 shadow-pop transition hover:text-ink-700 xl:hidden">
           <PanelRightOpen className="size-4" />助手
-          {pendingAll.length > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-[10px] font-bold text-mist-900">{pendingAll.length}</span>}
+          {pendingAll.length > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-xs font-bold text-mist-900">{pendingAll.length}</span>}
         </button>
       )}
       <Drawer open={!wide && narrowSidebar && !focus} onClose={() => toggleSidebar(false)} title="作品工具" desc="素材、修改与协作工具">

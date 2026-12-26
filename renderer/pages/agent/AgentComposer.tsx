@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import {
-  AtSign, Bot, CalendarClock, Check, ChevronDown, FileText, Library, Paperclip, RotateCcw, Send, Sparkles, Square, Users, X,
+  AtSign, Bot, CalendarClock, Check, ChevronDown, FileText, Library, Paperclip, RotateCcw, Send, Square, Users, Wand2, X,
 } from 'lucide-react'
 import { Button, IconButton, Textarea } from '@/components/ui'
 import { AddMenu } from './AddMenu'
@@ -67,7 +67,7 @@ export type AgentComposerView = {
   setPageRefs: React.Dispatch<React.SetStateAction<AgentPageReference[]>>
   subagentsArmed: boolean
   setSubagentsArmed: React.Dispatch<React.SetStateAction<boolean>>
-  setWorkbenchPanelTab: React.Dispatch<React.SetStateAction<'task' | 'context' | 'artifact' | 'browser'>>
+  setWorkbenchPanelTab: React.Dispatch<React.SetStateAction<'task' | 'context' | 'artifact' | 'browser' | 'device'>>
   setWorkbenchPanelOpen: React.Dispatch<React.SetStateAction<boolean>>
   skillRequests: AgentSkillSelection[]
   setSkillRequests: React.Dispatch<React.SetStateAction<AgentSkillSelection[]>>
@@ -190,11 +190,11 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
             : v.onboarding.action === '查看权限' ? <span className="desktop-agent-onboarding-note">卡片执行按业务权限校验</span> : null}
         <button type="button" className="desktop-agent-onboarding-close" aria-label="关闭这条提示" onClick={() => v.setOnboardingDismissed(true)}><X aria-hidden="true" /></button>
       </div>}
-      {run.pendingActions > 0 && !v.desktopPresentation && <div className="mx-auto mb-2 max-w-3xl text-[12px] text-mist-500">等待你逐张处理 {run.pendingActions} 项后，智能体会继续。卡片操作入口显示在对应消息下方。</div>}
+      {run.pendingActions > 0 && !v.desktopPresentation && <div className="mx-auto mb-2 max-w-3xl text-xs text-mist-500">等待你逐张处理 {run.pendingActions} 项后，智能体会继续。卡片操作入口显示在对应消息下方。</div>}
       {v.detail?.can_continue && !v.busy && !v.actionExecuting && run.pendingActions === 0 && <div className="mx-auto mb-2 max-w-3xl text-right"><Button size="sm" variant="ghost" onClick={run.continueRun}>继续</Button></div>}
       {run.activeRun && !v.desktopPresentation && <div className="mx-auto mb-2 max-w-3xl text-right"><Button size="sm" variant="ghost" icon={<Square className="size-3" />} onClick={() => void run.stop()}>停止</Button></div>}
-      {v.conversation && !run.activeRun && v.detail?.actions.some((action) => action.status === 'executing') && <div className="mx-auto mb-2 max-w-3xl text-[12px] text-mist-500">有操作卡片正在执行，请稍候。</div>}
-      {v.detail?.messages.length === 0 && v.bootstrapData.default_model_unsupported && <div className="mx-auto mb-2 max-w-3xl text-[12px] text-gamboge-700">默认模型未通过工具调用自检，请先选择其他模型。</div>}
+      {v.conversation && !run.activeRun && v.detail?.actions.some((action) => action.status === 'executing') && <div className="mx-auto mb-2 max-w-3xl text-xs text-mist-500">有操作卡片正在执行，请稍候。</div>}
+      {v.detail?.messages.length === 0 && v.bootstrapData.default_model_unsupported && <div className="mx-auto mb-2 max-w-3xl text-xs text-gamboge-700">默认模型未通过工具调用自检，请先选择其他模型。</div>}
       {v.editMessage && <div className="mx-auto mb-2 flex max-w-3xl items-center justify-between rounded-lg bg-mist-50 px-3 py-1.5 text-xs text-mist-600"><span>编辑最后一条消息并重新运行</span><button type="button" className="cursor-pointer underline" onClick={() => { v.setEditMessage(null); v.setText('') }}>取消</button></div>}
       {!v.desktopPresentation && renderAttachmentQueue()}
       {(v.contextRefs.length > 0 || v.pageRefs.length > 0 || v.subagentsArmed) && <div className="mx-auto mb-2 flex max-w-3xl flex-wrap gap-2">
@@ -213,11 +213,11 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
       </div>}
       {v.skillRequests.length > 0 && <div className="mx-auto mb-2 flex max-w-3xl flex-wrap gap-2">
         {v.skillRequests.map((skill) => <div key={`${skill.skill_id}:${skill.work_id ?? ''}`} className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs ${skill.unavailable ? 'border-danger/40 bg-danger-50 text-danger' : 'border-ink-200 bg-ink-50 text-ink-700'}`}>
-          <Sparkles className="size-3.5" /><span className="max-w-48 truncate">{skill.name}</span><span className={skill.unavailable ? 'text-danger' : 'text-mist-500'}>{skillStateLabel({ requested: true, unavailable: skill.unavailable })}</span>
+          <Wand2 className="size-3.5" /><span className="max-w-48 truncate">{skill.name}</span><span className={skill.unavailable ? 'text-danger' : 'text-mist-500'}>{skillStateLabel({ requested: true, unavailable: skill.unavailable })}</span>
           <IconButton label={`移除技能请求 ${skill.name}`} className="size-6" onClick={() => v.setSkillRequests((old) => old.filter((item) => item.skill_id !== skill.skill_id || item.work_id !== skill.work_id))}><X className="size-3" /></IconButton>
         </div>)}
       </div>}
-      {v.bootstrapData.features.document_parse && <p className="mx-auto mb-1 max-w-3xl text-xs text-mist-600">PDF / DOCX / CSV ≤20MB；文档≤100页，CSV≤10000行×100列。DOCX分页不可验证时请转PDF。</p>}
+      {v.bootstrapData.features.document_parse && <p className="desktop-agent-compose-hint mx-auto mb-1 max-w-3xl text-xs text-mist-600">PDF / DOCX / CSV ≤20MB；文档≤100页，CSV≤10000行×100列。DOCX分页不可验证时请转PDF。</p>}
 
       <input ref={fileRef} type="file" multiple accept={'image/jpeg,image/png,image/webp,image/gif,.txt,.md' + (v.bootstrapData.features.document_parse ? ',.pdf,.docx,.csv' : '')} className="hidden" onChange={(event) => { if (event.target.files) void addFiles(event.target.files); event.target.value = '' }} />
       {v.desktopPresentation ? <>
@@ -316,7 +316,7 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
           <IconButton label="添加附件" disabled={!v.canWrite || v.busy || uploading || files.length + restoredAttachments.length >= (v.bootstrapData.limits.attachments_per_message ?? 6)} onClick={() => fileRef.current?.click()} className="mb-0.5"><Paperclip className="size-4" /></IconButton>
           {v.bootstrapData.features.context_refs && <IconButton label="引用资料（@）" disabled={!v.canWrite || v.busy || v.contextRefs.length >= 12} onClick={() => v.setContextPickerOpen(true)} className="mb-0.5"><AtSign className="size-4" /></IconButton>}
           {v.bootstrapData.features.operations_directory === true && <IconButton label="运营目录" disabled={!v.canWrite || v.busy || v.contextRefs.length >= 12} onClick={() => v.setOperationDirectoryOpen(true)} className="mb-0.5"><Library className="size-4" /></IconButton>}
-          {v.bootstrapData.features.skill_requests && <IconButton label="请求技能（$）" disabled={!v.canWrite || v.busy || v.skillRequests.length >= 3} onClick={() => v.setSkillPickerOpen(true)} className="mb-0.5"><Sparkles className="size-4" /></IconButton>}
+          {v.bootstrapData.features.skill_requests && <IconButton label="请求技能（$）" disabled={!v.canWrite || v.busy || v.skillRequests.length >= 3} onClick={() => v.setSkillPickerOpen(true)} className="mb-0.5"><Wand2 className="size-4" /></IconButton>}
           {v.goalsEnabled && v.conversationId && <IconButton label="任务目标与上下文整理" onClick={v.openGoalPanel} className="mb-0.5"><Bot className="size-4" /></IconButton>}
           {v.routinesEnabled && <IconButton label="例行任务" onClick={() => v.setRoutinePanelOpen(true)} className="mb-0.5"><CalendarClock className="size-4" /></IconButton>}
           <Textarea ref={v.inputRef} rows={1} value={v.text} disabled={v.inputDisabled} onChange={(event) => { v.textDraftVersionRef.current++; v.setText(event.target.value); event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 192)}px` }} onKeyDown={v.onInputKeyDown}
@@ -324,7 +324,7 @@ export function AgentComposer({ view }: { view: AgentComposerView }) {
           {v.busy ? <Button variant="ghost" className="mb-0.5 shrink-0" icon={<Square className="size-4" />} onClick={() => void run.stop()}>停止</Button>
             : <Button variant="primary" className="mb-0.5 shrink-0" icon={<Send className="size-4" />} disabled={!v.canWrite || !v.canSendContent || uploading || failedFiles.length > 0 || Array.from(v.text).length > v.bootstrapData.limits.message_chars} onClick={() => v.editMessage ? void v.sendMessage(v.editMessage) : void v.sendMessage()}>{uploading ? '上传中' : modeActionLabel(v.selectedMode)}</Button>}
         </div>
-        <div className="mx-auto mt-1 flex max-w-3xl justify-between px-2 text-[12px] text-mist-400"><span>{readyAttachmentIDs.length ? `已添加 ${readyAttachmentIDs.length} 个附件` : '附件支持图片、txt 与 md'}</span><span>{Array.from(v.text).length} / {v.bootstrapData.limits.message_chars}</span></div>
+        <div className="mx-auto mt-1 flex max-w-3xl justify-between px-2 text-xs text-mist-400"><span>{readyAttachmentIDs.length ? `已添加 ${readyAttachmentIDs.length} 个附件` : '附件支持图片、txt 与 md'}</span><span>{Array.from(v.text).length} / {v.bootstrapData.limits.message_chars}</span></div>
       </>}
     </div>
   )

@@ -11,7 +11,7 @@
   border-radius: 0.75rem;
   background: var(--mist-50, #f8fafc);
   padding: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 12px;
   line-height: 1.25rem;
   color: var(--mist-600, #475569);
 }

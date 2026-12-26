@@ -184,11 +184,11 @@ export function ComputerWindowPicker({
     </>}
   >
     <div data-testid={COMPUTER_WINDOW_PICKER_TESTID}>
-      {state === 'loading' && <p className="flex items-center gap-2 py-6 text-[13px] text-mist-500">
+      {state === 'loading' && <p className="flex items-center gap-2 py-6 text-sm text-mist-500">
         <Loader2 className="size-4 animate-spin" />正在本机读取窗口列表…
       </p>}
 
-      {(state === 'unsupported' || state === 'failed') && <p className="py-6 text-[13px] leading-relaxed text-mist-600">{message}</p>}
+      {(state === 'unsupported' || state === 'failed') && <p className="py-6 text-sm leading-relaxed text-mist-600">{message}</p>}
 
       {state === 'ready' && items.length > 0 && <div className="space-y-1.5" role="radiogroup" aria-label="可操作窗口">
         {items.map((item) => {
@@ -214,7 +214,7 @@ export function ComputerWindowPicker({
               {item.forbidden ? <Lock className="size-4" /> : <AppWindow className="size-4" />}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-medium text-mist-800">{item.title || '(无标题窗口)'}</span>
+              <span className="block truncate text-sm font-medium text-mist-800">{item.title || '(无标题窗口)'}</span>
               <span className="block truncate text-xs text-mist-400">{item.process}</span>
             </span>
             {item.forbidden && <span className="shrink-0 text-xs text-mist-400">系统受限，不可选</span>}
@@ -223,7 +223,7 @@ export function ComputerWindowPicker({
         })}
       </div>}
 
-      {state === 'ready' && items.length === 0 && <p className="py-6 text-[13px] leading-relaxed text-mist-600">{message}</p>}
+      {state === 'ready' && items.length === 0 && <p className="py-6 text-sm leading-relaxed text-mist-600">{message}</p>}
 
       {state === 'ready' && !granted && <div className="mt-4 space-y-1.5 border-t border-mist-100 pt-3">
         <p className="text-xs font-medium text-mist-500">授权范围</p>
@@ -239,7 +239,7 @@ export function ComputerWindowPicker({
                 scope === value ? 'border-ink-300 bg-ink-50' : 'border-mist-100 hover:border-mist-200',
               )}
             >
-              <span className="block text-[13px] font-medium text-mist-800">{label}</span>
+              <span className="block text-sm font-medium text-mist-800">{label}</span>
               <span className="mt-0.5 block text-xs leading-relaxed text-mist-400">{hint}</span>
             </button>,
           )}
@@ -256,19 +256,19 @@ export function ComputerWindowPicker({
           <ScanEye className="size-3.5" />本机界面观察
         </p>
 
-        {observing && <p className="flex items-center gap-2 text-[13px] text-mist-500">
+        {observing && <p className="flex items-center gap-2 text-sm text-mist-500">
           <Loader2 className="size-4 animate-spin" />正在读取窗口界面…
         </p>}
 
         {observe.phase === 'ready' && <div className="space-y-2">
-          <p className="text-[13px] leading-relaxed text-mist-700">
+          <p className="text-sm leading-relaxed text-mist-700">
             快照 <span className="font-mono">{observe.snapshotId}</span> · 修订 {observe.revision} · 可交互 {observe.refCount} 项
             {observe.complete ? '' : ' · 已截断'}
           </p>
           {observe.identityUnproven && <p className="text-xs text-amber-600">窗口身份未能证明；动作前可能需要重新选窗。</p>}
           {observe.items.length > 0 && <ul className="space-y-1">
             {observe.items.map((item) => <li key={item.ref} className="flex min-w-0 items-center gap-2 text-xs text-mist-600">
-              <span className="shrink-0 rounded bg-mist-100 px-1.5 py-0.5 font-mono text-[12px] text-mist-500">{item.ref}</span>
+              <span className="shrink-0 rounded bg-mist-100 px-1.5 py-0.5 font-mono text-xs text-mist-500">{item.ref}</span>
               <span className="shrink-0 text-mist-400">{item.role}</span>
               <span className="truncate">{item.name || '(未命名)'}</span>
               {item.value && <span className="truncate text-mist-400">＝{item.value}</span>}
@@ -280,14 +280,14 @@ export function ComputerWindowPicker({
         </div>}
 
         {observe.phase === 'consumed' && <div className="space-y-2">
-          <p className="text-[13px] leading-relaxed text-mist-600">上一次快照已被动作消费，旧引用全部失效。</p>
+          <p className="text-sm leading-relaxed text-mist-600">上一次快照已被动作消费，旧引用全部失效。</p>
           <Button variant="ghost" data-testid={COMPUTER_WINDOW_REOBSERVE_TESTID} icon={<RefreshCw className="size-4" />} onClick={() => void reobserve()} disabled={busy}>
             重新观察
           </Button>
         </div>}
 
         {observe.phase === 'failed' && <div className="space-y-2">
-          <p className="text-[13px] leading-relaxed text-mist-700">{observe.hint}</p>
+          <p className="text-sm leading-relaxed text-mist-700">{observe.hint}</p>
           <p className="text-xs text-mist-400">错误码：<span className="font-mono">{observe.code}</span></p>
           <Button variant="ghost" data-testid={COMPUTER_WINDOW_REOBSERVE_TESTID} icon={<RefreshCw className="size-4" />} onClick={() => void reobserve()} disabled={busy}>
             重新观察

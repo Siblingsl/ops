@@ -1,10 +1,11 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { Bookmark, CalendarDays, Copy, FileText, GitBranch, ImageIcon, Lightbulb, PenLine, Search, Send, Star, Tag, Trash2, UserRound, X } from 'lucide-react'
+import { Bookmark, CalendarDays, Copy, FileText, GitBranch, ImageIcon, PenLine, Send, Star, Tag, Trash2, UserRound, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { DeriveDialog } from '@/components/derive'
 import { Dialog } from '@/components/dialog'
+import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar'
 import { Button, Card, cn, Empty, IconButton, Input, MoreMenu, PageHeader, PageLoading, PageState, platformFormatDefs, StatusBadge, Tabs } from '@/components/ui'
 import { del, errorMessage, get, getPage, patch, post } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
@@ -27,13 +28,10 @@ const filterStatus: Record<Filter, WorkStatus[] | null> = {
   all: null, drafting: ['drafting'], checking: ['checking'], reviewing: ['reviewing'], ready: ['ready'], out: ['pushed', 'packed'], published: ['published'],
 }
 
-function EmptyCreateActions({ create, onTopics }: { create: () => void; onTopics: () => void }) {
-  return (
-    <div className="flex flex-wrap justify-center gap-2">
-      <Button variant="primary" onClick={() => create()}>空白新建</Button>
-      <Button icon={<Lightbulb className="size-4" />} onClick={onTopics}>从选题开始</Button>
-    </div>
-  )
+// H1/L5：空状态只保留一个描边主行动（页头「新建作品」仍是唯一实心主按钮）；
+// 「从选题开始」降级为说明行内的文本链接，避免与页头主按钮重复。
+function EmptyCreateActions({ create }: { create: () => void }) {
+  return <Button variant="outline" onClick={() => create()}>空白新建</Button>
 }
 
 // WL-01：行点击按状态跳到"当前该做的下一步"，可发布不再落回编辑器。
@@ -72,7 +70,7 @@ function SavedViews({ current, onApply, className }: { current: string; onApply:
   }
   const remove = (id: string) => save.mutate({ saved_views: prefs.saved_views.filter((v) => v.id !== id) })
   return (
-    <div className={cn('mb-4 flex flex-wrap items-center gap-1.5 text-[12.5px]', className)}>
+    <div className={cn('mb-4 flex flex-wrap items-center gap-1.5 text-xs', className)}>
       <Bookmark className="size-3.5 text-mist-400" />
       {views.map((v) => (
         <span key={v.id} className={cn('group inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5', v.query === current ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600')}>
@@ -84,7 +82,7 @@ function SavedViews({ current, onApply, className }: { current: string; onApply:
         <button className="cursor-pointer rounded-full px-2 py-0.5 text-ink-700 hover:bg-ink-50" onClick={() => setNaming('')}>保存当前筛选为视图</button>
       ) : (
         <span className="inline-flex items-center gap-1">
-          <Input autoFocus value={naming} maxLength={20} placeholder="视图名称" className="h-7 w-36 text-[12.5px]"
+          <Input autoFocus value={naming} maxLength={20} placeholder="视图名称" className="h-7 w-36 text-xs"
             onChange={(e) => setNaming(e.target.value)} onKeyDown={(e) => { if (isEnterWithoutComposition(e.nativeEvent)) add(); if (e.key === 'Escape') setNaming(null) }} />
           <Button size="sm" variant="secondary" loading={save.isPending} onClick={add}>保存</Button>
           <Button size="sm" variant="ghost" onClick={() => setNaming(null)}>取消</Button>
@@ -201,21 +199,26 @@ export default function Works() {
   const shown = list.filter((w) => !filterStatus[filter] || filterStatus[filter]!.includes(w.status))
   const count = (f: Filter) => list.filter((w) => !filterStatus[f] || filterStatus[f]!.includes(w.status)).length
   const savedViews = <SavedViews current={params.toString()} onApply={(query) => setParams(new URLSearchParams(query), { replace: true })} className={desktopPresentation ? 'desktop-works-saved-views' : undefined} />
-  const searchField = <div className="desktop-works-search relative ml-auto w-full sm:w-64">
-    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mist-400" />
-    <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={desktopPresentation ? '搜索作品名称或标签' : '搜索标题'} className="pl-9" />
-  </div>
+  const searchField = (
+    <FilterSearch
+      className="desktop-works-search w-full sm:w-60"
+      value={q}
+      onChange={(e) => setQ(e.target.value)}
+      placeholder={desktopPresentation ? '搜索作品名称或标签' : '搜索标题'}
+      aria-label="搜索作品"
+    />
+  )
   const quickFilters = <div className="desktop-works-quick flex items-center gap-1.5">
     <button onClick={() => setParam('star', onlyStar ? '' : '1')}
-      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[12.5px]', onlyStar ? 'border-gamboge-300 bg-gamboge-50 text-gamboge-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
+      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs', onlyStar ? 'border-gamboge-300 bg-gamboge-50 text-gamboge-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
       <Star className="size-3.5" />收藏
     </button>
     <button onClick={() => setParam('mine', onlyMine ? '' : '1')}
-      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[12.5px]', onlyMine ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
+      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs', onlyMine ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
       <UserRound className="size-3.5" />我负责的
     </button>
     <button onClick={() => setParam('week', thisWeek ? '' : '1')} title="计划发布日在本周（周一至周日）的作品"
-      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[12.5px]', thisWeek ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
+      className={cn('inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-xs', thisWeek ? 'border-ink-300 bg-ink-50 text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300')}>
       <CalendarDays className="size-3.5" />本周要发
     </button>
   </div>
@@ -244,11 +247,15 @@ export default function Works() {
       toast.success('标签已保存')
     } catch (e) { toast.error(errorMessage(e)) }
   }
+  // L5：空状态说明压到一行，「从选题开始」收为说明行内文本链接，行动只留一个。
+  const emptyDesc = canWrite ? (
+    <>从<button type="button" className="cursor-pointer font-medium text-ink-700 underline-offset-2 hover:underline" onClick={() => nav(`/a/${acc.id}/topics`)}>选题池</button>开始，或直接空白新建。</>
+  ) : '当前为观察者，只能浏览已有作品。'
   return (
     <div className={cn('animate-fade-in', desktopPresentation && 'desktop-works-page')}>
-      <PageHeader title="作品" desc={desktopPresentation ? '每一篇内容，都有自己的生长节奏。' : `${acc.name} 的全部作品`} action={sourceView === 'local' && canWrite ? <div className="flex gap-2">
-        {grantEnabled && <Button variant="secondary" onClick={() => setGrantPanelOpen(true)}>只读授权</Button>}
-        {platformFormatDefs(acc.platform).some((f) => f.import) && <Button variant="secondary" onClick={() => setImportOpen(true)}>导入旧文</Button>}
+      <PageHeader title="作品" desc={desktopPresentation ? '每一篇内容，都有自己的生长节奏。' : `${acc.name} 的全部作品`} action={sourceView === 'local' && canWrite ? <div className="flex items-center gap-1.5">
+        {grantEnabled && <Button variant="ghost" onClick={() => setGrantPanelOpen(true)}>只读授权</Button>}
+        {platformFormatDefs(acc.platform).some((f) => f.import) && <Button variant="ghost" onClick={() => setImportOpen(true)}>导入旧文</Button>}
         <Button variant="primary" icon={<PenLine className="size-4" />} onClick={() => create()}>新建作品</Button>
       </div> : undefined} />
       <div className="desktop-works-source-row mb-5">
@@ -269,31 +276,30 @@ export default function Works() {
           { value: 'published', label: '已发布', count: count('published') },
         ]} />
       </div>
-      <div className={cn('mb-5 flex flex-wrap items-center gap-3', desktopPresentation && 'desktop-works-filter-row')}>
-        {desktopPresentation && searchField}
+      <FilterBar className={cn('mb-5', desktopPresentation && 'desktop-works-filter-row')}>
+        {searchField}
         <div className="flex items-center gap-1.5">
           {!desktopPresentation && quickFilters}
-          <select aria-label="按标签筛选" value={tag} onChange={(e) => setParam('tag', e.target.value)}
-            className="desktop-works-tag-select h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
+          <FilterSelect aria-label="按标签筛选" value={tag} onChange={(e) => setParam('tag', e.target.value)} width={desktopPresentation ? undefined : 144} className="desktop-works-tag-select">
             <option value="">全部标签</option>
             {tagOptions.map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
-          {desktopPresentation && <select aria-label="负责人" value={assignee} onChange={(e) => setParam('assignee', e.target.value)}
-            className="desktop-works-assignee-select h-8 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-600 outline-none focus:border-ink-300">
-            <option value="">全部负责人</option>
-            {(members.data ?? []).filter((member) => member.status === 'active').map((member) => <option key={member.user_id} value={member.user_id}>{member.username}</option>)}
-          </select>}
+          </FilterSelect>
+          {desktopPresentation && (
+            <FilterSelect aria-label="负责人" value={assignee} onChange={(e) => setParam('assignee', e.target.value)} className="desktop-works-assignee-select">
+              <option value="">全部负责人</option>
+              {(members.data ?? []).filter((member) => member.status === 'active').map((member) => <option key={member.user_id} value={member.user_id}>{member.username}</option>)}
+            </FilterSelect>
+          )}
           {desktopPresentation && quickFilters}
         </div>
-        {!desktopPresentation && searchField}
         {desktopPresentation && savedViews}
-      </div>
+      </FilterBar>
       {!desktopPresentation && savedViews}
       {/* XC-04：请求失败要说"加载失败"并可重试，不能显示成"这里还没有作品"。 */}
       {isError ? <PageState loading={false} error={error} onRetry={() => void refetch()} />
         : isLoading ? <PageLoading /> : shown.length === 0 ? (
-        desktopPresentation ? <section className="desktop-works-table" data-testid="desktop-works-table"><div className="desktop-works-empty"><Empty icon={<FileText className="size-5" />} title="这里还没有作品" desc={canWrite ? '从选题池开始，或者直接新建一篇。' : '当前为观察者，只能浏览已有作品。'} action={canWrite ? <EmptyCreateActions create={create} onTopics={() => nav(`/a/${acc.id}/topics`)} /> : undefined} /></div></section>
-          : <Card><Empty icon={<FileText className="size-5" />} title="这里还没有作品" desc={canWrite ? '从选题池开始，或者直接新建一篇。' : '当前为观察者，只能浏览已有作品。'} action={canWrite ? <EmptyCreateActions create={create} onTopics={() => nav(`/a/${acc.id}/topics`)} /> : undefined} /></Card>
+        desktopPresentation ? <section className="desktop-works-table" data-testid="desktop-works-table"><div className="desktop-works-empty"><Empty icon={<FileText className="size-5" />} title="这里还没有作品" desc={emptyDesc} action={canWrite ? <EmptyCreateActions create={create} /> : undefined} /></div></section>
+          : <Card><Empty icon={<FileText className="size-5" />} title="这里还没有作品" desc={emptyDesc} action={canWrite ? <EmptyCreateActions create={create} /> : undefined} /></Card>
       ) : (
         desktopPresentation ? <section className="desktop-works-table" data-testid="desktop-works-table" role="table" aria-label="作品列表">
           <div className="desktop-work-row desktop-work-header" role="row">
@@ -341,7 +347,7 @@ export default function Works() {
                     {thumb ? <img src={assetUrl(`/api/v1/assets/${thumb}/file?variant=256`)} className="size-full object-cover" alt="" /> : <ImageIcon className="size-5" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-display text-[15.5px] font-semibold text-mist-900 group-hover:text-ink-700">{w.title || '未命名作品'}</div>
+                    <div className="truncate font-display text-base font-semibold text-mist-900 group-hover:text-ink-700">{w.title || '未命名作品'}</div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-mist-500">
                       <StatusBadge status={w.status} />
                       {(w.tags ?? []).map((item) => <span key={item} className="rounded-full bg-ink-50 px-2 py-0.5 text-ink-700">{item}</span>)}
@@ -380,13 +386,13 @@ export default function Works() {
             加载更多作品
           </Button>
           {/* WL-02：明确告知「看到的是其中一部分」，避免用户以为列表只有这些。 */}
-          <span className="text-[11.5px] text-mist-500">已显示 {shown.length} / {totalCount} 篇，还有更多未加载</span>
+          <span className="text-xs text-mist-500">已显示 {shown.length} / {totalCount} 篇，还有更多未加载</span>
         </div>
       )}
       {!isLoading && !hasNextPage && totalCount > shown.length && (
-        <p className="desktop-works-foot desktop-works-count-note mt-4 text-center text-[11.5px] text-mist-500">共 {totalCount} 篇，当前筛选显示 {shown.length} 篇</p>
+        <p className="desktop-works-foot desktop-works-count-note mt-4 text-center text-xs text-mist-500">共 {totalCount} 篇，当前筛选显示 {shown.length} 篇</p>
       )}
-      {!isLoading && <p className="desktop-works-note mt-[14px] text-[11px] text-mist-500">计划发布日只用于提醒；公众号草稿、小红书与头条发布包仍需你在对应平台完成发布。</p>}
+      {!isLoading && <p className="desktop-works-note mt-4 text-xs text-mist-500">计划发布日只用于提醒；公众号草稿、小红书与头条发布包仍需你在对应平台完成发布。</p>}
       {derive && canWrite && <DeriveDialog open onClose={() => setDerive(null)} workId={derive.id} platform={acc.platform} format={derive.content_format} />}
       {tagEditing && canWrite && <WorkTagsDialog key={tagEditing.id} work={tagEditing} onClose={() => setTagEditing(null)} onSave={saveTags} />}
       {importOpen && canWrite && <WorkImportDialog accountId={acc.id} onClose={() => setImportOpen(false)} onImported={id => { setImportOpen(false); inv(['works', acc.id]); nav(`/works/${id}`) }} />}

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Users } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Badge, Button, Card, CardHeader, Field, Input, Notice } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, Field, Input, Notice } from '@/components/ui'
 import { errorMessage, get, post } from '@/lib/api'
 import { fmtNum } from '@/lib/format'
 import type { FollowerDay, FollowerList, FollowerPlatformSummary, FollowerSummary } from '@/lib/types'
@@ -148,9 +148,9 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
     : '桌面实时、平台后台抄录和逐日回填都会保留来源；同一天按公众号接口/桌面实时、手动、回填的优先级取值'
   const loadError = q.error ?? summary.error
   return (
-    <Card data-testid="i6-followers-card" className="[&.rounded-xl]:rounded-[16px] [&.border]:border-0">
+    <Card data-testid="i6-followers-card" className="[&.rounded-xl]:rounded-2xl [&.border]:border-0">
       <CardHeader title="账号粉丝变化（近 30 天）" desc={`${desc}；当前账号：${showPlatform(platform)}`}
-        className="[&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&.px-5]:px-[18px] [&.py-4]:py-[16px]"
+        className="[&_h3]:text-base [&_p]:text-xs [&_p]:leading-[1.65] [&.px-5]:px-5 [&.py-4]:py-4"
         action={canManage ? (
           <div className="flex items-center gap-2">
             <input ref={importInput} type="file" accept=".csv,text/csv" className="hidden" data-testid="i6-followers-import-input"
@@ -161,7 +161,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
             <Button size="sm" variant="secondary" icon={<Users className="size-3.5" />} onClick={() => setOpen((o) => !o)}>{open ? '收起' : '补录一天'}</Button>
           </div>
         ) : undefined} />
-      {!canManage && <p data-testid="i6-followers-readonly" className="border-b border-mist-100 px-5 py-3 text-[12px] text-mist-500">当前角色只读：可查看粉丝趋势与来源，补录/回填入口仅所有者或编辑可见。</p>}
+      {!canManage && <p data-testid="i6-followers-readonly" className="border-b border-mist-100 px-5 py-3 text-xs text-mist-500">当前角色只读：可查看粉丝趋势与来源，补录/回填入口仅所有者或编辑可见。</p>}
       {loadError && (
         <div className="border-b border-mist-100 px-5 py-3">
           <Notice tone="red" data-testid="i6-followers-error">
@@ -171,7 +171,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
         </div>
       )}
       {snap && (
-        <div className="grid grid-cols-1 gap-[10px] border-b border-[var(--ops-border)] px-[18px] py-[13px] min-[961px]:grid-cols-[1.1fr_1fr_1.2fr]" data-testid="i6-follower-summary">
+        <div className="grid grid-cols-1 gap-3 border-b border-[var(--ops-border)] px-5 py-3 min-[961px]:grid-cols-[1.1fr_1fr_1.2fr]" data-testid="i6-follower-summary">
           <div data-testid="i6-follower-total">
             <div className="text-xs text-mist-400">合计粉丝（仅有值平台）</div>
             <div className="mt-1 text-2xl font-semibold tabular-nums text-mist-900">{showNumber(snap.total)}</div>
@@ -201,7 +201,7 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
       )}
       {backfill && canManage && (
         <div className="flex flex-wrap items-end gap-3 border-b border-amber-100 bg-amber-50/40 px-5 py-4" data-testid="i6-backfill-form">
-          <div className="text-[13px] text-mist-700">回填 <span className="font-medium">{showPlatform(backfill.platform)}</span> · {backfill.date} 的粉丝总数</div>
+          <div className="text-sm text-mist-700">回填 <span className="font-medium">{showPlatform(backfill.platform)}</span> · {backfill.date} 的粉丝总数</div>
           <Field label="粉丝总数"><Input type="number" min={0} inputMode="numeric" value={backfillTotal} onChange={(e) => setBackfillTotal(e.target.value)} /></Field>
           <Button variant="primary" loading={backfillBusy} disabled={backfillTotal.trim() === ''} onClick={saveBackfill}>写入缺失日</Button>
           <Button variant="ghost" onClick={() => setBackfill(null)}>取消</Button>
@@ -210,9 +210,9 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
       {snap && snap.platforms.length > 0 && (
         <div className="divide-y divide-mist-50 border-b border-mist-100" data-testid="i6-platform-list">
           {snap.platforms.map((p) => (
-            <div key={`${p.platform}-${p.account_id}`} className="grid grid-cols-1 gap-3 px-[18px] py-[12px] min-[961px]:grid-cols-[150px_minmax(0,1fr)_132px] min-[961px]:items-center max-[960px]:grid-cols-[130px_minmax(0,1fr)] max-[960px]:items-center" data-testid="i6-platform-row" data-platform={p.platform}>
+            <div key={`${p.platform}-${p.account_id}`} className="grid grid-cols-1 gap-3 px-5 py-3 min-[961px]:grid-cols-[150px_minmax(0,1fr)_132px] min-[961px]:items-center max-[960px]:grid-cols-[130px_minmax(0,1fr)] max-[960px]:items-center" data-testid="i6-platform-row" data-platform={p.platform}>
               <div>
-                <div className="text-[13px] font-medium text-mist-800">{showPlatform(p.platform)}</div>
+                <div className="text-sm font-medium text-mist-800">{showPlatform(p.platform)}</div>
                 <div className="text-xs text-mist-400">{p.account_name}</div>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -228,11 +228,11 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
                   <div className="flex flex-wrap gap-1.5" data-testid="i6-platform-gaps">
                     {platformGaps(p).slice(-4).map((gap) => canManage ? (
                       <button key={gap} type="button" data-testid="i6-follower-gap" onClick={() => openBackfill(p, gap)}
-                        className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11.5px] text-amber-800 hover:bg-amber-100">
+                        className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-xs text-amber-800 hover:bg-amber-100">
                         {gap}
                       </button>
                     ) : (
-                      <span key={gap} data-testid="i6-follower-gap-readonly" className="rounded border border-amber-100 bg-amber-50/60 px-1.5 py-0.5 text-[11.5px] text-amber-700">{gap}</span>
+                      <span key={gap} data-testid="i6-follower-gap-readonly" className="rounded border border-amber-100 bg-amber-50/60 px-1.5 py-0.5 text-xs text-amber-700">{gap}</span>
                     ))}
                     {platformGaps(p).length > 4 && <span className="text-xs text-mist-400">等 {platformGaps(p).length} 天</span>}
                   </div>
@@ -243,10 +243,11 @@ export function FollowersCard({ accountId, platform, canManage }: { accountId: s
         </div>
       )}
       {days.length === 0 ? (
-        <p className="p-5 text-[13px] text-mist-500">{q.data?.api ? '还没有同步到粉丝数据，点「同步公众号数据」或等每天的自动同步。' : '还没有粉丝数据。'}</p>
+        <Empty icon={<Users className="size-5" />} title="还没有粉丝数据"
+          desc={q.data?.api ? '点页面上方「同步公众号数据」，或等待每天自动同步。' : '同步粉丝数据后，这里会展示逐日变化与来源。'} />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[660px] text-[11px] [&_th]:px-4 [&_th]:py-[9px] [&_td]:px-4 [&_td]:py-2" data-testid="i6-followers-days-table">
+          <table className="w-full min-w-[660px] text-xs [&_th]:px-4 [&_th]:py-2 [&_td]:px-4 [&_td]:py-2" data-testid="i6-followers-days-table">
             <thead>
               <tr className="border-b border-mist-100 text-left text-xs text-mist-400">
                 <th className="py-2.5 pl-5 font-medium">日期</th>

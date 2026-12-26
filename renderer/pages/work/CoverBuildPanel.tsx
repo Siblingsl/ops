@@ -178,15 +178,15 @@ export function CoverBuildPanel({ work, canWrite, client = 'desktop' }: { work: 
   return <div className="mt-3 rounded-lg border border-ink-200 bg-white p-3" data-testid="cover-build-panel">
     <div className="flex flex-wrap items-center gap-2">
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold text-ink-800">多比例封面交付（cover_images）</p>
-        <p className="mt-1 text-[10px] text-mist-500">按所选预设从当前封面与裁剪坐标生成 PNG 打包；只读构建，不改原图、不新建派生图片、不改裁剪。公众号推送仍使用已保存的封面裁剪。</p>
+        <p className="text-xs font-semibold text-ink-800">多比例封面交付（cover_images）</p>
+        <p className="mt-1 text-xs text-mist-500">按所选预设从当前封面与裁剪坐标生成 PNG 打包；只读构建，不改原图、不新建派生图片、不改裁剪。公众号推送仍使用已保存的封面裁剪。</p>
       </div>
       <Button size="sm" variant="primary" icon={busy ? <LoaderCircle className="size-3.5 animate-spin" /> : <PackageCheck className="size-3.5" />}
         loading={busy} disabled={blocked} onClick={() => void run()}>生成交付包</Button>
     </div>
     <div className="mt-2 flex flex-wrap gap-3" data-testid="cover-preset-options">
       {presets.map((preset) => (
-        <label key={preset.id} className="flex cursor-pointer items-center gap-1.5 text-[12px] text-mist-700">
+        <label key={preset.id} className="flex cursor-pointer items-center gap-1.5 text-xs text-mist-700">
           <input type="checkbox" className="accent-ink-600" checked={selected.includes(preset.id)}
             onChange={(event) => setSelected((prev) => event.target.checked ? [...prev, preset.id] : prev.filter((id) => id !== preset.id))} />
           {preset.label}（{preset.width}×{preset.height}）
@@ -195,49 +195,49 @@ export function CoverBuildPanel({ work, canWrite, client = 'desktop' }: { work: 
     </div>
     {copyRules && <div className="mt-3 rounded-lg border border-mist-200 bg-mist-50/50 p-2.5" data-testid="cover-copy-editor">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-[11.5px] font-medium text-mist-700">封面文案（可选，随本次构建逐预设校验）</p>
-        <span className="text-[10px] text-mist-400">语气：{copyRules.tone}{copyRules.required.length > 0 ? ` · 建议包含：${copyRules.required.join('、')}` : ''}</span>
+        <p className="text-xs font-medium text-mist-700">封面文案（可选，随本次构建逐预设校验）</p>
+        <span className="text-xs text-mist-400">语气：{copyRules.tone}{copyRules.required.length > 0 ? ` · 建议包含：${copyRules.required.join('、')}` : ''}</span>
       </div>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
-        <label className="text-[11px] text-mist-600">主标题
+        <label className="text-xs text-mist-600">主标题
           <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="主标题"
-            className="mt-1 w-full rounded-md border border-mist-200 bg-white px-2 py-1.5 text-[12px] outline-none focus:border-ink-400" data-testid="cover-copy-title" />
+            className="mt-1 w-full rounded-md border border-mist-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-ink-400" data-testid="cover-copy-title" />
           <span data-testid="cover-copy-title-count" className={titleTooLong ? 'text-danger' : 'text-mist-400'}>{titleCount}/{copyRules.title_max} 字</span>
         </label>
-        <label className="text-[11px] text-mist-600">副标题
+        <label className="text-xs text-mist-600">副标题
           <input value={subtitle} onChange={(event) => setSubtitle(event.target.value)} placeholder="副标题（可留空）"
-            className="mt-1 w-full rounded-md border border-mist-200 bg-white px-2 py-1.5 text-[12px] outline-none focus:border-ink-400" data-testid="cover-copy-subtitle" />
+            className="mt-1 w-full rounded-md border border-mist-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-ink-400" data-testid="cover-copy-subtitle" />
           <span data-testid="cover-copy-subtitle-count" className={subtitleTooLong ? 'text-danger' : 'text-mist-400'}>{subtitleCount}/{copyRules.subtitle_max} 字</span>
         </label>
       </div>
-      <p className="mt-1.5 text-[10px] text-mist-400">换行建议：{copyRules.line_break_hint}{copyRules.forbidden.length > 0 ? ` · 禁用：${copyRules.forbidden.join(' ')}` : ''}</p>
-      {copyError && <p role="alert" data-testid="cover-copy-error" className="mt-1.5 text-[11px] font-medium text-danger">{copyError}</p>}
+      <p className="mt-1.5 text-xs text-mist-400">换行建议：{copyRules.line_break_hint}{copyRules.forbidden.length > 0 ? ` · 禁用：${copyRules.forbidden.join(' ')}` : ''}</p>
+      {copyError && <p role="alert" data-testid="cover-copy-error" className="mt-1.5 text-xs font-medium text-danger">{copyError}</p>}
       <div className="mt-2" data-testid="cover-copy-suggestions">
-        <p className="text-[10px] text-mist-500">文案建议（只建议，点击后才填入）：</p>
+        <p className="text-xs text-mist-500">文案建议（只建议，点击后才填入）：</p>
         {suggestions.length > 0 ? (
           <div className="mt-1 flex flex-wrap gap-1.5">
             {suggestions.map((item, index) => <button key={`${item.title}-${index}`} type="button"
               onClick={() => { setTitle(item.title); setSubtitle(item.subtitle) }}
-              className="rounded-md border border-mist-200 bg-white px-2 py-1 text-left text-[10.5px] text-mist-600 hover:border-ink-300"
+              className="rounded-md border border-mist-200 bg-white px-2 py-1 text-left text-xs text-mist-600 hover:border-ink-300"
               data-testid={`cover-copy-suggestion-${index}`}>
               {item.title}{item.subtitle ? ` · ${item.subtitle}` : ''}
             </button>)}
           </div>
         ) : (
-          <p className="mt-1 text-[10px] text-mist-500" data-testid="cover-copy-suggestions-empty">
+          <p className="mt-1 text-xs text-mist-500" data-testid="cover-copy-suggestions-empty">
             暂无可生成的文案建议；可直接编辑上方文案，或先补充作品标题/观点/选题角度。
           </p>
         )}
         {suggestions.length === 1 && (
-          <p className="mt-1 text-[10px] text-gamboge-700" data-testid="cover-copy-suggestions-short">
+          <p className="mt-1 text-xs text-gamboge-700" data-testid="cover-copy-suggestions-short">
             可用作品字段不足，当前仅 {suggestions.length} 套建议；补充标题/观点/选题角度可获得更多建议，也可直接编辑文案。
           </p>
         )}
       </div>
     </div>}
-    {presetRules.isError && <p className="mt-1 text-[10px] text-gamboge-700">文案规则接口加载失败，当前使用内置同版本规则。</p>}
+    {presetRules.isError && <p className="mt-1 text-xs text-gamboge-700">文案规则接口加载失败，当前使用内置同版本规则。</p>}
     {upscaledPresets.length > 0 && (
-      <div className="mt-2 rounded-md border border-gamboge-200 bg-gamboge-50 p-2 text-[11px] text-gamboge-800">
+      <div className="mt-2 rounded-md border border-gamboge-200 bg-gamboge-50 p-2 text-xs text-gamboge-800">
         <label className="flex cursor-pointer items-start gap-1.5">
           <input type="checkbox" className="mt-0.5 accent-ink-600" checked={acceptedUpscale}
             onChange={(event) => setAcceptedUpscale(event.target.checked)} />
@@ -245,10 +245,10 @@ export function CoverBuildPanel({ work, canWrite, client = 'desktop' }: { work: 
         </label>
       </div>
     )}
-    {stage && <p role="status" className="mt-2 text-[11px] text-mist-500">{stage}</p>}
+    {stage && <p role="status" className="mt-2 text-xs text-mist-500">{stage}</p>}
     {error && <Notice tone="red">{error}</Notice>}
     {notice && <Notice tone="gamboge">{notice}</Notice>}
-    {detail && <div className="mt-2 space-y-2 rounded-md border border-mist-200 bg-mist-50/50 p-2 text-[11px]" data-testid="cover-build-detail">
+    {detail && <div className="mt-2 space-y-2 rounded-md border border-mist-200 bg-mist-50/50 p-2 text-xs" data-testid="cover-build-detail">
       <div className="flex flex-wrap items-center gap-2">
         <strong className="text-mist-800">构建状态：{detail.status === 'built' ? '已完成' : detail.status === 'running' ? '运行中' : '未完成'}</strong>
         <span className="text-mist-500">第 {detail.basis_revision} 版 · {detail.targets.join('、')}</span>
@@ -257,8 +257,8 @@ export function CoverBuildPanel({ work, canWrite, client = 'desktop' }: { work: 
       </div>
       {covers && <p className="text-mist-600">已校验 {covers.count} 张 · {covers.entries.map((entry) => `${entry.name} ${entry.width}×${entry.height}`).join('，')}</p>}
       <p className="text-mist-500">下载门禁：{detail.download_gate.allowed ? '已开放' : detail.download_gate.reason}</p>
-      <p className="break-all text-[10px] text-mist-400">source {detail.source_hash.slice(0, 12)} · params {detail.params_hash.slice(0, 12)}</p>
+      <p className="break-all text-xs text-mist-400">source {detail.source_hash.slice(0, 12)} · params {detail.params_hash.slice(0, 12)}</p>
     </div>}
-    <p className="mt-2 text-[10px] text-mist-400">安全区提示：平台可能按自身规则再裁切，中心 80% 以内的主体最稳妥；此处不保证平台最终显示。</p>
+    <p className="mt-2 text-xs text-mist-400">安全区提示：平台可能按自身规则再裁切，中心 80% 以内的主体最稳妥；此处不保证平台最终显示。</p>
   </div>
 }

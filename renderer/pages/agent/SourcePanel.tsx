@@ -66,13 +66,13 @@ export function SourcePanel({ conversationId }: { conversationId: string }) {
     {error && <p className="text-xs text-danger" role="alert">{error}</p>}
 
     <section>
-      <h4 className="text-[13px] font-semibold text-ink-700">来源（{evidence.length}）</h4>
+      <h4 className="text-sm font-semibold text-ink-700">来源（{evidence.length}）</h4>
       {evidence.length === 0 && <p className="mt-1 text-xs text-mist-500">暂无浏览器来源证据；AI 读取网页后会在此可回查。</p>}
       <ul className="mt-2 space-y-1.5">
-        {evidence.map((e) => <li key={e.id} className="rounded-lg border border-mist-100 p-2 text-[12px]" data-testid={`source-${e.id}`}>
+        {evidence.map((e) => <li key={e.id} className="rounded-lg border border-mist-100 p-2 text-xs" data-testid={`source-${e.id}`}>
           <div className="flex items-center justify-between gap-2">
             <span className="min-w-0 truncate font-medium text-ink-700">{e.title || e.origin}</span>
-            {e.redaction_state === 'quarantined' && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-[12px] text-gamboge-700">已隔离</span>}
+            {e.redaction_state === 'quarantined' && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-xs text-gamboge-700">已隔离</span>}
           </div>
           <p className="mt-0.5 truncate text-mist-500">{e.redacted_url || e.origin}</p>
           <p className="text-mist-400">读取于 {e.created_at}</p>
@@ -82,17 +82,17 @@ export function SourcePanel({ conversationId }: { conversationId: string }) {
 
     <section>
       <div className="flex items-center justify-between">
-        <h4 className="text-[13px] font-semibold text-ink-700">页面批注（{annotations.length}）</h4>
+        <h4 className="text-sm font-semibold text-ink-700">页面批注（{annotations.length}）</h4>
         <Button size="sm" variant="ghost" aria-label="添加批注" onClick={() => setShowAdd((v) => !v)}>
           <MessageSquareDiff className="size-3.5" /> 添加
         </Button>
       </div>
       {showAdd && <div className="mt-2 space-y-2 rounded-lg border border-mist-200 p-2" data-testid="annotation-form">
-        <input className="w-full rounded-md border border-mist-200 px-2 py-1 text-[12px]" aria-label="来源地址"
+        <input className="w-full rounded-md border border-mist-200 px-2 py-1 text-xs" aria-label="来源地址"
           placeholder="来源 origin（可选）" value={draft.origin} onChange={(e) => setDraft({ ...draft, origin: e.target.value })} />
-        <textarea className="w-full rounded-md border border-mist-200 px-2 py-1 text-[12px]" aria-label="选区文本"
+        <textarea className="w-full rounded-md border border-mist-200 px-2 py-1 text-xs" aria-label="选区文本"
           rows={2} placeholder="选中的页面文本" value={draft.selection_text} onChange={(e) => setDraft({ ...draft, selection_text: e.target.value })} />
-        <textarea className="w-full rounded-md border border-mist-200 px-2 py-1 text-[12px]" aria-label="批注备注"
+        <textarea className="w-full rounded-md border border-mist-200 px-2 py-1 text-xs" aria-label="批注备注"
           rows={2} placeholder="你的备注（例如：据此修改第 3 段）" value={draft.note} onChange={(e) => setDraft({ ...draft, note: e.target.value })} />
         <Button size="sm" variant="primary" aria-label="保存批注"
           disabled={!draft.selection_text.trim() && !draft.note.trim()}
@@ -100,7 +100,7 @@ export function SourcePanel({ conversationId }: { conversationId: string }) {
       </div>}
       {annotations.length === 0 && !showAdd && <p className="mt-1 text-xs text-mist-500">暂无批注。</p>}
       <ul className="mt-2 space-y-1.5">
-        {annotations.map((a) => <li key={a.id} className="rounded-lg border border-mist-100 p-2 text-[12px]">
+        {annotations.map((a) => <li key={a.id} className="rounded-lg border border-mist-100 p-2 text-xs">
           {a.selection_text && <p className="text-ink-700">“{a.selection_text.slice(0, 120)}”</p>}
           {a.note && <p className="mt-0.5 text-mist-600">备注：{a.note}</p>}
           <p className="mt-0.5 text-mist-400">{a.origin || '无来源'} · {a.created_at}</p>

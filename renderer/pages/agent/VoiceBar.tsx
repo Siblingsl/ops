@@ -237,7 +237,7 @@ export function VoiceBar({ conversationId, voiceDictationEnabled, onInsert }: Vo
       <Mic className="size-4" /> 语音输入
     </Button>}
     {state === 'recording' && <>
-      <span className="inline-flex items-center gap-2 text-[13px] text-ink-700">
+      <span className="inline-flex items-center gap-2 text-sm text-ink-700">
         <span className="inline-block size-2 animate-pulse rounded-full bg-danger" aria-hidden="true" />
         录音中 {mm}:{ss}
       </span>
@@ -246,12 +246,12 @@ export function VoiceBar({ conversationId, voiceDictationEnabled, onInsert }: Vo
       </Button>
       <span className="text-xs text-mist-500">录音不落盘；音频仅用于转写。</span>
     </>}
-    {state === 'transcribing' && <span className="text-[13px] text-mist-500">正在转写…</span>}
+    {state === 'transcribing' && <span className="text-sm text-mist-500">正在转写…</span>}
     {state === 'reviewable' && <>
       <textarea
         aria-label="语音转写终稿（可编辑）"
         data-testid="voice-transcription"
-        className="w-full rounded-lg border border-mist-200 p-2 text-[13px] text-ink-700"
+        className="w-full rounded-lg border border-mist-200 p-2 text-sm text-ink-700"
         rows={2}
         value={editable}
         onChange={(event) => setEditable(event.target.value)}
@@ -274,10 +274,10 @@ export function VoiceBar({ conversationId, voiceDictationEnabled, onInsert }: Vo
         </Button>
         <Button size="sm" variant="ghost" onClick={reset}>放弃</Button>
       </div>
-      {error && <span className="mt-1 block text-[12px] text-danger" role="alert">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-danger" role="alert">{error}</span>}
     </>}
     {state === 'error' && <>
-      <span className="text-[12px] text-danger" role="alert">{error}</span>
+      <span className="text-xs text-danger" role="alert">{error}</span>
       <Button size="sm" variant="ghost" onClick={reset}>重试</Button>
     </>}
   </div>

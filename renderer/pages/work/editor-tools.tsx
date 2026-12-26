@@ -127,25 +127,25 @@ export function PendingDialog({ work, section, mark, onClose, onReplace, onDelet
       </>}>
       <div className="space-y-4">
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-mist-600"><Search className="size-3.5" />素材库里可能相关的</div>
+          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-mist-600"><Search className="size-3.5" />素材库里可能相关的</div>
           {hits.isLoading ? <Spinner /> : (hits.data?.items ?? []).length === 0 ? (
-            <p className="rounded-lg border border-dashed border-mist-200 px-3 py-3 text-[12.5px] text-mist-400">没有找到相关素材，可以在下面手动填写。</p>
+            <p className="rounded-lg border border-dashed border-mist-200 px-3 py-3 text-xs text-mist-400">没有找到相关素材，可以在下面手动填写。</p>
           ) : (
             <div className="space-y-1.5">
               {hits.data!.items.map((h) => (
                 <button key={h.id} type="button" onClick={() => onReplace(h.content ?? '', h.id)}
                   className="block w-full cursor-pointer rounded-lg border border-mist-200 p-2.5 text-left transition hover:border-ink-300 hover:bg-ink-50/40">
-                  <p className="line-clamp-3 text-[13px] leading-relaxed text-mist-700">{h.content}</p>
-                  <p className="mt-1 text-[11.5px] text-mist-400">{h.reason}{h.source ? ` · ${h.source}` : ''} · 点击替换并关联到本段</p>
+                  <p className="line-clamp-3 text-sm leading-relaxed text-mist-700">{h.content}</p>
+                  <p className="mt-1 text-xs text-mist-400">{h.reason}{h.source ? ` · ${h.source}` : ''} · 点击替换并关联到本段</p>
                 </button>
               ))}
             </div>
           )}
         </div>
         <div>
-          <div className="mb-1.5 text-[12.5px] font-medium text-mist-600">手动填写</div>
+          <div className="mb-1.5 text-xs font-medium text-mist-600">手动填写</div>
           <Textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="写下真实的数据、经历或出处" autoFocus />
-          <label className="mt-2 flex items-center gap-2 text-[12.5px] text-mist-600">
+          <label className="mt-2 flex items-center gap-2 text-xs text-mist-600">
             <input type="checkbox" className="accent-ink-600" checked={save} onChange={(e) => setSave(e.target.checked)} />同时存入素材库（来源记为本作品）
           </label>
         </div>
@@ -190,13 +190,13 @@ export function VariantsCard({ title, original, variants, onPick, onClose, onMor
           ))}
         </div>
       </div>
-      {original && <p className="mb-2 line-clamp-2 text-[12.5px] text-mist-400 line-through decoration-mist-300">{original}</p>}
+      {original && <p className="mb-2 line-clamp-2 text-xs text-mist-400 line-through decoration-mist-300">{original}</p>}
       <div className={cn('grid gap-2', variants.length > 1 && 'md:grid-cols-3')}>
         {variants.map((v, i) => (
           <div key={i} className={cn('flex flex-col rounded-lg border border-mist-200 bg-white p-2.5', i !== tab && 'hidden md:flex')}>
             <Badge tone="ink" className="mb-1.5 self-start">{v.label || `候选 ${i + 1}`}</Badge>
-            <p className="flex-1 whitespace-pre-wrap text-[13.5px] leading-relaxed text-mist-800">{v.text}</p>
-            {v.note && <p className="mt-1 text-[11.5px] text-mist-400">{v.note}</p>}
+            <p className="flex-1 whitespace-pre-wrap text-sm leading-relaxed text-mist-800">{v.text}</p>
+            {v.note && <p className="mt-1 text-xs text-mist-400">{v.note}</p>}
             <Button size="sm" variant="primary" className="mt-2 self-end" icon={<Check className="size-3.5" />} onClick={() => onPick(i)}>用这个</Button>
           </div>
         ))}
@@ -244,14 +244,14 @@ export function RevisionsDialog({ section, workId, onClose, onRestored, readOnly
             {q.data!.map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => setPick(r)}
-                  className={cn('w-full cursor-pointer rounded-md px-2.5 py-2 text-left text-[12.5px] transition', pick?.id === r.id ? 'bg-ink-50 text-ink-800' : 'text-mist-600 hover:bg-mist-100')}>
+                  className={cn('w-full cursor-pointer rounded-md px-2.5 py-2 text-left text-xs transition', pick?.id === r.id ? 'bg-ink-50 text-ink-800' : 'text-mist-600 hover:bg-mist-100')}>
                   <div className="flex items-center gap-1.5"><History className="size-3" />{fmtTime(r.created_at)}</div>
-                  <div className="mt-0.5 text-[11.5px] text-mist-400">{revOrigin[r.origin] ?? r.origin}{r.created_by ? ` · ${r.created_by}` : ''}</div>
+                  <div className="mt-0.5 text-xs text-mist-400">{revOrigin[r.origin] ?? r.origin}{r.created_by ? ` · ${r.created_by}` : ''}</div>
                 </button>
               </li>
             ))}
           </ul>
-          <div className="scrollbar-thin max-h-[50vh] overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 text-[13.5px] leading-relaxed text-mist-700">{pick?.content_md || '（空）'}</div>
+          <div className="scrollbar-thin max-h-[50vh] overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 text-sm leading-relaxed text-mist-700">{pick?.content_md || '（空）'}</div>
         </div>
       )}
       <SectionConflictDialog server={conflict} heading={section.heading} content={pick?.content_md ?? ''} onClose={() => setConflict(null)} onResolve={async keepMine => {
@@ -302,16 +302,16 @@ export function SectionMaterials({ work, section, readOnly, onWork, triggerEvent
   return (
     <div ref={ref} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} title="本段素材：起草时只使用本段绑定的素材，没有绑定时使用整篇素材"
-        className={cn('inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] transition', ids.length ? 'bg-ink-50 text-ink-700' : 'text-mist-400 hover:bg-mist-100')}>
+        className={cn('inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs transition', ids.length ? 'bg-ink-50 text-ink-700' : 'text-mist-400 hover:bg-mist-100')}>
         <Library className="size-3" />{ids.length ? `素材 ${ids.length}` : '素材'}
       </button>
       {open && (
         <div className="absolute right-0 top-full z-30 mt-1 w-80 animate-fade-in rounded-xl border border-mist-200 bg-white p-3 shadow-pop">
-          <div className="mb-1.5 text-[12px] font-medium text-mist-600">本段已绑定</div>
-          {ids.length === 0 ? <p className="mb-2 text-[12px] text-mist-400">未绑定，起草时使用整篇的参考素材。</p> : (
+          <div className="mb-1.5 text-xs font-medium text-mist-600">本段已绑定</div>
+          {ids.length === 0 ? <p className="mb-2 text-xs text-mist-400">未绑定，起草时使用整篇的参考素材。</p> : (
             <ul className="mb-2 space-y-1">
               {(bound.length ? bound : ids.map((id) => ({ id, content: '…' }) as Material)).map((m) => (
-                <li key={m.id} className="flex items-start gap-1.5 rounded-md bg-mist-50 px-2 py-1.5 text-[12px] text-mist-700">
+                <li key={m.id} className="flex items-start gap-1.5 rounded-md bg-mist-50 px-2 py-1.5 text-xs text-mist-700">
                   <span className="line-clamp-2 flex-1">{m.content}</span>
                   {!readOnly && <button type="button" className="cursor-pointer text-mist-400 hover:text-danger" onClick={() => setIds(ids.filter((x) => x !== m.id))}><X className="size-3.5" /></button>}
                 </li>
@@ -320,14 +320,14 @@ export function SectionMaterials({ work, section, readOnly, onWork, triggerEvent
           )}
           {!readOnly && (
             <>
-              <div className="mb-1.5 mt-3 text-[12px] font-medium text-mist-600">推荐</div>
-              {rec.isLoading ? <Spinner /> : (rec.data?.items ?? []).length === 0 ? <p className="text-[12px] text-mist-400">暂无相关素材。</p> : (
+              <div className="mb-1.5 mt-3 text-xs font-medium text-mist-600">推荐</div>
+              {rec.isLoading ? <Spinner /> : (rec.data?.items ?? []).length === 0 ? <p className="text-xs text-mist-400">暂无相关素材。</p> : (
                 <ul className="space-y-1">
                   {rec.data!.items.map((h) => (
-                    <li key={h.id} className="flex items-start gap-1.5 rounded-md border border-mist-100 px-2 py-1.5 text-[12px] text-mist-700">
+                    <li key={h.id} className="flex items-start gap-1.5 rounded-md border border-mist-100 px-2 py-1.5 text-xs text-mist-700">
                       <div className="min-w-0 flex-1">
                         <p className="line-clamp-2">{h.content}</p>
-                        <p className="text-[11px] text-mist-400">{h.reason}</p>
+                        <p className="text-xs text-mist-400">{h.reason}</p>
                       </div>
                       <button type="button" title="用于本段" className="cursor-pointer rounded p-0.5 text-ink-600 hover:bg-ink-50" onClick={() => setIds([...ids, h.id])}><Plus className="size-3.5" /></button>
                     </li>
@@ -366,13 +366,13 @@ export function TagSuggest({ workId, current, onAdd, disabled }: { workId: strin
   }
   const chip = (t: TagSug) => (
     <button key={t.source + t.text} type="button" disabled={disabled || has(t.text)} title={t.reason} onClick={() => onAdd(t.text.replace(/^#/, ''))}
-      className={cn('cursor-pointer rounded-full border px-2 py-0.5 text-[12px] transition disabled:cursor-default disabled:opacity-40',
+      className={cn('cursor-pointer rounded-full border px-2 py-0.5 text-xs transition disabled:cursor-default disabled:opacity-40',
         t.source === 'history' ? 'border-gamboge-200 bg-gamboge-50 text-gamboge-800 hover:border-gamboge-400' : 'border-mist-200 text-mist-600 hover:border-ink-300 hover:text-ink-700')}>
       {t.text.startsWith('#') ? t.text : `#${t.text}`}
     </button>
   )
   return (
-    <div className="space-y-1.5 text-[11.5px] text-mist-500">
+    <div className="space-y-1.5 text-xs text-mist-500">
       {data.history.length > 0 && <div className="flex flex-wrap items-center gap-1">本账号用过：{data.history.map(chip)}</div>}
       {data.ai.length > 0 && <div className="flex flex-wrap items-center gap-1">根据正文：{data.ai.map(chip)}</div>}
       {!data.history.length && !data.ai.length && <span>暂时没有推荐。</span>}

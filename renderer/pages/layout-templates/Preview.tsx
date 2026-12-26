@@ -29,17 +29,17 @@ function renderBlock(block: LayoutBlock, t: LayoutThemeTokens): string {
     case 'quote': {
       const caption = block.props.caption ?? ''
       const out = `<blockquote style="border-left:3px solid ${t.colors.accent};padding:${t.spacing.padding}px;margin:${t.spacing.block}px 0;color:${t.colors.muted};font-size:${t.fontSize.quote}px;line-height:1.7">${esc(block.props.text ?? '')}</blockquote>`
-      return caption ? `${out}<p style="color:${t.colors.muted};font-size:13px;margin:0 0 ${t.spacing.block}px 0">— ${esc(caption)}</p>` : out
+      return caption ? `${out}<p style="color:${t.colors.muted};font-size: 13px;margin:0 0 ${t.spacing.block}px 0">— ${esc(caption)}</p>` : out
     }
     case 'image': {
       const url = (block.props.image_url ?? '').trim()
       const alt = block.props.image_alt ?? ''
       const caption = block.props.caption ?? ''
       if (url === '' || !isAllowedImageURL(url)) {
-        return `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><div style="background:${t.colors.background};border:1px dashed ${t.colors.border};border-radius:${t.borderRadius}px;padding:${t.spacing.padding}px;color:${t.colors.muted};font-size:13px">图片占位${esc(alt)}</div></figure>`
+        return `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><div style="background:${t.colors.background};border:1px dashed ${t.colors.border};border-radius:${t.borderRadius}px;padding:${t.spacing.padding}px;color:${t.colors.muted};font-size: 13px">图片占位${esc(alt)}</div></figure>`
       }
       const out = `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><img src="${esc(url)}" alt="${esc(alt)}" style="max-width:100%;border-radius:${t.borderRadius}px;display:block;margin:0 auto"/></figure>`
-      return caption ? `${out}<figcaption style="color:${t.colors.muted};font-size:13px;margin-top:6px;text-align:${align}">${esc(caption)}</figcaption>` : out
+      return caption ? `${out}<figcaption style="color:${t.colors.muted};font-size: 13px;margin-top:6px;text-align:${align}">${esc(caption)}</figcaption>` : out
     }
     case 'card':
       return `<div style="border:1px solid ${t.colors.border};border-radius:${t.borderRadius}px;padding:${t.spacing.padding}px;margin:${t.spacing.block}px 0;background:${t.colors.background};box-shadow:${t.shadow}"><h3 style="font-size:${t.fontSize.heading}px;color:${t.colors.primary};margin:0 0 ${t.spacing.block}px 0">${esc(block.props.title ?? '')}</h3><p style="font-size:${t.fontSize.body}px;color:${t.colors.text};line-height:1.7;margin:0">${esc(block.props.body ?? '')}</p></div>`
@@ -57,7 +57,7 @@ function renderBlock(block: LayoutBlock, t: LayoutThemeTokens): string {
       const url = (block.props.qrcode_url ?? '').trim()
       const alt = block.props.qrcode_alt ?? ''
       if (url === '' || !isAllowedImageURL(url)) {
-        return `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><div style="background:${t.colors.background};border:1px dashed ${t.colors.border};border-radius:${t.borderRadius}px;padding:${t.spacing.padding}px;color:${t.colors.muted};font-size:13px">二维码占位${esc(alt)}</div></figure>`
+        return `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><div style="background:${t.colors.background};border:1px dashed ${t.colors.border};border-radius:${t.borderRadius}px;padding:${t.spacing.padding}px;color:${t.colors.muted};font-size: 13px">二维码占位${esc(alt)}</div></figure>`
       }
       return `<figure style="margin:${t.spacing.block}px 0;text-align:${align}"><img src="${esc(url)}" alt="${esc(alt)}" style="max-width:160px;border-radius:${t.borderRadius}px;display:block;margin:0 auto"/></figure>`
     }

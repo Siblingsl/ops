@@ -143,16 +143,16 @@ export default function SettingsMembers() {
                 <li key={m.user_id} className="flex flex-wrap items-center justify-between gap-3 py-3.5">
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span aria-hidden="true" className={cn(
-                      'grid size-9 shrink-0 place-items-center rounded-full text-[12px] font-semibold',
+                      'grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold',
                       m.role === 'owner' ? 'bg-ink-100 text-ink-800' : 'bg-mist-100 text-mist-600',
                     )}>{Array.from(m.username)[0] ?? '?'}</span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="truncate text-[13.5px] font-semibold text-mist-900">{m.username}</span>
+                        <span className="truncate text-sm font-semibold text-mist-900">{m.username}</span>
                         {m.user_id === me.user_id && <Badge tone="ink">你</Badge>}
                         <Badge tone={m.status === 'active' ? 'green' : 'gray'}>{m.status === 'active' ? '使用中' : '已停用'}</Badge>
                       </div>
-                      <div className="mt-0.5 text-[11.5px] text-mist-400">工作区成员</div>
+                      <div className="mt-0.5 text-xs text-mist-400">工作区成员</div>
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -263,8 +263,8 @@ export default function SettingsMembers() {
                   <li key={i.id} className="rounded-xl border border-mist-100 bg-mist-50/40 px-3.5 py-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-mono text-[15px] font-semibold tracking-[0.08em] text-mist-900">{i.code}</div>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px] text-mist-500">
+                        <div className="font-mono text-base font-semibold text-mist-900">{i.code}</div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-mist-500">
                           <Badge tone="gray">{ROLE_LABEL[i.role] || i.role}</Badge>
                           <span>已用 {i.used_count}/{i.max_uses}</span>
                           <span aria-hidden="true">·</span>
@@ -294,7 +294,7 @@ export default function SettingsMembers() {
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-mist-100 pt-2.5">
                       <Input
-                        className="h-9 max-w-[240px] text-[12.5px]"
+                        className="h-9 max-w-[240px] text-xs"
                         type="email"
                         placeholder="收件邮箱"
                         value={emailFor[i.id] || ''}
@@ -321,20 +321,20 @@ export default function SettingsMembers() {
         <CardHeader title="加入或创建工作区" desc="切换工作区不会删除当前工作区；加入需要有效邀请码。" />
         <div className="grid gap-4 p-5 @[720px]:grid-cols-2">
           <div className="min-w-0 space-y-1.5">
-            <div className="text-[13px] font-medium text-mist-700">加入其他工作区</div>
+            <div className="text-sm font-medium text-mist-700">加入其他工作区</div>
             <div className="flex flex-wrap gap-2">
-              <Input className="h-9 min-w-0 flex-1 font-mono tracking-wider" placeholder="邀请码" value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} />
+              <Input className="h-9 min-w-0 flex-1 font-mono " placeholder="邀请码" value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} />
               <Button loading={busy} disabled={!joinCode.trim()} onClick={join}>加入并切换</Button>
             </div>
-            <p className="text-[11.5px] leading-relaxed text-mist-500">邀请码不区分大小写；加入后当前工作区仍保留在切换列表。</p>
+            <p className="text-xs leading-relaxed text-mist-500">邀请码不区分大小写；加入后当前工作区仍保留在切换列表。</p>
           </div>
           <div className="min-w-0 space-y-1.5">
-            <div className="text-[13px] font-medium text-mist-700">创建工作区</div>
+            <div className="text-sm font-medium text-mist-700">创建工作区</div>
             <div className="flex flex-wrap gap-2">
               <Input className="h-9 min-w-0 flex-1" placeholder="工作区名称" value={newWsName} onChange={(e) => setNewWsName(e.target.value)} />
               <Button loading={busy} onClick={() => void createWorkspace()}><Plus className="size-4" /> 创建并切换</Button>
             </div>
-            <p className="text-[11.5px] leading-relaxed text-mist-500">创建者会成为新工作区的所有者，可随时切回。</p>
+            <p className="text-xs leading-relaxed text-mist-500">创建者会成为新工作区的所有者，可随时切回。</p>
           </div>
         </div>
       </Card>

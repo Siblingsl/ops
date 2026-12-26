@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, AlertCircle, BookOpenCheck, Bot, Check, ChevronsRight, History, Library, MessageSquare, Plus, Send, Sparkles, Square, Stethoscope, Trash2,
+  Activity, AlertCircle, BookOpenCheck, Bot, Check, ChevronsRight, History, Library, Lightbulb, MessageSquare, Plus, Send, Square, Stethoscope, Trash2, Wand2,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -42,7 +42,7 @@ const tabGroups: { label: string; tabs: TabDef[] }[] = [
   { label: '修改', tabs: [
     { id: 'readthrough', label: '通读', icon: <BookOpenCheck className="size-3.5" /> },
     { id: 'polish', label: '体检', icon: <Stethoscope className="size-3.5" /> },
-    { id: 'naturalize', label: '去AI腔', icon: <Sparkles className="size-3.5" /> },
+    { id: 'naturalize', label: '去AI腔', icon: <Wand2 className="size-3.5" /> },
   ] },
   { label: '协作', tabs: [
     { id: 'comments', label: '批注', icon: <MessageSquare className="size-3.5" /> },
@@ -85,7 +85,7 @@ export function EditorSidebar({ work, setWork, active, selection, tab, onTab: se
     return (
       <button key={t.id} type="button" role="tab" id={`sidebar-tab-${t.id}`} aria-selected={active} onClick={() => setTab(t.id)} title={t.label}
         className={cn('desktop-sidebar-tab', active ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-500 hover:bg-mist-100')}>
-        {t.icon}{t.label}{n > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-[10px] font-bold text-mist-900">{n}</span>}
+        {t.icon}{t.label}{n > 0 && <span className="rounded-full bg-gamboge-400 px-1 text-xs font-bold text-mist-900">{n}</span>}
       </button>
     )
   }
@@ -110,7 +110,7 @@ export function EditorSidebar({ work, setWork, active, selection, tab, onTab: se
         {tab === 'activity' && <ActivityTab work={work} />}
       </div>
       {pendingMemories > 0 && (
-        <Link to={`/a/${work.account_id}/profile?tab=memory`} className="flex items-center gap-2 border-t border-mist-200 px-3 py-2 text-[12px] text-mist-500 hover:bg-mist-50 hover:text-ink-700">
+        <Link to={`/a/${work.account_id}/profile?tab=memory`} className="flex items-center gap-2 border-t border-mist-200 px-3 py-2 text-xs text-mist-500 hover:bg-mist-50 hover:text-ink-700">
           <span className="size-2 shrink-0 rounded-full bg-gamboge-400" />
           AI 学到了 {pendingMemories} 条新偏好，去逐条确认
         </Link>
@@ -120,7 +120,7 @@ export function EditorSidebar({ work, setWork, active, selection, tab, onTab: se
 }
 
 function Hint({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-[12.5px] leading-relaxed text-mist-400">{children}</p>
+  return <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-xs leading-relaxed text-mist-400">{children}</p>
 }
 
 // ---------- 素材推荐 + 我以前怎么写过（EX-D-03 / EX-E-06） ----------
@@ -173,18 +173,18 @@ function MaterialsTab({ work, setWork, active }: { work: Work; setWork: (w: Work
   }
   return (
     <div className="space-y-4">
-      <div className="text-[12px] text-mist-500">当前段落：<span className="font-medium text-mist-700">{active.heading || active.key_point || '未命名段落'}</span></div>
+      <div className="text-xs text-mist-500">当前段落：<span className="font-medium text-mist-700">{active.heading || active.key_point || '未命名段落'}</span></div>
       <section>
-        <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold text-mist-700">相关素材{q.data?.mode === 'text' && <Badge>关键词匹配</Badge>}</div>
+        <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-mist-700">相关素材{q.data?.mode === 'text' && <Badge>关键词匹配</Badge>}</div>
         {q.isLoading ? <Spinner /> : mats.length === 0 ? <Hint>素材库里没有找到相关内容。</Hint> : (
           <ul className="space-y-2">
             {mats.map((h) => (
               <li key={h.id} className="rounded-lg border border-mist-200 p-2.5">
-                <p className={cn('whitespace-pre-wrap text-[12.5px] leading-relaxed text-mist-700', open !== h.id && 'line-clamp-4')}>{open === h.id ? fulls[h.id]?.content : h.content}</p>
+                <p className={cn('whitespace-pre-wrap text-xs leading-relaxed text-mist-700', open !== h.id && 'line-clamp-4')}>{open === h.id ? fulls[h.id]?.content : h.content}</p>
                 {open === h.id && (h.source || h.tags?.length) && (
-                  <p className="mt-1 text-[11px] text-mist-400">{h.source && `来源：${h.source}`}{h.tags?.length ? ` · ${h.tags.join('、')}` : ''}</p>
+                  <p className="mt-1 text-xs text-mist-400">{h.source && `来源：${h.source}`}{h.tags?.length ? ` · ${h.tags.join('、')}` : ''}</p>
                 )}
-                <div className="mt-1 truncate text-[11px] text-mist-400" title={h.reason}>{h.reason}</div>
+                <div className="mt-1 truncate text-xs text-mist-400" title={h.reason}>{h.reason}</div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1">
                   <Button size="sm" variant="ghost" onClick={() => void view(h)}>{open === h.id ? '收起' : '查看'}</Button>
                   {canWrite && !work.locked && <>
@@ -199,14 +199,14 @@ function MaterialsTab({ work, setWork, active }: { work: Work; setWork: (w: Work
       </section>
       {prefs.use_history && (
         <section>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold text-mist-700"><History className="size-3.5" />我以前怎么写过</div>
-          <p className="mb-1.5 text-[11.5px] text-mist-400">起草和改写时会参考这些段落的结构和语气，不复用其中的事实。可在偏好设置里关闭。</p>
+          <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-mist-700"><History className="size-3.5" />我以前怎么写过</div>
+          <p className="mb-1.5 text-xs text-mist-400">起草和改写时会参考这些段落的结构和语气，不复用其中的事实。可在偏好设置里关闭。</p>
           {hist.length === 0 ? <Hint>没有找到相似的历史段落。</Hint> : (
             <ul className="space-y-2">
               {hist.map((h) => (
                 <li key={h.id} className="rounded-lg bg-mist-50 p-2.5">
-                  <Link to={`/works/${h.work_id}`} className="text-[12px] font-medium text-ink-700 hover:underline">《{h.title || '未命名'}》{h.heading && ` · ${h.heading}`}</Link>
-                  <p className="mt-1 line-clamp-4 text-[12px] leading-relaxed text-mist-600">{h.excerpt}</p>
+                  <Link to={`/works/${h.work_id}`} className="text-xs font-medium text-ink-700 hover:underline">《{h.title || '未命名'}》{h.heading && ` · ${h.heading}`}</Link>
+                  <p className="mt-1 line-clamp-4 text-xs leading-relaxed text-mist-600">{h.excerpt}</p>
                 </li>
               ))}
             </ul>
@@ -275,16 +275,16 @@ function CopilotTab({ work, active, selection }: { work: Work; active: Section |
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       <div className="shrink-0">
-        <div className="flex items-center gap-2 text-[12px] text-mist-500">
+        <div className="flex items-center gap-2 text-xs text-mist-500">
           当前上下文：
-          <Select className="h-7 flex-1 text-[12px]" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}>
+          <Select className="h-7 flex-1 text-xs" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}>
             <option value="section">当前段落</option>
             {selection && <option value="selection">选中的文字</option>}
             <option value="work">整篇</option>
           </Select>
           {(list.data ?? []).length > 0 && <button type="button" title="清空对话" aria-label="清空对话" onClick={clear} className="cursor-pointer text-mist-400 hover:text-danger"><Trash2 className="size-3.5" /></button>}
         </div>
-        <p className="mt-1 truncate text-[11px] text-mist-400" title={ctxLabel}>{ctxLabel}</p>
+        <p className="mt-1 truncate text-xs text-mist-400" title={ctxLabel}>{ctxLabel}</p>
       </div>
       {/* 对话历史独立滚动：输入框固定在面板底部，不被消息数量推到中间或撑出面板。 */}
       <div className="desktop-copilot-log scrollbar-thin min-h-0 flex-1 space-y-3 overflow-y-auto pr-0.5">
@@ -292,8 +292,8 @@ function CopilotTab({ work, active, selection }: { work: Work; active: Section |
         {(list.data ?? []).map((m) => <CopilotBubble key={m.id} m={m} canApply={canWrite && !work.locked} />)}
         {pending && (
           <>
-            <div className="ml-6 rounded-lg bg-ink-600 px-3 py-2 text-[12.5px] text-white">{pending.q}</div>
-            <div className="mr-4 whitespace-pre-wrap rounded-lg bg-mist-100 px-3 py-2 text-[12.5px] leading-relaxed text-mist-700">{copilotPreview(pending.a) || <Spinner />}</div>
+            <div className="ml-6 rounded-lg bg-ink-600 px-3 py-2 text-xs text-white">{pending.q}</div>
+            <div className="mr-4 whitespace-pre-wrap rounded-lg bg-mist-100 px-3 py-2 text-xs leading-relaxed text-mist-700">{copilotPreview(pending.a) || <Spinner />}</div>
           </>
         )}
         <div ref={bottom} />
@@ -302,11 +302,11 @@ function CopilotTab({ work, active, selection }: { work: Work; active: Section |
         <div className="flex flex-wrap gap-1">
           {quickAsks.map((q) => (
             <button key={q} type="button" disabled={!!pending} onClick={() => ask(q)}
-              className="cursor-pointer rounded-full border border-mist-200 px-2 py-0.5 text-[11px] text-mist-600 hover:border-ink-200 hover:bg-ink-50 disabled:opacity-50">{q}</button>
+              className="cursor-pointer rounded-full border border-mist-200 px-2 py-0.5 text-xs text-mist-600 hover:border-ink-200 hover:bg-ink-50 disabled:opacity-50">{q}</button>
           ))}
         </div>
         <div className="flex items-end gap-1.5">
-          <Textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="问点什么…（Ctrl+Enter 发送）" className="text-[12.5px]"
+          <Textarea rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="问点什么…（Ctrl+Enter 发送）" className="text-xs"
             onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && isEnterWithoutComposition(e.nativeEvent)) { e.preventDefault(); void ask(text) } }} />
           {pending ? <Button size="sm" variant="ghost" icon={<Square className="size-3.5" />} onClick={() => abort.current?.abort()} aria-label="停止生成" />
             : <Button size="sm" variant="primary" icon={<Send className="size-3.5" />} disabled={!text.trim()} onClick={() => ask(text)} aria-label="发送" />}
@@ -317,20 +317,20 @@ function CopilotTab({ work, active, selection }: { work: Work; active: Section |
 }
 
 function CopilotBubble({ m, canApply }: { m: CopilotMessage; canApply: boolean }) {
-  if (m.role === 'user') return <div className="ml-6 whitespace-pre-wrap rounded-lg bg-ink-600 px-3 py-2 text-[12.5px] text-white">{m.content}</div>
+  if (m.role === 'user') return <div className="ml-6 whitespace-pre-wrap rounded-lg bg-ink-600 px-3 py-2 text-xs text-white">{m.content}</div>
   // 空数组也是服务端的有效判定；历史消息仅展示，不重建未校验动作。
   const suggestions = m.suggestions ?? []
   const target = m.section_id
   return (
     <div className="mr-4 rounded-lg bg-mist-100 px-3 py-2">
-      <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-mist-700">{m.content}</p>
+      <p className="whitespace-pre-wrap text-xs leading-relaxed text-mist-700">{m.content}</p>
       {canApply && target && suggestions.length > 0 && (
         <div className="mt-2 space-y-1.5">
           {suggestions.map((s, i) => (
             <div key={i} className="flex flex-wrap items-center gap-1.5 rounded border border-mist-200 bg-white px-2 py-1.5">
               <Badge tone="ink">{s.kind === 'rewrite' ? '改写建议' : s.kind === 'delete' ? '删除建议' : '补充建议'}</Badge>
-              <span className="min-w-0 flex-1 truncate text-[12px] text-mist-600" title={s.text}>{s.text || s.original || '删除原文'}</span>
-              {s.reason && <p className="w-full text-[11.5px] text-mist-500">理由：{s.reason}</p>}
+              <span className="min-w-0 flex-1 truncate text-xs text-mist-600" title={s.text}>{s.text || s.original || '删除原文'}</span>
+              {s.reason && <p className="w-full text-xs text-mist-500">理由：{s.reason}</p>}
               {s.section_id && s.target && (s.kind === 'rewrite' || s.kind === 'delete') ? <Button size="sm" variant={s.kind === 'delete' ? 'danger' : 'secondary'} onClick={() => {
                 scrollToSection(s.section_id!)
                 emitEditor({ type: 'apply', sectionId: s.section_id!, text: s.text, target: s.target === 'selection' ? 'selection' : 'section', original: s.original, callId: m.ai_call_id })
@@ -338,10 +338,10 @@ function CopilotBubble({ m, canApply }: { m: CopilotMessage; canApply: boolean }
               {s.kind === 'append' && <Button size="sm" variant="secondary" onClick={() => emitEditor({ type: 'apply', sectionId: target, text: s.text, target: 'end', callId: m.ai_call_id })}>补充到段末</Button>}
             </div>
           ))}
-          <p className="text-[10.5px] text-mist-400">建议逐条确认应用；应用前会显示改动对比。</p>
+          <p className="text-xs text-mist-400">建议逐条确认应用；应用前会显示改动对比。</p>
         </div>
       )}
-      <div className="mt-1 flex items-center text-[10.5px] text-mist-400">{fmtTime(m.created_at)}<AIFeedback callId={m.ai_call_id} className="ml-auto" /></div>
+      <div className="mt-1 flex items-center text-xs text-mist-400">{fmtTime(m.created_at)}<AIFeedback callId={m.ai_call_id} className="ml-auto" /></div>
     </div>
   )
 }
@@ -400,26 +400,26 @@ function PolishTab({ work }: { work: Work }) {
   const bySection = work.sections.map((s) => ({ s, list: visible.filter((i) => i.section_id === s.id) })).filter((g) => g.list.length)
   return (
     <div className="space-y-3">
-      <p className="text-[11.5px] leading-relaxed text-mist-400">从读者角度看可读性：长句、长段、重复用词、句式单调等。只是建议，不会自动修改。</p>
+      <p className="text-xs leading-relaxed text-mist-400">从读者角度看可读性：长句、长段、重复用词、句式单调等。只是建议，不会自动修改。</p>
       <div className="flex gap-1.5">
         <Button size="sm" variant="secondary" loading={busy === 'rule'} onClick={() => run(false)}>重新体检</Button>
-        <Button size="sm" variant="ghost" icon={<Sparkles className="size-3.5" />} loading={busy === 'ai'} onClick={() => run(true)}>AI 看逻辑与论据</Button>
+        <Button size="sm" variant="ghost" icon={<Lightbulb className="size-3.5" />} loading={busy === 'ai'} onClick={() => run(true)}>AI 看逻辑与论据</Button>
       </div>
       {ignored > 0 && (
-        <button type="button" disabled={work.locked} className="cursor-pointer text-[11.5px] text-mist-400 hover:text-ink-700" onClick={restore}>
+        <button type="button" disabled={work.locked} className="cursor-pointer text-xs text-mist-400 hover:text-ink-700" onClick={restore}>
           已忽略 {ignored} 条 · 恢复显示
         </button>
       )}
       {issues === null ? <Spinner /> : bySection.length === 0 ? <Hint>没有发现明显的可读性问题。</Hint> : bySection.map(({ s, list }) => (
         <div key={s.id}>
-          <button type="button" onClick={() => scrollToSection(s.id)} className="mb-1 cursor-pointer text-[12px] font-semibold text-mist-700 hover:text-ink-700">
+          <button type="button" onClick={() => scrollToSection(s.id)} className="mb-1 cursor-pointer text-xs font-semibold text-mist-700 hover:text-ink-700">
             {s.heading || s.key_point || `第 ${s.position + 1} 段`} <span className="font-normal text-mist-400">{list.length}</span>
           </button>
           <ul className="space-y-1.5">
             {list.map((i) => {
               const canFix = ['long_sentence', 'same_opening', 'ai'].includes(i.rule) && !i.excerpt.endsWith('…') && s.content_md.includes(i.excerpt)
               return (
-                <li key={key(i)} className="rounded-lg border border-mist-200 p-2 text-[12px]">
+                <li key={key(i)} className="rounded-lg border border-mist-200 p-2 text-xs">
                   <div className="flex items-center gap-1.5"><Badge tone={i.source === 'ai' ? 'ink' : 'gray'}>{ruleLabel[i.rule] ?? i.rule}</Badge></div>
                   <p className="mt-1 leading-relaxed text-mist-700">{i.message}</p>
                   {i.excerpt && <p className="mt-1 line-clamp-2 text-mist-400">「{i.excerpt}」</p>}
@@ -445,12 +445,12 @@ function PendingTab({ work }: { work: Work }) {
   if (all.length === 0) return <Hint>没有待核实的地方。</Hint>
   return (
     <div className="space-y-2">
-      <p className="text-[11.5px] text-mist-400">共 {all.length} 处。点击逐个处理，或按 F8 跳到下一处。</p>
+      <p className="text-xs text-mist-400">共 {all.length} 处。点击逐个处理，或按 F8 跳到下一处。</p>
       {all.map(({ s, p }) => (
         <button key={`${s.id}-${p.index}`} type="button" disabled={work.locked} onClick={() => { scrollToSection(s.id); emitEditor({ type: 'open-pending', sectionId: s.id, index: p.index }) }}
           className="block w-full cursor-pointer rounded-lg border border-mist-200 p-2.5 text-left transition hover:border-gamboge-300 hover:bg-gamboge-50/40">
-          <div className="text-[11.5px] text-mist-400">{s.heading || s.key_point || `第 ${s.position + 1} 段`}</div>
-          <div className="pending-mark mt-1 inline-block text-[12.5px]">{p.need || '待核实'}</div>
+          <div className="text-xs text-mist-400">{s.heading || s.key_point || `第 ${s.position + 1} 段`}</div>
+          <div className="pending-mark mt-1 inline-block text-xs">{p.need || '待核实'}</div>
         </button>
       ))}
     </div>
@@ -523,14 +523,14 @@ function CommentsTab({ work, active, selection, list, refetch, hasMore, loadingM
   return (
     <div className="space-y-3">
       <div className="space-y-2 rounded-lg border border-mist-200 p-2.5">
-        <Select className="h-7 text-[12px]" value={sectionId} onChange={(e) => setSectionId(e.target.value)}>
+        <Select className="h-7 text-xs" value={sectionId} onChange={(e) => setSectionId(e.target.value)}>
           <option value="">整篇</option>
           {work.sections.map((s) => <option key={s.id} value={s.id}>{s.heading || s.key_point || `第 ${s.position + 1} 段`}</option>)}
         </Select>
-        {(anchor || selection) && <p className="line-clamp-2 border-l-2 border-gamboge-300 pl-2 text-[11.5px] text-mist-500">「{anchor || selection}」</p>}
-        <Textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} placeholder="写批注，可以 @用户名 提醒同事。批注不会改动正文。" className="text-[12.5px]" />
+        {(anchor || selection) && <p className="line-clamp-2 border-l-2 border-gamboge-300 pl-2 text-xs text-mist-500">「{anchor || selection}」</p>}
+        <Textarea rows={2} value={body} onChange={(e) => setBody(e.target.value)} placeholder="写批注，可以 @用户名 提醒同事。批注不会改动正文。" className="text-xs" />
         {others.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-mist-500">
+          <div className="flex flex-wrap items-center gap-1 text-xs text-mist-500">
             提醒：
             {others.map((m) => (
               <button key={m.user_id} type="button" onClick={() => setMentions(mentions.includes(m.user_id) ? mentions.filter((x) => x !== m.user_id) : [...mentions, m.user_id])}
@@ -540,14 +540,14 @@ function CommentsTab({ work, active, selection, list, refetch, hasMore, loadingM
         )}
         <Button size="sm" variant="primary" loading={busy} disabled={!body.trim()} onClick={send}>发表批注</Button>
       </div>
-      <label className="flex items-center gap-1.5 text-[11.5px] text-mist-500">
+      <label className="flex items-center gap-1.5 text-xs text-mist-500">
         <input type="checkbox" className="accent-ink-600" checked={showResolved} onChange={(e) => setShowResolved(e.target.checked)} />显示已解决
       </label>
       {shown.length === 0 ? <Hint>还没有批注。</Hint> : (
         <ul className="space-y-2">
           {shown.map((c) => (
-            <li key={c.id} id={`comment-${c.id}`} className={cn('scroll-mt-24 rounded-lg border p-2.5 text-[12px]', c.resolved_at ? 'border-mist-100 opacity-60' : 'border-mist-200')}>
-              <div className="flex items-center gap-1.5 text-[11.5px] text-mist-400">
+            <li key={c.id} id={`comment-${c.id}`} className={cn('scroll-mt-24 rounded-lg border p-2.5 text-xs', c.resolved_at ? 'border-mist-100 opacity-60' : 'border-mist-200')}>
+              <div className="flex items-center gap-1.5 text-xs text-mist-400">
                 <span className="font-medium text-mist-700">{c.author_name}</span>{fmtTime(c.created_at)}
                 <button type="button" onClick={() => c.section_id && scrollToSection(c.section_id)} className="ml-auto cursor-pointer truncate hover:text-ink-700">{secName(c.section_id)}</button>
               </div>
@@ -574,11 +574,11 @@ function ActivityTab({ work }: { work: Work }) {
   return (
     <ol className="relative space-y-3 border-l border-mist-200 pl-3">
       {q.data!.map((a, i) => (
-        <li key={i} className="text-[12px]">
+        <li key={i} className="text-xs">
           <span className="absolute -left-[4.5px] mt-1.5 size-2 rounded-full bg-mist-300" />
           <div className="text-mist-700"><span className="font-medium">{a.actor || '系统'}</span> {a.text}</div>
           {a.target && <div className="line-clamp-1 text-mist-400">{a.target}</div>}
-          <div className="text-[11px] text-mist-400">{fmtTime(a.at)}</div>
+          <div className="text-xs text-mist-400">{fmtTime(a.at)}</div>
         </li>
       ))}
     </ol>
@@ -615,14 +615,14 @@ function ReadThroughTab({ work, active }: { work: Work; active: Section | null }
     <div className="space-y-3">
       <Hint>AI 通读整篇后按段落给出可执行的改写或补充建议；每条由你确认应用，不会批量改写。</Hint>
       {noViewpoint ? (
-        <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-[12.5px] text-mist-400">先写下你的核心观点（H-02），AI 通读才有判断依据。</p>
+        <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-xs text-mist-400">先写下你的核心观点，AI 通读才有判断依据。</p>
       ) : !drafted ? (
-        <p className="rounded-lg border border-dashed border-mist-200 px-3 py-6 text-center text-[12.5px] text-mist-400">先确认大纲并起草，才有可通读的内容。</p>
+        <p className="rounded-lg border border-dashed border-mist-200 px-3 py-6 text-center text-xs text-mist-400">先确认大纲并起草，才有可通读的内容。</p>
       ) : (
         <>
           <Button variant="primary" className="w-full" loading={busy} onClick={run} icon={<BookOpenCheck className="size-4" />}>让 AI 通读整篇</Button>
           {sugs != null && sugs.length === 0 && (
-            <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-[12.5px] text-mist-400">通读完成：这一稿结构完整，没有值得硬改的地方。</p>
+            <p className="rounded-lg border border-dashed border-mist-200 px-3 py-4 text-center text-xs text-mist-400">通读完成：这一稿结构完整，没有值得硬改的地方。</p>
           )}
           {refs && <RefsNote refs={refs} callId={callId} className="mt-2" />}
           {sugs != null && sugs.length > 0 && canWrite && sugs.map((su, i) => {
@@ -634,8 +634,8 @@ function ReadThroughTab({ work, active }: { work: Work; active: Section | null }
                 <div className="flex items-center gap-1.5">
                   <Badge tone="ink">{su.action === 'rewrite' ? '改写' : '补充'} · {sec ? sec.heading || '未命名段' : '段落'}</Badge>
                 </div>
-                <p className="mt-1.5 whitespace-pre-wrap text-[12.5px] leading-relaxed text-mist-700">{su.text}</p>
-                <p className="mt-1 text-[11.5px] text-mist-400">{su.reason}</p>
+                <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-mist-700">{su.text}</p>
+                <p className="mt-1 text-xs text-mist-400">{su.reason}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {su.action === 'rewrite' && (
                     <Button size="sm" variant="secondary" onClick={() => emitEditor({ type: 'apply', sectionId: applyTo, text: su.text, target: 'section', callId: null })}>应用到该段</Button>
@@ -643,7 +643,7 @@ function ReadThroughTab({ work, active }: { work: Work; active: Section | null }
                   {su.action === 'append' && (
                     <Button size="sm" variant="secondary" onClick={() => emitEditor({ type: 'apply', sectionId: applyTo, text: su.text, target: 'end', callId: null })}>补充到段末</Button>
                   )}
-                  {target !== applyTo && <span className="self-center text-[10.5px] text-mist-400">目标段落会自动滚动定位</span>}
+                  {target !== applyTo && <span className="self-center text-xs text-mist-400">目标段落会自动滚动定位</span>}
                 </div>
               </div>
             )

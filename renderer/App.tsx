@@ -71,10 +71,10 @@ html[data-palette='atelier'] .desktop-account-status-gate {
   gap: 9px;
   margin: 0;
   color: var(--ops-text);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 28px;
   font-weight: 600;
-  letter-spacing: -0.012em;
+  letter-spacing: 0;
 }
 .desktop-account-status-gate .gate-card__title::before {
   content: '';
@@ -104,7 +104,7 @@ html[data-palette='atelier'] .desktop-account-status-gate {
   min-height: 34px;
   height: 34px;
   padding: 0 13px;
-  border-radius: 9px;
+  border-radius: 8px;
   border: 1px solid transparent;
   font-size: 13px;
   font-weight: 600;
@@ -175,7 +175,7 @@ html[data-palette='atelier'] .desktop-account-status-gate {
 @media (max-width: 720px) {
   .desktop-account-status-gate .gate-loading-host > div[aria-busy='true'] > div.grid { grid-template-columns: minmax(0, 1fr); }
   .desktop-account-status-gate .gate-card { padding: 20px; }
-  .desktop-account-status-gate .gate-card__title { font-size: 17px; }
+  .desktop-account-status-gate .gate-card__title { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop-account-status-gate .gate-loading-host [aria-busy='true'] .animate-pulse { animation: none; }
@@ -277,7 +277,7 @@ const g02Css = `
   padding: 26px;
   overflow: hidden;
   border: 1px solid var(--ops-border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--ops-surface) 96%, var(--ops-accent-soft)), var(--ops-surface) 44%);
   color: var(--ops-text);
   box-shadow: var(--g02-auth-shadow);
@@ -296,7 +296,7 @@ const g02Css = `
   margin-bottom: 17px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--ops-accent) 18%, var(--ops-border));
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--ops-accent-soft);
   color: var(--ops-accent-ink);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ops-surface) 75%, transparent);
@@ -305,16 +305,16 @@ const g02Css = `
 .g02-auth-title {
   margin: 0;
   color: var(--ops-text);
-  font-size: 19px;
-  font-weight: 650;
-  letter-spacing: -.018em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.38;
 }
 .g02-auth-message {
   margin: 10px 0 0;
   padding: 12px 14px;
   border: 1px solid color-mix(in srgb, var(--ops-border) 84%, transparent);
-  border-radius: 11px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--ops-subtle) 76%, var(--ops-surface));
   color: var(--ops-muted);
   font-size: 13px;
@@ -335,7 +335,7 @@ const g02Css = `
   height: 37px;
   min-height: 37px;
   padding: 8px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 13px;
 }
 .g02-auth-busy {
@@ -408,9 +408,9 @@ const g02Css = `
 .g02-boundary-title {
   margin: 0;
   color: var(--ops-text);
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -.012em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.45;
 }
 .g02-boundary-body {
@@ -431,7 +431,7 @@ const g02Css = `
   background: color-mix(in srgb, var(--ops-surface) 52%, transparent);
   color: color-mix(in srgb, var(--ops-muted) 78%, transparent);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
   word-break: break-word;
 }
@@ -446,7 +446,7 @@ const g02Css = `
   height: 34px;
   min-height: 34px;
   padding: 7px 13px;
-  border-radius: 9px;
+  border-radius: 8px;
   font-size: 13px;
 }
 .g02-boundary-card .g02-boundary-action:focus-visible {
@@ -572,7 +572,7 @@ function DesktopAccountStatusGate() {
       <GateStyles />
       <Card className="gate-card mx-auto mt-8 max-w-xl space-y-3 p-6" role="status" data-gate-state="unavailable" data-testid="gate-status-card">
         <h1 className="gate-card__title text-lg font-semibold text-mist-900">当前账号不可用</h1>
-        <p className="gate-card__body text-[13px] leading-relaxed text-mist-600" id="gate-card-body">此账号不属于当前工作区或已无法访问，未显示其他账号内容。请从头像菜单选择有效账号。</p>
+        <p className="gate-card__body text-sm leading-relaxed text-mist-600" id="gate-card-body">此账号不属于当前工作区或已无法访问，未显示其他账号内容。请从头像菜单选择有效账号。</p>
         <div className="gate-card__actions">
           <Button variant="primary" className="gate-cta" aria-describedby="gate-card-body" data-testid="gate-cta" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
         </div>
@@ -586,7 +586,7 @@ function DesktopAccountStatusGate() {
       <GateStyles />
       <Card className="gate-card mx-auto mt-8 max-w-xl space-y-3 p-6" role="status" data-gate-state="disabled" data-testid="gate-status-card">
         <h1 className="gate-card__title text-lg font-semibold text-mist-900">当前账号已停用</h1>
-        <p className="gate-card__body text-[13px] leading-relaxed text-mist-600" id="gate-card-body">“{account.name}”已停用，不能创作、读取作品或回填数据。请从头像菜单选择其他账号，或在已停用列表中重新启用。</p>
+        <p className="gate-card__body text-sm leading-relaxed text-mist-600" id="gate-card-body">“{account.name}”已停用，不能创作、读取作品或回填数据。请从头像菜单选择其他账号，或在已停用列表中重新启用。</p>
         <div className="gate-card__actions">
           <Button variant="primary" className="gate-cta" aria-describedby="gate-card-body" data-testid="gate-cta" onClick={() => window.dispatchEvent(new Event(DESKTOP_ACCOUNT_SWITCHER_REQUEST))}>打开账号选择器</Button>
         </div>

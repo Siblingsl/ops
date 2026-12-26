@@ -59,27 +59,27 @@ export default function DesktopUpdateDialog({ open, onClose, status }: {
         {downloadUrl && <Button variant="primary" loading={opening} onClick={openDownload}>前往下载</Button>}
       </>}
     >
-      <div className="space-y-4 text-[13px] leading-relaxed text-mist-600" data-testid="desktop-update-dialog">
+      <div className="space-y-4 text-sm leading-relaxed text-mist-600" data-testid="desktop-update-dialog">
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-lg border border-line/70 px-3 py-2">
-            <div className="text-[12px] text-mist-400">当前版本</div>
+            <div className="text-xs text-mist-400">当前版本</div>
             <div className="mt-0.5 font-medium text-mist-800">v{currentVersion}</div>
           </div>
           <div className="rounded-lg border border-line/70 px-3 py-2">
-            <div className="text-[12px] text-mist-400">最新版本</div>
+            <div className="text-xs text-mist-400">最新版本</div>
             <div className="mt-0.5 font-medium text-mist-800">v{latestVersion}</div>
           </div>
         </div>
         <div>
-          <div className="mb-1 text-[12.5px] font-medium text-mist-700">更新说明</div>
+          <div className="mb-1 text-xs font-medium text-mist-700">更新说明</div>
           {notes
             ? <p className="whitespace-pre-wrap">{notes}</p>
             : <p className="text-mist-400">暂无详细更新说明</p>}
         </div>
         {sha256 && <div>
-          <div className="mb-1 text-[12.5px] font-medium text-mist-700">SHA-256 校验值</div>
+          <div className="mb-1 text-xs font-medium text-mist-700">SHA-256 校验值</div>
           <div className="flex items-start gap-2">
-            <code className="min-w-0 break-all rounded-md bg-mist-50 px-2 py-1 font-mono text-[12px] text-mist-600">{sha256}</code>
+            <code className="min-w-0 break-all rounded-md bg-mist-50 px-2 py-1 font-mono text-xs text-mist-600">{sha256}</code>
             <Button size="sm" variant="ghost" icon={<Copy className="size-3.5" />} onClick={copySHA}>复制</Button>
           </div>
         </div>}

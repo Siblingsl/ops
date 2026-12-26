@@ -34,7 +34,7 @@ export function ConversionLinkCard({ work, canManage }: { work: Work; canManage:
   if (work.platform !== 'wechat_mp') {
     return (
       <Card className="p-5" data-testid="i7-conversion-card">
-        <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-mist-700"><Link2 className="size-4" />转化链接</div>
+        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-mist-700"><Link2 className="size-4" />转化链接</div>
         <div data-testid="i7-conversion-forbidden">
           <Notice tone="gray">
             小红书、抖音、头条等平台默认不生成外链。外链只允许公众号“阅读原文”和自有站点，避免平台规则风险。
@@ -78,7 +78,7 @@ export function ConversionLinkCard({ work, canManage }: { work: Work; canManage:
     <Card className="p-5" data-testid="i7-conversion-card">
       <div className="mb-3 flex items-center gap-2">
         <Link2 className="size-4 text-mist-500" />
-        <span className="text-[13px] font-semibold text-mist-700">转化链接</span>
+        <span className="text-sm font-semibold text-mist-700">转化链接</span>
         <Badge tone="gray">UTM</Badge>
       </div>
       <p className="mb-3 text-xs leading-relaxed text-mist-500">
@@ -104,13 +104,13 @@ export function ConversionLinkCard({ work, canManage }: { work: Work; canManage:
         ) : (links.data?.links ?? []).map((link) => (
           <div key={link.id} className="rounded-lg border border-mist-100 px-3 py-2">
             <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 break-all text-[11.5px] text-mist-700" data-testid="i7-conversion-url">{link.url}</code>
+              <code className="min-w-0 flex-1 break-all text-xs text-mist-700" data-testid="i7-conversion-url">{link.url}</code>
               <Badge tone={link.status === 'active' ? 'green' : 'gray'}>{link.status === 'active' ? '启用' : '已禁用'}</Badge>
               <Button size="sm" variant="ghost" data-testid="i7-conversion-copy" onClick={() => copy(link)} icon={copied === link.id ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}>
                 {copied === link.id ? '已复制' : '复制'}
               </Button>
             </div>
-            <div className="mt-1 text-[11px] text-mist-400">utm_campaign: {link.utm_campaign}</div>
+            <div className="mt-1 text-xs text-mist-400">utm_campaign: {link.utm_campaign}</div>
           </div>
         ))}
       </div>
@@ -130,7 +130,7 @@ export function ConversionCard({ accountId }: { accountId: string }) {
     <Card className="p-5" data-testid="i7-conversions-card">
       <div className="mb-3 flex items-center gap-2">
         <Link2 className="size-4 text-mist-500" />
-        <span className="text-[13px] font-semibold text-mist-700">转化归因</span>
+        <span className="text-sm font-semibold text-mist-700">转化归因</span>
         <Badge tone={connected ? 'green' : 'gray'}>{connected ? '已接入回传' : '未接入回传'}</Badge>
       </div>
       {summary.isLoading ? <div className="text-xs text-mist-400">加载中…</div> : works.length === 0 ? (
@@ -140,11 +140,11 @@ export function ConversionCard({ accountId }: { accountId: string }) {
           {!connected && <p className="text-xs text-mist-500" data-testid="i7-conversion-unconnected">链接已生成，但还没有收到回传；当前显示“未接入回传”。</p>}
           {works.map((w) => (
             <div key={w.work_id + w.platform} className="rounded-lg border border-mist-100 px-3 py-2.5" data-testid="i7-conversion-row">
-              <div className="flex items-center gap-2 text-[12.5px] font-medium text-mist-800">
+              <div className="flex items-center gap-2 text-xs font-medium text-mist-800">
                 <span className="min-w-0 flex-1 truncate">{w.work_title || '未命名作品'}</span>
-                <span className="text-[11px] text-mist-400">{w.platform}</span>
+                <span className="text-xs text-mist-400">{w.platform}</span>
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-mist-600">
+              <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist-600">
                 <span>注册 <b data-testid="i7-conversion-register">{w.register}</b></span>
                 <span>付费 <b data-testid="i7-conversion-paid">{w.paid}</b></span>
                 <span>留资 <b data-testid="i7-conversion-lead">{w.lead}</b></span>

@@ -120,19 +120,19 @@ function buildSurface(card: CXVisualCard, index: number, preview: CXVisualCardPr
   top.style.gap = '42px'
   const eyebrow = document.createElement('div')
   eyebrow.textContent = `${String(index + 1).padStart(2, '0')}  /  ${card.type.toUpperCase()}`
-  eyebrow.style.cssText = `font-size:24px;letter-spacing:4px;color:${tokens.palette.muted};font-weight:600`
+  eyebrow.style.cssText = `font-size: 22px;letter-spacing: 0;color:${tokens.palette.muted};font-weight: 600`
   top.append(eyebrow)
 
   if (card.type === 'point') {
     const marker = document.createElement('div')
     marker.textContent = String(ordinal).padStart(2, '0')
-    marker.style.cssText = `font-size:92px;line-height:1;color:${tokens.palette.secondary};font-weight:700`
+    marker.style.cssText = `font-size: 28px;line-height:1;color:${tokens.palette.secondary};font-weight: 700`
     top.append(marker)
   }
 
   const title = textElement(card.headline, 'headline')
   title.dataset.maxLines = String(card.type === 'cover' ? 3 : 4)
-  title.style.cssText += `;color:${tokens.palette.primary};font-weight:${preview.template === 'swiss' ? 800 : 700};letter-spacing:${preview.template === 'swiss' ? '-3px' : '-1px'}`
+  title.style.cssText += `;color:${tokens.palette.primary};font-weight:${preview.template === 'swiss' ? 800 : 700};letter-spacing: 0}`
   top.append(title)
   root.append(top)
 
@@ -151,10 +151,10 @@ function buildSurface(card: CXVisualCard, index: number, preview: CXVisualCardPr
     compare.style.cssText = `display:grid;grid-template-columns:1fr 1fr;gap:24px;max-height:${bodyHeight}px`
     for (const [label, text] of [['A', card.body.left], ['B', card.body.right]]) {
       const column = document.createElement('div')
-      column.style.cssText = `box-sizing:border-box;padding:24px;border:2px solid ${tokens.palette.secondary};border-radius:16px;max-height:${bodyHeight}px`
+      column.style.cssText = `box-sizing:border-box;padding:24px;border:2px solid ${tokens.palette.secondary};border-radius: 16px;max-height:${bodyHeight}px`
       const key = document.createElement('div')
       key.textContent = label
-      key.style.cssText = `margin-bottom:16px;color:${tokens.palette.secondary};font-size:24px;font-weight:700`
+      key.style.cssText = `margin-bottom:16px;color:${tokens.palette.secondary};font-size: 22px;font-weight: 700`
       const body = textElement(text, `compare-${label.toLowerCase()}`)
       body.style.maxHeight = px(bodyHeight - 82)
       body.style.color = tokens.palette.text
@@ -173,7 +173,7 @@ function buildSurface(card: CXVisualCard, index: number, preview: CXVisualCardPr
   root.append(bodyWrap)
 
   const footer = document.createElement('div')
-  footer.style.cssText = `display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:2px solid ${tokens.palette.secondary};padding-top:24px;color:${tokens.palette.muted};font-size:24px;line-height:1.4`
+  footer.style.cssText = `display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:2px solid ${tokens.palette.secondary};padding-top:24px;color:${tokens.palette.muted};font-size: 22px;line-height:1.4`
   const source = document.createElement('span')
   source.textContent = card.type === 'end' ? tokens.end_copy : '内容计划 · 已保存来源'
   source.style.flex = '1'
@@ -192,7 +192,7 @@ function buildSurface(card: CXVisualCard, index: number, preview: CXVisualCardPr
     const mark = document.createElement('span')
     mark.textContent = tokens.watermark.text
     mark.dataset.testid = 'visual-card-watermark'
-    mark.style.cssText = `position:absolute;bottom:24px;${tokens.watermark.position === 'bottom-left' ? 'left' : 'right'}:88px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${tokens.palette.muted};font-size:22px;line-height:1.2;opacity:${tokens.watermark.opacity};pointer-events:none`
+    mark.style.cssText = `position:absolute;bottom:24px;${tokens.watermark.position === 'bottom-left' ? 'left' : 'right'}:88px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${tokens.palette.muted};font-size: 22px;line-height:1.2;opacity:${tokens.watermark.opacity};pointer-events:none`
     root.append(mark)
   }
   root.append(footer)

@@ -104,21 +104,21 @@ export default function DataTools() {
     <div className="animate-fade-in" data-testid="settings-tool-catalog">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[12px] font-medium text-mist-500">工作区 · 独立工具</div>
-          <h2 className="mt-1 text-[22px] font-semibold leading-tight text-ink-800">数据与工具</h2>
-          <p className="mt-1.5 max-w-[620px] text-[12.5px] leading-relaxed text-mist-500">
+          <div className="text-xs font-medium text-mist-500">工作区 · 独立工具</div>
+          <h2 className="mt-1 text-2xl font-semibold leading-tight text-ink-800">数据与工具</h2>
+          <p className="mt-1.5 max-w-[620px] text-xs leading-relaxed text-mist-500">
             独立工具页集中在主窗口打开；这里只负责入口、权限提示和一句话能力说明。
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-1.5">
-          <span className="rounded-full bg-mist-100 px-2.5 py-1 text-[11px] text-mist-600">{tools.length} 个已注册工具</span>
-          <span className="rounded-full bg-mist-100 px-2.5 py-1 text-[11px] text-mist-600">3 个保留深链</span>
+          <span className="rounded-full bg-mist-100 px-2.5 py-1 text-xs text-mist-600">{tools.length} 个已注册工具</span>
+          <span className="rounded-full bg-mist-100 px-2.5 py-1 text-xs text-mist-600">3 个保留深链</span>
         </div>
       </div>
 
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="text-[13px] font-semibold text-ink-700">已注册工具</h3>
-        <span className="text-[11px] text-mist-400">点击卡片在主窗口打开</span>
+        <h3 className="text-sm font-semibold text-ink-700">已注册工具</h3>
+        <span className="text-xs text-mist-400">点击卡片在主窗口打开</span>
       </div>
       <div className="desktop-tool-grid" data-testid="settings-tool-grid">
         {tools.map((tool) => {
@@ -134,16 +134,16 @@ export default function DataTools() {
             >
               <div className="flex min-w-0 items-start justify-between gap-2">
                 <span className="desktop-tool-card-icon"><Icon aria-hidden="true" /></span>
-                <span className="shrink-0 rounded-full bg-mist-50 px-2 py-0.5 text-[10.5px] text-mist-500">{tool.role}</span>
+                <span className="shrink-0 rounded-full bg-mist-50 px-2 py-0.5 text-xs text-mist-500">{tool.role}</span>
               </div>
               <div className="mt-3 min-w-0">
-                <div className="break-words text-[14px] font-semibold leading-snug text-ink-800">{tool.title}</div>
-                <p className="mt-1 break-words text-[11.5px] leading-relaxed text-mist-500">{tool.description}</p>
+                <div className="break-words text-base font-semibold leading-snug text-ink-800">{tool.title}</div>
+                <p className="mt-1 break-words text-xs leading-relaxed text-mist-500">{tool.description}</p>
               </div>
               <div className="mt-3 flex flex-wrap gap-1">
-                {tool.tags.map((tag) => <span key={tag} className="rounded-md bg-mist-50 px-1.5 py-0.5 text-[10.5px] text-mist-500">{tag}</span>)}
+                {tool.tags.map((tag) => <span key={tag} className="rounded-md bg-mist-50 px-1.5 py-0.5 text-xs text-mist-500">{tag}</span>)}
               </div>
-              <div className="mt-3 flex items-center gap-1 text-[11.5px] font-medium text-ops-accent">
+              <div className="mt-3 flex items-center gap-1 text-xs font-medium text-ops-accent">
                 打开完整工具 <ArrowUpRight aria-hidden="true" className="size-3.5" />
               </div>
             </button>
@@ -151,11 +151,11 @@ export default function DataTools() {
         })}
       </div>
 
-      <section className="mt-5 rounded-[12px] border border-mist-200 bg-white p-4" aria-labelledby="settings-retained-title">
+      <section className="mt-5 rounded-xl border border-mist-200 bg-white p-4" aria-labelledby="settings-retained-title">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 id="settings-retained-title" className="text-[13px] font-semibold text-ink-700">保留入口与冻结路由</h3>
-            <p className="mt-1 text-[11.5px] text-mist-500">深链不进入六组导航；权限仍由原页面和服务端判定。</p>
+            <h3 id="settings-retained-title" className="text-sm font-semibold text-ink-700">保留入口与冻结路由</h3>
+            <p className="mt-1 text-xs text-mist-500">深链不进入六组导航；权限仍由原页面和服务端判定。</p>
           </div>
           <Stethoscope aria-hidden="true" className="size-4 text-mist-400" />
         </div>
@@ -163,14 +163,14 @@ export default function DataTools() {
           {RETAINED.map((item) => (
             <button key={item.key} type="button" className="desktop-retained-card" onClick={() => navigate(item.path)}>
               <span className="flex min-w-0 items-center justify-between gap-2">
-                <span className="truncate text-[12px] font-medium text-ink-700">{item.title}</span>
+                <span className="truncate text-xs font-medium text-ink-700">{item.title}</span>
                 <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0 text-mist-400" />
               </span>
-              <span className="mt-1 block break-words text-[11px] leading-relaxed text-mist-500">{item.description}</span>
+              <span className="mt-1 block break-words text-xs leading-relaxed text-mist-500">{item.description}</span>
             </button>
           ))}
         </div>
-        <p className="mt-3 flex items-start gap-1.5 border-t border-mist-100 pt-3 text-[11px] leading-relaxed text-mist-400">
+        <p className="mt-3 flex items-start gap-1.5 border-t border-mist-100 pt-3 text-xs leading-relaxed text-mist-400">
           <Wrench aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
           插件与工具保持冻结：只保留 /settings/plugins 路由，不恢复导航，不新增插件市场或批量入口。
         </p>

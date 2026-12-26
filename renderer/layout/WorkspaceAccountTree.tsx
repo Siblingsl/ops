@@ -440,7 +440,7 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
         )}
       >
         {current ? <PlatformMark platform={current.platform} size="sm" /> : <span className="size-5 rounded bg-mist-100" />}
-        <span className="min-w-0 flex-1 truncate text-[13px]">
+        <span className="min-w-0 flex-1 truncate text-sm">
           <span className="font-semibold text-mist-900">{me.workspace.name}</span>
           <span className="text-mist-300"> · </span>
           <span className="text-mist-500">{current?.name ?? '选择账号'}</span>
@@ -451,7 +451,7 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
       {open && (
         <div id="topbar-context-menu" data-testid={desktop ? 'desktop-context-menu' : 'workspace-account-menu'} className={cn('absolute z-40 animate-fade-in rounded-xl border border-mist-200 bg-white p-1.5 shadow-pop', desktop ? 'desktop-context-menu w-[320px] max-h-[calc(100vh-152px)] overflow-y-auto' : 'left-0 top-[calc(100%+8px)] w-[300px]')}>
           <div className="flex items-center gap-1 px-2 pb-1 pt-1.5">
-            <span className={cn('min-w-0 flex-1 text-[11px] font-semibold tracking-wider text-mist-400', desktop ? 'break-words' : 'truncate')}>{me.workspace.name}</span>
+            <span className={cn('min-w-0 flex-1 text-xs font-semibold text-mist-400', desktop ? 'break-words' : 'truncate')}>{me.workspace.name}</span>
             {canManage && (
               <button
                 type="button"
@@ -483,22 +483,22 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
             </div>
             <div role="tabpanel" id={`topbar-accounts-${platform}`} aria-labelledby={`topbar-platform-${platform}`} className="space-y-0.5 py-1">
               {(accounts ?? []).filter((a) => a.platform === platform && a.status === 'active').map((a) => (
-                <button key={a.id} type="button" onClick={() => switchAccount(a.id)} onContextMenu={(e) => openMenu(e, accountMenu(a))} className={cn('flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left text-[13px] transition', a.id === current?.id ? 'bg-ink-50 font-semibold text-ink-800' : 'text-mist-600 hover:bg-mist-50 hover:text-mist-900')}>
+                <button key={a.id} type="button" onClick={() => switchAccount(a.id)} onContextMenu={(e) => openMenu(e, accountMenu(a))} className={cn('flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition', a.id === current?.id ? 'bg-ink-50 font-semibold text-ink-800' : 'text-mist-600 hover:bg-mist-50 hover:text-mist-900')}>
                   <span className={cn('size-1.5 shrink-0 rounded-full', a.id === current?.id ? 'bg-ink-600' : 'bg-mist-300')} />
                   <span className="min-w-0 flex-1 break-words" title={a.name}>{a.name}</span>
-                  {a.is_demo && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] font-medium text-gamboge-700">示例</span>}
+                  {a.is_demo && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-xs font-medium text-gamboge-700">示例</span>}
                   {a.id === current?.id && <Check className="size-3.5 shrink-0 text-ink-600" />}
                 </button>
               ))}
               {!(accounts ?? []).some((a) => a.platform === platform && a.status === 'active') && (
-                <div className="px-2 py-3 text-center text-[12.5px] text-mist-400">
+                <div className="px-2 py-3 text-center text-xs text-mist-400">
                   暂无{platformLabel[platform]}账号
                   {canManage && <button type="button" onClick={() => { if (desktop) void openAccountCreate(platform); else { setOpen(false); navigate(`/settings/accounts?new=1&platform=${platform}`) } }} className="mt-2 block w-full cursor-pointer text-ink-600 hover:text-ink-800">添加{platformLabel[platform]}账号</button>}
                 </div>
               )}
               {(accounts ?? []).some((a) => a.platform === platform && a.status === 'disabled') && (
                 <details className="mt-1 border-t border-mist-100 pt-1.5">
-                  <summary className="cursor-pointer rounded-lg px-2 py-1.5 text-[12px] text-mist-500 hover:bg-mist-50">
+                  <summary className="cursor-pointer rounded-lg px-2 py-1.5 text-xs text-mist-500 hover:bg-mist-50">
                     已停用 {(accounts ?? []).filter((a) => a.platform === platform && a.status === 'disabled').length}
                   </summary>
                   <div className="space-y-0.5 py-1">
@@ -506,10 +506,10 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                       <button key={a.id} type="button" onClick={() => {
                         setOpen(false)
                         navigate(currentAccountSettingsPath(a.id), { state: { opsAccountSwitchId: a.id } })
-                      }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left text-[12.5px] text-mist-500 hover:bg-mist-50 hover:text-mist-800">
+                      }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-mist-500 hover:bg-mist-50 hover:text-mist-800">
                         <span className="size-1.5 shrink-0 rounded-full bg-mist-300" />
                         <span className="min-w-0 flex-1 truncate">{a.name}</span>
-                        <span className="shrink-0 text-[11px]">已停用</span>
+                        <span className="shrink-0 text-xs">已停用</span>
                       </button>
                     ))}
                   </div>
@@ -523,18 +523,18 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                   data-testid="desktop-toggle-experimental-platforms"
                   aria-expanded={showExperimental}
                   onClick={() => setShowExperimental((v) => !v)}
-                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-mist-500 hover:bg-mist-50 hover:text-mist-700"
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-500 hover:bg-mist-50 hover:text-mist-700"
                 >
-                  {showExperimental ? <ChevronDown className="size-3.5 shrink-0 text-mist-400" /> : <ChevronRight className="size-3.5 shrink-0 text-mist-400" />}
+                  {showExperimental ? <ChevronDown className="size-3.5 shrink-0 text-mist-400" /> : <ChevronRight className="size-3.5 shrink-0 text-mist-300" />}
                   <span className="min-w-0 flex-1">{showExperimental ? '收起更多实验平台' : '显示更多实验平台（暂缓维护）'}</span>
                 </button>
                 {showExperimental && (
                   <div className="space-y-1.5 px-2 pb-1">
-                    <p className="text-[11.5px] leading-relaxed text-mist-500">当前主推微信公众号与小红书；今日头条仅支持发布包与手动导入（暂缓维护）。</p>
+                    <p className="text-xs leading-relaxed text-mist-500">当前主推微信公众号与小红书；今日头条仅支持发布包与手动导入（暂缓维护）。</p>
                     {canManage && <button
                       type="button"
                       onClick={() => { void openAccountCreate('toutiao') }}
-                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-mist-200 px-2 py-1.5 text-left text-[12.5px] text-mist-600 hover:border-mist-300 hover:text-mist-900"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-mist-200 px-2 py-1.5 text-left text-xs text-mist-600 hover:border-mist-300 hover:text-mist-900"
                     >
                       <PlatformMark platform="toutiao" size="sm" />
                       <span className="min-w-0 flex-1">添加今日头条账号</span>
@@ -553,12 +553,12 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                     type="button"
                     onClick={() => togglePlatform(p)}
                     onContextMenu={(e) => openMenu(e, platformMenu(p))}
-                    className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium text-mist-700 hover:bg-mist-50"
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm font-medium text-mist-700 hover:bg-mist-50"
                   >
                     {platformOpen ? <ChevronDown className="size-3.5 shrink-0 text-mist-400" /> : <ChevronRight className="size-3.5 shrink-0 text-mist-400" />}
                     <PlatformMark platform={p} size="sm" />
                     <span className="min-w-0 flex-1 truncate">{platformLabel[p]}</span>
-                    <span className="text-[11px] tabular-nums text-mist-400">{list.length}</span>
+                    <span className="text-xs tabular-nums text-mist-400">{list.length}</span>
                   </button>
                   {platformOpen && (
                     <div className="ml-2 space-y-0.5 border-l border-mist-100 pl-1.5">
@@ -567,7 +567,7 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                           type="button"
                           onClick={() => { if (canManage) { if (desktop) void openAccountCreate(p); else { setOpen(false); navigate(`/settings/accounts?new=1&platform=${p}`) } } }}
                           onContextMenu={(e) => openMenu(e, platformMenu(p))}
-                          className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-mist-400 hover:bg-mist-50 hover:text-mist-600"
+                          className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-400 hover:bg-mist-50 hover:text-mist-600"
                         >
                           {canManage ? '右键或点击添加' : '暂无账号'}
                         </button>
@@ -581,13 +581,13 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                               onClick={() => switchAccount(a.id)}
                               onContextMenu={(e) => openMenu(e, accountMenu(a))}
                               className={cn(
-                                'flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition',
+                                'flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm transition',
                                 active ? 'bg-ink-50 font-semibold text-ink-800' : 'text-mist-600 hover:bg-mist-50 hover:text-mist-900',
                               )}
                             >
                               <span className={cn('size-1.5 shrink-0 rounded-full', active ? 'bg-ink-600' : 'bg-mist-300')} />
                               <span className="min-w-0 flex-1 truncate">{a.name}</span>
-                              {a.is_demo && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] font-medium text-gamboge-700">示例</span>}
+                              {a.is_demo && <span className="shrink-0 rounded bg-gamboge-100 px-1.5 py-0.5 text-xs font-medium text-gamboge-700">示例</span>}
                               {active && <Check className="size-3.5 shrink-0 text-ink-600" />}
                             </button>
                           )
@@ -605,18 +605,18 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
                   data-testid="toggle-experimental-platforms"
                   aria-expanded={showExperimental}
                   onClick={() => setShowExperimental((v) => !v)}
-                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12px] text-mist-500 hover:bg-mist-50 hover:text-mist-700"
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-500 hover:bg-mist-50 hover:text-mist-700"
                 >
                   {showExperimental ? <ChevronDown className="size-3.5 shrink-0 text-mist-400" /> : <ChevronRight className="size-3.5 shrink-0 text-mist-400" />}
                   <span className="min-w-0 flex-1">{showExperimental ? '收起更多实验平台' : '显示更多实验平台（暂缓维护）'}</span>
                 </button>
                 {showExperimental && (
                   <div className="ml-2 space-y-0.5 border-l border-mist-100 pl-1.5">
-                    <p className="px-2 pt-1 text-[11.5px] leading-relaxed text-mist-400">当前主推微信公众号与小红书；今日头条仅支持发布包与手动导入（暂缓维护）。</p>
+                    <p className="px-2 pt-1 text-xs leading-relaxed text-mist-400">当前主推微信公众号与小红书；今日头条仅支持发布包与手动导入（暂缓维护）。</p>
                     <button
                       type="button"
                       onClick={() => { if (canManage) { setOpen(false); navigate('/settings/accounts?new=1&platform=toutiao') } }}
-                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-mist-500 hover:bg-mist-50 hover:text-mist-800"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-mist-500 hover:bg-mist-50 hover:text-mist-800"
                     >
                       <PlatformMark platform="toutiao" size="sm" />
                       <span className="min-w-0 flex-1 truncate">{platformLabel.toutiao}</span>
@@ -630,14 +630,14 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
 
           {otherWorkspaces.length > 0 && (
             <div className="mt-1 space-y-0.5 border-t border-mist-100 pt-1">
-              <div className="px-2 pb-0.5 pt-1 text-[10.5px] font-semibold tracking-wider text-mist-400">其他工作区</div>
+              <div className="px-2 pb-0.5 pt-1 text-xs font-semibold text-mist-400">其他工作区</div>
               {otherWorkspaces.map((w) => (
                 <button
                   key={w.id}
                   type="button"
                   disabled={busy}
                   onClick={() => void switchWorkspace(w.id)}
-                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-mist-500 hover:bg-mist-50 hover:text-mist-800 disabled:opacity-50"
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-500 hover:bg-mist-50 hover:text-mist-800 disabled:opacity-50"
                 >
                   <ChevronRight className="size-3.5 shrink-0 text-mist-300" />
                   <span className={cn('min-w-0 flex-1', desktop ? 'break-words' : 'truncate')}>{w.name}</span>
@@ -648,11 +648,11 @@ export function WorkspaceAccountTree({ compact }: { compact?: boolean }) {
 
           {desktop ? (
             <div className="mt-1 border-t border-mist-100 pt-1">
-              <button type="button" disabled={busy} onClick={() => { setOpen(false); void createAndSwitchWorkspace() }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-mist-600 hover:bg-mist-50 disabled:opacity-50"><Plus className="size-3.5" /> 创建工作区</button>
+              <button type="button" disabled={busy} onClick={() => { setOpen(false); void createAndSwitchWorkspace() }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-600 hover:bg-mist-50 disabled:opacity-50"><Plus className="size-3.5" /> 创建工作区</button>
             </div>
           ) : (
             <div className="mt-1 border-t border-mist-100 pt-1">
-              <button type="button" onClick={() => { setOpen(false); navigate('/settings/members') }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-mist-600 hover:bg-mist-50"><UserPlus className="size-3.5" /> 成员与邀请</button>
+              <button type="button" onClick={() => { setOpen(false); navigate('/settings/members') }} className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs text-mist-600 hover:bg-mist-50"><UserPlus className="size-3.5" /> 成员与邀请</button>
             </div>
           )}
         </div>

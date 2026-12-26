@@ -49,13 +49,13 @@ export default function Words() {
           ]} />} action={
             <div className="relative w-40">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-mist-400" />
-              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索" aria-label="搜索" className="h-8 pl-8 text-[13px]" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索" aria-label="搜索" className="h-8 pl-8 text-sm" />
             </div>
           } />
           <div className="flex min-h-[220px] flex-wrap content-start gap-2 p-5">
-            {list.length === 0 && <p className="py-6 text-[13px] text-mist-400">{q ? '没有匹配的词。' : tab === 'custom' ? '还没有自定义敏感词。' : '没有匹配的词。'}</p>}
+            {list.length === 0 && <p className="py-6 text-sm text-mist-400">{q ? '没有匹配的词。' : tab === 'custom' ? '还没有自定义敏感词。' : '没有匹配的词。'}</p>}
             {list.map((w) => (
-              <span key={w.id} className="inline-flex items-center gap-1 rounded-md border border-mist-200 bg-white py-1 pl-2.5 pr-1 text-[13px] text-mist-700 transition hover:border-mist-300 hover:bg-mist-50">
+              <span key={w.id} className="inline-flex items-center gap-1 rounded-md border border-mist-200 bg-white py-1 pl-2.5 pr-1 text-sm text-mist-700 transition hover:border-mist-300 hover:bg-mist-50">
                 {w.word}
                 {w.category && <Badge className="ml-1">{w.category}</Badge>}
                 {w.source === 'custom' ? (
@@ -66,7 +66,7 @@ export default function Words() {
               </span>
             ))}
           </div>
-          {list.length > 0 && <p className="border-t border-mist-100 px-5 py-3 text-[12px] text-mist-500">共 {list.length} 个{tab === 'custom' ? '自定义' : '通用'}词{q ? '匹配' : ''}；点击 × 删除后可撤销。</p>}
+          {list.length > 0 && <p className="border-t border-mist-100 px-5 py-3 text-xs text-mist-500">共 {list.length} 个{tab === 'custom' ? '自定义' : '通用'}词{q ? '匹配' : ''}；点击 × 删除后可撤销。</p>}
         </Card>
         <Card className="h-fit">
           <CardHeader title="添加自定义词" desc="一行一个，或用逗号分隔；最多一次添加 200 个。" />
@@ -82,9 +82,9 @@ export default function Words() {
       <Card className="mt-6">
         <CardHeader title="命中处理边界" desc="敏感词只提示，不自动替换；正式发布前逐条确认。" />
         <div className="grid gap-3 p-5 sm:grid-cols-3">
-          <div className="rounded-lg bg-mist-50 p-3"><div className="text-[12px] text-mist-500">本地提示</div><div className="mt-0.5 text-[13px] font-medium text-ink-700">边写边标出</div></div>
-          <div className="rounded-lg bg-mist-50 p-3"><div className="text-[12px] text-mist-500">正式检查</div><div className="mt-0.5 text-[13px] font-medium text-ink-700">逐条确认</div></div>
-          <div className="rounded-lg bg-mist-50 p-3"><div className="text-[12px] text-mist-500">自动改写</div><div className="mt-0.5 text-[13px] font-medium text-ink-700">不提供</div></div>
+          <div className="rounded-lg bg-mist-50 p-3"><div className="text-xs text-mist-500">本地提示</div><div className="mt-0.5 text-sm font-medium text-ink-700">边写边标出</div></div>
+          <div className="rounded-lg bg-mist-50 p-3"><div className="text-xs text-mist-500">正式检查</div><div className="mt-0.5 text-sm font-medium text-ink-700">逐条确认</div></div>
+          <div className="rounded-lg bg-mist-50 p-3"><div className="text-xs text-mist-500">自动改写</div><div className="mt-0.5 text-sm font-medium text-ink-700">不提供</div></div>
         </div>
       </Card>
     </div>

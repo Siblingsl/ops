@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Lightbulb, PenLine, Sparkles } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { HelpCircle, Lightbulb, PenLine, Wand2 } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
@@ -11,6 +11,24 @@ import { isEnterWithoutComposition } from '@/lib/keyboard'
 import { currentWorkQueryKey, useCurrentAccount, useMe } from '@/lib/session'
 import type { Account, ContentFormat, CreationTemplate, Platform, Topic, Work } from '@/lib/types'
 import { defaultFormat, formatDef } from '../../shared/platform-registry'
+
+// L4：非必需说明收进 label 旁的「?」hover，字段下只保留一行短 hint。
+function FieldHelp({ text }: { text: string }) {
+  return (
+    <span title={text} aria-label={text} className="inline-flex cursor-help items-center text-mist-400 transition-colors hover:text-mist-600">
+      <HelpCircle className="size-3.5" />
+    </span>
+  )
+}
+
+function FieldLabel({ children, help }: { children: ReactNode; help?: string }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      {children}
+      {help && <FieldHelp text={help} />}
+    </span>
+  )
+}
 
 // NW-A1/A4/A5/A6：所有"新建作品"入口都打开同一个面板；创建只有一个前端实现、一个 HTTP 契约。
 export interface CreateWorkIntent {
@@ -156,27 +174,31 @@ export function CreateWorkPanel() {
 
   return (
     <Dialog open={open} onClose={close} title="新建作品" width="max-w-xl"
-      desc="先决定从哪来、写什么形态；标题可以稍后再定。"
+      desc="先选来源与形态，标题可稍后再定。"
       footer={<>
         <Button variant="ghost" disabled={busy} onClick={close}>取消</Button>
         <Button variant="primary" loading={busy} onClick={() => void create()} icon={<PenLine className="size-4" />}>开始创作</Button>
       </>}>
-      <div className="space-y-4">
-        <Field label="作品标题" hint="最多64字；可留空，作品会先显示为「未命名作品」，也可以到第 4 步再定。">
+      <div className="space-y-2.5">
+        <Field
+          label={<FieldLabel help="最多 64 字；可留空，作品会先显示为「未命名作品」，也可以到第 4 步再定标题。">作品标题</FieldLabel>}
+          hint="可留空，默认显示「未命名作品」">
           <Input autoFocus value={title} maxLength={64} placeholder="未命名作品" onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => { if (isEnterWithoutComposition(e.nativeEvent)) void create() }} />
         </Field>
 
         {platform && (
           <div className="space-y-2">
-            <Field label="作品形态" hint="决定这篇作品的编辑器、检查与输出方式；创建后不可修改形态。">
+            <Field
+              label={<FieldLabel help="形态决定这篇作品的编辑器、检查项与输出方式；创建后不可修改形态，如需更换请新建作品。">作品形态</FieldLabel>}
+              hint="创建后不可修改形态">
               <FormatPicker platform={platform} mode="single" value={format} onChange={changeFormat} aiSuggested={aiSuggestion?.recommended} columns={2} />
             </Field>
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" icon={<Sparkles className="size-3.5" />} loading={aiBusy} disabled={!canSuggestFormat} disabledHint="先填写标题或选择选题" onClick={() => void suggestFormat()}>让 AI 建议形态</Button>
+              <Button variant="outline" size="sm" icon={<Wand2 className="size-3.5" />} loading={aiBusy} disabled={!canSuggestFormat} disabledHint="先填写标题或选择选题" onClick={() => void suggestFormat()}>让 AI 建议形态</Button>
             </div>
             {aiSuggestion && aiRecommendedKey && (
-              <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+              <Notice tone="ink">
                 <div className="flex flex-wrap items-center gap-2">
                   <span>建议形态：{platformFormatLabel(platform, aiRecommendedKey)}{aiSuggestion.degraded ? '（按账号偏好推荐）' : aiRecommended?.reason ? `（${aiRecommended.reason}）` : ''}</span>
                   <Button variant="outline" size="sm" onClick={() => changeFormat(aiRecommendedKey)}>采用</Button>
@@ -186,19 +208,20 @@ export function CreateWorkPanel() {
           </div>
         )}
 
-        <Field label="模板（可选）" hint="模板决定结构、语气与段落数；不选就按所选形态的通用写法。">
+        <Field
+          label={<FieldLabel help="模板决定结构、语气与段落数；不选则按所选形态的通用写法。">模板（可选）</FieldLabel>}>
           <Select value={templateId} onChange={(e) => setTemplateId(e.target.value)} disabled={!accountId}>
             <option value="">不用模板</option>
             {(templates.data ?? []).map((t) => (
               <option key={t.id} value={t.id}>{t.name}{t.builtin ? '（内置）' : ''}</option>
             ))}
           </Select>
-          {templates.isSuccess && (templates.data ?? []).length === 0 && <p className="mt-1 text-[12px] text-mist-400">该形态暂无模板，可直接创建</p>}
+          {templates.isSuccess && (templates.data ?? []).length === 0 && <p className="mt-1 text-xs text-mist-400">该形态暂无模板，可直接创建</p>}
           {(() => {
             const t = (templates.data ?? []).find((x) => x.id === templateId)
             if (!t) return null
             const structure = t.structure.map((s) => s.heading).filter(Boolean).join(' → ')
-            return <p className="mt-2 rounded-lg bg-mist-50 px-3 py-2 text-[12.5px] text-mist-600">
+            return <p className="mt-2 rounded-lg bg-mist-50 px-3 py-2 text-xs text-mist-600">
               {structure || '结构由你决定'}
               {t.tone && <> · 语气：{t.tone}</>}
               {t.section_min > 0 && t.section_max > 0 && <> · {t.section_min}–{t.section_max} 段</>}
@@ -206,7 +229,8 @@ export function CreateWorkPanel() {
           })()}
         </Field>
 
-        <Field label="从选题开始（可选）" hint="选题的角度会作为观点提示，观点仍要你自己写。">
+        <Field
+          label={<FieldLabel help="选题的角度会作为观点提示带入正文；观点仍需你自己确认与撰写。">从选题开始（可选）</FieldLabel>}>
           <div className="flex gap-2">
             <Select value={topicId} onChange={(e) => { setTopicId(e.target.value); const t = pendingTopics.find((x) => x.id === e.target.value); if (t && !title.trim()) setTitle(t.title) }} disabled={!accountId}>
               <option value="">空白开始</option>
@@ -214,11 +238,9 @@ export function CreateWorkPanel() {
             </Select>
             <Button variant="ghost" icon={<Lightbulb className="size-4" />} onClick={() => { setOpen(false); if (accountId) nav(`/a/${accountId}/topics`) }}>选题池</Button>
           </div>
-          {fromTopic?.angle && <p className="mt-2 rounded-lg bg-mist-50 px-3 py-2 text-[12.5px] text-mist-600">选题角度：{fromTopic.angle}</p>}
-          {pendingTopics.length === 0 && <p className="mt-2 text-[12px] text-mist-400">暂无待定选题；可以先空白开始，或去选题池记一个想法。</p>}
+          {fromTopic?.angle && <p className="mt-2 rounded-lg bg-mist-50 px-3 py-2 text-xs text-mist-600">选题角度：{fromTopic.angle}</p>}
+          {pendingTopics.length === 0 && <p className="mt-2 text-xs text-mist-400">暂无待定选题；可先空白开始，或去选题池记一个想法。</p>}
         </Field>
-
-        {platform && <p className="text-[12px] text-mist-400">将创建：{platformFormatLabel(platform, format)} · {acc?.name}</p>}
       </div>
     </Dialog>
   )

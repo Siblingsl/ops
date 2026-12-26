@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, BarChart3, Bot, BookOpen, CalendarDays, ChevronLeft, FileText, Images, Inbox, LayoutDashboard, Lightbulb, Menu, Search, Send, UserCircle2, X,
+  Activity, BarChart3, Bot, BookOpen, CalendarDays, ChevronLeft, FileText, Images, Inbox, LayoutDashboard, Lightbulb, Menu, PanelLeftClose, PanelLeftOpen, Search, Send, UserCircle2, X,
 } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
@@ -19,7 +19,7 @@ import { useCurrentAccount, useMe } from '@/lib/session'
 import { setUXEnabled, usePrefs } from '@/lib/v3'
 import { useAgentBootstrap } from '@/lib/agent'
 import { SessionExpiryBanner } from './session-expiry-banner'
-import { TodayUsage, useChromeMeta } from './today-usage'
+import { useChromeMeta } from './today-usage'
 import DesktopStatusBar from './DesktopStatusBar'
 import { Brand, NavItem, RecentWorks, UserMenu } from './ShellChrome'
 import { WorkspaceAccountTree } from './WorkspaceAccountTree'
@@ -87,7 +87,6 @@ const commonSettings = commonSettingsPaths
 
 function TopBar({ username, onLogout, dense, showAgent, agentMode, homeTo }: { username?: string; onLogout: () => void; dense?: boolean; showAgent?: boolean; agentMode?: boolean; homeTo: string }) {
   const meta = useChromeMeta()
-  const acc = useCurrentAccount()
   const desktopPresentation = isElectronDesktop(navigator.userAgent)
 
   return (
@@ -99,7 +98,7 @@ function TopBar({ username, onLogout, dense, showAgent, agentMode, homeTo }: { u
     )}>
       {!desktopPresentation && <WorkspaceAccountTree compact={dense} />}
       <div className="hidden h-4 w-px bg-mist-200 lg:block" />
-      <nav className={cn('hidden min-w-0 flex-1 items-center gap-2 text-[13px] lg:flex', desktopPresentation && 'desktop-breadcrumb')} aria-label="当前位置">
+      <nav className={cn('hidden min-w-0 flex-1 items-center gap-2 text-sm lg:flex', desktopPresentation && 'desktop-breadcrumb')} aria-label="当前位置">
         <span className="truncate text-mist-400">{meta.crumb}</span>
         <span className="text-mist-300">/</span>
         {agentMode
@@ -115,13 +114,12 @@ function TopBar({ username, onLogout, dense, showAgent, agentMode, homeTo }: { u
           type="button"
           onClick={() => window.dispatchEvent(new Event('ops:palette'))}
           title="搜索与命令（Ctrl+K）"
-          className="desktop-command-search flex h-9 cursor-pointer items-center gap-2 rounded-full border border-mist-200 bg-white px-2.5 text-[12.5px] text-mist-500 transition hover:border-mist-300 hover:text-mist-800 sm:px-3"
+          className="desktop-command-search flex h-9 cursor-pointer items-center gap-2 rounded-full border border-mist-200 bg-white px-2.5 text-xs text-mist-500 transition hover:border-mist-300 hover:text-mist-800 sm:px-3"
         >
           <Search className="size-3.5" />
           <span className="hidden md:inline">搜索</span>
           <span className="hidden md:inline"><Kbd>Ctrl K</Kbd></span>
         </button>}
-        {!dense && !desktopPresentation && <TodayUsage enabled={!!acc} />}
         {!desktopPresentation && <NotificationBell />}
         {!desktopPresentation && <UserMenu username={username} onLogout={onLogout} settingsItems={settingsItems} commonSettings={commonSettings} />}
       </div>
@@ -147,6 +145,10 @@ export default function Shell() {
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
   const [timeNow, setTimeNow] = useState(() => Date.now())
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+  // L1/G3：桌面侧栏默认 224px 带文字，可折叠为 88px 图标 rail；状态持久化到既有 ops-desktop-nav 键。
+  const [navCollapsed, setNavCollapsed] = useState<boolean>(() => {
+    try { return window.localStorage.getItem('ops-desktop-nav') === 'collapsed' } catch { return false }
+  })
   // GL-01：更多菜单既覆盖账号页，也覆盖全局页；全局入口不能错误拼到 /a/:id 下。
   const mobileMoreActive = mobileMoreGroups.some((group) => group.items.some((item) => {
     if (item.path === '/agent' && !showAgent) return false
@@ -171,6 +173,16 @@ export default function Shell() {
     return () => window.clearTimeout(timer)
   }, [agentMode])
   const focus = focusMode && fullBleed
+  const focusNavHidden = focus && !agentMode
+  // 宽度单一口径：把展开/折叠/专注隐藏状态同步到 <html>，CSS 只在 html 类上定义 --desktop-sidebar-width。
+  useEffect(() => {
+    if (!desktopPresentation) return
+    const root = document.documentElement
+    root.classList.toggle('desktop-nav-expanded', !navCollapsed)
+    root.classList.toggle('desktop-nav-collapsed', navCollapsed)
+    root.classList.toggle('desktop-focus-nav-hidden', focusNavHidden)
+    try { window.localStorage.setItem('ops-desktop-nav', navCollapsed ? 'collapsed' : 'expanded') } catch { /* 存储不可用时仅保留内存态 */ }
+  }, [desktopPresentation, navCollapsed, focusNavHidden])
   const logout = async () => {
     if (!(await requestDesktopLeaveGuard(true, !desktopPresentation))) {
       releaseDesktopLeaveGuard()
@@ -182,7 +194,7 @@ export default function Shell() {
   }
   return (
     <div className="flex h-full">
-      <aside id="main-navigation" aria-label="主导航" className={cn('hidden w-[248px] shrink-0 flex-col border-r border-mist-200 bg-mist-50', desktopPresentation && focus && !agentMode && 'desktop-focus-nav-hidden', (!focus || agentMode) && 'md:flex')}>
+      <aside id="main-navigation" aria-label="主导航" className={cn('hidden w-[248px] shrink-0 flex-col border-r border-mist-200 bg-mist-50', desktopPresentation && (navCollapsed ? 'desktop-nav-collapsed' : 'desktop-nav-expanded'), desktopPresentation && focusNavHidden && 'desktop-focus-nav-hidden', (!focus || agentMode) && 'md:flex')}>
         <Brand desktop={desktopPresentation} />
         <div className="desktop-nav-content relative min-h-0 flex-1 overflow-hidden">
           <nav aria-hidden={agentMode && !desktopPresentation} className={cn('scrollbar-thin absolute inset-0 space-y-1 overflow-y-auto px-3 pb-4 pt-3', agentMode && !desktopPresentation && 'hidden')}>
@@ -192,9 +204,9 @@ export default function Shell() {
                 {group.items.map((item) => <NavItem key={'to' in item ? item.to : item.path || 'home'} to={'to' in item ? item.to : acc ? `${base}${item.path}` : '/settings/accounts'} end={'end' in item ? item.end : undefined} icon={item.icon}>{item.label}</NavItem>)}
               </div>
             )) : <>
-              <div className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.16em] text-mist-400">创作</div>
+              <div className="mb-1.5 px-3 text-xs font-medium text-mist-500">创作</div>
               {nav.map((item) => <NavItem key={item.path || 'home'} to={acc ? `${base}${item.path}` : '/settings/accounts'} end={item.end} icon={item.icon}>{item.label}</NavItem>)}
-              <div className="mb-1.5 px-3 pt-4 text-[11px] font-semibold tracking-[0.16em] text-mist-400">工作区</div>
+              <div className="mb-1.5 px-3 pt-4 text-xs font-medium text-mist-500">工作区</div>
               <NavItem to="/images" icon={Images}>图片库</NavItem>
               <RecentWorks />
             </>}
@@ -204,13 +216,29 @@ export default function Shell() {
           </div>
         </div>
         <div className={cn('shrink-0 space-y-2 px-3 pb-4', desktopPresentation && 'desktop-sidebar-bottom')}>
+          {desktopPresentation && (
+            <button
+              type="button"
+              className={cn(
+                'desktop-nav-collapse flex cursor-pointer items-center gap-2 rounded-lg text-xs font-medium text-mist-500 transition-colors hover:bg-mist-100 hover:text-mist-800',
+                navCollapsed ? 'mx-auto size-11 justify-center p-0' : 'w-full px-2.5 py-2',
+              )}
+              aria-label={navCollapsed ? '展开导航文字' : '收起导航文字'}
+              aria-expanded={!navCollapsed}
+              title={navCollapsed ? '展开导航文字' : '收起导航文字'}
+              onClick={() => setNavCollapsed((value) => !value)}
+            >
+              {navCollapsed ? <PanelLeftOpen className="size-4 shrink-0" /> : <PanelLeftClose className="size-4 shrink-0" />}
+              <span className={cn('truncate', navCollapsed && 'hidden')}>收起导航</span>
+            </button>
+          )}
           {me?.dev && (
-            <div className="desktop-dev-note rounded-2xl border border-gamboge-200/80 bg-gamboge-50/70 px-3 py-2.5 text-[11.5px] leading-relaxed text-gamboge-700">
+            <div className="desktop-dev-note rounded-2xl border border-gamboge-200/80 bg-gamboge-50/70 px-3 py-2.5 text-xs leading-relaxed text-gamboge-700">
               本地开发 · 模拟接口
             </div>
           )}
           {!desktopPresentation && (agentMode
-            ? <Link to={base} className="group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[14.5px] font-medium text-mist-600 transition-all hover:bg-mist-100/90 hover:text-mist-900"><ChevronLeft className="size-[18px] shrink-0 text-mist-400 group-hover:text-mist-600" strokeWidth={1.8} />返回工作台</Link>
+            ? <Link to={base} className="group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-base font-medium text-mist-600 transition-all hover:bg-mist-100/90 hover:text-mist-900"><ChevronLeft className="size-[18px] shrink-0 text-mist-400 group-hover:text-mist-600" strokeWidth={1.8} />返回工作台</Link>
             : showAgent && <NavItem to="/agent" icon={Bot}>AI 对话</NavItem>)}
           {desktopPresentation && <NotificationBell sidebar>{(unread) => <UserMenu username={me?.username} onLogout={logout} unread={unread} settingsItems={settingsItems} commonSettings={commonSettings} accountTree={<WorkspaceAccountTree />} />}</NotificationBell>}
         </div>
@@ -230,7 +258,7 @@ export default function Shell() {
           />
         )}
         {me?.admin_override && (
-          <div className="flex items-center justify-center gap-3 border-b border-danger/30 bg-danger/10 px-5 py-2 text-[12.5px] text-danger">
+          <div className="flex items-center justify-center gap-3 border-b border-danger/30 bg-danger/10 px-5 py-2 text-xs text-danger">
             <span>正在以超级管理员访问「{me.workspace?.name}」</span>
             <button
               type="button"
@@ -250,7 +278,7 @@ export default function Shell() {
           </div>
         )}
         {me?.role === 'viewer' && !me?.admin_override && !loc.pathname.startsWith('/works/') && (
-          <div className="border-b border-gamboge-200 bg-gamboge-50 px-5 py-2 text-center text-[12.5px] text-gamboge-800">
+          <div className="border-b border-gamboge-200 bg-gamboge-50 px-5 py-2 text-center text-xs text-gamboge-800">
             当前为观察者：可浏览内容，不能创建、编辑或推送。
           </div>
         )}
@@ -282,14 +310,14 @@ export default function Shell() {
             )
             return (
               <Link key={n.path || 'home'} to={`${base}${n.path}`}
-                className={cn('flex flex-col items-center gap-0.5 py-2 text-[10.5px]', active ? 'font-semibold text-ink-700' : 'text-mist-500')}>
+                className={cn('flex flex-col items-center gap-0.5 py-2 text-xs', active ? 'font-semibold text-ink-700' : 'text-mist-500')}>
                 <n.icon className="size-5" strokeWidth={1.8} />
                 {n.label}
               </Link>
             )
           })}
           <button type="button" onClick={() => setMobileMoreOpen(true)} aria-label="更多导航"
-            className={cn('flex cursor-pointer flex-col items-center gap-0.5 py-2 text-[10.5px]', mobileMoreActive ? 'font-semibold text-ink-700' : 'text-mist-500')}>
+            className={cn('flex cursor-pointer flex-col items-center gap-0.5 py-2 text-xs', mobileMoreActive ? 'font-semibold text-ink-700' : 'text-mist-500')}>
             <Menu className="size-5" strokeWidth={1.8} />
             更多
           </button>
@@ -300,21 +328,21 @@ export default function Shell() {
           <div className="absolute inset-0 bg-mist-900/30" onClick={() => setMobileMoreOpen(false)} />
           <div className="scrollbar-thin relative max-h-[76vh] w-full overflow-y-auto rounded-t-2xl border-t border-mist-200 bg-white pb-[calc(16px+env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between border-b border-mist-100 px-5 py-3">
-              <h2 className="font-display text-[15px] font-bold text-mist-900">全部页面</h2>
+              <h2 className="text-base font-semibold text-mist-900">全部页面</h2>
               <button type="button" onClick={() => setMobileMoreOpen(false)} className="cursor-pointer rounded-md p-1.5 text-mist-400 hover:bg-mist-100" aria-label="关闭">
                 <X className="size-4" />
               </button>
             </div>
             {mobileMoreGroups.map((group) => (
               <div key={group.label} className="px-5 pt-3">
-                <div className="mb-1.5 text-[11px] font-semibold tracking-[0.16em] text-mist-400">{group.label}</div>
+                <div className="mb-1.5 text-xs font-medium text-mist-500">{group.label}</div>
                 <div className="grid grid-cols-4 gap-2">
                   {group.items.filter((item) => item.path !== '/agent' || showAgent).map((item) => {
                     const href = item.scoped ? `${base}${item.path}` : item.path
                     const active = loc.pathname === href
                     return (
                       <Link key={item.path} to={href} onClick={() => setMobileMoreOpen(false)}
-                        className={cn('flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-[11px]', active ? 'bg-ink-50 font-semibold text-ink-700' : 'text-mist-600')}>
+                        className={cn('flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-xs', active ? 'bg-ink-50 font-semibold text-ink-700' : 'text-mist-600')}>
                         <item.icon className="size-5" strokeWidth={1.8} />
                         <span className="truncate">{item.label}</span>
                       </Link>
@@ -324,11 +352,11 @@ export default function Shell() {
               </div>
             ))}
             <div className="mt-3 border-t border-mist-100 px-5 pt-3">
-              <div className="mb-1.5 text-[11px] font-semibold tracking-[0.16em] text-mist-400">设置</div>
+              <div className="mb-1.5 text-xs font-medium text-mist-500">设置</div>
               <div className="grid grid-cols-4 gap-2">
                 {settingsItems.filter((item) => !item.adminOnly || me?.is_system_admin).map((item) => (
                   <Link key={item.to} to={item.to} onClick={() => setMobileMoreOpen(false)}
-                    className={cn('flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-[11px]', loc.pathname === item.to ? 'bg-ink-50 font-semibold text-ink-700' : 'text-mist-600')}>
+                    className={cn('flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-xs', loc.pathname === item.to ? 'bg-ink-50 font-semibold text-ink-700' : 'text-mist-600')}>
                     {item.icon}
                     <span className="truncate">{item.label}</span>
                   </Link>

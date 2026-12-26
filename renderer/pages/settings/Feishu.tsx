@@ -54,8 +54,8 @@ export default function FeishuSettings() {
     <div className="animate-fade-in">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="mb-1 text-xs font-medium tracking-wide text-ink-600">数据与工具 / 保留深链 · 飞书通知</div>
-          <h1 className="page-header-title font-display text-[26px] font-bold leading-tight text-mist-900">飞书通知</h1>
+          <div className="mb-1 text-xs font-medium text-ink-600">数据与工具 / 保留深链 · 飞书通知</div>
+          <h1 className="page-header-title font-display text-3xl font-bold leading-tight text-mist-900">飞书通知</h1>
           <p className="mt-1.5 text-sm text-mist-500">把发布掉线、定时漂移、同龄对比卡、任务失败与转化回传推送到飞书；群聊只接收通知与状态查询，不提供发布、确认或群发操作。</p>
         </div>
         {isOwner && <div className="flex items-center gap-2"><Button variant="primary" icon={<Plus aria-hidden="true" className="size-4" />} onClick={() => setCreating(true)}>新建机器人</Button></div>}
@@ -65,9 +65,9 @@ export default function FeishuSettings() {
           <div className="flex items-start gap-3 px-5 py-4">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Lock aria-hidden="true" className="size-[18px]" /></span>
             <div className="min-w-0">
-              <h2 className="text-[15px] font-semibold text-mist-900">只读权限</h2>
-              <p className="mt-1 text-[13px] leading-relaxed text-mist-600">只有工作区所有者可以配置飞书机器人。</p>
-              <p className="mt-1 text-[12px] leading-relaxed text-mist-400">机器人列表、Webhook 与事件订阅仅向所有者开放；本页不会为非所有者发起配置请求。</p>
+              <h2 className="text-base font-semibold text-mist-900">只读权限</h2>
+              <p className="mt-1 text-sm leading-relaxed text-mist-600">只有工作区所有者可以配置飞书机器人。</p>
+              <p className="mt-1 text-xs leading-relaxed text-mist-400">机器人列表、Webhook 与事件订阅仅向所有者开放；本页不会为非所有者发起配置请求。</p>
             </div>
           </div>
         </Card>
@@ -85,10 +85,10 @@ export default function FeishuSettings() {
           <section className="mt-6">
             <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
               <div>
-                <h2 className="text-[15px] font-semibold text-mist-900">机器人</h2>
-                <p className="mt-0.5 text-[12px] text-mist-400">按事件订阅推送；停用后不接收任何事件。</p>
+                <h2 className="text-base font-semibold text-mist-900">机器人</h2>
+                <p className="mt-0.5 text-xs text-mist-400">按事件订阅推送；停用后不接收任何事件。</p>
               </div>
-              <span className="text-[12px] text-mist-400">{items.length} 个</span>
+              <span className="text-xs text-mist-400">{items.length} 个</span>
             </div>
             {(bots.isPending || bots.error) && <PageState loading={bots.isPending} error={bots.error} onRetry={() => void bots.refetch()} />}
             {bots.data?.items.length === 0 && <Empty title="还没有飞书机器人" desc="新建一个机器人并粘贴 webhook 地址，按事件订阅推送。" />}
@@ -98,23 +98,23 @@ export default function FeishuSettings() {
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Bot aria-hidden="true" className="size-[18px]" /></span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="min-w-0 truncate text-[15px] font-semibold text-mist-900">{bot.name}</h3>
+                      <h3 className="min-w-0 truncate text-base font-semibold text-mist-900">{bot.name}</h3>
                       {statusChip(bot.status === 'active')}
                     </div>
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mist-400">
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-400">
                       {formatCreatedAt(bot.created_at) && <span className="inline-flex items-center gap-1"><CalendarDays aria-hidden="true" className="size-3.5" />创建于 {formatCreatedAt(bot.created_at)}</span>}
                       <span>{formatCreatedAt(bot.created_at) ? '· ' : ''}事件订阅 {bot.events.length} 项</span>
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[12px] text-mist-400">订阅事件</span>
+                      <span className="text-xs text-mist-400">订阅事件</span>
                       {bot.events.length === 0
-                        ? <span className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">（空）</span>
-                        : bot.events.map((event) => <span key={event} className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-[11.5px] text-mist-600">{EVENT_LABELS[event] ?? event}</span>)}
+                        ? <span className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-xs text-mist-600">（空）</span>
+                        : bot.events.map((event) => <span key={event} className="rounded-md border border-mist-200 bg-white px-2 py-0.5 text-xs text-mist-600">{EVENT_LABELS[event] ?? event}</span>)}
                     </div>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-mist-100 px-5 py-3">
-                  <p className="min-w-0 flex-1 text-[12px] leading-relaxed text-mist-400">
+                  <p className="min-w-0 flex-1 text-xs leading-relaxed text-mist-400">
                     {bot.status === 'active' ? '发送测试会向已绑定的群聊或私聊发送一条测试卡。' : '停用期间不接收事件推送；发送测试会由服务端拒绝。'}
                   </p>
                   <div className="flex shrink-0 flex-wrap items-center gap-1">
@@ -156,24 +156,24 @@ function BotEditor({ onClose, onSaved }: { onClose: () => void; onSaved: () => v
   }>
     <div className="space-y-4 text-sm">
       <label className="block">
-        <span className="flex items-center justify-between gap-2 text-[13px] font-medium text-mist-700">名称<span className="text-[11px] font-normal text-mist-400">{name.length}/40</span></span>
+        <span className="flex items-center justify-between gap-2 text-sm font-medium text-mist-700">名称<span className="text-xs font-normal text-mist-400">{name.length}/40</span></span>
         <Input value={name} onChange={e => setName(e.target.value)} placeholder="如：发布告警群机器人" className="mt-1.5" />
       </label>
       <label className="block">
-        <span className="text-[13px] font-medium text-mist-700">Webhook 地址（保存后不回显）</span>
+        <span className="text-sm font-medium text-mist-700">Webhook 地址（保存后不回显）</span>
         <Input value={webhook} onChange={e => setWebhook(e.target.value)} placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/…" className="mt-1.5" />
-        <span className="mt-1 block text-[11.5px] leading-relaxed text-mist-400">只在创建时粘贴一次；保存后不会在机器人卡片或详情中回显。</span>
+        <span className="mt-1 block text-xs leading-relaxed text-mist-400">只在创建时粘贴一次；保存后不会在机器人卡片或详情中回显。</span>
       </label>
       <label className="block">
-        <span className="text-[13px] font-medium text-mist-700">签名密钥（可选）</span>
+        <span className="text-sm font-medium text-mist-700">签名密钥（可选）</span>
         <Input value={secret} onChange={e => setSecret(e.target.value)} type="password" className="mt-1.5" />
-        <span className="mt-1 block text-[11.5px] leading-relaxed text-mist-400">仅用于飞书签名校验，保存后不展示明文。</span>
+        <span className="mt-1 block text-xs leading-relaxed text-mist-400">仅用于飞书签名校验，保存后不展示明文。</span>
       </label>
       <fieldset className="rounded-xl border border-mist-200 bg-mist-50/40 p-4">
-        <legend className="px-1 text-[13px] font-medium text-mist-700">订阅事件</legend>
-        <p className="mb-3 text-[11.5px] leading-relaxed text-mist-400">至少选择 1 个；创建后当前页面不提供运行中修改。</p>
+        <legend className="px-1 text-sm font-medium text-mist-700">订阅事件</legend>
+        <p className="mb-3 text-xs leading-relaxed text-mist-400">至少选择 1 个；创建后当前页面不提供运行中修改。</p>
         <div className="grid gap-2 sm:grid-cols-2">
-          {all.map(e => <label key={e} className="flex cursor-pointer items-center gap-2 rounded-lg border border-mist-200 bg-white px-3 py-2 text-[13px] text-mist-700 transition-colors hover:border-mist-300">
+          {all.map(e => <label key={e} className="flex cursor-pointer items-center gap-2 rounded-lg border border-mist-200 bg-white px-3 py-2 text-sm text-mist-700 transition-colors hover:border-mist-300">
             <input type="checkbox" className="accent-ink-600" checked={events.includes(e)} onChange={ev => setEvents(ev.target.checked ? [...events, e] : events.filter(x => x !== e))} />
             {EVENT_LABELS[e]}
           </label>)}
@@ -232,15 +232,15 @@ function BindingEditor({ botId, onClose }: { botId: string; onClose: () => void 
       <Notice icon={<Lock aria-hidden="true" className="size-4" />}>登录二维码只发私聊（p2p）；群聊只返回聚合状态，不含账号敏感字段。</Notice>
       <div className="flex items-end justify-between gap-2">
         <div>
-          <h3 className="text-[14px] font-semibold text-mist-900">已绑定会话</h3>
-          <p className="mt-0.5 text-[11.5px] text-mist-400">绑定后才能接收推送；同一 chat_id 保存会更新原行。</p>
+          <h3 className="text-base font-semibold text-mist-900">已绑定会话</h3>
+          <p className="mt-0.5 text-xs text-mist-400">绑定后才能接收推送；同一 chat_id 保存会更新原行。</p>
         </div>
-        <span className="text-[12px] text-mist-400">{bindings.data?.items.length ?? 0} 个</span>
+        <span className="text-xs text-mist-400">{bindings.data?.items.length ?? 0} 个</span>
       </div>
       {(bindings.isPending || bindings.error) && <PageState loading={bindings.isPending} error={bindings.error} onRetry={() => void bindings.refetch()} />}
       {bindings.data?.items.length === 0 && <Empty title="还没有绑定会话" desc="把群聊或私聊的 chat_id 绑定到机器人后才能收到推送。" />}
       <div className="space-y-2">
-        {bindings.data?.items.map(b => <div key={b.id} data-testid={`feishu-binding-${b.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mist-200 bg-white px-3.5 py-3 text-[13px]">
+        {bindings.data?.items.map(b => <div key={b.id} data-testid={`feishu-binding-${b.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mist-200 bg-white px-3.5 py-3 text-sm">
           <div className="flex min-w-0 items-center gap-2.5">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Users aria-hidden="true" className="size-4" /></span>
             <div className="min-w-0">
@@ -248,7 +248,7 @@ function BindingEditor({ botId, onClose }: { botId: string; onClose: () => void 
                 <span className="text-mist-700">{b.chat_type === 'group' ? '群聊' : '私聊'}</span>
                 <Badge tone={b.chat_type === 'group' ? 'blue' : 'gray'}>{b.chat_type}</Badge>
               </div>
-              <p className="mt-0.5 truncate font-mono text-[11.5px] text-mist-500" title={b.chat_id}>{b.chat_id.slice(0, 12)}…</p>
+              <p className="mt-0.5 truncate font-mono text-xs text-mist-500" title={b.chat_id}>{b.chat_id.slice(0, 12)}…</p>
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-1.5">
@@ -258,11 +258,11 @@ function BindingEditor({ botId, onClose }: { botId: string; onClose: () => void 
         </div>)}
       </div>
       <div className="rounded-xl border border-mist-200 bg-mist-50/40 p-3.5">
-        <p className="mb-2 text-[12px] font-medium text-mist-700">新增或更新绑定</p>
+        <p className="mb-2 text-xs font-medium text-mist-700">新增或更新绑定</p>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <Input value={chatId} onChange={e => setChatId(e.target.value)} placeholder="chat_id（oc_…）" className="min-w-0 flex-1" />
           <div className="flex items-center gap-2">
-            <select aria-label="会话类型" value={chatType} onChange={e => setChatType(e.target.value)} className="h-9 rounded-lg border border-mist-200 bg-white px-2 text-[13px] text-mist-700">
+            <select aria-label="会话类型" value={chatType} onChange={e => setChatType(e.target.value)} className="h-9 rounded-lg border border-mist-200 bg-white px-2 text-sm text-mist-700">
               <option value="group">群聊</option><option value="p2p">私聊</option>
             </select>
             <Button loading={busy} disabled={!chatId.trim()} onClick={() => void save()}>保存绑定</Button>

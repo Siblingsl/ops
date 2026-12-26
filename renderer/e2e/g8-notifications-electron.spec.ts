@@ -86,7 +86,7 @@ test('DEV-QA26 G8 真实 Electron 非空通知、SSE、逐条/全部已读与系
     localStorage.setItem(`ops.currentAccount.v2:${me.user_id ?? me.username}:${me.workspace.id}`, accountId)
   }, account.id)
   await owner.page.goto(`${baseURL}/a/${account.id}`)
-  await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+  await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
   let notificationFetches = 0
   owner.page.on('request', (request) => {
     const url = new URL(request.url())
@@ -130,7 +130,7 @@ test('DEV-QA26 G8 真实 Electron 非空通知、SSE、逐条/全部已读与系
       return list.items.find((item) => item.id === firstNotification!.id)?.read_at ?? null
     }).not.toBeNull()
     await owner.page.goto(`${baseURL}/a/${account.id}`)
-    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
 
     beforeRefresh = notificationFetches
     const secondMember = `qa26-g8-notice-two-${Date.now()}`
@@ -171,7 +171,7 @@ test('DEV-QA26 G8 真实 Electron 用户可启用并保留桌面通知选择', a
       localStorage.setItem(`ops.currentAccount.v2:${me.user_id ?? me.username}:${me.workspace.id}`, accountId)
     }, account.id)
     await owner.page.goto(`${baseURL}/a/${account.id}`)
-    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
     await owner.page.getByRole('button', { name: /用户菜单/ }).click()
     await owner.page.getByRole('menuitem', { name: /通知与 AI 任务/ }).click()
     const panel = owner.page.locator('.notification-panel')
@@ -210,7 +210,7 @@ test('DEV-QA26 G8 真实 Electron未启用桌面提示时不派发AI目标系统
       localStorage.setItem(`ops.currentAccount.v2:${me.user_id ?? me.username}:${me.workspace.id}`, accountId)
     }, account.id)
     await owner.page.goto(`${baseURL}/a/${account.id}`)
-    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
 
     let injectGoal = false
     let notificationFetches = 0

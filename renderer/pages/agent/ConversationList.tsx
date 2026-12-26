@@ -68,7 +68,7 @@ export function AgentConversationList({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className={desktopPresentation ? 'desktop-agent-p01-list-top' : undefined} style={desktopPresentation ? undefined : { display: 'contents' }}>
-      {sidebarTitle !== undefined && <div className={cn('mb-1.5 min-w-0 px-6 pt-3 text-[12px] font-semibold tracking-[0.16em] text-mist-400', desktopPresentation && 'desktop-agent-list-title')}><div className="truncate" title={sidebarTitle}>{sidebarTitle}</div></div>}
+      {sidebarTitle !== undefined && <div className={cn('mb-1.5 min-w-0 px-6 pt-3 text-xs font-semibold text-mist-400', desktopPresentation && 'desktop-agent-list-title')}><div className="truncate" title={sidebarTitle}>{sidebarTitle}</div></div>}
       <div className={cn('flex items-center gap-2', desktopPresentation ? 'desktop-agent-list-new' : sidebarTitle !== undefined ? 'px-3 pb-3 pt-0' : 'p-3')}>
         <Button variant={desktopPresentation ? 'secondary' : 'primary'} className="flex-1" icon={<MessageSquarePlus className="size-4" />} onClick={onNew}>新对话</Button>
         {onClose && <IconButton label="关闭对话列表" onClick={onClose}><X className="size-4" /></IconButton>}
@@ -94,7 +94,7 @@ export function AgentConversationList({
         <Button className="col-span-2" variant="ghost" size="sm" onClick={() => setGroupManageOpen(true)}>管理分组（{namedGroups.length}）</Button>
       </div>}
       {!organizeEnabled && goalsEnabled && <label className="mx-3 mb-3 block"><Select aria-label="筛选对话状态" value={stateFilter} onChange={(event) => setStateFilter(event.target.value)}><option value="">全部对话</option><option value="task">我的任务（含已归档）</option></Select></label>}
-      {goalsEnabled && stateFilter === 'task' && <p className="mx-4 -mt-2 mb-2 text-[12px] text-mist-400">跨会话显示任务，包含已归档对话。</p>}
+      {goalsEnabled && stateFilter === 'task' && <p className="mx-4 -mt-2 mb-2 text-xs text-mist-400">跨会话显示任务，包含已归档对话。</p>}
       {organizeEnabled && groupQuery.isError && <p role="alert" className="mx-4 mb-2 text-xs text-danger">分组加载失败。<button type="button" className="ml-1 underline" onClick={() => void groupQuery.refetch()}>重试</button></p>}
       </div>
       {list.isLoading ? <StateBlock tone="loading" title="正在加载对话…" /> : list.isError ? (
@@ -130,7 +130,7 @@ export function AgentConversationList({
 }
 
 function ConversationGroup({ label, icon, actions, children }: { label: string; icon?: ReactNode; actions?: ReactNode; children: ReactNode }) {
-  return <section className="mb-3"><div className="flex items-center gap-1 px-2.5 py-1.5 text-[12px] font-semibold tracking-wide text-mist-400">{icon}{label}<span className="ml-auto flex items-center">{actions}</span></div><div className="space-y-0.5">{children}</div></section>
+  return <section className="mb-3"><div className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-mist-400">{icon}{label}<span className="ml-auto flex items-center">{actions}</span></div><div className="space-y-0.5">{children}</div></section>
 }
 
 function ConversationRow({ item, groups, organizeEnabled, selected, onSelect, onChanged, desktopPresentation = false }: {
@@ -219,7 +219,7 @@ function ConversationRow({ item, groups, organizeEnabled, selected, onSelect, on
     <button type="button" onClick={onSelect} className="desktop-agent-conv-row-main">
       <span className="desktop-agent-conv-row-title">
         <span className={`desktop-agent-row-dot desktop-agent-row-dot-${state.tone}`} aria-hidden="true" />
-        <span className="desktop-agent-conv-row-name">{item.title || '新对话'}</span>
+        <span className="desktop-agent-conv-row-name" title={item.title || '新对话'}>{item.title || '新对话'}</span>
         {item.kind === 'side' && <span className="desktop-agent-side-tag">旁问</span>}
       </span>
       <span className="desktop-agent-conv-row-meta">
@@ -242,11 +242,11 @@ function ConversationRow({ item, groups, organizeEnabled, selected, onSelect, on
         <span className="flex items-center gap-1.5">
           {item.has_active_run && <LoaderCircle className="size-3.5 shrink-0 animate-spin text-ink-500" />}
           {item.has_unread && <span aria-label="未读" title="未读" className="size-2 shrink-0 rounded-full bg-ink-500" />}
-          <span className="truncate text-[13px] font-medium">{item.title || '新对话'}</span>
+          <span className="truncate text-sm font-medium">{item.title || '新对话'}</span>
           {item.kind === 'side' && <span className="desktop-agent-side-tag">旁问</span>}
-          {pending > 0 && <span className="rounded-full bg-gamboge-100 px-1.5 text-[12px] text-gamboge-800">{pending}</span>}
+          {pending > 0 && <span className="rounded-full bg-gamboge-100 px-1.5 text-xs text-gamboge-800">{pending}</span>}
         </span>
-        <span className="mt-0.5 block truncate text-[12px] text-mist-400" title={desktopPresentation ? item.model || '尚未选择模型' : undefined}>{item.matched_message_snippet || (item.goal ? `任务 · ${{ active: '进行中', paused: '已暂停', waiting_user: '等待处理', completed: '已完成', blocked: '已阻塞', budget_limited: '预算已用尽', cancelled: '已结束' }[item.goal.status] ?? item.goal.status}` : item.archived_at ? '已归档' : desktopPresentation ? pending > 0 ? `${pending} 张待确认卡片` : splitDate(item.last_message_at) : item.model || '尚未选择模型')}</span>
+        <span className="mt-0.5 block truncate text-xs text-mist-400" title={desktopPresentation ? item.model || '尚未选择模型' : undefined}>{item.matched_message_snippet || (item.goal ? `任务 · ${{ active: '进行中', paused: '已暂停', waiting_user: '等待处理', completed: '已完成', blocked: '已阻塞', budget_limited: '预算已用尽', cancelled: '已结束' }[item.goal.status] ?? item.goal.status}` : item.archived_at ? '已归档' : desktopPresentation ? pending > 0 ? `${pending} 张待确认卡片` : splitDate(item.last_message_at) : item.model || '尚未选择模型')}</span>
       </button>
       <div className="relative mr-1">
         <IconButton label="对话操作" className="size-7 opacity-0 group-hover:opacity-100 focus:opacity-100" onClick={() => setMenuOpen((value) => !value)}><MoreHorizontal className="size-4" /></IconButton>
@@ -264,5 +264,5 @@ function ConversationRow({ item, groups, organizeEnabled, selected, onSelect, on
 }
 
 function MenuButton({ icon, label, onClick, danger }: { icon: ReactNode; label: string; onClick: () => void; danger?: boolean }) {
-  return <button type="button" role="menuitem" onClick={onClick} className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-mist-50 ${danger ? 'text-danger' : 'text-mist-600'}`}><span className="[&>svg]:size-3.5">{icon}</span>{label}</button>
+  return <button type="button" role="menuitem" onClick={onClick} className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-mist-50 ${danger ? 'text-danger' : 'text-mist-600'}`}><span className="[&>svg]:size-3.5">{icon}</span>{label}</button>
 }

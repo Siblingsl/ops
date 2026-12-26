@@ -8,18 +8,20 @@ import { fmtNum } from '@/lib/format'
 import { settingsEntryFor } from '@/lib/settings-registry'
 import type { AIStatus } from '@/lib/v3'
 
-export function TodayUsage({ enabled }: { enabled: boolean }) {
+// L1：顶栏不再常驻「今日 token」长胶囊，用量入口收进用户菜单下拉；菜单挂载时才查询。
+export function UsageMenuEntry() {
   const navigate = useNavigate()
-  const q = useQuery({ queryKey: ['ai-status'], queryFn: () => get<AIStatus>('/ai/status'), enabled, staleTime: 60_000 })
+  const q = useQuery({ queryKey: ['ai-status'], queryFn: () => get<AIStatus>('/ai/status'), staleTime: 60_000 })
   return (
     <button
       type="button"
+      role="menuitem"
       onClick={() => navigate('/settings/usage')}
-      className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-mist-200 bg-white px-3 text-[12.5px] text-mist-600 transition hover:border-mist-300 hover:text-mist-800 xl:inline-flex"
-      title="查看 AI 用量"
+      className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-mist-700 transition hover:bg-mist-50"
     >
-      <Gauge className="size-3.5 text-ink-600" />
-      {q.data ? <>今日 {fmtNum(q.data.tokens_today)} token</> : 'AI 用量'}
+      <Gauge className="size-4 shrink-0 text-mist-400" />
+      AI 用量
+      <span className="ml-auto text-xs text-mist-500">{q.data ? `今日 ${fmtNum(q.data.tokens_today)} token` : '用量与成本'}</span>
     </button>
   )
 }

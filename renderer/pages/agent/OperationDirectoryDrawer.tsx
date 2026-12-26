@@ -163,7 +163,7 @@ export function OperationDirectoryDrawer({ open, onClose, accountID, selected, o
             return <button key={`${item.kind}:${item.id}:${item.date}`} type="button" disabled={!accountID || calendarBusy === item.id || alreadyAdded}
               aria-label={`引用日历 ${item.date} ${item.title}`} onClick={() => void addCalendarItem(item)}
               className={`block w-full rounded-md px-3 py-2 text-left disabled:opacity-50 ${alreadyAdded ? 'bg-mist-50' : 'hover:bg-mist-50'}`}>
-              <span className="flex items-center justify-between gap-2"><span className="text-xs tabular-nums text-mist-500">{item.date}</span><span className="rounded bg-mist-50 px-1.5 py-0.5 text-[11px] text-mist-500">{item.kind === 'work' ? '作品' : '选题'}</span></span>
+              <span className="flex items-center justify-between gap-2"><span className="text-xs tabular-nums text-mist-500">{item.date}</span><span className="rounded bg-mist-50 px-1.5 py-0.5 text-xs text-mist-500">{item.kind === 'work' ? '作品' : '选题'}</span></span>
               <span className="mt-1 block truncate text-sm font-medium text-mist-800">{item.title || '未命名'}</span>
               <span className="mt-0.5 block truncate text-xs text-mist-500">{item.status} · {item.date_kind === 'published' ? '已发布' : '计划'}{alreadyAdded ? ' · 已添加' : ''}{calendarBusy === item.id ? ' · 正在校验' : ''}</span>
             </button>

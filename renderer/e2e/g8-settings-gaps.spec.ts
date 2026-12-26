@@ -143,7 +143,7 @@ async function openOwner(page: Page, baseURL: string, tag: string, contentType =
       localStorage.setItem('ops.currentAccount.v2:' + (me.user_id ?? me.username) + ':' + me.workspace.id, accountId)
     }, account.id)
     await client.page.goto(baseURL + '/a/' + account.id)
-    await expect(client.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(client.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
     await client.page.getByRole('button', { name: /用户菜单/ }).click()
     await client.page.getByRole('menuitem', { name: '设置…', exact: true }).click()
     return { ...client, account, username }
@@ -454,7 +454,7 @@ test('DEV-QA26 G1-05 真实 Electron 修改密码拒绝与会话失效', async (
     await owner.page.reload({ waitUntil: 'domcontentloaded' })
     await expect.poll(() => owner.page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
     await owner.page.getByTestId('desktop-settings-window').getByRole('button', { name: '关闭设置', exact: true }).click()
-    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(owner.page.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
 
     await owner.page.route('**/api/v1/auth/me', async (route) => {
       const response = await route.fetch()

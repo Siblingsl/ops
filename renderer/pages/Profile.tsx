@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { AlertCircle, Brain, Check, FileText, Palette, Pencil, Plus, Sparkles, Trash2, Wand2, X } from 'lucide-react'
+import { AlertCircle, Brain, Check, FileText, Palette, Pencil, Plus, Trash2, Wand2, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -8,7 +8,6 @@ import { AIFeedback } from '@/components/refs'
 import { aiError } from '@/lib/ai-error'
 import { Badge, Button, Card, CardHeader, cn, Empty, Field, IconButton, Input, Notice, PageHeader, PageLoading, PageState, platformFormatLabel, platformLabelOf, PlatformMark, Select, Switch, Tabs, Textarea } from '@/components/ui'
 import { formatDef } from '../../shared/platform-registry'
-import { HealthRing } from '@/components/health-ring'
 import { del, errorMessage, get, patch, post, put, rawRequest, stream } from '@/lib/api'
 import { assetUrl } from '@/lib/api-base'
 import { relTime, runeLen } from '@/lib/format'
@@ -17,7 +16,7 @@ import { customThemeContrastError } from '@/lib/theme-contrast'
 import { setCustomTheme } from '@/lib/custom-theme-state'
 import { DEFAULT_CUSTOM_THEME_PRIMARY } from './profile-palette'
 import { useCanWrite, useCurrentAccount, useInvalidate, useMe } from '@/lib/session'
-import type { Account, CharacterCard, CustomTheme, Memory, Profile, StyleSample } from '@/lib/types'
+import type { Account, CharacterCard, CustomTheme, HealthItem, Memory, Profile, StyleSample } from '@/lib/types'
 import SkillsTab from './ProfileSkills'
 import { memoryKindLabel, memoryScopeLabel, memorySourceLabel, useCustomTheme } from '@/lib/v3'
 import AccountAnalysisTab from './account-analysis-tab'
@@ -29,7 +28,7 @@ import StandardsTab from './standards-tab'
 
 const splitList = (s: string) => s.split(/[,，、\s]+/).map((x) => x.trim()).filter(Boolean)
 // P10 定位档案：只压低 Field 内部标签/提示密度，不改变 Field 结构。
-const fieldDensity = '[&>div>span]:text-[12.5px] [&>p]:text-[12px] [&>p]:leading-[1.55]'
+const fieldDensity = '[&>div>span]:text-xs [&>p]:text-xs [&>p]:leading-[1.55]'
 
 /** D-232：POST /accounts/{id}/profile-suggest 的响应（只返回建议，不落库）。 */
 interface StyleSuggestion {
@@ -97,7 +96,7 @@ function NextStepAfterProfile({ account }: { account: Account }) {
     <div className="px-5 pt-4" data-testid="profile-next-steps">
       <Notice tone="gamboge">
         <p className="font-medium">建档完成，还差 {missing.length} 项才能完整跑通：</p>
-        <ul className="mt-1.5 space-y-1 text-[12.5px]">
+        <ul className="mt-1.5 space-y-1 text-xs">
           {missing.map((m) => <li key={m.key} className="flex flex-wrap items-center gap-2">
             <span>{m.text} —— {m.desc}</span>
             <Link to={m.to}><Button type="button" size="sm" variant="outline">去处理</Button></Link>
@@ -106,6 +105,46 @@ function NextStepAfterProfile({ account }: { account: Account }) {
         <button type="button" className="mt-2 cursor-pointer text-xs text-ink-600 underline" onClick={() => setDismissed(true)}>先不管，稍后再说</button>
       </Notice>
     </div>
+  )
+}
+
+/** H1（docs/51 §4 H1）：健康度收敛为进度环 + 一行说明 + 单个「完善档案」入口，
+ *  不再把每个缺项渲染成一个蓝色「去补充」胶囊；缺项清单挂在入口 title 上。 */
+function ProfileHealthCard({ accountId }: { accountId: string }) {
+  const { data } = useQuery({
+    queryKey: ['health', accountId],
+    queryFn: () => get<{ score: number; items: HealthItem[] }>(`/accounts/${accountId}/health`),
+    staleTime: 30_000,
+  })
+  if (!data) return null
+  const r = 26
+  const c = 2 * Math.PI * r
+  const lacking = data.items.filter((it) => it.score < it.max)
+  const next = lacking[0]
+  return (
+    <Card className="mb-5 flex flex-wrap items-center gap-5 p-4">
+      <div className="relative size-16 shrink-0">
+        <svg viewBox="0 0 64 64" className="size-16 -rotate-90" aria-hidden>
+          <circle cx="32" cy="32" r={r} fill="none" strokeWidth="6" className="stroke-mist-100" />
+          <circle cx="32" cy="32" r={r} fill="none" strokeWidth="6" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - data.score / 100)}
+            className={cn('transition-all duration-500', data.score >= 80 ? 'stroke-success' : 'stroke-ink-500')} />
+        </svg>
+        <span className="absolute inset-0 flex items-center justify-center text-lg font-bold tabular-nums text-mist-900">{data.score}</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="text-sm font-semibold text-mist-800">账号健康度</div>
+        <p className="mt-0.5 text-xs text-mist-500">
+          {lacking.length === 0
+            ? '档案信息已完善，AI 生成会直接使用这些资料。'
+            : `还有 ${lacking.length} 项档案信息可以补充，完善后 AI 生成更贴合你的账号。`}
+        </p>
+      </div>
+      {next && (
+        <Link to={next.link} title={lacking.map((it) => it.label).join('、')}>
+          <Button variant="primary" size="sm">完善档案</Button>
+        </Link>
+      )}
+    </Card>
   )
 }
 
@@ -194,9 +233,9 @@ function BootstrapWizard({ account, onClose, onApply }: { account: Account; onCl
         <Button variant="human" loading={saving} disabled={!Object.values(pick).some(Boolean)} onClick={adopt} icon={<Check className="size-4" />}>确认建档</Button>
       </> : <>
         <Button variant="ghost" onClick={onClose}>跳过，手动填写</Button>
-        {busy ? <Button onClick={() => abort.current?.abort()}>停止</Button> : <Button variant="primary" icon={<Sparkles className="size-4" />} disabled={filled.length === 0} onClick={run}>生成档案草稿</Button>}
+        {busy ? <Button onClick={() => abort.current?.abort()}>停止</Button> : <Button variant="primary" icon={<Wand2 className="size-4" />} disabled={filled.length === 0} onClick={run}>生成档案草稿</Button>}
       </>}>
-      <ol className="mb-4 flex gap-2 text-[12px]">
+      <ol className="mb-4 flex gap-2 text-xs">
         {['粘贴过往作品', '分析', '确认档案'].map((s, i) => {
           const step = draft ? 2 : busy ? 1 : 0
           return <li key={s} className={cn('rounded-full px-2.5 py-0.5', i === step ? 'bg-ink-600 text-white' : i < step ? 'bg-ink-50 text-ink-700' : 'bg-mist-100 text-mist-400')}>{i + 1}. {s}</li>
@@ -204,7 +243,7 @@ function BootstrapWizard({ account, onClose, onApply }: { account: Account; onCl
       </ol>
       {!draft ? (
         busy ? (
-          <pre className="scrollbar-thin max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 font-mono text-[12px] text-mist-600">{streamText || '正在识别你的选题方向、读者、语气…'}</pre>
+          <pre className="scrollbar-thin max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg bg-mist-50 p-3 font-mono text-xs text-mist-600">{streamText || '正在识别你的选题方向、读者、语气…'}</pre>
         ) : (
           <div className="space-y-3">
             <div className="rounded-lg border border-dashed border-mist-300 p-3">
@@ -215,7 +254,7 @@ function BootstrapWizard({ account, onClose, onApply }: { account: Account; onCl
               <div key={i} className="rounded-lg border border-mist-200 p-3">
                 <div className="mb-2 flex items-center gap-2">
                   <Input value={s.title} onChange={(e) => setSamples((l) => l.map((x, k) => (k === i ? { ...x, title: e.target.value } : x)))} placeholder={`作品 ${i + 1} 标题（可选）`} />
-                  <label className="flex shrink-0 items-center gap-1.5 text-[12px] text-mist-600" title="确认建档时把这一篇存为风格样本">
+                  <label className="flex shrink-0 items-center gap-1.5 text-xs text-mist-600" title="确认建档时把这一篇存为风格样本">
                     <input type="checkbox" className="accent-ink-600" checked={s.keep} onChange={(e) => setSamples((l) => l.map((x, k) => (k === i ? { ...x, keep: e.target.checked } : x)))} />存为样本
                   </label>
                   {samples.length > 1 && <IconButton label="移除这一篇" onClick={() => setSamples((l) => l.filter((_, k) => k !== i))}><X className="size-3.5" /></IconButton>}
@@ -234,15 +273,15 @@ function BootstrapWizard({ account, onClose, onApply }: { account: Account; onCl
               <div key={f.key} className={cn('flex gap-3 rounded-lg border p-3', pick[f.key] ? 'border-ink-300 bg-ink-50/40' : 'border-mist-200')}>
                 <input type="checkbox" aria-label={`采用${f.label}`} className="mt-1 accent-ink-600" checked={!!pick[f.key]} onChange={(e) => setPick((p) => ({ ...p, [f.key]: e.target.checked }))} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[12px] font-semibold text-mist-500">{f.label}</div>
-                  <Textarea rows={f.key === 'style_summary' ? 3 : 1} className="mt-1 text-[13.5px]" value={text}
+                  <div className="text-xs font-semibold text-mist-500">{f.label}</div>
+                  <Textarea rows={f.key === 'style_summary' ? 3 : 1} className="mt-1 text-sm" value={text}
                     placeholder="无法从样本判断，留空；也可以自己填" onChange={(e) => { const v = e.target.value; setTexts((t) => ({ ...t, [f.key]: v })); if (v.trim()) setPick((p) => ({ ...p, [f.key]: true })) }} />
-                  {draft.evidence[f.key] && <div className="mt-1 text-[12px] text-mist-500">依据：{draft.evidence[f.key]}</div>}
+                  {draft.evidence[f.key] && <div className="mt-1 text-xs text-mist-500">依据：{draft.evidence[f.key]}</div>}
                 </div>
               </div>
             )
           })}
-          <p className="text-[12px] text-mist-500">勾选「存为样本」的 {filled.filter((s) => s.keep).length} 篇作品会在确认后存入风格样本。</p>
+          <p className="text-xs text-mist-500">勾选「存为样本」的 {filled.filter((s) => s.keep).length} 篇作品会在确认后存入风格样本。</p>
           {callId && <AIFeedback callId={callId} />}
         </div>
       )}
@@ -306,36 +345,35 @@ function MemoryTab({ account }: { account: Account }) {
   ]
   return (
     <Card className="overflow-hidden border-0 shadow-card" data-testid="profile-memory-tab">
-      <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
+      <CardHeader className="items-start gap-5 border-0 p-[20px_20px_12px] [&>div>h3]:text-lg [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:[&>div>p]:mt-1 [&>div>p]:max-w-[860px] [&>div>p]:text-xs [&>div>p]:leading-[1.65] [&>div:last-child]:gap-2"
         title="AI 写作记忆" desc="记住你的偏好，让 AI 越用越懂你。每条记忆都要你确认后才生效，随时可以停用。"
         action={canWrite ? <>
           <Button size="sm" icon={<Brain className="size-3.5" />} onClick={distill}>从最近修改中提炼</Button>
           <Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => open(null)}>手动添加</Button>
         </> : undefined} />
       {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
-        <Empty icon={<Brain className="size-5" />} title="还没有记忆" desc="例如「不用感叹号」「结尾给一个可执行的小建议」。你在编辑器里反复使用的指令，也会被建议成记忆。"
-          action={canWrite ? <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => open(null)}>写下第一条记忆</Button> : undefined} />
+        <Empty icon={<Brain className="size-5" />} title="还没有记忆" desc="写下希望 AI 遵守的偏好，例如「不用感叹号」；建议需逐条确认后生效。" />
       ) : (
         <div className="p-[8px_20px_20px]">
           {groups.map((g) => {
             const items = list.filter((m) => m.status === g.status)
             if (items.length === 0) return null
             return (
-              <div key={g.status} className="border-t border-mist-100 pt-[14px] first:border-t-0 first:pt-[2px]">
-                <div className="mb-[9px] flex flex-wrap items-baseline gap-[7px]">
-                  <h4 className="text-[13px] font-[650] text-mist-800">{g.title}</h4>
-                  <span className="text-[12px] text-mist-400">{items.length}</span>
-                  {g.desc && <span className="text-[12px] text-mist-400">{g.desc}</span>}
+              <div key={g.status} className="border-t border-mist-100 pt-4 first:border-t-0 first:pt-1">
+                <div className="mb-2 flex flex-wrap items-baseline gap-2">
+                  <h4 className="text-sm font-[650] text-mist-800">{g.title}</h4>
+                  <span className="text-xs text-mist-400">{items.length}</span>
+                  {g.desc && <span className="text-xs text-mist-400">{g.desc}</span>}
                 </div>
                 <ul className="space-y-2">
                   {items.map((m) => (
-                    <li key={m.id} className={cn('flex items-start gap-3 rounded-[11px] border px-3 py-[11px]',
+                    <li key={m.id} className={cn('flex items-start gap-3 rounded-lg border px-3 py-3',
                       m.status === 'suggested' ? 'border-gamboge-200 bg-gamboge-50/40'
                         : m.status === 'disabled' ? 'border-mist-100 bg-[color-mix(in_srgb,var(--ops-subtle)_35%,var(--ops-surface))]'
                           : 'border-mist-100')}>
                       <div className="min-w-0 flex-1">
-                        <p className={cn('text-[13px] leading-[1.55] text-mist-800', m.status === 'disabled' && 'text-mist-400 line-through')}>{m.text}</p>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-[7px] gap-y-1 text-[12px] text-mist-400">
+                        <p className={cn('text-sm leading-[1.55] text-mist-800', m.status === 'disabled' && 'text-mist-400 line-through')}>{m.text}</p>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-400">
                           <Badge>{memoryKindLabel[m.kind]}</Badge>
                           <Badge>{memoryScopeLabel[m.scope]}</Badge>
                           <span>{memorySourceLabel[m.source] ?? m.source}</span>
@@ -347,7 +385,7 @@ function MemoryTab({ account }: { account: Account }) {
                           <span>· {relTime(m.created_at)}</span>
                         </div>
                         {m.status === 'suggested' && (
-                          <div className="mt-[7px] flex items-start gap-[7px] rounded-lg bg-[var(--ops-subtle)] px-[9px] py-[7px] text-[12px] leading-[1.5] text-mist-500">
+                          <div className="mt-2 flex items-start gap-2 rounded-lg bg-[var(--ops-subtle)] px-2 py-2 text-xs leading-[1.5] text-mist-500">
                             <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
                             <span>确认前不会影响任何生成；忽略后可在「已停用」中重新启用。</span>
                           </div>
@@ -390,7 +428,7 @@ function MemoryTab({ account }: { account: Account }) {
               </Select>
             </Field>
           </div>
-          {!editing && <p className="text-[12px] text-mist-400">你亲手写的记忆会直接生效。</p>}
+          {!editing && <p className="text-xs text-mist-400">你亲手写的记忆会直接生效。</p>}
         </div>
       </Dialog>
     </Card>
@@ -460,7 +498,7 @@ function CustomThemeCard({ account, profile, onSaved }: { account: Account; prof
           </div>
         </div>
         <div className="rounded-xl border border-mist-200 bg-white p-4">
-          <div className="mb-2 text-[11.5px] text-mist-400">预览</div>
+          <div className="mb-2 text-xs text-mist-400">预览</div>
           <div dangerouslySetInnerHTML={{ __html: html || '' }} />
         </div>
       </div>
@@ -611,37 +649,37 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
     }
   }
   return (
-    <Card className="rounded-[16px] border-0">
+    <Card className="rounded-2xl border-0">
       <CardHeader
         title="定位档案"
         desc="AI 每次生成都会带上这份档案。变更只影响之后的生成，不追溯改写已发布作品。"
-        className="border-0 px-5 pb-3 pt-[18px] [&_h3]:text-[16px] [&_h3]:leading-[1.35] [&_p]:mt-[5px] [&_p]:text-[12.5px] [&_p]:leading-[1.65]"
+        className="border-0 px-5 pb-3 pt-5 [&_h3]:text-lg [&_h3]:leading-[1.35] [&_p]:mt-1 [&_p]:text-xs [&_p]:leading-[1.65]"
         action={<Button size="sm" icon={<Wand2 className="size-3.5" />} onClick={() => setWizard(true)}>从过往作品生成</Button>} />
       {wizard && <BootstrapWizard account={account} onClose={closeWizard} onApply={apply} />}
       <NextStepAfterProfile account={account} />
-      <div className="grid grid-cols-1 gap-[14px_18px] p-[8px_20px_20px] min-[1041px]:grid-cols-2">
+      <div className="grid grid-cols-1 gap-[16px_20px] p-[8px_20px_20px] min-[1041px]:grid-cols-2">
         <Field label="默认形态" hint="可在设置 → 账号修改默认形态；只影响之后新建作品的默认选择；已有作品保持原形态。业务定位（标签、读者、人设等）可随时调整" plain className={fieldDensity}>
-          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-[12.5px] text-mist-700"><PlatformMark platform={account.platform} size="sm" />{account.content_format ? platformFormatLabel(account.platform, account.content_format) : '未设置（按平台默认）'}</div>
+          <div className="flex h-9 items-center gap-2 rounded-lg bg-mist-50 px-3 text-xs text-mist-700"><PlatformMark platform={account.platform} size="sm" />{account.content_format ? platformFormatLabel(account.platform, account.content_format) : '未设置（按平台默认）'}</div>
         </Field>
         {me?.role === 'owner' && <>
-          <Field label="目标库存" hint="可排期选题目标，1–100 条" className={fieldDensity}><Input aria-label="目标库存" className="text-[12.5px]" type="number" min={1} max={100} step={1} value={stockTarget} onChange={(e) => { setStockTarget(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
-          <Field label="补给警戒" hint="低于该数量时提示补给，不得超过目标库存" className={fieldDensity}><Input aria-label="补给警戒" className="text-[12.5px]" type="number" min={1} max={100} step={1} value={stockWarn} onChange={(e) => { setStockWarn(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
+          <Field label="目标库存" hint="可排期选题目标，1–100 条" className={fieldDensity}><Input aria-label="目标库存" className="text-xs" type="number" min={1} max={100} step={1} value={stockTarget} onChange={(e) => { setStockTarget(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
+          <Field label="补给警戒" hint="低于该数量时提示补给，不得超过目标库存" className={fieldDensity}><Input aria-label="补给警戒" className="text-xs" type="number" min={1} max={100} step={1} value={stockWarn} onChange={(e) => { setStockWarn(e.target.value); setStockEdited(true) }} invalid={!stockValid} /></Field>
         </>}
         <Field label="账号时区" hint="IANA 时区名，用于运营标准生效日与「今天」的口径；留空按 Asia/Shanghai" error={tzError} className={fieldDensity}>
-          <Input aria-label="账号时区" className="text-[12.5px]" list="account-timezone-options" value={timezone} onChange={(e) => { setTimezone(e.target.value); setTzError('') }} placeholder="Asia/Shanghai" />
+          <Input aria-label="账号时区" className="text-xs" list="account-timezone-options" value={timezone} onChange={(e) => { setTimezone(e.target.value); setTzError('') }} placeholder="Asia/Shanghai" />
           <datalist id="account-timezone-options">
             {['Asia/Shanghai', 'Asia/Hong_Kong', 'Asia/Taipei', 'Asia/Tokyo', 'Asia/Singapore', 'Europe/London', 'Europe/Paris', 'America/New_York', 'America/Los_Angeles', 'Pacific/Honolulu', 'UTC'].map((tz) => <option key={tz} value={tz} />)}
           </datalist>
         </Field>
-        <Field label="定位标签" hint="空格或逗号分隔" className={fieldDensity}><Input className="text-[12.5px]" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="职场 效率 新人成长" /></Field>
-        <Field label="目标读者" className={fieldDensity}><Textarea className="text-[12.5px]" rows={2} value={audience} onChange={(e) => setAudience(e.target.value)} /></Field>
-        <Field label="人设与语气" className={fieldDensity}><Textarea className="text-[12.5px]" rows={2} value={tone} onChange={(e) => setTone(e.target.value)} /></Field>
-        <Field label="禁用词" hint="AI 生成时避免使用；发布前检查会单独标出" className={cn(fieldDensity, 'min-[1041px]:col-span-2')}><Input className="text-[12.5px]" value={banned} onChange={(e) => setBanned(e.target.value)} placeholder="空格分隔，例如：颠覆 震惊 必看" /></Field>
+        <Field label="定位标签" hint="空格或逗号分隔" className={fieldDensity}><Input className="text-xs" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="职场 效率 新人成长" /></Field>
+        <Field label="目标读者" className={fieldDensity}><Textarea className="text-xs" rows={2} value={audience} onChange={(e) => setAudience(e.target.value)} /></Field>
+        <Field label="人设与语气" className={fieldDensity}><Textarea className="text-xs" rows={2} value={tone} onChange={(e) => setTone(e.target.value)} /></Field>
+        <Field label="禁用词" hint="AI 生成时避免使用；发布前检查会单独标出" className={cn(fieldDensity, 'min-[1041px]:col-span-2')}><Input className="text-xs" value={banned} onChange={(e) => setBanned(e.target.value)} placeholder="空格分隔，例如：颠覆 震惊 必看" /></Field>
         <Field label="风格描述" hint="可从风格样本 AI 提炼，再人工编辑保存；后续生成使用你保存的版本。" className={cn(fieldDensity, 'min-[1041px]:col-span-2')}>
-          <Textarea className="text-[12.5px]" rows={4} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={genBusy}
+          <Textarea className="text-xs" rows={4} value={summary} onChange={(e) => setSummary(e.target.value)} disabled={genBusy}
             placeholder="例如：短句为主，多用具体场景开头；结论先行；不用感叹号。" />
           <div className="mt-2 flex gap-2">
-            <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={genBusy} onClick={genSummary}>从样本生成</Button>
+            <Button size="sm" variant="secondary" icon={<FileText className="size-3.5" />} loading={genBusy} onClick={genSummary}>从样本生成</Button>
             {genBusy && <Button size="sm" variant="ghost" onClick={() => abort.current?.abort()}>停止</Button>}
           </div>
         </Field>
@@ -649,13 +687,13 @@ function PositioningTab({ account, profile, onSaved }: { account: Account; profi
       {canWrite && (
         <div className="space-y-2 px-5 pb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" variant="outline" icon={<Sparkles className="size-3.5" />} loading={suggestBusy} disabled={genBusy} onClick={() => void requestSuggest()}>
+            <Button size="sm" variant="outline" icon={<Brain className="size-3.5" />} loading={suggestBusy} disabled={genBusy} onClick={() => void requestSuggest()}>
               {suggestBusy ? '识别中…' : '让 AI 识别账号风格'}
             </Button>
             <span className="text-xs text-mist-400">只生成建议，不会自动保存；点击「应用建议」写入本页草稿后再保存档案。</span>
           </div>
           {suggestion && (
-            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+            <Notice tone="ink" icon={<Brain className="size-4" />}>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-medium">建议定位标签</span>
@@ -728,31 +766,30 @@ function SamplesTab({ account }: { account: Account }) {
   }
   return (
     <Card className="overflow-hidden border-0 shadow-card" data-testid="profile-samples-tab">
-      <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]"
+      <CardHeader className="items-start gap-5 border-0 p-[20px_20px_12px] [&>div>h3]:text-lg [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:[&>div>p]:mt-1 [&>div>p]:max-w-[860px] [&>div>p]:text-xs [&>div>p]:leading-[1.65] [&>div:last-child]:gap-2"
         title={<span className="flex items-center gap-2">风格样本<Badge tone={isError ? 'gray' : list.length >= 3 ? 'green' : 'gamboge'}>{isError ? '—' : `${list.length} 篇`}</Badge></span>}
         desc="建议 3–10 篇。生成时按篇幅挑选最相关的几篇放入提示词，只模仿语气与结构，不复用其中的事实。"
         action={<Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => setDialog({ editing: null })} disabled={list.length >= 10}>添加</Button>} />
       {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
-        <Empty icon={<FileText className="size-5" />} title="还没有风格样本" desc="粘贴你过去写的作品，AI 起草时会模仿你的语气和段落节奏。"
-          action={<Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>粘贴第一篇样本</Button>} />
+        <Empty icon={<FileText className="size-5" />} title="还没有风格样本" desc="粘贴你过去写的作品，AI 起草时会模仿你的语气和段落节奏；用右上角「添加」开始。" />
       ) : (
-        <div className="p-[1px_20px_20px]">
+        <div className="p-[4px_20px_20px]">
           <ul className="divide-y divide-mist-100">
             {list.map((s) => (
-              <li key={s.id} className="group flex items-start gap-3 py-[13px] first:pt-[3px]">
-                <span className="flex size-[34px] shrink-0 items-center justify-center rounded-[9px] bg-[var(--ops-subtle)] text-mist-400">
+              <li key={s.id} className="group flex items-start gap-3 py-3 first:pt-1">
+                <span className="flex size-[34px] shrink-0 items-center justify-center rounded-lg bg-[var(--ops-subtle)] text-mist-400">
                   <FileText className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-[650] leading-[1.45] text-mist-800">{s.title}</div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-mist-400">
+                  <div className="truncate text-sm font-[650] leading-[1.45] text-mist-800">{s.title}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-400">
                     <span>{s.char_count.toLocaleString()} 字</span>
                     <span>·</span>
                     <span>{relTime(s.created_at)}</span>
                     <span>·</span>
                     <span>用于语气与结构参考</span>
                   </div>
-                  <div className="mt-1 line-clamp-2 text-[12px] leading-[1.55] text-mist-500">{s.content_md}</div>
+                  <div className="mt-1 line-clamp-2 text-xs leading-[1.55] text-mist-500">{s.content_md}</div>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5 self-start opacity-[.68] transition group-hover:opacity-100">
                   <IconButton label="编辑" onClick={() => setDialog({ editing: s })}><Pencil className="size-3.5" /></IconButton>
@@ -828,10 +865,10 @@ function CharacterDialog({ accountId, editing, onClose }: { accountId: string; e
             {preview ? (
               <img src={assetUrl(preview)} alt="" className="size-20 rounded-lg border border-mist-200 object-cover" />
             ) : (
-              <div className="flex size-20 items-center justify-center rounded-lg border border-dashed border-mist-200 text-[11px] text-mist-400">无图</div>
+              <div className="flex size-20 items-center justify-center rounded-lg border border-dashed border-mist-200 text-xs text-mist-400">无图</div>
             )}
             <div className="flex flex-col gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] text-ink-600">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink-600">
                 选择图片
                 <input type="file" accept="image/*" className="hidden" onChange={(e) => {
                   const f = e.target.files?.[0]
@@ -841,7 +878,7 @@ function CharacterDialog({ accountId, editing, onClose }: { accountId: string; e
                   setPreview(URL.createObjectURL(f))
                 }} />
               </label>
-              {preview && <button type="button" className="cursor-pointer text-left text-[13px] text-danger" onClick={() => void clearRef()}>移除</button>}
+              {preview && <button type="button" className="cursor-pointer text-left text-sm text-danger" onClick={() => void clearRef()}>移除</button>}
             </div>
           </div>
         </Field>
@@ -866,8 +903,7 @@ function CharactersTab({ account }: { account: Account }) {
         desc="归属本账号，可被所有漫画作品引用。可上传参考图，出图时用于保持外貌一致。"
         action={<Button size="sm" variant="primary" icon={<Plus className="size-3.5" />} onClick={() => setDialog({ editing: null })}>添加角色</Button>} />
       {isError ? <PageState loading={false} error={error} retrying={isFetching} onRetry={() => void refetch()} /> : isLoading ? <PageLoading /> : list.length === 0 ? (
-        <Empty icon={<FileText className="size-5" />} title="还没有角色" desc="先建立固定角色，分镜和绘图提示词才会稳定。"
-          action={<Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setDialog({ editing: null })}>添加第一个角色</Button>} />
+        <Empty icon={<FileText className="size-5" />} title="还没有角色" desc="先建立固定角色，分镜和绘图提示词才会稳定；用右上角「添加角色」开始。" />
       ) : (
         <ul className="divide-y divide-mist-100">
           {list.map((c) => (
@@ -876,7 +912,7 @@ function CharactersTab({ account }: { account: Account }) {
                 <img src={assetUrl(c.ref_url || `/api/v1/assets/${c.ref_asset_id}/file`)} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
               ) : null}
               <div className="min-w-0 flex-1">
-                <div className="text-[14px] font-medium text-mist-800">{c.name}</div>
+                <div className="text-base font-medium text-mist-800">{c.name}</div>
                 <div className="mt-0.5 text-xs text-mist-500 line-clamp-2">{c.appearance || '未填外貌'}{c.personality ? ` · ${c.personality}` : ''}</div>
                 {c.catchphrase && <div className="mt-1 text-xs text-mist-400">口头禅：{c.catchphrase}</div>}
               </div>
@@ -920,7 +956,7 @@ function LayoutTab({ account, profile, onSaved }: { account: Account; profile: P
               <button key={t.id} type="button" onClick={() => setTheme(t.id)}
                 className={cn('cursor-pointer rounded-lg border p-3 text-left transition', theme === t.id ? 'border-ink-400 bg-ink-50/50 ring-3 ring-ink-100' : 'border-mist-200 hover:border-mist-300')}>
                 <div className="mb-1.5 flex -space-x-1">{t.swatch.map((c) => <span key={c} className="size-4 rounded-full border-2 border-white" style={{ background: c }} />)}</div>
-                <div className="text-[13.5px] font-semibold">{t.name}</div>
+                <div className="text-sm font-semibold">{t.name}</div>
               </button>
             ))}
           </div>
@@ -929,7 +965,7 @@ function LayoutTab({ account, profile, onSaved }: { account: Account; profile: P
           <Field label="作者" counter={{ value: runeLen(d.author), max: 16 }}><Input value={d.author} onChange={(e) => setD({ ...d, author: e.target.value })} invalid={runeLen(d.author) > 16} /></Field>
           <Field label="阅读原文链接"><Input value={d.source_url} onChange={(e) => setD({ ...d, source_url: e.target.value })} placeholder="可选" /></Field>
         </div>
-        <div className="flex gap-6 text-[13.5px] text-mist-700">
+        <div className="flex gap-6 text-sm text-mist-700">
           <label className="flex items-center gap-2"><Switch label="开启评论" checked={d.open_comment} onChange={(v) => setD({ ...d, open_comment: v, fans_only_comment: v && d.fans_only_comment })} />开启评论</label>
           <label className={cn('flex items-center gap-2', !d.open_comment && 'opacity-50')}><Switch label="仅粉丝可评论" checked={d.fans_only_comment} disabled={!d.open_comment} onChange={(v) => setD({ ...d, fans_only_comment: v })} />仅粉丝可评论</label>
         </div>
@@ -970,31 +1006,31 @@ export default function ProfilePage() {
     ...(wx ? [{ value: 'layout' as const, label: '排版' }] : []),
   ]
   return (
-    <div className="mx-auto max-w-[1540px] animate-fade-in [&>div:first-child]:mb-[18px] [&>div:first-child]:gap-[18px] [&>div:first-child_h1]:text-[28px] [&>div:first-child_h1]:leading-[1.25] [&>div:first-child_h1]:tracking-[-.035em] [&>div:first-child_p]:mt-[7px] [&>div:first-child_p]:text-[12.5px] [&>div:first-child_p]:leading-[1.6] [&>div:first-child>div:first-child>div:first-child]:mb-[5px] [&>div:first-child>div:first-child>div:first-child]:text-[12.5px]">
+    <div className="mx-auto max-w-[1540px] animate-fade-in [&>div:first-child]:mb-5 [&>div:first-child]:gap-5 [&>div:first-child_h1]:text-3xl [&>div:first-child_h1]:leading-[1.25] [&>div:first-child_h1]:[&>div:first-child_p]:mt-2 [&>div:first-child_p]:text-xs [&>div:first-child_p]:leading-[1.6] [&>div:first-child>div:first-child>div:first-child]:mb-1 [&>div:first-child>div:first-child>div:first-child]:text-xs">
       <PageHeader
         eyebrow={`${acc.name} / ${platformLabelOf(acc.platform)} · ${acc.content_format ? platformFormatLabel(acc.platform, acc.content_format) : '未设置（按平台默认）'}`}
         title="账号档案"
         desc="定位、风格和默认设置。每个账号单独维护。"
         action={
-          <div className="flex flex-wrap items-center justify-end gap-2 pb-[3px]">
+          <div className="flex flex-wrap items-center justify-end gap-2 pb-1">
             {me && (
-              <span className="inline-flex h-[25px] items-center rounded-[7px] bg-white px-[9px] text-[12px] font-semibold text-mist-500 shadow-card">
+              <span className="inline-flex h-[25px] items-center rounded-lg bg-white px-2 text-xs font-semibold text-mist-500 shadow-card">
                 {roleLabel}
               </span>
             )}
-            <Badge tone={accountActive ? 'green' : 'red'} className="h-[21px] px-[7px] text-[12px]">
+            <Badge tone={accountActive ? 'green' : 'red'} className="h-[21px] px-2 text-xs">
               {accountActive ? '账号正常' : '账号已停用'}
             </Badge>
           </div>
         }
       />
-      <HealthRing accountId={acc.id} />
-      <div className="sticky top-0 z-[12] mb-[14px] rounded-[12px] bg-[var(--ops-subtle)] p-[5px_6px] shadow-[0_1px_0_rgba(15,23,42,.03)]">
+      <ProfileHealthCard accountId={acc.id} />
+      <div className="sticky top-0 z-[12] mb-4 rounded-xl bg-[var(--ops-subtle)] p-[4px_8px] shadow-[0_1px_0_rgba(15,23,42,.03)]">
         <Tabs
           value={tab}
           onChange={(v) => setParams({ tab: v }, { replace: true })}
           items={items}
-          className="w-full min-w-0 gap-[2px] overflow-x-auto rounded-none bg-transparent p-0 [&>button]:h-8 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:px-3 [&>button]:text-[12.5px]"
+          className="w-full min-w-0 gap-1 overflow-x-auto rounded-none bg-transparent p-0 [&>button]:h-8 [&>button]:shrink-0 [&>button]:whitespace-nowrap [&>button]:px-3 [&>button]:text-xs"
         />
       </div>
       {tab === 'positioning' && <PositioningTab key={acc.id} account={acc} profile={profile} onSaved={(p) => { setProfile(p); refetch() }} />}

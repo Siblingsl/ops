@@ -119,7 +119,8 @@ test('面板逐项执行：每项单独按钮触发，不存在循环自动执�
 
 test('确认弹窗：确认按钮不默认聚焦，授权信息逐项列出', () => {
   // 描述段落携带 autofocus，确认按钮本身不挂 autoFocus。
-  assert.match(panelSource, /<p autoFocus className="text-\[13px\] leading-relaxed text-mist-600">/)
+  // UI 审计 T3：13px 档统一为 text-sm。
+  assert.match(panelSource, /<p autoFocus className="text-sm leading-relaxed text-mist-600">/)
   assert.doesNotMatch(panelSource, /<Button[^>]*autoFocus/)
   assert.match(panelSource, /确认申请/)
   assert.match(panelSource, /selectedWorks\.map/)

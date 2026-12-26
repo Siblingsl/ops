@@ -67,34 +67,34 @@ function AgentCostStats() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card className="p-5">
           <div className="text-xs text-mist-500">智能体 run</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{fmtNum(data.runs)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{fmtNum(data.runs)}</div>
           <div className="mt-2 text-xs text-mist-500">区间内完成的运行数（含失败/停止）</div>
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">区间 token</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{fmtNum(data.prompt_tokens + data.completion_tokens)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{fmtNum(data.prompt_tokens + data.completion_tokens)}</div>
           <div className="mt-2 text-xs text-mist-500">输入 {fmtNum(data.prompt_tokens)} · 输出 {fmtNum(data.completion_tokens)}</div>
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">费用</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{costText}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{costText}</div>
           <div className="mt-2 text-xs text-mist-400">按 run 结束时的供应商单价计算，不回溯历史价格</div>
         </Card>
         <Card className="p-5" data-testid="agent-cost-unpriced">
           <div className="text-xs text-mist-500">未定价 run</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{fmtNum(data.unpriced_runs)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{fmtNum(data.unpriced_runs)}</div>
           <div className="mt-2 text-xs text-mist-400">{data.unpriced_runs > 0 ? <>这些 run 没有完整价格，费用不估算 · <Link to="/settings/models" className="text-ink-600 underline">去配置单价</Link></> : '全部 run 都有价格'}</div>
         </Card>
       </div>
       <Card data-testid="agent-cost-table">
         <CardHeader className="max-xl:flex-col max-xl:items-stretch max-xl:gap-3" title={<Tabs value={group} onChange={setGroup} items={[{ value: 'day', label: '按天' }, { value: 'model', label: '按模型' }, { value: 'origin', label: '按来源' }, { value: 'run', label: '按 run' }]} />}
-          action={<div className="flex items-center gap-2 text-[13px] text-mist-500">
-            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
-            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-[13px]" />
+          action={<div className="flex items-center gap-2 text-sm text-mist-500">
+            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-sm" />至
+            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-sm" />
           </div>} />
         {data.rows.length === 0 ? <Empty title="这段时间没有智能体运行" /> : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13.5px]">
+            <table className="w-full min-w-[760px] text-sm">
               <thead><tr className="border-b border-mist-100 text-left text-xs text-mist-400">
                 <th className="py-2.5 pl-5 font-medium">{{ day: '日期', model: '模型', origin: '来源', run: 'Run' }[group]}</th>
                 <th className="py-2.5 text-right font-medium">run</th>
@@ -152,7 +152,7 @@ function UsageStats() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card className="p-5">
           <div className="text-xs text-mist-500">今日用量</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{fmtNum(data.today_tokens)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{fmtNum(data.today_tokens)}</div>
           {data.limit.enabled ? (
             <>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-mist-100" data-testid="usage-limit-progress"><div className={cn('h-full rounded-full', pct > 90 ? 'bg-danger' : pct > 70 ? 'bg-gamboge-400' : 'bg-ink-500')} style={{ width: `${pct}%` }} /></div>
@@ -162,29 +162,29 @@ function UsageStats() {
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">区间合计</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{fmtNum(data.total.prompt_tokens + data.total.completion_tokens)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{fmtNum(data.total.prompt_tokens + data.total.completion_tokens)}</div>
           <div className="mt-2 text-xs text-mist-500">输入 {fmtNum(data.total.prompt_tokens)} · 输出 {fmtNum(data.total.completion_tokens)} · 调用 {fmtNum(data.total.calls)} 次，失败 {data.total.failed} 次</div>
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">估算费用</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{money(data.total.cost)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{money(data.total.cost)}</div>
           <div className="mt-2 text-xs text-mist-400">{hasCost ? '按供应商单价估算，以供应商账单为准' : <>未填写单价 · <Link to="/settings/models" className="text-ink-600 underline">去填写</Link></>}</div>
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">AI 结果采纳率</div>
-          <div className="mt-1 font-display text-[28px] font-bold tabular-nums text-mist-900">{rate(data.total)}</div>
+          <div className="mt-1 font-display text-3xl font-bold tabular-nums text-mist-900">{rate(data.total)}</div>
           <div className="mt-2 text-xs text-mist-500">{data.total.with_feedback} 次有反馈，其中采用 {data.total.accepted} 次 · <Link to="/settings/quality" className="text-ink-600 underline">质量看板</Link></div>
         </Card>
       </div>
       <Card data-testid="usage-table">
         <CardHeader className="max-xl:flex-col max-xl:items-stretch max-xl:gap-3" title={<Tabs value={group} onChange={setGroup} items={[{ value: 'day', label: '按天' }, { value: 'task', label: '按任务' }, { value: 'model', label: '按模型' }, { value: 'account', label: '按账号' }]} />}
-          action={<div className="flex items-center gap-2 text-[13px] text-mist-500">
-            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-[13px]" />至
-            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-[13px]" />
+          action={<div className="flex items-center gap-2 text-sm text-mist-500">
+            <Input type="date" value={from} onChange={(e) => changeFrom(e.target.value)} className="h-8 w-36 text-sm" />至
+            <Input type="date" value={to} onChange={(e) => changeTo(e.target.value)} className="h-8 w-36 text-sm" />
           </div>} />
         {data.rows.length === 0 ? <Empty title="这段时间没有 AI 调用" /> : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13.5px]">
+            <table className="w-full min-w-[760px] text-sm">
               <thead><tr className="border-b border-mist-100 text-left text-xs text-mist-400">
                 <th className="py-2.5 pl-5 font-medium">{{ day: '日期', task: '任务', model: '模型', account: '账号' }[group]}</th>
                 <th className="w-1/4 py-2.5 font-medium" />
@@ -212,7 +212,7 @@ function UsageStats() {
             </table>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-mist-100 px-5 py-2.5 text-[11.5px] leading-5 text-mist-400" data-testid="usage-table-footer">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-mist-100 px-5 py-2.5 text-xs leading-5 text-mist-400" data-testid="usage-table-footer">
           <span>共 {data.rows.length} 行</span>
           <span>查询范围 {data.from} 至 {data.to}</span>
           <span>只读报表</span>

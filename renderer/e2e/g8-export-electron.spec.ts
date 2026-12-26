@@ -32,7 +32,7 @@ test('DEV-QA26 G8 真实 Electron 导出并读取 CSV 文件', async ({ page, ba
       localStorage.setItem(`ops.currentAccount.v2:${me.user_id ?? me.username}:${me.workspace.id}`, accountId)
     }, account.id)
     await native.goto(`${baseURL}/a/${account.id}`)
-    await expect(native.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(native.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
 
     const settings = native.getByTestId('desktop-settings-window')
     await native.getByRole('button', { name: /用户菜单/ }).click()
@@ -111,7 +111,7 @@ test('DEV-QA26 G8 真实保存对话框选择路径并保存 CSV', async ({ page
       localStorage.setItem(`ops.currentAccount.v2:${me.user_id ?? me.username}:${me.workspace.id}`, accountId)
     }, account.id)
     await native.goto(`${baseURL}/a/${account.id}`)
-    await expect(native.getByRole('heading', { name: '今天，给灵感一点空间。', exact: true })).toBeVisible()
+    await expect(native.getByRole('heading', { name: '今天，给灵感一点空间', exact: true })).toBeVisible()
 
     const settings = native.getByTestId('desktop-settings-window')
     await native.getByRole('button', { name: /用户菜单/ }).click()

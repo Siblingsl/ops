@@ -89,7 +89,7 @@ const sourceKeys: { key: 'nickname' | 'bio' | 'avatar_ref'; title: string; platf
   { key: 'bio', title: '简介', platformKey: 'bio' },
   { key: 'avatar_ref', title: '头像引用', platformKey: 'avatar_ref' },
 ]
-const cardHeaderClass = 'items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]'
+const cardHeaderClass = 'items-start gap-5 border-0 p-[20px_20px_12px] [&>div>h3]:text-lg [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:[&>div>p]:mt-1 [&>div>p]:max-w-[860px] [&>div>p]:text-xs [&>div>p]:leading-[1.65] [&>div:last-child]:gap-2'
 
 export default function ProfileCheckTab({ accountId }: { accountId: string }) {
   const canWrite = useCanWrite()
@@ -172,14 +172,14 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
     }
   }
 
-  if (basis.isPending || !form) return <div data-testid="profile-check-tab" className="space-y-[14px]"><Card className="overflow-hidden border-0 shadow-card"><div className="px-5 py-5 text-sm text-mist-500">正在读取主页自检依据…</div></Card></div>
-  if (basis.error || !basis.data) return <div data-testid="profile-check-tab" className="space-y-[14px]"><Notice tone="red"><p>{errorMessage(basis.error)}</p></Notice><Button variant="outline" onClick={() => void basis.refetch()}>重试</Button></div>
+  if (basis.isPending || !form) return <div data-testid="profile-check-tab" className="space-y-4"><Card className="overflow-hidden border-0 shadow-card"><div className="px-5 py-5 text-sm text-mist-500">正在读取主页自检依据…</div></Card></div>
+  if (basis.error || !basis.data) return <div data-testid="profile-check-tab" className="space-y-4"><Notice tone="red"><p>{errorMessage(basis.error)}</p></Notice><Button variant="outline" onClick={() => void basis.refetch()}>重试</Button></div>
 
   const snapshot = basis.data.platform_snapshot
   const savedInputSources = savedResult?.input_sources ?? {}
   const resultIsAttempt = attempt != null
 
-  return <div className="space-y-[14px]" data-testid="profile-check-tab">
+  return <div className="space-y-4" data-testid="profile-check-tab">
     <Notice tone="ink"><p>主页自检只读取本人已有资料和镜像作品。平台字段、人工判断与 AI 文字模拟分别标注来源；未知项不计为通过，也不会阻止发布。</p></Notice>
     {!canWrite && <Notice tone="gamboge"><p>观察者可以查看自检记录，不能保存、模拟或修改人工判断。</p></Notice>}
     {basis.data.stale && <Notice tone="gamboge"><p>已保存的自检依据发生变化，历史结果仍保留但可能过期。{basis.data.stale_reasons.join('；')}</p></Notice>}
@@ -237,7 +237,7 @@ export default function ProfileCheckTab({ accountId }: { accountId: string }) {
               } else delete next[work.id]
               return { ...value, selected: next }
             })} />
-            <span className="min-w-0 flex-1"><span className="block truncate text-sm text-mist-800">{work.title || '无标题作品'}</span><span className="mt-0.5 block text-[11px] text-mist-500">{work.published_at ? `发布于 ${new Date(work.published_at).toLocaleDateString()}` : '发布时间未知'} · 正文状态 {work.content_state} · 修订 {work.revision}</span></span>
+            <span className="min-w-0 flex-1"><span className="block truncate text-sm text-mist-800">{work.title || '无标题作品'}</span><span className="mt-0.5 block text-xs text-mist-500">{work.published_at ? `发布于 ${new Date(work.published_at).toLocaleDateString()}` : '发布时间未知'} · 正文状态 {work.content_state} · 修订 {work.revision}</span></span>
           </label>)}
           {works.hasNextPage && <Button size="sm" variant="outline" loading={works.isFetchingNextPage} disabled={!canWrite || busy} onClick={() => void works.fetchNextPage()}>加载更多作品</Button>}
         </div>}

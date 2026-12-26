@@ -1,4 +1,4 @@
-import { RefreshCw, Sparkles } from 'lucide-react'
+import { RefreshCw, Wand2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { AIFeedback } from '@/components/refs'
@@ -190,7 +190,7 @@ export default function NaturalizePanel({ work }: { work: Work; active: Section 
 
                     {!state && (
                       <div className="nat-actions">
-                        <Button size="sm" variant="ghost" icon={<Sparkles className="size-3" />} disabled={!canWrite || work.locked} onClick={() => void generate(f)}>生成改写建议</Button>
+                        <Button size="sm" variant="ghost" icon={<Wand2 className="size-3" />} disabled={!canWrite || work.locked} onClick={() => void generate(f)}>生成改写建议</Button>
                       </div>
                     )}
                     {state?.busy && <Spinner />}

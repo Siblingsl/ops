@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import {
-  ArrowRight, Check, CheckCircle2, Circle, Copy, ImagePlus, Loader2, Sparkles, Upload, Users,
+  ArrowRight, Check, CheckCircle2, Circle, Copy, ImagePlus, Loader2, Upload, Users, Wand2,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -190,7 +190,7 @@ export default function ComicEditor() {
             <li key={s.id}>
               <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}
                 data-done={s.done ? '1' : undefined} data-active={s.id === (steps.find((x) => !x.done)?.id ?? steps[steps.length - 1].id) ? '1' : undefined}
-                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] transition',
+                className={cn('desktop-step-item flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition',
                   s.id === (steps.find((x) => !x.done)?.id ?? steps[steps.length - 1].id) ? 'bg-ink-50 font-medium text-ink-800' : 'text-mist-600 hover:bg-mist-100 hover:text-mist-900')}>
                 {s.done ? <CheckCircle2 className="size-4 text-ink-500" /> : <Circle className="size-4 text-mist-300" />}
                 <span>{s.label}</span>
@@ -199,20 +199,20 @@ export default function ComicEditor() {
           ))}
         </ol>
         {work.panels.length > 0 && <>
-          <div className="desktop-steps-group text-[11px] font-semibold tracking-wider text-mist-400">分镜目录</div>
+          <div className="desktop-steps-group text-xs font-semibold text-mist-400">分镜目录</div>
           <ol className="mt-1 space-y-0.5">
             {work.panels.map((panel) => (
               <li key={panel.id}>
                 <button type="button" onClick={() => document.getElementById(panel.position === 1 ? 'step-images' : `panel-${panel.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-[11px] leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
-                  <span className="shrink-0 font-mono text-[10px] text-mist-400">{String(panel.position).padStart(2, '0')}</span>
+                  className="flex w-full cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-left text-xs leading-relaxed text-mist-600 transition hover:bg-mist-100 hover:text-mist-900">
+                  <span className="shrink-0 font-mono text-xs text-mist-400">{String(panel.position).padStart(2, '0')}</span>
                   <span className="line-clamp-2 min-w-0">{panel.scene || `格 ${panel.position}`}</span>
                 </button>
               </li>
             ))}
           </ol>
         </>}
-        <div className="desktop-reading-meta text-[11.5px] text-mist-500">
+        <div className="desktop-reading-meta text-xs text-mist-500">
           <div className="flex items-baseline justify-between gap-2"><span>格数</span><span>{panelCount} 格</span></div>
           <div className="flex items-baseline justify-between gap-2"><span>引用角色</span><span>{selectedChars.length} 个</span></div>
           <div className="flex items-baseline justify-between gap-2"><span>已生成图片</span><span>{withImages}/{work.panels.length}</span></div>
@@ -223,7 +223,7 @@ export default function ComicEditor() {
           </button>
         )}
         {work.platform === 'wechat_mp' && (
-          <p className="mt-3 text-[11px] leading-relaxed text-mist-400">检查通过后可写入公众号图片消息草稿（newspic）。</p>
+          <p className="mt-3 text-xs leading-relaxed text-mist-400">检查通过后可写入公众号图片消息草稿（newspic）。</p>
         )}
       </aside>
 
@@ -243,28 +243,28 @@ export default function ComicEditor() {
               {PANEL_COUNTS.map((n) => <option key={n} value={n}>{n} 格</option>)}
             </Select>
           </Field>
-          <div className="text-[13px] text-mist-500">
+          <div className="text-sm text-mist-500">
             引用角色：{selectedChars.length ? selectedChars.map(charName).join('、') : '未选'}
           </div>
         </Card>
 
         <Card id="step-viewpoint" className="scroll-mt-24 p-5">
           <div className="mb-3 flex items-center gap-2">
-            <h2 className="font-display text-[17px] font-bold text-mist-900">核心观点</h2>
-            <Badge tone="gamboge">H-02 必须由你来写</Badge>
+            <h2 className="text-lg font-bold text-mist-900">核心观点</h2>
+            <Badge tone="gamboge">必须由你来写</Badge>
           </div>
           <Textarea rows={3} value={viewpoint} disabled={readOnly} onChange={(e) => viewpointField.change(e.target.value)} onBlur={saveViewpoint}
             placeholder="用一两句话写下这组漫画要表达的观点。AI 会围绕它生成分镜，不会替你决定立场。"
-            className="font-display text-[16px] leading-relaxed" />
+            className="text-lg leading-relaxed" />
         </Card>
 
         <Card id="step-chars" className="scroll-mt-24 p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-[17px] font-bold text-mist-900">角色选择</h2>
+              <h2 className="text-lg font-bold text-mist-900">角色选择</h2>
               <Badge>{selectedChars.length} 个</Badge>
             </div>
-            <Link to={`/a/${work.account_id}/profile?tab=characters`} className="text-[13px] text-ink-600 underline">管理角色卡</Link>
+            <Link to={`/a/${work.account_id}/profile?tab=characters`} className="text-sm text-ink-600 underline">管理角色卡</Link>
           </div>
           {characters.length === 0 ? (
             <Notice tone="gamboge">还没有角色设定卡。可以先去账号档案创建，也可以直接生成分镜（不引用角色外貌）。</Notice>
@@ -295,19 +295,19 @@ export default function ComicEditor() {
 
         <Card id="step-storyboard" className="scroll-mt-24 p-5">
           <div className="mb-3 flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-[17px] font-bold text-mist-900">分镜脚本</h2>
+            <h2 className="text-lg font-bold text-mist-900">分镜脚本</h2>
             {confirmed ? <Badge tone="green">已确认</Badge> : <Badge tone="gamboge">H-03 需确认</Badge>}
             <div className="ml-auto flex gap-2">
               {!readOnly && (
                 <Button size="sm" variant="secondary" loading={busy === 'gen'} disabled={!work.viewpoint.trim()}
-                  onClick={generate} icon={<Sparkles className="size-3.5" />}>生成分镜</Button>
+                  onClick={generate} icon={<Wand2 className="size-3.5" />}>生成分镜</Button>
               )}
               {!readOnly && draft.length > 0 && !confirmed && (
                 <Button size="sm" variant="primary" loading={busy === 'confirm'} onClick={confirmStoryboard}>确认分镜</Button>
               )}
             </div>
           </div>
-          {!work.viewpoint.trim() && <HumanGate code="H-02">写下核心观点后，才能生成分镜。</HumanGate>}
+          {!work.viewpoint.trim() && <HumanGate code="人工确认">写下核心观点后，才能生成分镜。</HumanGate>}
           {refs && <div className="mb-3"><RefsNote refs={refs} /></div>}
           {draft.length === 0 ? (
             <p className="rounded-lg border border-dashed border-mist-200 px-4 py-8 text-center text-sm text-mist-400">生成分镜后，这里会列出每一格的场景、角色、动作和镜头。</p>
@@ -315,7 +315,7 @@ export default function ComicEditor() {
             <div className="space-y-3">
               {draft.map((p, i) => (
                 <div key={p.id ?? i} className="rounded-xl border border-mist-200 p-4">
-                  <div className="mb-2 text-[13px] font-semibold text-mist-700">格 {p.position}</div>
+                  <div className="mb-2 text-sm font-semibold text-mist-700">格 {p.position}</div>
                   <div className="grid gap-3 md:grid-cols-2">
                     <Field label="场景"><Textarea rows={2} disabled={readOnly || confirmed} value={p.scene} onChange={(e) => updateDraft(i, { scene: e.target.value })} /></Field>
                     <Field label="动作"><Textarea rows={2} disabled={readOnly || confirmed} value={p.action} onChange={(e) => updateDraft(i, { action: e.target.value })} /></Field>
@@ -338,7 +338,7 @@ export default function ComicEditor() {
 
         <section id="step-panels" className="scroll-mt-24 space-y-4">
           <div className="flex items-center gap-2 pt-2">
-            <h2 className="font-display text-[17px] font-bold text-mist-900">逐格文案与回传</h2>
+            <h2 className="text-lg font-bold text-mist-900">逐格文案与回传</h2>
             <span className="text-xs text-mist-400">对白建议不超过 {DIALOGUE_MAX} 字 · 可 AI 出图或回传外部图</span>
           </div>
           {!confirmed ? (
@@ -354,7 +354,7 @@ export default function ComicEditor() {
                     <div className="ml-auto flex gap-2">
                       {!readOnly && (
                         <Button size="sm" variant="secondary" loading={panelBusy === panel.id}
-                          onClick={() => genPanelText(panel)} icon={<Sparkles className="size-3.5" />}>生成文案</Button>
+                          onClick={() => genPanelText(panel)} icon={<Wand2 className="size-3.5" />}>生成文案</Button>
                       )}
                     </div>
                   </div>
@@ -393,7 +393,7 @@ export default function ComicEditor() {
                                     setPanelBusy(null)
                                   }
                                 }}
-                                icon={<Sparkles className="size-3.5" />}>AI 出图</Button>
+                                icon={<ImagePlus className="size-3.5" />}>AI 出图</Button>
                             )}
                           </div>
                         </div>
@@ -412,7 +412,7 @@ export default function ComicEditor() {
                       )}
                     </div>
                     <div>
-                      <div className="mb-1.5 text-[12.5px] font-medium text-mist-600">回传 / AI 图片{!readOnly && (panel.bubbles?.length ?? 0) > 0 ? ' · 拖动气泡可调整' : ''}</div>
+                      <div className="mb-1.5 text-xs font-medium text-mist-600">回传 / AI 图片{!readOnly && (panel.bubbles?.length ?? 0) > 0 ? ' · 拖动气泡可调整' : ''}</div>
                       {asset ? (
                         <div className="overflow-hidden rounded-lg border border-mist-200">
                           <div className="relative">
@@ -424,7 +424,7 @@ export default function ComicEditor() {
                               onSaved={async () => { await refresh() }}
                             />
                           </div>
-                          {asset.ai_generated && <div className="bg-mist-900/80 px-2 py-1 text-center text-[10px] text-white">AI 生成</div>}
+                          {asset.ai_generated && <div className="bg-mist-900/80 px-2 py-1 text-center text-xs text-white">AI 生成</div>}
                           {!readOnly && (
                             <label className="flex cursor-pointer items-center justify-center gap-1.5 border-t border-mist-100 py-2 text-xs text-mist-600 hover:bg-mist-50">
                               <Upload className="size-3.5" />更换
@@ -521,7 +521,7 @@ function PanelBubbles({
         <div
           key={bi}
           className={cn(
-            'absolute overflow-hidden rounded-2xl border border-mist-900/20 bg-white/90 px-1.5 py-1 text-[10px] leading-snug text-mist-800 shadow-sm',
+            'absolute overflow-hidden rounded-2xl border border-mist-900/20 bg-white/90 px-1.5 py-1 text-xs leading-snug text-mist-800 shadow-sm',
             readOnly ? 'pointer-events-none' : 'cursor-grab touch-none active:cursor-grabbing',
           )}
           style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}

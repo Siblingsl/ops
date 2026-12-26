@@ -112,17 +112,17 @@ export function CardsBuildPanel({ preview, work, canWrite }: { preview: CardsBui
   return <div className="space-y-3 rounded-lg border border-ink-200 bg-white p-3" data-testid="cards-build-panel">
     <div className="flex flex-wrap items-center gap-3">
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold text-ink-800">交付构建（xhs_cards）</p>
-        <p className="mt-1 text-[10px] text-mist-500">逐张渲染已确认的卡片并打包为 01-cover.png… 序列；服务端逐张复核尺寸与顺序。不会自动发布，也不会写入资产库。</p>
+        <p className="text-xs font-semibold text-ink-800">交付构建（xhs_cards）</p>
+        <p className="mt-1 text-xs text-mist-500">逐张渲染已确认的卡片并打包为 01-cover.png… 序列；服务端逐张复核尺寸与顺序。不会自动发布，也不会写入资产库。</p>
       </div>
       <Button size="sm" variant="primary" icon={busy ? <LoaderCircle className="size-3.5 animate-spin" /> : <PackageCheck className="size-3.5" />}
         loading={busy} disabled={blocked} onClick={() => void run()}>生成交付构建</Button>
     </div>
     {!current && <Notice tone="gamboge">作品已变化，当前计划预览已过期。请重新读取来源并逐卡确认后再生成构建。</Notice>}
-    {stage && <p role="status" className="text-[11px] text-mist-500">{stage}</p>}
+    {stage && <p role="status" className="text-xs text-mist-500">{stage}</p>}
     {error && <Notice tone="red">{error}</Notice>}
     {notice && <Notice tone="gamboge">{notice}</Notice>}
-    {detail && <div className="space-y-2 rounded-md border border-mist-200 bg-mist-50/50 p-2 text-[11px]" data-testid="cards-build-detail">
+    {detail && <div className="space-y-2 rounded-md border border-mist-200 bg-mist-50/50 p-2 text-xs" data-testid="cards-build-detail">
       <div className="flex flex-wrap items-center gap-2">
         <strong className="text-mist-800">构建状态：{detail.status === 'built' ? '已完成' : detail.status === 'running' ? '运行中' : '未完成'}</strong>
         <span className="text-mist-500">第 {detail.basis_revision} 版 · {detail.targets.join('、')}</span>
@@ -143,7 +143,7 @@ export function CardsBuildPanel({ preview, work, canWrite }: { preview: CardsBui
             window.setTimeout(() => URL.revokeObjectURL(url), 10_000)
           }).catch((reason) => setError(errorMessage(reason)))}>下载</Button>
       </div>)}
-      <p className="break-all text-[10px] text-mist-400">source {detail.source_hash.slice(0, 12)} · params {detail.params_hash.slice(0, 12)}</p>
+      <p className="break-all text-xs text-mist-400">source {detail.source_hash.slice(0, 12)} · params {detail.params_hash.slice(0, 12)}</p>
     </div>}
   </div>
 }

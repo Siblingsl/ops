@@ -29,8 +29,8 @@ function Row({ title, desc, children }: { title: string; desc?: React.ReactNode;
   return (
     <div className="flex items-start justify-between gap-6 px-5 py-3.5">
       <div className="min-w-0">
-        <div className="text-[13.5px] font-medium text-mist-800">{title}</div>
-        {desc && <p className="mt-0.5 text-[12.5px] leading-relaxed text-mist-500">{desc}</p>}
+        <div className="text-sm font-medium text-mist-800">{title}</div>
+        {desc && <p className="mt-0.5 text-xs leading-relaxed text-mist-500">{desc}</p>}
       </div>
       <div className="shrink-0">{children}</div>
     </div>
@@ -42,7 +42,7 @@ function Choice<T extends string | number>({ value, options, onChange }: { value
     <div className="inline-flex rounded-lg bg-mist-100 p-1">
       {options.map((o) => (
         <button key={String(o.value)} type="button" onClick={() => onChange(o.value)}
-          className={cn('h-7 cursor-pointer rounded-md px-3 text-[12.5px] font-medium transition', value === o.value ? 'bg-white text-mist-900 shadow-sm' : 'text-mist-500 hover:text-mist-800')}>
+          className={cn('h-7 cursor-pointer rounded-md px-3 text-xs font-medium transition', value === o.value ? 'bg-white text-mist-900 shadow-sm' : 'text-mist-500 hover:text-mist-800')}>
           {o.label}
         </button>
       ))}
@@ -292,10 +292,10 @@ export default function Preferences() {
             return <button key={option.value} type="button" aria-pressed={active} onClick={() => set({ cost_tier: option.value })}
               className={cn('cursor-pointer rounded-xl border p-3 text-left transition', active ? 'border-ink-500 bg-ink-50/70 shadow-sm' : 'border-mist-200 bg-white hover:border-mist-300 hover:bg-mist-50/50')}>
               <span className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-semibold text-mist-900">{option.label}</span>
+                <span className="text-sm font-semibold text-mist-900">{option.label}</span>
                 {active && <Badge tone="ink">当前</Badge>}
               </span>
-              <span className="mt-1 block text-[12px] leading-relaxed text-mist-500">{option.desc}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-mist-500">{option.desc}</span>
             </button>
           })}
         </div>

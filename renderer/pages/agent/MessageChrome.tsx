@@ -197,12 +197,12 @@ export function MessageView({ message, lastAssistant, canSeeImages, onEdit, onRe
         </div>}
         {user && !canSeeImages && message.attachments?.some((attachment) => attachment.kind === 'image') && <Notice tone="gamboge" className="mb-2">当前模型不能看图，图片只能用于保存或数据截图识别。</Notice>}
         {user && !!message.context_refs?.length && <div className="mb-2 flex flex-wrap gap-1.5">
-          {message.context_refs.map((ref) => <span key={`${ref.type}:${ref.id}`} className={`rounded-md px-2 py-1 text-[12px] ${user ? 'bg-white/15 text-white/90' : 'bg-ink-50 text-ink-700'}`}>{ref.name || (ref.type === 'work' ? '作品' : ref.type === 'material' ? '素材' : ref.type === 'topic' ? '选题' : ref.type === 'image' ? '图片' : ref.type === 'report' ? '报告' : ref.type)} · {ref.scope === 'conversation' ? '固定引用' : '本轮引用'}</span>)}
+          {message.context_refs.map((ref) => <span key={`${ref.type}:${ref.id}`} className={`rounded-md px-2 py-1 text-xs ${user ? 'bg-white/15 text-white/90' : 'bg-ink-50 text-ink-700'}`}>{ref.name || (ref.type === 'work' ? '作品' : ref.type === 'material' ? '素材' : ref.type === 'topic' ? '选题' : ref.type === 'image' ? '图片' : ref.type === 'report' ? '报告' : ref.type)} · {ref.scope === 'conversation' ? '固定引用' : '本轮引用'}</span>)}
         </div>}
         {user && !!message.skill_requests?.length && <div className="mb-2 flex flex-wrap gap-1.5">
-          {message.skill_requests.map((request) => <span key={`${request.skill_id}:${request.work_id ?? ''}`} className="rounded-md bg-white/15 px-2 py-1 text-[12px] text-white/90">技能已请求 · {request.name || request.skill_id.slice(0, 8)}</span>)}
+          {message.skill_requests.map((request) => <span key={`${request.skill_id}:${request.work_id ?? ''}`} className="rounded-md bg-white/15 px-2 py-1 text-xs text-white/90">技能已请求 · {request.name || request.skill_id.slice(0, 8)}</span>)}
         </div>}
-        {user ? <p className={`whitespace-pre-wrap break-words text-[14px] leading-relaxed ${desktopPresentation ? 'desktop-agent-user-content' : ''}`}>{message.content}</p>
+        {user ? <p className={`whitespace-pre-wrap break-words text-base leading-relaxed ${desktopPresentation ? 'desktop-agent-user-content' : ''}`}>{message.content}</p>
           : <div ref={contentRef} onMouseUp={handleSelection} className="relative">
               <AgentMarkdown text={message.content} />
               {selectionBar && <div className="desktop-agent-selection-bar" role="toolbar" aria-label="划选操作"
@@ -215,11 +215,11 @@ export function MessageView({ message, lastAssistant, canSeeImages, onEdit, onRe
           {skillRequests.map((request) => {
             const usage = message.skill_usage?.find((skill) => skill.id === request.skill_id)
             const status = usage?.loaded ? '已加载到本次模型上下文；实际使用未验证' : '已请求，未加载'
-            return <span key={request.skill_id} className="rounded-md bg-mist-100 px-2 py-1 text-[12px] text-mist-600">{status} · {usage?.name || request.name || request.skill_id.slice(0, 8)}</span>
+            return <span key={request.skill_id} className="rounded-md bg-mist-100 px-2 py-1 text-xs text-mist-600">{status} · {usage?.name || request.name || request.skill_id.slice(0, 8)}</span>
           })}
         </div>}
         {showToolActivity && message.tool_calls?.length > 0 && <div className={`mt-2 border-t pt-2 ${user ? 'border-white/20' : 'border-mist-100'}`}>
-          <button type="button" aria-expanded={toolsOpen} aria-controls={toolsId} onClick={() => setToolsOpen((value) => !value)} className={`inline-flex cursor-pointer items-center gap-1 text-[12px] ${desktopPresentation ? 'desktop-agent-tool-summary' : ''} ${user ? 'text-white/75' : 'text-mist-500 hover:text-mist-700'}`}>
+          <button type="button" aria-expanded={toolsOpen} aria-controls={toolsId} onClick={() => setToolsOpen((value) => !value)} className={`inline-flex cursor-pointer items-center gap-1 text-xs ${desktopPresentation ? 'desktop-agent-tool-summary' : ''} ${user ? 'text-white/75' : 'text-mist-500 hover:text-mist-700'}`}>
             {message.tool_calls.some((call) => call.status === 'running') ? <LoaderCircle className="size-3.5 animate-spin" /> : <ChevronDown className={`size-3.5 transition-transform ${toolsOpen ? '' : '-rotate-90'}`} />}
             工具活动 {message.tool_calls.length} 项
           </button>
@@ -239,7 +239,7 @@ export function MessageView({ message, lastAssistant, canSeeImages, onEdit, onRe
             </div>
           </div>
         </div>}
-        <div className={`mt-1.5 flex items-center gap-1 text-[12px] ${desktopPresentation ? 'desktop-agent-message-footer' : ''} ${user ? 'text-white/60' : 'text-mist-400'}`}>
+        <div className={`mt-1.5 flex items-center gap-1 text-xs ${desktopPresentation ? 'desktop-agent-message-footer' : ''} ${user ? 'text-white/60' : 'text-mist-400'}`}>
           <time>{time}</time>
           {user && desktopPresentation ? <div className="ml-auto flex items-center gap-1 text-mist-500 opacity-70 group-hover:opacity-100">
             {onEdit && <button type="button" title="编辑" aria-label={`编辑第 ${message.seq} 条消息`} onClick={onEdit} className="cursor-pointer rounded p-1 hover:bg-mist-100"><Pencil className="size-3.5" /></button>}
@@ -308,25 +308,25 @@ export function RunOutcomeNotice({ run }: { run: AgentConversationDetail['last_r
   })[value] ?? value
   const section = (title: string, items: string[] | undefined, empty: string) => (
     <section>
-      <h4 className="text-[12px] font-medium text-ink-700">{title}</h4>
+      <h4 className="text-xs font-medium text-ink-700">{title}</h4>
       {(items?.length ?? 0) === 0
-        ? <p className="mt-1 text-[12px] text-mist-500">{empty}</p>
-        : <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12px] text-ink-700">{items!.map((item, index) => <li key={`${title}-${index}`}>{item}</li>)}</ul>}
+        ? <p className="mt-1 text-xs text-mist-500">{empty}</p>
+        : <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs text-ink-700">{items!.map((item, index) => <li key={`${title}-${index}`}>{item}</li>)}</ul>}
     </section>
   )
   return <div data-testid="agent-run-outcome" className="mx-auto mb-3 max-w-3xl space-y-2">
-    {run.demo && <div data-testid="agent-run-demo-banner" role="status" className="rounded-lg border border-gamboge-200 bg-gamboge-50 px-3 py-2 text-[12.5px] text-gamboge-900">
+    {run.demo && <div data-testid="agent-run-demo-banner" role="status" className="rounded-lg border border-gamboge-200 bg-gamboge-50 px-3 py-2 text-xs text-gamboge-900">
       模拟模型演示，结果不代表真实执行
     </div>}
     {(partial || blocked.length > 0) && <div className="flex flex-wrap items-center gap-2">
-      {partial && <span data-testid="agent-run-partial-chip" className="inline-flex items-center rounded-full border border-gamboge-300 bg-gamboge-50 px-2.5 py-1 text-[12px] font-medium text-gamboge-900">
+      {partial && <span data-testid="agent-run-partial-chip" className="inline-flex items-center rounded-full border border-gamboge-300 bg-gamboge-50 px-2.5 py-1 text-xs font-medium text-gamboge-900">
         部分完成{run.reason === 'round_limit' ? '（轮次用尽）' : ''}
       </span>}
-      {wrap && <button type="button" data-testid="agent-run-wrapup-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-[12px] text-ink-600 hover:bg-ink-50">
+      {wrap && <button type="button" data-testid="agent-run-wrapup-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-xs text-ink-600 hover:bg-ink-50">
         查看收尾摘要<ChevronDown className={`size-3.5 transition-transform ${open ? '' : '-rotate-90'}`} />
       </button>}
     </div>}
-    {blocked.length > 0 && <div data-testid="agent-run-blocked" className="rounded-lg border border-gamboge-200 bg-gamboge-50/70 px-3 py-2 text-[12px] text-gamboge-900">
+    {blocked.length > 0 && <div data-testid="agent-run-blocked" className="rounded-lg border border-gamboge-200 bg-gamboge-50/70 px-3 py-2 text-xs text-gamboge-900">
       <p>未执行声明：以下动作在本次运行中没有成功证据</p>
       <ul className="mt-1 list-disc space-y-0.5 pl-4">{blocked.map((item) => <li key={item}>{claimLabel(item)}</li>)}</ul>
     </div>}
@@ -334,7 +334,7 @@ export function RunOutcomeNotice({ run }: { run: AgentConversationDetail['last_r
       {section('已完成', wrap.done, '（无已记录的完成项）')}
       {section('未完成', wrap.pending, '（无未完成步骤）')}
       {section('待你确认', wrap.need_user, '（无待确认事项）')}
-      {wrap.next_actions && <p className="text-[12px] text-mist-600">建议：{wrap.next_actions}</p>}
+      {wrap.next_actions && <p className="text-xs text-mist-600">建议：{wrap.next_actions}</p>}
     </div>}
   </div>
 }
@@ -350,5 +350,5 @@ export function RunStatus({ activeRun, streamStage, toolName, connection, pendin
     : toolName && activeRun?.stage === 'tool' ? `正在处理工具：${toolName}`
       : streamStage === 'waiting_confirmation' ? `等待你确认 ${pendingActions} 项`
         : activeRun || streamStage ? '思考中' : pendingActions ? `等待你确认 ${pendingActions} 项` : completedNotice
-  return text ? <div role="status" className="mx-auto mb-3 flex max-w-3xl items-center gap-2 rounded-lg bg-ink-50 px-3 py-2 text-[13px] text-ink-700">{activeRun || streamStage ? <LoaderCircle className="size-3.5 animate-spin" /> : <span className="size-1.5 rounded-full bg-ink-500" />}{text}</div> : null
+  return text ? <div role="status" className="mx-auto mb-3 flex max-w-3xl items-center gap-2 rounded-lg bg-ink-50 px-3 py-2 text-sm text-ink-700">{activeRun || streamStage ? <LoaderCircle className="size-3.5 animate-spin" /> : <span className="size-1.5 rounded-full bg-ink-500" />}{text}</div> : null
 }

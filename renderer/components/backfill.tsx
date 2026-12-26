@@ -34,11 +34,11 @@ export function PostPushTodos({ work, setWork, className }: { work: Work; setWor
   const left = todos.filter((t) => !t.done).length
   return (
     <div className={className}>
-      <div className="mb-2 text-[13px] font-semibold text-mist-700">在平台还需要你完成{left > 0 ? <span className="ml-1 font-normal text-mist-400">还剩 {left} 项</span> : <span className="ml-1 font-normal text-ink-600">都完成了</span>}</div>
+      <div className="mb-2 text-sm font-semibold text-mist-700">在平台还需要你完成{left > 0 ? <span className="ml-1 font-normal text-mist-400">还剩 {left} 项</span> : <span className="ml-1 font-normal text-ink-600">都完成了</span>}</div>
       <ul className="space-y-2">
         {todos.map((t) => (
           <li key={t.key}>
-            <label className="flex cursor-pointer items-start gap-2.5 text-[14px] text-mist-700">
+            <label className="flex cursor-pointer items-start gap-2.5 text-base text-mist-700">
               <input type="checkbox" className="mt-1 accent-ink-600" checked={t.done} onChange={() => toggle(t)} />
               <span className={cn(t.done && 'text-mist-400 line-through')}>{t.label}</span>
             </label>
@@ -169,7 +169,7 @@ export function BackfillForm({ work, setWork }: { work: Work; setWork: (w: Work)
           <BadgeCheck className="mt-0.5 size-5 text-emerald-600" />
           <div className="min-w-0 flex-1">
             <div className="font-semibold text-mist-900">更正发布记录</div>
-            <div className="mt-1 text-[13px] text-mist-500">当前记录：{fmtTime(work.published_at)}{work.published_url ? ` · ${work.published_url}` : ' · 未填写链接'}</div>
+            <div className="mt-1 text-sm text-mist-500">当前记录：{fmtTime(work.published_at)}{work.published_url ? ` · ${work.published_url}` : ' · 未填写链接'}</div>
           </div>
           <Link to={`/a/${work.account_id}/review?work=${work.id}`}><Button size="sm">录入数据</Button></Link>
         </div>
@@ -181,7 +181,7 @@ export function BackfillForm({ work, setWork }: { work: Work; setWork: (w: Work)
             <Input type="datetime-local" value={at} onChange={(e) => { setAt(e.target.value); invalidatePreview() }} />
           </Field>
         </div>
-        {hint && <p className="mt-2 text-[13px] text-mist-500">{hint}</p>}
+        {hint && <p className="mt-2 text-sm text-mist-500">{hint}</p>}
         <Field label="更正原因" className="mt-3" hint="记录会进入现有操作审计，最多 500 字。">
           <Textarea value={reason} onChange={(e) => { setReason(e.target.value); invalidatePreview() }} rows={2} maxLength={500} placeholder="例如：核对平台原文后发现发布时间填写错误" />
         </Field>
@@ -191,7 +191,7 @@ export function BackfillForm({ work, setWork }: { work: Work; setWork: (w: Work)
           <Button variant="human" loading={busy} onClick={submitCorrection} disabled={!preview?.changed || previewKey !== currentKey}>确认更正</Button>
         </div>
         {preview && previewKey === currentKey && (
-          <div className="mt-4 rounded-xl border border-mist-200 bg-mist-50 p-4 text-[13px]">
+          <div className="mt-4 rounded-xl border border-mist-200 bg-mist-50 p-4 text-sm">
             <div className="font-semibold text-mist-800">更正预览</div>
             <div className="mt-2 text-mist-600">链接：{preview.before.url || '未填写'} → {preview.after.url || '未填写'}</div>
             <div className="text-mist-600">发布时间：{fmtTime(preview.before.published_at)} → {fmtTime(preview.after.published_at)}</div>
@@ -235,8 +235,8 @@ export function BackfillForm({ work, setWork }: { work: Work; setWork: (w: Work)
   }
   return (
     <Card className="@container p-5">
-      <h3 className="mb-1 font-display text-[16px] font-bold text-mist-900">回填已发布</h3>
-      <p className="mb-4 text-[13px] text-mist-500">在平台上正式发表后回到这里回填。系统不会自动判断是否已发布。</p>
+      <h3 className="mb-1 font-display text-lg font-bold text-mist-900">回填已发布</h3>
+      <p className="mb-4 text-sm text-mist-500">在平台上正式发表后回到这里回填。系统不会自动判断是否已发布。</p>
       {justPublished && (
         <Notice tone="ink" className="mb-4">
           已回填发布记录。接下来到复盘页录入这篇的数据，24/48 小时后再补一次指标，报告才有依据。
@@ -318,13 +318,13 @@ export function PlatformBinding({ work, setWork, canManage }: { work: Work; setW
   const bound = Boolean(work.external_id)
   return (
     <Card className="p-5">
-      <h3 className="mb-1 font-display text-[16px] font-bold text-mist-900">平台作品绑定</h3>
-      <p className="mb-4 text-[13px] text-mist-500">
+      <h3 className="mb-1 font-display text-lg font-bold text-mist-900">平台作品绑定</h3>
+      <p className="mb-4 text-sm text-mist-500">
         填写平台上的作品编号后，系统只按这个编号回填数据；不会按标题或封面相似度自动匹配。
       </p>
       {bound ? (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-[13.5px] text-mist-700">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-mist-700">
             <Badge tone="ink">{work.external_id}</Badge>
             {work.platform_binding_source && (
               <span className="text-mist-400">
@@ -353,7 +353,7 @@ export function PlatformBinding({ work, setWork, canManage }: { work: Work; setW
         </div>
       )}
       {conflict && (
-        <div className="mt-3 rounded border border-orange-200 bg-orange-50 px-3 py-2 text-[13px] text-orange-800">
+        <div className="mt-3 rounded border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-800">
           该编号已绑定到「{conflict.title ?? '另一篇作品'}」。
           {conflict.work_id && (
             <Link className="ml-1 underline" to={`/works/${conflict.work_id}`}>打开那一篇</Link>

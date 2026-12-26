@@ -18,15 +18,15 @@ export function HealthRing({ accountId }: { accountId: string }) {
           <circle cx="32" cy="32" r={r} fill="none" strokeWidth="6" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - data.score / 100)}
             className={cn('transition-all duration-500', data.score >= 80 ? 'stroke-success' : 'stroke-ink-500')} />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center font-display text-[17px] font-bold tabular-nums text-mist-900">{data.score}</span>
+        <span className="absolute inset-0 flex items-center justify-center font-display text-lg font-bold tabular-nums text-mist-900">{data.score}</span>
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[13.5px] font-semibold text-mist-800">账号健康度</div>
-        <p className="text-[12px] text-mist-500">{lacking.length === 0 ? 'AI 已经掌握了这个账号的全部基础信息。' : 'AI 对这个账号的了解程度，补齐下面几项会让生成更贴合。'}</p>
+        <div className="text-sm font-semibold text-mist-800">账号健康度</div>
+        <p className="text-xs text-mist-500">{lacking.length === 0 ? 'AI 已经掌握了这个账号的全部基础信息。' : 'AI 对这个账号的了解程度，补齐下面几项会让生成更贴合。'}</p>
         {lacking.length > 0 && (
           <ul className="mt-2 flex flex-wrap gap-2">
             {lacking.map((it) => (
-              <li key={it.key} className="flex items-center gap-2 rounded-lg border border-mist-200 px-2.5 py-1 text-[12px]" title={it.hint}>
+              <li key={it.key} className="flex items-center gap-2 rounded-lg border border-mist-200 px-2.5 py-1 text-xs" title={it.hint}>
                 <span className="text-mist-700">{it.label}</span>
                 <span className="tabular-nums text-mist-400">{it.score}/{it.max}</span>
                 <Link to={it.link} className="font-medium text-ink-700 hover:underline">去补充</Link>

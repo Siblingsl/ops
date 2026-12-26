@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { AlertCircle, ArrowRight, Bot, CheckCircle2, ChevronDown, Cpu, Info, Lightbulb, LockKeyhole, ShieldCheck, Sparkles, UserPlus, Users, X } from 'lucide-react'
+import { AlertCircle, ArrowRight, Bot, CheckCircle2, ChevronDown, Cpu, Info, Lightbulb, LockKeyhole, ShieldCheck, UserPlus, Users, X } from 'lucide-react'
 import { Badge, Button, Card, cn, Notice, platformLabel } from '@/components/ui'
 import { confirm } from '@/components/dialog'
 import { del, errorMessage, post } from '@/lib/api'
@@ -84,7 +84,7 @@ html[data-theme='dark'] .p02c-page {
   font-size: 12px;
   color: var(--ops-muted);
 }
-.p02c-crumb-brand { font-size: 12.5px; font-weight: 600; color: var(--ops-text); white-space: nowrap; }
+.p02c-crumb-brand { font-size: 12px; font-weight: 600; color: var(--ops-text); white-space: nowrap; }
 .p02c-crumb-sep { color: var(--ops-soft-text); }
 .p02c-crumb-route { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .p02c-context-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -96,8 +96,8 @@ html[data-theme='dark'] .p02c-page {
   min-height: 19px;
   padding: 0 7px;
   border: 1px solid transparent;
-  border-radius: 5px;
-  font-size: 10.5px;
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -136,7 +136,7 @@ html[data-theme='dark'] .p02c-page {
   max-width: 1080px;
   margin: 0 auto;
   color: var(--ops-soft-text);
-  font-size: 11px;
+  font-size: 12px;
 }
 .p02c-stage-foot svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -148,7 +148,7 @@ html[data-theme='dark'] .p02c-page {
   overflow: hidden;
   padding: 22px 24px 20px;
   border: 1px solid var(--p02c-hero-border);
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--p02c-hero);
   box-shadow: 0 1px 0 color-mix(in srgb, #fff 45%, transparent), 0 2px 6px -1px rgb(15 23 42 / 0.035), 0 14px 34px -22px rgb(24 34 56 / 0.24);
 }
@@ -170,7 +170,7 @@ html[data-theme='dark'] .p02c-page {
   height: 44px;
   flex-shrink: 0;
   border: 1px solid var(--p02c-warm-line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: linear-gradient(155deg, var(--p02c-warm-soft) 0%, color-mix(in srgb, var(--ops-accent-soft) 44%, var(--p02c-warm-soft)) 100%);
   color: var(--p02c-warm-ink);
   box-shadow: 0 6px 16px rgba(197, 121, 30, 0.08);
@@ -182,9 +182,9 @@ html[data-theme='dark'] .p02c-page {
   align-items: center;
   gap: 6px;
   min-height: 16px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--p02c-warm-ink);
 }
 .p02c-kicker-dot { width: 5px; height: 5px; flex-shrink: 0; border-radius: 999px; background: var(--ops-gamboge); }
@@ -193,9 +193,9 @@ html[data-theme='dark'] .p02c-page {
 .p02c-title {
   margin: 7px 0 0;
   color: var(--ops-text);
-  font-size: 23px;
-  font-weight: 650;
-  letter-spacing: -0.018em;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.36;
   text-wrap: balance;
 }
@@ -243,7 +243,7 @@ html[data-theme='dark'] .p02c-page {
 }
 .p02c-banner.is-danger .p02c-banner-title { color: var(--ops-danger); }
 .p02c-banner-copy { min-width: 0; }
-.p02c-banner-title { display: block; color: var(--ops-text); font-size: 12.5px; font-weight: 650; }
+.p02c-banner-title { display: block; color: var(--ops-text); font-size: 12px; font-weight: 600; }
 .p02c-banner-desc { display: block; margin-top: 2px; color: var(--ops-muted); }
 
 .p02c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 16px; }
@@ -254,9 +254,9 @@ html[data-theme='dark'] .p02c-page {
   justify-content: center;
   gap: 7px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -295,7 +295,7 @@ html[data-theme='dark'] .p02c-page {
 }
 @keyframes p02cSpin { to { transform: rotate(360deg); } }
 
-.p02c-bind-hint { display: flex; align-items: flex-start; gap: 6px; margin: 9px 0 0; color: var(--ops-soft-text); font-size: 11.5px; line-height: 1.55; }
+.p02c-bind-hint { display: flex; align-items: flex-start; gap: 6px; margin: 9px 0 0; color: var(--ops-soft-text); font-size: 12px; line-height: 1.55; }
 .p02c-bind-hint svg { width: 12px; height: 12px; margin-top: 2px; flex-shrink: 0; }
 
 .p02c-promises {
@@ -307,7 +307,7 @@ html[data-theme='dark'] .p02c-page {
   border-top: 1px solid var(--ops-border);
   list-style: none;
 }
-.p02c-promises li { display: flex; align-items: flex-start; gap: 6px; min-width: 0; color: var(--ops-muted); font-size: 11.5px; line-height: 1.5; }
+.p02c-promises li { display: flex; align-items: flex-start; gap: 6px; min-width: 0; color: var(--ops-muted); font-size: 12px; line-height: 1.5; }
 .p02c-check {
   display: inline-flex;
   align-items: center;
@@ -331,13 +331,13 @@ html[data-theme='dark'] .p02c-page {
   height: 30px;
   flex-shrink: 0;
   border: 1px solid var(--ops-border);
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--ops-surface);
   color: var(--ops-muted);
 }
 .p02c-member-ico svg { width: 16px; height: 16px; }
-.p02c-member-copy { min-width: 0; color: var(--ops-muted); font-size: 12.5px; line-height: 1.65; }
-.p02c-member-copy b { color: var(--ops-text); font-weight: 650; }
+.p02c-member-copy { min-width: 0; color: var(--ops-muted); font-size: 12px; line-height: 1.65; }
+.p02c-member-copy b { color: var(--ops-text); font-weight: 600; }
 .p02c-member-copy .p02c-badge { margin-left: 6px; vertical-align: 1px; }
 
 .p02c-demo {
@@ -347,16 +347,16 @@ html[data-theme='dark'] .p02c-page {
   overflow: hidden;
   padding: 18px 18px 16px;
   border: 1px solid var(--ops-border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--ops-surface);
   box-shadow: 0 1px 0 color-mix(in srgb, #fff 45%, transparent), 0 2px 6px -1px rgb(15 23 42 / 0.035), 0 14px 34px -22px rgb(24 34 56 / 0.2);
 }
 .p02c-demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.p02c-demo-head h2 { margin: 0; color: var(--ops-text); font-size: 13.5px; font-weight: 700; letter-spacing: -0.005em; }
-.p02c-demo-head p { margin: 3px 0 0; color: var(--ops-soft-text); font-size: 11px; }
+.p02c-demo-head h2 { margin: 0; color: var(--ops-text); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+.p02c-demo-head p { margin: 3px 0 0; color: var(--ops-soft-text); font-size: 12px; }
 .p02c-demo-head .p02c-badge { flex-shrink: 0; margin-top: 1px; }
 .p02c-platforms { display: grid; gap: 7px; margin-top: 12px; }
-.p02c-platform { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border: 1px solid transparent; border-radius: 10px; background: var(--ops-subtle); }
+.p02c-platform { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border: 1px solid transparent; border-radius: 8px; background: var(--ops-subtle); }
 .p02c-platform-icon {
   display: inline-flex;
   align-items: center;
@@ -365,75 +365,75 @@ html[data-theme='dark'] .p02c-page {
   height: 26px;
   flex-shrink: 0;
   border-radius: 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 .p02c-platform-icon.is-wechat { background: var(--p02c-platform-wechat-soft); color: var(--p02c-platform-wechat); }
 .p02c-platform-icon.is-xhs { background: var(--p02c-platform-xhs-soft); color: var(--p02c-platform-xhs); }
 .p02c-platform-copy { min-width: 0; flex: 1; }
-.p02c-platform-copy strong { display: block; overflow: hidden; color: var(--ops-text); font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.p02c-platform-copy span { display: block; overflow: hidden; margin-top: 1px; color: var(--ops-muted); font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
+.p02c-platform-copy strong { display: block; overflow: hidden; color: var(--ops-text); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.p02c-platform-copy span { display: block; overflow: hidden; margin-top: 1px; color: var(--ops-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .p02c-platform .p02c-badge { flex-shrink: 0; }
 .p02c-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
-.p02c-count { min-width: 0; padding: 7px 8px 6px; border: 1px solid var(--ops-border); border-radius: 9px; background: color-mix(in srgb, var(--ops-subtle) 46%, var(--ops-surface)); }
-.p02c-count-num { display: block; color: var(--ops-text); font-size: 18px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.p02c-count-label { display: block; overflow: hidden; margin-top: 3px; color: var(--ops-muted); font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
+.p02c-count { min-width: 0; padding: 7px 8px 6px; border: 1px solid var(--ops-border); border-radius: 8px; background: color-mix(in srgb, var(--ops-subtle) 46%, var(--ops-surface)); }
+.p02c-count-num { display: block; color: var(--ops-text); font-size: 16px; font-weight: 700; line-height: 1.1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.p02c-count-label { display: block; overflow: hidden; margin-top: 3px; color: var(--ops-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .p02c-demo.is-busy .p02c-count-num { color: var(--ops-soft-text); }
 .p02c-demo.is-busy .p02c-count { background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ops-border) 40%, transparent), transparent); background-size: 200% 100%; animation: p02cShimmer 1.4s linear infinite; }
 @keyframes p02cShimmer { from { background-position: 140% 0; } to { background-position: -60% 0; } }
 
 .p02c-details { margin-top: 11px; padding-top: 9px; border-top: 1px dashed var(--ops-border); }
-.p02c-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ops-accent); font-size: 11.5px; font-weight: 600; list-style: none; cursor: pointer; user-select: none; }
+.p02c-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ops-accent); font-size: 12px; font-weight: 600; list-style: none; cursor: pointer; user-select: none; }
 .p02c-details summary::-webkit-details-marker { display: none; }
 .p02c-details summary .p02c-details-chevron { display: inline-flex; width: 14px; height: 14px; color: var(--ops-muted); transition: transform 0.15s ease; }
 .p02c-details summary .p02c-details-chevron svg { width: 14px; height: 14px; }
 .p02c-details[open] summary .p02c-details-chevron { transform: rotate(180deg); }
 .p02c-details-body { display: grid; gap: 8px; max-height: 168px; margin-top: 8px; padding-right: 2px; overflow-y: auto; }
-.p02c-detail-group { padding: 8px 9px; border-radius: 8px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 11px; line-height: 1.6; }
-.p02c-detail-group h3 { margin: 0 0 3px; color: var(--ops-text); font-size: 11.5px; font-weight: 650; }
+.p02c-detail-group { padding: 8px 9px; border-radius: 8px; background: var(--ops-subtle); color: var(--ops-muted); font-size: 12px; line-height: 1.6; }
+.p02c-detail-group h3 { margin: 0 0 3px; color: var(--ops-text); font-size: 12px; font-weight: 600; }
 .p02c-detail-group p { margin: 2px 0 0; }
 .p02c-detail-group b { color: var(--ops-text); font-weight: 600; }
-.p02c-detail-note { padding: 0; background: transparent; color: var(--ops-soft-text); font-size: 10.5px; }
-.p02c-demo-foot { margin: auto 0 0; padding-top: 10px; color: var(--ops-soft-text); font-size: 10.5px; line-height: 1.55; }
+.p02c-detail-note { padding: 0; background: transparent; color: var(--ops-soft-text); font-size: 12px; }
+.p02c-demo-foot { margin: auto 0 0; padding-top: 10px; color: var(--ops-soft-text); font-size: 12px; line-height: 1.55; }
 .p02c-demo.is-locked .p02c-platforms,
 .p02c-demo.is-locked .p02c-counts,
 .p02c-demo.is-locked .p02c-details { opacity: 0.62; }
-.p02c-locked-strip { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 8px; border: 1px solid var(--p02c-warm-line); border-radius: 8px; background: var(--p02c-warm-soft); color: var(--p02c-warm-ink); font-size: 10.5px; line-height: 1.5; }
+.p02c-locked-strip { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 8px; border: 1px solid var(--p02c-warm-line); border-radius: 8px; background: var(--p02c-warm-soft); color: var(--p02c-warm-ink); font-size: 12px; line-height: 1.5; }
 .p02c-locked-strip svg { width: 12px; height: 12px; flex-shrink: 0; }
 
 .p02c-loading { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 0 30px; }
 .p02c-loading-status { display: flex; align-items: center; gap: 7px; width: 100%; max-width: 1080px; margin: 0 auto; color: var(--ops-muted); font-size: 12px; }
 .p02c-loading-status .p02c-spinner { border-color: color-mix(in srgb, var(--ops-text) 18%, transparent); border-top-color: var(--ops-accent); }
 .p02c-loading-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.88fr); gap: 18px; width: 100%; max-width: 1080px; margin: 0 auto; }
-.p02c-skeleton-card, .p02c-skeleton-aside { min-height: 280px; padding: 20px; border: 1px solid var(--ops-border); border-radius: 18px; background: var(--ops-surface); }
-.p02c-sk-line { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--ops-subtle) 20%, color-mix(in srgb, var(--ops-border) 60%, var(--ops-subtle)) 38%, var(--ops-subtle) 56%); background-size: 220% 100%; animation: p02cSkeleton 1.55s ease-in-out infinite; }
+.p02c-skeleton-card, .p02c-skeleton-aside { min-height: 280px; padding: 20px; border: 1px solid var(--ops-border); border-radius: 16px; background: var(--ops-surface); }
+.p02c-sk-line { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--ops-subtle) 20%, color-mix(in srgb, var(--ops-border) 60%, var(--ops-subtle)) 38%, var(--ops-subtle) 56%); background-size: 220% 100%; animation: p02cSkeleton 1.55s ease-in-out infinite; }
 @keyframes p02cSkeleton { from { background-position: 140% 0; } to { background-position: -60% 0; } }
 .p02c-sk-row { display: flex; align-items: center; gap: 12px; }
-.p02c-sk-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: var(--ops-subtle); }
+.p02c-sk-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: var(--ops-subtle); }
 .p02c-sk-stack { display: grid; flex: 1; gap: 9px; }
 .p02c-sk-actions { display: flex; gap: 8px; margin-top: 20px; }
-.p02c-sk-pill { height: 34px; border-radius: 9px; background: var(--ops-subtle); }
+.p02c-sk-pill { height: 34px; border-radius: 8px; background: var(--ops-subtle); }
 .p02c-sk-pill:first-child { width: 46%; }
 .p02c-sk-pill:nth-child(2) { width: 24%; }
 .p02c-sk-pill:nth-child(3) { width: 18%; }
 .p02c-sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 18px; }
-.p02c-sk-tile { height: 50px; border-radius: 9px; background: var(--ops-subtle); }
+.p02c-sk-tile { height: 50px; border-radius: 8px; background: var(--ops-subtle); }
 
 @media (max-width: 1000px) {
   html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main:has(.p02c-page) { padding: 14px 28px 20px !important; }
   .p02c-welcome { padding: 16px 18px 14px; }
-  .p02c-title { font-size: 20px; line-height: 1.32; }
+  .p02c-title { font-size: 16px; line-height: 1.32; }
   .p02c-desc { font-size: 12px; line-height: 1.55; }
-  .p02c-kicker { font-size: 10.5px; }
+  .p02c-kicker { font-size: 12px; }
   .p02c-banner { margin-top: 10px; padding: 8px 9px; }
   .p02c-banner-title { font-size: 12px; }
-  .p02c-banner-desc { font-size: 11px; line-height: 1.45; }
+  .p02c-banner-desc { font-size: 12px; line-height: 1.45; }
   .p02c-actions { margin-top: 10px; }
   .p02c-btn { height: 34px; }
   .p02c-promises { margin-top: 10px; padding-top: 9px; }
-  .p02c-promises li { font-size: 10.5px; line-height: 1.4; }
+  .p02c-promises li { font-size: 12px; line-height: 1.4; }
   .p02c-demo { padding: 14px 14px 12px; }
-  .p02c-demo-head p { font-size: 10.5px; }
+  .p02c-demo-head p { font-size: 12px; }
   .p02c-platforms { gap: 6px; margin-top: 9px; }
   .p02c-platform { padding: 6px 7px; }
   .p02c-counts { gap: 6px; margin-top: 9px; }
@@ -446,24 +446,24 @@ html[data-theme='dark'] .p02c-page {
   html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main:has(.p02c-page) { padding: 14px 24px 20px !important; }
   .p02c-grid, .p02c-loading-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 860px; }
   .p02c-welcome { padding: 17px 19px 16px; }
-  .p02c-title { font-size: 20px; }
-  .p02c-desc { font-size: 12.5px; line-height: 1.65; }
+  .p02c-title { font-size: 16px; }
+  .p02c-desc { font-size: 12px; line-height: 1.65; }
   .p02c-actions { gap: 6px; margin-top: 12px; }
   .p02c-btn { height: 35px; font-size: 12px; }
   .p02c-promises { gap: 6px 8px; margin-top: 11px; padding-top: 10px; }
-  .p02c-promises li { font-size: 11px; }
+  .p02c-promises li { font-size: 12px; }
   .p02c-demo { padding: 13px 15px 12px; }
   .p02c-demo-head p { display: none; }
   .p02c-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
   .p02c-platform { padding: 5px 7px; }
-  .p02c-platform-icon { width: 22px; height: 22px; border-radius: 7px; }
-  .p02c-platform-copy strong { font-size: 11.5px; }
+  .p02c-platform-icon { width: 22px; height: 22px; border-radius: 8px; }
+  .p02c-platform-copy strong { font-size: 12px; }
   .p02c-platform-copy span { display: none; }
   .p02c-platform .p02c-badge { display: none; }
   .p02c-counts { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 9px; }
   .p02c-count { padding: 6px 6px 5px; }
-  .p02c-count-num { font-size: 15px; }
-  .p02c-count-label { font-size: 9.5px; }
+  .p02c-count-num { font-size: 14px; }
+  .p02c-count-label { font-size: 12px; }
   .p02c-details { margin-top: 8px; padding-top: 7px; }
   .p02c-demo-foot { padding-top: 7px; }
   .p02c-skeleton-card, .p02c-skeleton-aside { min-height: 190px; }
@@ -472,7 +472,7 @@ html[data-theme='dark'] .p02c-page {
 @media (max-width: 720px) {
   html[data-presentation='ops-creative-desktop'] #root main.desktop-workspace-main:has(.p02c-page) { padding: 12px 16px 16px !important; }
   .p02c-crumb-route { display: none; }
-  .p02c-title { font-size: 18.5px; }
+  .p02c-title { font-size: 16px; }
   .p02c-desc { font-size: 12px; }
   .p02c-actions { flex-direction: column; align-items: stretch; }
   .p02c-btn { width: 100%; justify-content: flex-start; padding-left: 12px; }
@@ -680,7 +680,7 @@ export function ColdStartWelcome() {
         <div className="p02c-grid">
           <article className="p02c-welcome" data-testid="cold-start-welcome" aria-labelledby="p02c-title">
             <div className="p02c-welcome-hero">
-              <div className="p02c-icon" aria-hidden="true"><Sparkles /></div>
+              <div className="p02c-icon" aria-hidden="true"><Lightbulb /></div>
               <div className="p02c-hero-copy">
                 <div className={cn('p02c-kicker', !owner && 'is-member')}>
                   <span className="p02c-kicker-dot" />
@@ -723,7 +723,7 @@ export function ColdStartWelcome() {
                     title={busy ? '正在创建示例工作区，请稍候' : undefined}
                     onClick={() => void enter()}
                   >
-                    {busy ? <span className="p02c-spinner" aria-hidden="true" /> : <span className="p02c-btn-ico" aria-hidden="true"><Sparkles /></span>}
+                    {busy ? <span className="p02c-spinner" aria-hidden="true" /> : <span className="p02c-btn-ico" aria-hidden="true"><Bot /></span>}
                     <span className="p02c-btn-label">先用示例账号体验 5 分钟写作（无需绑定真实号）</span>
                     {!busy && <span className="p02c-btn-arrow" aria-hidden="true"><ArrowRight /></span>}
                   </button>
@@ -849,11 +849,11 @@ export function DemoModeBanner({ account }: { account: Account }) {
   const peer = pickPeerDemoAccount(accounts, account.id)
   const owner = me?.role === 'owner'
   return (
-    <Notice tone="gamboge" className="mb-5" data-testid="demo-mode-banner" icon={<Sparkles className="size-4" aria-hidden="true" />}>
+    <Notice tone="gamboge" className="mb-5" data-testid="demo-mode-banner" icon={<Info className="size-4" aria-hidden="true" />}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <strong className="font-semibold">当前处于示例体验模式 · 不可对外推送 · 随时可一键清空</strong>
         {peer && (
-          <button type="button" className="cursor-pointer text-[12.5px] font-medium underline underline-offset-2"
+          <button type="button" className="cursor-pointer text-xs font-medium underline underline-offset-2"
             onClick={() => {
               rememberAccount(peer.id, me?.user_id ?? me?.username, me?.workspace.id)
               nav(`/a/${peer.id}`)
@@ -905,8 +905,8 @@ export function OnboardingStepsCard({ account, modelReady, totalWorks, sampleWor
     <Card className="mb-5" data-testid="onboarding-3-steps">
       <div className="flex items-center gap-2 border-b border-mist-100 px-4 py-3">
         <Lightbulb className="size-4 text-ink-600" aria-hidden="true" />
-        <h2 className="text-[13.5px] font-semibold text-mist-900">3 步开始写作</h2>
-        <span className="text-[12px] text-mist-400">不需要先绑定平台账号</span>
+        <h2 className="text-sm font-semibold text-mist-900">3 步开始写作</h2>
+        <span className="text-xs text-mist-400">不需要先绑定平台账号</span>
         <button type="button" aria-label="收起首启引导" title="收起首启引导" onClick={dismiss}
           className="ml-auto cursor-pointer rounded p-1 text-mist-400 transition hover:bg-mist-100 hover:text-mist-700">
           <X className="size-3.5" />
@@ -914,18 +914,18 @@ export function OnboardingStepsCard({ account, modelReady, totalWorks, sampleWor
       </div>
       <div className="grid gap-2 p-4 sm:grid-cols-3">
         <div className={step}>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-[12px] font-bold text-ink-700">1</span>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-xs font-bold text-ink-700">1</span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-mist-900"><Cpu className="size-3.5 text-mist-400" aria-hidden="true" />配好 1 个真实 AI 模型</div>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-mist-900"><Cpu className="size-3.5 text-mist-400" aria-hidden="true" />配好 1 个真实 AI 模型</div>
             <div className="mt-2">
               {modelReady ? <Badge tone="green">已就绪</Badge> : <Link to="/settings/models"><Button size="sm" variant="secondary">去配置</Button></Link>}
             </div>
           </div>
         </div>
         <div className={step}>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-[12px] font-bold text-ink-700">2</span>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-xs font-bold text-ink-700">2</span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-mist-900"><Lightbulb className="size-3.5 text-mist-400" aria-hidden="true" />试写 1 篇稿子</div>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-mist-900"><Lightbulb className="size-3.5 text-mist-400" aria-hidden="true" />试写 1 篇稿子</div>
             <div className="mt-2">
               {sampleWorkId
                 ? <Link to={`/works/${sampleWorkId}`}><Button size="sm" variant="secondary">打开示例稿试写 <ArrowRight className="size-3.5" /></Button></Link>
@@ -934,9 +934,9 @@ export function OnboardingStepsCard({ account, modelReady, totalWorks, sampleWor
           </div>
         </div>
         <div className={step}>
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-[12px] font-bold text-ink-700">3</span>
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink-50 text-xs font-bold text-ink-700">3</span>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-mist-900"><UserPlus className="size-3.5 text-mist-400" aria-hidden="true" />绑定真实账号并清空示例</div>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-mist-900"><UserPlus className="size-3.5 text-mist-400" aria-hidden="true" />绑定真实账号并清空示例</div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {realBound
                 ? <Badge tone="green">已绑定真实账号</Badge>
@@ -945,7 +945,7 @@ export function OnboardingStepsCard({ account, modelReady, totalWorks, sampleWor
                     <Button size="sm" variant="secondary" onClick={() => bind('wechat_mp')}>绑定公众号</Button>
                     <Button size="sm" variant="secondary" onClick={() => bind('xhs')}>绑定小红书</Button>
                   </>
-                  : <span className="text-[12px] text-mist-500">请联系工作区所有者绑定真实账号</span>
+                  : <span className="text-xs text-mist-500">请联系工作区所有者绑定真实账号</span>
               }
               {hasDemo && me?.role === 'owner' && <Button size="sm" variant="ghost" loading={busy} onClick={() => void clear()}>一键清空示例</Button>}
             </div>
@@ -964,8 +964,8 @@ export function DemoImportRow({ className }: { className?: string }) {
   if (me?.role !== 'owner' || (accounts ?? []).some((item) => item.is_demo)) return null
   return (
     <button type="button" disabled={busy} onClick={() => void enter()}
-      className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border border-dashed border-mist-300 px-5 py-3 text-left text-[13px] text-mist-600 transition hover:border-ink-300 hover:bg-ink-50/40 disabled:opacity-45', className)}>
-      <Sparkles className="size-4 text-gamboge-500" aria-hidden="true" />
+      className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border border-dashed border-mist-300 px-5 py-3 text-left text-sm text-mist-600 transition hover:border-ink-300 hover:bg-ink-50/40 disabled:opacity-45', className)}>
+      <Users className="size-4 text-gamboge-500" aria-hidden="true" />
       <span className="flex-1">想先看看完整流程？导入双平台示例账号（含档案、风格样本、素材、选题和一篇作品），随时可一键清除。</span>
       <ArrowRight className="size-4 text-mist-400" aria-hidden="true" />
     </button>

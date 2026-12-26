@@ -8,7 +8,7 @@
 }
 
 .nat-intro {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
 }
@@ -28,10 +28,10 @@
 
 .nat-hint {
   border: 1px dashed var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 14px 12px;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-muted);
 }
@@ -73,7 +73,7 @@
 
 .nat-finding {
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px;
   background: var(--ops-surface);
 }
@@ -91,7 +91,7 @@
 
 .nat-message {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ops-text);
 }
@@ -144,7 +144,7 @@
 
 .nat-suggestion-text {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   white-space: pre-wrap;
   color: var(--ops-text);

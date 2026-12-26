@@ -296,23 +296,23 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
       {variant === 'dropzone' ? (
         <div data-testid="review-screenshot-dropzone" data-dragging={dragging ? 'true' : 'false'}
           onDragOver={onDragOver} onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}
-          className={cn('rounded-[14px] border border-dashed px-4 py-[13px] transition-colors',
+          className={cn('rounded-xl border border-dashed px-4 py-3 transition-colors',
             dragging ? 'border-ink-400 bg-ink-50 ring-2 ring-ink-200' : 'border-mist-200 bg-white')}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--ops-text)]">
+              <div className="flex items-center gap-1.5 text-sm font-medium text-[var(--ops-text)]">
                 <ClipboardPaste className="size-3.5 text-ink-600" />截图粘贴 / 拖拽一键识图录入
               </div>
-              <p className="mt-1 text-[12px] leading-[1.7] text-[var(--ops-muted)]">
+              <p className="mt-1 text-xs leading-[1.7] text-[var(--ops-muted)]">
                 用微信 / QQ / Win+Shift+S 截完数据页后，直接在本页按 Ctrl+V 粘贴，或将 1–9 张 PNG/JPEG 截图（单张不超过 5MB）拖到这里；识别后仍逐行核对确认，无「全部导入」。
               </p>
-              {highlightHint && <p className="mt-1.5 rounded-md bg-ink-50 px-2.5 py-1.5 text-[12.5px] leading-relaxed text-ink-800">{highlightHint}</p>}
+              {highlightHint && <p className="mt-1.5 rounded-md bg-ink-50 px-2.5 py-1.5 text-xs leading-relaxed text-ink-800">{highlightHint}</p>}
             </div>
             <Button size="sm" variant="secondary" icon={<ScanText className="size-3.5" />} loading={busy} onClick={() => void pick()}>选择截图文件</Button>
           </div>
           {busy
-            ? <p className="mt-2 flex items-center gap-1.5 text-[12px] text-ink-700"><Loader2 className="size-3.5 animate-spin" />正在识别截图数据…</p>
-            : dragging && <p className="mt-2 text-[12px] text-ink-700">松开即可识别，识别后仍逐行核对确认</p>}
+            ? <p className="mt-2 flex items-center gap-1.5 text-xs text-ink-700"><Loader2 className="size-3.5 animate-spin" />正在识别截图数据…</p>
+            : dragging && <p className="mt-2 text-xs text-ink-700">松开即可识别，识别后仍逐行核对确认</p>}
         </div>
       ) : (
         <Button size="sm" variant="secondary" icon={<ScanText className="size-3.5" />} loading={busy} onClick={() => void pick()}>{label}</Button>
@@ -331,10 +331,10 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
               const d = drafts[i]
               if (!d) return null
               return (
-                <div key={i} className={cn('rounded-[10px] border p-[9px_10px]', d.done ? 'border-emerald-200 bg-emerald-50/50' : 'border-mist-200')}>
+                <div key={i} className={cn('rounded-lg border p-[8px_12px]', d.done ? 'border-emerald-200 bg-emerald-50/50' : 'border-mist-200')}>
                   <div className="grid gap-2 sm:grid-cols-[1fr_220px]">
                     <div className="min-w-0">
-                      <div className="truncate text-[11px] font-medium text-[var(--ops-text)]">{r.title || '（截图里没有标题）'}</div>
+                      <div className="truncate text-xs font-medium text-[var(--ops-text)]">{r.title || '（截图里没有标题）'}</div>
                       <div className="text-xs text-mist-400">
                         {r.content_format && `${platformFormatLabel(platform, r.content_format)} · `}
                         {matchText(r)}{r.day_hint && ` · ${r.day_hint}`}{r.published_hint && ` · 发布于 ${r.published_hint}`}
@@ -346,7 +346,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                     </Select>
                   </div>
                   {platform === 'toutiao' && r.interval_hint && (
-                    <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] leading-relaxed text-amber-900">
+                    <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
                       截图中显示的是区间统计，首版只保存截至采集时间的累计作品数据。请对照头条后台把数字改成累计值后确认。
                       <label className="mt-2 flex items-start gap-2 font-medium">
                         <input type="checkbox" className="mt-0.5 accent-amber-700" disabled={d.done} checked={d.cumulativeConfirmed}
@@ -363,7 +363,7 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                       const ocrDetected = ocrUnit === 'wan' || ocrUnit === 'qian' || ocrUnit === 'percent'
                       const ocrLabel = MAGNITUDE_OPTIONS.find((o) => o.value === ocrUnit)?.label
                       return (
-                        <label key={f.key} className="text-[12px] text-mist-500">
+                        <label key={f.key} className="text-xs text-mist-500">
                           {f.label}
                           <Input type="number" min={0} max={f.key === 'impressions' ? Number.MAX_SAFE_INTEGER : undefined} step={1} inputMode="numeric" disabled={d.done} value={d.vals[f.key]}
                             onChange={(e) => edit(i, { vals: { ...d.vals, [f.key]: e.target.value } })} />
@@ -377,12 +377,12 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                             {MAGNITUDE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
                           </Select>
                           {ocrDetected && (
-                            <span className="mt-0.5 inline-flex items-center gap-1 text-[10.5px] text-amber-700">
+                            <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-amber-700">
                               <span className="size-1 rounded-full bg-amber-500" /> OCR 识别：{ocrLabel}，可修正
                             </span>
                           )}
                           {d.vals[f.key] !== '' && normalized.value != null && (
-                            <span className="mt-0.5 block text-[11px] text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
+                            <span className="mt-0.5 block text-xs text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
                           )}
                         </label>
                       )
@@ -390,13 +390,13 @@ export function ScreenshotImport({ accountId, platform, works, workId, onDone, l
                   </div>
                   {r.estimated && <div className="mt-2"><Badge>含「10万+」等估计值，按下限计入</Badge></div>}
                   {r.dropped.length > 0 && (
-                    <p className="mt-2 rounded-md bg-amber-50 px-2 py-1 text-[12px] text-amber-800">
+                    <p className="mt-2 rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-800">
                       {r.dropped.join('、')}在截图文字里找不到，已丢弃，请对照截图手动补。
                     </p>
                   )}
-                  {r.raw_text && <details className="mt-2 text-[12px] text-mist-400"><summary className="cursor-pointer">识别到的原始文字</summary><p className="mt-1 whitespace-pre-wrap">{r.raw_text}</p></details>}
+                  {r.raw_text && <details className="mt-2 text-xs text-mist-400"><summary className="cursor-pointer">识别到的原始文字</summary><p className="mt-1 whitespace-pre-wrap">{r.raw_text}</p></details>}
                   <div className="mt-2 flex justify-end">
-                    {d.done ? <span className="inline-flex items-center gap-1 text-[12.5px] text-emerald-700"><Check className="size-3.5" />已导入</span>
+                    {d.done ? <span className="inline-flex items-center gap-1 text-xs text-emerald-700"><Check className="size-3.5" />已导入</span>
                       : <Button size="sm" variant="primary" disabled={platform === 'toutiao' && !!r.interval_hint && !d.cumulativeConfirmed} loading={saving === i} onClick={() => confirmRow(i)}>导入这一行</Button>}
                   </div>
                 </div>

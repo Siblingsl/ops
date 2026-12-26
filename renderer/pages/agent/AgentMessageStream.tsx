@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { QueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { Bot, Sparkles } from 'lucide-react'
+import { Bot } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { get, post, errorMessage } from '@/lib/api'
 import { AgentMarkdown } from '@/lib/agent-markdown'
@@ -443,12 +443,12 @@ export function AgentMessageStream(props: AgentMessageStreamProps) {
             </div>}
             <RunStatus activeRun={p.activeRun} streamStage={p.streamStage} toolName={stream.messages.filter((message) => message.run_id === p.visibleRunID).flatMap((message) => message.tool_calls ?? []).find((call) => call.status === 'running')?.name} connection={p.streamConnection} pendingActions={p.pendingActions} error={p.streamError} errors={p.streamErrors} completedNotice={p.completedNotice} onErrorAction={p.handleRunErrorAction} />
           </article>}
-          {!p.desktopPresentation && p.streamText && <div className="flex justify-start"><div className="max-w-[82%] rounded-2xl bg-white px-4 py-3 shadow-card"><AgentMarkdown text={p.streamText} /><p className="mt-2 text-[12px] text-mist-500">正在生成，内容尚未完成</p></div></div>}
+          {!p.desktopPresentation && p.streamText && <div className="flex justify-start"><div className="max-w-[82%] rounded-2xl bg-white px-4 py-3 shadow-card"><AgentMarkdown text={p.streamText} /><p className="mt-2 text-xs text-mist-500">正在生成，内容尚未完成</p></div></div>}
           {/* AG-04：离开页面时没写完的回复。服务端整轮结束后才落库，这里先把已生成的部分显示出来，
               并说明「服务端仍在继续」，避免用户以为内容丢了而重新发一遍。 */}
           {!p.desktopPresentation && !p.streamText && p.recoveryText && <div className="flex justify-start"><div className="max-w-[82%] rounded-2xl bg-white px-4 py-3 shadow-card">
             <AgentMarkdown text={p.recoveryText} />
-            <div className="mt-2 border-t border-mist-200 pt-2 text-[12px] text-mist-500" data-testid="agent-partial-note">
+            <div className="mt-2 border-t border-mist-200 pt-2 text-xs text-mist-500" data-testid="agent-partial-note">
               {p.eventResumeEnabled && !p.activeRun ? '这是服务端保存的未完成内容。你可以发送新消息继续处理。' : p.busy || p.activeRun
                 ? '这是上次离开页面时已生成的部分，服务端仍在继续，完成后会补全这条回复。'
                 : '这是上次中断时已生成的部分。这一轮没有正常结束，可以点下方「继续」让智能体接着做。'}
@@ -479,9 +479,9 @@ function Welcome({ onPrompt, noModel, desktopWorkbench = false, summary, onOpenT
     <p className="desktop-agent-welcome-sub">{desktopWorkbench ? '它能读写工作区，但每一次写入都要你逐张卡片确认。' : '可以读取工作区信息并生成建议。任何写入操作都会先列出单张卡片，由你逐张确认执行。'}</p>
     {!noModel && <div className={desktopWorkbench ? 'desktop-agent-welcome-cards' : 'mt-6 flex flex-wrap justify-center gap-2'}>
       {cards.map((card) => <button key={card.title} type="button" aria-label={`填入：${card.title}`} onClick={() => onPrompt(card.prompt)}
-        className={desktopWorkbench ? 'desktop-agent-welcome-card' : 'cursor-pointer rounded-full border border-mist-200 bg-white px-3 py-2 text-[12px] text-mist-600 shadow-card hover:border-ink-300 hover:text-ink-700'}>
+        className={desktopWorkbench ? 'desktop-agent-welcome-card' : 'cursor-pointer rounded-full border border-mist-200 bg-white px-3 py-2 text-xs text-mist-600 shadow-card hover:border-ink-300 hover:text-ink-700'}>
         {desktopWorkbench
-          ? <><span className="desktop-agent-welcome-card-icon"><Sparkles aria-hidden="true" /></span><strong>{card.title}</strong><span>{card.desc}</span></>
+          ? <><span className="desktop-agent-welcome-card-icon"><Bot aria-hidden="true" /></span><strong>{card.title}</strong><span>{card.desc}</span></>
           : card.title}
       </button>)}
     </div>}

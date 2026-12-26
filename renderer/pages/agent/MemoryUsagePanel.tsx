@@ -68,7 +68,7 @@ export function MemoryUsagePanel({ conversationId, enabled }: { conversationId: 
   return <section className="mx-auto mt-2 max-w-3xl px-3" data-testid="memory-usage-panel">
     <button
       type="button"
-      className="flex w-full items-center gap-2 rounded-lg border border-mist-200 bg-white px-3 py-2 text-left text-[12px] text-mist-600 hover:bg-mist-50"
+      className="flex w-full items-center gap-2 rounded-lg border border-mist-200 bg-white px-3 py-2 text-left text-xs text-mist-600 hover:bg-mist-50"
       aria-expanded={open}
       onClick={() => setOpen((value) => !value)}
     >
@@ -80,19 +80,19 @@ export function MemoryUsagePanel({ conversationId, enabled }: { conversationId: 
       {state === 'error' && <span className="text-danger">读取失败</span>}
     </button>
     {open && <div className="mt-1 rounded-lg border border-mist-200 bg-white px-3 py-2">
-      {state === 'error' && <p className="text-[12px] text-danger" role="alert">读取记忆使用记录失败：{error}</p>}
-      {state === 'ready' && items.length === 0 && <p className="text-[12px] text-mist-500">本会话还没有记忆使用记录；记忆注入后这里会显示每一项的去留原因。</p>}
+      {state === 'error' && <p className="text-xs text-danger" role="alert">读取记忆使用记录失败：{error}</p>}
+      {state === 'ready' && items.length === 0 && <p className="text-xs text-mist-500">本会话还没有记忆使用记录；记忆注入后这里会显示每一项的去留原因。</p>}
       {state === 'ready' && items.length > 0 && <ul className="space-y-1.5">
-        {items.map((item) => <li key={`${item.run_id}:${item.memory_id}`} className="text-[12px] leading-5">
+        {items.map((item) => <li key={`${item.run_id}:${item.memory_id}`} className="text-xs leading-5">
           <span className={item.used ? 'text-ink-700' : 'text-mist-500'}>{item.summary || '（空记忆）'}</span>
-          <span className={`ml-1 rounded px-1 py-0.5 text-[12px] ${item.used ? 'bg-mist-100 text-ink-600' : 'bg-mist-50 text-mist-500'}`}>
+          <span className={`ml-1 rounded px-1 py-0.5 text-xs ${item.used ? 'bg-mist-100 text-ink-600' : 'bg-mist-50 text-mist-500'}`}>
             {item.used ? '已注入' : reasonLabel(item.omitted_reason)}
           </span>
-          {!item.still_active && <span className="ml-1 text-[12px] text-gamboge-700">记忆已失效</span>}
-          <span className="ml-1 text-[12px] text-mist-400">run {shortRun(item.run_id)} · {item.created_at.replace('T', ' ').replace('Z', '')}</span>
+          {!item.still_active && <span className="ml-1 text-xs text-gamboge-700">记忆已失效</span>}
+          <span className="ml-1 text-xs text-mist-400">run {shortRun(item.run_id)} · {item.created_at.replace('T', ' ').replace('Z', '')}</span>
         </li>)}
       </ul>}
-      {state === 'ready' && <p className="mt-2 text-[12px] text-mist-400">按轮次记录，最多显示最近 50 条；同一轮同一记忆取最新版本。</p>}
+      {state === 'ready' && <p className="mt-2 text-xs text-mist-400">按轮次记录，最多显示最近 50 条；同一轮同一记忆取最新版本。</p>}
     </div>}
   </section>
 }

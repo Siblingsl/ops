@@ -81,7 +81,7 @@ export default function CheckReport() {
         </div>
         <section>
           <h2>需要处理的项（{failed.length}）</h2>
-          {failed.length === 0 ? <p className="text-[11px] text-slate-500">没有未通过的检查项。</p> : (
+          {failed.length === 0 ? <p className="text-xs text-slate-500">没有未通过的检查项。</p> : (
             <table>
               <thead><tr><th>类别</th><th>问题</th><th>处理</th><th>确认人</th></tr></thead>
               <tbody>{failed.map((item, index) => <ReportItemRow key={`${item.category}-${index}`} item={item} reviewer={data.reviewer} reviewedAt={data.reviewed_at} />)}</tbody>

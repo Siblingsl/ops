@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { marked } from 'marked'
-import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, FileText, Loader2, PenLine, RefreshCw, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, FileText, Loader2, PenLine, RefreshCw, ShieldCheck, UserCheck, Users, Wand2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -55,7 +55,7 @@ function RewriteDetail({ detail }: { detail: string }) {
     dims = parsed.dimensions ?? []
     skeleton = !!parsed.skeleton_only
   } catch { /* detail 非法时按普通文本展示 */ }
-  if (!dims.length) return <p className="mt-1 text-[12.5px] leading-relaxed text-mist-500">{detail}</p>
+  if (!dims.length) return <p className="mt-1 text-xs leading-relaxed text-mist-500">{detail}</p>
   const stateLabel: Record<string, string> = { same: '同源', different: '不同', unavailable: '无法判定' }
   const dimLabel: Record<string, string> = { expression: '表达', evidence: '案例证据', viewpoint: '核心观点' }
   return (
@@ -128,8 +128,8 @@ function BuildIntegrityNotice({ workId }: { workId: string }) {
     return (
       <div data-testid="artifact-fingerprint" className="mb-4">
         <Notice tone="gray">
-          产物渲染指纹：<code className="break-all text-[12px]">{info.fingerprint}</code>
-          <span className="mt-1 block text-[12px] text-mist-400">仅表示规范化正文与图片证据序列一致，不证明平台视觉一致；长图像素以桌面捕获回执为准。</span>
+          产物渲染指纹：<code className="break-all text-xs">{info.fingerprint}</code>
+          <span className="mt-1 block text-xs text-mist-400">仅表示规范化正文与图片证据序列一致，不证明平台视觉一致；长图像素以桌面捕获回执为准。</span>
         </Notice>
       </div>
     )
@@ -304,7 +304,7 @@ function SectionView({ section, index, items, active, onPick, onSaved, editable,
       </div>
       {editing ? (
         <div>
-          <Textarea ref={ta} rows={Math.min(16, Math.max(4, text.split('\n').length + 1))} value={text} onChange={(e) => setText(e.target.value)} className="font-mono text-[13px]" />
+          <Textarea ref={ta} rows={Math.min(16, Math.max(4, text.split('\n').length + 1))} value={text} onChange={(e) => setText(e.target.value)} className="font-mono text-sm" />
           <div className="mt-2 flex justify-end gap-2">
             <Button size="sm" variant="ghost" onClick={() => { setText(section.content_md); setEditing(false) }}>取消</Button>
             <Button size="sm" variant="primary" loading={saving} onClick={save}>保存并重新检查</Button>
@@ -383,7 +383,7 @@ function ItemCard({ item, active, onPick, onResolve, disabled, workId, onEditInP
       {!disabled && !done && item.location.section_id && (onEditInPlace || canFix) && (
         <div className="ck-inline-actions" onClick={(e) => e.stopPropagation()}>
           {onEditInPlace && <Button size="sm" variant="ghost" icon={<PenLine className="size-3" />} onClick={onEditInPlace}>在原文中修改</Button>}
-          {canFix && <Button size="sm" variant="ghost" icon={<Sparkles className="size-3" />} loading={fixBusy} onClick={suggest}>建议改法</Button>}
+          {canFix && <Button size="sm" variant="ghost" icon={<Wand2 className="size-3" />} loading={fixBusy} onClick={suggest}>建议改法</Button>}
         </div>
       )}
       {fix && (
@@ -917,12 +917,12 @@ export default function Check() {
           <Button variant="ghost" onClick={() => setReturnOpen(false)}>取消</Button>
           <Button variant="human" loading={returning} disabled={!returnNote.trim()} onClick={() => void returnReview()}>确认退回</Button>
         </>}>
-        <label className="block text-[13px] font-medium text-mist-700" htmlFor="ck-return-note">要作者改什么</label>
+        <label className="block text-sm font-medium text-mist-700" htmlFor="ck-return-note">要作者改什么</label>
         <Textarea id="ck-return-note" autoFocus value={returnNote} maxLength={2000}
           onChange={(e) => setReturnNote(e.target.value)}
           placeholder="例如：第三段的数据来源需要补充；标题里“最好”属于绝对化用语，请改掉。"
           className="mt-1.5" rows={4} />
-        <p className="mt-1 text-[11.5px] text-mist-500">{returnNote.length} / 2000 字</p>
+        <p className="mt-1 text-xs text-mist-500">{returnNote.length} / 2000 字</p>
       </Dialog>
       {/* CK-01：窄屏下定位到正文后，浮动按钮把用户带回刚看的检查项。 */}
       {returnTo && (
@@ -930,7 +930,7 @@ export default function Check() {
           document.getElementById(`item-${returnTo}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           setReturnTo(null)
         }}
-          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-700 px-4 py-2 text-[12.5px] font-medium text-white shadow-pop md:hidden">
+          className="fixed bottom-24 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-700 px-4 py-2 text-xs font-medium text-white shadow-pop md:hidden">
           回到检查项
         </button>
       )}
@@ -993,10 +993,10 @@ function PanelReviewCard({ workId }: { workId: string }) {
   const statusLabel = { queued: '排队中', running: '进行中', partial: '部分完成', done: '已完成', failed: '全部失败' }[review?.status ?? 'done'] ?? ''
   return <div className="ck-panel-review" data-testid="panel-review-card">
     <div className="ck-pr-head">
-      <span className="ck-pr-title"><Sparkles className="size-3" />智囊团</span>
+      <span className="ck-pr-title"><Users className="size-3" />智囊团</span>
       <h3 className="ck-pr-subtitle">五席受众并行审稿</h3>
       {review && <Badge tone={review.status === 'done' ? 'green' : review.status === 'failed' ? 'red' : 'gamboge'} data-testid="panel-review-status">{statusLabel}{review.status === 'partial' ? `（${review.results.filter((r) => !r.failed).length}/${review.results.length} 席）` : ''}</Badge>}
-      <Button size="sm" variant="ghost" icon={<Sparkles className="size-3" />} loading={starting} disabled={!!running} onClick={start} data-testid="panel-review-start">
+      <Button size="sm" variant="ghost" icon={<Users className="size-3" />} loading={starting} disabled={!!running} onClick={start} data-testid="panel-review-start">
         {review ? '重新召集' : '召集智囊团'}
       </Button>
     </div>

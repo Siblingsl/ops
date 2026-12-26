@@ -173,11 +173,11 @@ export function BrowserTabAuthorizeDialog({
     </>}
   >
     <div data-testid={BROWSER_TAB_PICKER_TESTID}>
-      {state === 'loading' && <p className="flex items-center gap-2 py-6 text-[13px] text-mist-500">
+      {state === 'loading' && <p className="flex items-center gap-2 py-6 text-sm text-mist-500">
         <Loader2 className="size-4 animate-spin" />正在本机读取标签列表…
       </p>}
 
-      {(state === 'unsupported' || state === 'failed') && <p className="py-6 text-[13px] leading-relaxed text-mist-600">{message}</p>}
+      {(state === 'unsupported' || state === 'failed') && <p className="py-6 text-sm leading-relaxed text-mist-600">{message}</p>}
 
       {state === 'ready' && tabs.length > 0 && <div className="max-h-72 space-y-1.5 overflow-y-auto" role="radiogroup" aria-label="可授权标签">
         {tabs.map((tab) => {
@@ -200,7 +200,7 @@ export function BrowserTabAuthorizeDialog({
               <Globe className="size-4" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-medium text-mist-800">{tab.title || '(无标题标签)'}</span>
+              <span className="block truncate text-sm font-medium text-mist-800">{tab.title || '(无标题标签)'}</span>
               <span className="block truncate text-xs text-mist-400">{tab.origin}</span>
             </span>
             {tab.active && <span className="shrink-0 text-xs text-mist-400">当前标签</span>}
@@ -208,7 +208,7 @@ export function BrowserTabAuthorizeDialog({
         })}
       </div>}
 
-      {state === 'ready' && tabs.length === 0 && <p className="py-6 text-[13px] leading-relaxed text-mist-600">{message}</p>}
+      {state === 'ready' && tabs.length === 0 && <p className="py-6 text-sm leading-relaxed text-mist-600">{message}</p>}
 
       {state === 'ready' && <div className="mt-4 space-y-1.5 border-t border-mist-100 pt-3">
         <p className="text-xs font-medium text-mist-500">授权范围</p>
@@ -224,7 +224,7 @@ export function BrowserTabAuthorizeDialog({
                 scope === value ? 'border-ink-300 bg-ink-50' : 'border-mist-100 hover:border-mist-200',
               )}
             >
-              <span className="flex items-center gap-1.5 text-[13px] font-medium text-mist-800">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-mist-800">
                 {value === 'observe' ? <Lock className="size-3.5" /> : null}{label}
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-mist-400">{hint}</span>

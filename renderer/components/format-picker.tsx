@@ -18,11 +18,10 @@ export type FormatPickerProps = {
   testId?: string
 }
 
-/** 取 AI 简要说明首句，最多 40 字，避免卡片内换行溢出。 */
+/** 取 AI 简要说明首句完整展示（L4：不再截断成「…」，交由卡片自然换行）。 */
 function formatBrief(def: FormatDef): string {
   const first = def.ai_brief.split(/[。；\n]/)[0]?.trim() ?? ''
-  const text = first || def.label
-  return text.length > 40 ? `${text.slice(0, 39)}…` : text
+  return first || def.label
 }
 
 export function FormatPicker({
@@ -97,7 +96,7 @@ export function FormatPicker({
                   }
                 }}
                 className={cn(
-                  'flex w-full items-start gap-3 rounded-xl border px-3.5 py-2.5 text-left transition',
+                  'flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-left transition',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-400',
                   selected ? 'border-ink-400 bg-ink-50/60 ring-3 ring-ink-100' : 'border-mist-200 bg-white hover:border-mist-300',
                   disabled && 'opacity-45 pointer-events-none',
@@ -108,11 +107,11 @@ export function FormatPicker({
                     <span className="text-sm font-medium text-mist-800">{f.label}</span>
                     {aiSuggested === f.key && <Badge tone="ink">AI 建议</Badge>}
                   </span>
-                  <span className="mt-0.5 block text-xs text-mist-500">{formatBrief(f)}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-mist-500">{formatBrief(f)}</span>
                 </span>
                 {mode === 'multi' && (selected
                   ? <Check className="mt-0.5 size-3.5 shrink-0 text-ink-600" aria-hidden />
-                  : <span className="mt-0.5 text-[11px] tabular-nums text-mist-400">{index + 1}</span>)}
+                  : <span className="mt-0.5 text-xs tabular-nums text-mist-400">{index + 1}</span>)}
               </button>
             )
           })}

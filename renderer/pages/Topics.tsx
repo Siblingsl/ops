@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query'
 import {
-  ArrowRight, BookOpen, CalendarDays, Check, Gauge, Inbox, Layers, Lightbulb, MoreHorizontal, Pencil, Pin, PinOff, Plus, RotateCcw, Search, ShieldCheck, Sparkles, Trash2, X,
+  ArrowRight, BookOpen, CalendarDays, Check, Gauge, Inbox, Layers, Lightbulb, MoreHorizontal, Pencil, Pin, PinOff, Plus, Radar, RotateCcw, ShieldCheck, Trash2, Wand2, X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
@@ -9,7 +9,8 @@ import { toast } from 'sonner'
 import { Dialog, Drawer, confirm } from '@/components/dialog'
 import { AIFeedback, RefsNote, sendFeedback } from '@/components/refs'
 import { StarButton } from '@/components/star-button'
-import { Badge, Button, Card, cn, Empty, Field, platformFormatDefs, platformFormatLabel, HumanGate, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, Switch, Tabs, Textarea } from '@/components/ui'
+import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar'
+import { Badge, Button, Card, CardHeader, cn, Empty, Field, platformFormatDefs, platformFormatLabel, HumanGate, IconButton, Input, Notice, PageHeader, PageLoading, PageState, Select, Switch, Tabs, Textarea } from '@/components/ui'
 import { InboxPanel } from '@/components/inbox-panel'
 import { TopicDiagnosisPanel } from './topic-diagnosis'
 import { TopicScoreBars, TopicScorePanel } from './topic-score'
@@ -63,12 +64,12 @@ function SuggestionCard({ s, platform, added, adding, addedTopicId, accountId, o
     <div className={cn('rounded-xl border p-4 transition', added ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200 bg-white')}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="font-display text-[15.5px] font-semibold leading-snug text-mist-900">{s.title}</div>
-          {s.timeliness && <div className="mt-1 text-[12px] text-gamboge-700">时效 · {s.timeliness}</div>}
-          <div className="mt-1.5 text-[13px] text-mist-600"><span className="text-mist-400">角度 · </span>{s.angle}</div>
-          {s.audience && <div className="mt-0.5 text-[13px] text-mist-600"><span className="text-mist-400">读者 · </span>{s.audience}</div>}
-          {s.hook && <div className="mt-0.5 text-[13px] text-mist-600"><span className="text-mist-400">钩子 · </span>{s.hook}</div>}
-          <div className="mt-0.5 text-[13px] text-mist-500"><span className="text-mist-400">理由 · </span>{s.reason}</div>
+          <div className="font-display text-base font-semibold leading-snug text-mist-900">{s.title}</div>
+          {s.timeliness && <div className="mt-1 text-xs text-gamboge-700">时效 · {s.timeliness}</div>}
+          <div className="mt-1.5 text-sm text-mist-600"><span className="text-mist-400">角度 · </span>{s.angle}</div>
+          {s.audience && <div className="mt-0.5 text-sm text-mist-600"><span className="text-mist-400">读者 · </span>{s.audience}</div>}
+          {s.hook && <div className="mt-0.5 text-sm text-mist-600"><span className="text-mist-400">钩子 · </span>{s.hook}</div>}
+          <div className="mt-0.5 text-sm text-mist-500"><span className="text-mist-400">理由 · </span>{s.reason}</div>
           {s.source_url && <a className="text-xs text-ink-600" href={s.source_url} target="_blank" rel="noreferrer">核实热点原文</a>}
           {(s.needed_materials?.length || s.format) && (
             <div className="mt-2 flex flex-wrap gap-1">
@@ -160,14 +161,14 @@ function SuggestDrawer({ open, onClose, accountId, platform, initialFormat }: { 
       {formats.length > 1 && <Field className="mb-3" label="本批选题形态"><Select value={contentFormat} onChange={(e) => setContentFormat(e.target.value)}>{formats.map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(platform, f.key)}</option>)}</Select></Field>}
       <div className="flex gap-2">
         <Input value={direction} onChange={(e) => setDirection(e.target.value)} placeholder="方向关键词（可选），例如：时间管理" onKeyDown={(e) => isEnterWithoutComposition(e.nativeEvent) && run()} />
-        <Button variant="primary" onClick={run} loading={busy} icon={<Sparkles className="size-4" />}>生成</Button>
+        <Button variant="primary" onClick={run} loading={busy} icon={<Wand2 className="size-4" />}>生成</Button>
       </div>
       <HumanGate code="H-01" className="mt-4">每条建议都需要你单独点「入库」。这里刻意没有「全部入库」。</HumanGate>
       {!busy && <RefsNote refs={refs} callId={callId} sampleText={list.map((x) => [x.title, x.angle].filter(Boolean).join('｜')).join('\n')} className="mt-3" onRetry={run} />}
       <div className="mt-4 space-y-3">
         {busy && list.length === 0 && Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-mist-100" />)}
         {list.map((x, i) => s.ignored[i] ? null : <SuggestionCard key={i} platform={platform} s={x} added={!!s.added[i]} adding={s.adding === i} addedTopicId={s.topicIDs[i]} accountId={accountId} onAdd={() => s.add(i, x)} onIgnore={() => s.ignore(i, [x.title, x.angle].filter(Boolean).join('｜'))} onDone={onClose} />)}
-        {!busy && list.length === 0 && <Empty icon={<Sparkles className="size-5" />} title="输入一个方向，或直接生成" desc="AI 会参考账号定位档案、已确认的写作记忆和最近的选题，避免重复。" />}
+        {!busy && list.length === 0 && <Empty icon={<Lightbulb className="size-5" />} title="输入一个方向，或直接生成" desc="AI 会参考账号定位档案、已确认的写作记忆和最近的选题，避免重复。" />}
       </div>
     </Drawer>
   )
@@ -208,14 +209,14 @@ function HotSuggestDrawer({ open, onClose, accountId, platform, initialFormat }:
         <Field label="公开资讯摘要（可选）" hint="粘贴新闻或公告要点；采集关闭时仍可使用。">
           <Textarea rows={4} value={context} onChange={(e) => setContext(e.target.value)} placeholder="把公开报道或公告的要点贴在这里…" />
         </Field>
-        <Button variant="primary" onClick={run} loading={busy} icon={<Sparkles className="size-4" />}>生成热点选题</Button>
+        <Button variant="primary" onClick={run} loading={busy} icon={<Wand2 className="size-4" />}>生成热点选题</Button>
       </div>
       <HumanGate code="H-01" className="mt-4">每条建议都需要你单独点「入库」，引用热点前请核实原文。</HumanGate>
       {!busy && <RefsNote refs={refs} callId={callId} sampleText={list.map((x) => [x.title, x.angle].filter(Boolean).join('｜')).join('\n')} className="mt-3" onRetry={run} />}
       <div className="mt-4 space-y-3">
         {busy && list.length === 0 && Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-mist-100" />)}
         {list.map((x, i) => s.ignored[i] ? null : <SuggestionCard key={i} platform={platform} s={x} added={!!s.added[i]} adding={s.adding === i} addedTopicId={s.topicIDs[i]} onAdd={() => s.add(i, x)} onIgnore={() => s.ignore(i, [x.title, x.angle].filter(Boolean).join('｜'))} />)}
-        {!busy && list.length === 0 && <Empty icon={<Sparkles className="size-5" />} title="生成有时效感的选题" desc="可贴资讯摘要；仍须逐条入库。" />}
+        {!busy && list.length === 0 && <Empty icon={<Lightbulb className="size-5" />} title="生成有时效感的选题" desc="可贴资讯摘要；仍须逐条入库。" />}
       </div>
     </Drawer>
   )
@@ -321,8 +322,8 @@ function StockActionDialog({ t, mode, onClose }: { t: Topic; mode: 'verify' | 'r
     <Dialog open onClose={onClose} title={meta.title} width="max-w-lg"
       footer={<><Button variant="ghost" onClick={onClose}>取消</Button><Button variant="primary" loading={busy} disabled={!canSubmit} onClick={save}>{meta.cta}</Button></>}>
       <div className="space-y-4">
-        <p className="text-[13px] leading-relaxed text-mist-600">{meta.desc}</p>
-        <div className="rounded-lg bg-mist-50 px-3 py-2 text-[13px] font-medium text-mist-800">{t.title}</div>
+        <p className="text-sm leading-relaxed text-mist-600">{meta.desc}</p>
+        <div className="rounded-lg bg-mist-50 px-3 py-2 text-sm font-medium text-mist-800">{t.title}</div>
         {mode === 'ready' ? (
           <Field label="计划发布日" hint="可排期必须有计划日期"><Input type="date" value={plannedDate} onChange={(e) => setPlannedDate(e.target.value)} /></Field>
         ) : (
@@ -346,7 +347,7 @@ function StockWaterline({ accountId }: { accountId: string }) {
   const low = s.effective_ready < s.warn
   return (
     <Card className="stock-waterline mb-4 p-3" data-testid="topic-stock-waterline">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-mist-600">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mist-600">
         <span className="font-medium text-mist-800">选题库存</span>
         <span data-testid="stock-effective">可排期 <b className={cn('tabular-nums', low ? 'text-gamboge-700' : 'text-mist-900')}>{s.effective_ready}</b>/{s.target}</span>
         {s.stale_ready > 0 && <span className="text-gamboge-700">过期核验 {s.stale_ready}</span>}
@@ -362,7 +363,7 @@ function StockWaterline({ accountId }: { accountId: string }) {
 function ScoreBar({ label, value, tip }: { label: string; value: number | null | undefined; tip?: string }) {
   if (value == null) return null
   return (
-    <div className="flex items-center gap-1.5 text-[12px] text-mist-500" title={tip}>
+    <div className="flex items-center gap-1.5 text-xs text-mist-500" title={tip}>
       <span className="w-12 shrink-0">{label}</span>
       <div className="h-1 w-14 overflow-hidden rounded-full bg-mist-100"><div className={cn('h-full rounded-full', value >= 70 ? 'bg-success' : value >= 40 ? 'bg-ink-400' : 'bg-gamboge-400')} style={{ width: `${value}%` }} /></div>
       <span className="tabular-nums">{value}</span>
@@ -474,12 +475,12 @@ function TopicCard({ t, accountId, accountPlatform, series, focused, primed, des
       <Card data-testid={desktop ? 'desktop-topic-row' : undefined} className={cn('group relative p-4 transition hover:border-mist-300', focused && 'ring-2 ring-ink-300', desktop && focused && 'desktop-topic-row-focused', desktop && 'desktop-topic-row-card', desktop && selected && 'desktop-topic-row-selected')}>
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
-            <div className={cn('font-display text-[15px] font-semibold leading-snug text-mist-900', desktop && 'desktop-topic-row-title')}>
+            <div className={cn('font-display text-base font-semibold leading-snug text-mist-900', desktop && 'desktop-topic-row-title')}>
               {desktop ? <button type="button" className="desktop-topic-select" aria-pressed={!!selected} onClick={onSelect}>{t.pinned && <Pin className="mr-1 inline size-3.5 -translate-y-px text-ink-500" aria-label="已置顶" />}{t.title}</button> : <>{t.pinned && <Pin className="mr-1 inline size-3.5 -translate-y-px text-ink-500" aria-label="已置顶" />}{t.title}</>}
             </div>
-            {t.angle && <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-mist-500">{t.angle}</p>}
+            {t.angle && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-mist-500">{t.angle}</p>}
             {(t.audience || t.hook) && (
-              <div className={cn('mt-1.5 space-y-0.5 text-[12.5px] text-mist-500', desktop && 'desktop-topic-row-extra')}>
+              <div className={cn('mt-1.5 space-y-0.5 text-xs text-mist-500', desktop && 'desktop-topic-row-extra')}>
                 {t.audience && <div><span className="text-mist-400">读者 · </span>{t.audience}</div>}
                 {t.hook && <div className="line-clamp-1"><span className="text-mist-400">钩子 · </span>{t.hook}</div>}
               </div>
@@ -491,17 +492,17 @@ function TopicCard({ t, accountId, accountPlatform, series, focused, primed, des
               <IconButton label="更多" onClick={() => setMenu(!menu)} className="opacity-60 group-hover:opacity-100"><MoreHorizontal className="size-4" /></IconButton>
               {menu && (
                 <div className="absolute right-0 top-full z-10 mt-1 w-36 animate-fade-in rounded-lg border border-mist-200 bg-white p-1 shadow-pop" onMouseLeave={() => setMenu(false)}>
-                  <button onClick={() => { setMenu(false); setEdit(true) }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><Pencil className="size-3.5" />编辑选题卡</button>
-                  <button onClick={togglePin} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50">{t.pinned ? <><PinOff className="size-3.5" />取消置顶</> : <><Pin className="size-3.5" />置顶</>}</button>
+                  <button onClick={() => { setMenu(false); setEdit(true) }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><Pencil className="size-3.5" />编辑选题卡</button>
+                  <button onClick={togglePin} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50">{t.pinned ? <><PinOff className="size-3.5" />取消置顶</> : <><Pin className="size-3.5" />置顶</>}</button>
                   {/* FR-CX-19 库存动作：每个动作单步化。used 是采用事实（无出边），
                       dropped 的恢复是显式动作；核验只对 idea 开放（verified 用重核入口）。 */}
-                  {stock === 'dropped' && <button onClick={restoreIdea} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><RotateCcw className="size-3.5" />恢复为想法</button>}
-                  {t.status === 'pending' && stock !== 'dropped' && stock !== 'used' && <button onClick={drop} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><X className="size-3.5" />放弃</button>}
-                  {stock === 'idea' && <button onClick={() => { setMenu(false); setStockAction('verify') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><ShieldCheck className="size-3.5" />核验选题</button>}
-                  {t.status === 'pending' && stock === 'verified' && <button onClick={() => { setMenu(false); setStockAction('ready') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><CalendarDays className="size-3.5" />进入可排期</button>}
-                  {t.status === 'pending' && stock === 'verified' && <button onClick={() => { setMenu(false); setStockAction('idea') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><RotateCcw className="size-3.5" />退回想法</button>}
-                  {stock === 'ready' && <button onClick={() => void stockTransition('verified')} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-mist-50"><RotateCcw className="size-3.5" />取消排期</button>}
-                  <button onClick={remove} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-danger hover:bg-orange-50"><Trash2 className="size-3.5" />删除</button>
+                  {stock === 'dropped' && <button onClick={restoreIdea} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><RotateCcw className="size-3.5" />恢复为想法</button>}
+                  {t.status === 'pending' && stock !== 'dropped' && stock !== 'used' && <button onClick={drop} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><X className="size-3.5" />放弃</button>}
+                  {stock === 'idea' && <button onClick={() => { setMenu(false); setStockAction('verify') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><ShieldCheck className="size-3.5" />核验选题</button>}
+                  {t.status === 'pending' && stock === 'verified' && <button onClick={() => { setMenu(false); setStockAction('ready') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><CalendarDays className="size-3.5" />进入可排期</button>}
+                  {t.status === 'pending' && stock === 'verified' && <button onClick={() => { setMenu(false); setStockAction('idea') }} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><RotateCcw className="size-3.5" />退回想法</button>}
+                  {stock === 'ready' && <button onClick={() => void stockTransition('verified')} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-mist-50"><RotateCcw className="size-3.5" />取消排期</button>}
+                  <button onClick={remove} className="flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-danger hover:bg-orange-50"><Trash2 className="size-3.5" />删除</button>
                 </div>
               )}
             </div>
@@ -522,7 +523,7 @@ function TopicCard({ t, accountId, accountPlatform, series, focused, primed, des
             <ScoreBar label="契合度" value={t.score_fit} tip={t.score_reason} />
             <ScoreBar label="素材充足" value={t.score_material} tip="素材库里能支撑这个选题的素材多少" />
             <ScoreBar label="新颖度" value={t.score_novelty} tip="与本账号写过的标题越不像，分越高" />
-            {t.score_reason && <p className="pt-0.5 text-[12px] leading-snug text-mist-400">{t.score_reason}</p>}
+            {t.score_reason && <p className="pt-0.5 text-xs leading-snug text-mist-400">{t.score_reason}</p>}
           </div>
         )}
         <div className={cn('mt-3 flex items-center gap-2', desktop && 'desktop-topic-row-footer')}>
@@ -539,7 +540,7 @@ function TopicCard({ t, accountId, accountPlatform, series, focused, primed, des
               : canWrite ? <Button size="sm" variant="primary" loading={busy} onClick={start} className={cn(primed && 'animate-pulse')}>开始创作</Button> : null)}
           </div>
         </div>
-        {primed && !t.work_id && canWrite && <p className="mt-2 text-[12px] text-ink-700">这是最早采用、还没开始写的选题，点「开始创作」进入编辑器。</p>}
+        {primed && !t.work_id && canWrite && <p className="mt-2 text-xs text-ink-700">这是最早采用、还没开始写的选题，点「开始创作」进入编辑器。</p>}
       </Card>
       {edit && <TopicEditDialog t={{ ...t, account_id: t.account_id ?? accountId }} accountPlatform={accountPlatform} series={series} onClose={() => setEdit(false)} />}
       {stockAction && <StockActionDialog t={t} mode={stockAction} onClose={() => setStockAction(null)} />}
@@ -573,25 +574,22 @@ function SeriesPanel({ accountId, platform, series, topics }: { accountId: strin
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-[13px] text-mist-500">把相关选题组成系列，起草时 AI 会参考同系列前后篇的观点，保持连贯。</p>
-        {canWrite && <Button icon={<Plus className="size-4" />} onClick={() => setCreating(true)}>新建系列</Button>}
+        <p className="text-sm text-mist-500">把相关选题组成系列，起草时 AI 会参考同系列前后篇的观点，保持连贯。</p>
+        {canWrite && <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setCreating(true)}>新建系列</Button>}
       </div>
       {series.length === 0 ? <Card><Empty icon={<Layers className="size-5" />} title="还没有系列" desc="例如「职场新人 30 天」：先定好系列大纲，再把选题挂进来。"
-        action={canWrite ? <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setCreating(true)}>新建第一个系列</Button> : undefined} /></Card> : (
+        action={canWrite ? <Button variant="outline" icon={<Plus className="size-4" />} onClick={() => setCreating(true)}>新建系列</Button> : undefined} /></Card> : (
         <div className="grid gap-4 md:grid-cols-2">
           {series.map((s) => (
-            <Card key={s.id} className="p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="font-display text-[15px] font-semibold text-mist-900">{s.name}</div>
-                  {s.outline && <p className="mt-1 line-clamp-3 text-[12.5px] leading-relaxed text-mist-500">{s.outline}</p>}
-                </div>
-                {canWrite && <IconButton label="删除系列" onClick={() => remove(s)}><Trash2 className="size-3.5" /></IconButton>}
+            <Card key={s.id} className="overflow-hidden">
+              <CardHeader title={s.name} action={canWrite ? <Button variant="ghost" size="sm" onClick={() => remove(s)}>删除</Button> : undefined} />
+              <div className="px-5 pb-4">
+                {s.outline && <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-mist-500">{s.outline}</p>}
+                <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-sm text-mist-700">
+                  {topics.filter((t) => t.series_id === s.id).map((t) => <li key={t.id}>{t.title} <span className="text-xs text-mist-400">{t.status === 'adopted' ? '已采用' : t.status === 'dropped' ? '已放弃' : ''}</span></li>)}
+                </ol>
+                {canWrite && <Button size="sm" variant="ghost" className="mt-2" icon={<Wand2 className="size-3.5" />} onClick={() => setSuggestFor(s)}>补全系列选题</Button>}
               </div>
-              <ol className="mt-3 list-decimal space-y-0.5 pl-5 text-[13px] text-mist-700">
-                {topics.filter((t) => t.series_id === s.id).map((t) => <li key={t.id}>{t.title} <span className="text-[12px] text-mist-400">{t.status === 'adopted' ? '已采用' : t.status === 'dropped' ? '已放弃' : ''}</span></li>)}
-              </ol>
-              {canWrite && <Button size="sm" variant="ghost" className="mt-2" icon={<Sparkles className="size-3.5" />} onClick={() => setSuggestFor(s)}>补全系列选题</Button>}
             </Card>
           ))}
         </div>
@@ -628,7 +626,7 @@ function SeriesSuggestDrawer({ s, platform, accountId, onClose }: { s: Series; p
   }
   return (
     <Drawer open onClose={onClose} title={`补全「${s.name}」`} desc="根据总纲找出系列里还缺的选题，逐条入库。">
-      <Button variant="primary" loading={busy} icon={<Sparkles className="size-4" />} onClick={run}>{list.length ? '换一批' : '生成建议'}</Button>
+      <Button variant="primary" loading={busy} icon={<Wand2 className="size-4" />} onClick={run}>{list.length ? '换一批' : '生成建议'}</Button>
       {callId && <div className="mt-2"><AIFeedback callId={callId} sampleText={list.map((x) => [x.title, x.angle].filter(Boolean).join('｜')).join('\n')} /></div>}
       <div className="mt-4 space-y-3">
         {list.map((x, i) => add.ignored[i] ? null : <SuggestionCard key={i} platform={platform} s={x} added={!!add.added[i]} adding={add.adding === i} addedTopicId={add.topicIDs[i]} accountId={accountId} onAdd={() => add.add(i, x)} onIgnore={() => add.ignore(i, [x.title, x.angle].filter(Boolean).join('｜'))} onDone={onClose} />)}
@@ -734,6 +732,16 @@ export default function Topics() {
     else next.set('source', source)
     setParams(next, { replace: true })
   }
+  // L5：筛选无结果时给唯一清除行动；空库时只保留一个与页头同动作同文案的入口。
+  const topicFiltered = !!(topicSearch.trim() || sourceFilter !== 'all')
+  const clearTopicFilters = () => {
+    setTopicSearch('')
+    setSourceFilter('all')
+    const next = new URLSearchParams(params)
+    next.delete('q')
+    next.delete('source')
+    setParams(next, { replace: true })
+  }
   const save = async () => {
     try {
       const r = await post<{ topic: Topic; similar: string[] }>(`/accounts/${acc.id}/topics`, { title, angle, ...(topicFormat ? { format: topicFormat } : {}) })
@@ -813,13 +821,13 @@ export default function Topics() {
       <PageHeader title="选题池" desc={desktopPresentation ? '先存下想法，再决定哪一条值得开始。' : '先把想法存下来，采用后再开始创作。'}
         action={canWrite ? <>
           {desktopPresentation ? <>
-            <Button icon={<Sparkles className="size-4" />} onClick={() => setHotSuggest(true)}>热点选题</Button>
-            <Button icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button>
+            <Button variant="outline" onClick={() => setHotSuggest(true)}>热点选题</Button>
+            <Button variant="ghost" onClick={() => setSuggest(true)}>AI 选题建议</Button>
             <Button variant="primary" icon={<Plus className="size-4" />} onClick={openAddTopic}>添加选题</Button>
           </> : <>
-            <Button icon={<Plus className="size-4" />} onClick={openAddTopic}>手动添加</Button>
-            <Button icon={<Sparkles className="size-4" />} onClick={() => setHotSuggest(true)}>热点选题</Button>
-            <Button variant="primary" icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button>
+            <Button variant="primary" icon={<Plus className="size-4" />} onClick={openAddTopic}>手动添加</Button>
+            <Button variant="ghost" onClick={() => setHotSuggest(true)}>热点选题</Button>
+            <Button variant="outline" onClick={() => setSuggest(true)}>AI 选题建议</Button>
           </>}
         </> : undefined} />
       <div className={cn('mb-5 flex flex-wrap items-center gap-3', desktopPresentation && 'desktop-topic-tabs')}>
@@ -829,32 +837,40 @@ export default function Topics() {
           { value: 'dropped', label: '已放弃', count: desktopPresentation ? undefined : counts?.dropped },
           { value: 'inbox', label: desktopPresentation ? '收件箱' : <span className="inline-flex items-center gap-1"><Inbox className="size-3.5" />收件箱</span>, count: desktopPresentation ? undefined : inbox.data?.pages[0]?.total || undefined },
           { value: 'series', label: desktopPresentation ? '系列' : <span className="inline-flex items-center gap-1"><Layers className="size-3.5" />系列</span>, count: desktopPresentation ? undefined : series.data?.length || undefined },
-          { value: 'intelligence', label: desktopPresentation ? '海外情报' : <span className="inline-flex items-center gap-1"><Sparkles className="size-3.5" />海外情报</span> },
+          { value: 'intelligence', label: desktopPresentation ? '海外情报' : <span className="inline-flex items-center gap-1"><Radar className="size-3.5" />海外情报</span> },
         ]} />
-        {tab === 'pending' && !desktopPresentation && (
-          <div className="ml-auto flex items-center gap-3">
-            <label className="flex items-center gap-2 text-[12.5px] text-mist-600"><Switch label="按评分排序" checked={byScore} onChange={setByScore} />按评分排序</label>
-            {canWrite && <Button size="sm" icon={<Gauge className="size-3.5" />} loading={scoring} onClick={score}>AI 评估契合度</Button>}
-          </div>
-        )}
       </div>
-      {desktopPresentation && tab !== 'inbox' && tab !== 'series' && <div className="desktop-topic-filterbar">
-        <label className="desktop-topic-search"><Search aria-hidden="true" /><Input aria-label="搜索选题" value={topicSearch} onChange={(e) => { setTopicSearch(e.target.value); updateDesktopFilter('q', e.target.value) }} placeholder="搜索全部选题" /></label>
-        <Select aria-label="选题来源" value={sourceFilter} onChange={(e) => { setSourceFilter(e.target.value); updateDesktopFilter('source', e.target.value) }}>
-          <option value="all">全部来源</option><option value="manual">手动</option><option value="ai">AI 建议</option><option value="hot">热点</option><option value="review">复盘</option><option value="daily">每日推荐</option><option value="inbox">收件箱</option><option value="plan">运营大纲</option>
-        </Select>
-        {tab === 'pending' && <div className="desktop-topic-scorectl">
-          <label className="flex items-center gap-2 text-[12.5px] text-mist-600"><Switch label="按评分排序" checked={byScore} onChange={setByScore} />按评分排序</label>
-          {canWrite && <Button size="sm" icon={<Gauge className="size-3.5" />} loading={scoring} onClick={score}>AI 评估契合度</Button>}
-        </div>}
-      </div>}
+      {tab !== 'inbox' && tab !== 'series' && (
+        <FilterBar className={cn('mb-5', desktopPresentation && 'desktop-topic-filterbar')}>
+          <FilterSearch
+            className={desktopPresentation ? 'desktop-topic-search' : 'w-60'}
+            aria-label="搜索选题"
+            value={topicSearch}
+            onChange={(e) => { setTopicSearch(e.target.value); updateDesktopFilter('q', e.target.value) }}
+            placeholder={desktopPresentation ? '搜索全部选题' : '搜索选题标题或角度'}
+          />
+          <FilterSelect aria-label="选题来源" width={desktopPresentation ? undefined : 144} value={sourceFilter} onChange={(e) => { setSourceFilter(e.target.value); updateDesktopFilter('source', e.target.value) }}>
+            <option value="all">全部来源</option><option value="manual">手动</option><option value="ai">AI 建议</option><option value="hot">热点</option><option value="review">复盘</option><option value="daily">每日推荐</option><option value="inbox">收件箱</option><option value="plan">运营大纲</option>
+          </FilterSelect>
+          {tab === 'pending' && (
+            <div className={cn('flex items-center gap-2', desktopPresentation ? 'desktop-topic-scorectl' : 'ml-auto')}>
+              <label className="flex items-center gap-2 text-xs text-mist-600"><Switch label="按评分排序" checked={byScore} onChange={setByScore} />按评分排序</label>
+              {canWrite && <Button size="sm" variant="ghost" icon={<Gauge className="size-3.5" />} loading={scoring} onClick={score}>AI 评估契合度</Button>}
+            </div>
+          )}
+        </FilterBar>
+      )}
       {tab === 'pending' && <StockWaterline accountId={acc.id} />}
       {desktopPresentation ? <div className="desktop-topic-layout" data-testid="desktop-topics-layout">
         <section className="desktop-topic-list" data-testid="desktop-topic-list" aria-label="选题列表">
           {tab === 'inbox' ? <InboxPanel accountId={acc.id} /> : tab === 'series' ? <SeriesPanel platform={acc.platform} accountId={acc.id} series={series.data ?? []} topics={list} /> : desktopShown.length === 0 ? (
-            <Empty className="desktop-topic-empty" icon={<Lightbulb className="size-5" />} title={topicSearch || sourceFilter !== 'all' ? '没有符合筛选条件的选题' : tab === 'pending' ? '还没有待定的选题' : tab === 'adopted' ? '还没有采用的选题' : '没有放弃的选题'}
-              desc={topicSearch || sourceFilter !== 'all' ? '试试调整关键词或来源。' : tab === 'pending' ? '手动记下一个想法，或者让 AI 根据账号定位给些建议。' : undefined}
-              action={canWrite && tab === 'pending' ? <div className="flex flex-wrap justify-center gap-2"><Button variant="primary" icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button><Button icon={<Plus className="size-4" />} onClick={openAddTopic}>手动添加</Button></div> : undefined} />
+            <Empty className="desktop-topic-empty" icon={<Lightbulb className="size-5" />} title={topicFiltered ? '没有符合筛选条件的选题' : tab === 'pending' ? '还没有待定的选题' : tab === 'adopted' ? '还没有采用的选题' : '没有放弃的选题'}
+              desc={topicFiltered ? '试试调整关键词或来源。' : tab === 'pending' ? '先记下一个想法，或让 AI 给些建议。' : undefined}
+              action={topicFiltered
+                ? <Button variant="outline" onClick={clearTopicFilters}>清除筛选</Button>
+                : canWrite && tab === 'pending'
+                  ? <Button variant="outline" icon={<Plus className="size-4" />} onClick={openAddTopic}>添加选题</Button>
+                  : undefined} />
           ) : <>
             {tab === 'pending' && byScore && <p className="desktop-topic-score-note"><BookOpen className="mr-1 inline size-3.5" />综合排序 = 契合度、素材充足度、新颖度的加权；只是参考，不预测阅读量。</p>}
             {desktopShown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} desktop selected={t.id === selectedTopic?.id} onSelect={() => setSelectedTopicId(t.id)} />)}
@@ -898,12 +914,16 @@ export default function Topics() {
           </> : <div className="desktop-topic-detail-empty"><div className="desktop-topic-detail-icon"><Lightbulb className="size-5" /></div><h2>{tab === 'series' ? '系列与选题' : tab === 'inbox' ? '灵感收件箱' : '选题详情'}</h2><p>{tab === 'series' ? '把相关选题组成系列，起草时可以参考前后篇的观点。' : tab === 'inbox' ? '逐条整理收件箱里的灵感，再决定转成选题还是素材。' : '选择一条选题，在这里查看角度、参考与来源。'}</p></div>}
         </aside>
       </div> : tab === 'inbox' ? <InboxPanel accountId={acc.id} /> : tab === 'series' ? <SeriesPanel platform={acc.platform} accountId={acc.id} series={series.data ?? []} topics={list} /> : shown.length === 0 ? (
-        <Card><Empty icon={<Lightbulb className="size-5" />} title={tab === 'pending' ? '还没有待定的选题' : tab === 'adopted' ? '还没有采用的选题' : '没有放弃的选题'}
-          desc={tab === 'pending' ? '手动记下一个想法，或者让 AI 根据账号定位给些建议。' : undefined}
-          action={canWrite && tab === 'pending' ? <Button variant="primary" icon={<Sparkles className="size-4" />} onClick={() => setSuggest(true)}>AI 选题建议</Button> : undefined} /></Card>
+        <Card><Empty icon={<Lightbulb className="size-5" />} title={topicFiltered ? '没有符合筛选条件的选题' : tab === 'pending' ? '还没有待定的选题' : tab === 'adopted' ? '还没有采用的选题' : '没有放弃的选题'}
+          desc={topicFiltered ? '试试调整关键词或来源。' : tab === 'pending' ? '先记下一个想法，或让 AI 给些建议。' : undefined}
+          action={topicFiltered
+            ? <Button variant="outline" onClick={clearTopicFilters}>清除筛选</Button>
+            : canWrite && tab === 'pending'
+              ? <Button variant="outline" icon={<Plus className="size-4" />} onClick={openAddTopic}>手动添加</Button>
+              : undefined} /></Card>
       ) : (
         <>
-          {tab === 'pending' && byScore && <p className="mb-3 text-[12px] text-mist-400"><BookOpen className="mr-1 inline size-3.5" />综合排序 = 契合度、素材充足度、新颖度的加权；只是参考，不预测阅读量。</p>}
+          {tab === 'pending' && byScore && <p className="mb-3 text-xs text-mist-400"><BookOpen className="mr-1 inline size-3.5" />综合排序 = 契合度、素材充足度、新颖度的加权；只是参考，不预测阅读量。</p>}
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{shown.map((t) => <TopicCard key={t.id} t={t} accountId={acc.id} accountPlatform={acc.platform} series={series.data ?? []} focused={t.id === focus} primed={t.id === startId} />)}</div>
         </>
       )}
@@ -918,7 +938,7 @@ export default function Topics() {
           <Field label="切入角度（可选）"><Textarea rows={3} value={angle} onChange={(e) => setAngle(e.target.value)} /></Field>
           {platformFormatDefs(acc.platform).length > 1 && <Field label="预计形态"><Select value={topicFormat} onChange={(e) => setTopicFormat(e.target.value)}><option value="">不限</option>{platformFormatDefs(acc.platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(acc.platform, f.key)}</option>)}</Select></Field>}
           {similar.length > 0 && <Notice tone="gamboge">刚才入库的选题与「{similar.join('」「')}」相似，可以继续保留，也可以去删掉。</Notice>}
-          <p className="text-[12px] text-mist-400">入库后可在卡片菜单里补充读者、钩子、需要的素材和计划发布日。</p>
+          <p className="text-xs text-mist-400">入库后可在卡片菜单里补充读者、钩子、需要的素材和计划发布日。</p>
         </div>
       </Dialog>
     </div>

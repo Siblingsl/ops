@@ -68,10 +68,10 @@ export function ShortcutHelp({ open, onClose }: { open: boolean; onClose: () => 
       <div className="space-y-4">
         {groups.map((g) => (
           <div key={g}>
-            <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-mist-400">{g}</p>
+            <p className="mb-1.5 text-xs font-semibold text-mist-400">{g}</p>
             <div className="divide-y divide-mist-100 rounded-lg border border-mist-100">
               {shortcutList.filter((s) => s.group === g).map((s) => (
-                <div key={s.label} className="flex items-center justify-between px-3 py-1.5 text-[13px] text-mist-700">
+                <div key={s.label} className="flex items-center justify-between px-3 py-1.5 text-sm text-mist-700">
                   {s.label}
                   <span className="flex gap-1">{s.keys.map((k) => <Kbd key={k}>{k}</Kbd>)}</span>
                 </div>
@@ -337,31 +337,31 @@ export function CommandPalette({ open, onOpenChange, help, onHelpChange }: {
               <Search className="size-4 shrink-0 text-mist-400" />
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKeyDown}
                 placeholder="搜索作品、选题、素材，或输入命令（支持拼音首字母）"
-                className="h-12 min-w-0 flex-1 bg-transparent text-[14.5px] text-mist-900 outline-none placeholder:text-mist-400" />
+                className="h-12 min-w-0 flex-1 bg-transparent text-base text-mist-900 outline-none placeholder:text-mist-400" />
               {acc && <PlatformMark platform={acc.platform} size="sm" />}
               <Kbd>Esc</Kbd>
             </div>
             <div ref={listRef} className="scrollbar-thin max-h-[56vh] overflow-y-auto p-1.5">
-              {items.length === 0 && <p className="py-10 text-center text-[13px] text-mist-400">{search.isFetching ? '搜索中…' : '没有匹配的结果'}</p>}
+              {items.length === 0 && <p className="py-10 text-center text-sm text-mist-400">{search.isFetching ? '搜索中…' : '没有匹配的结果'}</p>}
               {items.map((c, i) => {
                 const head = c.group !== lastGroup
                 lastGroup = c.group
                 const Icon = c.icon
                 return (
                   <div key={c.id + i}>
-                    {head && <div className="px-2.5 pb-1 pt-2 text-[11px] font-semibold tracking-wider text-mist-400">{c.group}</div>}
+                    {head && <div className="px-2.5 pb-1 pt-2 text-xs font-semibold text-mist-400">{c.group}</div>}
                     <button type="button" data-idx={i} onMouseEnter={() => setIdx(i)} onClick={() => c.run()}
-                      className={cn('flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] transition',
+                      className={cn('flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition',
                         i === idx ? 'bg-ink-50 text-ink-800' : 'text-mist-700')}>
                       <Icon className={cn('size-4 shrink-0', i === idx ? 'text-ink-600' : 'text-mist-400')} />
                       <span className="min-w-0 flex-1 truncate">{c.label}</span>
-                      {c.hint && <span className="shrink-0 text-[11.5px] text-mist-400">{c.hint}</span>}
+                      {c.hint && <span className="shrink-0 text-xs text-mist-400">{c.hint}</span>}
                     </button>
                   </div>
                 )
               })}
             </div>
-            <div className="flex items-center gap-3 border-t border-mist-100 bg-mist-50/60 px-4 py-2 text-[11.5px] text-mist-400">
+            <div className="flex items-center gap-3 border-t border-mist-100 bg-mist-50/60 px-4 py-2 text-xs text-mist-400">
               <span><Kbd>↑</Kbd> <Kbd>↓</Kbd> 选择</span>
               <span><Kbd>Enter</Kbd> 打开</span>
               <span className="ml-auto"><Kbd>?</Kbd> 全部快捷键</span>

@@ -26,7 +26,7 @@
 
 .device-page-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   color: var(--ops-text);
@@ -229,7 +229,7 @@
   height: 20px;
   padding: 0;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-subtle);
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease;
@@ -282,7 +282,7 @@
   gap: 8px;
   padding: 8px 12px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-subtle);
   cursor: pointer;
 }
@@ -311,7 +311,7 @@
   margin: 0;
   padding: 10px 12px;
   border: 1px solid var(--ops-gamboge-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-gamboge-soft);
   color: var(--ops-warn-text);
   font-size: 12px;
@@ -425,7 +425,7 @@
   min-height: 32px;
   padding: 0 14px;
   border: 1px solid var(--ops-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ops-surface);
   color: var(--ops-text);
   font-size: 12px;
@@ -528,7 +528,7 @@
   max-width: 520px;
   max-height: 70dvh;
   border: 1px solid var(--ops-border);
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--ops-surface);
   box-shadow: var(--shadow-pop);
   outline: none;

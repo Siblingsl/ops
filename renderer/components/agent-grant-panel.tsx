@@ -151,7 +151,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
       {!grant ? (
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3 rounded-xl border border-mist-200 px-3.5 py-2.5">
-            <span className="shrink-0 text-[13px] text-mist-500">动作类型</span>
+            <span className="shrink-0 text-sm text-mist-500">动作类型</span>
             <Select
               value={actionType}
               onChange={(e) => setActionType(e.target.value as AgentGrantActionType)}
@@ -160,7 +160,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
               <option value="readonly">只读查询</option>
               <option value="summary">本地确定性汇总</option>
             </Select>
-            <span className="min-w-0 flex-1 text-[12px] text-mist-500">{actionMeta[actionType].hint}</span>
+            <span className="min-w-0 flex-1 text-xs text-mist-500">{actionMeta[actionType].hint}</span>
           </div>
           {worksQuery.isLoading ? <Spinner className="mx-auto" /> : works.length === 0 ? (
             <Empty icon={<FileText className="size-5" />} title="当前账号没有可授权的作品" />
@@ -178,8 +178,8 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                         aria-label={`勾选作品 ${w.title || '未命名作品'}`}
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[14px] font-medium text-mist-900">{w.title || '未命名作品'}</span>
-                        <span className="mt-0.5 block text-[12px] text-mist-500">{formatLabel[w.content_format] ?? w.content_format}</span>
+                        <span className="block truncate text-base font-medium text-mist-900">{w.title || '未命名作品'}</span>
+                        <span className="mt-0.5 block text-xs text-mist-500">{formatLabel[w.content_format] ?? w.content_format}</span>
                       </span>
                       <StatusBadge status={w.status} />
                     </label>
@@ -189,7 +189,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
             </ul>
           )}
           <div className="flex items-center justify-between gap-3 pt-1">
-            <span className="text-[13px] text-mist-500">已勾选 {selected.size} 项（上限 {AGENT_GRANT_MAX_ITEMS} 项）</span>
+            <span className="text-sm text-mist-500">已勾选 {selected.size} 项（上限 {AGENT_GRANT_MAX_ITEMS} 项）</span>
             <Button
               variant="primary"
               disabled={selected.size === 0 || worksQuery.isLoading}
@@ -202,10 +202,10 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="rounded-xl border border-gamboge-200 bg-gamboge-50 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-gamboge-800">
+          <div className="rounded-xl border border-gamboge-200 bg-gamboge-50 px-3.5 py-2.5 text-xs leading-relaxed text-gamboge-800">
             授权凭证仅本次在内存展示一次，不落本机存储；有效期 {AGENT_GRANT_TTL_MINUTES} 分钟，一次性使用。请逐项点击「执行此项」，系统不自动执行整份清单。
             {grant.token && (
-              <code className="mt-1.5 block break-all rounded-md bg-white/70 px-2 py-1 text-[11.5px] text-mist-700">{grant.token}</code>
+              <code className="mt-1.5 block break-all rounded-md bg-white/70 px-2 py-1 text-xs text-mist-700">{grant.token}</code>
             )}
           </div>
           <ul className="flex flex-col gap-2">
@@ -217,16 +217,16 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                 <li key={it.item_id}>
                   <Card className="flex flex-col gap-2 px-3.5 py-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-mist-900">
+                      <span className="min-w-0 flex-1 truncate text-base font-medium text-mist-900">
                         {summary?.title ?? works.find((w) => w.id === it.item_id)?.title ?? '未命名作品'}
                       </span>
-                      <span className="text-[12px] text-mist-500">{meta.label}</span>
+                      <span className="text-xs text-mist-500">{meta.label}</span>
                     </div>
                     {summary?.summary_text && (
-                      <p className="text-[12.5px] leading-relaxed text-mist-600">{summary.summary_text}</p>
+                      <p className="text-xs leading-relaxed text-mist-600">{summary.summary_text}</p>
                     )}
                     {summary && (
-                      <div className="grid gap-1 text-[12.5px] text-mist-600 sm:grid-cols-2">
+                      <div className="grid gap-1 text-xs text-mist-600 sm:grid-cols-2">
                         <span>形态：{summary.format_family || summary.content_format}</span>
                         <span>状态：{summary.status}</span>
                         <span>账号：{summary.account_name}</span>
@@ -236,10 +236,10 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
                       </div>
                     )}
                     {state.status === 'failed' && (
-                      <p className="text-[12.5px] text-danger">{state.errorMessage || '执行未成功，可单项重试。'}</p>
+                      <p className="text-xs text-danger">{state.errorMessage || '执行未成功，可单项重试。'}</p>
                     )}
                     {state.status === 'failed' && state.errorCode === 'grant_manifest_mismatch' && (
-                      <p className="text-[12.5px] leading-relaxed text-gamboge-800">授权绑定已失效，重试不会通过；请重新发起授权并逐项确认。</p>
+                      <p className="text-xs leading-relaxed text-gamboge-800">授权绑定已失效，重试不会通过；请重新发起授权并逐项确认。</p>
                     )}
                     <div className="flex items-center gap-2">
                       {state.status === 'pending' && (
@@ -264,7 +264,7 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
             })}
           </ul>
           <div className="flex items-center justify-between gap-3 pt-1">
-            <span className="text-[13px] text-mist-500">待执行 {pendingCount} 项</span>
+            <span className="text-sm text-mist-500">待执行 {pendingCount} 项</span>
             <Button size="sm" variant="ghost" disabled={pendingCount === 0} onClick={() => void revokePending()} icon={<Ban className="size-3.5" />}>
               撤销未执行项
             </Button>
@@ -279,12 +279,12 @@ export function AgentGrantPanel({ accountId, onClose }: { accountId: string; onC
         desc="授权仅用于只读查询 / 本地确定性汇总，不含写入、草稿入库或外部发布。"
         width="max-w-md"
       >
-        <p autoFocus className="text-[13px] leading-relaxed text-mist-600">
+        <p autoFocus className="text-sm leading-relaxed text-mist-600">
           将为 {selectedWorks.length} 项作品申请授权；动作类型：{actionMeta[actionType].label}；有效期 {AGENT_GRANT_TTL_MINUTES} 分钟；凭证一次性使用，不落本机存储。
         </p>
         <ul className="mt-3 flex max-h-40 flex-col gap-1.5 overflow-y-auto">
           {selectedWorks.map((w) => (
-            <li key={w.id} className="flex items-center gap-2 text-[12.5px] text-mist-700">
+            <li key={w.id} className="flex items-center gap-2 text-xs text-mist-700">
               <FileText className="size-3.5 text-mist-400" />
               <span className="truncate">{w.title || '未命名作品'}</span>
             </li>

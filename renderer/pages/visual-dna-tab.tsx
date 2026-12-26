@@ -28,23 +28,23 @@ const fontLabel = (font: CXVisualDNATokens['font_stack']) => ({
 }[font])
 
 function DnaPreview({ title, version, tokens, logo }: { title: string; version?: string; tokens: CXVisualDNATokens | null; logo?: AccountLibraryAsset }) {
-  if (!tokens) return <div className="rounded-[11px] border border-dashed border-mist-200 p-4 text-sm text-mist-500">尚未保存视觉 DNA</div>
+  if (!tokens) return <div className="rounded-lg border border-dashed border-mist-200 p-4 text-sm text-mist-500">尚未保存视觉 DNA</div>
   const watermark = tokens.watermark.text.trim()
   return (
-    <div className="overflow-hidden rounded-[11px] border border-mist-200" data-testid={title === '当前已保存 DNA' ? 'visual-dna-current-preview' : 'visual-dna-draft-preview'}>
+    <div className="overflow-hidden rounded-lg border border-mist-200" data-testid={title === '当前已保存 DNA' ? 'visual-dna-current-preview' : 'visual-dna-draft-preview'}>
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-mist-100 bg-mist-50 px-3 py-2 text-xs font-medium text-mist-600">
         <span>{title}</span>
         {version && <span className="font-normal text-mist-400">{version}</span>}
       </div>
       <div className="relative min-h-[188px] p-4" style={{ backgroundColor: tokens.palette.background, color: tokens.palette.text, fontFamily: fontCss(tokens.font_stack), borderRadius: tokens.radius, padding: `${16 * Number(tokens.spacing_scale)}px` }}>
-        <div className="mb-2 text-[11px]" style={{ color: tokens.palette.muted }}>系统字体：{fontLabel(tokens.font_stack)} · {fontCss(tokens.font_stack)}</div>
+        <div className="mb-2 text-xs" style={{ color: tokens.palette.muted }}>系统字体：{fontLabel(tokens.font_stack)} · {fontCss(tokens.font_stack)}</div>
         <h4 className="mb-2 font-semibold" style={{ color: tokens.palette.primary }}>把内容讲清楚，再讲漂亮</h4>
         <p className="text-sm leading-relaxed">用清楚的层次承载观点，让读者更容易读完这一段。</p>
         <p className="mt-2 text-xs" style={{ color: tokens.palette.secondary }}>视觉卡片预览 · {tokens.card_template_default} · {tokens.card_ratio_default}</p>
         {tokens.logo_asset_id && (logo
           ? <img src={assetUrl(logo.url)} alt={logo.alt_text || '账号 Logo'} className="mt-2 size-10 rounded object-contain" />
           : <span className="mt-2 inline-block text-xs text-mist-500">Logo 资产：{tokens.logo_asset_id}</span>)}
-        {watermark && <span className={`absolute bottom-2 text-[10px] ${tokens.watermark.position === 'bottom-left' ? 'left-3' : 'right-3'}`} style={{ opacity: Number(tokens.watermark.opacity), color: tokens.palette.muted }}>{watermark}</span>}
+        {watermark && <span className={`absolute bottom-2 text-xs ${tokens.watermark.position === 'bottom-left' ? 'left-3' : 'right-3'}`} style={{ opacity: Number(tokens.watermark.opacity), color: tokens.palette.muted }}>{watermark}</span>}
       </div>
     </div>
   )
@@ -174,9 +174,9 @@ export default function VisualDNATab({ account }: { account: Account }) {
   if (!draft || currentQuery.isLoading) return <div className="rounded-xl border border-mist-200 bg-white p-5 text-sm text-mist-500">正在读取账号视觉 DNA…</div>
 
   return (
-    <div className="space-y-[14px]" data-testid="visual-dna-tab">
+    <div className="space-y-4" data-testid="visual-dna-tab">
       <Card className="overflow-hidden border-0 shadow-card">
-        <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]" title="账号视觉 DNA" desc="按账号保存版本化的配色、字体和组图默认值。这里只改令牌，不覆盖旧自定义主题、作者样式或已完成产物。" />
+        <CardHeader className="items-start gap-5 border-0 p-[20px_20px_12px] [&>div>h3]:text-lg [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:[&>div>p]:mt-1 [&>div>p]:max-w-[860px] [&>div>p]:text-xs [&>div>p]:leading-[1.65] [&>div:last-child]:gap-2" title="账号视觉 DNA" desc="按账号保存版本化的配色、字体和组图默认值。这里只改令牌，不覆盖旧自定义主题、作者样式或已完成产物。" />
         <div className="space-y-4 px-5 pb-5 pt-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={current?.version ? 'green' : 'gray'}>{current?.version ? `当前版本 v${current.version}` : '当前版本 v0 · 尚未保存'}</Badge>
@@ -204,7 +204,7 @@ export default function VisualDNATab({ account }: { account: Account }) {
           <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[1041px]:grid-cols-2" data-testid="visual-dna-token-grid">
             {(['primary', 'secondary', 'background', 'text', 'muted'] as const).map((key) => (
               <Field key={key} className="min-w-0" label={{ primary: '主色', secondary: '辅色', background: '背景色', text: '正文色', muted: '辅助文字色' }[key]}>
-                <div className="flex min-w-0 gap-2"><Input aria-label={`${{ primary: '主色', secondary: '辅色', background: '背景色', text: '正文色', muted: '辅助文字色' }[key]}颜色`} type="color" className="h-9 w-[42px] shrink-0 cursor-pointer rounded-[9px] border border-mist-200 bg-white p-0" style={{ width: 42, height: 36, borderRadius: 9, padding: 0 }} value={draft.palette[key].toLowerCase()} disabled={!canManage || busy} title={lockedReason || undefined} onChange={(event) => update((value) => ({ ...value, palette: { ...value.palette, [key]: event.target.value.toUpperCase() } }))} />
+                <div className="flex min-w-0 gap-2"><Input aria-label={`${{ primary: '主色', secondary: '辅色', background: '背景色', text: '正文色', muted: '辅助文字色' }[key]}颜色`} type="color" className="h-9 w-[42px] shrink-0 cursor-pointer rounded-lg border border-mist-200 bg-white p-0" style={{ width: 42, height: 36, borderRadius: 9, padding: 0 }} value={draft.palette[key].toLowerCase()} disabled={!canManage || busy} title={lockedReason || undefined} onChange={(event) => update((value) => ({ ...value, palette: { ...value.palette, [key]: event.target.value.toUpperCase() } }))} />
                   <Input aria-label={`${{ primary: '主色', secondary: '辅色', background: '背景色', text: '正文色', muted: '辅助文字色' }[key]}十六进制`} className="min-w-0 font-mono text-xs" value={draft.palette[key]} disabled={!canManage || busy} title={lockedReason || undefined} onChange={(event) => update((value) => ({ ...value, palette: { ...value.palette, [key]: event.target.value.toUpperCase() } }))} /></div>
               </Field>
             ))}
@@ -268,12 +268,12 @@ export default function VisualDNATab({ account }: { account: Account }) {
       </Card>
 
       <Card className="overflow-hidden border-0 shadow-card">
-        <CardHeader className="items-start gap-[18px] border-0 p-[18px_20px_12px] [&>div>h3]:text-[16px] [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:tracking-[-0.012em] [&>div>p]:mt-[5px] [&>div>p]:max-w-[860px] [&>div>p]:text-[12.5px] [&>div>p]:leading-[1.65] [&>div:last-child]:gap-[7px]" title="视觉 DNA 历史" desc="历史令牌保持完整；回滚会复制所选版本并创建一个新版本。" />
+        <CardHeader className="items-start gap-5 border-0 p-[20px_20px_12px] [&>div>h3]:text-lg [&>div>h3]:font-bold [&>div>h3]:leading-[1.35] [&>div>h3]:[&>div>p]:mt-1 [&>div>p]:max-w-[860px] [&>div>p]:text-xs [&>div>p]:leading-[1.65] [&>div:last-child]:gap-2" title="视觉 DNA 历史" desc="历史令牌保持完整；回滚会复制所选版本并创建一个新版本。" />
         <div className="px-5 pb-5 pt-2">
           {history.isError ? <PageState loading={false} error={history.error} retrying={history.isFetching} onRetry={() => void history.refetch()} /> : history.isLoading ? <p className="text-sm text-mist-500">正在读取历史版本…</p> : versions.length === 0 ? <p className="text-sm text-mist-500">尚无历史版本。</p> : (
             <ol className="divide-y divide-mist-100" data-testid="visual-dna-history">
               {versions.map((item) => (
-                <li key={item.version} data-testid={`visual-dna-version-${item.version}`} className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
+                <li key={item.version} data-testid={`visual-dna-version-${item.version}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div className="min-w-0"><div className="text-sm font-medium text-mist-800">v{item.version}{item.version === current?.version && <Badge className="ml-2" tone="green">当前</Badge>}</div>
                     <div className="mt-1 min-w-0 break-all font-mono text-xs text-mist-500">{item.tokens_hash}</div><div className="mt-1 text-xs text-mist-500">{item.created_at ? new Date(item.created_at).toLocaleString() : ''}</div></div>
                   {canManage && item.version !== current?.version && <Button variant="secondary" size="sm" disabled={busy || !item.tokens} title={lockedReason || undefined} onClick={() => void rollback(item)}>回滚为新版本</Button>}

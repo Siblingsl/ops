@@ -1,4 +1,4 @@
-import { Loader2, Sparkles, Star } from 'lucide-react'
+import { Loader2, Stethoscope, Star, Wand2 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -288,8 +288,8 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
     return (
       <div key={t.text} className={cn('group flex items-start gap-2 rounded-lg border px-3 py-2 transition hover:border-ink-300', title === t.text ? 'border-ink-400 bg-ink-50' : 'border-mist-200')}>
         <button type="button" onClick={() => pickTitle(t.text)} className="min-w-0 flex-1 cursor-pointer text-left">
-          <div className="text-[13.5px] font-medium text-mist-800">{t.text}</div>
-          <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-mist-400">
+          <div className="text-sm font-medium text-mist-800">{t.text}</div>
+          <div className="mt-1 flex flex-wrap items-center gap-1 text-xs text-mist-400">
             <span className={cn(t.over_limit && 'font-medium text-danger')}>{t.chars} 字{t.over_limit ? '（超出）' : ''}</span>
             {(t.features ?? []).map((f) => (
               <span key={f} className={cn('rounded px-1', t.strong_hits?.includes(f) ? 'bg-gamboge-100 text-gamboge-800' : 'bg-mist-100')}
@@ -302,7 +302,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
             <Star className="size-3.5" fill={fav ? 'currentColor' : 'none'} />
           </button>
           {!readOnly && (
-            <button type="button" disabled={!!rewriting} onClick={() => rewriteOne(t.text)} className="cursor-pointer text-[11px] text-mist-400 opacity-0 transition hover:text-ink-600 group-hover:opacity-100 disabled:opacity-50">
+            <button type="button" disabled={!!rewriting} onClick={() => rewriteOne(t.text)} className="cursor-pointer text-xs text-mist-400 opacity-0 transition hover:text-ink-600 group-hover:opacity-100 disabled:opacity-50">
               {rewriting === t.text ? <Loader2 className="size-3 animate-spin" /> : '再改写 3 个'}
             </button>
           )}
@@ -313,20 +313,20 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
   const extras = <>
     {favs.length > 0 && (
       <div>
-        <div className="mb-1.5 text-[12px] font-medium text-mist-600">收藏的候选</div>
+        <div className="mb-1.5 text-xs font-medium text-mist-600">收藏的候选</div>
         <div className="grid gap-2">{favs.map(titleRow)}</div>
       </div>
     )}
     {titles.length > 0 && (
       <div className="space-y-3 rounded-xl bg-mist-50/70 p-3">
-        <div className="flex flex-wrap items-center gap-2 text-[12px] text-mist-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-mist-500">
           {internalName ? '内部名称工作台' : '标题工作台'}
           {strong.length > 0 && <span>· 你过去表现较好的标题常见特征：{strong.map((s) => <Badge key={s} tone="gamboge" className="ml-1">{s}</Badge>)}</span>}
           <span className="text-mist-400">只展示可解释的特征，不做热度预测</span>
         </div>
         {groups.map((g) => (
           <div key={g}>
-            <div className="mb-1 text-[11.5px] font-medium text-mist-500">{g}</div>
+            <div className="mb-1 text-xs font-medium text-mist-500">{g}</div>
             {/* 候选标题要整句可读：三栏布局下 1280 主流视口的中栏只有约 400px，两列会把 20 字候选挤成每行 4 字（Web 2F-3 修复同理），固定单列。 */}
             <div className="grid gap-2">{titles.filter((t) => t.style.replace('（改写自候选）', '') === g).map(titleRow)}</div>
           </div>
@@ -339,7 +339,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
         <div className="flex gap-2">
           <Textarea rows={2} value={summary} disabled={readOnly} onChange={(e) => setSummary(e.target.value)} invalid={runeLen(summary) > 120}
             onBlur={() => summary !== work.summary && runeLen(summary) <= 120 && save({ summary })} />
-          {!readOnly && <Button icon={<Sparkles className="size-4" />} loading={busy === 's'} onClick={genSummary}>生成</Button>}
+          {!readOnly && <Button icon={<Wand2 className="size-4" />} loading={busy === 's'} onClick={genSummary}>生成</Button>}
         </div>
       </Field>
     ) : (
@@ -363,7 +363,7 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
   </>
   return (
     <Card id="step-title" className={cn('scroll-mt-32 p-5', hidden && 'hidden')}>
-      <h2 className="mb-4 font-display text-[17px] font-bold text-mist-900">{internalName ? '内部名称与话题' : wx ? '标题与摘要' : '标题与话题'}</h2>
+      <h2 className="mb-4 text-lg font-bold text-mist-900">{internalName ? '内部名称与话题' : wx ? '标题与摘要' : '标题与话题'}</h2>
       <div className="space-y-4">
         <Field className={desktopPresentation ? 'desktop-title-main' : undefined} label={internalName ? '内部名称（仅系统内使用）' : '标题'} counter={titleMax > 0 ? { value: runeLen(title), max: titleMax } : undefined}
           hint={internalName ? '用于系统识别、检索和数据匹配，不会作为微头条发布标题或导出正文。' : toutiao ? '今日头条文章发布标题；平台字数上限待实测（V-025）。' : wx ? '公众号标题不超过 32 字' : '小红书标题字数上限待核实（V-012），暂按 20 字提示'}>
@@ -378,9 +378,9 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
                   const value = titleInput.current
                   if (value !== work.title && !(wx && runeLen(value) > 32)) { titleEdited(value); void save({ title: value }) }
                 }, 0)
-              }} className="font-display text-[15px] font-semibold" />
-            {!desktopPresentation && !readOnly && <Button className="desktop-title-generate" icon={<Sparkles className="size-4" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={genTitles}>候选</Button>}
-            {!desktopPresentation && !readOnly && !internalName && <Button variant="secondary" icon={diagnosisBusy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+              }} className="text-base font-semibold" />
+            {!desktopPresentation && !readOnly && <Button className="desktop-title-generate" icon={<Wand2 className="size-4" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={genTitles}>候选</Button>}
+            {!desktopPresentation && !readOnly && !internalName && <Button variant="secondary" icon={diagnosisBusy ? <Loader2 className="size-4 animate-spin" /> : <Stethoscope className="size-4" />}
               disabled={!title.trim() || busy !== null && !diagnosisBusy} onFocus={() => { titleDiagnosisFocus.current = true }}
               onClick={() => void runTitleDiagnosis()}>{diagnosisBusy ? '取消诊断' : '诊断标题'}</Button>}
           </div>
@@ -390,15 +390,15 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
             {!readOnly && <Badge tone="green">自动保存</Badge>}
           </div>}
           {desktopPresentation && !readOnly && !internalName && <div className="desktop-title-actions">
-            <Button size="sm" variant="secondary" icon={<Sparkles className="size-3.5" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={toggleTitleWorkbench}>标题工作台</Button>
-            {wx && <Button size="sm" variant="ghost" icon={diagnosisBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />} disabled={!title.trim() || busy !== null && !diagnosisBusy} onFocus={() => { titleDiagnosisFocus.current = true }} onClick={() => void runTitleDiagnosis()}>{diagnosisBusy ? '取消诊断' : '诊断标题'}</Button>}
+            <Button size="sm" variant="secondary" icon={<Wand2 className="size-3.5" />} loading={busy === 't'} disabled={busy !== null && busy !== 't'} onClick={toggleTitleWorkbench}>标题工作台</Button>
+            {wx && <Button size="sm" variant="ghost" icon={diagnosisBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Stethoscope className="size-3.5" />} disabled={!title.trim() || busy !== null && !diagnosisBusy} onFocus={() => { titleDiagnosisFocus.current = true }} onClick={() => void runTitleDiagnosis()}>{diagnosisBusy ? '取消诊断' : '诊断标题'}</Button>}
             <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>诊断历史</Button>
             <Button size="sm" variant="ghost" disabled={!localRules} onClick={() => setRulePreviewOpen((open) => !open)}>规则预览</Button>
             {wx && <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => void genSummary()}>生成摘要</Button>}
           </div>}
         </Field>
         {readOnly && !internalName && <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>查看历史诊断</Button>}
-        {localRules && !internalName && (!desktopPresentation || rulePreviewOpen) && <div className="desktop-rule-preview rounded-lg border border-mist-200 bg-mist-50/60 px-3 py-2 text-[11.5px] text-mist-500" data-testid="title-rule-preview">
+        {localRules && !internalName && (!desktopPresentation || rulePreviewOpen) && <div className="desktop-rule-preview rounded-lg border border-mist-200 bg-mist-50/60 px-3 py-2 text-xs text-mist-500" data-testid="title-rule-preview">
           本地规则预览 {localRules.ruleScore}/{localRules.ruleMax}{localRules.coverage === 'partial' ? ' · 部分依据' : ''} · 只按规则计算，不调用 AI
         </div>}
         {titleDiagnosis && <div className="rounded-xl border border-mist-200 bg-white p-3" data-testid="title-diagnosis-report">
@@ -406,47 +406,47 @@ export function TitleCard({ work, setWork, readOnly, desktopPresentation = false
             const report = titleDiagnosis.result
             const stale = titleDiagnosis.stale || report.title !== title || report.basis_revision !== work.revision
             return <>
-              <div className="flex flex-wrap items-center gap-2 text-[12px]">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="font-semibold text-mist-800">标题诊断</span>
                 <Badge tone={report.input_scope === 'unsaved' ? 'gamboge' : 'ink'}>{report.input_scope === 'unsaved' ? '临时标题' : '已保存标题'}</Badge>
                 <span className="text-mist-500">规则 {report.rule_score}/{report.rule_max}</span>
                 <span className="text-mist-500">{report.ai_score === null ? '语义评分未完成' : `语义 ${report.ai_score}/${report.ai_max}`}</span>
                 {report.score === null ? <span className="font-medium text-mist-500">总分未完成</span> : <span className="font-semibold text-ink-700">总分 {report.score}/100</span>}
-                <span className="ml-auto text-[10.5px] text-mist-400">{report.rules_version} · 第 {report.basis_revision} 版</span>
+                <span className="ml-auto text-xs text-mist-400">{report.rules_version} · 第 {report.basis_revision} 版</span>
               </div>
               {stale && <Notice tone="gamboge" className="mt-2">报告基于更早的标题或作品版本，保留为历史结果。</Notice>}
               {(report.sources.missing.length > 0 || report.ai_partial) && <Notice tone="gray" className="mt-2">
                 {report.ai_partial && 'AI 语义层未完成；'}{report.sources.missing.join('；') || '本次不完整结果不计总分。'}
               </Notice>}
               <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
-                {Object.entries(report.rule_dimensions.dimensions).map(([key, dimension]) => <div key={key} className="flex justify-between rounded-md bg-mist-50 px-2 py-1 text-[11px]">
+                {Object.entries(report.rule_dimensions.dimensions).map(([key, dimension]) => <div key={key} className="flex justify-between rounded-md bg-mist-50 px-2 py-1 text-xs">
                   <span className="text-mist-500">{titleRuleLabels[key] ?? key}</span><span className="font-medium text-mist-700">{dimension.score === null ? '不可用' : `${dimension.score}/${dimension.max}`}</span>
                 </div>)}
               </div>
               {report.ai_dimensions.length > 0 && <div className="mt-3 space-y-1">
-                {report.ai_dimensions.map(item => <p key={item.key} className="text-[11.5px] text-mist-600"><span className="font-medium">{item.key} {item.score}</span> · {item.evidence}</p>)}
+                {report.ai_dimensions.map(item => <p key={item.key} className="text-xs text-mist-600"><span className="font-medium">{item.key} {item.score}</span> · {item.evidence}</p>)}
               </div>}
               {report.findings.length > 0 && <div className="mt-3 space-y-2">
-                {report.findings.map((finding, index) => <div key={`${finding.dimension}:${index}`} className="rounded-md border border-mist-100 p-2 text-[11.5px]">
+                {report.findings.map((finding, index) => <div key={`${finding.dimension}:${index}`} className="rounded-md border border-mist-100 p-2 text-xs">
                   <p className="font-medium text-mist-700">{finding.section_id ? `正文 · ${work.sections.find(section => section.id === finding.section_id)?.heading ?? '段落'}` : '标题'} · {finding.message}</p>
                   <p className="mt-1 text-mist-500">依据：{finding.evidence}{finding.span && ` · 码点 ${finding.span.start}–${finding.span.end}`}</p>
                   <p className="mt-1 text-mist-500">建议：{finding.suggestion}</p>
                 </div>)}
               </div>}
               {report.candidates.length > 0 && <div className="mt-3 space-y-2">
-                <div className="text-[11.5px] font-medium text-mist-600">候选标题 · 逐条采用后仍需手动保存</div>
+                <div className="text-xs font-medium text-mist-600">候选标题 · 逐条采用后仍需手动保存</div>
                 {report.candidates.map(candidate => <div key={candidate} className="flex items-center gap-2 rounded-md bg-mist-50 px-2 py-1.5">
-                  <span className="min-w-0 flex-1 text-[12px] text-mist-700">{candidate}</span>
+                  <span className="min-w-0 flex-1 text-xs text-mist-700">{candidate}</span>
                   {!readOnly && <Button size="sm" variant="secondary" disabled={stale} onClick={() => adoptTitleCandidate(candidate)}>采用候选：{candidate}</Button>}
                 </div>)}
                 {diagnosisUndo !== null && <Button size="sm" variant="ghost" onClick={() => { setTitle(diagnosisUndo); setDiagnosisUndo(null) }}>撤销采用</Button>}
               </div>}
-              <div className="mt-3 flex items-center gap-2 text-[10.5px] text-mist-400">
+              <div className="mt-3 flex items-center gap-2 text-xs text-mist-400">
                 <span>依据哈希 {titleDiagnosis.input_hash.slice(0, 12)} · 模型 {titleDiagnosis.model || '未调用'} · 快照 {titleDiagnosis.result.sources.assembled_at ? new Date(titleDiagnosis.result.sources.assembled_at).toLocaleString() : '时间未记录'} · 作品更新 {titleDiagnosis.result.sources.work_updated_at ? new Date(titleDiagnosis.result.sources.work_updated_at).toLocaleString() : '时间未记录'} · 定位更新 {titleDiagnosis.result.sources.positioning_updated_at ? new Date(titleDiagnosis.result.sources.positioning_updated_at).toLocaleString() : '未配置/未记录'}</span>
                 <Button size="sm" variant="ghost" onClick={() => void loadTitleHistory()}>查看历史</Button>
               </div>
               {historyOpen && <div className="mt-2 space-y-1 border-t border-mist-100 pt-2">
-                {titleHistory.length === 0 ? <p className="text-[11px] text-mist-400">还没有标题诊断历史。</p> : titleHistory.map(item => <button key={item.diagnosis_id} type="button" onClick={() => setTitleDiagnosis(item)} className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-[11.5px] hover:bg-mist-50">
+                {titleHistory.length === 0 ? <p className="text-xs text-mist-400">还没有标题诊断历史。</p> : titleHistory.map(item => <button key={item.diagnosis_id} type="button" onClick={() => setTitleDiagnosis(item)} className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-mist-50">
                   <span className="min-w-0 flex-1 truncate text-mist-700">{item.result.title}</span><span className="text-mist-400">{item.stale ? '已过期' : item.result.input_scope === 'unsaved' ? '临时标题' : '已保存'}</span>
                 </button>)}
               </div>}

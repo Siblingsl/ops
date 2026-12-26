@@ -127,8 +127,8 @@ export function VideoAssetsPanel({ work, canWrite, onImportLocal }: VideoAssetsP
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-start gap-3 border-b border-mist-100 p-4">
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[15px] font-bold text-mist-900">媒体资产</h2>
-            <p className="mt-1 text-[12px] leading-relaxed text-mist-500">
+            <h2 className="font-display text-base font-bold text-mist-900">媒体资产</h2>
+            <p className="mt-1 text-xs leading-relaxed text-mist-500">
               大视频本体留在本机，云端只登记元数据、哈希与规格；封面安全区仅供排版参考，不保证平台端不裁切。
             </p>
           </div>
@@ -164,19 +164,19 @@ export function VideoAssetsPanel({ work, canWrite, onImportLocal }: VideoAssetsP
                   <div className="va-asset__body">
                     <div className="flex items-center gap-2">
                       <Badge tone="ink">{ROLE_LABEL[asset.role]}</Badge>
-                      <span className="text-[10px] text-mist-400">{MODE_LABEL[asset.storage_mode]}</span>
+                      <span className="text-xs text-mist-400">{MODE_LABEL[asset.storage_mode]}</span>
                       <span className="ml-auto">{specBadge(asset)}</span>
                     </div>
-                    <p className="mt-1.5 truncate text-[12px] font-medium text-mist-800" title={asset.file_name}>
+                    <p className="mt-1.5 truncate text-xs font-medium text-mist-800" title={asset.file_name}>
                       {asset.file_name || '未命名资产'}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-mist-500">
+                    <p className="mt-0.5 text-xs text-mist-500">
                       {asset.width && asset.height ? `${asset.width}×${asset.height}` : '尺寸未知'}
                       {asset.duration_ms ? ` · ${formatDuration(asset.duration_ms)}` : ''}
                       {asset.video_codec ? ` · ${asset.video_codec}` : ''}
                     </p>
                     {asset.spec_check.issues.length > 0 && (
-                      <ul className="mt-1 list-disc pl-4 text-[10px] text-amber-700">
+                      <ul className="mt-1 list-disc pl-4 text-xs text-amber-700">
                         {asset.spec_check.issues.slice(0, 3).map((issue) => (
                           <li key={issue.field}>{issue.message}</li>
                         ))}

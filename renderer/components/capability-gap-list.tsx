@@ -49,8 +49,8 @@ export function CapabilityGapList({ owner }: { owner: boolean }) {
         title="能力缺口"
         desc="智能体遇到当前系统做不到的请求时记录在这里；只记录、不产生写入卡片。同一条缺口再次出现会累加次数。"
       />
-      {query.isLoading ? <div className="px-5 py-6 text-[13px] text-mist-400">加载中…</div> : query.error ? (
-        <div className="px-5 py-6 text-[13px] text-danger">
+      {query.isLoading ? <div className="px-5 py-6 text-sm text-mist-400">加载中…</div> : query.error ? (
+        <div className="px-5 py-6 text-sm text-danger">
           加载失败：{errorMessage(query.error)}
           <Button className="ml-2" size="sm" variant="ghost" onClick={() => void query.refetch()}>重试</Button>
         </div>
@@ -62,13 +62,13 @@ export function CapabilityGapList({ owner }: { owner: boolean }) {
           {gaps.map((gap) => <div key={gap.id} data-testid="capability-gap-row" className="flex items-start gap-4 px-5 py-4">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[13.5px] font-medium text-mist-800">{gap.title}</span>
+                <span className="text-sm font-medium text-mist-800">{gap.title}</span>
                 <Badge tone={statusMeta[gap.status].tone}>{statusMeta[gap.status].label}</Badge>
-                <span className="text-[11.5px] text-mist-400">请求 {gap.request_count} 次</span>
-                <span className="text-[11.5px] text-mist-400">最近 {relTime(gap.updated_at)}</span>
+                <span className="text-xs text-mist-400">请求 {gap.request_count} 次</span>
+                <span className="text-xs text-mist-400">最近 {relTime(gap.updated_at)}</span>
               </div>
-              {gap.detail && <p className="mt-1 whitespace-pre-line text-[12.5px] leading-relaxed text-mist-500">{gap.detail}</p>}
-              <div className="mt-1 text-[11px] font-mono text-mist-300">{gap.gap_key}</div>
+              {gap.detail && <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-mist-500">{gap.detail}</p>}
+              <div className="mt-1 text-xs font-mono text-mist-300">{gap.gap_key}</div>
             </div>
             <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
               {gap.status !== 'planned' && <Button size="sm" variant="outline" disabled={save.isPending}

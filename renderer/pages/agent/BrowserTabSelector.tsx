@@ -66,7 +66,7 @@ export function BrowserTabSelector({ bindings, onTabSelected }: BrowserTabSelect
         <button
           type="button"
           data-testid={`desktop-agent-browser-tab-${tab.tab_id}`}
-          className="w-full rounded-md border border-mist-200 px-3 py-2 text-left text-[13px] text-ink-700 hover:bg-mist-50 hover:border-ink-300 transition-colors"
+          className="w-full rounded-md border border-mist-200 px-3 py-2 text-left text-sm text-ink-700 hover:bg-mist-50 hover:border-ink-300 transition-colors"
           onClick={() => onTabSelected(tab)}
         >
           <span className="block truncate font-medium">{tab.title || '无标题'}</span>

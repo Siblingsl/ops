@@ -84,23 +84,23 @@ function CommentCard({ comment, canWrite, onChange }: { comment: InboxComment; c
 
   return (
     <div
-      className={`rounded-[10px] border border-mist-200/80 bg-[var(--ops-surface)] px-3 py-[11px] ${comment.category === 'spam' ? 'border-dashed' : ''}`}
+      className={`rounded-lg border border-mist-200/80 bg-[var(--ops-surface)] px-3 py-3 ${comment.category === 'spam' ? 'border-dashed' : ''}`}
       data-testid="inbox-comment-item"
       data-comment-category={comment.category ?? undefined}
     >
       <div className="flex flex-wrap items-center gap-1.5">
         {comment.category && <Badge tone="gray">{categoryLabel[comment.category] ?? comment.category}</Badge>}
         <Badge tone={comment.reply_status === 'sent_manual' ? 'ink' : 'gamboge'}>{statusLabel[comment.reply_status]}</Badge>
-        <span className="text-[12px] text-mist-400">{comment.author_alias || '（未具名）'} · {comment.captured_at.slice(0, 10)}</span>
+        <span className="text-xs text-mist-400">{comment.author_alias || '（未具名）'} · {comment.captured_at.slice(0, 10)}</span>
         <Button size="sm" variant="ghost" className="ml-auto" icon={<Archive className="size-3.5" />} disabled={!canWrite || busy} aria-label="删除评论" onClick={remove} />
       </div>
-      <p className="mt-[7px] whitespace-pre-wrap break-words text-[12.5px] leading-[1.65] text-mist-800">{comment.content}</p>
-      {comment.reply_draft && <div className="mt-2 rounded-lg bg-[color-mix(in_srgb,var(--ops-accent-soft)_52%,var(--ops-surface))] px-[9px] py-2" data-testid="comment-reply-draft">
-        <p className="flex flex-wrap items-center gap-1.5 text-[12px] font-[650] text-[var(--ops-accent-ink)]"><MessageSquare className="size-3" />回复草稿（v{comment.reply_revision}）</p>
-        <p className="mt-1 text-[12.5px] leading-[1.55] text-mist-700">{comment.reply_draft}</p>
+      <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-[1.65] text-mist-800">{comment.content}</p>
+      {comment.reply_draft && <div className="mt-2 rounded-lg bg-[color-mix(in_srgb,var(--ops-accent-soft)_52%,var(--ops-surface))] px-2 py-2" data-testid="comment-reply-draft">
+        <p className="flex flex-wrap items-center gap-1.5 text-xs font-[650] text-[var(--ops-accent-ink)]"><MessageSquare className="size-3" />回复草稿（v{comment.reply_revision}）</p>
+        <p className="mt-1 text-xs leading-[1.55] text-mist-700">{comment.reply_draft}</p>
       </div>}
       {error && <div className="mt-2"><Notice tone="red">{error}</Notice></div>}
-      <div className="mt-2 flex flex-wrap gap-[3px]">
+      <div className="mt-2 flex flex-wrap gap-1">
         {canWrite && <Button size="sm" variant="ghost" icon={<Wand2 className="size-3" />} loading={busy} onClick={() => void suggest()}>AI 分类拟稿</Button>}
         {comment.reply_status !== 'none' && canWrite && (
           <Button size="sm" variant="ghost" icon={<ClipboardCopy className="size-3" />} disabled={busy} onClick={() => void copyToClipboard()}>
@@ -163,22 +163,22 @@ function ClusterCard({ cluster, canWrite, onChange }: { cluster: QuestionCluster
     }
   }
   return (
-    <div className="rounded-[10px] border border-mist-200/80 bg-[var(--ops-surface)] px-3 py-[11px]" data-testid="comment-cluster-item">
+    <div className="rounded-lg border border-mist-200/80 bg-[var(--ops-surface)] px-3 py-3" data-testid="comment-cluster-item">
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge tone="gray">问题簇</Badge>
         <Badge tone={cluster.status === 'converted' ? 'ink' : cluster.status === 'ignored' ? 'gray' : 'gamboge'}>
           {cluster.status === 'converted' ? '已转选题' : cluster.status === 'ignored' ? '已忽略' : '待处理'}
         </Badge>
         <Badge tone="gray">{cluster.mention_count} 条提及</Badge>
-        <span className="text-[12px] text-mist-400">
+        <span className="text-xs text-mist-400">
           {cluster.first_seen_at?.slice(0, 10) ?? '—'} 至 {cluster.last_seen_at?.slice(0, 10) ?? '—'}
         </span>
-        {cluster.status === 'converted' && cluster.topic_title && <span className="ml-auto text-[12px] text-mist-500">选题：{cluster.topic_title}</span>}
+        {cluster.status === 'converted' && cluster.topic_title && <span className="ml-auto text-xs text-mist-500">选题：{cluster.topic_title}</span>}
       </div>
-      <p className="mt-[7px] break-words text-[12.5px] leading-[1.65] text-mist-800">{cluster.question_text}</p>
-      <div className="mt-[7px] space-y-1" data-testid="comment-cluster-samples">
+      <p className="mt-2 break-words text-xs leading-[1.65] text-mist-800">{cluster.question_text}</p>
+      <div className="mt-2 space-y-1" data-testid="comment-cluster-samples">
         {cluster.samples.map((sample, index) => (
-          <p key={index} className="rounded-md bg-[var(--ops-subtle)] px-[7px] py-[5px] text-[12px] leading-normal text-mist-600">
+          <p key={index} className="rounded-md bg-[var(--ops-subtle)] px-2 py-1 text-xs leading-normal text-mist-600">
             <span className="text-mist-400">{platformLabel[sample.platform] ?? sample.platform} · {sample.captured_at.slice(0, 10)}</span>
             <span className="ml-1.5 break-words">{sample.content}</span>
           </p>
@@ -186,7 +186,7 @@ function ClusterCard({ cluster, canWrite, onChange }: { cluster: QuestionCluster
       </div>
       {error && <div className="mt-2"><Notice tone="red">{error}</Notice></div>}
       {canWrite && cluster.status !== 'converted' && (
-        <div className="mt-[7px] flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           {cluster.status === 'open' && (
             <Button size="sm" variant="ghost" icon={<Wand2 className="size-3" />} loading={busy}
               onClick={() => void call(() => post(`/comment-clusters/${cluster.id}/convert`, {}))}>生成选题</Button>
@@ -256,20 +256,20 @@ export default function CommentInboxTab({ account }: { account: Account }) {
   }
 
   return (
-    <div className="grid items-start gap-[14px] min-[1261px]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)]" data-testid="comment-inbox-tab">
+    <div className="grid items-start gap-4 min-[1261px]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)]" data-testid="comment-inbox-tab">
       <Card className="overflow-hidden border-0 shadow-card">
-        <div className="flex flex-wrap items-start justify-between gap-x-[18px] gap-y-3 px-5 pb-3 pt-[18px]">
+        <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3 px-5 pb-3 pt-5">
           <div className="min-w-0">
-            <h2 className="flex flex-wrap items-center gap-2 text-[16px] font-bold leading-[1.35] tracking-[-0.012em] text-mist-900">
+            <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold leading-[1.35] text-mist-900">
               评论处理台账 <Badge tone="gray">逐条录入 · 无自动发送</Badge>
             </h2>
-            <p className="mt-[5px] max-w-[860px] text-[12.5px] leading-[1.65] text-mist-500">
+            <p className="mt-1 max-w-[860px] text-xs leading-[1.65] text-mist-500">
               手动粘贴读者评论并逐条入库；默认不保存真实昵称，只保存你自己填写的别名。回复草稿复制后由你在平台手动发送，这里不提供任何发送功能。
             </p>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <span className="text-[12px] text-mist-500">分类过滤</span>
-            <Select aria-label="评论分类过滤" className="h-[31px] w-[92px] text-[12px]" value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <span className="text-xs text-mist-500">分类过滤</span>
+            <Select aria-label="评论分类过滤" className="h-[31px] w-[92px] text-xs" value={filter} onChange={(e) => setFilter(e.target.value)}>
               <option value="">全部</option>
               {Object.entries(categoryLabel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </Select>
@@ -277,7 +277,7 @@ export default function CommentInboxTab({ account }: { account: Account }) {
         </div>
         <div className="px-5 pb-5 pt-2">
           {error && <div className="mb-2"><Notice tone="red">{error}</Notice></div>}
-          {canWrite && <div className="grid gap-2 rounded-[11px] border border-mist-200/80 bg-[color-mix(in_srgb,var(--ops-subtle)_35%,var(--ops-surface))] p-[11px]">
+          {canWrite && <div className="grid gap-2 rounded-lg border border-mist-200/80 bg-[color-mix(in_srgb,var(--ops-subtle)_35%,var(--ops-surface))] p-3">
             <Field label={`评论正文（空行分隔多条，共 ${drafts.length} 条待入库；每条 1..5000 字）`}>
               <Textarea rows={4} value={content} maxLength={5000} aria-label="评论正文" className="min-h-[75px]" onChange={(e) => setContent(e.target.value)}
                 placeholder={'粘贴读者评论，多条用空行分隔。\n若含手机号等个人信息，请先手动删除再入库。'} />
@@ -303,28 +303,28 @@ export default function CommentInboxTab({ account }: { account: Account }) {
                 </div>}
               </div>
             ))}
-            {page.data && page.data.items.length === 0 && <p className="text-[12px] text-mist-400">还没有评论。粘贴后逐条入库。</p>}
+            {page.data && page.data.items.length === 0 && <p className="text-xs text-mist-400">还没有评论。粘贴后逐条入库。</p>}
           </div>
         </div>
       </Card>
 
-      <div className="grid gap-[14px]">
+      <div className="grid gap-4">
         <Card className="overflow-hidden border-0 shadow-card" data-testid="comment-clusters">
-          <div className="flex flex-wrap items-start justify-between gap-x-[18px] gap-y-3 px-5 pb-3 pt-[18px]">
+          <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3 px-5 pb-3 pt-5">
             <div className="min-w-0">
-              <h2 className="flex flex-wrap items-center gap-2 text-[16px] font-bold leading-[1.35] tracking-[-0.012em] text-mist-900">
+              <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold leading-[1.35] text-mist-900">
                 <MessageSquare className="size-4 text-mist-500" />问题簇 <Badge tone="gray">同一问题 ≥2 条评论</Badge>
               </h2>
-              <p className="mt-[5px] max-w-[860px] text-[12.5px] leading-[1.65] text-mist-500">
+              <p className="mt-1 max-w-[860px] text-xs leading-[1.65] text-mist-500">
                 每小时归并一次；只统计提问类评论。样例仅显示正文、平台与时间，不显示评论者身份。一次只把一个簇转为选题，不提供批量操作。
               </p>
             </div>
           </div>
           <div className="px-5 pb-5 pt-2">
             {clusters.isError && <div className="mb-2"><Notice tone="red">{errorMessage(clusters.error)}</Notice></div>}
-            {clusters.isLoading && <p className="text-[12px] text-mist-400">正在读取问题簇…</p>}
+            {clusters.isLoading && <p className="text-xs text-mist-400">正在读取问题簇…</p>}
             {clusters.data && clusters.data.items.length === 0 && (
-              <p className="text-[12px] text-mist-400">还没有达到 2 条提及的问题簇。继续逐条入库，下一轮归并后出现。</p>
+              <p className="text-xs text-mist-400">还没有达到 2 条提及的问题簇。继续逐条入库，下一轮归并后出现。</p>
             )}
             <div className="mt-2 space-y-2">
               {clusters.data?.items.map((cluster) => (
@@ -336,26 +336,26 @@ export default function CommentInboxTab({ account }: { account: Account }) {
         </Card>
 
         <Card className="overflow-hidden border-0 shadow-card" data-testid="reader-terms">
-          <div className="flex flex-wrap items-start justify-between gap-x-[18px] gap-y-3 px-5 pb-3 pt-[18px]">
+          <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-3 px-5 pb-3 pt-5">
             <div className="min-w-0">
-              <h2 className="flex flex-wrap items-center gap-2 text-[16px] font-bold leading-[1.35] tracking-[-0.012em] text-mist-900">
+              <h2 className="flex flex-wrap items-center gap-2 text-lg font-bold leading-[1.35] text-mist-900">
                 本周读者关注点 <Badge tone="gray">提问与异议 · 2–4 字高频词</Badge>
               </h2>
-              <p className="mt-[5px] max-w-[860px] text-[12.5px] leading-[1.65] text-mist-500">
+              <p className="mt-1 max-w-[860px] text-xs leading-[1.65] text-mist-500">
                 按周统计出现在至少 2 条评论里的高频词，最多显示 50 个；不统计垃圾评论，也不包含评论者身份。
               </p>
             </div>
-            {readerTerms.data && <span className="ml-auto text-[12px] text-mist-400">{readerTerms.data.window_start} 至 {readerTerms.data.window_end}</span>}
+            {readerTerms.data && <span className="ml-auto text-xs text-mist-400">{readerTerms.data.window_start} 至 {readerTerms.data.window_end}</span>}
           </div>
           <div className="px-5 pb-5 pt-2">
             {readerTerms.isError && <div className="mb-2"><Notice tone="red">{errorMessage(readerTerms.error)}</Notice></div>}
-            {readerTerms.isLoading && <p className="text-[12px] text-mist-400">正在统计本周关注点…</p>}
+            {readerTerms.isLoading && <p className="text-xs text-mist-400">正在统计本周关注点…</p>}
             {readerTerms.data && readerTerms.data.items.length === 0 && (
-              <p className="text-[12px] text-mist-400">本周还没有重复出现的高频词。入库更多提问或异议后再看。</p>
+              <p className="text-xs text-mist-400">本周还没有重复出现的高频词。入库更多提问或异议后再看。</p>
             )}
-            <div className="mt-3 flex flex-wrap gap-[5px]">
+            <div className="mt-3 flex flex-wrap gap-1">
               {readerTerms.data?.items.map((item) => (
-                <span key={item.term} className="inline-flex items-center gap-1 rounded-full bg-[var(--ops-subtle)] px-2 py-1 text-[12px] text-mist-800">
+                <span key={item.term} className="inline-flex items-center gap-1 rounded-full bg-[var(--ops-subtle)] px-2 py-1 text-xs text-mist-800">
                   {item.term} <b className="font-[700] text-[var(--ops-accent-ink)]">· {item.doc_freq}</b>
                 </span>
               ))}

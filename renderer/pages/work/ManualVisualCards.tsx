@@ -203,13 +203,13 @@ export function ManualVisualCards({
 
   return <div className="space-y-3 border-t border-mist-100 p-4" data-testid="manual-visual-plan">
     <div className="flex flex-wrap items-start gap-3">
-      <div className="min-w-0 flex-1"><h3 className="text-[13px] font-semibold text-mist-800">手工组图计划</h3>
-        <p className="mt-1 text-[10px] leading-relaxed text-mist-500">按当前选中的已保存段落生成封面、要点与结尾草稿。逐卡编辑并确认后只预览构建参数；此草稿只保存在当前界面，收起或离开页面后会清空，不保存到报告或作品。</p></div>
+      <div className="min-w-0 flex-1"><h3 className="text-sm font-semibold text-mist-800">手工组图计划</h3>
+        <p className="mt-1 text-xs leading-relaxed text-mist-500">按当前选中的已保存段落生成封面、要点与结尾草稿。逐卡编辑并确认后只预览构建参数；此草稿只保存在当前界面，收起或离开页面后会清空，不保存到报告或作品。</p></div>
       <Button size="sm" variant="outline" icon={<RotateCcw className="size-3.5" />} disabled={!canWrite || busy} onClick={reset}>从当前作品重新开始</Button>
     </div>
     {selectedSections.length === 0 && <Notice tone="gamboge">请先选择至少一个已保存段落，再开始手工编排。</Notice>}
     {stale && <Notice tone="gamboge">作品修订已变化。为避免将旧内容当作当前来源，本次手工草稿已暂停预览；可重新开始以读取当前作品。</Notice>}
-    <div className="flex items-center justify-between gap-2 text-[10px] text-mist-500"><span>{cards.length}/9 张 · {assetCount}/20 张图片 · 来源修订 {basisRevision}</span>
+    <div className="flex items-center justify-between gap-2 text-xs text-mist-500"><span>{cards.length}/9 张 · {assetCount}/20 张图片 · 来源修订 {basisRevision}</span>
       <Button size="sm" variant="secondary" icon={<Plus className="size-3.5" />} disabled={!canWrite || busy || stale || cards.length >= 9 || selectedSections.length === 0} onClick={addCard}>新增要点卡</Button>
     </div>
     {cards.map((card, index) => {
@@ -227,57 +227,57 @@ export function ManualVisualCards({
         return { ...current, section_ids: [sectionId], body: current.type === 'quote' ? snippet(source, 120) : current.type === 'point' ? sectionText(source) : current.body }
       })
       return <Card key={card.card_id} className="p-3" data-testid={`manual-visual-card-${index}`}>
-        <div className="mb-2 flex items-center gap-2"><span className="text-[11px] font-semibold">{index + 1}. {titleOf(card.type)}</span><span className="min-w-0 flex-1 truncate text-[10px] text-mist-400">{card.card_id}</span>
+        <div className="mb-2 flex items-center gap-2"><span className="text-xs font-semibold">{index + 1}. {titleOf(card.type)}</span><span className="min-w-0 flex-1 truncate text-xs text-mist-400">{card.card_id}</span>
           {card.type !== 'cover' && card.type !== 'end' && <>
             <Button size="sm" variant="ghost" icon={<ArrowUp className="size-3.5" />} aria-label="上移卡片" disabled={!canWrite || busy || index <= 1} onClick={() => moveCard(index, -1)} />
             <Button size="sm" variant="ghost" icon={<ArrowDown className="size-3.5" />} aria-label="下移卡片" disabled={!canWrite || busy || index >= cards.length - 2} onClick={() => moveCard(index, 1)} />
             <Button size="sm" variant="ghost" icon={<Trash2 className="size-3.5" />} aria-label="删除卡片" disabled={!canWrite || busy || cards.length <= 3} onClick={() => { setCards((items) => items.filter((_, cardIndex) => cardIndex !== index)); onPreviewChange(null) }} />
           </>}
         </div>
-        {card.type !== 'cover' && card.type !== 'end' && <label className="mb-2 block text-[10px] font-medium text-mist-500">卡片类型
+        {card.type !== 'cover' && card.type !== 'end' && <label className="mb-2 block text-xs font-medium text-mist-500">卡片类型
           <select aria-label="卡片类型" className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2" value={card.type}
             disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => changeType(current, event.target.value as ManualCardType, selectedSections))}>
             <option value="point">要点</option><option value="quote">引用</option><option value="compare" disabled={selectedSections.length < 2}>对照</option>
           </select>
         </label>}
         {card.type === 'compare' ? <div className="grid gap-2 sm:grid-cols-2">
-          {([0, 1] as const).map((slot) => <label key={slot} className="block text-[10px] font-medium text-mist-500">{slot === 0 ? '左侧来源段落' : '右侧来源段落'}
+          {([0, 1] as const).map((slot) => <label key={slot} className="block text-xs font-medium text-mist-500">{slot === 0 ? '左侧来源段落' : '右侧来源段落'}
             <select aria-label={slot === 0 ? '左侧来源段落' : '右侧来源段落'} value={card.section_ids[slot] ?? ''} disabled={!canWrite || busy} className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2"
               onChange={(event) => changeSource(slot, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</select>
           </label>)}
-        </div> : <label className="mb-2 block text-[10px] font-medium text-mist-500">来源段落
+        </div> : <label className="mb-2 block text-xs font-medium text-mist-500">来源段落
           <select aria-label="来源段落" value={card.section_ids[0] ?? ''} disabled={!canWrite || busy} className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2"
             onChange={(event) => changeSource(0, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</select>
         </label>}
-        <label className="block text-[10px] font-medium text-mist-500">标题
-          <input aria-label="标题" value={card.headline} maxLength={120} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, headline: event.target.value }))} className="mt-1 h-8 w-full rounded-md border border-mist-200 px-2 text-[12px]" />
+        <label className="block text-xs font-medium text-mist-500">标题
+          <input aria-label="标题" value={card.headline} maxLength={120} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, headline: event.target.value }))} className="mt-1 h-8 w-full rounded-md border border-mist-200 px-2 text-xs" />
         </label>
-        {typeof card.body === 'string' ? <label className="mt-2 block text-[10px] font-medium text-mist-500">{card.type === 'quote' ? '逐字摘录' : '文案'}
-          <textarea aria-label={card.type === 'quote' ? '逐字摘录' : '文案'} rows={3} value={card.body} maxLength={600} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, body: event.target.value }))} className="mt-1 w-full resize-y rounded-md border border-mist-200 p-2 text-[12px]" />
-        </label> : <div className="mt-2 grid gap-2 sm:grid-cols-2">{(['left', 'right'] as const).map((side) => <label key={side} className="block text-[10px] font-medium text-mist-500">{side === 'left' ? '左侧摘录' : '右侧摘录'}
-          <textarea aria-label={side === 'left' ? '左侧摘录' : '右侧摘录'} rows={3} value={(card.body as CompareBody)[side]} maxLength={300} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, body: { ...(typeof current.body === 'string' ? { left: '', right: '' } : current.body), [side]: event.target.value } }))} className="mt-1 w-full resize-y rounded-md border border-mist-200 p-2 text-[12px]" />
+        {typeof card.body === 'string' ? <label className="mt-2 block text-xs font-medium text-mist-500">{card.type === 'quote' ? '逐字摘录' : '文案'}
+          <textarea aria-label={card.type === 'quote' ? '逐字摘录' : '文案'} rows={3} value={card.body} maxLength={600} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, body: event.target.value }))} className="mt-1 w-full resize-y rounded-md border border-mist-200 p-2 text-xs" />
+        </label> : <div className="mt-2 grid gap-2 sm:grid-cols-2">{(['left', 'right'] as const).map((side) => <label key={side} className="block text-xs font-medium text-mist-500">{side === 'left' ? '左侧摘录' : '右侧摘录'}
+          <textarea aria-label={side === 'left' ? '左侧摘录' : '右侧摘录'} rows={3} value={(card.body as CompareBody)[side]} maxLength={300} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, body: { ...(typeof current.body === 'string' ? { left: '', right: '' } : current.body), [side]: event.target.value } }))} className="mt-1 w-full resize-y rounded-md border border-mist-200 p-2 text-xs" />
         </label>)}</div>}
-        <fieldset disabled={!canWrite || busy} className="mt-2 rounded-md border border-mist-100 p-2"><legend className="px-1 text-[10px] font-medium text-mist-500">使用本作品图片</legend>
-          {work.assets.filter((asset) => asset.mime.startsWith('image/')).length === 0 ? <span className="text-[10px] text-mist-400">无本作品图片</span> : <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {work.assets.filter((asset) => asset.mime.startsWith('image/')).map((asset) => <label key={asset.id} className="flex items-center gap-1 text-[10px] text-mist-500">
+        <fieldset disabled={!canWrite || busy} className="mt-2 rounded-md border border-mist-100 p-2"><legend className="px-1 text-xs font-medium text-mist-500">使用本作品图片</legend>
+          {work.assets.filter((asset) => asset.mime.startsWith('image/')).length === 0 ? <span className="text-xs text-mist-400">无本作品图片</span> : <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {work.assets.filter((asset) => asset.mime.startsWith('image/')).map((asset) => <label key={asset.id} className="flex items-center gap-1 text-xs text-mist-500">
               <input type="checkbox" checked={card.asset_ids.includes(asset.id)} disabled={!card.asset_ids.includes(asset.id) && assetCount >= 20} onChange={(event) => editCard(index, (current) => ({ ...current, asset_ids: event.target.checked ? [...current.asset_ids, asset.id] : current.asset_ids.filter((id) => id !== asset.id) }))} />
               {asset.alt_text || `${asset.width}×${asset.height} 图片`}
             </label>)}
           </div>}
         </fieldset>
-        {issue && <p role="status" className="mt-2 text-[10px] text-amber-700">{issue}</p>}
+        {issue && <p role="status" className="mt-2 text-xs text-amber-700">{issue}</p>}
         <div className="mt-3 flex justify-end"><Button size="sm" variant={card.confirmed ? 'outline' : 'human'} icon={<Check className="size-3.5" />} disabled={!canWrite || busy || !!issue} onClick={() => setCards((items) => items.map((item, cardIndex) => cardIndex === index ? { ...item, confirmed: !item.confirmed } : item))}>{card.confirmed ? '撤销确认' : '确认此卡'}</Button></div>
       </Card>
     })}
-    <div className="flex flex-wrap items-center justify-end gap-2"><span className="mr-auto text-[10px] text-mist-500">每张卡分别确认；未确认、来源错误或作品已变化时不能预览。</span>
+    <div className="flex flex-wrap items-center justify-end gap-2"><span className="mr-auto text-xs text-mist-500">每张卡分别确认；未确认、来源错误或作品已变化时不能预览。</span>
       <Button size="sm" variant="primary" loading={busy} disabled={!canWrite || busy || stale || !allConfirmed} onClick={() => void previewManual()}>预览手工计划</Button>
     </div>
     {error && <Notice tone="red">{error}</Notice>}
     {preview && <div data-testid="manual-cards-params-preview" className="space-y-3 rounded-lg border border-ink-200 bg-ink-50/40 p-3">
-      <div><p className="text-[12px] font-semibold text-ink-800">手工计划构建参数预览</p><p className="mt-1 break-all text-[10px] text-mist-500">source {preview.source_hash} · params {preview.params_hash}</p></div>
-      {preview.cards.map((card, index) => <div key={card.card_id} className="rounded-md border border-mist-200 bg-white p-2 text-[11px]"><strong>{index + 1}. {titleOf(card.type)} · {card.headline}</strong>
+      <div><p className="text-xs font-semibold text-ink-800">手工计划构建参数预览</p><p className="mt-1 break-all text-xs text-mist-500">source {preview.source_hash} · params {preview.params_hash}</p></div>
+      {preview.cards.map((card, index) => <div key={card.card_id} className="rounded-md border border-mist-200 bg-white p-2 text-xs"><strong>{index + 1}. {titleOf(card.type)} · {card.headline}</strong>
         <p className="mt-1 whitespace-pre-wrap">{typeof card.body === 'string' ? card.body : `${card.body.left} / ${card.body.right}`}</p>
-        <p className="mt-1 text-[10px] text-mist-400">来源：{card.source_refs.join('、')}</p></div>)}
+        <p className="mt-1 text-xs text-mist-400">来源：{card.source_refs.join('、')}</p></div>)}
       {preview.warnings.map((warning, index) => <Notice key={index} tone="gamboge">{warning}</Notice>)}
       <Notice tone="gamboge">手工计划只保存在当前界面；本次只读预览不保存报告、作品或 build，也不生成文件、ZIP 或下载。</Notice>
       <VisualCardsPreview preview={preview} work={work} />

@@ -51,10 +51,10 @@ function PurgeDialog({ item, onClose, onDeleted }: { item: Item; onClose: () => 
       </>}
     >
       <div data-testid="trash-purge-dialog" className="space-y-3">
-        <p className="text-[13px] leading-relaxed text-mist-700">
+        <p className="text-sm leading-relaxed text-mist-700">
           「{item.title}」将被永久删除{item.type === 'work' ? '，包括图片文件和版本历史' : ''}，无法恢复。
         </p>
-        <p className="text-[12px] leading-relaxed text-mist-500">为确认是你本人操作，请输入当前登录密码；验证 5 分钟内有效。</p>
+        <p className="text-xs leading-relaxed text-mist-500">为确认是你本人操作，请输入当前登录密码；验证 5 分钟内有效。</p>
         <Input
           type="password"
           autoFocus
@@ -64,7 +64,7 @@ function PurgeDialog({ item, onClose, onDeleted }: { item: Item; onClose: () => 
           onChange={(e) => setPassword(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') void submit() }}
         />
-        {error && <p role="alert" data-testid="trash-purge-error" className="text-[12px] text-danger">{error}</p>}
+        {error && <p role="alert" data-testid="trash-purge-error" className="text-xs text-danger">{error}</p>}
       </div>
     </Dialog>
   )
@@ -117,7 +117,7 @@ export default function Trash() {
       />
       {isError && <Notice tone="red" className="mb-4">{errorMessage(error ?? failureReason)} <Button size="sm" variant="ghost" onClick={() => void refetch()}>重试</Button></Notice>}
       {urgent > 0 && (
-        <div className="mb-3 flex items-start gap-2.5 rounded-[10px] border border-orange-200/70 bg-gamboge-50 px-3.5 py-2.5 text-[12px] leading-relaxed text-gamboge-700">
+        <div className="mb-3 flex items-start gap-2.5 rounded-lg border border-orange-200/70 bg-gamboge-50 px-3.5 py-2.5 text-xs leading-relaxed text-gamboge-700">
           <AlertTriangle className="mt-px size-3.5 shrink-0" />
           <p><b className="font-bold">{urgent} 项</b>将在 3 天内自动清除，如需保留请尽快恢复。</p>
         </div>
@@ -136,8 +136,8 @@ export default function Trash() {
       </div>
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-mist-100 px-5 py-2.5">
-          <p className="text-[12px] font-medium text-mist-600">{tabLabel} · {tab === 'all' ? '按类型分组' : '按删除时间倒序'}</p>
-          <p className="text-[11.5px] tabular-nums text-mist-400">{list.length} 项{urgent > 0 ? ` · ${urgent} 项 ≤3 天` : ''}</p>
+          <p className="text-xs font-medium text-mist-600">{tabLabel} · {tab === 'all' ? '按类型分组' : '按删除时间倒序'}</p>
+          <p className="text-xs tabular-nums text-mist-400">{list.length} 项{urgent > 0 ? ` · ${urgent} 项 ≤3 天` : ''}</p>
         </div>
         {list.length === 0 ? (
           <Empty
@@ -151,23 +151,23 @@ export default function Trash() {
             <div className="overflow-x-auto">
               <ul className="min-w-0 divide-y divide-mist-100 max-[1023px]:min-w-[640px]">
                 {list.map((i) => (
-                  <li key={i.type + i.id} className="grid min-h-[64px] grid-cols-[72px_minmax(0,1fr)_92px_auto] items-center gap-3 px-[18px] py-[11px] transition-colors hover:bg-mist-50/60">
+                  <li key={i.type + i.id} className="grid min-h-[64px] grid-cols-[72px_minmax(0,1fr)_92px_auto] items-center gap-3 px-5 py-3 transition-colors hover:bg-mist-50/60">
                     <Badge className="font-semibold">{typeLabel[i.type]}</Badge>
                     <div className="min-w-0">
-                      <div className="truncate text-[14px] font-[560] leading-[1.45] tracking-[-0.005em] text-mist-800">{i.title}</div>
-                      <div className="mt-[3px] truncate text-[11.5px] leading-[1.5] text-mist-400">{i.platform ? `${platformLabel[i.platform]} · ` : ''}{i.content_format && i.platform ? `${platformFormatLabel(i.platform, i.content_format)} · ` : ''}{i.account_name ?? '共享'} · 删除于 {fmtTime(i.deleted_at)}</div>
+                      <div className="truncate text-base font-[560] leading-[1.45] text-mist-800">{i.title}</div>
+                      <div className="mt-1 truncate text-xs leading-[1.5] text-mist-400">{i.platform ? `${platformLabel[i.platform]} · ` : ''}{i.content_format && i.platform ? `${platformFormatLabel(i.platform, i.content_format)} · ` : ''}{i.account_name ?? '共享'} · 删除于 {fmtTime(i.deleted_at)}</div>
                     </div>
-                    <span className={cn('justify-self-end whitespace-nowrap text-[11.5px] tabular-nums', i.days_left <= 3 ? 'rounded-full bg-orange-50 px-2 py-0.5 font-bold text-danger ring-1 ring-inset ring-orange-200' : 'text-mist-400')}>{i.days_left} 天后清除</span>
+                    <span className={cn('justify-self-end whitespace-nowrap text-xs tabular-nums', i.days_left <= 3 ? 'rounded-full bg-orange-50 px-2 py-0.5 font-bold text-danger ring-1 ring-inset ring-orange-200' : 'text-mist-400')}>{i.days_left} 天后清除</span>
                     <div className="flex items-center justify-end gap-0.5">
-                      {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-[7px] px-2 text-[11.5px] font-semibold" icon={<RotateCcw className="size-3.5" />} loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i)}>恢复</Button>}
-                      {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-[7px] px-2 text-[11.5px] font-semibold" loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i, true)}>恢复并查看</Button>}
-                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-[7px] px-2 text-[11.5px] font-semibold text-danger hover:bg-orange-50 hover:text-danger" disabled={!!busyKey} onClick={() => purge(i)}>彻底删除</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="h-7 gap-1 rounded-lg px-2 text-xs font-semibold" icon={<RotateCcw className="size-3.5" />} loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i)}>恢复</Button>}
+                      {canWrite && i.type === 'work' && <Button size="sm" variant="ghost" className="h-7 rounded-lg px-2 text-xs font-semibold" loading={busyKey === `restore:${i.type}:${i.id}`} disabled={!!busyKey} onClick={() => restore(i, true)}>恢复并查看</Button>}
+                      {canWrite && <Button size="sm" variant="ghost" className="ml-1 h-7 rounded-lg px-2 text-xs font-semibold text-danger hover:bg-orange-50 hover:text-danger" disabled={!!busyKey} onClick={() => purge(i)}>彻底删除</Button>}
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-mist-100 bg-mist-50/40 px-[18px] py-2.5 text-[11.5px] leading-relaxed text-mist-400">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-mist-100 bg-mist-50/40 px-5 py-2.5 text-xs leading-relaxed text-mist-400">
               <Info className="size-3.5 shrink-0" />
               <span>恢复后内容会回到原列表；彻底删除无法撤销，作品的图片与版本历史会一并清除。</span>
             </div>

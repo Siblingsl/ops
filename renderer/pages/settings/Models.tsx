@@ -32,19 +32,19 @@ function ExecutionLocationSwitch({ onSwitchToLocal }: { onSwitchToLocal: () => v
   return (
     <div data-testid="model-dialog-execution-switch" className="grid grid-cols-2 gap-2">
       <div aria-pressed="true" className="min-w-0 rounded-lg border border-ink-400 bg-ink-50 px-3 py-2 text-left">
-        <div className="flex items-center gap-1.5 text-[13px] font-medium text-ink-800">
+        <div className="flex items-center gap-1.5 text-sm font-medium text-ink-800">
           <Server className="size-3.5 shrink-0" />
           <span>后端服务器执行</span>
         </div>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-ink-700">由后端服务器发起请求，团队共享，需公网地址</p>
+        <p className="mt-0.5 text-xs leading-snug text-ink-700">由后端服务器发起请求，团队共享，需公网地址</p>
       </div>
       <button type="button" aria-pressed="false" onClick={onSwitchToLocal}
         className="min-w-0 cursor-pointer rounded-lg border border-mist-200 bg-white px-3 py-2 text-left transition hover:border-ink-300 hover:bg-mist-50">
-        <div className="flex items-center gap-1.5 text-[13px] font-medium text-mist-800">
+        <div className="flex items-center gap-1.5 text-sm font-medium text-mist-800">
           <Laptop className="size-3.5 shrink-0" />
           <span>本机客户端执行</span>
         </div>
-        <p className="mt-0.5 text-[11.5px] leading-snug text-mist-500">走此电脑网络（127.0.0.1 / Ollama），去本机 AI 配置 →</p>
+        <p className="mt-0.5 text-xs leading-snug text-mist-500">走此电脑网络（127.0.0.1 / Ollama），去本机 AI 配置 →</p>
       </button>
     </div>
   )
@@ -88,7 +88,7 @@ function SelfTestDialog({ result, onClose }: { result: SelfTestResult; onClose: 
     <Dialog open onClose={onClose} title="供应商能力自检" desc={`模型 ${result.model} · ${result.summary}`} width="max-w-xl">
       <div className="mb-3 grid grid-cols-3 gap-2">
         {core.map((c) => (
-          <div key={c.key} className={`rounded-lg border px-3 py-2 text-[12.5px] ${c.ok ? 'border-ink-100 bg-ink-50 text-ink-700' : 'border-red-100 bg-red-50 text-danger'}`}>
+          <div key={c.key} className={`rounded-lg border px-3 py-2 text-xs ${c.ok ? 'border-ink-100 bg-ink-50 text-ink-700' : 'border-red-100 bg-red-50 text-danger'}`}>
             <div className="font-medium">{c.label}</div>
             <div>{c.ok ? 'PASS' : 'FAIL'}</div>
           </div>
@@ -99,12 +99,12 @@ function SelfTestDialog({ result, onClose }: { result: SelfTestResult; onClose: 
           <div key={p.key} className="flex items-start gap-3 px-4 py-3">
             <div className="mt-0.5">{icon(p)}</div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 text-[13.5px] font-medium text-mist-800">
+              <div className="flex items-center gap-2 text-sm font-medium text-mist-800">
                 {p.label}
                 {p.skipped && <Badge>已跳过</Badge>}
-                {!p.skipped && <span className="font-mono text-[11.5px] text-mist-400">{p.latency_ms} ms</span>}
+                {!p.skipped && <span className="font-mono text-xs text-mist-400">{p.latency_ms} ms</span>}
               </div>
-              <p className={p.ok || p.skipped ? 'mt-0.5 text-[12.5px] text-mist-500' : 'mt-0.5 text-[12.5px] text-danger'}>{p.detail}</p>
+              <p className={p.ok || p.skipped ? 'mt-0.5 text-xs text-mist-500' : 'mt-0.5 text-xs text-danger'}>{p.detail}</p>
             </div>
           </div>
         ))}
@@ -120,7 +120,7 @@ function SelfTestDialog({ result, onClose }: { result: SelfTestResult; onClose: 
 function CapabilityTag({ label, ok }: { label: string; ok?: boolean | null }) {
   const state = ok === true ? '通过' : ok === false ? '未通过' : '未测试'
   const cls = ok === true ? 'bg-ink-50 text-ink-700' : ok === false ? 'bg-mist-100 text-danger' : 'bg-mist-100 text-mist-400'
-  return <span className={`whitespace-nowrap rounded px-1 text-[10.5px] ${cls}`} title={`${label}：${state}`}>{label}·{state}</span>
+  return <span className={`whitespace-nowrap rounded px-1 text-xs ${cls}`} title={`${label}：${state}`}>{label}·{state}</span>
 }
 
 // ST-04：把能力标签翻译成「这个模型能干什么」的结论行。
@@ -250,40 +250,40 @@ function ProviderDialog({ editing, desktop, onGoLocalAI, onClose }: { editing: P
         {desktop && !editing && <ExecutionLocationSwitch onSwitchToLocal={switchToLocal} />}
         <Field label="名称"><Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="例如：DeepSeek" /></Field>
         <div>
-          <Field label="接口地址" hint="以 /v1 结尾的 OpenAI 兼容地址（由后端服务器发起请求）"><Input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://api.example.com/v1" className="font-mono text-[13px]" /></Field>
+          <Field label="接口地址" hint="以 /v1 结尾的 OpenAI 兼容地址（由后端服务器发起请求）"><Input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://api.example.com/v1" className="font-mono text-sm" /></Field>
           <LoopbackBaseUrlNotice baseUrl={base} desktop={desktop} onSwitchToLocal={switchToLocal} />
         </div>
         <Field label="API 密钥" hint={editing ? `已保存：${editing.key_mask}。留空则不修改。` : '加密保存，页面只显示脱敏值'}>
-          <Input type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="new-password" className="font-mono text-[13px]" />
+          <Input type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="new-password" className="font-mono text-sm" />
         </Field>
         <Field label={<span className="flex items-center justify-between gap-2">可用模型<Button type="button" size="sm" variant="ghost" loading={discovering} disabled={!base.trim()} onClick={(e) => { e.preventDefault(); void discover() }}>获取可用模型</Button></span>} hint="按选择顺序排列，第一个用于连通测试。勾选后点「保存」才写入配置。">
           <div className="rounded-lg border border-mist-200 bg-white">
             <div className="flex min-h-9 flex-wrap items-center gap-1.5 px-2 py-1.5">
-              {models.length === 0 && <span className="text-[12.5px] text-mist-400">还没有选择模型</span>}
+              {models.length === 0 && <span className="text-xs text-mist-400">还没有选择模型</span>}
               {models.map((m, i) => (
-                <span key={m} className="inline-flex items-center gap-1 rounded-md bg-ink-50 py-0.5 pl-1.5 pr-1 text-[12px] text-ink-800">
-                  {i === 0 && <span className="rounded bg-ink-600 px-1 text-[10px] leading-4 text-white">主</span>}
+                <span key={m} className="inline-flex items-center gap-1 rounded-md bg-ink-50 py-0.5 pl-1.5 pr-1 text-xs text-ink-800">
+                  {i === 0 && <span className="rounded bg-ink-600 px-1 text-xs leading-4 text-white">主</span>}
                   <span className="font-mono">{m}</span>
                   <button type="button" aria-label={`移除 ${m}`} className="cursor-pointer rounded px-0.5 text-mist-400 hover:text-danger" onClick={() => toggleModel(m)}>×</button>
                 </span>
               ))}
-              <button type="button" className="ml-auto shrink-0 cursor-pointer rounded-md px-2 py-0.5 text-[12px] text-ink-700 hover:bg-ink-50" onClick={() => setPickerOpen((v) => !v)}>
+              <button type="button" className="ml-auto shrink-0 cursor-pointer rounded-md px-2 py-0.5 text-xs text-ink-700 hover:bg-ink-50" onClick={() => setPickerOpen((v) => !v)}>
                 {pickerOpen ? '收起' : `选择模型${options.length ? `（${options.length}）` : ''}`}
               </button>
             </div>
             {pickerOpen && (
               <div className="border-t border-mist-100">
                 <div className="scrollbar-thin max-h-44 overflow-y-auto p-1.5">
-                  {options.length === 0 && <p className="px-2 py-3 text-center text-[12.5px] text-mist-400">先填接口地址和密钥，点「获取可用模型」；也可以在下面手动添加</p>}
+                  {options.length === 0 && <p className="px-2 py-3 text-center text-xs text-mist-400">先填接口地址和密钥，点「获取可用模型」；也可以在下面手动添加</p>}
                   {options.map((o) => (
-                    <label key={o} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[12.5px] hover:bg-mist-50">
+                    <label key={o} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:bg-mist-50">
                       <input type="checkbox" className="accent-ink-600" checked={models.includes(o)} onChange={() => toggleModel(o)} />
                       <span className="truncate font-mono">{o}</span>
                     </label>
                   ))}
                 </div>
                 <div className="flex gap-1.5 border-t border-mist-100 p-1.5">
-                  <Input value={manual} onChange={(e) => setManual(e.target.value)} placeholder="手动添加模型名" className="h-8 font-mono text-[12.5px]"
+                  <Input value={manual} onChange={(e) => setManual(e.target.value)} placeholder="手动添加模型名" className="h-8 font-mono text-xs"
                     onKeyDown={(e) => { if (isEnterWithoutComposition(e.nativeEvent)) { e.preventDefault(); addManual() } }} />
                   <Button type="button" size="sm" variant="secondary" onClick={addManual} disabled={!manual.trim()}>添加</Button>
                 </div>
@@ -396,31 +396,31 @@ function QuickSetupDialog({ desktop, onGoLocalAI, onClose }: { desktop: boolean;
         <div className="grid grid-cols-3 gap-2">
           {templates.map((t) => (
             <button key={t.id} type="button" onClick={() => choose(t.id)}
-              className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-[13px] transition ${tpl.id === t.id ? 'border-ink-400 bg-ink-50 font-medium text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300'}`}>{t.name}</button>
+              className={`cursor-pointer rounded-lg border px-3 py-2 text-left text-sm transition ${tpl.id === t.id ? 'border-ink-400 bg-ink-50 font-medium text-ink-800' : 'border-mist-200 text-mist-600 hover:border-mist-300'}`}>{t.name}</button>
           ))}
         </div>
-        <p className="text-[12.5px] text-mist-500">{tpl.note}</p>
+        <p className="text-xs text-mist-500">{tpl.note}</p>
         <div className="grid grid-cols-2 gap-3">
           <Field label="名称"><Input value={name} onChange={(e) => setName(e.target.value)} /></Field>
-          <Field label="API 密钥"><Input type="password" autoFocus value={key} onChange={(e) => setKey(e.target.value)} autoComplete="new-password" className="font-mono text-[13px]" /></Field>
+          <Field label="API 密钥"><Input type="password" autoFocus value={key} onChange={(e) => setKey(e.target.value)} autoComplete="new-password" className="font-mono text-sm" /></Field>
         </div>
         <div>
-          <Field label="接口地址" hint="OpenAI 兼容地址通常以 /v1 结尾（由后端服务器发起请求）"><Input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://api.example.com/v1" className="font-mono text-[13px]" /></Field>
+          <Field label="接口地址" hint="OpenAI 兼容地址通常以 /v1 结尾（由后端服务器发起请求）"><Input value={base} onChange={(e) => setBase(e.target.value)} placeholder="https://api.example.com/v1" className="font-mono text-sm" /></Field>
           <LoopbackBaseUrlNotice baseUrl={base} desktop={desktop} onSwitchToLocal={switchToLocal} />
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12px] text-mist-500">{discovered.length > 0 ? `已获取 ${discovered.length} 个模型，下面按用途选` : '填好密钥后可以拉取模型列表，也可以直接手填模型名'}</span>
+          <span className="text-xs text-mist-500">{discovered.length > 0 ? `已获取 ${discovered.length} 个模型，下面按用途选` : '填好密钥后可以拉取模型列表，也可以直接手填模型名'}</span>
           <Button type="button" size="sm" variant="ghost" loading={discovering} disabled={!base.trim() || !key.trim()} onClick={(e) => { e.preventDefault(); void discover() }}>获取可用模型</Button>
         </div>
         {quickRoles.map((r) => (
           <Field key={r.key} label={r.label} hint={r.hint}>
             {discovered.length > 0 ? (
-              <Select value={roles[r.key]} onChange={(e) => setRoles({ ...roles, [r.key]: e.target.value })} className="font-mono text-[13px]">
+              <Select value={roles[r.key]} onChange={(e) => setRoles({ ...roles, [r.key]: e.target.value })} className="font-mono text-sm">
                 <option value="">{r.key === 'default' ? '请选择模型' : '可留空'}</option>
                 {[...new Set([...discovered, ...(roles[r.key] ? [roles[r.key]] : [])])].map((m) => <option key={m} value={m}>{m}</option>)}
               </Select>
             ) : (
-              <Input value={roles[r.key]} onChange={(e) => setRoles({ ...roles, [r.key]: e.target.value })} placeholder={r.key === 'default' ? '模型名' : '可留空'} className="font-mono text-[13px]" />
+              <Input value={roles[r.key]} onChange={(e) => setRoles({ ...roles, [r.key]: e.target.value })} placeholder={r.key === 'default' ? '模型名' : '可留空'} className="font-mono text-sm" />
             )}
           </Field>
         ))}
@@ -526,7 +526,7 @@ function ThreeSlotCard({ providers }: { providers: Provider[] }) {
           <Button size="sm" variant="ghost" onClick={applyMain}>套用主模型</Button>
           <Button size="sm" variant="primary" loading={busy} onClick={save}>保存三槽位</Button>
         </div>} />
-      {mainMixed && <div className="border-b border-orange-100 bg-orange-50 px-5 py-2 text-[12.5px] text-orange-800">
+      {mainMixed && <div className="border-b border-orange-100 bg-orange-50 px-5 py-2 text-xs text-orange-800">
         当前「默认模型」与「智能体对话」指向不同模型；保存后会统一为主写作模型。
       </div>}
       <div className="grid grid-cols-1 gap-3 p-5 lg:grid-cols-3">
@@ -538,11 +538,11 @@ function ThreeSlotCard({ providers }: { providers: Provider[] }) {
           return (
             <div key={slot.key} className={`space-y-2 rounded-lg border p-3 ${bad ? 'border-red-200 bg-red-50/40' : 'border-mist-100'}`}>
               <div className="flex items-center gap-2">
-                <span className="text-[13.5px] font-semibold text-mist-900">{slot.title}</span>
+                <span className="text-sm font-semibold text-mist-900">{slot.title}</span>
                 {slot.need === 'tools' && <CapabilityTag label="工具调用" ok={cap?.tools_ok} />}
                 {slot.need === 'vision' && <CapabilityTag label="看图" ok={cap?.vision_ok} />}
               </div>
-              <p className="min-h-8 text-[12px] leading-snug text-mist-500">{slot.desc}</p>
+              <p className="min-h-8 text-xs leading-snug text-mist-500">{slot.desc}</p>
               <Select aria-label={`${slot.title} 供应商`} value={pick.provider_id} onChange={(e) => changeProvider(slot.key, e.target.value)}>
                 <option value="">{slot.key === 'light' ? '跟随默认模型' : '请选择供应商'}</option>
                 {active.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -552,7 +552,7 @@ function ThreeSlotCard({ providers }: { providers: Provider[] }) {
                 {!pick.provider_id && <option value="">—</option>}
                 {providers.find((p) => p.id === pick.provider_id)?.models.map((m) => <option key={m} value={m}>{m}</option>)}
               </Select>
-              {(bad || untested) && <p className="text-[11.5px] leading-snug text-danger">
+              {(bad || untested) && <p className="text-xs leading-snug text-danger">
                 {bad ? (slot.need === 'tools' ? '该模型未通过工具调用自检' : '该模型未通过看图自检') : '该模型还没有核心能力自检结果，请先点供应商卡片的「自检」'}
               </p>}
             </div>
@@ -599,7 +599,7 @@ function RoutesCard({ providers }: { providers: Provider[] }) {
         </div>} />
       <div className="overflow-x-auto">
         <div className="min-w-[760px]">
-          <div className="grid grid-cols-[160px_1fr_1fr_1fr_1fr] gap-3 border-b border-mist-100 px-5 py-2 text-[12px] text-mist-400">
+          <div className="grid grid-cols-[160px_1fr_1fr_1fr_1fr] gap-3 border-b border-mist-100 px-5 py-2 text-xs text-mist-400">
             <span>任务</span><span>供应商</span><span>模型</span><span>备用供应商</span><span>备用模型</span>
           </div>
           <div className="divide-y divide-mist-100">
@@ -609,7 +609,7 @@ function RoutesCard({ providers }: { providers: Provider[] }) {
           const fb = providers.find((p) => p.id === r.fallback_provider_id)
           return (
             <div key={r.task_type} className="grid grid-cols-[160px_1fr_1fr_1fr_1fr] items-center gap-3 px-5 py-2.5">
-              <div className="text-[13.5px] font-medium text-mist-800">{r.label}{r.task_type === 'default' && <Badge tone="ink" className="ml-1.5">必填</Badge>}</div>
+              <div className="text-sm font-medium text-mist-800">{r.label}{r.task_type === 'default' && <Badge tone="ink" className="ml-1.5">必填</Badge>}</div>
               <Select aria-label={`${r.label} 供应商`} value={r.provider_id ?? ''} onChange={(e) => {
                 const p = providers.find((x) => x.id === e.target.value)
                 set(i, { provider_id: e.target.value || null, model: p?.models[0] ?? '' })
@@ -639,7 +639,7 @@ function RoutesCard({ providers }: { providers: Provider[] }) {
         </div>
       </div>
       <button type="button" data-testid="s02-routing-all" onClick={() => setShowAll((v) => !v)}
-        className="w-full cursor-pointer border-t border-mist-100 px-5 py-2.5 text-left text-[12.5px] text-mist-500 hover:bg-mist-50 hover:text-ink-700">
+        className="w-full cursor-pointer border-t border-mist-100 px-5 py-2.5 text-left text-xs text-mist-500 hover:bg-mist-50 hover:text-ink-700">
         {showAll ? '收起其他任务' : `其他 ${routes.length - keyRoutes.length} 类任务默认跟随主力模型，需要时再单独指定${custom ? `（已单独指定 ${custom} 类）` : ''} →`}
       </button>
     </Card>
@@ -672,9 +672,9 @@ function SamplingCard() {
     <div className="space-y-4 p-5">
       {fixed
         ? <Field label="统一温度值" hint="0–2；建议 0.7，事实核查可设 0.2–0.4。"><Input type="number" min={0} max={2} step={0.1} value={value} onChange={e => setValue(e.target.value)} /></Field>
-        : <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-mist-500">当前按任务自动取样：标题 / 选题更发散，事实核查更稳定。</p>}
+        : <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-xs leading-relaxed text-mist-500">当前按任务自动取样：标题 / 选题更发散，事实核查更稳定。</p>}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-mist-100 pt-3">
-        <p className="text-[11.5px] text-mist-500">修改后保存才会写入工作区设置。</p>
+        <p className="text-xs text-mist-500">修改后保存才会写入工作区设置。</p>
         <Button size="sm" loading={busy} onClick={save} disabled={fixed && (value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 2)}>保存采样温度</Button>
       </div>
     </div>
@@ -704,11 +704,11 @@ function LimitCard() {
           <div className="flex flex-wrap items-center gap-2">
             <Input type="number" min={1000} step={10000} value={limit.daily_tokens} className="w-48"
               onChange={(e) => setLimit({ ...limit, daily_tokens: Number(e.target.value) })} onBlur={() => save(limit)} />
-            <span className="text-[13px] text-mist-500">token / 天</span>
-            <span className="text-[11.5px] text-mist-400">修改后失焦自动保存；次日 00:00 重置。</span>
+            <span className="text-sm text-mist-500">token / 天</span>
+            <span className="text-xs text-mist-400">修改后失焦自动保存；次日 00:00 重置。</span>
           </div>
         ) : (
-          <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-[12.5px] text-mist-500">当前未启用每日上限；开启后可设置工作区每天可用的 token 总量。</p>
+          <p className="rounded-lg bg-mist-50 px-3 py-2.5 text-xs text-mist-500">当前未启用每日上限；开启后可设置工作区每天可用的 token 总量。</p>
         )}
       </div>
     </Card>
@@ -739,7 +739,7 @@ function WeeklyDraftCard() {
           <Badge tone={on ? 'green' : 'gray'}>{on ? '已开启' : '默认关闭'}</Badge>
           <Switch checked={on} onChange={save} disabled={busy} label="每周复盘草稿" />
         </div>} />
-      <div className="grid grid-cols-1 gap-3 p-5 text-[12.5px] text-mist-500 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 p-5 text-xs text-mist-500 sm:grid-cols-3">
         <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">运行时间</span><div className="mt-0.5 font-medium text-mist-700">每周一 · 后台</div></div>
         <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">数据口径</span><div className="mt-0.5 font-medium text-mist-700">近 30 天作品第 7 天</div></div>
         <div className="rounded-lg bg-mist-50 px-3 py-2"><span className="text-mist-400">生成条件</span><div className="mt-0.5 font-medium text-mist-700">每个账号至少 3 篇</div></div>
@@ -846,17 +846,17 @@ export default function Models() {
           <div className="min-w-0 rounded-xl border border-ink-300 bg-ink-50/40 p-4">
             <div className="flex flex-wrap items-center gap-2">
               <Server className="size-4 shrink-0 text-ink-700" />
-              <span className="text-[14px] font-semibold text-mist-900">后端服务器执行</span>
+              <span className="text-base font-semibold text-mist-900">后端服务器执行</span>
               <Badge tone="ink">当前页</Badge>
             </div>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-mist-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-mist-600">
               由后端服务器统一发起请求，团队成员共享模型与路由，接口地址必须可被服务器直接访问（公网地址）。
             </p>
           </div>
           <div className="min-w-0 rounded-xl border border-mist-200 bg-white p-4">
             <div className="flex flex-wrap items-center gap-2">
               <Laptop className="size-4 shrink-0 text-mist-700" />
-              <span className="text-[14px] font-semibold text-mist-900">本机客户端执行</span>
+              <span className="text-base font-semibold text-mist-900">本机客户端执行</span>
               {clientDiagnostics?.mode === 'desktop' ? (
                 <Badge tone="green">此电脑运行中</Badge>
               ) : desktopReady ? (
@@ -865,15 +865,15 @@ export default function Models() {
                 <Badge tone="gamboge">需先开启策略</Badge>
               ) : null}
             </div>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-mist-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-mist-600">
               模型请求走此电脑网络（支持 <code className="font-mono">127.0.0.1</code>、Ollama、LM Studio 等本地/局域网接口），密钥仅存本机。
             </p>
             {me?.admin_override ? (
-              <p className="mt-1.5 text-[12px] text-mist-500">系统管理员代访工作区时不能使用桌面 AI。</p>
+              <p className="mt-1.5 text-xs text-mist-500">系统管理员代访工作区时不能使用桌面 AI。</p>
             ) : desktopPolicy && !desktopPolicy.global_enabled ? (
-              <p className="mt-1.5 text-[12px] text-gamboge-700">服务端尚未全局开启「桌面本机 AI」，需先由超管在系统管理启用。</p>
+              <p className="mt-1.5 text-xs text-gamboge-700">服务端尚未全局开启「桌面本机 AI」，需先由超管在系统管理启用。</p>
             ) : desktopPolicy && !desktopPolicy.policy.enabled ? (
-              <p className="mt-1.5 text-[12px] text-gamboge-700">当前工作区尚未开启桌面 AI 策略，开启后即可按任务走本机客户端执行。</p>
+              <p className="mt-1.5 text-xs text-gamboge-700">当前工作区尚未开启桌面 AI 策略，开启后即可按任务走本机客户端执行。</p>
             ) : null}
             {!me?.admin_override && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -891,10 +891,10 @@ export default function Models() {
       )}
       {list.length > 0 && <div className="flex flex-wrap items-end justify-between gap-2 border-t border-mist-100 pt-4">
         <div>
-          <h2 className="text-[15px] font-semibold text-mist-900">模型供应商</h2>
-          <p className="mt-0.5 text-[12.5px] text-mist-500">每张卡片对应一个 OpenAI 兼容接口；模型名与能力自检结果按供应商展示。</p>
+          <h2 className="text-base font-semibold text-mist-900">模型供应商</h2>
+          <p className="mt-0.5 text-xs text-mist-500">每张卡片对应一个 OpenAI 兼容接口；模型名与能力自检结果按供应商展示。</p>
         </div>
-        <span className="text-[12px] text-mist-500">{list.length} 个供应商 · {list.reduce((count, provider) => count + provider.models.length, 0)} 个模型</span>
+        <span className="text-xs text-mist-500">{list.length} 个供应商 · {list.reduce((count, provider) => count + provider.models.length, 0)} 个模型</span>
       </div>}
       {list.length === 0 ? (
         <>
@@ -909,16 +909,16 @@ export default function Models() {
             <CardHeader title="配置前先确认" desc="服务器执行要求接口可从公网访问；本机执行适合 Ollama、LM Studio 与回环地址。" />
             <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-3">
               <div className="rounded-lg bg-mist-50 px-3 py-2.5">
-                <div className="text-[11.5px] text-mist-500">推荐接口</div>
-                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">OpenAI 兼容 /v1</div>
+                <div className="text-xs text-mist-500">推荐接口</div>
+                <div className="mt-0.5 text-sm font-medium text-mist-800">OpenAI 兼容 /v1</div>
               </div>
               <div className="rounded-lg bg-mist-50 px-3 py-2.5">
-                <div className="text-[11.5px] text-mist-500">必填</div>
-                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">地址 · 密钥 · 模型名</div>
+                <div className="text-xs text-mist-500">必填</div>
+                <div className="mt-0.5 text-sm font-medium text-mist-800">地址 · 密钥 · 模型名</div>
               </div>
               <div className="rounded-lg bg-mist-50 px-3 py-2.5">
-                <div className="text-[11.5px] text-mist-500">保存后</div>
-                <div className="mt-0.5 text-[13.5px] font-medium text-mist-800">先自检再套用槽位</div>
+                <div className="text-xs text-mist-500">保存后</div>
+                <div className="mt-0.5 text-sm font-medium text-mist-800">先自检再套用槽位</div>
               </div>
             </div>
           </Card>
@@ -931,7 +931,7 @@ export default function Models() {
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600"><Cpu className="size-4.5" /></div>
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                    <span className="min-w-0 break-words text-[15px] font-semibold leading-snug text-mist-900">{p.name}</span>
+                    <span className="min-w-0 break-words text-base font-semibold leading-snug text-mist-900">{p.name}</span>
                     {p.status === 'disabled' && <Badge>已停用</Badge>}
                     {p.status === 'active' && p.circuit_state === 'closed' && <Badge tone="green">运行中</Badge>}
                     {p.status === 'active' && p.circuit_state === 'half_open' && <Badge tone="gamboge">等待恢复探测</Badge>}
@@ -956,12 +956,12 @@ export default function Models() {
                     // 结论行单独占一行：窄卡片里把长句塞进能力标签同一行会把「未测试」拆成两行。
                     <div key={m} data-testid="model-usable-row" className="rounded border border-mist-200 bg-white px-2 py-1.5">
                       <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                        <span className="min-w-0 break-all font-mono text-[11.5px] leading-snug text-mist-700" title={m}>{m}</span>
+                        <span className="min-w-0 break-all font-mono text-xs leading-snug text-mist-700" title={m}>{m}</span>
                         <CapabilityTag label="工具调用" ok={cap?.tools_ok} />
                         <CapabilityTag label="看图" ok={cap?.vision_ok} />
                       </div>
                       {/* ST-04：直接给结论，不用用户自己解读标签。 */}
-                      <div data-testid="model-usable" className={`mt-1 text-[11px] leading-snug ${usable.warn ? 'text-gamboge-700' : 'text-ink-600'}`}>{usable.text}</div>
+                      <div data-testid="model-usable" className={`mt-1 text-xs leading-snug ${usable.warn ? 'text-gamboge-700' : 'text-ink-600'}`}>{usable.text}</div>
                     </div>
                   )
                 })}

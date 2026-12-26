@@ -43,7 +43,7 @@ export function AIFeedback({ callId, className, sampleText }: { callId?: string 
       </button>
       {rating === -1 && reasonTags.map((t) => (
         <button key={t} type="button" onClick={() => toggleTag(t)}
-          className={cn('cursor-pointer rounded-full border px-2 py-0.5 text-[11px]', tags.includes(t) ? 'border-orange-300 bg-orange-50 text-orange-700' : 'border-mist-200 text-mist-500 hover:border-mist-300')}>
+          className={cn('cursor-pointer rounded-full border px-2 py-0.5 text-xs', tags.includes(t) ? 'border-orange-300 bg-orange-50 text-orange-700' : 'border-mist-200 text-mist-500 hover:border-mist-300')}>
           {t}
         </button>
       ))}
@@ -65,7 +65,7 @@ async function disableMemory(id: string) {
   }
 }
 
-/** RefsNote is the expandable 「本次参考」 panel (DEV-V301): what went into the prompt, per slot; plus 👍👎, retry and cost on hover (9.2). */
+/** RefsNote is the expandable 「本次参考」 panel (DEV-V301): what went into the prompt, per slot; plus thumbs-up/down feedback, retry and cost on hover (9.2). */
 export function RefsNote({ refs, className, callId, onRetry, sampleText }: { refs?: AIRefs | null; className?: string; callId?: string | null; onRetry?: () => void; sampleText?: string }) {
   const [open, setOpen] = useState(false)
   const text = describeRefs(refs)
@@ -116,11 +116,11 @@ export function RefsNote({ refs, className, callId, onRetry, sampleText }: { ref
                         ? `（${skillReasonText((it as { reason?: string | null }).reason) || '未使用'}）`
                         : '（因长度限制未使用）')}
                       {s.name === 'skills' && it.used && (it as { chars?: number }).chars != null && (it as { chars?: number }).chars! > 0 && (
-                        <span className="ml-1 text-[11px] text-mist-300">{(it as { chars?: number }).chars} 字</span>
+                        <span className="ml-1 text-xs text-mist-300">{(it as { chars?: number }).chars} 字</span>
                       )}
                       {s.name === 'memory' && it.used && it.id && (
                         <button type="button" onClick={() => disableMemory(it.id!)}
-                          className="ml-1.5 cursor-pointer text-[11px] text-mist-400 underline-offset-2 hover:text-orange-600 hover:underline">
+                          className="ml-1.5 cursor-pointer text-xs text-mist-400 underline-offset-2 hover:text-orange-600 hover:underline">
                           这条这次不该用
                         </button>
                       )}
@@ -157,7 +157,7 @@ export function RefsNote({ refs, className, callId, onRetry, sampleText }: { ref
                   </ul>
                 </div>
               )}
-              <p className="mt-1 text-[10px] text-mist-400">输入版本 {basis.input_hash.slice(0, 16)}…</p>
+              <p className="mt-1 text-xs text-mist-400">输入版本 {basis.input_hash.slice(0, 16)}…</p>
             </section>
           )}
           {callId && <SkillReceipt callId={callId} />}

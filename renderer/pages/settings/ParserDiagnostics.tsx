@@ -51,17 +51,17 @@ export default function ParserDiagnostics() {
       <div className="grid items-start gap-4 xl:grid-cols-2">
         <Card data-testid="parser-top-fields" className="min-w-0">
           <CardHeader title="失败 Top 字段" desc="近 7 天 · 按平台 + 字段聚合 · 最多 10 条" className="px-4 py-3"
-            action={<span className="text-[11.5px] tabular-nums text-mist-400">{diag.data?.top_fields.length ?? 0} 个字段</span>} />
+            action={<span className="text-xs tabular-nums text-mist-400">{diag.data?.top_fields.length ?? 0} 个字段</span>} />
           <div className="divide-y divide-mist-100">
             {diag.data?.top_fields.length === 0 && <div className="p-4"><Empty title="近 7 天没有失败样本" desc="桌面采集失败时会自动上报结构化样本。" /></div>}
-            {diag.data?.top_fields.map(d => <div key={d.platform + d.field} className="flex items-start justify-between gap-3 px-4 py-2.5 text-[13px]">
+            {diag.data?.top_fields.map(d => <div key={d.platform + d.field} className="flex items-start justify-between gap-3 px-4 py-2.5 text-sm">
               <div className="min-w-0 flex-1">
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="font-mono text-[12px] font-semibold text-ink-800">{d.platform}</span>
+                  <span className="font-mono text-xs font-semibold text-ink-800">{d.platform}</span>
                   <span className="text-mist-300">/</span>
-                  <span className="line-clamp-1 break-all font-mono text-[12px] text-ink-700" title={d.field || '（未指定字段）'}>{d.field || '（未指定字段）'}</span>
+                  <span className="line-clamp-1 break-all font-mono text-xs text-ink-700" title={d.field || '（未指定字段）'}>{d.field || '（未指定字段）'}</span>
                 </div>
-                <p className="mt-1 line-clamp-2 break-words text-[11.5px] leading-relaxed text-mist-500">
+                <p className="mt-1 line-clamp-2 break-words text-xs leading-relaxed text-mist-500">
                   最近 <span className="tabular-nums">{formatAt(d.last_seen)}</span>
                   <span className="mx-1 text-mist-300">·</span>
                   {d.last_error
@@ -75,21 +75,21 @@ export default function ParserDiagnostics() {
         </Card>
         <Card data-testid="parser-recipes" className="min-w-0">
           <CardHeader title="配方建议" desc="规则模板生成；启用前需在测试账号跑通一次。" className="px-4 py-3"
-            action={<span className="text-[11.5px] tabular-nums text-mist-400">{diag.data?.recipes.length ?? 0} 条</span>} />
-          <div className="space-y-2.5 px-3 py-3 text-[13px]">
+            action={<span className="text-xs tabular-nums text-mist-400">{diag.data?.recipes.length ?? 0} 条</span>} />
+          <div className="space-y-2.5 px-3 py-3 text-sm">
             {diag.data?.recipes.length === 0 && <div className="p-4"><Empty title="还没有配方建议" desc="同一平台字段 7 天失败 ≥3 次会自动生成草稿。" /></div>}
             {diag.data?.recipes.map(r => <div key={r.id} data-testid={`parser-recipe-${r.id}`} className="min-w-0 rounded-lg border border-mist-200 bg-white p-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span className="font-mono text-[12px] font-semibold text-ink-800">{r.platform}</span>
+                    <span className="font-mono text-xs font-semibold text-ink-800">{r.platform}</span>
                     <span className="text-mist-300">/</span>
-                    <span className="line-clamp-1 break-all font-mono text-[12px] text-ink-700" title={r.field}>{r.field}</span>
+                    <span className="line-clamp-1 break-all font-mono text-xs text-ink-700" title={r.field}>{r.field}</span>
                   </div>
-                  <p className="mt-1 line-clamp-1 break-words text-[11.5px] leading-relaxed text-mist-500" title={r.recipe.notes}>{r.recipe.notes || '—'}</p>
+                  <p className="mt-1 line-clamp-1 break-words text-xs leading-relaxed text-mist-500" title={r.recipe.notes}>{r.recipe.notes || '—'}</p>
                   {(r.recipe.selector_candidates?.length ?? 0) > 0 && <div className="mt-2 flex flex-wrap items-center gap-1">
-                    <span className="mr-1 text-[11px] font-medium tracking-wide text-mist-400">selector 候选</span>
-                    {r.recipe.selector_candidates!.map(s => <code key={s} className="inline-block max-w-full select-text break-all rounded bg-mist-50 px-1.5 py-0.5 font-mono text-[11px] leading-relaxed text-ink-700" title={s}>{s}</code>)}
+                    <span className="mr-1 text-xs font-medium text-mist-400">selector 候选</span>
+                    {r.recipe.selector_candidates!.map(s => <code key={s} className="inline-block max-w-full select-text break-all rounded bg-mist-50 px-1.5 py-0.5 font-mono text-xs leading-relaxed text-ink-700" title={s}>{s}</code>)}
                   </div>}
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1.5">
@@ -98,7 +98,7 @@ export default function ParserDiagnostics() {
                   {r.status === 'verified' && <Button size="sm" variant="ghost" loading={busyId === r.id + 'activate'} data-testid={`parser-activate-${r.id}`} onClick={() => void act(r.id, 'activate')}>{busyId === r.id + 'activate' ? '启用中…' : '启用'}</Button>}
                 </div>
               </div>
-              <p className="mt-2 border-t border-mist-100 pt-1.5 text-[11px] leading-snug text-mist-500">配方仅作人工参考；启用前需在测试账号跑通一次。</p>
+              <p className="mt-2 border-t border-mist-100 pt-1.5 text-xs leading-snug text-mist-500">配方仅作人工参考；启用前需在测试账号跑通一次。</p>
             </div>)}
           </div>
         </Card>

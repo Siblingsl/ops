@@ -24,7 +24,7 @@ export function DailyStatsCard({ accountId, warningsOnly = false, contentFormat 
     <Card>
       <CardHeader title="近 30 天推荐采用情况" desc="采用率按逐条操作计算；阅读与点赞仅比较已回填为发布的作品，不作因果判断。" />
       {platformFormatDefs(platform).length > 1 && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
-        <p className="min-w-0 text-[13px] text-mist-500">推荐与采用数量按账号统计；已发布数量、平均阅读与点赞仅统计当前形态。</p>
+        <p className="min-w-0 text-sm text-mist-500">推荐与采用数量按账号统计；已发布数量、平均阅读与点赞仅统计当前形态。</p>
         {contentFormat ? <Badge tone="ink">{platformFormatLabel(platform, contentFormat)}</Badge> : <Select aria-label="推荐表现内容形态" className="w-36" value={format} onChange={e => setFormat(e.target.value)}>
           <option value="">全部形态</option>{platformFormatDefs(platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(platform, f.key)}</option>)}
         </Select>}
