@@ -52,6 +52,16 @@ var agentWorkbenchFeatureNames = []string{
 	"external_provider_sync",
 	// D-250（B-11 / D-237 第二阶段）：显式勾选清单 + 一次性授权 + 逐项审计；首批只读，默认关闭。
 	"agent_batch_grant",
+	// D-263 / docs/50 §14.1（BW-02）：AI 浏览器三项能力五开关，全部默认关闭（不加入 agentFeatureDefaultOn），
+	// flag 读取失败按关闭处理；仅 owner/admin 可切换且需二次确认 + 审计。
+	// agent_window_browser_enabled=窗口层总闸；agent_window_batch_approve=开关 A 显式清单/会话信任；
+	// agent_window_external_publish=开关 B 外部发布（定时/无人值守永不适用）；
+	// agent_browser_mcp_gateway=对外 MCP 网关；agent_window_cdp_expose=受控 CDP 暴露。
+	"agent_window_browser_enabled",
+	"agent_window_batch_approve",
+	"agent_window_external_publish",
+	"agent_browser_mcp_gateway",
+	"agent_window_cdp_expose",
 }
 
 // agentFeatureDefaultOn 是 D-187 已批准的 A 档 11 项：未配置 env / DB 时默认开。

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kernels": [
+    {
+      "version": "159.0.8154.113",
+      "major": 159,
+      "channel": "stable",
+      "channel_label": "Current Stable",
+      "channel_label_zh": "最新稳定版",
+      "commit": "d5259508ce2741a8a95a777bc5322901f84ffbf2",
+      "recommended": true,
+      "description": "Latest Chromium 159 security release (Dec 15-17 CVE backports incl. V8/Skia/ANGLE/Dawn/PDFium) with 10 orthogonal Moltskin C++ patches & V8 stealth.",
+      "description_zh": "最新 Chromium 159 安全版本（含 12 月 15–17 日 252 项含高危 V8/Skia/ANGLE/Dawn 安全修复）与 10 组正交 C++ 补丁 + V8 隐身（macOS 与 Windows 默认主力内核）。",
+      "downloads": {
+        "macos_arm64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.113-macos-arm64-v118.tar.gz",
+          "sha256": "8f010b9c86949ba23b6fe3b6ccd951d86e967f3bf16df360d26192e169cb2314",
+          "size_mb": 187
+        },
+        "windows_x64": { "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.113-windows-x64-v118.zip", "sha256": "9981ae0aace7f164733ae67280623c90839e2412ecb2b3ecac5a1cf2020368af", "size_mb": 202 },
+        "linux_x86_64": { "url": "", "sha256": "", "size_mb": 210 }
+      }
+    },
+    {
+      "version": "159.0.8154.59",
+      "major": 159,
+      "channel": "stable_previous_patch",
+      "channel_label": "Stable (Previous Patch)",
+      "channel_label_zh": "稳定版（上一补丁）",
+      "commit": "feb46ee808abee961e9321277b70b55697d3f8ad",
+      "recommended": true,
+      "description": "Chromium 159.0.8154.59 (v116) previous-patch prebuilt kernel (macOS arm64 39/39, Windows x64 38/38).",
+      "description_zh": "Chromium 159.0.8154.59（v116）上一补丁预编译内核（macOS arm64 39/39、Windows x64 38/38）。",
+      "downloads": {
+        "macos_arm64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-macos-arm64-v116.tar.gz",
+          "sha256": "4f213aa82b9dc67d715d9d8a37acf7fd7ae10afa8dd5282123852a006b54f5a1",
+          "size_mb": 186
+        },
+        "windows_x64": { "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-159.0.8154.59-windows-x64-v116.zip", "sha256": "1dcb382a3fe692890340fe71ae6fefde6a33de914429a70f2710d68487863241", "size_mb": 202 },
+        "linux_x86_64": { "url": "", "sha256": "", "size_mb": 210 }
+      }
+    },
+    {
+      "version": "158.0.8127.88",
+      "major": 158,
+      "channel": "previous_stable",
+      "channel_label": "Previous Stable (N-1)",
+      "channel_label_zh": "上一代稳定版 (N-1)",
+      "commit": "0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+      "recommended": false,
+      "description": "Previous Stable milestone for smooth rollout and natural N-1 browser version distribution across existing profiles.",
+      "description_zh": "上一代 Stable 里程碑，适合老环境平滑延续与自然版本分布。",
+      "downloads": {
+        "macos_arm64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-158.0.8127.88-macos-arm64.tar.gz",
+          "sha256": "71d7a3b7e35829690f5003c862c3eb39e7f215afac8df10a36cd8fd95e365473",
+          "size_mb": 184
+        },
+        "windows_x64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-158.0.8127.88-windows-x64.zip",
+          "sha256": "48134f4c6b417ab1766e0748e1feeb6d6c6e7e7d3c4ad825e977766cb2f4216d",
+          "size_mb": 199
+        },
+        "linux_x86_64": { "url": "", "sha256": "", "size_mb": 208 }
+      }
+    },
+    {
+      "version": "156.0.8078.129",
+      "major": 156,
+      "channel": "extended_stable",
+      "channel_label": "Extended Stable (ES)",
+      "channel_label_zh": "企业扩展稳定版 (ES)",
+      "commit": "1a2e4e6fe632976b81792a677a258fff32de7c05",
+      "recommended": false,
+      "description": "Google Extended Stable (8-week cycle with bi-weekly CVE security fixes) matching enterprise desktop fleets.",
+      "description_zh": "Google 官方 8 周长周期扩展稳定版（持续合入高危 CVE 安全修复），贴合企业办公终端分布。",
+      "downloads": {
+        "macos_arm64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-156.0.8078.129-macos-arm64.tar.gz",
+          "sha256": "754c06d8c9acfdfc57b15a79e02d03ee0f29a1f45f7afc3ce9e27c2f4f9d4491",
+          "size_mb": 178
+        },
+        "windows_x64": {
+          "url": "https://github.com/yushui2022/Moltskin-Browser/releases/download/chromium-kernels/moltskin-kernel-156.0.8078.129-windows-x64.zip",
+          "sha256": "28c5338a51a81c42dd4d5a1136e13d38ed820b89dfb03ce60f49971d4432508a",
+          "size_mb": 193
+        },
+        "linux_x86_64": { "url": "", "sha256": "", "size_mb": 205 }
+      }
+    }
+  ]
+}

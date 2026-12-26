@@ -49,6 +49,14 @@ const AGENT_FEATURE_LABELS: { name: AgentWorkbenchFeatureName; label: string; hi
   { name: 'agent_routines', label: '智能体例行任务', hint: '受限定时任务：只读采集/生成建议/待确认卡片，写工具与外部写入由服务端硬拒绝', reason: 'D-237 第一阶段默认关闭；真实运行产出待确认卡片待验' },
   { name: 'external_provider_sync', label: '外部数据自动同步', hint: '千瓜/蝉妈妈/灰豚官方 API 或书面授权后的增量同步；无授权时保持手动导入', reason: 'D-236：无官方 API 凭据/书面授权前保持关闭，仅用 A-02 手动导入' },
   { name: 'agent_batch_grant', label: '批量授权（只读清单）', hint: '用户逐项勾选有限清单后一次性授权，逐项校验/审计/重试；不含批量草稿入库或写入，外部发布永不无人值守', reason: 'D-250 / D-237 第二阶段默认关闭；首批仅只读动作，写入类待二次批准' },
+  // D-263 / docs/50 §14.1（BW-02）：AI 浏览器三项能力五开关，全部默认关闭，不加入 AGENT_FEATURE_DEFAULT_ON。
+  // 「智能体安全」专用面板（AgentWindowSecurity）由 BW-42/BW-57 落地并挂载到设置 → 智能体（/settings/agent，CL-07）；
+  // 面板上线前先在本页逐项开启，reason 明示当前交付状态，不填英文占位。
+  { name: 'agent_window_browser_enabled', label: 'AI 浏览器窗口', hint: '启用独立沙盒多窗口、窗口条与 @窗口 引用；关闭时保持现有单视口界面', reason: '窗口层总开关默认关闭；窗口条与沙盒界面随浏览器窗口能力上线，开启后需桌面端与沙盒内核配合' },
+  { name: 'agent_window_batch_approve', label: '窗口清单批量批准（开关 A）', hint: '允许你对显式列出的多张窗口操作卡一次批准，或对单个窗口开启 15 分钟会话信任。不包含「全部批准/全选」；不放开普通作品批量写入', reason: 'D-263 红线开关，默认关闭；仅 owner/admin 可开启，需二次确认与审计，清单与信任界面随审批能力上线' },
+  { name: 'agent_window_external_publish', label: '窗口外部发布（开关 B）', hint: '允许 AI 在浏览器窗口点击发布/提交/发送等最终动作，但每次仍必须你确认；定时与后台任务永不适用', reason: 'D-263 红线开关，默认关闭；定时、例行与无人值守后台永不执行外部发布，关闭时转为人工交接卡' },
+  { name: 'agent_browser_mcp_gateway', label: '外部 AI 接管（MCP）', hint: '仅本机可用；开启后 Claude Code / Codex / Antigravity / Playwright 可按令牌列出的窗口与工具操作本机窗口', reason: 'MCP 网关与设置面板在后续任务上线；仅本机回环可用，令牌明文仅创建时展示一次' },
+  { name: 'agent_window_cdp_expose', label: '受控 CDP 暴露', hint: '仅在本机回环端口可用，到期自动关闭；单窗口临时暴露 30 分钟，可立即断开', reason: 'CDP 暴露面板在后续任务上线；默认关闭，仅允许单窗口临时暴露且与 AI 控制互斥' },
 ]
 
 // 与服务端 agentFeatureDefaultOn 保持一致（由 renderer/tests/admin-feature-labels.test.mjs 逐项核对）。
@@ -68,6 +76,14 @@ const AGENT_FEATURE_JUMP: Partial<Record<AgentWorkbenchFeatureName, string>> = {
   plugin_mcp: '/plugins',              // MCP 连接的安装/启用/工具目录在插件页管理
   personal_memories: '/agent',         // 记忆候选逐条确认在会话工作台的 MemoryUsagePanel
   subagents: '/agent',                 // 委派组与预算在会话工作台的 DelegationPanel
+  // BW-02（D-263/docs/50 §14.1、CL-07）：五开关的「智能体安全」面板统一挂载在
+  // 设置 → 智能体（/settings/agent）；专用 AgentWindowSecurity 卡片由 BW-42/BW-57 落地，
+  // 届时可把锚点细化为 /settings/agent#browser-security（本任务写集不含 Agent.tsx）。
+  agent_window_browser_enabled: '/settings/agent',
+  agent_window_batch_approve: '/settings/agent',
+  agent_window_external_publish: '/settings/agent',
+  agent_browser_mcp_gateway: '/settings/agent',
+  agent_window_cdp_expose: '/settings/agent',
 }
 
 interface UsageRow { key: string; calls: number; prompt_tokens: number; completion_tokens: number; failed: number }

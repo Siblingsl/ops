@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "chromiumVersion": "159.0.8154.113",
+  "version": "159.0.8154.113",
+  "commit": "d5259508ce2741a8a95a777bc5322901f84ffbf2",
+  "releaseTag": "v118",
+  "releaseTagName": "chromium-kernels",
+  "upstreamRepo": "yushui2022/Moltskin-Browser",
+  "frozenAt": "2026-12-26",
+  "source": "Moltskin-Browser 上游 chromium/upstream.json 与 chromium/kernels_catalog.json（2026-12-26 开工时人工只读核对并冻结；接入脚本运行期不读取任何本地参考仓目录）",
+  "note": "chromiumVersion 为 docs/50 §9.6.1 规格键；version 为上游 chromium/upstream.json 原生键别名，两者必须同值。releaseTag 对应上游 GitHub Releases 标签名 chromium-kernels 下的资产版本后缀 v118。"
+}

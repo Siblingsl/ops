@@ -1013,6 +1013,14 @@ export type AgentWorkbenchFeatureName =
   | 'external_provider_sync'
   // D-250（B-11 / D-237 第二阶段）：显式勾选清单 + 一次性授权 + 逐项审计；首批只读，默认关闭。
   | 'agent_batch_grant'
+  // D-263 / docs/50 §14.1（BW-02）：AI 浏览器三项能力五开关，全部默认关闭、fail-closed。
+  // 窗口层总闸；开关 A 显式清单批量批准 + 会话信任；开关 B 外部发布（定时/无人值守永不适用）；
+  // 对外 MCP 网关；受控 CDP 暴露。服务端名单见 agent_workbench.go，默认开名单不含这五项。
+  | 'agent_window_browser_enabled'
+  | 'agent_window_batch_approve'
+  | 'agent_window_external_publish'
+  | 'agent_browser_mcp_gateway'
+  | 'agent_window_cdp_expose'
 
 export interface SystemSettings {
   registration_open: boolean
