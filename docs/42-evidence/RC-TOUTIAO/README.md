@@ -2,7 +2,7 @@
 
 - 验收日期：2026-12-25（Asia/Shanghai）
 - 验收范围：`docs/48-B站头条视频号三平台打通开发文档.md` §20.45 `TP-Q02`（今日头条桌面端填单 + 自动保存草稿 + 回读；**绝不点击发布**）
-- 结论：**PASS**（仅今日头条；视频号/B站真机验收未执行，见文末「未验证项与边界」）
+- 结论：**PASS**（仅今日头条；视频号/B站真机验收已后续补齐，见文末「未验证项与边界」）
 - 验收账号：今日头条专用验收小号（昵称「工具实测派」，证据截图已裁去账号头图区，不记录手机号/Cookie/二维码票据/财务数据）
 - `external_account_key` 前缀：`toutiao_user_id:`（完整 UID 不写入证据）
 - 运行环境：Windows 本机，本地 API `http://127.0.0.1:8080`（`OPS_DESKTOP_PLATFORM_ENABLED=1`）、Vite `http://localhost:5174`、真实 Electron 桌面壳（`desktop/.build/main.js`，由 `_electron.launch` 启动并走与 `pnpm start` 相同的 publish-loop）、系统 Chrome 159、本地 PostgreSQL 5440（迁移已到 00161）
@@ -58,6 +58,6 @@
 - **未执行真实发布**：按红线禁止代点「发布/立即发布/定时发布」，本次只验证到「草稿保存 + 人工发布交接」；`submit-now` 已验证 409 阻断。
 - **头条后台采集/同步未开启**：按 Q-TP-01=A 默认关闭（`TP-C04` 保持 `SKIPPED`），本次未验证头条作品/指标采集回流。
 - **视频号（TP-Q03）真机验收已后续补齐（2026-12-26）**：见 `docs/42-evidence/RC-MP-03/README.md` 与 `channels-completion-result.json`（含内容/7 项指标/镜像确认采用/单作品与到期刷新/账号本人人工发表后首次指标回读）；本文件仅记录头条验收当时的边界。
-- **B站（TP-Q04）真机验收未执行**：缺 B站真机账号/素材，进度标 `SKIPPED`；B站**不计为功能已验收**。
-- **TP-Q05 四态总台账部分收口（2026-12-26，D-267）**：头条/视频号按真机证据回写 `docs/04/05/06/08/42/90/AGENTS.md`；因 B站真机未验，`TP-Q05` 保持 `BLOCKED`，**不宣称三平台整体已交付**。
+- **B站（TP-Q04）真机验收已后续补齐（2026-12-26，D-269）**：见 `docs/42-evidence/RC-MP-04/README.md` 与 `publish-task-result.json`、`account-sync-result.json`（扫码连接、分区 `tid=36` 合并 PATCH、桌面填表/回读/存草稿、草稿箱人工可见、`submit-now` 409 零投稿、账号本人手动投稿后真实桌面 `account_sync` 落公开作品镜像与 7 项指标观测；`content=unknown`、终态 `partial/complete`）；本文件仅记录头条验收当时的边界。
+- **TP-Q05 四态总台账最终收口（2026-12-26，D-269）**：三平台真机证据齐全，`TP-Q04` 与 `TP-Q05` 均 `DONE`（看板 46 DONE / 2 SKIPPED（`TP-C04`、`TP-G01`）/ 0 BLOCKED）；`docs/04/05/06/08/42/90/AGENTS.md` 与 `docs/48` §21.5 已按最终四态同步；D-267 的“B站未验/BLOCKED”为历史部分收口记录。三平台均限草稿人工交接（OPS 零发布/零投稿），产品默认开关仍关闭，未开放边界见 RC-MP-04 README。
 - 头条草稿箱中除本次「刚刚」草稿外，仍有前期排查生成的历史诊断草稿（共 14 条）；如需清理由账号本人在头条后台人工删除，未由 OPS 执行任何自动删除。
