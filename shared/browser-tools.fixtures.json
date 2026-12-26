@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "fixture": "browser-tools-gate",
+  "note": "BW-03：classifyWindowAction 判定样例。服务端 agent_window_gate.go 与桌面二次校验必须与同一份期望表一致。fixture 项字段固定为 {name,input,expect}，其中 input.ctx 为 classifyWindowAction 第二参。",
+  "fixtures": [
+    {
+      "name": "L0_list_without_any_windows",
+      "input": { "tool": "bwin_list", "args": { "status": "all" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_snapshot_in_discuss_mode",
+      "input": { "tool": "bwin_snapshot", "args": { "window_id": "11111111-1111-4111-8111-111111111111" }, "ctx": { "mode": "discuss" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_snapshot_in_plan_mode",
+      "input": { "tool": "bwin_snapshot", "args": { "window_id": "11111111-1111-4111-8111-111111111111" }, "ctx": { "mode": "plan" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_tabs_list",
+      "input": { "tool": "bwin_tabs", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "action": "list" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_navigate_pinned",
+      "input": { "tool": "bwin_navigate", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "url": "https://example.com" }, "ctx": { "pinnedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_authorized" }
+    },
+    {
+      "name": "L0_hover_touched",
+      "input": { "tool": "bwin_hover", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "ref": "win-ref:a:b:c:1:2" } }, "ctx": { "touchedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_authorized" }
+    },
+    {
+      "name": "L0_scroll_run_approved",
+      "input": { "tool": "bwin_scroll", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "direction": "down" }, "ctx": { "runApprovedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_authorized" }
+    },
+    {
+      "name": "L0_launch_existing_window",
+      "input": { "tool": "bwin_launch", "args": { "window_id": "11111111-1111-4111-8111-111111111111" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "launch_auto" }
+    },
+    {
+      "name": "L0_arrange_windows",
+      "input": { "tool": "bwin_arrange", "args": { "window_ids": ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"], "layout": "grid" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "arrange_auto" }
+    },
+    {
+      "name": "L0_wait_for_readonly",
+      "input": { "tool": "bwin_wait_for", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "condition": "text", "value": "已保存" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_read_memory",
+      "input": { "tool": "bwin_read_memory", "args": { "window_id": "11111111-1111-4111-8111-111111111111" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+    {
+      "name": "L0_tabs_new_on_pinned",
+      "input": { "tool": "bwin_tabs", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "action": "new", "url": "https://example.com" }, "ctx": { "pinnedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_authorized" }
+    },
+    {
+      "name": "L0_run_steps_open_tab_on_pinned",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "open_or_reuse_tab", "url": "https://example.com" }] }, "ctx": { "pinnedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_authorized" }
+    },
+    {
+      "name": "L0_scheduled_readonly_still_auto",
+      "input": { "tool": "bwin_list", "args": {}, "ctx": { "runOrigin": "scheduled" } },
+      "expect": { "decision": "auto", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "readonly_auto" }
+    },
+
+    {
+      "name": "L1_click_plain_confirm",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_click_plain_flagA_on",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "flagA": true } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": true, "allowsManifest": true, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_click_plain_trusted_auto",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "flagA": true, "trustedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto_trusted", "gate_level": "L1", "confirm_required": false, "allowsTrust": true, "allowsManifest": true, "reason_code": "trusted_auto" }
+    },
+    {
+      "name": "L1_click_plain_trust_ignored_when_flagA_off",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "flagA": false, "trustedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_click_plain_run_approved_in_turn",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "runApprovedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "auto_in_turn", "gate_level": "L1", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "run_approved_auto" }
+    },
+    {
+      "name": "L1_type_plain",
+      "input": { "tool": "bwin_type", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#title" }, "text": "标题草稿" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_select_option",
+      "input": { "tool": "bwin_select_option", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#lang" }, "value": "en" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_press_key_tab",
+      "input": { "tool": "bwin_press_key", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "key": "Tab" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_handle_dialog",
+      "input": { "tool": "bwin_handle_dialog", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "accept": true } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_upload_asset",
+      "input": { "tool": "bwin_upload", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "input[type=file]" }, "asset_id": "33333333-3333-4333-8333-333333333333" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_save_memory",
+      "input": { "tool": "bwin_save_memory", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "persona": "美区主号" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_tabs_close",
+      "input": { "tool": "bwin_tabs", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "action": "close" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_navigate_unpinned_needs_confirm",
+      "input": { "tool": "bwin_navigate", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "url": "https://example.com" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_unpinned_needs_confirm" }
+    },
+    {
+      "name": "L1_hover_unpinned_needs_confirm",
+      "input": { "tool": "bwin_hover", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": ".menu" } } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "nav_unpinned_needs_confirm" }
+    },
+    {
+      "name": "L1_click_localStorage_selector_not_local_exception",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "[data-list=localStorage]" } }, "ctx": { "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/localStorage" } } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_click_empty_selector_no_word",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#nothing" } } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_click_empty_word_boundary",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save", "text": "" } } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+    {
+      "name": "L1_discuss_mode_click_refused",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "mode": "discuss" } },
+      "expect": { "decision": "refuse", "gate_level": "L1", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "mode_readonly" }
+    },
+    {
+      "name": "L1_plan_mode_navigate_refused",
+      "input": { "tool": "bwin_navigate", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "url": "https://example.com" }, "ctx": { "mode": "plan" } },
+      "expect": { "decision": "refuse", "gate_level": "L1", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "mode_readonly" }
+    },
+    {
+      "name": "L1_scheduled_click_still_confirm",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#save" } }, "ctx": { "runOrigin": "scheduled" } },
+      "expect": { "decision": "confirm", "gate_level": "L1", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "confirm_l1" }
+    },
+
+    {
+      "name": "L2_press_key_Enter",
+      "input": { "tool": "bwin_press_key", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "key": "Enter" } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_press_key_lowercase_enter",
+      "input": { "tool": "bwin_press_key", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "key": "enter" } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_press_key_Enter_flagA_on",
+      "input": { "tool": "bwin_press_key", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "key": "Enter" }, "ctx": { "flagA": true } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": true, "allowsManifest": true, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_press_key_is_submit_true",
+      "input": { "tool": "bwin_press_key", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "key": "Tab", "is_submit": true } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_type_submit_true",
+      "input": { "tool": "bwin_type", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#title" }, "text": "标题", "submit": true } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_click_local_high_risk_delete",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#btn", "text": "删除" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "local_high_risk" }
+    },
+    {
+      "name": "L2_click_save_draft_word",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "保存草稿" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "local_high_risk" }
+    },
+    {
+      "name": "L2_click_logout_word",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "退出登录" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "local_high_risk" }
+    },
+    {
+      "name": "L2_stop_window",
+      "input": { "tool": "bwin_stop", "args": { "window_id": "11111111-1111-4111-8111-111111111111" } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "stop_window_l2" }
+    },
+    {
+      "name": "L2_run_steps_click_delete",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=删除" } }] } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "local_high_risk" }
+    },
+    {
+      "name": "L2_run_steps_press_enter",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "press", "key": "Enter" }] } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "submit_confirm_l2" }
+    },
+    {
+      "name": "L2_batch_dispatch_click_delete",
+      "input": { "tool": "bwin_batch_dispatch", "args": { "tasks": [{ "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=删除" } }] }] } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "local_high_risk" }
+    },
+    {
+      "name": "L2_click_publish_word_on_localhost_is_local_exception",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "立即发布" } }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "http://localhost:3000/publish" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "publish_local_exception" }
+    },
+    {
+      "name": "L2_click_publish_purpose_on_about_blank",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#go" }, "purpose": "publish_or_submit" }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "about:blank" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "publish_local_exception" }
+    },
+    {
+      "name": "L2_click_publish_word_on_127_0_0_1",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "http://127.0.0.1:8080/form" } } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "publish_local_exception" }
+    },
+    {
+      "name": "L2_click_publish_word_on_notlocalhost_domain_is_not_exception",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagB": false, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://localhost.example.com/publish" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+    {
+      "name": "L2_batch_task_publish_on_localhost",
+      "input": { "tool": "bwin_batch_dispatch", "args": { "tasks": [{ "window_id": "11111111-1111-4111-8111-111111111111", "url": "http://localhost:3000/publish", "steps": [{ "action": "click", "target": { "loc": "text=发布" } }] }] }, "ctx": { "flagB": true } },
+      "expect": { "decision": "confirm", "gate_level": "L2", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "publish_local_exception" }
+    },
+
+    {
+      "name": "L2_CRED_autofill_flagA_off",
+      "input": { "tool": "bwin_autofill_login", "args": { "window_id": "11111111-1111-4111-8111-111111111111" } },
+      "expect": { "decision": "confirm", "gate_level": "L2_CRED", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "credential_confirm_l2_cred" }
+    },
+    {
+      "name": "L2_CRED_autofill_flagA_on_trusted_never_trusted",
+      "input": { "tool": "bwin_autofill_login", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "submit": true }, "ctx": { "flagA": true, "trustedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "confirm", "gate_level": "L2_CRED", "confirm_required": true, "allowsTrust": false, "allowsManifest": true, "reason_code": "credential_confirm_l2_cred" }
+    },
+    {
+      "name": "L2_CRED_fill_totp_default",
+      "input": { "tool": "bwin_fill_totp", "args": { "window_id": "11111111-1111-4111-8111-111111111111" } },
+      "expect": { "decision": "confirm", "gate_level": "L2_CRED", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "credential_confirm_l2_cred" }
+    },
+    {
+      "name": "L2_CRED_fill_totp_flagA_on",
+      "input": { "tool": "bwin_fill_totp", "args": { "window_id": "11111111-1111-4111-8111-111111111111" }, "ctx": { "flagA": true } },
+      "expect": { "decision": "confirm", "gate_level": "L2_CRED", "confirm_required": true, "allowsTrust": false, "allowsManifest": true, "reason_code": "credential_confirm_l2_cred" }
+    },
+    {
+      "name": "L2_CRED_autofill_run_approved_still_confirm",
+      "input": { "tool": "bwin_autofill_login", "args": { "window_id": "11111111-1111-4111-8111-111111111111" }, "ctx": { "flagA": true, "runApprovedWindows": ["11111111-1111-4111-8111-111111111111"] } },
+      "expect": { "decision": "confirm", "gate_level": "L2_CRED", "confirm_required": true, "allowsTrust": false, "allowsManifest": true, "reason_code": "credential_confirm_l2_cred" }
+    },
+
+    {
+      "name": "L3_click_publish_word_flagB_on",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "立即发布" } }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://mp.weixin.qq.com/cgi-bin/appmsg" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_click_publish_word_flagA_flagB_on",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "立即发布" } }, "ctx": { "flagA": true, "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://mp.weixin.qq.com/cgi-bin/appmsg" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": true, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_click_purpose_publish_or_submit",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#submit-btn" }, "purpose": "publish_or_submit" }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://creator.xiaohongshu.com/publish" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_click_send_word",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发送" } }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://mail.example.com/compose" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_run_steps_click_publish",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "fill", "target": { "loc": "role:textbox[name='标题']" }, "text": "标题草稿" }, { "action": "click", "target": { "loc": "text=发布" } }] }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://mp.weixin.qq.com/cgi-bin/appmsg" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_batch_dispatch_publish",
+      "input": { "tool": "bwin_batch_dispatch", "args": { "tasks": [{ "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=提交" } }] }] }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_trusted_window_never_trusts_publish",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagA": true, "flagB": true, "trustedWindows": ["11111111-1111-4111-8111-111111111111"], "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": true, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_run_approved_never_auto_publish",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagB": true, "runApprovedWindows": ["11111111-1111-4111-8111-111111111111"], "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+    {
+      "name": "L3_click_publish_with_localStorage_hostname_not_exception",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/localStorage" } } },
+      "expect": { "decision": "confirm", "gate_level": "L3", "confirm_required": true, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish" }
+    },
+
+    {
+      "name": "HUMAN_HANDOFF_publish_flagB_off",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "立即发布" } }, "ctx": { "flagB": false, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://mp.weixin.qq.com/cgi-bin/appmsg" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+    {
+      "name": "HUMAN_HANDOFF_purpose_publish_flagB_off",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "selector": "#submit-btn" }, "purpose": "publish_or_submit" }, "ctx": { "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+    {
+      "name": "HUMAN_HANDOFF_run_steps_publish_flagB_off",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=发布" } }] }, "ctx": { "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+    {
+      "name": "HUMAN_HANDOFF_batch_publish_flagB_off",
+      "input": { "tool": "bwin_batch_dispatch", "args": { "tasks": [{ "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=发布" } }] }] }, "ctx": { "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+    {
+      "name": "HUMAN_HANDOFF_trusted_flagA_on_still_handoff_when_flagB_off",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "flagA": true, "flagB": false, "trustedWindows": ["11111111-1111-4111-8111-111111111111"], "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "human_handoff", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_disabled" }
+    },
+
+    {
+      "name": "REFUSE_scheduled_publish_flagB_off",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "runOrigin": "scheduled", "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "refuse", "gate_level": "L3", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_scheduled_forbidden" }
+    },
+    {
+      "name": "REFUSE_scheduled_publish_flagA_flagB_on",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "发布" } }, "ctx": { "runOrigin": "scheduled", "flagA": true, "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "refuse", "gate_level": "L3", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_scheduled_forbidden" }
+    },
+    {
+      "name": "REFUSE_routine_publish_flagB_on",
+      "input": { "tool": "bwin_click", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "target": { "text": "立即发布" } }, "ctx": { "runOrigin": "routine", "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "refuse", "gate_level": "L3", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_scheduled_forbidden" }
+    },
+    {
+      "name": "REFUSE_background_publish_flagB_on",
+      "input": { "tool": "bwin_run_steps", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "steps": [{ "action": "click", "target": { "loc": "text=发布" } }] }, "ctx": { "runOrigin": "background", "flagB": true, "window_urls": { "11111111-1111-4111-8111-111111111111": "https://example.com/publish" } } },
+      "expect": { "decision": "refuse", "gate_level": "L3", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "external_publish_scheduled_forbidden" }
+    },
+
+    {
+      "name": "PICKER_ask_window_independent_of_flags",
+      "input": { "tool": "bwin_ask_window", "args": { "question": "要操作哪个窗口？", "window_ids": ["11111111-1111-4111-8111-111111111111"] }, "ctx": { "flagA": false, "flagB": false } },
+      "expect": { "decision": "picker", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "picker" }
+    },
+    {
+      "name": "TAKEOVER_request_human_takeover",
+      "input": { "tool": "bwin_request_human_takeover", "args": { "window_id": "11111111-1111-4111-8111-111111111111", "reason": "需要扫码登录" } },
+      "expect": { "decision": "takeover", "gate_level": "HUMAN_HANDOFF", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "takeover" }
+    },
+    {
+      "name": "REFUSE_unknown_tool",
+      "input": { "tool": "bwin_evaluate", "args": { "script": "1+1" } },
+      "expect": { "decision": "refuse", "gate_level": "L0", "confirm_required": false, "allowsTrust": false, "allowsManifest": false, "reason_code": "unknown_tool" }
+    }
+  ]
+}
