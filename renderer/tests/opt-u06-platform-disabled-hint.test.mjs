@@ -106,8 +106,10 @@ test('OPT-U06 账号连接卡：未连接与已连接两分支都挂载黄色提
   assert.equal(source.split('data-testid="platform-collection-disabled-notice"').length - 1, 2)
   assert.match(source, /<Notice tone="gamboge" data-testid="platform-collection-disabled-notice">\{platformDisabled\.hint\}<\/Notice>/)
   // 未连接分支：卡片正文最上方；已连接分支：操作按钮之后、同步原因之前。
-  assert.match(source, /desktop-platform-disconnected p-4[^>]*>\n          \{desktopPresentation && !isToutiao && platformDisabled && \(/)
-  assert.match(source, /\{renderedActions\}\n      \{desktopPresentation && !isToutiao && platformDisabled && <div className="border-b border-line\/60 px-5 py-3">/)
+  // TP-F02：两分支统一用注册表能力 supportsCollection 控制（头条 collect=false 自动不显示）。
+  assert.match(source, /const supportsCollection = descriptor\?\.capabilities\.collect === true/)
+  assert.match(source, /desktop-platform-disconnected p-4[^>]*>\n          \{desktopPresentation && supportsCollection && platformDisabled && \(/)
+  assert.match(source, /\{renderedActions\}\n      \{desktopPresentation && supportsCollection && platformDisabled && <div className="border-b border-line\/60 px-5 py-3">/)
   // 同步被阻止时优先显示真实原因，而不是笼统的“服务端或工作区尚未启用”。
   assert.match(source, /if \(platformDisabled\) return platformDisabled\.hint/)
   assert.ok(source.indexOf('if (platformDisabled) return platformDisabled.hint') < source.indexOf("if (presence !== 'online')"), '服务端禁用原因必须先于客户端离线提示')

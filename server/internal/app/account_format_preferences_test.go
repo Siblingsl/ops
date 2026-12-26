@@ -122,7 +122,7 @@ func TestAccountFormatValidation(t *testing.T) {
 	}{
 		{"platform missing", map[string]any{"name": "缺平台"}, "platform", "请选择有效的平台"},
 		{"platform unknown", map[string]any{"platform": "unknown", "name": "未知平台"}, "platform", "请选择有效的平台"},
-		{"platform planned", map[string]any{"platform": "bilibili", "name": "计划平台"}, "platform", "请选择有效的平台"},
+		{"platform planned", map[string]any{"platform": "youtube", "name": "计划平台"}, "platform", "请选择有效的平台"},
 		{"platform non-string", map[string]any{"platform": 123, "name": "非字符串平台"}, "platform", "请选择有效的平台"},
 		{"name empty", map[string]any{"platform": "wechat_mp", "name": "   "}, "name", "请填写账号名称"},
 		{"name too long", map[string]any{"platform": "wechat_mp", "name": strings.Repeat("名", 61)}, "name", "账号名称不能超过 60 个字"},
@@ -141,7 +141,7 @@ func TestAccountFormatValidation(t *testing.T) {
 		})
 	}
 	// AC-12：planned 平台直接 API 创建被拒。
-	expectAccountFieldError(t, "POST", "/api/v1/accounts", map[string]any{"platform": "bilibili", "name": "AC-12"}, "platform", "请选择有效的平台")
+	expectAccountFieldError(t, "POST", "/api/v1/accounts", map[string]any{"platform": "youtube", "name": "AC-12"}, "platform", "请选择有效的平台")
 }
 
 func TestAccountFormatPatch(t *testing.T) {

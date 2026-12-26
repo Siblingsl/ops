@@ -97,7 +97,7 @@ func TestCreationFormatResolutionTable(t *testing.T) {
 		errField   string
 		errMsg     string
 	}{
-		{name: "planned 平台拒绝", in: creationFormatInput{Account: &Account{Platform: "bilibili", ContentFormat: "long_article"}},
+		{name: "planned 平台拒绝", in: creationFormatInput{Account: &Account{Platform: "youtube", ContentFormat: "long_article"}},
 			errField: "platform", errMsg: "该平台暂不可用"},
 		{name: "未知平台拒绝", in: creationFormatInput{Account: &Account{Platform: "", ContentFormat: "long_article"}},
 			errField: "platform", errMsg: "该平台暂不可用"},
@@ -563,7 +563,8 @@ func TestCreationTemplatePlatformValidation(t *testing.T) {
 		}
 	}
 	creationHTTPFieldErr(t, "POST", "/api/v1/creation-templates", payload("", "long_article"), "platform", "请选择模板所属平台")
-	creationHTTPFieldErr(t, "POST", "/api/v1/creation-templates", payload("bilibili", "long_article"), "platform", "请选择模板所属平台")
+	// D-261：B站/视频号已开放为 available；仍为 planned 的 youtube 继续拒绝创建模板。
+	creationHTTPFieldErr(t, "POST", "/api/v1/creation-templates", payload("youtube", "long_video"), "platform", "请选择模板所属平台")
 	creationHTTPFieldErr(t, "POST", "/api/v1/creation-templates", payload("wechat_mp", "image_note"), "content_format", "请选择有效的作品形态")
 	creationHTTPFieldErr(t, "POST", "/api/v1/creation-templates", payload("wechat_mp", "bogus"), "content_format", "请选择有效的作品形态")
 

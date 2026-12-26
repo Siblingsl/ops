@@ -936,6 +936,26 @@
       "file": "server/internal/skills/reddit_signal.go",
       "category": "deferred",
       "reason": "builtin:reddit_signal_synthesis 全 available 平台清单，待注册表派生收口"
+    },
+    {
+      "file": "desktop/src/platform-identity.ts",
+      "category": "compat",
+      "reason": "TP-D11 登录身份统一解析分发（按 wechat_mp/xhs/toutiao/bilibili/wechat_channels 平台名路由到纯解析器；不发请求、不读 Cookie）"
+    },
+    {
+      "file": "desktop/src/platforms/platform-meta.ts",
+      "category": "compat",
+      "reason": "TP-D01 桌面平台中文名与采集支持纯查表（5 平台标签；Q-TP-01=A 下头条不在采集支持集合）"
+    },
+    {
+      "file": "desktop/src/platforms/toutiao.ts",
+      "category": "compat",
+      "reason": "TP-D02 头条登录身份纯解析（校验 toutiao_user_id: 前缀；仅解析不发请求、不采集）"
+    },
+    {
+      "file": "desktop/src/publish-page-spec.ts",
+      "category": "compat",
+      "reason": "TP-P05/P06 桌面发布页锚点与存草稿策略规格（逐平台页面选择器与草稿按钮文案）"
     }
   ]
 }

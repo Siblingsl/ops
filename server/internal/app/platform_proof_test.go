@@ -944,8 +944,9 @@ func TestPlatformCapabilitiesAdvertiseIndependentCollection(t *testing.T) {
 	if pc.ProtocolVersion != desktopPlatformProtocolVersion || pc.Purpose != desktopPlatformRegisterPurpose {
 		t.Fatalf("协议版本或用途标识不符：%+v", pc)
 	}
-	if strings.Join(pc.Platforms, ",") != "wechat_mp,xhs" {
-		t.Fatalf("首版只支持 wechat_mp 与 xhs：%v", pc.Platforms)
+	// D-261：B站/视频号开放后新增两条采集候选（capabilities.collect=true）。
+	if strings.Join(pc.Platforms, ",") != "wechat_mp,xhs,toutiao,bilibili,wechat_channels" {
+		t.Fatalf("五平台采集候选顺序不符：%v", pc.Platforms)
 	}
 	if strings.Join(pc.Operations, ",") != strings.Join(platformOperations, ",") {
 		t.Fatalf("公布的操作必须与白名单一致：%v", pc.Operations)

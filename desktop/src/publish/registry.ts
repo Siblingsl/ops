@@ -3,6 +3,7 @@ import type { PublishExecutor } from './types';
 import { createXhsPublishAdapter } from './xhs';
 import { createToutiaoPublishAdapter } from './toutiao';
 import { createChannelsPublishAdapter } from './channels';
+import { createBilibiliPublishAdapter } from './bilibili';
 import type { PublishPagePort } from './adapter';
 import type { BrowserPolicyGate } from './types';
 
@@ -38,5 +39,7 @@ export function createDefaultDesktopPublishAdapterRegistry(page: PublishPagePort
   registry.register(createToutiaoPublishAdapter(page, policy));
   // C-05：微信视频号适配器（只存草稿；submit 适配器层拒绝 direct_submit_not_supported）。
   registry.register(createChannelsPublishAdapter(page, { policy }));
+  // C-06：B站适配器（只存草稿；submit 适配器层拒绝 direct_submit_not_supported）。
+  registry.register(createBilibiliPublishAdapter(page, policy));
   return registry;
 }

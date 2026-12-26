@@ -13,5 +13,8 @@ export function createToutiaoPublishAdapter(page: PublishPagePort, policy?: Brow
     page,
     url: PLATFORM_PUBLISH_URLS.toutiao,
     policy,
+    // D-261：回读通过后只走 autosave 草稿确认，任务落 awaiting_user 且 evidence.draft_saved=true，
+    // 绝不进入 submit 分支（头条发布按钮必须由用户在后台点击）。
+    saveDraftAfterReadback: true,
   });
 }

@@ -483,9 +483,6 @@ func (s *Server) explicitPlatformRunTargets(ctx context.Context, tx pgx.Tx, op q
 func (s *Server) dueAndRecentPlatformRunTargets(ctx context.Context, tx pgx.Tx, op queuedPlatformOperation, platform, externalKey string,
 	scope map[string]any, now time.Time) ([]map[string]any, []map[string]any, error) {
 	column := platformExternalIDColumn(platform)
-	if column == "" {
-		return []map[string]any{}, []map[string]any{}, nil
-	}
 	limit := platformRunTargetsPerRun
 	upperBound := now
 	if raw, ok := scope["targets_as_of"].(string); ok {
@@ -496,40 +493,43 @@ func (s *Server) dueAndRecentPlatformRunTargets(ctx context.Context, tx pgx.Tx, 
 	local := []map[string]any{}
 	mirrors := []map[string]any{}
 	seen := map[string]bool{}
-	rows, err := tx.Query(ctx, `SELECT w.id,w.`+column+`,w.metric_binding_revision,coalesce(w.publish_revision,1)
-		FROM work w WHERE w.account_id=$1 AND w.deleted_at IS NULL AND w.status='published' AND w.published_at IS NOT NULL
-		AND w.published_at<=$2 AND w.`+column+` IS NOT NULL AND w.platform_binding_source IN ('user_link','user_confirm','official_exact')
-		AND NOT EXISTS(SELECT 1 FROM platform_metric_observation o WHERE o.workspace_id=$3 AND o.account_id=$1
-			AND o.external_account_key=$4 AND o.external_id=w.`+column+` AND o.scope='work' AND o.source=$5
-			AND o.created_at>=($2::timestamptz-interval '6 hours'))
-		AND EXISTS(SELECT 1 FROM generate_series(1,14) d(day_offset) WHERE d.day_offset IN (1,3,7,14)
-			AND w.published_at::date+d.day_offset<=$2::date
-			AND NOT EXISTS(SELECT 1 FROM metric_node_public(w.id,d.day_offset) m WHERE m.node_exact))
-		ORDER BY w.published_at ASC,w.id LIMIT $6`, op.AccountID, upperBound, op.WorkspaceID, externalKey,
-		platformMetricSource(platform), limit)
-	if err != nil {
-		return nil, nil, err
-	}
-	for rows.Next() {
-		var workID uuid.UUID
-		var externalID string
-		var bindingRevision, publishRevision int
-		if err := rows.Scan(&workID, &externalID, &bindingRevision, &publishRevision); err != nil {
-			rows.Close()
+	remaining := limit
+	if column != "" {
+		rows, err := tx.Query(ctx, `SELECT w.id,w.`+column+`,w.metric_binding_revision,coalesce(w.publish_revision,1)
+			FROM work w WHERE w.account_id=$1 AND w.deleted_at IS NULL AND w.status='published' AND w.published_at IS NOT NULL
+			AND w.published_at<=$2 AND w.`+column+` IS NOT NULL AND w.platform_binding_source IN ('user_link','user_confirm','official_exact')
+			AND NOT EXISTS(SELECT 1 FROM platform_metric_observation o WHERE o.workspace_id=$3 AND o.account_id=$1
+				AND o.external_account_key=$4 AND o.external_id=w.`+column+` AND o.scope='work' AND o.source=$5
+				AND o.created_at>=($2::timestamptz-interval '6 hours'))
+			AND EXISTS(SELECT 1 FROM generate_series(1,14) d(day_offset) WHERE d.day_offset IN (1,3,7,14)
+				AND w.published_at::date+d.day_offset<=$2::date
+				AND NOT EXISTS(SELECT 1 FROM metric_node_public(w.id,d.day_offset) m WHERE m.node_exact))
+			ORDER BY w.published_at ASC,w.id LIMIT $6`, op.AccountID, upperBound, op.WorkspaceID, externalKey,
+			platformMetricSource(platform), limit)
+		if err != nil {
 			return nil, nil, err
 		}
-		seen[externalID] = true
-		local = append(local, map[string]any{"work_id": workID, "external_id": externalID, "binding_revision": bindingRevision, "publish_revision": publishRevision})
+		for rows.Next() {
+			var workID uuid.UUID
+			var externalID string
+			var bindingRevision, publishRevision int
+			if err := rows.Scan(&workID, &externalID, &bindingRevision, &publishRevision); err != nil {
+				rows.Close()
+				return nil, nil, err
+			}
+			seen[externalID] = true
+			local = append(local, map[string]any{"work_id": workID, "external_id": externalID, "binding_revision": bindingRevision, "publish_revision": publishRevision})
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return nil, nil, err
+		}
+		remaining = limit - len(local)
+		if remaining <= 0 {
+			return local, mirrors, nil
+		}
 	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return nil, nil, err
-	}
-	remaining := limit - len(local)
-	if remaining <= 0 {
-		return local, mirrors, nil
-	}
-	rows, err = tx.Query(ctx, `SELECT id,external_id,remote_content_type,content_revision FROM platform_work_mirror
+	rows, err := tx.Query(ctx, `SELECT id,external_id,remote_content_type,content_revision FROM platform_work_mirror
 		WHERE workspace_id=$1 AND account_id=$2 AND platform=$3 AND external_account_key=$4 AND remote_status='published'
 		AND published_at >= ($5::timestamptz-interval '30 days') AND published_at<=$5
 		AND NOT EXISTS(SELECT 1 FROM platform_metric_observation o WHERE o.workspace_id=$1 AND o.account_id=$2

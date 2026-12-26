@@ -19,7 +19,15 @@ export const PLATFORM_ALLOWED_ORIGINS: Readonly<Record<string, ReadonlyArray<str
   // 不接受任意子域或外部重定向。
   xhs: ['https://creator.xiaohongshu.com', 'https://www.xiaohongshu.com'],
   wechat_mp: ['https://mp.weixin.qq.com'],
-  toutiao: ['https://mp.toutiao.com']
+  toutiao: ['https://mp.toutiao.com', 'https://www.toutiao.com'],
+  bilibili: [
+    'https://member.bilibili.com',
+    'https://passport.bilibili.com',
+    'https://www.bilibili.com',
+    'https://api.bilibili.com',
+    'https://space.bilibili.com'
+  ],
+  wechat_channels: ['https://channels.weixin.qq.com']
 });
 
 export class PlatformBrowserError extends Error {
@@ -284,13 +292,17 @@ export interface PlatformLaunchOptions {
   // 允许的最小/最大主版本；null 表示不拒绝（等 SP-PS01 锁定正式范围）。
   minMajorVersion?: number | null;
   maxMajorVersion?: number | null;
+  // 2026-12-25 TP-Q02 真机：Chrome 以 --remote-debugging-pipe 启动时 navigator.webdriver=true，
+  // 头条发布页会把自动保存判为自动化流量并返回业务码 7050（POST /mp/agw/article/publish）。
+  // 仅发布页按需关闭 AutomationControlled blink 特性（仍是固定参数，无用户输入）。
+  disableAutomationControlled?: boolean;
 }
 
 // buildLaunchArgs 是唯一允许的平台浏览器启动参数：
 // 显式 profile、pipe 调试、显式沙箱、禁用不需要的子系统。
 // 绝不包含 --remote-debugging-port、--no-sandbox、--ignore-certificate-errors 或任何用户可控的附加参数。
-export function buildLaunchArgs(options: { profileDir: string }): string[] {
-  return [
+export function buildLaunchArgs(options: { profileDir: string; disableAutomationControlled?: boolean }): string[] {
+  const args = [
     `--user-data-dir=${options.profileDir}`,
     '--remote-debugging-pipe',
     '--no-first-run',
@@ -304,8 +316,10 @@ export function buildLaunchArgs(options: { profileDir: string }): string[] {
     // 使用浏览器原生凭据保护，不强制 basic 密码库或 mock keychain。
     // 沙箱保持启用：不出现 --no-sandbox / --disable-web-security。
     '--enable-features=NetworkServiceSandbox',
+    ...(options.disableAutomationControlled ? ['--disable-blink-features=AutomationControlled'] : []),
     'about:blank'
   ];
+  return args;
 }
 
 // assertSafeLaunchArgs 在真正启动前再检查一次，防止上层误加危险参数。
@@ -467,7 +481,7 @@ export async function launchPlatformBrowser(
   options: PlatformLaunchOptions,
   runtime: { spawnImpl?: typeof spawn; env?: NodeJS.ProcessEnv } = {}
 ): Promise<PlatformBrowserProcess> {
-  const args = buildLaunchArgs({ profileDir: options.profileDir });
+  const args = buildLaunchArgs({ profileDir: options.profileDir, disableAutomationControlled: options.disableAutomationControlled });
   assertSafeLaunchArgs(args);
   const spawnImpl = runtime.spawnImpl ?? spawn;
   const sourceEnv = runtime.env ?? process.env;

@@ -1,4 +1,4 @@
-import { ChevronDown, Info, Pencil, Plus, Power, RefreshCw, Search, Sparkles, Trash2, Users } from 'lucide-react'
+import { ChevronDown, Info, Pencil, Plus, Power, Lightbulb, RefreshCw, Search, Trash2, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -15,8 +15,22 @@ import { isElectronDesktop } from '@/lib/desktop-presentation.js'
 import { forgetAccount, useAccounts, useCurrentAccountSelection, useInvalidate, useMe } from '@/lib/session'
 import type { Account, Platform, Profile } from '@/lib/types'
 import { requestDesktopAccountSwitcher, requestDesktopLeaveGuard, useSettingsDraft } from '@/lib/desktop-settings'
+import { availablePlatforms } from '../../../shared/platform-registry'
 
 type Filter = 'all' | 'active' | 'disabled'
+
+// TP-F03：连接卡片渲染与 ?platform= 预选直接由注册表 available 平台派生（5 平台），零跨组件依赖。
+const AVAILABLE_PLATFORMS = availablePlatforms()
+const CONNECTION_CARD_PLATFORMS: string[] = AVAILABLE_PLATFORMS.map((p) => p.key)
+const AVAILABLE_PLATFORM_KEYS: Platform[] = AVAILABLE_PLATFORMS.map((p) => p.key as Platform)
+
+// 账号页非公众号说明文案：头条保留实验态口径，B站/视频号仅说明会话与同步边界。
+const ACCOUNT_PLATFORM_NOTES: Record<string, string> = {
+  xhs: '小红书作品通过「发布包」由你手动发布。',
+  toutiao: '支持本机扫码连接与桌面填单自动保存草稿；后台数据同步暂未开启。',
+  bilibili: '会话保存在本机；同步按连接设置。',
+  wechat_channels: '会话保存在本机；同步按连接设置。',
+}
 
 /** D-232：POST /accounts/{id}/profile-suggest 的响应（只返回建议，不落库）。 */
 type ProfileSuggestion = {
@@ -302,7 +316,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
     }
   }
 
-  const platformConnectionCard = (['wechat_mp', 'xhs', 'toutiao'] as string[]).includes(account.platform)
+  const platformConnectionCard = CONNECTION_CARD_PLATFORMS.includes(account.platform)
     ? <PlatformConnectionCard key={account.id} accountId={account.id} platform={account.platform} canManage={canManage} role={me?.role ?? 'viewer'} adminOverride={me?.admin_override} accountStatus={account.status} actionsTarget={connectionActionsTarget} />
     : null
 
@@ -333,7 +347,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         <Field label="默认形态" hint="只影响之后新建作品的默认选择；已有作品保持原形态。" plain>
           {/* 窄列（如 1024 视口下详情卡只有约 370px、字段列 157px）时徽标＋按钮合计 162px 会撑破字段列，
               因此允许换行并用 min-h 兜住基准行高；宽屏下与原来的单行 h-9 完全一致。 */}
-          <div className="flex min-h-9 flex-wrap items-center gap-2 text-[13.5px] text-mist-700">
+          <div className="flex min-h-9 flex-wrap items-center gap-2 text-sm text-mist-700">
             <Badge tone="ink">{formatOrUnset(account.platform, account.content_format)}</Badge>
             {canManage && (
               <Button size="sm" variant="ghost" icon={<RefreshCw className="size-3.5" />} onClick={() => {
@@ -368,14 +382,14 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
         <div className={cn('space-y-2', desktop ? '@[720px]:col-span-2' : 'sm:col-span-2')}>
           {canManage && (
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" icon={<Sparkles className="size-3.5" />} loading={suggestBusy} disabled={saving || account.status === 'disabled'} onClick={() => void requestSuggest()}>
+              <Button variant="outline" size="sm" icon={<Lightbulb className="size-3.5" />} loading={suggestBusy} disabled={saving || account.status === 'disabled'} onClick={() => void requestSuggest()}>
                 {suggestBusy ? '识别中…' : '让 AI 识别账号风格'}
               </Button>
               <span className="text-xs text-mist-400">只生成建议，不会自动保存。</span>
             </div>
           )}
           {suggestion && (
-            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+            <Notice tone="ink" icon={<Lightbulb className="size-4" />}>
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-medium">建议定位标签</span>
@@ -399,7 +413,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
             </Notice>
           )}
           {appliedSuggestion && profileDraft && (
-            <Notice tone="ink" icon={<Sparkles className="size-4" />}>
+            <Notice tone="ink" icon={<Lightbulb className="size-4" />}>
               <div className="space-y-1.5">
                 <p className="text-xs font-medium">已应用 AI 建议，点击「保存信息」后生效。</p>
                 {profileDraft.positioning_tags && profileDraft.positioning_tags.length > 0 && (
@@ -426,12 +440,12 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
                 onChange={(e) => { setLimit(e.target.value); setFormError('') }}
                 onBlur={() => !desktop && canManage && Number(limit) !== account.daily_push_limit && save({ daily_push_limit: Number(limit) })}
               />
-              <span className="inline-flex h-9 shrink-0 items-center rounded-lg border border-mist-200 bg-mist-50 px-2.5 text-[11.5px] text-mist-500">1–20 篇</span>
+              <span className="inline-flex h-9 shrink-0 items-center rounded-lg border border-mist-200 bg-mist-50 px-2.5 text-xs text-mist-500">1–20 篇</span>
             </div>
           </Field>
         )}
         {!desktop && <Field label="平台">
-          <div className="flex h-9 items-center gap-2 text-[13.5px] text-mist-700">
+          <div className="flex h-9 items-center gap-2 text-sm text-mist-700">
             <PlatformMark platform={account.platform} size="sm" />
             {platformLabelOf(account.platform)}
           </div>
@@ -440,21 +454,21 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
           <Field label="数据接口每日同步" hint={account.datacube_state === 'ok'
             ? '每天 10:00 后在后台只读同步一次最近 7 天群发的文章数据；连续 3 天失败或没有权限时会自动关闭并通知你。'
             : account.datacube_state === 'no_permission' ? '当前公众号没有数据统计接口权限（通常需要微信认证），不会同步。' : '凭证测试通过、确认有数据接口权限后才会同步。'}>
-            <div className="flex min-h-9 flex-wrap items-center gap-3 text-[13px] text-mist-600">
+            <div className="flex min-h-9 flex-wrap items-center gap-3 text-sm text-mist-600">
               <Switch label="数据接口每日同步" checked={account.metrics_wechat_auto.enabled} disabled={!canManage || account.status === 'disabled'} disabledHint={roleReadOnlyHint.owner}
                 onChange={(v) => save({ metrics_wechat_auto: v })} />
               <span>{account.metrics_wechat_auto.enabled ? '已开启' : '已关闭'}</span>
               {account.metrics_wechat_auto.last_at && <span className="text-mist-400">上次同步 {fmtTime(account.metrics_wechat_auto.last_at)}</span>}
             </div>
-            {account.metrics_wechat_auto.note && <p className="mt-1 text-[12px] text-amber-700">{account.metrics_wechat_auto.note}</p>}
+            {account.metrics_wechat_auto.note && <p className="mt-1 text-xs text-amber-700">{account.metrics_wechat_auto.note}</p>}
           </Field>
         )}
       </div>
       {desktop && canManage && <div className="desktop-basic-information-footer flex flex-wrap items-center justify-between gap-3 px-5 py-3">
         <div className="min-w-0 flex-1">
           {formError
-            ? <p className="text-[12.5px] text-danger" role="alert">{formError}</p>
-            : <p className="text-[12px] text-mist-500">修改后仅影响之后创建的采集与发布任务。</p>}
+            ? <p className="text-xs text-danger" role="alert">{formError}</p>
+            : <p className="text-xs text-mist-500">修改后仅影响之后创建的采集与发布任务。</p>}
         </div>
         <div className="flex shrink-0 gap-2">
           <Button variant="ghost" disabled={!dirty || saving} disabledHint="没有未保存的修改" onClick={cancelInformation}>取消修改</Button>
@@ -489,13 +503,11 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
             <div className={desktop ? 'p-4' : 'p-5'}><CredentialPanel key={account.id} account={account} desktop={desktop} onChanged={() => inv(['accounts'])} /></div>
           </Card>
         ) : (
-          <Card className={desktop ? 'p-4 text-[13px] text-mist-600' : 'p-5 text-[13px] text-mist-600'}>公众号凭证仅所有者可查看与修改。</Card>
+          <Card className={desktop ? 'p-4 text-sm text-mist-600' : 'p-5 text-sm text-mist-600'}>公众号凭证仅所有者可查看与修改。</Card>
         )
       ) : (
-        <Card className={desktop ? 'p-4 text-[13px] leading-relaxed text-mist-600' : 'p-5 text-[13px] leading-relaxed text-mist-600'}>
-          {account.platform === 'xhs'
-            ? '小红书作品通过「发布包」由你手动发布。'
-            : '今日头条作品通过「发布包」由你手动发布；系统账号不代表已绑定或验证头条号身份。'}
+        <Card className={desktop ? 'p-4 text-sm leading-relaxed text-mist-600' : 'p-5 text-sm leading-relaxed text-mist-600'}>
+          {ACCOUNT_PLATFORM_NOTES[account.platform] ?? '会话保存在本机；同步按连接设置。'}
         </Card>
       )}
       {desktop && <Card className="@container">
@@ -503,7 +515,7 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
           title="数据回填"
           className="py-3.5"
           desc={account.platform === 'toutiao'
-            ? '今日头条目前通过作品发布包手动发布；作品数据可在当前账号复盘页粘贴、导入或确认。'
+            ? '今日头条当前支持桌面填单自动保存草稿，后台数据同步暂未开启；作品数据可在当前账号复盘页粘贴、导入或确认。'
             : '回填只作用于当前账号。自动读取状态与逐条观测见上方平台连接；人工回填在复盘页完成。'}
           action={<Badge tone={account.platform === 'wechat_mp' && account.metrics_wechat_auto?.enabled ? 'green' : 'gray'}>
             {account.platform === 'wechat_mp' && account.metrics_wechat_auto?.enabled ? '每日同步' : '手动回填'}
@@ -513,13 +525,13 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
           <Field label="公众号数据接口每日同步" hint={account.datacube_state === 'ok'
             ? '每天 10:00 后只读同步最近 7 天群发文章数据。后台扫码会话不代替数据接口权限。'
             : account.datacube_state === 'no_permission' ? '当前公众号没有数据统计接口权限，不会同步；仍可使用人工回填。' : '凭证检测与统计权限确认后才会同步。'}>
-            <div className="flex min-h-9 flex-wrap items-center gap-3 text-[13px] text-mist-600">
+            <div className="flex min-h-9 flex-wrap items-center gap-3 text-sm text-mist-600">
               <Switch label="公众号数据接口每日同步" checked={account.metrics_wechat_auto.enabled} disabled={!canManage || account.status === 'disabled' || saving} disabledHint={roleReadOnlyHint.owner}
                 onChange={(v) => void save({ metrics_wechat_auto: v })} />
               <span>{account.metrics_wechat_auto.enabled ? '已开启' : '已关闭'}</span>
               {account.metrics_wechat_auto.last_at && <span className="text-mist-400">上次同步 {fmtTime(account.metrics_wechat_auto.last_at)}</span>}
             </div>
-            {account.metrics_wechat_auto.note && <p className="mt-1 text-[12px] text-amber-700">{account.metrics_wechat_auto.note}</p>}
+            {account.metrics_wechat_auto.note && <p className="mt-1 text-xs text-amber-700">{account.metrics_wechat_auto.note}</p>}
           </Field>
         </div>}
         <div className="flex flex-wrap gap-2 border-t border-mist-100 p-4 @[720px]:p-5">
@@ -529,12 +541,12 @@ function AccountDetail({ account, onStatusChange, canManage, desktop = false, co
       </Card>}
       {desktop && <Card className="desktop-account-actions @container">
         <details className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-[14px] font-semibold text-mist-800">
-            <span className="min-w-0">账号操作 <span className="ml-2 text-[12px] font-normal text-mist-500">停用、重新启用或永久删除当前账号</span></span>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-base font-semibold text-mist-800">
+            <span className="min-w-0">账号操作 <span className="ml-2 text-xs font-normal text-mist-500">停用、重新启用或永久删除当前账号</span></span>
             <ChevronDown className="size-4 shrink-0 text-mist-400 transition-transform group-open:rotate-180" />
           </summary>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line/60 px-4 py-3.5 @[640px]:px-5 @[640px]:py-4">
-            <p className="text-[12.5px] leading-relaxed text-mist-500">操作对象：{platformLabelOf(account.platform)} · {account.name}</p>
+            <p className="text-xs leading-relaxed text-mist-500">操作对象：{platformLabelOf(account.platform)} · {account.name}</p>
             {canManage && <div className="flex gap-2">
               <Button size="sm" variant={account.status === 'disabled' ? 'primary' : 'ghost'} icon={<Power className="size-3.5" />} onClick={() => void toggle()}>{account.status === 'disabled' ? '重新启用' : '停用当前账号'}</Button>
               {account.status === 'active' && (
@@ -566,7 +578,7 @@ export default function SettingsAccounts() {
   const [connectionActionsTarget, setConnectionActionsTarget] = useState<HTMLDivElement | null>(null)
   const creating = params.get('new') === '1'
   const focusSearch = params.get('q') === '1'
-  const createPlatform = (['wechat_mp', 'xhs', 'toutiao'] as Platform[]).find((p) => p === params.get('platform'))
+  const createPlatform = AVAILABLE_PLATFORM_KEYS.find((p) => p === params.get('platform'))
   const list = data ?? []
 
   const filtered = useMemo(() => {
@@ -611,7 +623,7 @@ export default function SettingsAccounts() {
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mist-100 text-mist-500"><Info className="size-4" /></span>
         <div className="min-w-0">
           <div className="font-semibold text-mist-900">当前账号信息暂时无法读取</div>
-          <p className="mt-1 text-[13px] leading-relaxed text-mist-600">{errorMessage(selection.error)}</p>
+          <p className="mt-1 text-sm leading-relaxed text-mist-600">{errorMessage(selection.error)}</p>
         </div>
       </div>
       <Button variant="secondary" onClick={() => void inv(['me'], ['accounts'])}>重试</Button>
@@ -623,7 +635,7 @@ export default function SettingsAccounts() {
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mist-100 text-mist-500"><Info className="size-4" /></span>
         <div className="min-w-0">
           <div className="font-semibold text-mist-900">当前账号与此链接不一致</div>
-          <p className="mt-1 text-[13px] leading-relaxed text-mist-600">请从头像菜单选择目标账号后再打开设置。此页面不会显示链接中其他账号的信息。</p>
+          <p className="mt-1 text-sm leading-relaxed text-mist-600">请从头像菜单选择目标账号后再打开设置。此页面不会显示链接中其他账号的信息。</p>
         </div>
       </div>
       <Button variant="primary" onClick={requestDesktopAccountSwitcher}>返回并选择账号</Button>
@@ -647,18 +659,18 @@ export default function SettingsAccounts() {
         />
         {noAccounts && <div className="border-t border-mist-100 bg-mist-50/40 px-5 py-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-[12.5px] font-semibold text-mist-700">可接入的平台</span>
-            <span className="text-[11.5px] text-mist-400">只支持已实现登录与数据读取的平台</span>
+            <span className="text-xs font-semibold text-mist-700">可接入的平台</span>
+            <span className="text-xs text-mist-400">只支持已实现登录与数据读取的平台</span>
           </div>
           <div className="mt-2.5 grid gap-2 @[560px]:grid-cols-2">
             <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
               <PlatformMark platform="wechat_mp" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[13px] font-semibold text-mist-900">公众号 · 图文</span>
+                  <span className="text-sm font-semibold text-mist-900">公众号 · 图文</span>
                   <Badge tone="gray">未连接</Badge>
                 </div>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">扫码登录公众号后台；读取作品与指标，发布走官方后台。</p>
+                <p className="mt-1 text-xs leading-relaxed text-mist-500">扫码登录公众号后台；读取作品与指标，发布走官方后台。</p>
                 <div className="mt-1.5"><Badge tone="ink">支持自动采集</Badge></div>
               </div>
             </div>
@@ -666,10 +678,10 @@ export default function SettingsAccounts() {
               <PlatformMark platform="xhs" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[13px] font-semibold text-mist-900">小红书</span>
+                  <span className="text-sm font-semibold text-mist-900">小红书</span>
                   <Badge tone="gray">未连接</Badge>
                 </div>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">本机专用浏览器登录；账号与设备分别管理，不读取日常浏览器会话。</p>
+                <p className="mt-1 text-xs leading-relaxed text-mist-500">本机专用浏览器登录；账号与设备分别管理，不读取日常浏览器会话。</p>
                 <div className="mt-1.5"><Badge tone="ink">需要本机浏览器</Badge></div>
               </div>
             </div>
@@ -677,11 +689,33 @@ export default function SettingsAccounts() {
               <PlatformMark platform="toutiao" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[13px] font-semibold text-mist-900">今日头条 · 实验平台</span>
+                  <span className="text-sm font-semibold text-mist-900">今日头条 · 实验平台</span>
                   <Badge tone="gray">未连接</Badge>
                 </div>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-mist-500">仅支持发布包与手动导入，暂缓维护；新建时在“更多实验平台”中展开。</p>
-                <div className="mt-1.5"><Badge tone="gray">实验平台 · 暂缓维护</Badge></div>
+                <p className="mt-1 text-xs leading-relaxed text-mist-500">支持本机扫码连接与桌面填单自动保存草稿；后台数据同步暂未开启。</p>
+                <div className="mt-1.5"><Badge tone="gray">实验平台</Badge></div>
+              </div>
+            </div>
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
+              <PlatformMark platform="bilibili" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-sm font-semibold text-mist-900">哔哩哔哩</span>
+                  <Badge tone="gray">未连接</Badge>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-mist-500">本机专用浏览器登录；会话保存在本机，同步按连接设置。</p>
+                <div className="mt-1.5"><Badge tone="ink">会话保存在本机</Badge></div>
+              </div>
+            </div>
+            <div className="flex min-w-0 items-start gap-3 rounded-xl border border-mist-200 bg-white p-3.5">
+              <PlatformMark platform="wechat_channels" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-sm font-semibold text-mist-900">微信视频号</span>
+                  <Badge tone="gray">未连接</Badge>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-mist-500">本机专用浏览器登录；会话保存在本机，同步按连接设置。</p>
+                <div className="mt-1.5"><Badge tone="ink">会话保存在本机</Badge></div>
               </div>
             </div>
           </div>
@@ -690,7 +724,7 @@ export default function SettingsAccounts() {
     }
 
     return <div className="desktop-current-account-settings min-w-0 max-w-[960px] space-y-4">
-      <p className="max-w-[640px] text-[12.5px] leading-relaxed text-mist-500">当前工作区选中的平台账号。桌面端从这里管理登录态、基本信息、平台凭证与数据读取边界；工作区共享账号，成员按角色只读或可编辑。</p>
+      <p className="max-w-[640px] text-xs leading-relaxed text-mist-500">当前工作区选中的平台账号。桌面端从这里管理登录态、基本信息、平台凭证与数据读取边界；工作区共享账号，成员按角色只读或可编辑。</p>
       {current.status === 'disabled' && <Notice tone="red" icon={<Info className="size-4" />}>
         <b>此账号已停用。</b> 不能领取采集任务，不能发起发布；历史作品、指标与导出仍可访问。owner / admin 可重新启用，启用后需要重新核对平台身份。
       </Notice>}
@@ -700,13 +734,13 @@ export default function SettingsAccounts() {
             <PlatformMark platform={current.platform} size="lg" />
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                <h2 className="min-w-0 max-w-full truncate text-[17px] font-semibold tracking-[-0.01em] text-mist-900" title={current.name}>{current.name}</h2>
+                <h2 className="min-w-0 max-w-full truncate text-lg font-semibold text-mist-900" title={current.name}>{current.name}</h2>
                 {current.is_demo && <Badge className="shrink-0" tone="gamboge">示例</Badge>}
               </div>
-              <p className="mt-0.5 text-[12px] leading-relaxed text-mist-500">
+              <p className="mt-0.5 text-xs leading-relaxed text-mist-500">
                 {platformLabelOf(current.platform)} · {current.content_format ? `默认${platformFormatLabel(current.platform, current.content_format)}` : '未设置（按平台默认）'}
                 {(current.preferred_formats?.length ?? 0) > 0 ? ` · 常用：${current.preferred_formats!.map((f) => platformFormatLabel(current.platform, f)).join('、')}` : ''}
-                {current.platform === 'toutiao' ? ' · 工作区共享账号，通过发布包人工发布' : ' · 工作区共享账号，仅读取本人账号数据'}
+                {current.platform === 'toutiao' ? ' · 工作区共享账号，后台数据同步暂未开启' : ' · 工作区共享账号，仅读取本人账号数据'}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <Badge tone={current.status === 'disabled' ? 'gamboge' : 'green'}>
@@ -715,6 +749,7 @@ export default function SettingsAccounts() {
                 </Badge>
                 <Badge tone="ink">{canManage ? 'owner 可管理' : '成员只读'}</Badge>
                 <Badge tone="gray">{current.platform === 'toutiao' ? '实验平台' : '会话保存在本机'}</Badge>
+                {(current.platform === 'bilibili' || current.platform === 'wechat_channels') && <Badge tone="gray">同步按连接设置</Badge>}
               </div>
             </div>
           </div>
@@ -759,7 +794,7 @@ export default function SettingsAccounts() {
               <Button variant="secondary" loading={demoBusy} onClick={() => void enterDemo()}>先用示例账号体验 5 分钟</Button>
             </div> : undefined}
           />
-          <ol className="space-y-2 border-t border-mist-100 bg-mist-50/60 px-6 py-4 text-[13px] text-mist-600">
+          <ol className="space-y-2 border-t border-mist-100 bg-mist-50/60 px-6 py-4 text-sm text-mist-600">
             <li><span className="font-medium text-mist-800">1. 添加账号</span> — 本页</li>
             <li><span className="font-medium text-mist-800">2. 平台凭证</span> — 仅公众号需要；小红书可手动发布（当前主推公众号与小红书）</li>
             <li><span className="font-medium text-mist-800">3. 定位档案 / 风格样本</span> — 左侧「账号档案」</li>
@@ -781,7 +816,7 @@ export default function SettingsAccounts() {
                     type="button"
                     onClick={() => setFilter(f.id)}
                     className={cn(
-                      'cursor-pointer rounded-full px-2.5 py-1 text-[12px] transition',
+                      'cursor-pointer rounded-full px-2.5 py-1 text-xs transition',
                       filter === f.id ? 'bg-ink-600 text-white' : 'bg-mist-100 text-mist-600 hover:bg-mist-200',
                     )}
                   >
@@ -792,7 +827,7 @@ export default function SettingsAccounts() {
             </div>
             <div className="max-h-[min(60vh,520px)] overflow-y-auto p-1.5">
               {filtered.length === 0 ? (
-                <p className="px-3 py-8 text-center text-[13px] text-mist-400">没有符合条件的账号</p>
+                <p className="px-3 py-8 text-center text-sm text-mist-400">没有符合条件的账号</p>
               ) : (
                 filtered.map((a) => {
                   const t = credTone(a.credential)
@@ -810,11 +845,11 @@ export default function SettingsAccounts() {
                       <PlatformMark platform={a.platform} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-[13.5px] font-medium text-mist-900">{a.name}</span>
+                          <span className="truncate text-sm font-medium text-mist-900">{a.name}</span>
                           {a.is_demo && <Badge tone="gamboge">示例</Badge>}
                           {selected === a.id && <Pencil className="size-3 shrink-0 text-ink-500" />}
                         </div>
-                        <div className="text-[11.5px] text-mist-500">{platformLabelOf(a.platform)} · {a.preferred_formats?.[0] ? platformFormatLabel(a.platform, a.preferred_formats[0]) : formatOrUnset(a.platform, a.content_format)}</div>
+                        <div className="text-xs text-mist-500">{platformLabelOf(a.platform)} · {a.preferred_formats?.[0] ? platformFormatLabel(a.platform, a.preferred_formats[0]) : formatOrUnset(a.platform, a.content_format)}</div>
                       </div>
                       {a.status === 'disabled' ? <Badge>已停用</Badge> : a.platform === 'wechat_mp' && <Badge tone={t.tone}>{t.label}</Badge>}
                     </button>
@@ -847,7 +882,7 @@ export default function SettingsAccounts() {
               }}
             />
           ) : (
-            <Card className="flex items-center justify-center p-10 text-[13px] text-mist-400">选择左侧账号进行编辑</Card>
+            <Card className="flex items-center justify-center p-10 text-sm text-mist-400">选择左侧账号进行编辑</Card>
           )}
         </div>
       )}
@@ -856,7 +891,7 @@ export default function SettingsAccounts() {
         {/* ST-01：注册/首次安装会直接落到这个弹窗，光填平台和名称看不出后面还有几步。 */}
         {list.length === 0 && <div className="mb-4" data-testid="account-create-path"><Notice tone="ink">
           <p className="font-medium">第一次使用，整体是这四步：</p>
-          <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-[12.5px]">
+          <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-xs">
             <li>添加平台账号 —— 本弹窗</li>
             <li>填平台凭证 —— 仅公众号需要；小红书可手动发布（当前主推公众号与小红书），可跳过</li>
             <li>写定位档案与风格样本 —— 账号「档案」页，可稍后补</li>

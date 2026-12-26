@@ -48,6 +48,20 @@ var publishPlatformSpecs = map[string]publishPlatformSpec{
 		CoverRequired: true, CoverRatios: []publishRatio{{3, 4}, {4, 3}},
 		AllowURLs: true, AllowContact: true, AllowQRCode: true,
 	},
+	"bilibili": {
+		Platform: "bilibili", TitleMin: 1, TitleMax: 80, BodyMax: 2000, TagMin: 1, TagMax: 10,
+		// 通用封面闸不重复卡 CoverAssetID：B站可用平台视频截帧封面；有 CoverAssetID 时由封面比例与页面回读校验。
+		// 简介 250/2000 字分区差异、转载来源 URL 由 ValidateBilibiliManifest 精细校验（BodyMax 放 2000 上限兜底）。
+		CoverRequired: false, CoverRatios: nil,
+		AllowURLs: true, AllowContact: true, AllowQRCode: false,
+	},
+	"wechat_channels": {
+		Platform: "wechat_channels", TitleMin: 6, TitleMax: 16, BodyMax: 1000, TagMin: 0, TagMax: 0,
+		// 双封面（3:4 + 16:9）由 ValidateChannelsManifest 校验，不走单封面 CoverAssetID/CoverRatios 闸；
+		// Tags 恒为空切片（标签拼入正文末尾），所以 TagMin/TagMax 都设 0，tag_count 检查恒过。
+		CoverRequired: false, CoverRatios: nil,
+		AllowURLs: true, AllowContact: false, AllowQRCode: false,
+	},
 }
 
 func publishPlatformSupported(platform string) bool {

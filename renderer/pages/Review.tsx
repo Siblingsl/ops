@@ -1,6 +1,6 @@
 import { DailyStatsCard } from './ops/DailyStats'
 import { useQuery } from '@tanstack/react-query'
-import { BarChart3, Brain, Check, ClipboardPaste, Lightbulb, Pencil, Plus, Sparkles, Trash2, Upload } from 'lucide-react'
+import { BarChart3, Brain, Check, ClipboardPaste, Lightbulb, Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -53,9 +53,9 @@ function RecordCell({ row, onRecord }: { row: BoardRow; onRecord: () => void }) 
     <div className={cn('desktop-review-source-cell', nodeNote && 'desktop-review-source-cell--node')}>
       <Badge tone={state.kind === 'recorded' ? 'ink' : 'gamboge'}>{state.label}</Badge>
       {nodeNote && <span className="desktop-review-node-label">{nodeNote}</span>}
-      {unitHint(row.d7) && <span className="text-[11.5px] text-mist-400">{unitHint(row.d7)}</span>}
+      {unitHint(row.d7) && <span className="text-xs text-mist-400">{unitHint(row.d7)}</span>}
       {state.to
-        ? <Link to={state.to} className="text-[12px] text-ink-700 underline underline-offset-2">去回填链接</Link>
+        ? <Link to={state.to} className="text-xs text-ink-700 underline underline-offset-2">去回填链接</Link>
         : <IconButton label={`录入${row.title || '作品'}数据`} onClick={onRecord}><Plus className="size-3.5" /></IconButton>}
     </div>
   )
@@ -66,7 +66,7 @@ function NodeDots({ nodes }: { nodes: number[] }) {
   return (
     <span className="inline-flex items-center gap-1" title="第 1 / 3 / 7 天数据是否已录入">
       {[1, 3, 7].map((n) => (
-        <span key={n} className={cn('inline-flex size-[18px] items-center justify-center rounded-full text-[10px] tabular-nums',
+        <span key={n} className={cn('inline-flex size-[18px] items-center justify-center rounded-full text-xs tabular-nums',
           nodes.includes(n) ? 'bg-ink-600 text-white' : 'border border-mist-200 text-mist-400')}>{n}</span>
       ))}
     </span>
@@ -187,7 +187,7 @@ function ImportMetrics({ accountId, platform, works, onDone }: { accountId: stri
         footer={<><Button variant="ghost" onClick={() => setPasteOpen(false)}>取消</Button><Button variant="primary" loading={busy} disabled={!pasteText.trim()} onClick={paste}>解析并匹配</Button></>}>
         <Field label="表格文本" hint="每行一篇：标题 + 各项数据，用 Tab、竖线或两个以上空格分隔；首行可以是表头（标题/阅读/点赞/在看/收藏/评论/分享/涨粉）。「10万+」按 100000 计入并标注为估计值。">
           <Textarea rows={7} value={pasteText} onChange={(e) => setPasteText(e.target.value)}
-            placeholder={'标题\t阅读\t点赞\t在看\t收藏\t评论\t分享\t涨粉\n谈谈内容运营的三个习惯\t1,234\t56\t7\t8\t9\t10\t2'} className="font-mono text-[12.5px]" />
+            placeholder={'标题\t阅读\t点赞\t在看\t收藏\t评论\t分享\t涨粉\n谈谈内容运营的三个习惯\t1,234\t56\t7\t8\t9\t10\t2'} className="font-mono text-xs" />
         </Field>
         <p className="text-xs text-mist-400">数据完全来自你粘贴的内容；解析后逐行确认匹配的作品，不会自动访问任何平台。</p>
       </Dialog>
@@ -198,7 +198,7 @@ function ImportMetrics({ accountId, platform, works, onDone }: { accountId: stri
             <div key={i} className={cn('rounded-lg border p-3', r.error ? 'border-danger bg-orange-50/60' : 'border-mist-200')}>
               <div className="grid gap-2 sm:grid-cols-[1fr_180px]">
                 <div className="min-w-0">
-                  <div className="truncate text-[13.5px] font-medium text-mist-800">{r.title || '（无外部标题）'}</div>
+                  <div className="truncate text-sm font-medium text-mist-800">{r.title || '（无外部标题）'}</div>
                   <div className="text-xs text-mist-400">
                     {r.error ? <span className="text-danger">{r.error}</span> : <span>{r.match_type === 'exact' ? '已精确匹配'
                       : r.match_type === 'fuzzy' ? `模糊匹配 ${Math.round((r.similarity ?? 0) * 100)}%，请确认` : '未匹配，请选择作品或跳过'}</span>}
@@ -212,7 +212,7 @@ function ImportMetrics({ accountId, platform, works, onDone }: { accountId: stri
                   {works.map((w) => <option key={w.id} value={w.id}>{w.title || '未命名'}{w.content_format ? ` · ${platformFormatLabel(platform, w.content_format)}` : ''} · {w.published_at ? fmtTime(w.published_at) : '发布时间未知'} · {w.id.slice(0, 8)}</option>)}
                 </Select>
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-mist-500">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist-500">
                 {platform === 'toutiao' && <span>展现 {r.impressions_exact ? formatInt64(r.impressions_exact) : num(r.impressions)}{r.estimated && r.impressions != null && <Badge>≥ 估计</Badge>}</span>}
                 <span>阅读 {num(r.reads)}{r.estimated && r.reads != null && <Badge>≥ 估计</Badge>}</span>
                 <span>点赞 {num(r.likes)}</span>
@@ -325,7 +325,7 @@ function MetricForm({ workId, platform, editing, prefill, publishedAt, history, 
   return (
     <div className="space-y-4 rounded-xl border border-mist-200 bg-mist-50/50 p-4">
       <Field label="数据采集时间" hint="按发布后第几天记录，例如第 1、3、7 天；同一天再次录入会合并到同一条"><Input type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} /></Field>
-      {!editing && prefill && <p className="text-[12px] text-mist-500">已预填上次录入的数值，改成平台后台的最新数字即可。</p>}
+      {!editing && prefill && <p className="text-xs text-mist-500">已预填上次录入的数值，改成平台后台的最新数字即可。</p>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Field label="阅读口径" hint="人数/次数/计数口径不一致时不参与率值比较">
           <Select value={readUnit} onChange={(e) => setReadUnit(e.target.value)}>
@@ -365,16 +365,16 @@ function MetricForm({ workId, platform, editing, prefill, publishedAt, history, 
                 </Select>
               </div>
               {vals[f.key] !== '' && normalized.value != null && (
-                <span className="mt-1 block text-[11px] text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
+                <span className="mt-1 block text-xs text-mist-400">归一化：{previewCountValue(normalized.value, unit)}</span>
               )}
             </Field>
           )
         })}
       </div>
-      {platform === 'toutiao' && <p className="text-[12px] text-mist-500">展现量与阅读量分开记录；大于安全整数范围的数字请通过原始平台数据核对后再录入。</p>}
-      {platform === 'toutiao' && <div className="rounded-lg bg-mist-50 px-3 py-2 text-[13px] text-mist-600">只读 CTR：{vals.reads !== '' && vals.impressions !== '' && Number(vals.impressions) > 0 ? ctrLabel(Number(vals.reads) / Number(vals.impressions)) : '—'}</div>}
+      {platform === 'toutiao' && <p className="text-xs text-mist-500">展现量与阅读量分开记录；大于安全整数范围的数字请通过原始平台数据核对后再录入。</p>}
+      {platform === 'toutiao' && <div className="rounded-lg bg-mist-50 px-3 py-2 text-sm text-mist-600">只读 CTR：{vals.reads !== '' && vals.impressions !== '' && Number(vals.impressions) > 0 ? ctrLabel(Number(vals.reads) / Number(vals.impressions)) : '—'}</div>}
       {warnings.length > 0 && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12.5px] leading-relaxed text-amber-800">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
           {warnings.map((w) => <div key={w}>{w}</div>)}
           <div className="text-amber-700/70">只是提醒，确认无误可以直接保存。</div>
         </div>
@@ -414,7 +414,7 @@ function MetricsDrawer({ row, works, accountId, platform, node, onClose, onNext 
       desc={node ? `发布满 ${node} 天 · 快速录入：照着平台数据页填数字，回车跳到下一格` : '照着平台数据页抄录数字；也可以用粘贴回填一次补多篇。'}>
       <div className="mb-3"><ReviewPeerCompare workId={row.id} /></div>
       <div className="mb-3"><PanelReviewCard workId={row.id} /></div>
-      <div className="mb-3 flex items-center gap-2 rounded-lg bg-mist-50 px-3 py-2 text-[12.5px] text-mist-500">
+      <div className="mb-3 flex items-center gap-2 rounded-lg bg-mist-50 px-3 py-2 text-xs text-mist-500">
         <span className="flex-1">不想抄数字？上传这篇的数据页截图，识别后核对一下再导入。</span>
         <ScreenshotImport accountId={accountId} platform={platform} works={works} workId={row.id} label="上传截图识别" onDone={done} />
       </div>
@@ -427,7 +427,7 @@ function MetricsDrawer({ row, works, accountId, platform, node, onClose, onNext 
         {data?.map((m) => (
           <div key={m.id} className="group rounded-lg border border-mist-200 p-3">
             <div className="mb-2 flex items-center gap-2">
-              <span className="text-[13px] font-medium text-mist-700">{nodeLabel(m)}</span>
+              <span className="text-sm font-medium text-mist-700">{nodeLabel(m)}</span>
               <span className="text-xs text-mist-400">{fmtTime(m.captured_at)}</span>
               <Badge>{metricSourceLabel[m.source] ?? m.source}</Badge>
               <div className="ml-auto flex opacity-0 transition group-hover:opacity-100">
@@ -435,14 +435,14 @@ function MetricsDrawer({ row, works, accountId, platform, node, onClose, onNext 
                 <IconButton label="删除" className="hover:text-danger" onClick={() => remove(m)}><Trash2 className="size-3.5" /></IconButton>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-[13px]">
+            <div className="grid grid-cols-3 gap-2 text-sm">
               {metricFields[platform].map((f) => (
                 <div key={f.key}><span className="text-mist-400">{f.label} </span><span className="font-semibold tabular-nums text-mist-800">{metricDisplay(m, f.key)}</span></div>
               ))}
             </div>
-            {platform === 'toutiao' && <div className="mt-2 text-[12px] text-mist-500">CTR {ctrLabel(m.ctr)}</div>}
+            {platform === 'toutiao' && <div className="mt-2 text-xs text-mist-500">CTR {ctrLabel(m.ctr)}</div>}
             {(m.read_unit === 'unknown' || !m.read_unit) && (
-              <p className="mt-2 text-[11px] text-amber-700">口径单位未知：该条不参与收藏率 / 涨粉率 / 互动率计算，可编辑后选择口径。</p>
+              <p className="mt-2 text-xs text-amber-700">口径单位未知：该条不参与收藏率 / 涨粉率 / 互动率计算，可编辑后选择口径。</p>
             )}
             {m.note && <p className="mt-2 text-xs text-mist-500">{m.note}</p>}
           </div>
@@ -484,7 +484,7 @@ function UnmatchedCard({ accountId, works, onDone }: { accountId: string; works:
         {data.map((row) => (
           <div key={row.id} className="grid items-center gap-2 px-5 py-3 sm:grid-cols-[1fr_220px_auto]">
             <div className="min-w-0">
-              <div className="truncate text-[13.5px] font-medium text-mist-800">{row.title || '（无标题）'}</div>
+              <div className="truncate text-sm font-medium text-mist-800">{row.title || '（无标题）'}</div>
               <div className="text-xs text-mist-400">
                 {row.ref_date} 群发 · {row.reason === 'ambiguous' ? '有多篇同名作品' : '没有找到同名作品'} · {row.days} 天数据{row.reads != null && ` · 阅读 ${fmtNum(row.reads)}`}
               </div>
@@ -585,7 +585,7 @@ function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExp
           <div className="mt-3 grid gap-3 lg:grid-cols-2">
             <div><div className="mb-1 text-xs font-semibold text-mist-700">观察事实</div>{analysis.observations.length ? analysis.observations.map((item, i) => <div key={i} className="mb-2 rounded-md bg-white p-2 text-sm">
               {editDraft?.analysis_v2 ? <Textarea aria-label={`观察事实 ${i + 1}`} rows={2} value={editDraft.analysis_v2.observations[i]?.finding ?? item.finding} onChange={(event) => edit((current) => ({ ...current, analysis_v2: current.analysis_v2 && { ...current.analysis_v2, observations: current.analysis_v2.observations.map((entry, index) => index === i ? { ...entry, finding: event.target.value } : entry) } }))} /> : item.finding}
-              <div className="mt-1 break-all text-[10px] text-mist-400">来源：{item.source_refs.join(' · ')}</div>
+              <div className="mt-1 break-all text-xs text-mist-400">来源：{item.source_refs.join(' · ')}</div>
             </div>) : <p className="text-xs text-mist-400">没有可引用的观察事实。</p>}</div>
             <div><div className="mb-1 text-xs font-semibold text-mist-700">可能解释（含反例与混杂）</div>{analysis.hypotheses.length ? analysis.hypotheses.map((item, i) => {
               const hypothesis = editDraft?.analysis_v2?.hypotheses[i] ?? item
@@ -595,7 +595,7 @@ function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExp
                 <div className="mt-2 grid gap-2 md:grid-cols-2"><div><span className="text-xs text-mist-500">反例</span>{hypothesis.counterevidence.map((value, j) => <Input key={j} className="mt-1" aria-label={`可能解释 ${i + 1} 反例 ${j + 1}`} maxLength={200} value={value} onChange={(event) => edit((current) => ({ ...current, analysis_v2: current.analysis_v2 && { ...current.analysis_v2, hypotheses: current.analysis_v2.hypotheses.map((entry, index) => index === i ? { ...entry, counterevidence: entry.counterevidence.map((text, n) => n === j ? event.target.value : text) } : entry) } }))} />)}</div>
                   <div><span className="text-xs text-mist-500">混杂因素</span>{hypothesis.confounders.map((value, j) => <Input key={j} className="mt-1" aria-label={`可能解释 ${i + 1} 混杂因素 ${j + 1}`} maxLength={200} value={value} onChange={(event) => edit((current) => ({ ...current, analysis_v2: current.analysis_v2 && { ...current.analysis_v2, hypotheses: current.analysis_v2.hypotheses.map((entry, index) => index === i ? { ...entry, confounders: entry.confounders.map((text, n) => n === j ? event.target.value : text) } : entry) } }))} />)}</div></div>
               </> : <><p>{item.explanation}</p><p className="mt-1 text-xs text-mist-500">反例：{item.counterevidence.join('；') || '未提供'} · 混杂因素：{item.confounders.join('；') || '未提供'}</p></>}
-              <div className="mt-1 break-all text-[10px] text-mist-400">来源：{item.source_refs.join(' · ')}</div>
+              <div className="mt-1 break-all text-xs text-mist-400">来源：{item.source_refs.join(' · ')}</div>
             </div>}) : <p className="text-xs text-mist-400">没有足够来源支持可能解释。</p>}</div>
           </div>
           {analysis.experiments.length > 0 && <div className="mt-3"><div className="mb-1 text-xs font-semibold text-mist-700">下一次单变量行动草案</div><div className="space-y-2">{analysis.experiments.map((item, i) => {
@@ -610,7 +610,7 @@ function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExp
               </> : <span className="min-w-0 flex-1">{item.hypothesis} · {item.variable} / {item.metric_key} / {item.window} · {item.selection_proposal}</span>}
               {canWrite && !editDraft && <Button size="sm" variant="outline" onClick={() => onUseExperiment(item)}>填入实验表单</Button>}
             </div>
-          })}</div><p className="mt-1 text-[11px] text-mist-400">建议不会自动创建实验；仍需逐项检查变量、指标、窗口和日期。</p></div>}
+          })}</div><p className="mt-1 text-xs text-mist-400">建议不会自动创建实验；仍需逐项检查变量、指标、窗口和日期。</p></div>}
           <details className="mt-3 text-xs"><summary className="cursor-pointer text-ink-700">查看全部来源修订</summary>
             <div className="mt-2 space-y-1">{basis?.sources.map((source) => <div key={source.source_ref} className="break-all text-mist-500">{source.kind} · {source.source_ref}{source.captured_at ? ` · ${fmtTime(source.captured_at)}` : ''}{source.revision ? ` · 修订 ${source.revision}` : ''}</div>)}</div>
           </details>
@@ -628,19 +628,19 @@ function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExp
         </section>}
         {!editDraft && <>
         <div>
-          <div className="mb-2 text-[13px] font-semibold text-mist-700">结论</div>
+          <div className="mb-2 text-sm font-semibold text-mist-700">结论</div>
           <ul className="space-y-1.5">
             {report.content.conclusions.map((c, i) => (
-              <li key={i} className="flex gap-2 text-[14px] leading-relaxed text-mist-700"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-ink-500" />{c}</li>
+              <li key={i} className="flex gap-2 text-base leading-relaxed text-mist-700"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-ink-500" />{c}</li>
             ))}
           </ul>
         </div>
         {insights.length > 0 && (
           <div>
-            <div className="mb-2 flex items-center gap-1.5 text-[13px] font-semibold text-mist-700"><Brain className="size-4" />写作层面的结论</div>
+            <div className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-mist-700"><Brain className="size-4" />写作层面的结论</div>
             <ul className="space-y-1.5">
               {insights.map((t, i) => (
-                <li key={i} className={cn('flex items-start gap-2 rounded-lg border p-2.5 text-[13.5px]',
+                <li key={i} className={cn('flex items-start gap-2 rounded-lg border p-2.5 text-sm',
                   ignored.includes(i) ? 'border-dashed border-mist-200 opacity-60' : remembered.includes(i) ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
                   <span className="flex-1 leading-relaxed text-mist-700">{t}</span>
                   {ignored.includes(i) ? <Badge>已忽略</Badge> : remembered.includes(i) ? <Badge tone="ink"><Check className="size-3" />已记住</Badge> : canWrite ? (
@@ -655,21 +655,21 @@ function ReportCard({ report, accountId, platform, canWrite, onAdopted, onUseExp
           </div>
         )}
         <div>
-          <div className="mb-2 text-[13px] font-semibold text-mist-700">选题建议</div>
+          <div className="mb-2 text-sm font-semibold text-mist-700">选题建议</div>
           <div className="space-y-2">
             {report.content.topic_suggestions.map((s, i) => {
               const adopted = report.adopted.includes(i)
               return (
                 <div key={i} className={cn('flex items-start gap-3 rounded-lg border p-3', adopted ? 'border-ink-200 bg-ink-50/40' : 'border-mist-200')}>
                   <div className="min-w-0 flex-1">
-                    <div className="font-display text-[15px] font-semibold text-mist-900">{s.title}</div>
-                    <div className="mt-1 text-[13px] text-mist-600"><span className="text-mist-400">角度 · </span>{s.angle}</div>
-                    <div className="text-[13px] text-mist-500"><span className="text-mist-400">依据 · </span>{s.reason}</div>
+                    <div className="font-display text-base font-semibold text-mist-900">{s.title}</div>
+                    <div className="mt-1 text-sm text-mist-600"><span className="text-mist-400">角度 · </span>{s.angle}</div>
+                    <div className="text-sm text-mist-500"><span className="text-mist-400">依据 · </span>{s.reason}</div>
                   </div>
                   {adopted ? <span className="flex shrink-0 items-center gap-1.5">
                     <Badge tone="ink"><Check className="size-3" />已采纳</Badge>
                     <Link to={adoptedTopic[i] ? `/a/${accountId}/topics?focus=${adoptedTopic[i]}` : `/a/${accountId}/topics`}
-                      className="whitespace-nowrap text-[12.5px] text-ink-700 underline underline-offset-2">
+                      className="whitespace-nowrap text-xs text-ink-700 underline underline-offset-2">
                       {adoptedTopic[i] ? '去创作这条选题' : '去选题池查看'}
                     </Link>
                   </span>
@@ -817,10 +817,12 @@ export default function Review() {
     {!desktopPresentation && canWrite && <ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} />}
   </>
   return (
-    <div className={cn('animate-fade-in', desktopPresentation && 'desktop-review-page max-[960px]:[&>div:first-child>div:last-child]:w-full max-[960px]:[&>div:first-child>div:last-child]:flex-wrap max-[960px]:[&>div:first-child>div:last-child>button]:flex-1 [&>#desktop-review-board]:mb-[19px] [&>#desktop-review-board]:rounded-[16px]')}>
+    <div className={cn('animate-fade-in', desktopPresentation && 'desktop-review-page max-[960px]:[&>div:first-child>div:last-child]:w-full max-[960px]:[&>div:first-child>div:last-child]:flex-wrap max-[960px]:[&>div:first-child>div:last-child>button]:flex-1 [&>#desktop-review-board]:mb-5 [&>#desktop-review-board]:rounded-2xl')}>
+      {/* H7（docs/51 §4 H7）：Shell 导航 label 经 G-02 冻结为「复盘」；e2e g6-attribution-sample /
+          g6-followers-sync 断言本页 H1 为「数据复盘」，两处名称差异为有意保留，勿单方改名。 */}
       <PageHeader title="数据复盘" desc={desktopPresentation ? '先记录真实结果，再把观察变成下一次创作的参考。' : '手动录入平台数据，让 AI 帮你找规律。复盘建议需要你逐条采纳。'} action={desktopPresentation && <>
         <ScreenshotImport accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']); inv(['data-preferences', acc.id]) }} label="截图识别" />
-        <Button variant="primary" disabled={!rows.length} onClick={() => rows[0] && setParams({ work: rows[0].id })}>录入数据</Button>
+        {rows.length > 0 && <Button variant="primary" onClick={() => rows[0] && setParams({ work: rows[0].id })}>录入数据</Button>}
       </>} />
       {desktopPresentation && <div className="desktop-review-stats" data-testid="desktop-review-stats">
         {desktopStats.map(([label, key]) => (
@@ -848,7 +850,7 @@ export default function Review() {
           {canWrite && <ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} />}
         </>} />}
         {platformFormatDefs(acc.platform).length > 1 && <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mist-100 px-5 py-3">
-          <div><div className="text-[13px] font-medium text-mist-700">复盘形态</div><div className="text-xs text-mist-400">按形态分开比较和取样</div></div>
+          <div><div className="text-sm font-medium text-mist-700">复盘形态</div><div className="text-xs text-mist-400">按形态分开比较和取样</div></div>
           <Select aria-label="复盘内容形态" className="w-40" value={boardFormat} onChange={(e) => { setBoardFormat(e.target.value); setSelected([]) }}>
             <option value="">全部形态</option>{platformFormatDefs(acc.platform).map((f) => <option key={f.key} value={f.key}>{platformFormatLabel(acc.platform, f.key)}</option>)}
           </Select>
@@ -873,7 +875,7 @@ export default function Review() {
                 ))}</tbody>
               </table>
             ) : (
-            <table className="w-full text-[13.5px]">
+            <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-mist-100 text-left text-xs text-mist-400">
                   <th className="w-10 py-2.5 pl-5" />
@@ -895,7 +897,7 @@ export default function Review() {
                     <td className="py-3 text-mist-500">{r.published_at ? fmtTime(r.published_at) : '—'}</td>
                     <td className="py-3">
                       <NodeDots nodes={r.nodes ?? []} />
-                      {r.d7 && r.d7.day_offset !== 7 && <div className="mt-0.5 text-[11px] text-mist-400">按{r.d7.day_offset == null ? '发布时间未知的' : `第 ${r.d7.day_offset} 天`}数据</div>}
+                      {r.d7 && r.d7.day_offset !== 7 && <div className="mt-0.5 text-xs text-mist-400">按{r.d7.day_offset == null ? '发布时间未知的' : `第 ${r.d7.day_offset} 天`}数据</div>}
                     </td>
                     {fields.map((f) => <td key={f.key} className="py-3 text-right tabular-nums text-mist-700">{metricDisplay(r.d7, f.key)}</td>)}
                     {acc.platform === 'toutiao' && <td className="py-3 text-right tabular-nums text-mist-700">{ctrLabel(r.d7?.ctr)}</td>}
@@ -939,16 +941,16 @@ export default function Review() {
           <div className="desktop-review-teaser-actions"><Button variant="secondary" onClick={() => revealAdvanced('desktop-review-insights')}>查看趋势</Button></div>
         </Card>
       </div>}
-      <div className="mt-6 [&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px]"><ConversionCard accountId={acc.id} /></div>
+      <div className="mt-6 [&_.rounded-xl]:rounded-2xl [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_20px]"><ConversionCard accountId={acc.id} /></div>
       <ReviewCX21 accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} works={rows}
         proposal={experimentProposal} onProposalUsed={() => setExperimentProposal(null)} />
 
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-advanced" className="grid gap-6 lg:grid-cols-[340px_1fr] 2xl:grid-cols-[380px_1fr] scroll-mt-24">
         <Card className="h-fit p-5">
-          <h3 className="mb-1 font-display text-[16px] font-bold text-mist-900">AI 复盘</h3>
-          <p className="mb-4 text-[13px] text-mist-500">在看板中勾选作品，或按最近几篇有数据的作品分析。</p>
+          <h3 className="mb-1 font-display text-lg font-bold text-mist-900">AI 复盘</h3>
+          <p className="mb-4 text-sm text-mist-500">在看板中勾选作品，或按最近几篇有数据的作品分析。</p>
           {selected.length > 0 ? (
-            <p className="mb-4 rounded-lg bg-ink-50 px-3 py-2 text-[13px] text-ink-800">已选 {selected.length} 篇 <button className="ml-2 cursor-pointer text-xs underline" onClick={() => setSelected([])}>清除</button></p>
+            <p className="mb-4 rounded-lg bg-ink-50 px-3 py-2 text-sm text-ink-800">已选 {selected.length} 篇 <button className="ml-2 cursor-pointer text-xs underline" onClick={() => setSelected([])}>清除</button></p>
           ) : (
             <Field label="分析范围" className="mb-4">
               <Select value={recent} onChange={(e) => setRecent(e.target.value)}>
@@ -957,22 +959,22 @@ export default function Review() {
             </Field>
           )}
           <label className="mb-3 flex items-start gap-2 text-xs text-mist-600"><input type="checkbox" checked={analysisV2} onChange={(event) => setAnalysisV2(event.target.checked)} />使用增强复盘：包含窗口、来源、可能解释和实验草案；可切回原版</label>
-          <Button variant="primary" className="w-full" loading={running} onClick={runReview} icon={<Sparkles className="size-4" />}>生成复盘报告</Button>
-          <HumanGate code="H-08" className="mt-4">AI 的选题建议不会自动进入选题池，需要你逐条采纳。</HumanGate>
+          <Button variant="primary" className="w-full" loading={running} onClick={runReview} icon={<Brain className="size-4" />}>生成复盘报告</Button>
+          <HumanGate code="人工确认" className="mt-4">AI 的选题建议不会自动进入选题池，需要你逐条采纳。</HumanGate>
           {desktopPresentation && canWrite && <div className="desktop-review-import-actions"><ImportMetrics accountId={acc.id} platform={acc.platform} works={rows} onDone={() => { board.refetch(); inv(['board']) }} /></div>}
         </Card>
         <div id="desktop-review-report-list" className="space-y-4 scroll-mt-24">
           {reports.data?.length ? reports.data.map((r) => <ReportCard key={r.id} report={r} accountId={acc.id} platform={acc.platform} canWrite={canWrite} onAdopted={() => { reports.refetch(); inv(['topics', acc.id]) }} onUseExperiment={setExperimentProposal} />)
             : <Card><Empty icon={<Lightbulb className="size-5" />} title="还没有复盘报告" desc="录入几篇作品的数据后，生成第一份复盘报告。"
-              action={<Button variant="primary" icon={<Sparkles className="size-4" />} loading={running} onClick={runReview}>生成复盘报告</Button>} /></Card>}
+              action={<Button variant="secondary" loading={running} onClick={runReview}>生成复盘报告</Button>} /></Card>}
         </div>
       </div>}
       {(!desktopPresentation || showAdvanced) && <div id="desktop-review-followers" className="mt-6 space-y-6 scroll-mt-24">
         <FollowersCard accountId={acc.id} platform={acc.platform} canManage={canWrite} />
         <VideoReviewPanel accountId={acc.id} />
-        <div className="[&_.rounded-xl]:rounded-[16px] [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_18px] [&_h3]:text-[14px] [&_p]:text-[10.5px] [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-[9.5px] [&_th]:p-[6px] [&_td]:p-[6px]"><DailyStatsCard accountId={acc.id} contentFormat={boardFormat || undefined} /></div>
+        <div className="[&_.rounded-xl]:rounded-2xl [&_.rounded-xl]:border-0 [&_.p-5]:p-[16px_20px] [&_h3]:text-base [&_p]:text-xs [&_p]:leading-[1.65] [&_table]:min-w-[620px] [&_table]:text-xs [&_th]:p-2 [&_td]:p-2"><DailyStatsCard accountId={acc.id} contentFormat={boardFormat || undefined} /></div>
         <div id="desktop-review-insights" className="scroll-mt-24"><AttributionCard accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} /></div>
-        <div className="grid gap-[13px] min-[1101px]:grid-cols-2">
+        <div className="grid gap-3 min-[1101px]:grid-cols-2">
           <TopWorksCard accountId={acc.id} platform={acc.platform} contentFormat={boardFormat || undefined} />
           <div id="digests" className={cn('rounded-xl transition', params.get('tab') === 'digest' && 'ring-2 ring-ink-300')}>
             <DigestsCard accountId={acc.id} />

@@ -1,0 +1,44 @@
+{
+  "task_id": "TP-Q02",
+  "verified_at": "2026-12-25T14:10:40Z",
+  "platform": "toutiao",
+  "work_id": "91095290-375c-488a-830e-ab17d27029e9",
+  "publish_task_id": "32303989-75bc-4382-8a20-f8c4ef3d3177",
+  "title": "头条桌面草稿验收 1225",
+  "platform_connection": {
+    "state": "active",
+    "availability": "ready",
+    "external_account_key_prefix": "toutiao_user_id:"
+  },
+  "manifest": {
+    "validation_state": "valid"
+  },
+  "final": {
+    "state": "filled",
+    "error_code": null,
+    "draft_saved": true,
+    "draft_saved_at": "2026-12-25T14:10:40.203Z",
+    "readback_ok": true,
+    "screenshot_asset_id": "afbf236b-d0a2-48ba-abee-845591dea6a2",
+    "fields": {
+      "title": { "ok": true },
+      "body": { "ok": true, "expected_len": 125, "actual_len": 125 },
+      "cover": { "ok": true, "present": true, "expected_ratio": "1.29", "actual_ratio": "1.28" },
+      "tags": { "ok": true, "expected_count": 0, "actual_count": 0 },
+      "schedule": { "ok": true, "expected": "", "actual": "" }
+    }
+  },
+  "submit_now": {
+    "status": 409,
+    "error_code": "direct_submit_not_supported",
+    "state_after": "filled"
+  },
+  "events_count": 4,
+  "draftbox_check": {
+    "url": "https://mp.toutiao.com/profile_v4/manage/draft",
+    "total_drafts": 15,
+    "top_draft_title": "头条桌面草稿验收 1225",
+    "top_draft_time_label": "刚刚",
+    "screenshot": "toutiao-draftbox-after-ops.png"
+  }
+}

@@ -90,13 +90,23 @@ test('口径不明时界面明确提示不计入统计，而不是显示成 0', 
   assert.match(connection, /unknown: '口径不明'/);
 });
 
-test('头条可打开官方登录页，但不读取连接与采集接口', async () => {
+test('五平台登录入口由注册表派生：头条打开官方登录页，其余本机扫码；采集提示按注册表能力开关', async () => {
   const accounts = await readSource('pages/settings/Accounts.tsx');
   const connection = await readSource('components/platform-connection.tsx');
-  assert.match(accounts, /\['wechat_mp', 'xhs', 'toutiao'\]/);
-  assert.match(connection, /if \(platform === 'toutiao'\)/);
+  // TP-F03：账号页连接卡与深链创建平台改为 available 注册表派生（5 平台），不再硬编码三平台。
+  assert.match(accounts, /const AVAILABLE_PLATFORMS = availablePlatforms\(\)/);
+  assert.match(accounts, /const CONNECTION_CARD_PLATFORMS: string\[\] = AVAILABLE_PLATFORMS\.map\(\(p\) => p\.key\)/);
+  assert.match(accounts, /const AVAILABLE_PLATFORM_KEYS: Platform\[\] = AVAILABLE_PLATFORMS\.map\(\(p\) => p\.key as Platform\)/);
+  assert.match(accounts, /CONNECTION_CARD_PLATFORMS\.includes\(account\.platform\)/);
+  assert.doesNotMatch(accounts, /\['wechat_mp', 'xhs', 'toutiao'\]/);
+  // TP-F02：桌面登录支持 5 平台；头条保留打开官方登录页文案，其余走本机扫码。
+  assert.match(connection, /export const SUPPORTED_DESKTOP_LOGIN_PLATFORMS: ReadonlySet<string> = new Set\(\[\s*'wechat_mp', 'xhs', 'toutiao', 'bilibili', 'wechat_channels',\s*\]\)/);
+  assert.match(connection, /const isToutiao = platform === 'toutiao'/);
   assert.match(connection, /const canOpenToutiao = !adminOverride && accountStatus === 'active' && role !== 'viewer'/);
   assert.match(connection, /isToutiao \? '打开头条官方登录页' : '在本机扫码登录'/);
+  // 连接/采集能力仍以注册表 capabilities 为准（头条 collect=false 不显示采集提示）。
+  assert.match(connection, /const supportsCollection = descriptor\?\.capabilities\.collect === true/);
+  assert.match(connection, /const supportsMetrics = descriptor\?\.capabilities\.metrics === true/);
 });
 
 test('连接卡片通过共享封装调用固定平台意图，没有任意 URL 拼接', async () => {

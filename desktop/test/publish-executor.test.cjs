@@ -71,32 +71,34 @@ test('P8 桌面适配器：单次动作超时返回 executor_timeout', async () 
   );
 });
 
-test('P8/P6 桌面适配器：API 显式 submit-now 才可提交；desktop 通道必须有匹配页校验', async () => {
+test('D-261/P6 桌面适配器：头条 submit 永久 fail-closed，显式 submit-now 也绝不点击发布', async () => {
+  // D-261 四平台红线：toutiao 与 xhs/bilibili/wechat_channels 一样，submit 一律
+  // direct_submit_not_supported；不再走旧的 submit_now / submit_requires_user_action 分支。
   let submits = 0;
-  const adapter = createToutiaoPublishAdapter(page({
-    submitNow: async () => { submits += 1; }
-  }));
-  // desktop 通道未实现匹配页校验时不得提交（P6-A3 fail-closed）
-  await assert.rejects(
-    () => adapter.submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true })),
-    (err) => err.code === 'submit_not_configured'
-  );
-  await assert.rejects(
-    () => adapter.submit(request({ platform: 'toutiao', mode: 'api', explicitSubmitNow: false })),
-    (err) => err.code === 'submit_requires_user_action'
-  );
-  // desktop 即使有 countFilledPages，也必须由用户显式 submit-now 触发
-  const counted = createToutiaoPublishAdapter(page({
+  let matches = 0;
+  const pageStub = (counts) => page({
     submitNow: async () => { submits += 1; },
-    countFilledPages: async () => 1
-  }));
+    countFilledPages: async () => { matches += 1; return counts; }
+  });
+  const adapter = createToutiaoPublishAdapter(pageStub(1));
+  for (const req of [
+    request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true }),
+    request({ platform: 'toutiao', mode: 'api', explicitSubmitNow: false }),
+    request({ platform: 'toutiao', mode: 'api', explicitSubmitNow: true }),
+    request({ platform: 'toutiao', mode: 'desktop' })
+  ]) {
+    await assert.rejects(
+      () => adapter.submit(req),
+      (err) => err.code === 'direct_submit_not_supported'
+    );
+  }
+  const counted = createToutiaoPublishAdapter(pageStub(1));
   await assert.rejects(
-    () => counted.submit(request({ platform: 'toutiao', mode: 'desktop' })),
-    (err) => err.code === 'submit_requires_user_action'
+    () => counted.submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true })),
+    (err) => err.code === 'direct_submit_not_supported'
   );
-  const result = await adapter.submit(request({ platform: 'toutiao', mode: 'api', explicitSubmitNow: true }));
-  assert.equal(result.state, 'submitted');
-  assert.equal(submits, 1);
+  assert.equal(submits, 0, '头条不得点击发布');
+  assert.equal(matches, 0, '头条在 fail-closed 前不得再探测匹配页');
 });
 
 test('P6 桌面适配器：小红书必须拒绝一切 direct submit，绝不点击发布', async () => {
@@ -260,35 +262,29 @@ test('RC-05 桌面执行器：xhs 收到 submit intent 直接拒绝，不 prefli
   assert.equal(observed.length, 1);
 });
 
-test('P6 桌面适配器：submit-now 匹配页必须恰好 1 个（0/2 拒绝，1 个成功一次）', async () => {
+test('D-261/P6 桌面适配器：头条 0/1/2 个匹配页都拒绝 direct_submit_not_supported，不进入匹配歧义分支', async () => {
   let submits = 0;
-  const mk = (matches) => createToutiaoPublishAdapter(page({
+  let matches = 0;
+  const mk = (count) => createToutiaoPublishAdapter(page({
     submitNow: async () => { submits += 1; },
-    countFilledPages: async () => matches,
+    countFilledPages: async () => { matches += 1; return count; },
   }));
-  // 0 个匹配页 → submit_ambiguous
-  await assert.rejects(
-    () => mk(0).submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true })),
-    (err) => err.code === 'submit_ambiguous'
-  );
-  // 2 个匹配页 → submit_ambiguous
-  await assert.rejects(
-    () => mk(2).submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true })),
-    (err) => err.code === 'submit_ambiguous'
-  );
-  assert.equal(submits, 0, 'ambiguous 情况不得点击');
-  // 恰好 1 个 → 点击一次
-  const result = await mk(1).submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true }));
-  assert.equal(result.state, 'submitted');
-  assert.equal(submits, 1);
+  for (const count of [0, 1, 2]) {
+    await assert.rejects(
+      () => mk(count).submit(request({ platform: 'toutiao', mode: 'desktop', explicitSubmitNow: true })),
+      (err) => err.code === 'direct_submit_not_supported'
+    );
+  }
+  assert.equal(submits, 0, 'fail-closed 情况不得点击发布');
+  assert.equal(matches, 0, 'fail-closed 情况不得探测匹配页');
 });
 
-test('P8 注册表覆盖 xhs/toutiao 桌面适配器，版本写入结果证据', async () => {
+test('P8 注册表覆盖 xhs/toutiao/wechat_channels/bilibili 桌面适配器，版本写入结果证据', async () => {
   const registry = createDefaultDesktopPublishAdapterRegistry(page());
   const list = registry.list();
   assert.deepEqual(
     list.map((item) => [item.platform, item.version]),
-    [['xhs', 'xhs-fill-v1'], ['toutiao', 'toutiao-fill-v1'], ['wechat_channels', 'channels-fill-v1']]
+    [['xhs', 'xhs-fill-v1'], ['toutiao', 'toutiao-fill-v1'], ['wechat_channels', 'channels-fill-v1'], ['bilibili', 'bilibili-fill-v1']]
   );
   const xhs = registry.get('xhs');
   const preflight = await xhs.preflight(request());

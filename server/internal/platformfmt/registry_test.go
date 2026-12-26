@@ -17,6 +17,8 @@ var availablePublisherChannels = map[string]bool{
 	ChannelWechatNewspicDraft: true,
 	ChannelXhsPack:            true,
 	ChannelToutiaoPack:        true,
+	ChannelChannelsDraft:      true,
+	ChannelBilibiliDraft:      true,
 }
 
 var allowedFamilies = map[string]bool{
@@ -39,9 +41,9 @@ var allowedTones = map[string]bool{
 }
 
 var allowedPolicies = map[string]bool{
-	"forbidden":           true,
-	"private_draft_only":  true,
-	"explicit_once":       true,
+	"forbidden":          true,
+	"private_draft_only": true,
+	"explicit_once":      true,
 }
 
 var allowedChannels = map[string]bool{
@@ -159,7 +161,8 @@ func TestRegistryInvariants(t *testing.T) {
 				if f.PublishChannel == "" {
 					t.Fatalf("形态 %s:%s 缺少占位发布通道", p.Key, f.Key)
 				}
-				if availablePublisherChannels[f.PublishChannel] {
+				// 本期 channels_draft / bilibili_draft 由 available 与 planned 形态共用（§5.1 PublishChannel 不改）。
+				if availablePublisherChannels[f.PublishChannel] && f.PublishChannel != ChannelChannelsDraft && f.PublishChannel != ChannelBilibiliDraft {
 					t.Fatalf("planned 形态 %s:%s 的通道 %q 不得出现在发布器集合内", p.Key, f.Key, f.PublishChannel)
 				}
 			}
@@ -188,10 +191,10 @@ func TestRegistryCounts(t *testing.T) {
 		t.Fatalf("平台数 = %d，期望 6", len(platforms))
 	}
 	available := AvailablePlatforms()
-	if len(available) != 3 {
-		t.Fatalf("available 平台数 = %d，期望 3", len(available))
+	if len(available) != 5 {
+		t.Fatalf("available 平台数 = %d，期望 5", len(available))
 	}
-	wantAvailableFormats := map[string]int{"wechat_mp": 6, "xhs": 5, "toutiao": 2}
+	wantAvailableFormats := map[string]int{"wechat_mp": 6, "xhs": 5, "toutiao": 2, "wechat_channels": 2, "bilibili": 2}
 	availableFormats := 0
 	for _, p := range available {
 		if p.Status != StatusAvailable {
@@ -207,8 +210,8 @@ func TestRegistryCounts(t *testing.T) {
 		}
 		availableFormats += got
 	}
-	if availableFormats != 13 {
-		t.Fatalf("available 形态总数 = %d，期望 13", availableFormats)
+	if availableFormats != 17 {
+		t.Fatalf("available 形态总数 = %d，期望 17", availableFormats)
 	}
 	plannedFormats := 0
 	plannedPlatforms := 0
@@ -218,11 +221,11 @@ func TestRegistryCounts(t *testing.T) {
 			plannedFormats += len(Formats(p.Key, true))
 		}
 	}
-	if plannedPlatforms != 3 {
-		t.Fatalf("planned 平台数 = %d，期望 3", plannedPlatforms)
+	if plannedPlatforms != 1 {
+		t.Fatalf("planned 平台数 = %d，期望 1", plannedPlatforms)
 	}
-	if plannedFormats != 10 {
-		t.Fatalf("planned 形态总数 = %d，期望 10", plannedFormats)
+	if plannedFormats != 3 {
+		t.Fatalf("planned 平台形态总数 = %d，期望 3", plannedFormats)
 	}
 	totalFormats := 0
 	for _, p := range platforms {
@@ -243,36 +246,38 @@ func TestRegistryCounts(t *testing.T) {
 }
 
 func TestValidOnlyAvailable(t *testing.T) {
-	for _, p := range []string{"wechat_mp", "xhs", "toutiao"} {
+	for _, p := range []string{"wechat_mp", "xhs", "toutiao", "wechat_channels", "bilibili"} {
 		if !ValidPlatform(p) {
 			t.Fatalf("ValidPlatform(%q) 应为 true", p)
 		}
 	}
-	for _, p := range []string{"wechat_channels", "bilibili", "youtube", "unknown"} {
+	for _, p := range []string{"youtube", "unknown"} {
 		if ValidPlatform(p) {
 			t.Fatalf("ValidPlatform(%q) 应为 false", p)
 		}
 	}
-	if !Valid("wechat_mp", "long_article") || !Valid("xhs", "image_note") || !Valid("toutiao", "micro_post") {
+	if !Valid("wechat_mp", "long_article") || !Valid("xhs", "image_note") || !Valid("toutiao", "micro_post") ||
+		!Valid("wechat_channels", "short_video") || !Valid("wechat_channels", "long_video") ||
+		!Valid("bilibili", "long_video") || !Valid("bilibili", "short_video") {
 		t.Fatalf("available 平台与形态组合应合法")
 	}
 	if Valid("wechat_mp", "image_note") || Valid("toutiao", "comic") || Valid("xhs", "long_article") {
 		t.Fatalf("平台不支持的形态组合应非法")
 	}
-	if Valid("wechat_channels", "long_video") || Valid("bilibili", "long_video") || Valid("youtube", "long_video") {
+	if Valid("wechat_channels", "image_note") || Valid("bilibili", "dynamic_post") || Valid("bilibili", "column_article") || Valid("youtube", "long_video") {
 		t.Fatalf("planned 平台/形态不得通过 Valid")
 	}
 	if Valid("wechat_mp", "bogus") || Valid("unknown", "long_article") {
 		t.Fatalf("未知平台/形态不得通过 Valid")
 	}
-	if _, ok := Def("wechat_channels", "long_video"); !ok {
+	if _, ok := Def("wechat_channels", "image_note"); !ok {
 		t.Fatalf("Def 应可查询 planned 形态")
 	}
-	if got := Formats("wechat_channels", false); len(got) != 0 {
-		t.Fatalf("planned 平台 Formats(includePlanned=false) 应为空，实际 %d", len(got))
+	if got := Formats("wechat_channels", false); len(got) != 2 {
+		t.Fatalf("Formats(wechat_channels, includePlanned=false) 应为 2，实际 %d", len(got))
 	}
 	if got := Formats("wechat_channels", true); len(got) != 3 {
-		t.Fatalf("planned 平台 Formats(includePlanned=true) 应为 3，实际 %d", len(got))
+		t.Fatalf("Formats(wechat_channels, includePlanned=true) 应为 3，实际 %d", len(got))
 	}
 }
 
@@ -358,14 +363,20 @@ func TestRegistryAPICopies(t *testing.T) {
 	if f, ok := DefaultFormat("xhs"); !ok || f != "image_note" {
 		t.Fatalf("DefaultFormat(xhs) = %q,%v", f, ok)
 	}
-	if _, ok := DefaultFormat("bilibili"); ok {
+	if f, ok := DefaultFormat("bilibili"); !ok || f != "long_video" {
+		t.Fatalf("DefaultFormat(bilibili) = %q,%v", f, ok)
+	}
+	if _, ok := DefaultFormat("youtube"); ok {
 		t.Fatalf("DefaultFormat(planned) 应返回 false")
 	}
 	if ch, ok := PublishChannel("wechat_mp", "long_article"); !ok || ch != ChannelWechatNewsDraft {
 		t.Fatalf("PublishChannel(wechat_mp,long_article) = %q,%v", ch, ok)
 	}
-	if _, ok := PublishChannel("bilibili", "long_video"); ok {
-		t.Fatalf("PublishChannel(planned) 应返回 false")
+	if ch, ok := PublishChannel("bilibili", "long_video"); !ok || ch != ChannelBilibiliDraft {
+		t.Fatalf("PublishChannel(bilibili,long_video) = %q,%v", ch, ok)
+	}
+	if _, ok := PublishChannel("bilibili", "dynamic_post"); ok {
+		t.Fatalf("PublishChannel(planned format) 应返回 false")
 	}
 	if fam, ok := Family("xhs", "image_note"); !ok || fam != FamilyNote {
 		t.Fatalf("Family(xhs,image_note) = %q,%v", fam, ok)

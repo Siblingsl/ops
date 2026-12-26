@@ -8,11 +8,25 @@ import { createCDPClient, launchPlatformBrowser, PLATFORM_BROWSER_NAMES, Platfor
 import { installLoginNavigationPolicy } from './platform-login-policy';
 import { parseIdentity as parseXhsIdentity, probeCapabilities as xhsCapabilities, probeNoteContent, probePostedNotesCapabilities } from './platforms/xhs';
 import { parseIdentity as parseWechatIdentity, probeCapabilities as wechatCapabilities, probePublishedListReadable } from './platforms/wechat-mp';
+import { parseIdentityByPlatform, type PlatformIdentityHelperContext } from './platform-identity';
+import { collectWechatChannelsWorks } from './platforms/channels-collect';
+import type { PlatformCollectionCapability } from './platform-capability';
 import type { LoginHandle, LoginIdentity } from './platform-login-flow';
 import type { DesktopClient } from './desktop-client';
 
 const locks = new Set<string>();
 interface RuntimeHandle extends LoginHandle { profileDir: string; meta: AccountProfileMeta }
+
+// 登录身份能力只认服务端下发的能力开关，不再按平台名硬编码拦截。
+export function platformLoginSupported(capability: PlatformCollectionCapability | null | undefined, platform: string): boolean {
+  return capability?.enabled === true && capability.platforms.includes(platform);
+}
+
+export function assertPlatformLoginSupported(capability: PlatformCollectionCapability | null | undefined, platform: string): void {
+  if (!platformLoginSupported(capability, platform)) {
+    throw new PlatformBrowserError('platform_capability_denied', '身份能力尚未验证，请继续人工回填');
+  }
+}
 
 export async function probeXhsIdentityOnly(session: PlatformLoginSession, expectedKey: string | null, browserVersion: string, now: string): Promise<LoginIdentity | null> {
   const result = await probeIdentity(session);
@@ -29,7 +43,11 @@ export async function probeXhsIdentityOnly(session: PlatformLoginSession, expect
 export async function probeXhsLoginIdentity(session: PlatformLoginSession, expectedKey: string | null, browserVersion: string, now: string): Promise<LoginIdentity | null> {
   const result = await probeIdentity(session);
   if (!result.loggedIn || !result.payload) return null;
-  const identity = parseXhsIdentity(JSON.parse(result.payload));
+  return probeXhsIdentityFromPayload(session, result.payload, expectedKey, browserVersion, now);
+}
+
+async function probeXhsIdentityFromPayload(session: PlatformLoginSession, payload: string, expectedKey: string | null, browserVersion: string, now: string): Promise<LoginIdentity | null> {
+  const identity = parseXhsIdentity(JSON.parse(payload));
   let listReadable = false;
   let perNoteMetricsReadable = false;
   let noteContent: Awaited<ReturnType<typeof probeNoteContent>> | null = null;
@@ -83,6 +101,80 @@ export async function probeWechatLoginIdentity(session: PlatformLoginSession, id
       browserVersion
     }
   };
+}
+
+// 视频号登录核验时实测作品列表是否可读（TP-Q03）：只有真正拦截到
+// post_list 响应才把 catalog 置 supported；读到指标字段才把 metrics 置 supported；
+// 真实读到完整视频描述（objectDesc.description）才把 content 置 supported。
+// 失败或未观测到一律保持 unknown，不凭空宣称能力（与小红书/公众号探针同口径）。
+export async function probeChannelsReadCapabilities(session: PlatformLoginSession, externalAccountKey: string): Promise<{ catalog: string; metrics: string; content: string }> {
+  try {
+    const result = await collectWechatChannelsWorks(session, {
+      externalAccountKey,
+      maxPages: 1,
+      pageTimeoutMs: 45_000,
+      retryTimeoutMs: 20_000,
+      paginationTimeoutMs: 20_000
+    });
+    const listObserved = result.status === 'ok' && result.evidence.post_list_count > 0;
+    if (!listObserved) return { catalog: 'unknown', metrics: 'unknown', content: 'unknown' };
+    const metricsReadable = result.observations.length > 0 || result.facts.some((fact) =>
+      fact.views !== null || fact.finishRate !== null || fact.shares !== null
+      || fact.likes !== null || fact.comments !== null || fact.favorites !== null || fact.avgPlayTimeSec !== null
+    );
+    const contentReadable = result.works.some((work) => work.body_text.trim() !== '');
+    return {
+      catalog: 'supported',
+      metrics: metricsReadable ? 'supported' : 'unknown',
+      content: contentReadable ? 'supported' : 'unknown'
+    };
+  } catch {
+    return { catalog: 'unknown', metrics: 'unknown', content: 'unknown' };
+  }
+}
+
+export interface PlatformIdentityProbeInput {
+  platform: PlatformLoginPlatform;
+  session: PlatformLoginSession;
+  expectedKey: string | null;
+  browserVersion: string;
+  now: string;
+  wechatPayload?: unknown;
+  currentUserName?: string;
+}
+
+// 统一登录身份探测分发：公众号与小红书复用既有能力探针，其余平台走统一解析器。
+// 小红书正文探针（probeNoteContent）只在 xhs 专用分支内由 probeXhs helper 执行。
+export async function probePlatformIdentity(input: PlatformIdentityProbeInput): Promise<LoginIdentity | null> {
+  const { platform, session, expectedKey, browserVersion, now } = input;
+  const helpers = {
+    browserVersion,
+    now,
+    expectedKey,
+    currentUserName: input.currentUserName,
+    probeWechat: (payload: unknown, context: PlatformIdentityHelperContext) =>
+      probeWechatLoginIdentity(session, payload, context.currentUserName, context.browserVersion ?? browserVersion, context.now ?? now),
+    probeXhs: (payload: unknown, context: PlatformIdentityHelperContext) => {
+      if (typeof payload !== 'string') return null;
+      return probeXhsIdentityFromPayload(session, payload, context.expectedKey ?? null, context.browserVersion ?? browserVersion, context.now ?? now);
+    }
+  };
+  if (platform === 'wechat_mp') {
+    if (!input.wechatPayload) return null;
+    return parseIdentityByPlatform('wechat_mp', input.wechatPayload, helpers);
+  }
+  const result = await probeIdentity(session);
+  if (!result.loggedIn || !result.payload) return null;
+  if (platform === 'xhs') {
+    return parseIdentityByPlatform('xhs', result.payload, helpers);
+  }
+  const identity = await parseIdentityByPlatform(platform, result.payload, helpers);
+  if (!identity) return null;
+  if (platform === 'wechat_channels') {
+    const probed = await probeChannelsReadCapabilities(session, identity.externalAccountKey);
+    return { ...identity, capabilities: { ...identity.capabilities, ...probed } };
+  }
+  return identity;
 }
 
 export async function startPlatformLogin(client: DesktopClient, userData: string, scope: AccountProfileScope, family?: LoginBrowserFamily, operationId: string = randomUUID()): Promise<LoginHandle> {
@@ -142,7 +234,7 @@ export async function startPlatformLogin(client: DesktopClient, userData: string
     await cdp.request('Page.navigate', { url: PLATFORM_LOGIN_URLS[scope.platform as PlatformLoginPlatform] });
     // 不因能力接口缺头条而阻止本人打开固定官方页；但不允许虚构服务端连接。
     const capability = await client.getPlatformCollectionCapability().catch(() => null);
-    const supported = scope.platform !== 'toutiao' && capability?.enabled === true && capability.platforms.includes(scope.platform);
+    const supported = platformLoginSupported(capability, scope.platform);
     const connection = supported ? await findOwnedConnection(client, scope) : null;
     const expectedKey = connection ? String(connection.external_account_key) : meta.externalAccountKey || null;
     const handle: RuntimeHandle = {
@@ -152,32 +244,35 @@ export async function startPlatformLogin(client: DesktopClient, userData: string
       onClosed(callback) { browser.child.once('exit', callback); if (browser.child.exitCode !== null) callback(); },
       async show() { await cdp.request('Page.bringToFront'); },
       async probeIdentityOnly() {
-        if (!supported) throw new PlatformBrowserError('platform_capability_denied', '身份能力尚未验证，请继续人工回填');
+        assertPlatformLoginSupported(capability, scope.platform);
         const frame = await cdp.request('Page.getFrameTree') as { frameTree?: { frame?: { url?: string } } };
         if (!isAllowedPlatformUrl(frame.frameTree?.frame?.url ?? '', scope.platform)) throw new PlatformBrowserError('platform_login_required', '请先完成官方登录');
         if (scope.platform !== 'xhs') return this.probe();
-        const session: PlatformLoginSession = { platform: 'xhs', profileDir: stored.profileDir, browser, cdp };
+        const session: PlatformLoginSession = { platform: scope.platform as PlatformLoginPlatform, profileDir: stored.profileDir, browser, cdp };
         return probeXhsIdentityOnly(session, expectedKey, browserVersion, new Date().toISOString());
       },
       async probe() {
-        if (!supported) throw new PlatformBrowserError('platform_capability_denied', '身份能力尚未验证，请继续人工回填');
+        assertPlatformLoginSupported(capability, scope.platform);
         const frame = await cdp.request('Page.getFrameTree') as { frameTree?: { frame?: { url?: string } } };
         if (!isAllowedPlatformUrl(frame.frameTree?.frame?.url ?? '', scope.platform)) throw new PlatformBrowserError('platform_login_required', '请先完成官方登录');
         const now = new Date().toISOString();
-        if (scope.platform === 'wechat_mp') {
+        const platform = scope.platform as PlatformLoginPlatform;
+        const session: PlatformLoginSession = { platform, profileDir: stored.profileDir, browser, cdp };
+        if (platform === 'wechat_mp') {
           if (!wechatPayload) return null;
           // 只接受官方页面明确暴露且符合原始ID格式的当前主体；不存在时多账号拒绝猜测。
           const current = await cdp.request('Runtime.evaluate', { expression: `(() => { const id = globalThis.wx?.data?.user_name; return typeof id === 'string' && /^gh_[0-9a-zA-Z]+$/.test(id) ? id : null; })()`, returnByValue: true }) as { result?: { value?: unknown } };
-          return probeWechatLoginIdentity(
-            { platform: 'wechat_mp', profileDir: stored.profileDir, browser, cdp },
-            wechatPayload,
-            typeof current.result?.value === 'string' ? current.result.value : undefined,
+          return probePlatformIdentity({
+            platform,
+            session,
+            expectedKey,
             browserVersion,
-            now
-          );
+            now,
+            wechatPayload,
+            currentUserName: typeof current.result?.value === 'string' ? current.result.value : undefined
+          });
         }
-        const session: PlatformLoginSession = { platform: 'xhs', profileDir: stored.profileDir, browser, cdp };
-        return probeXhsLoginIdentity(session, expectedKey, browserVersion, now);
+        return probePlatformIdentity({ platform, session, expectedKey, browserVersion, now });
       }
     };
     return handle;

@@ -1502,7 +1502,8 @@
       "00157_video_slice_list.sql",
       "00158_agent_batch_grant.sql",
       "00159_invite_role_check.sql",
-      "00160_agent_grant_summary_action.sql"
+      "00160_agent_grant_summary_action.sql",
+      "00161_platform_three_platforms_open.sql"
     ],
     "shell": {
       "nav": [
@@ -2161,6 +2162,13 @@
       "change": "added",
       "decision": "D-255",
       "reason": "W22 B-11：本地确定性汇总动作接入授权白名单（00160 扩展 action_type CHECK 为 readonly/summary；D-255 占位待 docs/90 回写）"
+    },
+    {
+      "category": "migration",
+      "id": "00161_platform_three_platforms_open.sql",
+      "change": "added",
+      "decision": "D-261",
+      "reason": "W-TP 三平台打通：D-261 冻结 Q-TP-01～03 施工参数，00161 放开视频号/B站平台与形态（160 -> 161；路由不变）"
     },
     {
       "category": "flag",

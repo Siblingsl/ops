@@ -39,22 +39,39 @@ type platformConnection struct {
 	UpdatedAt              time.Time  `json:"updated_at"`
 }
 
-// platformExternalKeyKinds 是允许的身份种类前缀，与迁移中的 CHECK 保持一致。
-var platformExternalKeyKinds = map[string]string{"wechat_mp": "wechat_biz:", "xhs": "xhs_user_id:"}
+// platformExternalKeyKinds 允许的身份前缀集合（含历史兼容前缀；与 00161 CHECK 正则一致）。
+var platformExternalKeyKinds = map[string][]string{
+	"wechat_mp":       {"wechat_biz:"},
+	"xhs":             {"xhs_user_id:"},
+	"toutiao":         {"toutiao_user_id:", "toutiao_creator:"},
+	"bilibili":        {"bilibili_mid:"},
+	"wechat_channels": {"wechat_channels_finder:"},
+}
 
 // normalizeExternalAccountKey 校验「身份种类:值」并确认种类与平台匹配：
 // 不同身份种类的值即使文本相同也不能视为相等（§8.1）。
+// 只做合法性校验，不重写前缀字符串，避免破坏同步表复合外键（§17.25）。
 func normalizeExternalAccountKey(platform, key string) (string, error) {
-	prefix, ok := platformExternalKeyKinds[platform]
+	prefixes, ok := platformExternalKeyKinds[platform]
 	if !ok {
 		return "", apiErr(422, "platform_not_supported", "该平台暂不支持本机登录采集")
 	}
 	trimmed := strings.TrimSpace(key)
-	if !strings.HasPrefix(trimmed, prefix) {
+	matched := ""
+	for _, p := range prefixes {
+		if strings.HasPrefix(trimmed, p) {
+			matched = p
+			break
+		}
+	}
+	if matched == "" {
 		return "", validation("外部账号标识的身份种类与平台不匹配")
 	}
-	if len(strings.TrimPrefix(trimmed, prefix)) == 0 {
+	if len(strings.TrimPrefix(trimmed, matched)) == 0 {
 		return "", validation("外部账号标识缺少账号值")
+	}
+	if len(trimmed) > 256 {
+		return "", validation("外部账号标识过长")
 	}
 	return trimmed, nil
 }

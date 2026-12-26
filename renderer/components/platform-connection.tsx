@@ -14,11 +14,21 @@ import { DESKTOP_LOCAL_SETTINGS_REQUEST, useSettingsDraft } from '@/lib/desktop-
 import { requestDesktopPlatformIntent } from '@/lib/desktop-platform-intent'
 import { hasDesktopBridgeMethod, openDesktopPlatformLogin } from '@/lib/platform-bridge'
 import { getPlatformCollectionDisabledInfo, useDesktopCapabilities } from '@/lib/desktop-capabilities'
+import type { DesktopLoginPlatform } from '@/lib/desktop-presentation'
+import { platformDescriptor } from '../../shared/platform-registry'
 import { PlatformSyncDetails } from './platform-sync-details'
 import { Badge, Button, Card, CardHeader, cn, Field, MoreMenu, Notice, platformLabel, roleReadOnlyHint, Switch } from './ui'
 
 // 平台数据连接（D-129 / 20 文档 §14）。页面只展示服务端返回的真实状态：
 // 不推断“已同步”，不把未知显示成 0，也不提供任何批量操作入口。
+
+// TP-F02：桌面端支持登录的 5 个平台（与桌面 platform-login 白名单一致）。
+// 注意：注册表里 wechat_mp 的 login_mode 为 oauth_wechat，其余四个为 browser_session，故此处显式列出 5 平台。
+export const SUPPORTED_DESKTOP_LOGIN_PLATFORMS: ReadonlySet<string> = new Set([
+  'wechat_mp', 'xhs', 'toutiao', 'bilibili', 'wechat_channels',
+])
+
+const TOUTIAO_SYNC_DISABLED_REASON = '头条当前仅支持桌面填单进草稿，暂未开启后台数据同步'
 
 const availabilityLabel: Record<PlatformAvailability, { text: string; tone: 'ink' | 'gamboge' | 'red' }> = {
   ready: { text: '可用', tone: 'ink' },
@@ -164,15 +174,19 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   actionsTarget?: HTMLElement | null
 }) {
   const desktopPresentation = document.documentElement.dataset.presentation === 'ops-creative-desktop'
+  const descriptor = platformDescriptor(platform)
+  const supportsDesktopLogin = SUPPORTED_DESKTOP_LOGIN_PLATFORMS.has(platform)
+  const supportsCollection = descriptor?.capabilities.collect === true
+  const supportsMetrics = descriptor?.capabilities.metrics === true
   const { data: me } = useMe()
   const policyQuery = useQuery({
     queryKey: ['platform-collection-policy', me?.workspace.id ?? ''],
     queryFn: () => get<{ global_enabled: boolean; account_sync_platforms?: string[]; metrics_refresh_platforms?: string[]; policy: { enabled: boolean; allow_member_connections: boolean; authorization_revision: number } }>('/platform-collection/policy'),
-    enabled: platform !== 'toutiao' && !!me?.workspace.id,
+    enabled: supportsDesktopLogin && !!me?.workspace.id,
     staleTime: 60_000,
     retry: false,
   })
-  const capabilitiesQuery = useDesktopCapabilities(desktopPresentation && platform !== 'toutiao')
+  const capabilitiesQuery = useDesktopCapabilities(desktopPresentation && supportsDesktopLogin)
   const [connection, setConnection] = useState<PlatformConnection | null>(null)
   const [observations, setObservations] = useState<PlatformObservation[]>([])
   const [loading, setLoading] = useState(true)
@@ -190,7 +204,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   const operationsQuery = useQuery({
     queryKey: ['platform-sync-operations', accountId],
     queryFn: () => get<{ items: PlatformSyncOperation[] }>(`/accounts/${accountId}/platform-sync-operations?limit=20`),
-    enabled: desktopPresentation && !!connection && platform !== 'toutiao',
+    enabled: desktopPresentation && !!connection && supportsDesktopLogin,
     staleTime: 5_000,
     refetchInterval: (query) => {
       const items = query.state.data?.items ?? []
@@ -202,7 +216,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   const snapshotQuery = useQuery({
     queryKey: ['platform-account-snapshot', accountId],
     queryFn: () => get<{ snapshot: PlatformAccountSnapshot | null; state: string }>(`/accounts/${accountId}/platform-profile`),
-    enabled: desktopPresentation && !!connection && platform !== 'toutiao',
+    enabled: desktopPresentation && !!connection && supportsDesktopLogin,
     staleTime: 30_000,
   })
   const operationsRefetch = useRef(operationsQuery.refetch)
@@ -215,16 +229,6 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   }, [accountId, latestSync?.id, latestSync?.revision, latestSync?.status])
 
   const load = useCallback(async () => {
-    if (platform === 'toutiao') {
-      generation.current++
-      controller.current?.abort()
-      setConnection(null)
-      setObservations([])
-      setConnectionError('')
-      setObservationError('')
-      setLoading(false)
-      return
-    }
     const currentGeneration = ++generation.current
     controller.current?.abort()
     const requestController = new AbortController()
@@ -433,12 +437,12 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   }
 
   if (loading) {
-    return <Card className="p-5 text-[13px] text-mist-400">正在读取平台连接…</Card>
+    return <Card className="p-5 text-sm text-mist-400">正在读取平台连接…</Card>
   }
 
   if (connectionError) return <Card role="alert" className="space-y-3 p-5">
     <div className="font-semibold text-mist-900">平台连接状态读取失败</div>
-    <p className="text-[13px] text-mist-600">{connectionError}</p>
+    <p className="text-sm text-mist-600">{connectionError}</p>
     <Button size="sm" variant="secondary" onClick={() => void load()}>重试</Button>
   </Card>
 
@@ -453,7 +457,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   // OPT-U04（docs/43 §4）：新宿主优先走固定 IPC 直接打开平台登录窗，绕开会返回 null 的 window.open；
   // 只有旧宿主没有 openPlatformLogin 时才退回自定义协议深链。失败如实提示，不静默吞错。
   const openPlatformLogin = async () => {
-    const loginPlatform = platform === 'wechat_mp' || platform === 'xhs' || platform === 'toutiao' ? platform : null
+    const loginPlatform = SUPPORTED_DESKTOP_LOGIN_PLATFORMS.has(platform) ? (platform as DesktopLoginPlatform) : null
     if (hasDesktopBridgeMethod('openPlatformLogin') && loginPlatform) {
       const res = await openDesktopPlatformLogin({ accountId, platform: loginPlatform })
       if (!res.ok) {
@@ -471,20 +475,20 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
       <Button size="sm" variant="primary" icon={<ExternalLink className="size-3.5" />} onClick={openPlatformLogin}
         aria-label={isToutiao ? '打开头条官方登录页' : '在本机扫码登录'}
         title={isToutiao ? '打开头条官方登录页' : '在本机扫码登录'}
-        className={actionsTarget !== undefined ? '!px-2 !text-[12px]' : undefined}>
+        className={actionsTarget !== undefined ? '!px-2 !text-xs' : undefined}>
         {isToutiao ? (actionsTarget !== undefined ? '登录' : '打开头条官方登录页') : (actionsTarget !== undefined ? '登录' : '在本机扫码登录')}
       </Button>
     )
     const syncAction = <Button size="sm" variant="secondary" disabled title="请先登录并核对平台身份" aria-label="同步平台账号"
-      className={actionsTarget !== undefined ? '!px-2 !text-[12px]' : undefined}>{actionsTarget !== undefined ? '同步' : '同步平台账号'}</Button>
+      className={actionsTarget !== undefined ? '!px-2 !text-xs' : undefined}>{actionsTarget !== undefined ? '同步' : '同步平台账号'}</Button>
     const actions = actionsTarget !== undefined
       ? <div className="flex min-w-0 flex-wrap items-center gap-1">{loginAction}{syncAction}</div>
       : <div className="flex flex-wrap items-center gap-2 pt-1">{loginAction}{syncAction}</div>
     return (
       <Card className={desktopPresentation ? 'desktop-platform-connection @container' : undefined}>
         <CardHeader title="平台登录与同步" desc={`${platformLabel[platform as keyof typeof platformLabel] ?? platform} 登录态保存在本机；登录核验与作品同步是两个独立操作。`} className={desktopPresentation ? 'desktop-platform-connection-header flex-wrap py-4' : undefined} />
-        <div className={cn('space-y-2 text-[13px] leading-relaxed text-mist-600', desktopPresentation ? 'desktop-platform-disconnected p-4 @[640px]:p-5' : 'p-5')}>
-          {desktopPresentation && !isToutiao && platformDisabled && (
+        <div className={cn('space-y-2 text-sm leading-relaxed text-mist-600', desktopPresentation ? 'desktop-platform-disconnected p-4 @[640px]:p-5' : 'p-5')}>
+          {desktopPresentation && supportsCollection && platformDisabled && (
             <Notice tone="gamboge" data-testid="platform-collection-disabled-notice">{platformDisabled.hint}</Notice>
           )}
           <p>{isToutiao
@@ -493,23 +497,23 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
           <p className="text-mist-400">服务端不会代你登录，也不会保存平台 Cookie 或密码。</p>
           {/* A-05 UA-05-2：评论授权引导文案定稿。不夸大能力：评论读取需由你本人在小红书
               官方客户端完成授权；OPS 不代你登录，也不会自动读取评论。 */}
-          <p className="text-[12px] text-mist-500">评论区读取：需由你本人在小红书官方客户端完成授权后开通；OPS 不会代你登录，也不会自动读取评论。</p>
-          {!isToutiao && canManage && !adminOverride && policyQuery.data && (
+          <p className="text-xs text-mist-500">评论区读取：需由你本人在小红书官方客户端完成授权后开通；OPS 不会代你登录，也不会自动读取评论。</p>
+          {supportsCollection && canManage && !adminOverride && policyQuery.data && (
             <div className="flex flex-wrap items-center gap-3 border-t border-mist-100 pt-3">
               <Switch label="启用本工作区平台数据读取" checked={policyQuery.data.policy.enabled} disabled={busy !== ''}
                 onChange={(v) => void saveWorkspacePolicy(v)} />
-              <span className="text-[13px] text-mist-600">{policyQuery.data.policy.enabled ? '已启用：可登录平台账号并发起同步' : '未启用：登录平台账号前需要先开启'}</span>
+              <span className="text-sm text-mist-600">{policyQuery.data.policy.enabled ? '已启用：可登录平台账号并发起同步' : '未启用：登录平台账号前需要先开启'}</span>
             </div>
           )}
           {actionsTarget === undefined ? actions : actionsTarget ? createPortal(actions, actionsTarget) : null}
-          {!desktopPresentation && <p className="text-[12px] text-mist-500">请在 OPS 桌面客户端登录平台账号。</p>}
-          <p className="text-[12px] text-mist-500">同步入口会在连接、作品列表能力和服务端验收开关均满足后开放。</p>
-          {desktopPresentation && !isToutiao && policyQuery.isError && <p role="alert" className="text-[12px] text-danger">无法核实工作区平台连接策略，请重试后再登录。</p>}
-          {desktopPresentation && !isToutiao && policyQuery.isLoading && <p className="text-[12px] text-mist-500">正在核实工作区平台连接权限…</p>}
-          {desktopPresentation && !isToutiao && !policyQuery.isLoading && policyQuery.data && role === 'editor' && !policyQuery.data.policy.allow_member_connections && <p className="text-[12px] text-mist-500">工作区尚未允许成员建立本人持有的平台连接，请联系所有者。</p>}
-          {desktopPresentation && role === 'viewer' && <p className="text-[12px] text-mist-500">当前角色为只读，平台登录与修改操作需由工作区所有者或授权成员完成。</p>}
-          {desktopPresentation && !isToutiao && !policyQuery.isLoading && !policyQuery.isError && !policyReady && <p className="text-[12px] text-mist-500">工作区平台数据连接未启用；你仍可使用人工数据回填。</p>}
-          {accountStatus === 'disabled' && <p className="text-[12px] text-gamboge-700">此账号已停用，不能启动平台登录或新的采集。</p>}
+          {!desktopPresentation && <p className="text-xs text-mist-500">请在 OPS 桌面客户端登录平台账号。</p>}
+          <p className="text-xs text-mist-500">同步入口会在连接、作品列表能力和服务端验收开关均满足后开放。</p>
+          {desktopPresentation && supportsCollection && policyQuery.isError && <p role="alert" className="text-xs text-danger">无法核实工作区平台连接策略，请重试后再登录。</p>}
+          {desktopPresentation && supportsCollection && policyQuery.isLoading && <p className="text-xs text-mist-500">正在核实工作区平台连接权限…</p>}
+          {desktopPresentation && supportsCollection && !policyQuery.isLoading && policyQuery.data && role === 'editor' && !policyQuery.data.policy.allow_member_connections && <p className="text-xs text-mist-500">工作区尚未允许成员建立本人持有的平台连接，请联系所有者。</p>}
+          {desktopPresentation && role === 'viewer' && <p className="text-xs text-mist-500">当前角色为只读，平台登录与修改操作需由工作区所有者或授权成员完成。</p>}
+          {desktopPresentation && supportsCollection && !policyQuery.isLoading && !policyQuery.isError && !policyReady && <p className="text-xs text-mist-500">工作区平台数据连接未启用；你仍可使用人工数据回填。</p>}
+          {accountStatus === 'disabled' && <p className="text-xs text-gamboge-700">此账号已停用，不能启动平台登录或新的采集。</p>}
         </div>
       </Card>
     )
@@ -518,6 +522,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   const presence = presenceState(connection, now)
   const availability = availabilityLabel[connection.availability]
   const syncReason = (kind: 'account_sync' | 'metrics_refresh'): string | null => {
+    if (!supportsCollection) return isToutiao ? TOUTIAO_SYNC_DISABLED_REASON : '该平台暂未开启后台数据同步。'
     if (!desktopPresentation) return '请在 OPS 桌面客户端发起本机平台读取。'
     if (!hasDesktopBridgeMethod('onPlatformIntentResult')) return kind === 'account_sync'
       ? '当前 OPS 桌面客户端不支持账号同步，请重启客户端后重试。'
@@ -535,9 +540,12 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
     if (policyQuery.isError || !policyQuery.data) return '无法核实服务端能力与工作区策略，请重试状态查询。'
     if (!policyQuery.data.global_enabled || !policyQuery.data.policy.enabled) return '服务端或工作区尚未启用平台数据读取。'
     const enabledPlatforms = kind === 'account_sync' ? policyQuery.data.account_sync_platforms : policyQuery.data.metrics_refresh_platforms
-    if (!enabledPlatforms?.includes(platform)) return kind === 'account_sync'
-      ? '该平台的账号同步能力尚未通过验收并启用。'
-      : '该平台的作品指标刷新能力尚未通过验收并启用。'
+    if (!enabledPlatforms?.includes(platform)) {
+      if (kind === 'metrics_refresh' && supportsMetrics) return '该平台暂未开启单作品指标刷新，请使用账号同步更新指标。'
+      return kind === 'account_sync'
+        ? '该平台的账号同步能力尚未通过验收并启用。'
+        : '该平台的作品指标刷新能力尚未通过验收并启用。'
+    }
     const capability = kind === 'account_sync' ? connection.sync_capabilities?.catalog : connection.sync_capabilities?.metrics
     if (capability !== 'supported') return kind === 'account_sync'
       ? '平台作品列表读取能力尚未核验，暂不能同步账号。'
@@ -580,20 +588,20 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
     : ''
   const terminalIncompleteAccountSync = progressOperation?.kind === 'account_sync' && ['succeeded', 'partial'].includes(progressOperation.status) && hasPartialCoverage
   const platformAccountField = <Field label="平台账号" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="flex flex-wrap items-center gap-2 text-[13.5px] text-mist-700">
+    <div className="flex flex-wrap items-center gap-2 text-sm text-mist-700">
       <Badge tone="ink">{connection.external_account_key}</Badge>
       <Badge tone={availability.tone}>{availability.text}</Badge>
-      <span className={cn('inline-flex items-center gap-1 text-[12.5px]', presence === 'online' ? 'text-ink-600' : 'text-mist-400')}>
+      <span className={cn('inline-flex items-center gap-1 text-xs', presence === 'online' ? 'text-ink-600' : 'text-mist-400')}>
         {presence === 'online' ? <Wifi className="size-3.5" /> : <WifiOff className="size-3.5" />}
         {presence === 'online' ? '客户端在线' : presence === 'offline' ? '客户端离线' : '在线状态未知'}
       </span>
     </div>
   </Field>
   const platformProfileField = <Field label="平台资料" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="text-[13px] text-mist-600">
+    <div className="text-sm text-mist-600">
       {snapshotQuery.isError && <p role="alert" className="text-danger">平台资料读取失败：{errorMessage(snapshotQuery.error)} <button className="underline" onClick={() => void snapshotQuery.refetch()}>重试资料</button></p>}
       {snapshotQuery.data?.snapshot ? <div className="space-y-1.5">
-        {connection.availability !== 'ready' && <p role="status" data-testid="platform-profile-stale-note" className="rounded border border-gamboge-200 bg-gamboge-50 px-2 py-1 text-[12px] text-gamboge-800">
+        {connection.availability !== 'ready' && <p role="status" data-testid="platform-profile-stale-note" className="rounded border border-gamboge-200 bg-gamboge-50 px-2 py-1 text-xs text-gamboge-800">
           当前连接为“{availability.text}”，以下为上次成功核对的最后已知资料，不代表当前登录态。
         </p>}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -602,25 +610,25 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
           {snapshotQuery.data.snapshot.remote_account_type && <Badge tone="gray">{snapshotQuery.data.snapshot.remote_account_type}</Badge>}
           {snapshotQuery.data.snapshot.verified_type && <Badge tone="ink">{snapshotQuery.data.snapshot.verified_type}</Badge>}
         </div>
-        {snapshotQuery.data.snapshot.bio && <p className="max-w-2xl whitespace-pre-wrap break-words text-[12px] text-mist-500">{snapshotQuery.data.snapshot.bio}</p>}
-        {Object.keys(snapshotQuery.data.snapshot.safe_fields ?? {}).length > 0 && <p className="break-words text-[12px] text-mist-500">
+        {snapshotQuery.data.snapshot.bio && <p className="max-w-2xl whitespace-pre-wrap break-words text-xs text-mist-500">{snapshotQuery.data.snapshot.bio}</p>}
+        {Object.keys(snapshotQuery.data.snapshot.safe_fields ?? {}).length > 0 && <p className="break-words text-xs text-mist-500">
           {Object.entries(snapshotQuery.data.snapshot.safe_fields ?? {}).map(([key, value]) => `${key}：${value}`).join(' · ')}
         </p>}
-        {Object.entries(snapshotQuery.data.snapshot.field_states ?? {}).filter(([, state]) => state !== 'present').length > 0 && <p className="text-[12px] text-mist-500">
+        {Object.entries(snapshotQuery.data.snapshot.field_states ?? {}).filter(([, state]) => state !== 'present').length > 0 && <p className="text-xs text-mist-500">
           未取得字段：{Object.entries(snapshotQuery.data.snapshot.field_states).filter(([, state]) => state !== 'present').map(([key, state]) => `${key}（${state}）`).join('、')}
         </p>}
-        {snapshotQuery.data.snapshot.observed_at && <p className="text-[12px] text-mist-400">资料核对于 {fmtTime(snapshotQuery.data.snapshot.observed_at)}</p>}
+        {snapshotQuery.data.snapshot.observed_at && <p className="text-xs text-mist-400">资料核对于 {fmtTime(snapshotQuery.data.snapshot.observed_at)}</p>}
       </div> : snapshotQuery.isLoading ? '正在读取平台资料…' : snapshotQuery.isError ? null : '尚未同步或平台未提供'}
     </div>
   </Field>
   const consentField = <Field label="数据读取同意" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="text-[13px] text-mist-600">
+    <div className="text-sm text-mist-600">
       <span className="inline-flex items-center gap-1"><ShieldCheck className="size-3.5" />已同意第 {connection.platform_consent_version} 版说明</span>
       {connection.consented_at && <span className="ml-2 text-mist-400">{fmtTime(connection.consented_at)}</span>}
     </div>
   </Field>
   const autoCollectField = <Field label="自动采集" hint="关闭后不再领取新任务；已领任务按取消处理" className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <label className="flex items-center gap-2 text-[13.5px] text-mist-700">
+    <label className="flex items-center gap-2 text-sm text-mist-700">
       <input
         type="checkbox"
         className="accent-ink-600"
@@ -636,29 +644,29 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
     </label>
   </Field>
   const autoAdoptField = <Field label="自动采用（写入正式指标）" hint={autoAdoptDisabledReason()} className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <label className="flex items-center gap-2 text-[13.5px] text-mist-400">
+    <label className="flex items-center gap-2 text-sm text-mist-400">
       <input type="checkbox" className="accent-ink-600" checked={connection.auto_adopt} disabled readOnly title={autoAdoptDisabledReason()} />
       {connection.auto_adopt ? '已开启' : '未开启'}
     </label>
   </Field>
-  const workspacePolicyField = !isToutiao && canManage && !adminOverride && policyQuery.data && <Field label="工作区平台数据读取" hint="关闭后本工作区不能登录平台账号或发起新的读取" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <label className="flex items-center gap-2 text-[13.5px] text-mist-700">
+  const workspacePolicyField = supportsCollection && canManage && !adminOverride && policyQuery.data && <Field label="工作区平台数据读取" hint="关闭后本工作区不能登录平台账号或发起新的读取" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
+    <label className="flex items-center gap-2 text-sm text-mist-700">
       <input type="checkbox" className="accent-ink-600" checked={policyQuery.data.policy.enabled} disabled={busy !== ''}
         onChange={(e) => void saveWorkspacePolicy(e.target.checked)} />
       {policyQuery.data.policy.enabled ? '已启用' : '已关闭'}
     </label>
   </Field>
   const lastVerifiedField = <Field label="最近验证" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="text-[13px] text-mist-600">{connection.last_verified_at ? fmtTime(connection.last_verified_at) : '尚未验证'}</div>
+    <div className="text-sm text-mist-600">{connection.last_verified_at ? fmtTime(connection.last_verified_at) : '尚未验证'}</div>
   </Field>
   const nextDueField = <Field label="下次计划" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="inline-flex items-center gap-1 text-[13px] text-mist-600">
+    <div className="inline-flex items-center gap-1 text-sm text-mist-600">
       <Clock className="size-3.5" />
       {connection.next_due_at ? fmtTime(connection.next_due_at) : '等待下一轮调度'}
     </div>
   </Field>
   const failureField = connection.failure_count > 0 && <Field label="连续失败" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="inline-flex items-center gap-1 text-[13px] text-orange-700">
+    <div className="inline-flex items-center gap-1 text-sm text-orange-700">
       <AlertTriangle className="size-3.5" />{connection.failure_count} 次，达到 5 次会暂停自动采集
     </div>
   </Field>
@@ -667,7 +675,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
     unauthorized: '未授权', authorized: '已授权', restricted: '受限', expired: '已过期', failed: '失败'
   }
   const commentAuthField = <Field label="评论读取授权" plain className={desktopPresentation ? 'desktop-platform-field' : undefined}>
-    <div className="inline-flex flex-wrap items-center gap-2 text-[13px]">
+    <div className="inline-flex flex-wrap items-center gap-2 text-sm">
       <Badge tone={commentAuth.tone}>{commentAuthStageLabel[commentAuth.stage]}</Badge>
       <span className="text-mist-600">{commentAuth.text}</span>
     </div>
@@ -675,22 +683,22 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
   const loginAction = canOpenPlatform && <Button size="sm" variant="secondary" icon={<ExternalLink className="size-3.5" />} disabled={busy !== ''}
     onClick={openPlatformLogin} aria-label={connection.availability === 'ready' ? '打开平台后台或重新登录' : '重新登录平台账号'}
     title={connection.availability === 'ready' ? '打开平台后台或重新登录' : '重新登录平台账号'}
-    className={actionsTarget !== undefined ? '!px-2 text-[12px]' : undefined}>
+    className={actionsTarget !== undefined ? '!px-2 text-xs' : undefined}>
     {actionsTarget !== undefined ? (connection.availability === 'ready' ? '后台' : '重登') : connection.availability === 'ready' ? '打开平台后台 / 重新登录' : '重新登录平台账号'}
   </Button>
   const syncAction = <Button size="sm" variant="primary" icon={<RefreshCw className="size-3.5" />} disabled={busy !== '' || !!accountSyncReason}
     loading={busy === 'account-sync'} onClick={() => void requestAccountSync()} aria-label="同步平台账号"
-    className={actionsTarget !== undefined ? '!px-2 !text-[12px]' : undefined}>
+    className={actionsTarget !== undefined ? '!px-2 !text-xs' : undefined}>
     {actionsTarget !== undefined ? '同步' : '同步平台账号'}
   </Button>
   const refreshAction = <Button size="sm" variant="ghost" icon={actionsTarget !== undefined ? <BarChart3 className="size-3.5" /> : <RefreshCw className="size-3.5" />} disabled={busy !== '' || !!metricsRefreshReason}
     loading={busy === 'metrics-refresh'} onClick={requestMetricsRefresh} aria-label="刷新作品指标"
-    title={metricsRefreshReason ?? '刷新作品指标'} className={actionsTarget !== undefined ? '!px-2 !text-[12px]' : undefined}>
+    title={metricsRefreshReason ?? '刷新作品指标'} className={actionsTarget !== undefined ? '!px-2 !text-xs' : undefined}>
     {actionsTarget !== undefined ? '指标' : '刷新作品指标'}
   </Button>
   const moreAction = <MoreMenu items={[
     { label: '重新核对历史作品', disabled: busy !== '' || !!accountSyncReason, loading: busy === 'account-sync', onClick: () => void requestAccountSync('full_reconcile') }
-  ]} className={actionsTarget !== undefined ? 'shrink-0 [&>button]:!px-2 [&>button]:!text-[12px]' : undefined} />
+  ]} className={actionsTarget !== undefined ? 'shrink-0 [&>button]:!px-2 [&>button]:!text-xs' : undefined} />
   const actions = actionsTarget !== undefined
     ? <div className="flex min-w-0 flex-wrap items-center gap-1">{loginAction}{syncAction}{refreshAction}{moreAction}</div>
     : <div className={cn('flex flex-wrap items-center gap-2 border-b border-line/60', desktopPresentation ? 'px-4 py-3 @[640px]:px-5 @[640px]:py-4' : 'px-5 py-4')}>
@@ -711,18 +719,18 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
         ) : undefined}
       />
       {renderedActions}
-      {desktopPresentation && !isToutiao && platformDisabled && <div className="border-b border-line/60 px-5 py-3">
+      {desktopPresentation && supportsCollection && platformDisabled && <div className="border-b border-line/60 px-5 py-3">
         <Notice tone="gamboge" data-testid="platform-collection-disabled-notice">{platformDisabled.hint}</Notice>
       </div>}
-      {desktopPresentation && operationsQuery.isError && <div role="alert" className="border-b border-line/60 px-5 py-3 text-[13px] text-danger">
+      {desktopPresentation && operationsQuery.isError && <div role="alert" className="border-b border-line/60 px-5 py-3 text-sm text-danger">
         同步进度读取失败：{errorMessage(operationsQuery.error)} <button className="underline" onClick={() => void operationsQuery.refetch()}>重试进度</button>
       </div>}
-      {(accountSyncReason || metricsRefreshReason) && <div className={cn('border-b border-line/60 text-[12px] text-mist-600', desktopPresentation ? 'desktop-platform-connection-notices px-5 py-3.5' : 'space-y-1 bg-mist-50/50 px-5 py-3')}>
+      {(accountSyncReason || metricsRefreshReason) && <div className={cn('border-b border-line/60 text-xs text-mist-600', desktopPresentation ? 'desktop-platform-connection-notices px-5 py-3.5' : 'space-y-1 bg-mist-50/50 px-5 py-3')}>
         {accountSyncReason && <p>账号同步：{accountSyncReason}</p>}
         {metricsRefreshReason && <p>指标刷新：{metricsRefreshReason}</p>}
       </div>}
       {desktopPresentation && progressOperation && <div className="desktop-platform-connection-progress border-b border-line/60 px-5 py-4" aria-live="polite">
-        <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-mist-800">
+        <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-mist-800">
           <span>{progressOperation.kind === 'account_sync' ? '账号同步进度' : '指标刷新进度'}</span>
           <Badge tone={displayedOperationStatus === 'succeeded' ? 'ink' : displayedOperationStatus === 'failed' ? 'red' : 'gamboge'}>
             {operationStatusLabel[displayedOperationStatus] ?? displayedOperationStatus}
@@ -730,13 +738,13 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
           <span className="font-normal text-mist-500">{stageLabel[progressOperation.stage] ?? progressOperation.stage}</span>
           {progressOperation.next_allowed_at && <span className="font-normal text-mist-500">下次可继续 {fmtTime(progressOperation.next_allowed_at)}</span>}
         </div>
-        <p className="mt-1 text-[12.5px] text-mist-600">{progressText(progressOperation)}</p>
+        <p className="mt-1 text-xs text-mist-600">{progressText(progressOperation)}</p>
         {/* PB-10：内部错误码要翻成用户能看懂的话，并说清下一步该做什么。 */}
         {progressOperation.last_error?.code && (() => {
           const copy = platformErrorCopy(progressOperation.last_error.code)
           if (!copy) return null
           return (
-            <div className="mt-1 text-[12px] text-gamboge-700" data-testid="platform-operation-error">
+            <div className="mt-1 text-xs text-gamboge-700" data-testid="platform-operation-error">
               <span className="font-medium">最近状态：{copy.title}</span>
               <span className="ml-1 text-mist-600">{copy.hint}</span>
               {canOpenPlatform && (progressOperation.last_error.code === 'platform_login_required'
@@ -752,12 +760,12 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
           {progressOperation.available_actions.includes('pause') && <Button size="sm" variant="ghost" disabled={busy !== ''} onClick={() => void actOnOperation(progressOperation, 'pause')}>暂停</Button>}
           {progressOperation.available_actions.includes('resume') && !resumeWithCoverage && <Button size="sm" variant="secondary" disabled={busy !== ''} onClick={() => void actOnOperation(progressOperation, 'resume')}>继续同步</Button>}
           {progressOperation.available_actions.includes('cancel') && <Button size="sm" variant="ghost" disabled={busy !== ''} onClick={() => void actOnOperation(progressOperation, 'cancel')}>取消</Button>}
-          {operationsQuery.isFetching && <span className="self-center text-[11px] text-mist-400">正在更新项目进度</span>}
+          {operationsQuery.isFetching && <span className="self-center text-xs text-mist-400">正在更新项目进度</span>}
         </div>
       </div>}
       {desktopPresentation && progressOperation?.kind === 'account_sync' && (coverageRows.length > 0 || progressOperation.status === 'partial') && <section className="desktop-platform-connection-coverage border-b border-line/60 px-5 py-4" aria-label="账号同步采集覆盖" data-testid="platform-sync-coverage">
-        <div className="mb-2 text-[13px] font-semibold text-mist-800">本次采集覆盖</div>
-        {coverageRows.length === 0 ? <p className="text-[12.5px] text-mist-500">服务端没有返回阶段覆盖明细。</p> : <ul className="space-y-2">
+        <div className="mb-2 text-sm font-semibold text-mist-800">本次采集覆盖</div>
+        {coverageRows.length === 0 ? <p className="text-xs text-mist-500">服务端没有返回阶段覆盖明细。</p> : <ul className="space-y-2">
           {coverageRows.map(([stage, coverage]) => {
             const reasons = [...new Set([coverage.incomplete_reason, coverage.reason].filter((reason): reason is string => typeof reason === 'string' && reason.trim() !== ''))]
             const details = [
@@ -771,7 +779,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
               typeof coverage.retryable === 'boolean' ? (coverage.retryable ? '可重试' : '不可直接重试') : '',
               coverage.consistency ? `一致性：${coverage.consistency === 'best_effort' ? '尽力读取' : coverage.consistency.replace(/_/g, ' ')}` : '',
             ].filter(Boolean)
-            return <li key={stage} className="rounded-lg border border-mist-200 bg-white/70 px-3 py-2.5 text-[12px] text-mist-600">
+            return <li key={stage} className="rounded-lg border border-mist-200 bg-white/70 px-3 py-2.5 text-xs text-mist-600">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-mist-800">{coverageStageLabel[stage] ?? stage.replace(/_/g, ' ')}</span>
                 {coverage.state && <Badge tone={coverage.state === 'complete' ? 'ink' : coverage.state === 'partial' ? 'gamboge' : 'gray'}>{coverageStateText(coverage.state)}</Badge>}
@@ -782,7 +790,7 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
             </li>
           })}
         </ul>}
-        {hasPartialCoverage && <div className="mt-3 rounded-lg bg-gamboge-50 px-3 py-3 text-[12.5px] text-mist-700">
+        {hasPartialCoverage && <div className="mt-3 rounded-lg bg-gamboge-50 px-3 py-3 text-xs text-mist-700">
           <p>{hasQueuedContinuation
             ? '后续页面已排队，系统会从保存的进度继续读取；请等待本次操作完成。'
             : resumeWithCoverage
@@ -813,13 +821,13 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
 
       {selectedDetails && <PlatformSyncDetails key={`${accountId}:${selectedDetails.id}`} accountId={accountId} operation={selectedDetails} onClose={() => setDetailsOperation(null)} />}
       <div className={cn('border-t border-line/60', desktopPresentation ? 'desktop-platform-observations px-5 py-4' : 'px-5 py-4')}>
-        <div className="mb-2 text-[13px] font-semibold text-mist-700">最近观测</div>
+        <div className="mb-2 text-sm font-semibold text-mist-700">最近观测</div>
         {observations.length === 0 ? (
-          <p className="text-[13px] text-mist-400">还没有观测记录。采集到数据后会显示在这里，需要你逐条确认才写入正式指标。</p>
+          <p className="text-sm text-mist-400">还没有观测记录。采集到数据后会显示在这里，需要你逐条确认才写入正式指标。</p>
         ) : (
           <ul className="space-y-2">
             {observations.slice(0, 8).map((o) => (
-              <li key={o.id} className="flex flex-wrap items-center gap-2 text-[13px] text-mist-600">
+              <li key={o.id} className="flex flex-wrap items-center gap-2 text-sm text-mist-600">
                 <Badge tone={o.quality_state === 'valid' ? 'ink' : o.quality_state === 'rejected' ? 'red' : 'gamboge'}>
                   {qualityLabel[o.quality_state]}
                 </Badge>
@@ -837,8 +845,8 @@ export function PlatformConnectionCard({ accountId, platform, canManage, role = 
             ))}
           </ul>
         )}
-        {observationError && <div role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px] text-danger"><span>观测记录读取失败：{observationError}</span><Button size="sm" variant="ghost" disabled={busy !== ''} onClick={() => void load()}>重试</Button></div>}
-        <p className="mt-3 text-[12.5px] text-mist-400">
+        {observationError && <div role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-danger"><span>观测记录读取失败：{observationError}</span><Button size="sm" variant="ghost" disabled={busy !== ''} onClick={() => void load()}>重试</Button></div>}
+        <p className="mt-3 text-xs text-mist-400">
           单位“口径不明”的字段（例如小红书的观看、公众号的阅读）在平台确认是人数还是次数之前只存观测，不计入正式统计。
         </p>
       </div>

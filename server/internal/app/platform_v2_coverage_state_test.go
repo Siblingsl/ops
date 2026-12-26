@@ -31,8 +31,13 @@ func TestPlatformSyncCapabilityStateMapsPerPlatformKey(t *testing.T) {
 		// 是服务端单侧写入的映射错，公众号详情能力永远判不可用。
 		{"公众号正文看 articleDetail", `{"articleDetail":"supported"}`, "wechat_mp", "content", "supported"},
 		{"公众号正文不认 articleContent 旧键", `{"articleContent":"supported"}`, "wechat_mp", "content", "unknown"},
+		// 视频号走统一身份解析上报的通用键 catalog/content/metrics（TP-Q03 真机补齐）。
+		{"视频号目录看 catalog", `{"catalog":"supported"}`, "wechat_channels", "catalog", "supported"},
+		{"视频号指标看 metrics", `{"metrics":"supported"}`, "wechat_channels", "metrics", "supported"},
+		{"视频号正文看 content", `{"content":"supported"}`, "wechat_channels", "content", "supported"},
+		{"视频号不借用小红书 workList", `{"workList":"supported"}`, "wechat_channels", "catalog", "unknown"},
 		// 平台认不出来时不能借用另一个平台的键，否则等于凭空宣称能力。
-		{"未知平台没有对应键", `{"workList":"supported"}`, "toutiao", "catalog", "unknown"},
+		{"头条无通用 catalog 键时仍 unknown", `{"workList":"supported"}`, "toutiao", "catalog", "unknown"},
 		{"未知能力没有对应键", `{"workList":"supported"}`, "xhs", "profile", "unknown"},
 		// 结构坏了要退回 unknown，不能当成可用。
 		{"JSON 解析失败", `not json`, "xhs", "catalog", "unknown"},

@@ -28,6 +28,7 @@ import {
 import {
   createPageResponseSource,
   openLoginPage,
+  probeIdentity,
   probeLoginChallenge,
   waitForLogin,
   PLATFORM_LOGIN_POLL_MS,
@@ -48,6 +49,11 @@ import { PlatformLoginFlow, type LoginAction } from '../platform-login-flow';
 import { startPlatformLogin, savePlatformLogin } from '../platform-login-runtime';
 import { trustedLoginBrowsers, selectLoginBrowser, type LoginBrowserFamily } from '../platform-browser-trust';
 import { readAccountProfile, accountProfileSlot } from '../platform-profile';
+import { platformLabelOf } from '../platforms/platform-meta';
+import { parseIdentityByPlatform } from '../platform-identity';
+import { collectBilibiliWorks } from '../platforms/bilibili-collect';
+import { collectWechatChannelsWorks } from '../platforms/channels-collect';
+import { parseChannelsDomIdentity } from '../platforms/channels';
 
 export interface PlatformCollectDeps {
   getDesktopClient(): DesktopClient | null;
@@ -234,7 +240,7 @@ function showLoginChallengeHandoff(platform: PlatformLoginPlatform, outcome: Cha
   // 仅当 OPS_PLATFORM_LOGIN_EVIDENCE=1 时落本地 JSONL（URL 去 query）；
   // 写入失败不影响提示与轮询，默认关闭时是空操作。
   void appendLoginChallengeEvidence(app.getPath('userData'), { platform, outcome }).catch(() => undefined);
-  const platformLabel = platform === 'xhs' ? '小红书' : platform === 'wechat_mp' ? '公众号' : '头条';
+  const platformLabel = platformLabelOf(platform);
   let origin = '';
   try {
     origin = new URL(PLATFORM_LOGIN_URLS[platform]).origin;
@@ -341,15 +347,14 @@ async function openPlatformLogin(accountId: string, platform: PlatformLoginPlatf
           now
         }) as unknown as Record<string, unknown>;
       } else {
-        const identity = parseWechatIdentity(parsed);
+        // 三平台（bilibili/wechat_channels/toutiao）走统一身份解析，生成稳定 externalAccountKey。
+        const identity = await parseIdentityByPlatform(platform, outcome.payload);
+        if (!identity) {
+          throw new PlatformBrowserError('platform_identity_mismatch', '没有取到平台账号身份，请重新登录后再试');
+        }
         externalAccountKey = identity.externalAccountKey;
-        displayName = identity.originalID || null;
-        capabilities = probeWechatCapabilities({
-          backendLoggedIn: true,
-          identity,
-          listReadable: true,
-          now
-        }) as unknown as Record<string, unknown>;
+        displayName = identity.displayName || null;
+        capabilities = identity.capabilities;
       }
       const created = await desktopClient.createPlatformConnection({
         accountId,
@@ -418,6 +423,23 @@ export function isPlatformLoginActive(): boolean {
   return Boolean(activeLogin) || platformLoginFlow.active;
 }
 
+// 平台采集 runner 映射表：只放行有真实采集驱动的平台。
+// Q-TP-01=A（D-261）下头条不开启采集，因此不在表中，避免静默落进其它平台 runner。
+export type PlatformCollectRunner = 'xhs' | 'wechat_mp' | 'bilibili' | 'wechat_channels';
+export const PLATFORM_COLLECT_RUNNERS: Readonly<Record<string, PlatformCollectRunner>> = Object.freeze({
+  xhs: 'xhs',
+  wechat_mp: 'wechat_mp',
+  bilibili: 'bilibili',
+  wechat_channels: 'wechat_channels'
+});
+
+export function platformCollectRunnerFor(platform: string): PlatformCollectRunner | null {
+  if (typeof platform !== 'string') return null;
+  return Object.prototype.hasOwnProperty.call(PLATFORM_COLLECT_RUNNERS, platform)
+    ? PLATFORM_COLLECT_RUNNERS[platform]
+    : null;
+}
+
 export async function runPlatformCollect(accountId: string, preClaimedRun?: PlatformClaimedRun): Promise<PlatformCollectOutcome> {
   const desktopClient = requireDeps().getDesktopClient();
   if (!desktopClient) throw new Error('客户端设置尚未初始化。');
@@ -453,8 +475,9 @@ export async function runPlatformCollect(accountId: string, preClaimedRun?: Plat
     }
     return wrapped.value!;
   }
-  if (run.platform !== 'xhs' && run.platform !== 'wechat_mp') {
-    // 两个平台之外的任务一律拒绝，不猜测平台。
+  const collectRunner = platformCollectRunnerFor(run.platform);
+  if (!collectRunner) {
+    // 无采集驱动的平台一律拒绝，不猜测平台、不静默落进 xhs 采集器。
     await client.submit({
       final_batch: true,
       run_status: 'failed',
@@ -467,7 +490,7 @@ export async function runPlatformCollect(accountId: string, preClaimedRun?: Plat
       accepted: 0, rejected: 0, stopReason: 'platform_not_supported', errorCode: 'platform_not_supported', adoptErrors: 0, adoptReason: null
     };
   }
-  const platform = run.platform as PlatformLoginPlatform;
+  const platform = collectRunner as PlatformLoginPlatform;
 
   const auth = await desktopClient.getAuthContext();
   // profile 目录必须与**登录写入口**一致。v2 登录流程把平台会话写进账号 slot
@@ -584,7 +607,7 @@ export async function runPlatformCollect(accountId: string, preClaimedRun?: Plat
         drafts.push({ ...draft, row_no: rowNo });
         rowNo += 1;
       }
-    } else {
+    } else if (platform === 'wechat_mp') {
       // 公众号发表记录：接口需要页面 URL 里的 token（适配器经响应源自动补），
       // `publish_page` 是嵌套 JSON 字符串，适配器已二次解析。
       const discovery = await collectPublishedArticles(source, { maxPages: 3 });
@@ -606,6 +629,65 @@ export async function runPlatformCollect(accountId: string, preClaimedRun?: Plat
         drafts.push({ ...draft, row_no: rowNo });
         rowNo += 1;
       }
+    } else if (platform === 'bilibili') {
+      // TP-C01：B站只读采集驱动（source='bilibili_browser'），观测草稿直接交给末尾统一上报。
+      const result = await collectBilibiliWorks(session, {
+        externalAccountKey,
+        observedAt,
+        maxPages: 3
+      });
+      discovered = result.works.length;
+      coverage = result.coverage as unknown as Record<string, unknown>;
+      if (result.errorCode && result.drafts.length === 0) {
+        throw new PlatformBrowserError(result.errorCode, result.stopReason || 'B站作品采集失败');
+      }
+      for (const draft of result.drafts) {
+        const externalID = typeof draft.external_id === 'string' ? draft.external_id : '';
+        const target = targets.get(externalID.toLowerCase());
+        if (!target) {
+          unmatched += 1;
+          continue;
+        }
+        drafts.push({
+          ...draft,
+          row_no: rowNo,
+          external_account_key: externalAccountKey,
+          binding_revision: target.bindingRevision,
+          publish_revision: target.publishRevision
+        });
+        rowNo += 1;
+      }
+    } else if (platform === 'wechat_channels') {
+      // TP-C02：视频号响应拦截采集驱动（source='wechat_channels_browser'）。
+      const result = await collectWechatChannelsWorks(session, {
+        externalAccountKey,
+        observedAt,
+        bindingRevision: undefined,
+        publishRevision: undefined
+      });
+      discovered = result.works.length;
+      coverage = result.coverage as unknown as Record<string, unknown>;
+      if (result.errorCode && result.observations.length === 0) {
+        throw new PlatformBrowserError(result.errorCode, result.stopReason || '视频号作品采集失败');
+      }
+      for (const draft of result.observations) {
+        const externalID = typeof draft.external_id === 'string' ? draft.external_id : '';
+        const target = targets.get(externalID.toLowerCase());
+        if (!target) {
+          unmatched += 1;
+          continue;
+        }
+        drafts.push({
+          ...draft,
+          row_no: rowNo,
+          external_account_key: externalAccountKey,
+          binding_revision: target.bindingRevision,
+          publish_revision: target.publishRevision
+        });
+        rowNo += 1;
+      }
+    } else {
+      throw new PlatformBrowserError('platform_not_supported', '当前平台没有可用的采集驱动');
     }
     console.error('[collect] discovery', JSON.stringify({
       platform,
@@ -857,7 +939,7 @@ async function reportParserInvalidRows(
 export async function runPlatformV2Collect(accountId: string, run: PlatformClaimedRun, client: PlatformClient): Promise<PlatformCollectOutcome> {
   const desktopClient = requireDeps().getDesktopClient();
   if (!desktopClient) throw new Error('客户端设置尚未初始化。');
-  if (run.platform !== 'xhs' && run.platform !== 'wechat_mp') {
+  if (run.platform !== 'xhs' && run.platform !== 'wechat_mp' && run.platform !== 'wechat_channels') {
     return submitV2ControlFailure(client, run, 'platform_browser_unsupported', 'platform_browser_unsupported');
   }
   if (isPlatformLoginActive()) {
@@ -903,7 +985,7 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       const identity = parseXhsIdentity(await source.fetchJSON(XHS_API.userInfo));
       currentExternalKey = identity.externalAccountKey;
       displayName = identity.redId;
-    } else {
+    } else if (platform === 'wechat_mp') {
       const identityPayload = await source.fetchSigned(WECHAT_MP_API.switchAccount);
       const current = await cdp.request('Runtime.evaluate', {
         expression: `(() => { const id = globalThis.wx?.data?.user_name; return typeof id === 'string' && /^gh_[0-9a-zA-Z]+$/.test(id) ? id : null; })()`,
@@ -912,6 +994,14 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       const identity = parseWechatIdentity(identityPayload, typeof current.result?.value === 'string' ? current.result.value : undefined);
       currentExternalKey = identity.externalAccountKey;
       displayName = identity.originalID;
+    } else {
+      const probed = await probeIdentity(session);
+      const parsed = probed.loggedIn && probed.payload ? parseChannelsDomIdentity(probed.payload) : null;
+      if (!parsed) {
+        return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
+      }
+      currentExternalKey = parsed.externalAccountKey;
+      displayName = parsed.displayName;
     }
     if (currentExternalKey !== externalAccountKey || stored.meta.externalAccountKey && stored.meta.externalAccountKey !== currentExternalKey) {
       return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
@@ -931,6 +1021,9 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
         // 必须 await：本函数 finally 会关闭 cdp，先返回 Promise 会让 profile 阶段拿到已关闭会话。
         return await runXhsProfileStage(client, run, source, externalAccountKey, observedAt);
       }
+      if (platform === 'wechat_channels') {
+        return await runChannelsProfileStage(client, run, externalAccountKey, displayName, observedAt);
+      }
       // 公众号账号资料采集尚未实现：保持原 stub 行为，不伪造字段。
       return submitV2Control(client, run, {
         state: 'unknown', reason: 'profile_capability_unverified', observed_at: observedAt
@@ -946,7 +1039,7 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       let pagesRead = 0;
       let hasMore = false;
       let incompleteReason: string | null = null;
-      const partition = platform === 'xhs' ? 'notes' : 'articles';
+      const partition = platform === 'xhs' ? 'notes' : platform === 'wechat_channels' ? 'published' : 'articles';
       if (platform === 'xhs') {
         const discovered = await collectPostedNotes(source, {
           maxPages: PLATFORM_V2_PAGE_LIMIT,
@@ -971,6 +1064,43 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
           uncertainBoundary ||= result.missingPublishedAt;
           if (result.item) items.push(result.item);
         }
+      } else if (platform === 'wechat_channels') {
+        // TP-Q03：视频号 account_sync 走响应拦截采集驱动（source=wechat_channels_browser）。
+        const discovered = await collectWechatChannelsWorks(session, {
+          externalAccountKey, observedAt, maxPages: PLATFORM_V2_PAGE_LIMIT
+        });
+        if (discovered.status !== 'ok') {
+          return await submitChannelsCollectFailure(client, run, discovered.status);
+        }
+        pagesRead = discovered.pagesRead;
+        hasMore = discovered.hasMore;
+        incompleteReason = discovered.coverage.incomplete_reason;
+        enumerationComplete = incompleteReason === null && !hasMore;
+        for (const work of discovered.works) {
+          if (work.remote_status !== 'published') continue;
+          const frozen = targets.local.get(work.external_id);
+          const metrics = work.metrics
+            ? { ...work.metrics, ...(frozen ? { binding_revision: frozen.bindingRevision, publish_revision: frozen.publishRevision } : {}) }
+            : null;
+          const result = platformV2CatalogItem({
+            externalID: work.external_id, accountKey: externalAccountKey,
+            contentType: work.remote_content_type, title: work.title,
+            authorDisplay: displayName || externalAccountKey, publishedAt: work.published_at,
+            metrics, upperBound
+          });
+          if (result.item) {
+            const canonical = normalizeChannelsCanonicalURL(work.canonical_url);
+            if (canonical) {
+              result.item.canonical_url = canonical;
+              (result.item.field_states as Record<string, string>).canonical_url = 'present';
+            }
+            uncertainBoundary ||= result.missingPublishedAt;
+            items.push(result.item);
+          } else {
+            uncertainBoundary ||= result.missingPublishedAt;
+          }
+        }
+        totalCount = enumerationComplete ? items.length : null;
       } else {
         const discovered = await collectPublishedArticles(source, { maxPages: PLATFORM_V2_PAGE_LIMIT, startPage });
         enumerationComplete = discovered.enumerationComplete;
@@ -994,7 +1124,8 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       for (let offset = 0; offset < items.length; offset += 25) {
         const data: Record<string, unknown> = {
           items: items.slice(offset, offset + 25), enumeration_complete: false,
-          partition: platform === 'xhs' ? 'notes' : 'articles', consistency: 'best_effort'
+          partition: platform === 'xhs' ? 'notes' : platform === 'wechat_channels' ? 'published' : 'articles',
+          consistency: 'best_effort'
         };
         if (totalCount !== null) data.total_count = totalCount;
         const receipt = await client.submitV2('work_catalog', data);
@@ -1019,7 +1150,60 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       if (contentTargets.length === 0) {
         return submitV2Control(client, run, { state: 'complete', observed_at: observedAt }, 'succeeded');
       }
-      // 正文事实层目前只有 xhs 适配器实现；公众号的详情源（articleContent）尚未落地。
+      // 正文事实层：小红书逐篇读详情；视频号用真实 post_list 的完整视频描述
+      // （objectDesc.description）；公众号的详情源（articleContent）尚未落地。
+      if (platform === 'wechat_channels') {
+        const discovered = await collectWechatChannelsWorks(session, {
+          externalAccountKey, observedAt, maxPages: PLATFORM_V2_PAGE_LIMIT
+        });
+        if (discovered.status !== 'ok') {
+          return await submitChannelsCollectFailure(client, run, discovered.status);
+        }
+        const worksByID = new Map(discovered.works.map((work) => [work.external_id, work]));
+        let failedRows = 0;
+        for (let offset = 0; offset < contentTargets.length; offset += 10) {
+          const slice = contentTargets.slice(offset, offset + 10);
+          const items: Array<Record<string, unknown>> = [];
+          for (const target of slice) {
+            const work = worksByID.get(target.externalID);
+            const bodyText = work?.body_text?.trim() ?? '';
+            const item = platformV2ContentItem({
+              externalID: target.externalID, accountKey: externalAccountKey,
+              contentRevision: target.contentRevision ?? null,
+              contentType: target.remoteContentType ?? work?.remote_content_type ?? 'unknown',
+              note: work && work.remote_status === 'published'
+                ? {
+                    title: work.title,
+                    body: bodyText !== ''
+                      ? { present: true, text: work.body_text, reason: null }
+                      : { present: false, text: null, reason: 'empty_body' }
+                  }
+                : {
+                    title: work?.title ?? '',
+                    body: { present: false, text: null, reason: work ? 'body_absent' : 'read_failed' }
+                  },
+              observedAt
+            });
+            if (item) {
+              if (item.state === 'failed') failedRows += 1;
+              items.push(item);
+            } else {
+              failedRows += 1;
+            }
+          }
+          if (items.length === 0) continue;
+          const receipt = await client.submitV2('work_content', { items });
+          accepted += receipt.accepted;
+          rejected += receipt.rejected;
+        }
+        const contentState = failedRows === 0 && accepted > 0 ? 'complete' : 'partial';
+        const reason = contentState === 'complete' ? null : (accepted === 0 ? 'temporarily_unavailable' : 'network_unavailable');
+        const receipt = await client.submitV2('control',
+          { ...(reason ? { state: contentState, reason, observed_at: observedAt } : { state: contentState, observed_at: observedAt }) },
+          { status: contentState === 'complete' ? 'succeeded' : 'partial', stopReason: reason });
+        return { performed: true, runId: run.id, runStatus: receipt.run_status, accepted, rejected,
+          stopReason: reason, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null };
+      }
       if (platform !== 'xhs') {
         return submitV2Control(client, run, {
           state: 'unsupported', reason: 'content_capability_unverified', observed_at: observedAt
@@ -1119,6 +1303,23 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
           const target = targets.local.get(note.noteId);
           const draft = noteToObservation(note, { externalAccountKey, observedAt, bindingRevision: target?.bindingRevision, publishRevision: target?.publishRevision });
           if (draft) drafts.push({ ...draft, row_no: drafts.length });
+        }
+      } else if (platform === 'wechat_channels') {
+        const discovered = await collectWechatChannelsWorks(session, {
+          externalAccountKey, observedAt, maxPages: PLATFORM_V2_PAGE_LIMIT
+        });
+        if (discovered.status !== 'ok') {
+          return await submitChannelsCollectFailure(client, run, discovered.status);
+        }
+        for (const work of discovered.works) {
+          if (work.remote_status !== 'published' || !expectedMetrics.has(work.external_id)) continue;
+          found.add(work.external_id);
+          if (!work.metrics) continue;
+          const target = targets.local.get(work.external_id);
+          const draft = target
+            ? { ...work.metrics, binding_revision: target.bindingRevision, publish_revision: target.publishRevision }
+            : work.metrics;
+          drafts.push({ ...draft, row_no: drafts.length });
         }
       } else {
         const discovered = await collectPublishedArticles(source, { maxPages: PLATFORM_V2_PAGE_LIMIT });
@@ -1289,6 +1490,65 @@ async function runXhsProfileStage(
     performed: true, runId: run.id, runStatus: receipt.run_status, accepted: receipt.accepted, rejected: receipt.rejected,
     stopReason: reason, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null
   };
+}
+
+// runChannelsProfileStage：视频号账号资料阶段。displayName 来自同会话 DOM 身份脚本
+// （openLoginPage 后的身份核对），只写真实读到的昵称，其余字段如实 unknown。
+async function runChannelsProfileStage(
+  client: PlatformClient,
+  run: PlatformClaimedRun,
+  externalAccountKey: string,
+  displayName: string,
+  observedAt: string
+): Promise<PlatformCollectOutcome> {
+  const display = displayName.trim();
+  if (!display) {
+    return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
+  }
+  await client.submitV2('account_snapshot', {
+    identity_external_account_key: externalAccountKey,
+    display_name: display,
+    field_states: {
+      display_name: 'present',
+      public_account_id: 'unknown',
+      avatar_ref: 'unknown',
+      bio: 'unknown',
+      verified_type: 'unknown',
+      remote_account_type: 'unknown'
+    },
+    observed_at: observedAt
+  });
+  const receipt = await client.submitV2('control', { state: 'complete', observed_at: observedAt }, { status: 'succeeded' });
+  return {
+    performed: true, runId: run.id, runStatus: receipt.run_status, accepted: receipt.accepted, rejected: receipt.rejected,
+    stopReason: null, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null
+  };
+}
+
+// normalizeChannelsCanonicalURL：只有真实视频号公开页才可作为 canonical_url；
+// 列表页 URL、CDN 地址、非白名单域一律返回 null（不编造作品链接）。
+function normalizeChannelsCanonicalURL(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+    if (parsed.hostname !== 'channels.weixin.qq.com' && parsed.hostname !== 'weixin.qq.com') return null;
+    if (/^\/(?:platform\/post\/list|micro\/content\/post\/list)(?:\/|$)/.test(parsed.pathname)) return null;
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+// submitChannelsCollectFailure 把视频号采集状态映射到 v2 固定错误码目录。
+async function submitChannelsCollectFailure(
+  client: PlatformClient,
+  run: PlatformClaimedRun,
+  status: string
+): Promise<PlatformCollectOutcome> {
+  if (status === 'login_required') return submitV2ControlFailure(client, run, 'platform_login_required', 'platform_login_required');
+  if (status === 'challenge_required') return submitV2ControlFailure(client, run, 'platform_challenge_required', 'platform_challenge_required');
+  return submitV2ControlFailure(client, run, 'platform_schema_changed', 'platform_schema_changed');
 }
 
 async function submitV2ControlFailure(client: PlatformClient, run: PlatformClaimedRun, errorCode: string, reasonCode: string): Promise<PlatformCollectOutcome> {
@@ -1565,6 +1825,18 @@ function isLoggedInLanding(platform: PlatformLoginPlatform, landedUrl: string): 
   if (platform === 'xhs') {
     if (parsed.hostname !== 'creator.xiaohongshu.com') return false;
     return !parsed.pathname.startsWith('/login');
+  }
+  if (platform === 'bilibili') {
+    if (parsed.hostname !== 'member.bilibili.com') return false;
+    return !parsed.pathname.includes('login');
+  }
+  if (platform === 'wechat_channels') {
+    if (parsed.origin !== 'https://channels.weixin.qq.com') return false;
+    return !parsed.pathname.includes('login.html') && !parsed.pathname.startsWith('/login');
+  }
+  if (platform === 'toutiao') {
+    if (parsed.hostname !== 'mp.toutiao.com') return false;
+    return !parsed.pathname.includes('/auth/page/login');
   }
   if (parsed.hostname !== 'mp.weixin.qq.com') return false;
   // 公众号未登录会落在 /cgi-bin/loginpage 或带 action=scanlogin 的地址。

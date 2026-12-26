@@ -605,10 +605,10 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
     "default_format": "long_article",
     "primary": false,
     "experimental": true,
-    "login_mode": "pack_only",
+    "login_mode": "browser_session",
     "capabilities": {
       "publish": true,
-      "draft_write": false,
+      "draft_write": true,
       "collect": false,
       "metrics": false,
       "auto_collect": false,
@@ -704,8 +704,7 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "supported": true,
         "requires": [
           "desktop_online",
-          "account_login",
-          "adapter_calibrated"
+          "account_login"
         ],
         "why": "网页无官方发布接口，只填不点",
         "default_on": true,
@@ -771,17 +770,17 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
     "label": "微信视频号",
     "short_label": "视",
     "tone": "accent",
-    "status": "planned",
+    "status": "available",
     "order": 40,
     "default_format": "short_video",
     "primary": false,
     "experimental": false,
-    "login_mode": "oauth_video",
+    "login_mode": "browser_session",
     "capabilities": {
-      "publish": false,
-      "draft_write": false,
-      "collect": false,
-      "metrics": false,
+      "publish": true,
+      "draft_write": true,
+      "collect": true,
+      "metrics": true,
       "auto_collect": false,
       "video": true
     },
@@ -822,8 +821,8 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "metrics_bucket": "video:long_video",
         "derive_targets": [],
         "ai_brief": "视频号正片：竖屏或横屏视频脚本，前 3 秒给钩子，正文按「开场—展开—收束」组织；短标题 6–16 字，封面按 3:4 或 16:9 单独准备。",
-        "status": "planned",
-        "version": "0"
+        "status": "available",
+        "version": "1"
       },
       {
         "key": "short_video",
@@ -865,8 +864,8 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "xhs:image_note"
         ],
         "ai_brief": "视频号短视频：单点价值、节奏紧凑，前 2 秒给冲突或结论；短标题 6–16 字，竖屏 9:16。",
-        "status": "planned",
-        "version": "0"
+        "status": "available",
+        "version": "1"
       },
       {
         "key": "image_note",
@@ -912,25 +911,28 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "channel": "api",
         "supported": false,
         "requires": [],
-        "why": "该平台发布通道尚未开放",
+        "why": "视频号无个人通用官方发布 OpenAPI，仅桌面填表存草稿",
         "default_on": false,
         "adapter_version": ""
       },
       {
         "channel": "desktop",
-        "supported": false,
-        "requires": [],
-        "why": "该平台发布通道尚未开放",
-        "default_on": false,
-        "adapter_version": ""
+        "supported": true,
+        "requires": [
+          "desktop_online",
+          "account_login"
+        ],
+        "why": "桌面浏览器会话填写并优先存草稿，人工点发表",
+        "default_on": true,
+        "adapter_version": "channels-fill-v1"
       },
       {
         "channel": "manual",
-        "supported": false,
+        "supported": true,
         "requires": [],
-        "why": "该平台发布通道尚未开放",
-        "default_on": false,
-        "adapter_version": ""
+        "why": "人工复制发布包",
+        "default_on": true,
+        "adapter_version": "manual-v1"
       }
     ],
     "metrics_schema": [
@@ -977,24 +979,24 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "family": "L5_conversion"
       }
     ],
-    "version": "0"
+    "version": "1"
   },
   {
     "key": "bilibili",
     "label": "哔哩哔哩",
     "short_label": "哔",
     "tone": "accent",
-    "status": "planned",
+    "status": "available",
     "order": 50,
     "default_format": "long_video",
     "primary": false,
     "experimental": false,
-    "login_mode": "oauth_video",
+    "login_mode": "browser_session",
     "capabilities": {
-      "publish": false,
-      "draft_write": false,
-      "collect": false,
-      "metrics": false,
+      "publish": true,
+      "draft_write": true,
+      "collect": true,
+      "metrics": true,
       "auto_collect": false,
       "video": true
     },
@@ -1041,8 +1043,8 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "youtube:long_video"
         ],
         "ai_brief": "B站正片视频：围绕主题做完整叙事，开头交代看点，分段递进，结尾给总结或下期钩子；需分区、标签与自制/转载信息。",
-        "status": "planned",
-        "version": "0"
+        "status": "available",
+        "version": "1"
       },
       {
         "key": "short_video",
@@ -1079,8 +1081,8 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
           "toutiao:micro_post"
         ],
         "ai_brief": "B站短视频：单点、快节奏，竖屏优先；标题与封面需明确卖点。",
-        "status": "planned",
-        "version": "0"
+        "status": "available",
+        "version": "1"
       },
       {
         "key": "dynamic_post",
@@ -1154,32 +1156,35 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
     "rule_pack_key": "bilibili",
     "direct_submit_policy": "forbidden",
     "external_key_prefix": "bilibili_mid:",
-    "supports_benchmark": false,
+    "supports_benchmark": true,
     "supports_comment_inbox": false,
     "channels": [
       {
         "channel": "api",
         "supported": false,
         "requires": [],
-        "why": "该平台发布通道尚未开放",
+        "why": "个人通用官方 API 不可用，桌面浏览器会话填表存草稿",
         "default_on": false,
         "adapter_version": ""
       },
       {
         "channel": "desktop",
-        "supported": false,
-        "requires": [],
-        "why": "该平台发布通道尚未开放",
-        "default_on": false,
-        "adapter_version": ""
+        "supported": true,
+        "requires": [
+          "desktop_online",
+          "account_login"
+        ],
+        "why": "桌面 RulePack 填表只存草稿，不代点投稿",
+        "default_on": true,
+        "adapter_version": "bilibili-fill-v1"
       },
       {
         "channel": "manual",
-        "supported": false,
+        "supported": true,
         "requires": [],
-        "why": "该平台发布通道尚未开放",
-        "default_on": false,
-        "adapter_version": ""
+        "why": "人工复制发布包",
+        "default_on": true,
+        "adapter_version": "manual-v1"
       }
     ],
     "metrics_schema": [
@@ -1226,7 +1231,7 @@ export const PLATFORM_REGISTRY: PlatformDescriptor[] = [
         "family": "L5_conversion"
       }
     ],
-    "version": "0"
+    "version": "1"
   },
   {
     "key": "youtube",

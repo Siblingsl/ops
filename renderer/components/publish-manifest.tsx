@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { ChevronDown, CircleAlert, CircleCheck, RefreshCw, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
-import { errorMessage, get, post } from '@/lib/api'
+import { errorMessage, get, patch, post } from '@/lib/api'
 import type { Work } from '@/lib/types'
+import { availablePlatforms, platformDescriptor } from '../../shared/platform-registry'
 import { Button } from './ui'
 import { XhsManualFallbackBar } from './xhs-manual-fallback'
 
@@ -15,13 +16,30 @@ interface ManifestCheck {
   message: string
 }
 
+interface ManifestAsset {
+  asset_id: string
+  role?: string
+  sha256?: string
+  width?: number
+  height?: number
+}
+
 interface Manifest {
   platform: string
   revision: number
   content_hash: string
   validation_state: 'pending' | 'valid' | 'invalid' | 'stale'
   validation: { checks: ManifestCheck[] }
-  payload: { fields: { title: string; body_text: string; tags: string[]; cover_asset_id: string | null } }
+  payload: {
+    fields: {
+      title: string
+      body_text: string
+      tags: string[]
+      cover_asset_id: string | null
+      platform_fields?: Record<string, unknown>
+    }
+    assets?: ManifestAsset[]
+  }
   updated_at: string
 }
 
@@ -99,11 +117,57 @@ interface PublishHealthCheck {
   error_message: string
 }
 
-const platforms = [
-  { id: 'wechat_mp', name: '公众号', code: 'MP' },
-  { id: 'xhs', name: '小红书', code: 'XHS' },
-  { id: 'toutiao', name: '今日头条', code: 'TT' },
+const platformMeta: Record<string, { name: string; code: string }> = {
+  wechat_mp: { name: '公众号', code: 'MP' },
+  xhs: { name: '小红书', code: 'XHS' },
+  toutiao: { name: '今日头条', code: 'TT' },
+  wechat_channels: { name: '微信视频号', code: 'SPH' },
+  bilibili: { name: '哔哩哔哩', code: 'BILI' },
+}
+
+// 5 平台入口按共享注册表 available 顺序派生（wechat_mp/xhs/toutiao/wechat_channels/bilibili），
+// planned 平台不进入发布面板。
+const platforms = availablePlatforms().map((item) => ({
+  id: item.key,
+  name: platformMeta[item.key]?.name ?? item.label,
+  code: platformMeta[item.key]?.code ?? item.short_label,
+}))
+
+// B站常用二级分区（仅作发布面板选择兜底，不凭空发明后端路由；真实分区以创作中心为准）。
+export const BILIBILI_PARTITIONS: ReadonlyArray<{ tid: string; label: string }> = [
+  { tid: '36', label: '知识' },
+  { tid: '188', label: '科学科普' },
+  { tid: '189', label: '社科·法律·心理' },
+  { tid: '190', label: '人文历史' },
+  { tid: '191', label: '财经商业' },
+  { tid: '192', label: '校园学习' },
+  { tid: '193', label: '职业职场' },
+  { tid: '194', label: '设计·创意' },
+  { tid: '195', label: '野生技术协会' },
+  { tid: '160', label: '生活' },
+  { tid: '138', label: '搞笑' },
+  { tid: '21', label: '日常' },
+  { tid: '161', label: '手工' },
+  { tid: '162', label: '绘画' },
+  { tid: '168', label: '美食' },
+  { tid: '169', label: '旅行' },
 ]
+
+// PATCH /works/{id}/publish-manifests/bilibili 是整体覆盖 platform_fields：
+// 必须合并已有 platform_fields（保留 copyright/source/primary_video_* 等键），
+// 顶层 body 只放 platform_fields，绝不携带 title（服务端对内容字段返回 422）。
+export function buildBilibiliTidPatch(
+  oldPlatformFields: Record<string, unknown> | undefined,
+  tid: string,
+  tidLabel: string,
+): { platform_fields: Record<string, unknown> } {
+  const merged: Record<string, unknown> = {
+    ...(oldPlatformFields ?? {}),
+    tid: String(tid),
+    tid_label: tidLabel,
+  }
+  return { platform_fields: merged }
+}
 
 function manifestBadge(platform: string, manifest: Manifest | undefined, task: TaskProjection | undefined, work: Work, labels: Record<string, string>) {
   if (!labels.packed) return { text: '读取中…', className: 'bg-mist-100 text-mist-600' }
@@ -198,7 +262,7 @@ function HealthBlock({ accountID, platform, label }: { accountID: string; platfo
   const state = check ? (check.state === 'succeeded' ? (check.result?.logged_in ? '在线' : '未登录') : check.state === 'failed' || check.state === 'expired' ? '体检失败' : '体检中') : '未体检'
   const tone = state === '在线' ? 'bg-emerald-50 text-emerald-700' : state === '未登录' ? 'bg-gamboge-50 text-gamboge-700' : 'bg-mist-100 text-mist-500'
   return (
-    <div data-testid={`publish-health-${platform}`} className="mt-1.5 ml-11 flex items-center gap-2 rounded-lg border border-mist-200 bg-white px-2 py-1.5 text-[10.5px]">
+    <div data-testid={`publish-health-${platform}`} className="mt-1.5 ml-11 flex items-center gap-2 rounded-lg border border-mist-200 bg-white px-2 py-1.5 text-xs">
       <span className="font-medium text-mist-700">体检</span>
       <span data-testid={`publish-health-state-${platform}`} className={`rounded px-1.5 py-0.5 ${tone}`}>{state}</span>
       {check?.finished_at && <span className="text-mist-400">{eventTime(check.finished_at)}</span>}
@@ -233,17 +297,17 @@ function CapabilityBlock({ platform, capabilities }: { platform: string; capabil
   if (!current) return null
   return (
     <div data-testid={`publish-capability-panel-${platform}`} className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2">
-      <div className="mb-1 text-[11.5px] font-semibold text-mist-800">平台能力</div>
+      <div className="mb-1 text-xs font-semibold text-mist-800">平台能力</div>
       <div className="space-y-1">
         {current.channels.map((item) => {
           if (xhsDesktopUnverified(platform, item.channel, item.calibrated)) {
             return (
               <div key={item.channel} data-testid="publish-capability-xhs-downgrade" className="rounded border border-gamboge-100 bg-gamboge-50/50 px-1.5 py-1">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                  <span className="text-[10.5px] font-medium text-gamboge-800">桌面自动填写</span>
-                  <span className="ml-auto rounded bg-gamboge-100 px-1.5 py-0.5 text-[10.5px] text-gamboge-800">未校准 · 入口已隐藏</span>
+                  <span className="text-xs font-medium text-gamboge-800">桌面自动填写</span>
+                  <span className="ml-auto rounded bg-gamboge-100 px-1.5 py-0.5 text-xs text-gamboge-800">未校准 · 入口已隐藏</span>
                 </div>
-                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-gamboge-700">
+                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-xs text-gamboge-700">
                   小红书自动填草稿尚未完成真实草稿保存回读校准（或适配器版本已变化）：当前仅人工接管（复制标题/正文、打开有序图片文件夹）；RulePack 与执行器保留，真实草稿保存成功并回读通过后将自动校准并恢复自动回填。
                 </div>
               </div>
@@ -252,21 +316,21 @@ function CapabilityBlock({ platform, capabilities }: { platform: string; capabil
           return (
             <div key={item.channel} data-testid={`publish-capability-${platform}-${item.channel}`} className="rounded border border-mist-100 px-1.5 py-1">
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                <span className="text-[10.5px] font-medium text-mist-700">{channelLabels[item.channel] || item.channel}</span>
-                <span className="text-[10.5px] text-mist-400">{item.why}</span>
+                <span className="text-xs font-medium text-mist-700">{channelLabels[item.channel] || item.channel}</span>
+                <span className="text-xs text-mist-400">{item.why}</span>
                 {item.available ? (
-                  <span data-testid={`publish-capability-available-${platform}-${item.channel}`} className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10.5px] text-emerald-700">
+                  <span data-testid={`publish-capability-available-${platform}-${item.channel}`} className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
                     可用{item.calibrated ? ' · 已校准' : ''}
                   </span>
                 ) : (
                   <button type="button" disabled data-testid={`publish-capability-disabled-${platform}-${item.channel}`}
-                    className="ml-auto rounded bg-mist-100 px-1.5 py-0.5 text-[10.5px] text-mist-500">
+                    className="ml-auto rounded bg-mist-100 px-1.5 py-0.5 text-xs text-mist-500">
                     不可用
                   </button>
                 )}
               </div>
               {!item.available && (
-                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-[10.5px] text-rose-700">
+                <div data-testid={`publish-capability-reason-${platform}-${item.channel}`} className="mt-0.5 text-xs text-rose-700">
                   {item.disabled_reason || '暂不可用'}
                 </div>
               )}
@@ -337,28 +401,46 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
     }
   }
 
+  // B站分区选择：先 GET 最新 manifest 读取 platform_fields，合并 tid/tid_label 后整体 PATCH，
+  // 避免只发新 tid 覆盖掉 copyright/primary_video_media_asset_id 等已有平台字段。
+  const saveBilibiliTid = async (tid: string, label: string) => {
+    setPending('bilibili:tid')
+    try {
+      const latest = await get<Manifest>(`/works/${work.id}/publish-manifests/bilibili`)
+      const oldPlatformFields = latest?.payload?.fields?.platform_fields ?? {}
+      const body = buildBilibiliTidPatch(oldPlatformFields, tid, label)
+      await patch(`/works/${work.id}/publish-manifests/bilibili`, body)
+      await refresh()
+      toast.success('分区已保存；选分区后 validation 才会变 valid 才能创建桌面任务')
+    } catch (e: unknown) {
+      toast.error(errorMessage(e))
+    } finally {
+      setPending('')
+    }
+  }
+
   return (
     <section data-testid="publish-manifest-panel" className="border-t border-mist-100 bg-white px-5 py-3">
       {compact ? (
         <div className="flex items-center gap-2">
-          <div className="text-[13px] font-semibold text-mist-800">发布分区</div>
-          <div className="text-[12px] text-mist-500">平台状态与字段准备</div>
-          <div className="ml-auto flex items-center gap-2 text-[11px] text-mist-400">
+          <div className="text-sm font-semibold text-mist-800">发布分区</div>
+          <div className="text-xs text-mist-500">平台状态与字段准备</div>
+          <div className="ml-auto flex items-center gap-2 text-xs text-mist-400">
             <span className="hidden lg:inline">生成只准备字段，不会发布</span>
-            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-[11px] text-mist-600 hover:bg-mist-50" onClick={() => void refresh()} disabled={!!pending}>
+            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-xs text-mist-600 hover:bg-mist-50" onClick={() => void refresh()} disabled={!!pending}>
               刷新状态
             </button>
-            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-[11px] text-mist-600 hover:bg-mist-50" onClick={() => setExpanded(expanded === 'all' ? '' : 'all')}>
+            <button type="button" className="rounded border border-mist-200 px-1.5 py-0.5 text-xs text-mist-600 hover:bg-mist-50" onClick={() => setExpanded(expanded === 'all' ? '' : 'all')}>
               {expanded === 'all' ? '收起' : '展开'}
             </button>
           </div>
-          {readError && <div className="text-[12px] text-rose-600">{readError}</div>}
+          {readError && <div className="text-xs text-rose-600">{readError}</div>}
         </div>
       ) : (
         <div className="flex items-center gap-2">
-          <div className="text-[13px] font-semibold text-mist-800">发布</div>
-          <div className="text-[12px] text-mist-500">生成只准备字段，不会发布</div>
-          {readError && <div className="ml-auto text-[12px] text-rose-600">{readError}</div>}
+          <div className="text-sm font-semibold text-mist-800">发布</div>
+          <div className="text-xs text-mist-500">生成只准备字段，不会发布</div>
+          {readError && <div className="ml-auto text-xs text-rose-600">{readError}</div>}
         </div>
       )}
       <div className="mt-2 divide-y divide-mist-100 rounded-xl border border-mist-200 bg-mist-50/40">
@@ -373,17 +455,23 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
           const channels = capabilities.find((item) => item.platform === platform.id)?.channels ?? []
           const summaryChannels = channels.filter((item) => !xhsDesktopUnverified(platform.id, item.channel, item.calibrated))
           const channelText = summaryChannels.map((item) => channelLabels[item.channel] || item.channel).join(' / ') || '读取中…'
-          const compactCode = platform.id === 'wechat_mp' ? 'WX' : platform.id === 'xhs' ? 'RED' : 'TT'
+          const compactCode = platform.id === 'wechat_mp' ? 'WX' : platform.id === 'xhs' ? 'RED' : platform.id === 'toutiao' ? 'TT' : platform.id === 'wechat_channels' ? 'SPH' : 'BILI'
+          const platformFields = manifest?.payload.fields.platform_fields ?? {}
+          const bilibiliTid = typeof platformFields.tid === 'string' ? platformFields.tid : typeof platformFields.tid === 'number' ? String(platformFields.tid) : ''
+          const bilibiliTidLabel = typeof platformFields.tid_label === 'string' ? platformFields.tid_label : ''
+          const bilibiliCopyright = typeof platformFields.copyright === 'string' ? platformFields.copyright : '1'
+          const bilibiliSource = typeof platformFields.source === 'string' ? platformFields.source : ''
+          const directSubmitForbidden = platformDescriptor(platform.id)?.direct_submit_policy === 'forbidden'
           return (
             <div key={platform.id} data-testid={`publish-platform-${platform.id}`} className={compact ? 'px-3 py-2.5' : 'px-3 py-2'}>
               {compact ? (
                 <div className="flex items-center gap-2">
-                  <span className={`flex size-7 shrink-0 items-center justify-center rounded text-[9px] font-semibold ${platform.id === 'wechat_mp' ? 'bg-emerald-50 text-emerald-700' : platform.id === 'xhs' ? 'bg-rose-50 text-rose-700' : 'bg-mist-100 text-mist-600'}`}>{compactCode}</span>
+                  <span className={`flex size-7 shrink-0 items-center justify-center rounded text-xs font-semibold ${platform.id === 'wechat_mp' ? 'bg-emerald-50 text-emerald-700' : platform.id === 'xhs' ? 'bg-rose-50 text-rose-700' : platform.id === 'wechat_channels' ? 'bg-emerald-50 text-emerald-700' : platform.id === 'bilibili' ? 'bg-sky-50 text-sky-700' : 'bg-mist-100 text-mist-600'}`}>{compactCode}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12.5px] font-medium text-mist-800">{platform.name}</span>
-                      <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-[11px] ${badge.className}`}>{badge.text}</span>
-                      {work.platform === platform.id && <span className="text-[10.5px] text-ink-600">当前作品</span>}
+                      <span className="text-xs font-medium text-mist-800">{platform.name}</span>
+                      <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-xs ${badge.className}`}>{badge.text}</span>
+                      {work.platform === platform.id && <span className="text-xs text-ink-600">当前作品</span>}
                       {task && (
                         <span data-testid={`publish-task-meta-${platform.id}`} className="sr-only">
                           {taskMetaCopy(platform.id, work, task, labels)} · {task.attempt}/{task.max_attempts}
@@ -391,7 +479,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                         </span>
                       )}
                     </div>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-mist-500">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-mist-500">
                       <span>{work.platform === platform.id ? `标题 ${work.title.length} 字 / 摘要 ${work.summary.length} 字` : '未关联当前作品'}</span>
                       <span className="text-mist-300">·</span>
                       <span>平台能力 · {channelText}</span>
@@ -407,7 +495,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                       )}
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2 text-[11px]">
+                  <div className="flex shrink-0 items-center gap-2 text-xs">
                     {!manifest || manifest.validation_state === 'stale' ? (
                       <button type="button" disabled={pending === `${platform.id}:build`} onClick={() => void generate(platform.id)} className="text-ink-600 hover:underline disabled:opacity-50">
                         {pending === `${platform.id}:build` ? '生成中…' : manifest ? '重新生成' : '生成字段'}
@@ -425,21 +513,21 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <span className="w-9 shrink-0 text-[11px] font-semibold tracking-wide text-mist-400">{platform.code}</span>
-                  <span className="text-[12.5px] font-medium text-mist-800">{platform.name}</span>
-                  <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-[11px] ${badge.className}`}>{badge.text}</span>
+                  <span className="w-9 shrink-0 text-xs font-semibold text-mist-400">{platform.code}</span>
+                  <span className="text-xs font-medium text-mist-800">{platform.name}</span>
+                  <span data-testid={`publish-status-${platform.id}`} className={`rounded px-1.5 py-0.5 text-xs ${badge.className}`}>{badge.text}</span>
                   {manifest && (
-                    <span className="text-[11px] text-mist-400">r{manifest.revision}</span>
+                    <span className="text-xs text-mist-400">r{manifest.revision}</span>
                   )}
                   {task && (
-                    <span data-testid={`publish-task-meta-${platform.id}`} className="min-w-0 truncate text-[11px] text-mist-500">
+                    <span data-testid={`publish-task-meta-${platform.id}`} className="min-w-0 truncate text-xs text-mist-500">
                       {taskMetaCopy(platform.id, work, task, labels)} · {task.attempt}/{task.max_attempts}
                       {task.last_event_kind ? ` · 最近事件 ${eventCopy[task.last_event_kind] || task.last_event_kind}${task.last_event_at ? ` ${eventTime(task.last_event_at)}` : ''}` : ''}
                     </span>
                   )}
                   {manifest && (failed.length > 0 || warn.length > 0) && (
                     <button type="button" onClick={() => setExpanded(open ? '' : platform.id)}
-                      className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-mist-500 hover:text-mist-800">
+                      className="ml-auto inline-flex items-center gap-1 text-xs text-mist-500 hover:text-mist-800">
                       {failed.length > 0 ? `${failed.length} 个阻断` : `${warn.length} 个提示`}
                       <ChevronDown className={`size-3 transition ${open ? 'rotate-180' : ''}`} />
                     </button>
@@ -449,15 +537,59 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
               {(!compact || open) && <>
               <CapabilityBlock platform={platform.id} capabilities={capabilities} />
               <HealthBlock accountID={work.account_id} platform={platform.id} label={platform.name} />
+              {directSubmitForbidden && (
+                <div data-testid={`publish-direct-policy-${platform.id}`} className="mt-1.5 ml-11 rounded-lg border border-mist-100 bg-mist-50/60 px-2 py-1.5 text-xs text-mist-600">
+                  该平台 direct_submit_policy 为 forbidden：OPS 不代你点发布，仅准备草稿字段/人工交接。
+                </div>
+              )}
+              {platform.id === 'bilibili' && (
+                <div data-testid="publish-bilibili-partition" className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2">
+                  <div className="text-xs font-semibold text-mist-800">投稿分区（tid）</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <select
+                      data-testid="publish-bilibili-tid-select"
+                      aria-label="选择 B 站投稿分区"
+                      disabled={pending === 'bilibili:tid'}
+                      value={bilibiliTid}
+                      onChange={(event) => {
+                        const next = BILIBILI_PARTITIONS.find((item) => item.tid === event.target.value)
+                        if (next) void saveBilibiliTid(next.tid, next.label)
+                      }}
+                      className="rounded border border-mist-200 bg-white px-1.5 py-1 text-xs text-mist-800 disabled:opacity-50"
+                    >
+                      <option value="">请选择投稿分区</option>
+                      {BILIBILI_PARTITIONS.map((item) => (
+                        <option key={item.tid} value={item.tid}>{item.label}（tid {item.tid}）</option>
+                      ))}
+                    </select>
+                    {pending === 'bilibili:tid' && <span className="text-xs text-mist-500">保存中…</span>}
+                    {bilibiliTid && (
+                      <span data-testid="publish-bilibili-tid-current" className="text-xs text-mist-500">
+                        当前：{bilibiliTidLabel || bilibiliTid}（tid {bilibiliTid}）
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 text-xs text-mist-500">常用分区，可按创作中心核对；选分区后 validation 才会变 valid 才能创建桌面任务。</div>
+                  <div data-testid="publish-bilibili-copyright" className="mt-1 text-xs text-mist-500">
+                    自制/转载（copyright）：{bilibiliCopyright === '2' ? '转载（需在平台填写来源 URL）' : '原创（默认 1）'}
+                    {bilibiliSource ? ` · 来源：${bilibiliSource}` : ''}
+                  </div>
+                </div>
+              )}
+              {platform.id === 'wechat_channels' && (
+                <div data-testid="publish-wechat-channels-hint" className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2 text-xs text-mist-600">
+                  视频号要求：标题 6–16 字且首尾不能是标点/emoji；封面来自资产库，需同时准备 3:4 竖版与 16:9 横版双封面。
+                </div>
+              )}
               {task && readback && (
                 <div data-testid={`publish-readback-panel-${platform.id}`} className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11.5px] font-semibold text-mist-800">回读结果</span>
-                    <span data-testid={`publish-readback-status-${platform.id}`} className={`ml-auto rounded px-1.5 py-0.5 text-[10.5px] ${readback.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                    <span className="text-xs font-semibold text-mist-800">回读结果</span>
+                    <span data-testid={`publish-readback-status-${platform.id}`} className={`ml-auto rounded px-1.5 py-0.5 text-xs ${readback.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
                       {readback.ok ? '一致' : '不一致'}
                     </span>
                   </div>
-                  <div className="mt-1 text-[10.5px] text-mist-400">
+                  <div className="mt-1 text-xs text-mist-400">
                     {readback.checked_at ? eventTime(readback.checked_at) : '时间未知'}
                     {readback.adapter_version ? ` · ${readback.adapter_version}` : ''}
                   </div>
@@ -465,7 +597,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                     {Object.keys(readbackLabels).map((name) => {
                       const field = readback.fields?.[name]
                       return (
-                        <div key={name} data-testid={`publish-readback-field-${platform.id}-${name}`} className="flex gap-1.5 text-[10.5px]">
+                        <div key={name} data-testid={`publish-readback-field-${platform.id}-${name}`} className="flex gap-1.5 text-xs">
                           <span className={`mt-0.5 size-1.5 shrink-0 rounded-full ${field?.ok ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                           <span className="w-7 shrink-0 text-mist-500">{readbackLabels[name]}</span>
                           <span className={field?.ok ? 'text-mist-700' : 'text-rose-700'}>{readbackLine(name, field)}</span>
@@ -481,7 +613,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                         alt="回读截图缩略图"
                         className="h-14 w-10 rounded border border-mist-200 object-cover"
                       />
-                      <a href={`/api/v1/assets/${readback.screenshot_asset_id}/file`} target="_blank" rel="noreferrer" className="text-[10.5px] text-ink-600 underline">查看回读截图</a>
+                      <a href={`/api/v1/assets/${readback.screenshot_asset_id}/file`} target="_blank" rel="noreferrer" className="text-xs text-ink-600 underline">查看回读截图</a>
                     </div>
                   )}
                   {!readback.ok && (
@@ -498,19 +630,19 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
               {open && manifest && (
                 <div data-testid={`publish-checks-${platform.id}`} className="mt-2 space-y-1 pl-11">
                   {failed.map((check, index) => (
-                    <div key={`block-${index}`} className="flex gap-1.5 text-[11.5px] text-rose-700">
+                    <div key={`block-${index}`} className="flex gap-1.5 text-xs text-rose-700">
                       <CircleAlert className="mt-0.5 size-3 shrink-0" />{check.message}
                     </div>
                   ))}
                   {warn.map((check, index) => (
-                    <div key={`warn-${index}`} className="flex gap-1.5 text-[11.5px] text-gamboge-700">
+                    <div key={`warn-${index}`} className="flex gap-1.5 text-xs text-gamboge-700">
                       <TriangleAlert className="mt-0.5 size-3 shrink-0" />{check.message}
                     </div>
                   ))}
                 </div>
               )}
               {manifest && failed.length === 0 && !open && (
-                <div className="mt-1 flex items-center gap-1 pl-11 text-[11px] text-emerald-700">
+                <div className="mt-1 flex items-center gap-1 pl-11 text-xs text-emerald-700">
                   <CircleCheck className="size-3" />block 项已通过
                 </div>
               )}
@@ -526,7 +658,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                     </Button>
                   )}
                   {manifest && (manifest.validation_state === 'invalid' || manifest.validation_state === 'stale') && (
-                    <Link className="text-[11.5px] text-ink-600 underline" to={`/works/${work.id}`}>去修改</Link>
+                    <Link className="text-xs text-ink-600 underline" to={`/works/${work.id}`}>去修改</Link>
                   )}
                 </div>
               )}

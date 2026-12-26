@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-12-26T09:10:11Z",
+  "scope": "TP-Q03 视频号后续补齐：内容采集、完整指标映射、镜像观测确认采用、单作品与到期指标刷新",
+  "connection": {
+    "id": "1297b340-9778-40ce-9c27-faf5393041ca",
+    "platform": "wechat_channels",
+    "state": "active",
+    "availability": "ready",
+    "authorization_revision": 1,
+    "last_verified_at": "2026-12-26T08:43:23.866236Z",
+    "capabilities": {
+      "login": "supported",
+      "profile": "supported",
+      "catalog": "supported",
+      "content": "supported",
+      "metrics": "supported",
+      "adapterVersion": "channels-1",
+      "mappingVersion": 1,
+      "browserVersion": "Chrome/159.0.8154.113"
+    }
+  },
+  "account_sync": {
+    "operation_id": "7a0ab81b-fcaf-436c-8371-3ed18adca5db",
+    "status": "succeeded",
+    "stage": "complete",
+    "started_at": "2026-12-26T08:44:29.705192Z",
+    "finished_at": "2026-12-26T08:50:38.610681Z",
+    "counters": {
+      "discovered": 1,
+      "created": 0,
+      "changed": 1,
+      "unchanged": 1,
+      "content_received": 1,
+      "metrics_observed": 1,
+      "metrics_adopted": 0,
+      "pending_confirmation": 1,
+      "failed": 0
+    },
+    "coverage": {
+      "profile": "complete",
+      "catalog": "complete(total_count=1,partition=published)",
+      "content": "complete(capability_state=supported)",
+      "metrics": "complete"
+    },
+    "runs": [
+      {"id": "7d53238b-b977-4577-9fa5-2f30b57903b8", "stage": "profile", "status": "succeeded"},
+      {"id": "236a0ca6-34a1-43ea-b01b-dc4293946c57", "stage": "catalog", "status": "succeeded"},
+      {"id": "c158ffa3-d031-437f-8a7e-a3f5ed097a51", "stage": "content", "status": "succeeded"},
+      {"id": "371dd42f-17a0-4565-b324-581420f7daea", "stage": "metrics", "status": "succeeded"}
+    ],
+    "mirror": {
+      "id": "85e8aa99-b544-43f1-82e3-d778e5d2eb65",
+      "external_id_suffix": "Fg2oBw",
+      "remote_content_type": "wechat_channels_video",
+      "remote_status": "published",
+      "title": "本来想喂它们，结果被它吓到#海边#海鸥#冬天",
+      "content_state": "complete",
+      "body_text_present": true,
+      "body_text_length": 22,
+      "field_coverage": {
+        "title": "present",
+        "body_text": "present",
+        "body_structure": "unknown",
+        "summary": "unknown",
+        "tags": "unknown",
+        "topics": "unknown",
+        "cover_ref": "unknown",
+        "media_refs": "unknown",
+        "author_display": "unknown",
+        "remote_updated_at": "unknown"
+      }
+    }
+  },
+  "metric_mapping": {
+    "platform": "wechat_channels",
+    "adapter_version": "channels-1",
+    "mapping_version": 1,
+    "scope": "work",
+    "fields": {
+      "view_times": {"source_field": "readCount", "unit": "times", "precision": "exact"},
+      "like_count": {"source_field": "likeCount", "unit": "count", "precision": "exact"},
+      "comment_count": {"source_field": "commentCount", "unit": "count", "precision": "exact"},
+      "share_times": {"source_field": "forwardCount", "unit": "times", "precision": "exact"},
+      "favorite_count": {"source_field": "favCount", "unit": "count", "precision": "exact"},
+      "finish_rate": {"source_field": "fullPlayRate", "unit": "unknown", "precision": "rounded", "transform": "fraction(0..1)*100 rounded"},
+      "avg_play_time_sec": {"source_field": "avgPlayTimeSec", "unit": "unknown", "precision": "rounded"}
+    },
+    "missing_field_policy": "字段缺失不写 0，不补造；本次 7 个字段均真实读到"
+  },
+  "observations": [
+    {
+      "id": "e318bbbe-36c2-46cf-9623-da13a47aea2e",
+      "run_id": "04f038e3-7b86-48ca-9ade-82fcbb9a27bf",
+      "observed_at": "2026-12-26T08:02:43.489Z",
+      "quality_state": "superseded",
+      "match_state": "unmatched",
+      "values": {"like_count": 0, "comment_count": 0},
+      "note": "TP-Q03 旧同步观测，仅含两字段；新观测确认采用后被 superseded"
+    },
+    {
+      "id": "3c27f752-9341-4a18-bacc-0cf74227e573",
+      "run_id": "236a0ca6-34a1-43ea-b01b-dc4293946c57",
+      "observed_at": "2026-12-26T08:45:37.692Z",
+      "quality_state": "valid",
+      "match_state": "unmatched",
+      "values": {
+        "view_times": {"unit": "times", "value": 473, "precision": "exact"},
+        "like_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "comment_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "share_times": {"unit": "times", "value": 0, "precision": "exact"},
+        "favorite_count": {"unit": "count", "value": 1, "precision": "exact"},
+        "finish_rate": {"unit": "unknown", "value": 23, "precision": "rounded"},
+        "avg_play_time_sec": {"unit": "unknown", "value": 6, "precision": "rounded"}
+      },
+      "field_paths": {
+        "view_times": "mmfinderassistant.item.readCount",
+        "like_count": "mmfinderassistant.item.likeCount",
+        "comment_count": "mmfinderassistant.item.commentCount",
+        "share_times": "mmfinderassistant.item.forwardCount",
+        "favorite_count": "mmfinderassistant.item.favCount",
+        "finish_rate": "mmfinderassistant.item.fullPlayRate",
+        "avg_play_time_sec": "mmfinderassistant.item.avgPlayTimeSec"
+      },
+      "confirmed": true,
+      "confirm_audit_projected_to": "platform_work_mirror",
+      "metric_snapshot_rows": 0
+    },
+    {
+      "id": "6e13da46-b1fd-4c42-a513-4250203ebbf2",
+      "run_id": "148b4e81-21d3-4e8c-81a8-1a1e7d206273",
+      "observed_at": "2026-12-26T09:04:57.541Z",
+      "quality_state": "valid",
+      "match_state": "unmatched",
+      "values": {
+        "view_times": {"unit": "times", "value": 473, "precision": "exact"},
+        "like_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "comment_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "share_times": {"unit": "times", "value": 0, "precision": "exact"},
+        "favorite_count": {"unit": "count", "value": 1, "precision": "exact"},
+        "finish_rate": {"unit": "unknown", "value": 23, "precision": "rounded"},
+        "avg_play_time_sec": {"unit": "unknown", "value": 6, "precision": "rounded"}
+      },
+      "confirmed": true,
+      "confirm_audit_projected_to": "platform_work_mirror",
+      "metric_snapshot_rows": 0,
+      "source_operation_id": "04c55596-786b-4150-83a6-ef4a8c3ceb03"
+    },
+    {
+      "id": "9e477262-07e3-4763-b940-7a4fc05bb00d",
+      "run_id": "ebf2d326-b0d4-4fd7-bfb0-cd26f254040a",
+      "observed_at": "2026-12-26T09:10:03.096Z",
+      "quality_state": "valid",
+      "match_state": "unmatched",
+      "values": {
+        "view_times": {"unit": "times", "value": 473, "precision": "exact"},
+        "like_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "comment_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "share_times": {"unit": "times", "value": 0, "precision": "exact"},
+        "favorite_count": {"unit": "count", "value": 1, "precision": "exact"},
+        "finish_rate": {"unit": "unknown", "value": 23, "precision": "rounded"},
+        "avg_play_time_sec": {"unit": "unknown", "value": 6, "precision": "rounded"}
+      },
+      "confirmed": true,
+      "confirm_audit_projected_to": "platform_work_mirror",
+      "metric_snapshot_rows": 0,
+      "source_operation_id": "b492e3e1-3cc1-4eac-966a-419cb5d8e2ac"
+    }
+  ],
+  "metrics_refresh": [
+    {
+      "operation_id": "04c55596-786b-4150-83a6-ef4a8c3ceb03",
+      "requested_from": "真实 Electron 桌面端：作品详情弹窗点击「刷新此篇指标」",
+      "requested_mode": "explicit",
+      "effective_mode": "explicit",
+      "target_scope": "explicit",
+      "target_count": 1,
+      "platform_work_id": "85e8aa99-b544-43f1-82e3-d778e5d2eb65",
+      "status": "succeeded",
+      "stage": "complete",
+      "created_at": "2026-12-26T09:03:31.482566Z",
+      "finished_at": "2026-12-26T09:05:05.224198Z",
+      "run_id": "148b4e81-21d3-4e8c-81a8-1a1e7d206273",
+      "run_stage": "metrics",
+      "run_status": "succeeded",
+      "coverage_metrics": "complete",
+      "counters": {"metrics_observed": 1, "pending_confirmation": 1, "metrics_adopted": 0, "failed": 0},
+      "observation_id": "6e13da46-b1fd-4c42-a513-4250203ebbf2",
+      "observation_confirmed": true
+    },
+    {
+      "operation_id": "b492e3e1-3cc1-4eac-966a-419cb5d8e2ac",
+      "requested_from": "真实 Electron 桌面端：账号设置页点击「刷新作品指标」",
+      "requested_mode": "due_and_recent",
+      "effective_mode": "due_and_recent",
+      "target_scope": "due_and_recent",
+      "target_count": 1,
+      "status": "succeeded",
+      "stage": "complete",
+      "created_at": "2026-12-26T09:09:22.021423Z",
+      "finished_at": "2026-12-26T09:10:10.040083Z",
+      "run_id": "ebf2d326-b0d4-4fd7-bfb0-cd26f254040a",
+      "run_stage": "metrics",
+      "run_status": "succeeded",
+      "coverage_metrics": "complete",
+      "counters": {"metrics_observed": 1, "pending_confirmation": 1, "metrics_adopted": 0, "failed": 0},
+      "observation_id": "9e477262-07e3-4763-b940-7a4fc05bb00d",
+      "observation_confirmed": true
+    }
+  ],
+  "test_environment": {
+    "api": "OPS_DESKTOP_PLATFORM_ENABLED=1；platform_account_sync.wechat_channels.enabled=true；platform_metrics_refresh.wechat_channels.enabled=true（仅本地测试库设置；代码默认仍关闭）；platform_collection.kill_switch 未设置；OPS_DESKTOP_PLATFORM_AUTO_ADOPT 关闭",
+    "real_device": "真实 Electron 桌面端 + 本机 Chrome 159 + C:/opsu3 已登录视频号助手 profile",
+    "local_test_db_time_window_adjustments": [
+      "为在本地隔离测试库中复核每日 3 次 run 预算，把已结束的历史 account_sync run 与新一轮已结束的 profile/catalog/content run 的 created_at 前移 1 天释放配额，并让 waiting_budget 操作按现有调度续跑；未修改代码中的每日 3 次预算。",
+      "为模拟 6 小时到期窗口，把当时 3 条视频号观测的 created_at 前移 7 小时，使 due_and_recent 真实命中 1 篇；未修改代码中的 6 小时到期窗口与 15 分钟手动刷新冷却。"
+    ]
+  },
+  "honest_boundaries": [
+    "OPS 未点击视频号「发表」；TP-Q03 草稿仍在草稿箱等待人工发布。本次指标刷新回读的是账号下既有已发布视频（外部编号后缀 Fg2oBw），不是该草稿人工发表后的首次回读。",
+    "视频号首期仍为镜像优先：观测确认采用后 quality_state=valid、match_state=unmatched，审计 projected_to=platform_work_mirror，不建立本地作品绑定、不写 metric_snapshot。",
+    "内容采集只读取 post_list 的完整描述作为 body_text；summary/tags/topics/cover_ref/media_refs/body_structure 等平台未在该接口提供的字段保持 unknown，不补造。",
+    "platform_metrics_refresh.wechat_channels.enabled 代码默认仍为 false；默认灰度策略未改，本次仅本地测试库打开验证。"
+  ]
+}

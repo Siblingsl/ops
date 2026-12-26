@@ -4,7 +4,7 @@
   "adapter_version": "bilibili-1",
   "publish_adapter_version": "bilibili-fill-v1",
   "mapping_version": 1,
-  "updated_at": "2026-12-21T00:00:00Z",
+  "updated_at": "2026-12-25T06:30:00Z",
   "urls": {
     "creator_origin": "https://member.bilibili.com",
     "main_origin": "https://www.bilibili.com",
@@ -30,11 +30,11 @@
     "www.bilibili.com"
   ],
   "anchors": {
-    "account": "bilibili-account",
-    "title": "bilibili-title",
-    "editor": "bilibili-editor",
+    "account": ".header-right, .bili-header__bar, .account-info, [class*='user-info']",
+    "title": ".video-title-content input, input[placeholder*='稿件标题'], input[placeholder*='标题'], .video-title input",
+    "editor": ".archive-info-editor .ql-editor, textarea[placeholder*='简介'], div[contenteditable='true'][placeholder*='简介']",
     "prefill": [
-      "bilibili-upload"
+      "input[type='file']"
     ]
   },
   "selectors": {
@@ -47,20 +47,21 @@
       "input[placeholder*=\"稿件标题\"]",
       "input[placeholder*=\"标题\"]",
       "input[name=\"title\"]",
-      ".video-title input",
-      ".article-title input"
+      ".video-title-content input",
+      ".video-title input"
     ],
     "editor": [
-      ".ql-editor",
-      ".ProseMirror",
-      "div.tiptap.ProseMirror[contenteditable=\"true\"]",
-      "[contenteditable=\"true\"]",
-      "[role=\"textbox\"][contenteditable=\"true\"]"
+      ".archive-info-editor .ql-editor",
+      "textarea[placeholder*=\"简介\"]",
+      ".ql-editor[contenteditable=\"true\"]",
+      "div[contenteditable=\"true\"][placeholder*=\"简介\"]"
     ],
     "tag_input": [
+      ".tag-input-wrp input",
       "input[placeholder*=\"标签\"]",
       "input[placeholder*=\"话题\"]",
-      "input[placeholder*=\"添加\"]"
+      "input[placeholder*=\"添加\"]",
+      "input[placeholder*='创建标签']"
     ],
     "image_tab_container": ".creator-tab, [role=\"tab\"], button, [role=\"button\"]",
     "shadow_save_host": "bilibili-publish-btn[data-save-draft=\"true\"]",

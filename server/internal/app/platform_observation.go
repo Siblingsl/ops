@@ -214,7 +214,7 @@ func validatePlatformObservation(in *platformObservationInput) error {
 		return validation("观测范围只能是 account 或 work")
 	}
 	switch in.Source {
-	case "wechat_browser", "xhs_browser", "file", "screenshot", "paste", "manual":
+	case "wechat_browser", "xhs_browser", "toutiao_browser", "bilibili_browser", "wechat_channels_browser", "file", "screenshot", "paste", "manual":
 	default:
 		return validation("观测来源不受支持")
 	}

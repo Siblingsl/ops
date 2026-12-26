@@ -140,10 +140,10 @@ func TestP6MarkTargetsAndPublishedGuard(t *testing.T) {
 
 func TestP6SubmitNowOnlyFilledDesktop(t *testing.T) {
 	// P6-A3：非 filled → 409；manual/api 通道 → 409；filled+desktop 写 submit_intent。
-	// 用头条桌面通道验证通用 submit 意图；小红书已被平台红线禁止（见下方独立用例）。
-	a := drAccount(t, "toutiao", "P6提交桌面通道")
+	// D-261：xhs/toutiao/bilibili/wechat_channels 四平台 submit fail-closed；通用 submit 意图改用仍允许的公众号桌面通道验证。
+	a := drAccount(t, "wechat_mp", "P6提交桌面通道")
 	wk := publishTestWork(t, a, "P6立即提交作品", 900, 1200, []string{"账号名"})
-	task := p2CreateTask(t, a, wk, "toutiao", "desktop")
+	task := p2CreateTask(t, a, wk, "wechat_mp", "desktop")
 
 	// queued 状态 → 409
 	env.mustJSONStatusHeader(t, "POST", "/api/v1/publish-tasks/"+task.ID.String()+"/submit-now", nil, nil,
@@ -213,10 +213,10 @@ func TestP6SubmitNowRejectsXhsDirectPublish(t *testing.T) {
 
 func TestP6SubmitNowAlreadySubmitted(t *testing.T) {
 	// P6-A4：已 submitted 再 submit-now → already_submitted，不报错。
-	// 用头条桌面通道；xhs 在任何状态都返回 direct_submit_not_supported（平台红线优先）。
-	a := drAccount(t, "toutiao", "P6已交头条")
+	// D-261：forbidden 平台在任何状态都返回 direct_submit_not_supported（平台红线优先）；通用状态机改用公众号桌面通道验证。
+	a := drAccount(t, "wechat_mp", "P6已交公众号")
 	wk := publishTestWork(t, a, "P6已提交作品", 900, 1200, []string{"账号名"})
-	task := p2CreateTask(t, a, wk, "toutiao", "desktop")
+	task := p2CreateTask(t, a, wk, "wechat_mp", "desktop")
 	p6TaskAt(t, task.ID, "submitted", 2, 1, "desktop")
 
 	var out map[string]any

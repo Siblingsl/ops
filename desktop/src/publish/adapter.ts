@@ -1,8 +1,14 @@
 // 平台无关的桌面发布适配器骨架。平台差异只在 anchors/version 与 adapter 内；
 // 页面操作只通过 PublishPagePort（生产实现走 chrome-shim），不调平台私有 API。
-import { PublishExecutorError } from './errors';
+import { DRAFT_MANUAL_HANDOFF_CODE, PublishExecutorError } from './errors';
 import { buildPublishReadback, type PublishReadbackActual } from './readback';
 import type { BrowserPolicyGate, PublishExecutor, PublishFillRequest, PublishFillResult } from './types';
+
+export { DRAFT_MANUAL_HANDOFF_CODE };
+
+export const DESKTOP_NO_DIRECT_SUBMIT_PLATFORMS: ReadonlySet<string> = new Set([
+  'xhs', 'toutiao', 'bilibili', 'wechat_channels'
+]);
 
 export interface PublishPagePort {
   currentAccountName(): Promise<string>;
@@ -133,7 +139,7 @@ export function createDesktopPublishAdapter(options: DesktopPublishAdapterOption
       };
     }
     const actual = await page.readbackFields();
-    const compared = buildPublishReadback(req.manifest, actual);
+    const compared = buildPublishReadback(req.manifest, actual, platform);
     // P3-A1：五类字段 + 截图资产。截图以 base64 交给服务端落 asset，
     // 服务端把 evidence.screenshot_base64 换成 screenshot_asset_id 后再存库。
     const screenshotBase64 = page.captureScreenshot ? await page.captureScreenshot() : '';
@@ -173,12 +179,37 @@ export function createDesktopPublishAdapter(options: DesktopPublishAdapterOption
       try {
         await page.saveDraft();
       } catch (err) {
+        const code = err instanceof PublishExecutorError ? err.code : '';
+        const message = err instanceof Error ? err.message : String(err);
+        if (code === DRAFT_MANUAL_HANDOFF_CODE) {
+          evidence.draft_saved = false;
+          evidence.manual_handoff_reason = message;
+          evidence.hint = message;
+          return {
+            state: 'awaiting_user',
+            readback,
+            evidence,
+            errorCode: code,
+            errorMessage: message,
+          };
+        }
+        if (code === 'challenge_handoff_required') {
+          evidence.draft_saved = false;
+          evidence.challenge_handoff = true;
+          return {
+            state: 'awaiting_user',
+            readback,
+            evidence,
+            errorCode: code,
+            errorMessage: message,
+          };
+        }
         return {
           state: 'failed',
           readback,
           evidence,
           errorCode: 'draft_save_failed',
-          errorMessage: err instanceof Error ? err.message : String(err),
+          errorMessage: message,
         };
       }
       evidence.draft_saved = true;
@@ -192,9 +223,9 @@ export function createDesktopPublishAdapter(options: DesktopPublishAdapterOption
   }
 
   async function submit(req: PublishFillRequest): Promise<PublishFillResult> {
-    // 小红书风控红线：OPS 不代点发布，最多填写/保存草稿；历史 submit 意图也必须拒绝。
-    if (platform === 'xhs') {
-      throw new PublishExecutorError('direct_submit_not_supported', '小红书不允许由 OPS 直接点击发布；请保存草稿后由用户在小红书草稿箱发布');
+    // D-222/D-223：四个平台一律 fail-closed，任何模式或历史 submit 意图都不得代点发布。
+    if (DESKTOP_NO_DIRECT_SUBMIT_PLATFORMS.has(platform)) {
+      throw new PublishExecutorError('direct_submit_not_supported', `平台 ${platform} 不允许由 OPS 直接点击发布，请保存草稿后由用户在平台后台人工发布`);
     }
     if (req.mode !== 'api' && req.mode !== 'desktop') {
       throw new PublishExecutorError('submit_requires_user_action', '手动通道不得自动点发布');

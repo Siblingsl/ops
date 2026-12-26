@@ -8,16 +8,30 @@ import { copyText, fmtTime } from '@/lib/format'
 import { useSystemInfo } from '@/lib/session'
 import type { Account, CredState, Platform } from '@/lib/types'
 import { useSettingsDraft } from '@/lib/desktop-settings'
-import { availablePlatforms } from '../../shared/platform-registry'
+import { availablePlatforms, PLATFORM_REGISTRY } from '../../shared/platform-registry'
 
-// OPT-S04：新建账号默认只突出两个核心平台；今日头条降权为「更多实验平台」，暂缓维护。
-const PRIMARY_PLATFORMS: Platform[] = ['wechat_mp', 'xhs']
+// TP-F01：主推平台从注册表派生（status=available 按 order 排序），不再手写 wechat_mp/xhs。
+const PRIMARY_PLATFORMS: Platform[] = PLATFORM_REGISTRY
+  .filter((p) => p.status === 'available')
+  .sort((a, b) => a.order - b.order)
+  .map((p) => p.key as Platform)
 // D-232：平台清单读平台注册表。primary 为主推网格；experimental 收进「更多实验平台（暂缓维护）」；
 // 其余 available 且非 primary/experimental 的新平台自动排在主推网格之后。形态不再在这里手抄，见 PreferredFormatsField。
 const REGISTRY_AVAILABLE = availablePlatforms()
-const EXTRA_PLATFORMS = REGISTRY_AVAILABLE.filter((p) => !PRIMARY_PLATFORMS.includes(p.key) && !p.experimental)
 const EXPERIMENTAL_PLATFORMS = REGISTRY_AVAILABLE.filter((p) => p.experimental)
 const isExperimentalPlatform = (p: Platform) => EXPERIMENTAL_PLATFORMS.some((d) => d.key === p)
+// 实验平台仍由 showExperimental 折叠控制，不重复出现在主推网格里。
+const PRIMARY_VISIBLE_PLATFORMS = PRIMARY_PLATFORMS.filter((p) => !isExperimentalPlatform(p))
+const EXTRA_PLATFORMS = REGISTRY_AVAILABLE.filter((p) => !PRIMARY_PLATFORMS.includes(p.key) && !p.experimental)
+// TP-F01：各平台新建账号副标题（公众号官方草稿箱；其余桌面填入存草稿，人工发布）。
+const PLATFORM_SUBTITLES: Record<string, string> = {
+  wechat_mp: '官方草稿箱',
+  xhs: '桌面填入并存草稿，人工发布',
+  bilibili: '桌面填入并存草稿，人工发布',
+  wechat_channels: '桌面填入并存草稿，人工发布',
+  toutiao: '桌面填入自动保存草稿，人工发布',
+}
+const platformSubtitleOf = (p: Platform) => PLATFORM_SUBTITLES[p] ?? '账号将添加到当前工作区'
 
 export function AccountCreateForm({
   onCreated,
@@ -84,11 +98,13 @@ export function AccountCreateForm({
   const namePlaceholder = platform === 'wechat_mp' ? '例如：周末读书会'
     : platform === 'xhs' ? '例如：小周的生活笔记'
       : platform === 'toutiao' ? '例如：小周的阅读笔记'
-        : '例如：我的内容账号'
+        : platform === 'wechat_channels' ? '例如：小周读书视频号'
+          : platform === 'bilibili' ? '例如：小周科普B站号'
+            : '例如：我的内容账号'
   return (
     <div className="space-y-5">
       <div>
-        <div className="mb-2 text-[13px] font-medium text-mist-700">平台</div>
+        <div className="mb-2 text-sm font-medium text-mist-700">平台</div>
         {fixedPlatform ? (
           <div className="flex items-center gap-3 rounded-xl border border-mist-200 bg-mist-50/60 p-3.5">
             <PlatformMark platform={platform} size="lg" />
@@ -100,14 +116,14 @@ export function AccountCreateForm({
         ) : (
           <div className="space-y-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {PRIMARY_PLATFORMS.map((p) => (
+              {PRIMARY_VISIBLE_PLATFORMS.map((p) => (
                 <button key={p} type="button" onClick={() => pick(p)}
                   className={cn('flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition',
                     platform === p ? 'border-ink-400 bg-ink-50/60 ring-3 ring-ink-100' : 'border-mist-200 hover:border-mist-300')}>
                   <PlatformMark platform={p} size="lg" />
                   <div>
                     <div className="text-sm font-semibold text-mist-900">{platformLabelOf(p)}</div>
-                    <div className="text-xs text-mist-500">{p === 'wechat_mp' ? '官方接口写入草稿箱' : '人工发布，无需接口凭证'}</div>
+                    <div className="text-xs text-mist-500">{platformSubtitleOf(p)}</div>
                   </div>
                 </button>
               ))}
@@ -118,7 +134,7 @@ export function AccountCreateForm({
                   <PlatformMark platform={p.key} size="lg" />
                   <div>
                     <div className="text-sm font-semibold text-mist-900">{p.label}</div>
-                    <div className="text-xs text-mist-500">账号将添加到当前工作区</div>
+                    <div className="text-xs text-mist-500">{platformSubtitleOf(p.key)}</div>
                   </div>
                 </button>
               ))}
@@ -136,14 +152,14 @@ export function AccountCreateForm({
                     setShowExperimental(true)
                   }
                 }}
-                className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-1 py-1 text-left text-[12px] text-mist-400 transition hover:text-mist-600"
+                className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-1 py-1 text-left text-xs text-mist-400 transition hover:text-mist-600"
               >
                 <ChevronRight className={cn('size-3.5 shrink-0 transition-transform', showExperimental && 'rotate-90')} />
                 {showExperimental ? '收起更多实验平台' : '显示更多实验平台（暂缓维护）'}
               </button>
               {showExperimental && (
                 <div className="space-y-2 rounded-xl border border-mist-200 bg-mist-50/50 p-3">
-                  <p className="text-[12px] leading-relaxed text-mist-500">当前主推微信公众号与小红书；以下实验平台暂缓维护，仅支持发布包与手动导入。</p>
+                  <p className="text-xs leading-relaxed text-mist-500">当前主推微信公众号与小红书；以下实验平台暂缓维护，仅支持发布包与手动导入。</p>
                   {EXPERIMENTAL_PLATFORMS.map((p) => (
                     <button key={p.key} type="button" onClick={() => pick(p.key)}
                       className={cn('flex w-full cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition',
@@ -214,7 +230,7 @@ export function EgressIP() {
     <Notice tone="ink" icon={<Globe2 className="size-4" />}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span>服务器出口 IP：</span>
-        <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[12.5px] text-ink-800">{data?.egress_ip ?? '…'}</code>
+        <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-ink-800">{data?.egress_ip ?? '…'}</code>
         {data && !data.dev && (
           <button className="inline-flex cursor-pointer items-center gap-1 text-xs text-ink-600 hover:underline" onClick={() => copyText(data.egress_ip).then(() => toast.success('已复制'))}>
             <Copy className="size-3" />复制
@@ -279,7 +295,7 @@ export function CredentialPanel({ account, onChanged, desktop = false }: { accou
   const tone = credTone(c)
   return (
     <div className={cn('space-y-4', desktop && '@container')}>
-      <div className="flex items-center gap-2 text-[13px] text-mist-600">
+      <div className="flex items-center gap-2 text-sm text-mist-600">
         凭证状态 <Badge tone={tone.tone}>{tone.label}</Badge>
         {c?.last_check_at && <span className="text-xs text-mist-400">最近检测 {fmtTime(c.last_check_at)}</span>}
       </div>

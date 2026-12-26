@@ -3,7 +3,7 @@
   window.opsLoginFlowUI = true;
   const el = (name) => document.getElementById(`login-flow-${name}`);
   const dialog = document.getElementById('platform-login-dialog');
-  const labels = { xhs: '小红书', wechat_mp: '公众号后台', toutiao: '头条号' };
+  const labels = { xhs: '小红书', wechat_mp: '公众号后台', toutiao: '头条号', bilibili: '哔哩哔哩', wechat_channels: '微信视频号' };
   const errors = {
     platform_login_required: '尚未读到当前账号，请在官方窗口完成登录后再核对。',
     platform_identity_mismatch: '无法确认当前平台主体。公众号有多个账号时，请先在官方后台确认当前账号；OPS 不按列表顺序猜测。',
@@ -139,7 +139,7 @@
   platformLoginStart.addEventListener('click', () => { void prepare(); });
   async function openRequestedTarget(requested) {
     if (openingRequestedTarget || !requested || !/^[0-9a-f-]{36}$/i.test(requested.accountId)
-      || !['xhs', 'wechat_mp', 'toutiao'].includes(requested.platform)) return;
+      || !['xhs', 'wechat_mp', 'toutiao', 'bilibili', 'wechat_channels'].includes(requested.platform)) return;
     if (dialog.open) {
       dialog.focus();
       if (target?.accountId === requested.accountId && target?.platform === requested.platform) {

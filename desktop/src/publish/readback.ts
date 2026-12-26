@@ -114,16 +114,19 @@ function formatRatio(value: number): string {
 function compareCover(
   expectedPresent: boolean,
   actualPresent: boolean,
-  expectedRatio: number,
+  expectedRatio: number | null,
   actualRatio: number
 ): Record<string, unknown> {
   let ok = expectedPresent === actualPresent;
   // 0.75 - 0.73 在浮点下是 0.020000000000000018；容差按“含边界”处理，避免恰好 0.02 被判失败。
-  if (ok && expectedPresent) ok = Math.abs(expectedRatio - actualRatio) <= 0.02 + 1e-9;
+  // 期望封面缺有效宽高（ratio 为 null）时只核对存在性，不比较比例。
+  if (ok && expectedPresent && expectedRatio !== null) {
+    ok = Math.abs(expectedRatio - actualRatio) <= 0.02 + 1e-9;
+  }
   return {
     expected_present: expectedPresent,
     present: actualPresent,
-    expected_ratio: formatRatio(expectedRatio),
+    expected_ratio: formatRatio(expectedRatio ?? 0),
     actual_ratio: formatRatio(actualRatio),
     ok,
   };
@@ -149,34 +152,71 @@ function manifestTags(manifest: Record<string, unknown>): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-function expectedCoverRatio(manifest: Record<string, unknown>): number {
-  const assets = manifest.assets;
-  if (!Array.isArray(assets)) return 0;
-  for (const item of assets) {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
-    const asset = item as Record<string, unknown>;
-    if (asset.role !== 'cover') continue;
-    const width = Number(asset.width);
-    const height = Number(asset.height);
-    if (width > 0 && height > 0) return width / height;
+/**
+ * 封面期望规格：`cover` > `cover_portrait` > `cover_landscape`。
+ * 优先读 `manifest.assets`，缺失时回退顶层 `covers` 或 `fields.platform_fields.covers`（§6.3 双封面元数据）。
+ */
+export function expectedCoverSpec(manifest: Record<string, unknown>): { present: boolean; ratio: number | null } {
+  const rawFields = manifest.fields;
+  const pf = rawFields && typeof rawFields === 'object' && !Array.isArray(rawFields)
+    ? (rawFields as Record<string, unknown>).platform_fields : undefined;
+  const pfCovers = pf && typeof pf === 'object' && !Array.isArray(pf)
+    ? (pf as Record<string, unknown>).covers : undefined;
+  const sources = [manifest.assets, manifest.covers, pfCovers].filter(Array.isArray) as unknown[][];
+
+  for (const wantedRole of ['cover', 'cover_portrait', 'cover_landscape']) {
+    for (const list of sources) {
+      for (const item of list) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+        const asset = item as Record<string, unknown>;
+        if (asset.role !== wantedRole) continue;
+        const width = Number(asset.width);
+        const height = Number(asset.height);
+        const ratio = width > 0 && height > 0 ? width / height : null;
+        return { present: true, ratio };
+      }
+    }
   }
-  return 0;
+  return { present: false, ratio: null };
+}
+
+// 2026-12-25 TP-Q02 真机校准：头条“展示封面”单图在后台“封面图编辑”固定裁剪为
+// 900×700（真机预览 natural 900×701，约 1.284）。作品 manifest 的封面要求 3:4 或 4:3，
+// 平台预览比例必然不同于原图；回读仍如实取预览 naturalWidth/naturalHeight，仅把头条的
+// 期望比例按平台固定裁剪规格归一，避免把平台主动裁剪误判为 readback_mismatch。
+export const TOUTIAO_PLATFORM_COVER_RATIO = 900 / 700;
+
+export function normalizePlatformExpectedCover(
+  platform: string,
+  expectedCover: { present: boolean; ratio: number | null }
+): { present: boolean; ratio: number | null } {
+  if (platform !== 'toutiao' || !expectedCover.present || expectedCover.ratio === null) return expectedCover;
+  return { present: true, ratio: TOUTIAO_PLATFORM_COVER_RATIO };
 }
 
 /**
  * 用 manifest 的期望值与页面实际值生成五类回读字段。
  * 只做比较，不判断任务状态；调用方用 `ok` 决定是否允许提交。
+ * platform 可选：仅用于头条平台裁剪后的期望封面比例归一，未传时保持历史行为。
  */
 export function buildPublishReadback(
   manifest: Record<string, unknown>,
-  actual: PublishReadbackActual
+  actual: PublishReadbackActual,
+  platform?: string
 ): PublishReadbackResult {
-  const coverRatio = expectedCoverRatio(manifest);
+  const rawFields = manifest.fields;
+  const pf = rawFields && typeof rawFields === 'object' && !Array.isArray(rawFields)
+    ? (rawFields as Record<string, unknown>).platform_fields : undefined;
+  const skipTitleCompare = Boolean(pf && typeof pf === 'object' && !Array.isArray(pf)
+    && (pf as Record<string, unknown>).micro_post === true);
+  const coverSpec = platform
+    ? normalizePlatformExpectedCover(platform, expectedCoverSpec(manifest))
+    : expectedCoverSpec(manifest);
   const fields: PublishReadbackFields = {
-    title: compareTitle(manifestString(manifest, 'title'), actual.title),
+    title: skipTitleCompare ? { ok: true, skipped: true } : compareTitle(manifestString(manifest, 'title'), actual.title),
     body: compareBody(manifestString(manifest, 'body_text'), actual.body),
     tags: compareTags(manifestTags(manifest), actual.tags),
-    cover: compareCover(coverRatio > 0, actual.cover.present, coverRatio, actual.cover.ratio),
+    cover: compareCover(coverSpec.present, actual.cover.present, coverSpec.ratio, actual.cover.ratio),
     schedule: compareSchedule(manifestString(manifest, 'schedule_at'), actual.schedule),
   };
   const ok = Object.values(fields).every((field) => field.ok === true);

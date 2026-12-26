@@ -154,8 +154,8 @@ interface Window {
     retryBusinessPage(): Promise<void>;
     openLoginPage(): Promise<void>;
     openSettings(): Promise<void>;
-    takePlatformLoginTarget(): Promise<{ accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' } | null>;
-    onPlatformLoginTarget(listener: (target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' }) => void): () => void;
+    takePlatformLoginTarget(): Promise<{ accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' } | null>;
+    onPlatformLoginTarget(listener: (target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' }) => void): () => void;
     closeLocalWindow(): Promise<void>;
     reportLocalState(state: { dirty: boolean; busy: boolean }): void;
     platformCommand(envelope: { v: number; id: string; cmd: string; payload?: unknown }): Promise<unknown>;

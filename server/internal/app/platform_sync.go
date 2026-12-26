@@ -1420,6 +1420,24 @@ func (s *Server) listAdapterBreakers(ctx context.Context, onlyOpen bool) ([]map[
 // dedupeKey 只依赖"连接 + 失效类型"，不依赖时间：同一次失效期间多次采集失败只发一条；
 // 用户重新扫码后 availability 回到 ready，下次再失效时 key 相同但语义是新的一轮——
 // 因此 key 里带上最后一次成功验证的时刻，保证"每次新失效都能再提醒一次"。
+// platformLabel 返回连接异常通知中展示的平台中文名，未知平台回落为「平台」。
+func platformLabel(platform string) string {
+	switch platform {
+	case "xhs":
+		return "小红书"
+	case "wechat_mp":
+		return "公众号"
+	case "toutiao":
+		return "今日头条"
+	case "bilibili":
+		return "哔哩哔哩"
+	case "wechat_channels":
+		return "微信视频号"
+	default:
+		return "平台"
+	}
+}
+
 func (s *Server) notifyPlatformReauth(ctx context.Context, tx pgx.Tx, connectionID uuid.UUID, availability string) error {
 	var platform, accountName, accountID, holderID string
 	var workspaceID uuid.UUID
@@ -1433,13 +1451,7 @@ func (s *Server) notifyPlatformReauth(ctx context.Context, tx pgx.Tx, connection
 		}
 		return err
 	}
-	platformLabel := "平台"
-	switch platform {
-	case "xhs":
-		platformLabel = "小红书"
-	case "wechat_mp":
-		platformLabel = "公众号"
-	}
+	platformLabel := platformLabel(platform)
 	var title, body string
 	switch availability {
 	case "login_required":

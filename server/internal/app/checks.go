@@ -193,6 +193,42 @@ func (s *Server) buildRuleItems(ctx context.Context, w *Work, htmlChars, htmlByt
 			// toutiao:micro_post → 微头条检查。
 			add(formatItem("title", title > 0, fmt.Sprintf("内部名称 %d 字", title), "仅系统内识别和检索，不会作为微头条发布标题导出", map[string]any{"field": "title"}))
 			add(formatItem("images", true, fmt.Sprintf("配图 %d 张（可选）", len(w.Assets)), "头条图片数量上限待实测（V-025）；无图不阻止创作", map[string]any{"field": "images"}))
+		case "video_channels":
+			// 视频号短视频/正片（TP-Q03 真机验收补齐）：短标题 + 描述 + 成片与双封面规格。
+			add(formatItem("title", title >= 6 && title <= 16, fmt.Sprintf("短标题 %d / 16 字", title), "视频号短标题需为 6–16 字", map[string]any{"field": "title"}))
+			var bodyText strings.Builder
+			for _, sec := range w.Sections {
+				if text := strings.TrimSpace(sec.ContentMD); text != "" {
+					bodyText.WriteString(text)
+					bodyText.WriteString("\n")
+				}
+			}
+			bodyLen := runeLen(strings.TrimSpace(bodyText.String()))
+			add(formatItem("body", bodyLen > 0 && bodyLen <= 1000, fmt.Sprintf("视频描述 %d / 1000 字", bodyLen), "视频描述需非空且不超过 1000 字", map[string]any{"field": "body_text"}))
+			mediaOK := map[string]bool{}
+			rows, qerr := s.db.Query(ctx, `SELECT role FROM work_media_asset
+				WHERE work_id=$1 AND workspace_id=$2
+				  AND role IN ('primary_video', 'cover_portrait', 'cover_landscape')
+				  AND COALESCE((spec_check->>'passed')::boolean, false)`, w.ID, ident(ctx).WorkspaceID)
+			if qerr != nil {
+				return nil, qerr
+			}
+			for rows.Next() {
+				var role string
+				if serr := rows.Scan(&role); serr != nil {
+					rows.Close()
+					return nil, serr
+				}
+				mediaOK[role] = true
+			}
+			if serr := rows.Err(); serr != nil {
+				rows.Close()
+				return nil, serr
+			}
+			rows.Close()
+			add(formatItem("primary_video", mediaOK["primary_video"], "成片视频与规格预检", "需先登记本机成片视频并通过规格预检", map[string]any{"field": "media_assets.primary_video"}))
+			add(formatItem("cover_portrait", mediaOK["cover_portrait"], "3:4 竖版封面", "需登记 3:4 竖版封面并通过规格预检", map[string]any{"field": "media_assets.cover_portrait"}))
+			add(formatItem("cover_landscape", mediaOK["cover_landscape"], "16:9 横版封面", "需登记 16:9 横版封面并通过规格预检", map[string]any{"field": "media_assets.cover_landscape"}))
 		default:
 			return nil, fmt.Errorf("当前作品形态的检查规则尚未实现：%s", key)
 		}

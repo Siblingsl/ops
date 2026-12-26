@@ -39,8 +39,8 @@ func TestW16ACDPlatformRegistryEndpointContract(t *testing.T) {
 		}
 	}
 
-	// planned 占位平台必须保留可见（仅展示、不可建作品）。
-	for _, planned := range []string{"wechat_channels", "bilibili", "youtube"} {
+	// planned 占位平台必须保留可见（仅展示、不可建作品）；D-261 后仅剩 youtube 为 planned。
+	for _, planned := range []string{"youtube"} {
 		p, ok := byKey[planned]
 		if !ok {
 			t.Fatalf("planned 平台 %s 缺失", planned)
@@ -54,6 +54,29 @@ func TestW16ACDPlatformRegistryEndpointContract(t *testing.T) {
 			}
 			if ch.DefaultOn {
 				t.Errorf("planned 平台 %s 通道 %s 不得 DefaultOn=true", planned, ch.Channel)
+			}
+		}
+	}
+
+	// D-261：B站/视频号已开放为 available——桌面与人工通道受支持且默认开启，api 通道仍不可用。
+	for _, key := range []string{"wechat_channels", "bilibili"} {
+		p, ok := byKey[key]
+		if !ok {
+			t.Fatalf("available 平台 %s 缺失", key)
+		}
+		if p.Status != platformfmt.StatusAvailable {
+			t.Errorf("%s status=%s, want available", key, p.Status)
+		}
+		for _, ch := range p.Channels {
+			switch ch.Channel {
+			case "desktop", "manual":
+				if !ch.Supported || !ch.DefaultOn {
+					t.Errorf("available 平台 %s 通道 %s 应 Supported 且 DefaultOn，got %+v", key, ch.Channel, ch)
+				}
+			case "api":
+				if ch.Supported {
+					t.Errorf("available 平台 %s 的 api 通道仍不可用，got %+v", key, ch)
+				}
 			}
 		}
 	}

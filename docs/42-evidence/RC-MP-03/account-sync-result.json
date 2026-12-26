@@ -1,0 +1,256 @@
+{
+    "runs": [
+        {
+            "status": "succeeded",
+            "counters": {
+                "coverage": {
+                    "catalog": {
+                        "range": null,
+                        "state": "not_started",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    },
+                    "content": {
+                        "range": null,
+                        "state": "not_started",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null,
+                        "capability_state": "unknown"
+                    },
+                    "metrics": {
+                        "range": null,
+                        "state": "not_started",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    },
+                    "profile": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    }
+                }
+            },
+            "task_kind": "account_sync",
+            "created_at": "2026-12-26T08:02:03.258566+00:00",
+            "error_code": null,
+            "finished_at": "2026-12-26T08:02:19.855229+00:00",
+            "stop_reason": null,
+            "operation_stage": "profile"
+        },
+        {
+            "status": "succeeded",
+            "counters": {
+                "coverage": {
+                    "catalog": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "partition": "published",
+                        "succeeded": 0,
+                        "consistency": "best_effort",
+                        "total_count": 1
+                    },
+                    "content": {
+                        "range": null,
+                        "state": "unknown",
+                        "failed": 0,
+                        "reason": "content_capability_unverified",
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null,
+                        "capability_state": "unknown"
+                    },
+                    "metrics": {
+                        "range": null,
+                        "state": "not_started",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    },
+                    "profile": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    }
+                }
+            },
+            "task_kind": "account_sync",
+            "created_at": "2026-12-26T08:02:25.696422+00:00",
+            "error_code": null,
+            "finished_at": "2026-12-26T08:02:51.20999+00:00",
+            "stop_reason": null,
+            "operation_stage": "catalog"
+        },
+        {
+            "status": "succeeded",
+            "counters": {
+                "coverage": {
+                    "catalog": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "partition": "published",
+                        "succeeded": 0,
+                        "consistency": "best_effort",
+                        "total_count": 1
+                    },
+                    "content": {
+                        "range": null,
+                        "state": "unknown",
+                        "failed": 0,
+                        "reason": "content_capability_unverified",
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null,
+                        "capability_state": "unknown"
+                    },
+                    "metrics": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    },
+                    "profile": {
+                        "range": null,
+                        "state": "complete",
+                        "failed": 0,
+                        "reason": null,
+                        "pending": 0,
+                        "succeeded": 0,
+                        "total_count": null
+                    }
+                }
+            },
+            "task_kind": "account_sync",
+            "created_at": "2026-12-26T08:03:03.279854+00:00",
+            "error_code": null,
+            "finished_at": "2026-12-26T08:03:14.850705+00:00",
+            "stop_reason": null,
+            "operation_stage": "metrics"
+        }
+    ],
+    "mirror": [
+        {
+            "id": "85e8aa99-b544-43f1-82e3-d778e5d2eb65",
+            "title": "本来想喂它们，结果被它吓到#海边#海鸥#冬天",
+            "last_seen_at": "2026-12-26T08:02:49.299566+00:00",
+            "canonical_url": null,
+            "content_state": "not_requested",
+            "remote_status": "published",
+            "external_id_suffix": "Fg2oBw",
+            "remote_content_type": "wechat_channels_video",
+            "initial_metrics_state": "complete"
+        }
+    ],
+    "metrics": [
+        {
+            "id": "e318bbbe-36c2-46cf-9623-da13a47aea2e",
+            "scope": "work",
+            "source": "wechat_channels_browser",
+            "values": {
+                "like_count": {
+                    "unit": "count",
+                    "value": 0,
+                    "precision": "exact"
+                },
+                "comment_count": {
+                    "unit": "count",
+                    "value": 0,
+                    "precision": "exact"
+                }
+            },
+            "match_state": "unmatched",
+            "observed_at": "2026-12-26T08:02:43.489+00:00",
+            "quality_state": "needs_confirmation"
+        }
+    ],
+    "operation": {
+        "id": "cca2674c-d4bc-4bd3-b391-e0e03cead320",
+        "kind": "account_sync",
+        "stage": "complete",
+        "status": "partial",
+        "counters": {
+            "failed": 0,
+            "changed": 1,
+            "created": 1,
+            "skipped": 0,
+            "unchanged": 0,
+            "discovered": 1,
+            "metrics_adopted": 0,
+            "content_received": 0,
+            "metrics_observed": 1,
+            "pending_confirmation": 1
+        },
+        "coverage": {
+            "catalog": {
+                "range": null,
+                "state": "complete",
+                "failed": 0,
+                "reason": null,
+                "pending": 0,
+                "partition": "published",
+                "succeeded": 0,
+                "consistency": "best_effort",
+                "total_count": 1
+            },
+            "content": {
+                "range": null,
+                "state": "unknown",
+                "failed": 0,
+                "reason": "content_capability_unverified",
+                "pending": 0,
+                "succeeded": 0,
+                "total_count": null,
+                "capability_state": "unknown"
+            },
+            "metrics": {
+                "range": null,
+                "state": "complete",
+                "failed": 0,
+                "reason": null,
+                "pending": 0,
+                "succeeded": 0,
+                "total_count": null
+            },
+            "profile": {
+                "range": null,
+                "state": "complete",
+                "failed": 0,
+                "reason": null,
+                "pending": 0,
+                "succeeded": 0,
+                "total_count": null
+            }
+        },
+        "started_at": "2026-12-26T08:01:40.81361+00:00",
+        "finished_at": "2026-12-26T08:03:14.850705+00:00",
+        "pause_reason": null,
+        "last_error_code": null
+    }
+}

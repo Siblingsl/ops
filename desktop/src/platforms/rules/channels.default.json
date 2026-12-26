@@ -4,12 +4,12 @@
   "adapter_version": "channels-1",
   "publish_adapter_version": "channels-fill-v1",
   "mapping_version": 1,
-  "updated_at": "2026-12-21T00:00:00+08:00",
+  "updated_at": "2026-12-25T00:00:00+08:00",
   "urls": {
     "creator_origin": "https://channels.weixin.qq.com",
     "main_origin": "https://channels.weixin.qq.com",
     "note_manager": "https://channels.weixin.qq.com/platform",
-    "publish": "https://channels.weixin.qq.com/platform/post/create"
+    "publish": "https://channels.weixin.qq.com/platform/post/list"
   },
   "api_paths": {
     "user_info": "/api/account/info",
@@ -19,21 +19,21 @@
   },
   "share_hosts": ["weixin.qq.com", "mp.weixin.qq.com"],
   "anchors": {
-    "account": ".platform-header, .account-info, [data-account-name]",
-    "title": "input.title-input, textarea.title-input, [data-title-input]",
-    "editor": ".post-editor, .ql-editor, [data-post-editor]",
-    "prefill": ["[data-post-editor]", ".ql-editor", "textarea.post-body"]
+    "account": ".finder-info .finder-nickname, .finder-nickname, .finder-ui-desktop-menu",
+    "title": ".short-title-wrap input, .form .form-item input[placeholder*='标题'], input[placeholder*='标题']",
+    "editor": ".post-desc-box .input-editor, div.input-editor, div.input-editor[contenteditable='true']",
+    "prefill": ["input[type='file']"]
   },
   "selectors": {
     "note_card": ".post-card, .video-card, [data-post-card]",
     "note_card_covers": [".post-card .cover, .video-card .cover, [data-post-cover]"],
-    "title": ["input.title-input", "textarea.title-input", "[data-title-input]"],
-    "editor": [".post-editor", ".ql-editor", "[data-post-editor]"],
+    "title": [".short-title-wrap input", ".form .form-item input[placeholder*='标题']", "input[placeholder*='标题']"],
+    "editor": [".post-desc-box .input-editor", "div.input-editor", "div.input-editor[contenteditable='true']"],
     "tag_input": "input.tag-input, input[placeholder*='话题'], [data-tag-input]",
     "image_tab_container": ".material-tabs, .post-material, [data-material-tabs]",
     "shadow_save_host": "channels.weixin.qq.com",
     "shadow_save_button_class": "save-draft-btn",
-    "draft_save_texts": ["存为草稿", "保存草稿"],
+    "draft_save_texts": ["存为草稿", "保存草稿", "存草稿"],
     "image_tab_texts": ["图片", "视频"],
     "tag_chips": ".tag-chip, .topic-chip, [data-tag-chip]"
   },

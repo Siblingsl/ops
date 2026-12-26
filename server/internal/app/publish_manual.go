@@ -323,6 +323,9 @@ func (s *Server) publishTaskSubmitNow(w http.ResponseWriter, r *http.Request) er
 	if task.Platform == "bilibili" {
 		return apiErr(http.StatusConflict, "direct_submit_not_supported", "B 站不允许由 OPS 直接点击发布；请在 OPS 填入后到 B 站创作中心草稿箱人工发布")
 	}
+	if task.Platform == "toutiao" {
+		return apiErr(http.StatusConflict, "direct_submit_not_supported", "今日头条不允许由 OPS 直接点击发布；请填入自动保存草稿后在头条后台人工发布")
+	}
 	// 示例账号任务不得进入真实提交通道（服务端硬闸门）。
 	if demo, err := s.accountIsDemo(r.Context(), task.AccountID); err != nil {
 		return err

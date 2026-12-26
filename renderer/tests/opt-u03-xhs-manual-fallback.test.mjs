@@ -192,18 +192,20 @@ test('OPT-U03: 数据归一——manifest（payload 嵌套结构）优先，作�
   assert.deepEqual(sections.images, [{ asset_id: 's1', isCover: true }])
 })
 
-test('OPT-U03: 源码守卫——保留 xhs 提交守卫、无小红书直接发布入口、两处挂兜底栏', async () => {
+test('OPT-U03: 源码守卫——保留四平台提交守卫、无小红书直接发布入口、两处挂兜底栏', async () => {
   const board = await readSource('components/publish-task-board.tsx')
-  // D-222：立即提交按钮的 row.platform !== 'xhs' 守卫必须原样保留。
-  assert.ok(board.includes("row.state === 'filled' && row.mode === 'desktop' && row.platform !== 'xhs'"),
-    '立即提交的小红书守卫被改动')
-  // C-10（B 降级）：第二处 row.platform !== 'xhs' 守卫隐藏 xhs 失败/掉线行的重跑重试；立即提交守卫仍是原那一处。
-  assert.equal(count(board, "row.platform !== 'xhs'"), 2)
-  // 兜底栏只挂在小红书失败/掉线行。
+  // D-222 / TP-F04：立即提交按钮的 !directSubmitForbidden(row.platform) 守卫必须保留，
+  // xhs/toutiao/bilibili/wechat_channels 由注册表 direct_submit_policy='forbidden' 统一隐藏。
+  assert.ok(board.includes("row.state === 'filled' && row.mode === 'desktop' && !directSubmitForbidden(row.platform)"),
+    '立即提交的 forbidden 平台守卫被改动')
+  assert.ok(board.includes("platformDescriptor(platform)?.direct_submit_policy === 'forbidden'"),
+    '提交守卫必须来自注册表 direct_submit_policy')
+  // C-10（B 降级）+ TP-F04：forbidden 平台失败/掉线行不提供重跑重试；重试守卫与立即提交守卫各一处。
+  assert.equal(count(board, '!directSubmitForbidden(row.platform)'), 2)
   assert.ok(board.includes("row.platform === 'xhs' && (row.state === 'failed' || row.state === 'not_logged_in')"))
   assert.match(board, /<XhsManualFallbackBar workId=\{row\.work_id\}/)
   assert.ok(board.includes('last_error_message?: string'))
-  // 没有任何小红书直接发布 / 批量入口（既有「立即提交」只有受 row.platform !== 'xhs' 保护的那一个）。
+  // 没有任何直接发布 / 批量入口（既有「立即提交」只有受 !directSubmitForbidden 保护的那一个）。
   assert.equal(count(board, 'publish-task-submit-now'), 1, '只允许既有的一个立即提交入口')
   assert.doesNotMatch(board, /<Button[^>]*>\s*(批量发布|全部执行|全部确认|一键发布|批量执行|全部入库)/m)
 

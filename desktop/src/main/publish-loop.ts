@@ -101,8 +101,11 @@ export function startPlatformPublishLoop(): void {
         manifestRevision: claimed.manifestRevision
       }));
 
+      const probeRegistry = createDefaultDesktopPublishAdapterRegistry(
+        { hasAnchor: async () => false } as unknown as Parameters<typeof createDefaultDesktopPublishAdapterRegistry>[0]
+      );
       let registry: DesktopPublishAdapterRegistry;
-      if (claimed.platform === 'xhs' || claimed.platform === 'toutiao') {
+      if (probeRegistry.get(claimed.platform)) {
         const auth = await desktopClient.getAuthContext();
         if (!publishLock.owns(token)) return;
         pageSession = await openDesktopPublishPage({
@@ -134,10 +137,7 @@ export function startPlatformPublishLoop(): void {
         registry = createDefaultDesktopPublishAdapterRegistry(pageSession.port, policy);
       } else {
         // 没有页面适配器的平台也要如实回执 executor_not_registered，不能把任务卡在 filling。
-        registry = createDefaultDesktopPublishAdapterRegistry({
-          currentAccountName: async () => claimed.accountName ?? '',
-          hasAnchor: async () => false
-        });
+        registry = probeRegistry;
       }
 
       const result = await runDesktopPublishTask({

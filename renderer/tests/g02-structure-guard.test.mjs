@@ -32,10 +32,11 @@ test('G-02：基线 manifest 可由基线 commit 复算，最终工作树全部�
   // D-250（UINT-W17 / B-11）：新增迁移 00158（批量授权台账 + 逐项审计）与 flag agent_batch_grant，157 -> 158、88 -> 90（路由 140 不变；授权路由登记在 agent_grants.go，与 B-10 同构）。
   // D-254（W21 / E-17）：新增迁移 00159（workspace_invite.role CHECK 收紧为 editor/viewer，NOT VALID），158 -> 159、90 -> 91（路由 140 不变）。
   // D-255（W22 / B-11）：新增迁移 00160（agent_batch_grant.action_type CHECK 扩展为 readonly/summary），159 -> 160、91 -> 92（路由 140 不变；D-255 占位待 docs/90 回写）。
+  // D-261（W-TP 三平台打通）：新增迁移 00161（放开视频号/B站平台与形态），160 -> 161、92 -> 93（路由 140 不变；flag 不变）。
   assert.equal(result.checkpointRoutes, 140)
   assert.equal(result.baselineMigrations, 111)
-  assert.equal(result.checkpointMigrations, 160)
-  assert.equal(result.deltas, 92)
+  assert.equal(result.checkpointMigrations, 161)
+  assert.equal(result.deltas, 93)
   assert.equal(result.exceptions, 2)
 
   const computed = collectDeltas(BASE, CURRENT)

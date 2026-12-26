@@ -17,7 +17,7 @@ export const PLATFORM_PROFILE_DIR = 'profile';
 export const PLATFORM_PROFILE_USER_QUOTA_BYTES = 2 * 1024 * 1024 * 1024;
 export const PLATFORM_PROFILE_TOTAL_QUOTA_BYTES = 10 * 1024 * 1024 * 1024;
 
-export type PlatformId = 'wechat_mp' | 'xhs' | 'toutiao';
+export type PlatformId = 'wechat_mp' | 'xhs' | 'toutiao' | 'bilibili' | 'wechat_channels';
 
 // meta.json：启动时逐项校验，任何一项不符都不能复用该目录。
 export interface PlatformProfileMeta {
@@ -42,9 +42,9 @@ export class PlatformProfileError extends Error {
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const PLATFORMS: ReadonlyArray<string> = ['wechat_mp', 'xhs', 'toutiao'];
+const PLATFORMS: ReadonlyArray<string> = ['wechat_mp', 'xhs', 'toutiao', 'bilibili', 'wechat_channels'];
 
-// validatePlatformId 只接受首版支持的两个平台；头条等一律拒绝，不静默降级。
+// 支持的平台白名单，拒绝未接入平台不静默降级。
 export function validatePlatformId(value: string): PlatformId {
   if (!PLATFORMS.includes(value)) {
     throw new PlatformProfileError('platform_not_supported', '该平台暂不支持本机登录采集');

@@ -32,14 +32,15 @@ test('shared/platform-registry.ts 与黄金 JSON 逐字段一致', () => {
 
 test('平台与形态数量、状态分布符合规格', () => {
   const available = availablePlatforms()
-  assert.equal(available.length, 3)
+  // D-261：B站/视频号开放后 available 平台 3 -> 5，可用形态 13 -> 17。
+  assert.equal(available.length, 5)
   const availableFormatCounts = Object.fromEntries(available.map((p) => [p.key, platformFormats(p.key).length]))
-  assert.deepEqual(availableFormatCounts, { wechat_mp: 6, xhs: 5, toutiao: 2 })
-  assert.equal(available.reduce((sum, p) => sum + p.formats.length, 0), 13)
+  assert.deepEqual(availableFormatCounts, { wechat_mp: 6, xhs: 5, toutiao: 2, wechat_channels: 2, bilibili: 2 })
+  assert.equal(available.reduce((sum, p) => sum + platformFormats(p.key).length, 0), 17)
   const planned = PLATFORM_REGISTRY.filter((p) => p.status === 'planned')
-  assert.equal(planned.length, 3)
-  assert.equal(planned.reduce((sum, p) => sum + p.formats.length, 0), 10)
-  assert.equal(platformFormats('wechat_channels').length, 0)
+  assert.equal(planned.length, 1)
+  assert.equal(planned.reduce((sum, p) => sum + p.formats.length, 0), 3)
+  assert.equal(platformFormats('wechat_channels').length, 2)
   assert.equal(platformFormats('wechat_channels', true).length, 3)
 })
 
@@ -63,5 +64,8 @@ test('注册表查询函数行为符合共享层契约', () => {
   }
   assert.deepEqual(deriveTargets('wechat_mp', 'qa_article'), [])
   assert.equal(defaultFormat('xhs'), 'image_note')
-  assert.equal(defaultFormat('bilibili'), '')
+  // D-261：B站 available 后有默认形态 long_video；仍为 planned 的 youtube 无默认形态。
+  assert.equal(defaultFormat('bilibili'), 'long_video')
+  assert.equal(defaultFormat('wechat_channels'), 'short_video')
+  assert.equal(defaultFormat('youtube'), '')
 })

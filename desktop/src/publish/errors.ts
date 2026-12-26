@@ -1,4 +1,6 @@
 // 稳定错误码与单次动作超时。超时一律映射 executor_timeout，不伪装成功。
+export const DRAFT_MANUAL_HANDOFF_CODE = 'draft_manual_handoff_required';
+
 export class PublishExecutorError extends Error {
   readonly code: string;
 

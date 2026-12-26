@@ -166,7 +166,9 @@ export type DesktopXhsManualImageExportResult =
 
 // OPT-U04（docs/43 §4）：桌面平台登录与本机设置面板的固定意图。
 // 输入只含账号与平台 / 面板动作；返回值只允许 { ok: true } 或 { ok: false, code, message }。
-export type DesktopUiPlatform = 'wechat_mp' | 'xhs' | 'toutiao'
+// TP-F02：桌面登录平台放开到 5 平台（公众号/小红书/头条/视频号/B站）。
+export type DesktopLoginPlatform = 'wechat_mp' | 'xhs' | 'toutiao' | 'bilibili' | 'wechat_channels'
+export type DesktopUiPlatform = DesktopLoginPlatform
 
 export type DesktopPlatformLoginInput = {
   accountId: string

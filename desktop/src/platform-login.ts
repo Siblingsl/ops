@@ -16,14 +16,16 @@ import { isAllowedPlatformUrl, PlatformBrowserError } from './platform-worker';
 import { CHALLENGE_PROBE_SCRIPT, buildChallengeProbe, classifyChallenge, type ChallengeOutcome } from './platforms/challenge-detect';
 import { getXhsRulePack } from './platforms/rules/loader';
 
-export type PlatformLoginPlatform = 'xhs' | 'wechat_mp' | 'toutiao';
+export type PlatformLoginPlatform = 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels';
 
-// 每个平台的官方后台入口。路径取自 §17.1.1 的实测落点，不接受服务端下发。
+// 每个平台的官方后台入口。路径取自 §17.1.1 的实测落点与 docs/48 §7.4，不接受服务端下发。
 // OPT-E01：小红书入口由 RulePack 的 urls.note_manager 提供，默认值与实测落点一致。
 export const PLATFORM_LOGIN_URLS: Readonly<Record<PlatformLoginPlatform, string>> = Object.freeze({
   xhs: getXhsRulePack().urls.note_manager,
   wechat_mp: 'https://mp.weixin.qq.com/',
-  toutiao: 'https://mp.toutiao.com/'
+  toutiao: 'https://mp.toutiao.com/profile_v4/index',
+  bilibili: 'https://member.bilibili.com/platform/home',
+  wechat_channels: 'https://channels.weixin.qq.com/platform'
 });
 
 // 轮询参数：3 分钟内每 3 秒探测一次（用户确认的取值）。
@@ -66,9 +68,74 @@ export const WECHAT_IDENTITY_SCRIPT = `(async () => {
   }
 })()`;
 
+// B站：在创作中心页面只读 GET 官方 nav 接口（credentials 携带会话，身份由本机解析校验 code=0 与 isLogin）。
+export const BILIBILI_IDENTITY_SCRIPT = `(async () => {
+  try {
+    const response = await fetch('https://api.bilibili.com/x/web-interface/nav', {
+      method: 'GET',
+      credentials: 'include',
+      headers: { 'Accept': 'application/json' }
+    });
+    const text = await response.text();
+    return JSON.stringify({ ok: response.ok, status: response.status, body: text.slice(0, 65536) });
+  } catch (error) {
+    return JSON.stringify({ ok: false, status: 0, body: '' });
+  }
+})()`;
+
+// 视频号：纯 DOM 只读探测，不发起写请求、不读取凭据。
+// 已登录特征：URL 不含 login.html 且页面存在 .finder-nickname / .finder-uniq-id（Easel 2026-08 真机校准）。
+// body 内返回 { finderId, nickName, href } 的 JSON 字符串；finderId 为空则 ok=false 继续轮询。
+export const WECHAT_CHANNELS_IDENTITY_SCRIPT = `(() => {
+  try {
+    const href = String(location.href || '');
+    if (/login\\.html/i.test(href) || href.includes('/login')) {
+      return JSON.stringify({ ok: false, status: 401, body: '' });
+    }
+    const textOf = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? String(el.textContent || '').replace(/\\s+/g, ' ').trim() : '';
+    };
+    const nickName = textOf('.finder-info .finder-nickname') || textOf('.finder-nickname');
+    const uniqText = textOf('.finder-uniq-id');
+    let finderId = uniqText.replace(/^.*[:：]\\s*/, '').trim();
+    if (!finderId) {
+      const root = document.querySelector('[data-finder-id], [data-finder-username]');
+      if (root) finderId = String(root.getAttribute('data-finder-id') || root.getAttribute('data-finder-username') || '').trim();
+    }
+    if (!nickName || !finderId) return JSON.stringify({ ok: false, status: 202, body: '' });
+    return JSON.stringify({ ok: true, status: 200, body: JSON.stringify({ finderId, nickName, href }) });
+  } catch (error) {
+    return JSON.stringify({ ok: false, status: 0, body: '' });
+  }
+})()`;
+
+// 任务卡 20.21 步骤 3 使用的别名，指向同一段只读常量。
+export const CHANNELS_IDENTITY_SCRIPT = WECHAT_CHANNELS_IDENTITY_SCRIPT;
+
+// 头条：只读 GET 读取创作中心用户信息，返回原文 JSON 字符串交给 parseToutiaoIdentity 解析。
+// 2026-12-25 真机校准：登录态下 `/passport/user/info/` 固定回 200 + error_code=16「该应用无权限」，
+// 改用后台首页自身请求的 `/mp/agw/creator_center/user_info?app_id=1231`（顶层 user_id / user_id_str / name）。
+export const TOUTIAO_IDENTITY_SCRIPT = `(async () => {
+  try {
+    const response = await fetch('/mp/agw/creator_center/user_info?app_id=1231', {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json' }
+    });
+    const text = await response.text();
+    return JSON.stringify({ ok: response.ok, status: response.status, body: text.slice(0, 65536) });
+  } catch (error) {
+    return JSON.stringify({ ok: false, status: 0, body: '' });
+  }
+})()`;
+
 export const PLATFORM_IDENTITY_SCRIPTS: Readonly<Partial<Record<PlatformLoginPlatform, string>>> = Object.freeze({
   xhs: XHS_IDENTITY_SCRIPT,
-  wechat_mp: WECHAT_IDENTITY_SCRIPT
+  wechat_mp: WECHAT_IDENTITY_SCRIPT,
+  toutiao: TOUTIAO_IDENTITY_SCRIPT,
+  bilibili: BILIBILI_IDENTITY_SCRIPT,
+  wechat_channels: WECHAT_CHANNELS_IDENTITY_SCRIPT
 });
 
 // assertReadOnlyScript 在发送前复查脚本内容：只允许固定常量里的那一段。

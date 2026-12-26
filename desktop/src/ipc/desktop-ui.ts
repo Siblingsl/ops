@@ -14,7 +14,7 @@ export type DesktopUiIpcSuccess = { ok: true };
 export type DesktopUiIpcFailure = { ok: false; code: string; message: string };
 export type DesktopUiIpcResult = DesktopUiIpcSuccess | DesktopUiIpcFailure;
 
-export type DesktopUiPlatform = 'wechat_mp' | 'xhs' | 'toutiao';
+export type DesktopUiPlatform = 'wechat_mp' | 'xhs' | 'toutiao' | 'bilibili' | 'wechat_channels';
 export type DesktopUiSettingsAction = LocalSettingsPanel | 'detach' | 'close';
 
 export type DesktopUiIpcDeps = {
@@ -27,7 +27,7 @@ export type DesktopUiIpcDeps = {
 const UUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 const PLATFORM_LOGIN_KEYS = 'accountId,platform';
 const SETTINGS_PANEL_KEYS = 'action';
-const PLATFORMS = new Set<DesktopUiPlatform>(['wechat_mp', 'xhs', 'toutiao']);
+const PLATFORMS = new Set<DesktopUiPlatform>(['wechat_mp', 'xhs', 'toutiao', 'bilibili', 'wechat_channels']);
 const SETTINGS_ACTIONS = new Set<DesktopUiSettingsAction>([
   'connection', 'ai', 'account-device', 'diagnostics', 'detach', 'close',
 ]);
@@ -49,7 +49,7 @@ function isTrustedBusinessSender(event: IpcMainInvokeEvent, host: BrowserWindow 
     && isBusinessUrl(event.sender.getURL()));
 }
 
-/** 严格入参校验：只接受 { accountId: UUID, platform: 'wechat_mp'|'xhs'|'toutiao' }，多余键整份拒绝。 */
+/** 严格入参校验：只接受 { accountId: UUID, platform: 'wechat_mp'|'xhs'|'toutiao'|'bilibili'|'wechat_channels' }，多余键整份拒绝。 */
 function parsePlatformLoginInput(raw: unknown): { accountId: string; platform: DesktopUiPlatform } | null {
   const value = asRecord(raw);
   if (!value || Object.keys(value).sort().join(',') !== PLATFORM_LOGIN_KEYS) return null;

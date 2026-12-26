@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -215,8 +216,10 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 	if platform == "toutiao" {
 		tags = append([]string{}, w.Topics...)
 	}
+	manifestTags := publishCleanTags(tags)
 	platformFields := map[string]any{"content_format": w.ContentFormat}
-	if platform == "wechat_mp" {
+	switch platform {
+	case "wechat_mp":
 		author := strings.TrimSpace(w.WechatFields.Author)
 		if author == "" {
 			author = strings.TrimSpace(profile.WechatDefaults.Author)
@@ -226,6 +229,24 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 		platformFields["open_comment"] = w.WechatFields.OpenComment
 		platformFields["fans_only_comment"] = w.WechatFields.FansOnlyComment
 		platformFields["source_url"] = w.WechatFields.SourceURL
+	case "toutiao":
+		platformFields["topics_to_add"] = append([]string{}, w.Topics...)
+		if w.ContentFormat == "micro_post" {
+			platformFields["micro_post"] = true
+		}
+		manifestTags = []string{}
+	case "bilibili":
+		// tid 初始留空，由发布面板选择真实分区后 PATCH platform_fields.tid。
+		platformFields["tid"] = ""
+		platformFields["tid_label"] = ""
+		platformFields["copyright"] = "1"
+		platformFields["source"] = ""
+		platformFields["cover_ratio_label"] = ""
+		manifestTags = publishCleanTags(w.Tags)
+	case "wechat_channels":
+		platformFields["short_title"] = w.Title
+		platformFields["extension_link"] = ""
+		manifestTags = []string{}
 	}
 
 	var body strings.Builder
@@ -240,6 +261,11 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 	}
 	bodyMD := strings.TrimSpace(body.String())
 	bodyText := toutiaoMarkdownPlain(bodyMD)
+	if platform == "wechat_channels" {
+		if cleaned := publishCleanTags(w.Tags); len(cleaned) > 0 && bodyText != "" {
+			bodyText = bodyText + "\n\n#" + strings.Join(cleaned, " #")
+		}
+	}
 	// 公众号保留 Markdown 快照；实际 HTML 仍由现有前端渲染链在推送时生成。
 	if platform != "wechat_mp" {
 		bodyMD = bodyText
@@ -249,6 +275,31 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 	if err != nil {
 		return PublishManifestPayload{}, err
 	}
+	if platform == "wechat_channels" {
+		covers, err := s.attachChannelsCovers(ctx, w, &assets)
+		if err != nil {
+			return PublishManifestPayload{}, err
+		}
+		if len(covers) > 0 {
+			platformFields["covers"] = covers
+		}
+	}
+	if platform == "bilibili" || platform == "wechat_channels" {
+		var primaryMediaID uuid.UUID
+		var primarySHA, primaryFile string
+		err := s.db.QueryRow(ctx, `SELECT id, COALESCE(sha256,''), file_name
+			FROM work_media_asset
+			WHERE work_id=$1 AND workspace_id=$2 AND role='primary_video'
+			ORDER BY created_at DESC LIMIT 1`, w.ID, ident(ctx).WorkspaceID).
+			Scan(&primaryMediaID, &primarySHA, &primaryFile)
+		if err == nil {
+			platformFields["primary_video_media_asset_id"] = primaryMediaID.String()
+			platformFields["primary_video_sha256"] = primarySHA
+			platformFields["primary_video_file_name"] = primaryFile
+		} else if !errors.Is(err, pgx.ErrNoRows) {
+			return PublishManifestPayload{}, err
+		}
+	}
 	return PublishManifestPayload{
 		SchemaVersion: 1,
 		Platform:      platform,
@@ -256,7 +307,7 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 			Title:          w.Title,
 			BodyMD:         bodyMD,
 			BodyText:       bodyText,
-			Tags:           publishCleanTags(tags),
+			Tags:           manifestTags,
 			CoverAssetID:   w.CoverAssetID,
 			PlatformFields: platformFields,
 			ScheduleAt:     nil,
@@ -270,6 +321,77 @@ func (s *Server) buildPublishPayload(ctx context.Context, w *Work, platform stri
 			AccountProfileRevision: 0,
 		},
 	}, nil
+}
+
+// attachChannelsCovers maps wechat_channels dual-cover rows to real asset.id entries.
+func (s *Server) attachChannelsCovers(ctx context.Context, w *Work, assets *[]PublishManifestAsset) ([]any, error) {
+	rows, err := s.db.Query(ctx, `SELECT role, cloud_asset_id FROM work_media_asset
+		WHERE work_id=$1 AND workspace_id=$2 AND role IN ('cover_portrait','cover_landscape')
+		  AND cloud_asset_id IS NOT NULL
+		ORDER BY created_at`, w.ID, ident(ctx).WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	type coverRef struct {
+		role string
+		id   uuid.UUID
+	}
+	refs := []coverRef{}
+	for rows.Next() {
+		var ref coverRef
+		if err := rows.Scan(&ref.role, &ref.id); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		refs = append(refs, ref)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return nil, err
+	}
+	rows.Close()
+	seen := map[uuid.UUID]bool{}
+	meta := make([]any, 0, len(refs))
+	for _, ref := range refs {
+		if seen[ref.id] {
+			continue
+		}
+		seen[ref.id] = true
+		idx := -1
+		for i := range *assets {
+			if (*assets)[i].AssetID == ref.id {
+				idx = i
+				break
+			}
+		}
+		if idx >= 0 {
+			(*assets)[idx].Role = ref.role
+			meta = append(meta, map[string]any{
+				"role": ref.role, "width": (*assets)[idx].Width, "height": (*assets)[idx].Height,
+				"asset_id": ref.id.String(),
+			})
+			continue
+		}
+		var sha string
+		var width, height int
+		err := s.db.QueryRow(ctx, `SELECT sha256, width, height FROM asset
+			WHERE id=$1 AND work_id=$2 AND workspace_id=$3 AND mime LIKE 'image/%'`,
+			ref.id, w.ID, ident(ctx).WorkspaceID).Scan(&sha, &width, &height)
+		if errors.Is(err, pgx.ErrNoRows) {
+			// 缺少真实图片资产时不伪造宽高，让平台校验如实报缺封面。
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		*assets = append(*assets, PublishManifestAsset{
+			AssetID: ref.id, Role: ref.role, SHA256: sha, Width: width, Height: height,
+		})
+		meta = append(meta, map[string]any{
+			"role": ref.role, "width": width, "height": height, "asset_id": ref.id.String(),
+		})
+	}
+	return meta, nil
 }
 
 func (s *Server) publishManifestAssets(ctx context.Context, w *Work, platform string) ([]PublishManifestAsset, error) {
@@ -304,7 +426,89 @@ func (s *Server) publishManifestValidation(ctx context.Context, accountID uuid.U
 	for _, word := range words {
 		banned = append(banned, word.w)
 	}
-	return validatePublishManifest(platform, payload, publishValidationContext{BannedWords: banned, Options: opts}), nil
+	v := validatePublishManifest(platform, payload, publishValidationContext{BannedWords: banned, Options: opts})
+	now := v.CheckedAt
+	pf := payload.Fields.PlatformFields
+	if pf == nil {
+		pf = map[string]any{}
+	}
+	format := publishPlatformString(pf, "content_format")
+
+	switch platform {
+	case "bilibili":
+		copyright := strings.TrimSpace(publishPlatformString(pf, "copyright"))
+		if copyright == "" {
+			copyright = "1"
+		}
+		tid := strings.TrimSpace(publishPlatformString(pf, "tid"))
+		if tid == "" {
+			if n, ok := pf["tid"].(float64); ok {
+				tid = strconv.Itoa(int(n))
+			}
+		}
+		res := ValidateBilibiliManifest(format, BilibiliManifestInput{
+			Title:             payload.Fields.Title,
+			Description:       payload.Fields.BodyText,
+			Tags:              payload.Fields.Tags,
+			TID:               tid,
+			Copyright:         copyright,
+			SourceURL:         publishPlatformString(pf, "source"),
+			CoverRatio:        publishPlatformString(pf, "cover_ratio_label"),
+			LongDescPartition: func() bool { b, _ := pf["long_desc_partition"].(bool); return b }(),
+		})
+		for _, issue := range res.Issues {
+			v.Checks = append(v.Checks, PublishCheck{
+				Code: "bilibili_" + issue.Field, OK: false, Severity: "block",
+				Field: "platform_fields." + issue.Field, Message: issue.Message,
+			})
+		}
+		if format == "long_video" || format == "short_video" {
+			hasVideo := strings.TrimSpace(publishPlatformString(pf, "primary_video_media_asset_id")) != ""
+			msg := "请先在本机导入成片视频再生成发布清单"
+			if hasVideo {
+				msg = "成片视频已关联"
+			}
+			v.Checks = append(v.Checks, PublishCheck{
+				Code: "primary_video_missing", OK: hasVideo, Severity: "block",
+				Field: "platform_fields.primary_video_media_asset_id", Message: msg,
+			})
+		}
+	case "wechat_channels":
+		m := map[string]any{}
+		if raw, err := json.Marshal(payload); err == nil {
+			_ = json.Unmarshal(raw, &m)
+		}
+		if covers, ok := pf["covers"].([]any); ok && len(covers) > 0 {
+			if existing, ok := m["assets"].([]any); !ok || len(existing) == 0 {
+				m["covers"] = covers
+			}
+		}
+		for _, ce := range ValidateChannelsManifest(m) {
+			code := ce.Code
+			if code == "" {
+				code = "invalid"
+			}
+			v.Checks = append(v.Checks, PublishCheck{
+				Code: "channels_" + code, OK: false, Severity: "block", Field: ce.Field, Message: ce.Message,
+			})
+		}
+		if format == "short_video" || format == "long_video" {
+			hasVideo := strings.TrimSpace(publishPlatformString(pf, "primary_video_media_asset_id")) != ""
+			msg := "请先在本机导入成片视频再生成发布清单"
+			if hasVideo {
+				msg = "成片视频已关联"
+			}
+			v.Checks = append(v.Checks, PublishCheck{
+				Code: "primary_video_missing", OK: hasVideo, Severity: "block",
+				Field: "platform_fields.primary_video_media_asset_id", Message: msg,
+			})
+		}
+	}
+	v.ValidatorVersion = publishValidatorVersion
+	if v.CheckedAt.IsZero() {
+		v.CheckedAt = now
+	}
+	return v, nil
 }
 
 func (s *Server) createOrRebuildPublishManifest(w http.ResponseWriter, r *http.Request) error {

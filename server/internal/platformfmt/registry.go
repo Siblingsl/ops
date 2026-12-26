@@ -87,26 +87,26 @@ type MetricFieldDef struct {
 }
 
 type PlatformDescriptor struct {
-	Key           string          `json:"key"`
-	Label         string          `json:"label"`
-	ShortLabel    string          `json:"short_label"` // PlatformMark 单字
-	Tone          string          `json:"tone"`        // success | danger | ink | accent | confirm（映射现有语义 Token）
-	Status        Status          `json:"status"`
-	Order         int             `json:"order"`
-	DefaultFormat string          `json:"default_format"`
-	Primary       bool            `json:"primary"`      // 新建账号默认露出
-	Experimental  bool            `json:"experimental"` // 收进「更多实验平台」
-	LoginMode     string          `json:"login_mode"`   // oauth_wechat | browser_session | pack_only | oauth_video
-	Capabilities  PlatformCaps    `json:"capabilities"`
-	Formats       []FormatDef     `json:"formats"`
-	RulePackKey   string          `json:"rule_pack_key"`   // 桌面 RulePack 引用键（rules/<key>.json）
-	DirectSubmitPolicy string      `json:"direct_submit_policy"` // forbidden | private_draft_only | explicit_once
-	ExternalKeyPrefix  string      `json:"external_key_prefix"`  // 外部账号标识前缀
-	SupportsBenchmark  bool        `json:"supports_benchmark"`
-	SupportsCommentInbox bool      `json:"supports_comment_inbox"`
-	Channels       []ChannelSpec   `json:"channels"`
-	MetricsSchema  []MetricFieldDef `json:"metrics_schema"`
-	Version        string          `json:"version"`
+	Key                  string           `json:"key"`
+	Label                string           `json:"label"`
+	ShortLabel           string           `json:"short_label"` // PlatformMark 单字
+	Tone                 string           `json:"tone"`        // success | danger | ink | accent | confirm（映射现有语义 Token）
+	Status               Status           `json:"status"`
+	Order                int              `json:"order"`
+	DefaultFormat        string           `json:"default_format"`
+	Primary              bool             `json:"primary"`      // 新建账号默认露出
+	Experimental         bool             `json:"experimental"` // 收进「更多实验平台」
+	LoginMode            string           `json:"login_mode"`   // oauth_wechat | browser_session | pack_only | oauth_video
+	Capabilities         PlatformCaps     `json:"capabilities"`
+	Formats              []FormatDef      `json:"formats"`
+	RulePackKey          string           `json:"rule_pack_key"`        // 桌面 RulePack 引用键（rules/<key>.json）
+	DirectSubmitPolicy   string           `json:"direct_submit_policy"` // forbidden | private_draft_only | explicit_once
+	ExternalKeyPrefix    string           `json:"external_key_prefix"`  // 外部账号标识前缀
+	SupportsBenchmark    bool             `json:"supports_benchmark"`
+	SupportsCommentInbox bool             `json:"supports_comment_inbox"`
+	Channels             []ChannelSpec    `json:"channels"`
+	MetricsSchema        []MetricFieldDef `json:"metrics_schema"`
+	Version              string           `json:"version"`
 }
 
 type MediaDef struct {
@@ -119,7 +119,7 @@ type MediaDef struct {
 	ImageMax          int      `json:"image_max"` // 0 = 不限
 	ShortTitleMin     int      `json:"short_title_min"`
 	ShortTitleMax     int      `json:"short_title_max"`
-	MediaMode         string   `json:"media_mode"`          // text_image | video_required | hybrid
+	MediaMode         string   `json:"media_mode"` // text_image | video_required | hybrid
 	SubtitleSupported bool     `json:"subtitle_supported"`
 	ChaptersRequired  bool     `json:"chapters_required"`
 	DualCoverRequired bool     `json:"dual_cover_required"`
@@ -487,10 +487,10 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: true, Video: false,
 			},
-			RulePackKey:         "wechat_mp",
-			DirectSubmitPolicy:  "explicit_once",
-			ExternalKeyPrefix:   "wechat_biz:",
-			SupportsBenchmark:   true,
+			RulePackKey:          "wechat_mp",
+			DirectSubmitPolicy:   "explicit_once",
+			ExternalKeyPrefix:    "wechat_biz:",
+			SupportsBenchmark:    true,
 			SupportsCommentInbox: true,
 			Channels: []ChannelSpec{
 				{Channel: "api", Supported: true, Requires: []string{"app_id_secret"}, Why: "仅加草稿，不群发", DefaultOn: true, AdapterVersion: "wechat-mp-api-v1"},
@@ -566,10 +566,10 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: true, Video: false,
 			},
-			RulePackKey:         "xhs",
-			DirectSubmitPolicy:  "forbidden",
-			ExternalKeyPrefix:   "xhs_user_id:",
-			SupportsBenchmark:   true,
+			RulePackKey:          "xhs",
+			DirectSubmitPolicy:   "forbidden",
+			ExternalKeyPrefix:    "xhs_user_id:",
+			SupportsBenchmark:    true,
 			SupportsCommentInbox: true,
 			Channels: []ChannelSpec{
 				{Channel: "api", Supported: false, Requires: []string{}, Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, AdapterVersion: ""},
@@ -633,18 +633,18 @@ func platformDescriptors() []PlatformDescriptor {
 			DefaultFormat: "long_article",
 			Primary:       false,
 			Experimental:  true,
-			LoginMode:     "pack_only",
+			LoginMode:     "browser_session",
 			Capabilities: PlatformCaps{
-				Publish: true,
+				Publish: true, DraftWrite: true,
 			},
-			RulePackKey:         "toutiao",
-			DirectSubmitPolicy:  "forbidden",
-			ExternalKeyPrefix:   "toutiao_user_id:",
-			SupportsBenchmark:   false,
+			RulePackKey:          "toutiao",
+			DirectSubmitPolicy:   "forbidden",
+			ExternalKeyPrefix:    "toutiao_user_id:",
+			SupportsBenchmark:    false,
 			SupportsCommentInbox: false,
 			Channels: []ChannelSpec{
 				{Channel: "api", Supported: false, Requires: []string{}, Why: "网页无官方发布接口，仅桌面填写", DefaultOn: false, AdapterVersion: ""},
-				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login", "adapter_calibrated"}, Why: "网页无官方发布接口，只填不点", DefaultOn: true, AdapterVersion: "toutiao-fill-v1"},
+				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login"}, Why: "网页无官方发布接口，只填不点", DefaultOn: true, AdapterVersion: "toutiao-fill-v1"},
 				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
 			},
 			MetricsSchema: standardMetricsSchema(),
@@ -674,23 +674,27 @@ func platformDescriptors() []PlatformDescriptor {
 			Label:         "微信视频号",
 			ShortLabel:    "视",
 			Tone:          "accent",
-			Status:        StatusPlanned,
+			Status:        StatusAvailable,
 			Order:         40,
 			DefaultFormat: "short_video",
 			Primary:       false,
 			Experimental:  false,
-			LoginMode:     "oauth_video",
+			LoginMode:     "browser_session",
 			Capabilities: PlatformCaps{
-				Video: true,
+				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: false, Video: true,
 			},
-			RulePackKey:         "wechat_channels",
-			DirectSubmitPolicy:  "forbidden",
-			ExternalKeyPrefix:   "wechat_channels_finder:",
-			SupportsBenchmark:   false,
+			RulePackKey:          "wechat_channels",
+			DirectSubmitPolicy:   "forbidden",
+			ExternalKeyPrefix:    "wechat_channels_finder:",
+			SupportsBenchmark:    false,
 			SupportsCommentInbox: false,
-			Channels:            plannedChannels(),
-			MetricsSchema:       standardMetricsSchema(),
-			Version:             "0",
+			Channels: []ChannelSpec{
+				{Channel: "api", Supported: false, Requires: []string{}, Why: "视频号无个人通用官方发布 OpenAPI，仅桌面填表存草稿", DefaultOn: false, AdapterVersion: ""},
+				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login"}, Why: "桌面浏览器会话填写并优先存草稿，人工点发表", DefaultOn: true, AdapterVersion: "channels-fill-v1"},
+				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
+			},
+			MetricsSchema: standardMetricsSchema(),
+			Version:       "1",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "视频（正片）", Family: FamilyVideo,
@@ -698,7 +702,7 @@ func platformDescriptors() []PlatformDescriptor {
 					Checks: []string{"video_channels"}, Templates: false, Import: false,
 					Media:   videoMedia(0, []string{"9:16", "16:9"}, []string{"3:4", "16:9"}, 6, 16),
 					AIBrief: "视频号正片：竖屏或横屏视频脚本，前 3 秒给钩子，正文按「开场—展开—收束」组织；短标题 6–16 字，封面按 3:4 或 16:9 单独准备。",
-					Status:  StatusPlanned, Version: "0",
+					Status:  StatusAvailable, Version: "1",
 				}),
 				mkFormat(FormatDef{
 					Key: "short_video", Label: "短视频", Family: FamilyVideo,
@@ -707,7 +711,7 @@ func platformDescriptors() []PlatformDescriptor {
 					Media:         videoMedia(0, []string{"9:16"}, []string{"3:4", "16:9"}, 6, 16),
 					DeriveTargets: []string{"bilibili:dynamic_post", "youtube:community_post", "toutiao:micro_post", "xhs:image_note"},
 					AIBrief:       "视频号短视频：单点价值、节奏紧凑，前 2 秒给冲突或结论；短标题 6–16 字，竖屏 9:16。",
-					Status:        StatusPlanned, Version: "0",
+					Status:        StatusAvailable, Version: "1",
 				}),
 				mkFormat(FormatDef{
 					Key: "image_note", Label: "图文", Family: FamilyNote,
@@ -724,23 +728,27 @@ func platformDescriptors() []PlatformDescriptor {
 			Label:         "哔哩哔哩",
 			ShortLabel:    "哔",
 			Tone:          "accent",
-			Status:        StatusPlanned,
+			Status:        StatusAvailable,
 			Order:         50,
 			DefaultFormat: "long_video",
 			Primary:       false,
 			Experimental:  false,
-			LoginMode:     "oauth_video",
+			LoginMode:     "browser_session",
 			Capabilities: PlatformCaps{
-				Video: true,
+				Publish: true, DraftWrite: true, Collect: true, Metrics: true, AutoCollect: false, Video: true,
 			},
-			RulePackKey:         "bilibili",
-			DirectSubmitPolicy:  "forbidden",
-			ExternalKeyPrefix:   "bilibili_mid:",
-			SupportsBenchmark:   false,
+			RulePackKey:          "bilibili",
+			DirectSubmitPolicy:   "forbidden",
+			ExternalKeyPrefix:    "bilibili_mid:",
+			SupportsBenchmark:    true,
 			SupportsCommentInbox: false,
-			Channels:            plannedChannels(),
-			MetricsSchema:       standardMetricsSchema(),
-			Version:             "0",
+			Channels: []ChannelSpec{
+				{Channel: "api", Supported: false, Requires: []string{}, Why: "个人通用官方 API 不可用，桌面浏览器会话填表存草稿", DefaultOn: false, AdapterVersion: ""},
+				{Channel: "desktop", Supported: true, Requires: []string{"desktop_online", "account_login"}, Why: "桌面 RulePack 填表只存草稿，不代点投稿", DefaultOn: true, AdapterVersion: "bilibili-fill-v1"},
+				{Channel: "manual", Supported: true, Requires: []string{}, Why: "人工复制发布包", DefaultOn: true, AdapterVersion: "manual-v1"},
+			},
+			MetricsSchema: standardMetricsSchema(),
+			Version:       "1",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "正片视频", Family: FamilyVideo,
@@ -749,7 +757,7 @@ func platformDescriptors() []PlatformDescriptor {
 					Media:         videoMedia(0, []string{"16:9"}, []string{"16:9"}, 0, 0),
 					DeriveTargets: []string{"wechat_channels:short_video", "youtube:short_video", "wechat_mp:long_article", "xhs:image_note", "youtube:community_post", "toutiao:micro_post", "youtube:long_video"},
 					AIBrief:       "B站正片视频：围绕主题做完整叙事，开头交代看点，分段递进，结尾给总结或下期钩子；需分区、标签与自制/转载信息。",
-					Status:        StatusPlanned, Version: "0",
+					Status:        StatusAvailable, Version: "1",
 				}),
 				mkFormat(FormatDef{
 					Key: "short_video", Label: "短视频", Family: FamilyVideo,
@@ -758,7 +766,7 @@ func platformDescriptors() []PlatformDescriptor {
 					Media:         videoMedia(0, []string{"9:16"}, []string{}, 0, 0),
 					DeriveTargets: []string{"youtube:community_post", "toutiao:micro_post"},
 					AIBrief:       "B站短视频：单点、快节奏，竖屏优先；标题与封面需明确卖点。",
-					Status:        StatusPlanned, Version: "0",
+					Status:        StatusAvailable, Version: "1",
 				}),
 				mkFormat(FormatDef{
 					Key: "dynamic_post", Label: "动态", Family: FamilyDynamic,
@@ -793,14 +801,14 @@ func platformDescriptors() []PlatformDescriptor {
 			Capabilities: PlatformCaps{
 				Video: true,
 			},
-			RulePackKey:         "youtube",
-			DirectSubmitPolicy:  "private_draft_only",
-			ExternalKeyPrefix:   "youtube_channel:",
-			SupportsBenchmark:   false,
+			RulePackKey:          "youtube",
+			DirectSubmitPolicy:   "private_draft_only",
+			ExternalKeyPrefix:    "youtube_channel:",
+			SupportsBenchmark:    false,
 			SupportsCommentInbox: false,
-			Channels:            plannedChannels(),
-			MetricsSchema:       standardMetricsSchema(),
-			Version:             "0",
+			Channels:             plannedChannels(),
+			MetricsSchema:        standardMetricsSchema(),
+			Version:              "0",
 			Formats: []FormatDef{
 				mkFormat(FormatDef{
 					Key: "long_video", Label: "长视频", Family: FamilyVideo,

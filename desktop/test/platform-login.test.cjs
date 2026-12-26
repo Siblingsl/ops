@@ -69,19 +69,37 @@ test('登录页不在允许域名内时拒绝导航，不发出 Page.navigate', 
   }
 });
 
-test('只读脚本是固定常量：同源 GET、无写操作、无凭据读取', () => {
-  for (const [platform, script] of Object.entries(PLATFORM_IDENTITY_SCRIPTS)) {
+test('只读脚本是固定常量：同源 GET / B站官方 nav GET / 视频号纯 DOM 探测，无写操作、无凭据读取', () => {
+  // 普通三平台（§7.4）：只允许同源相对 GET，凭据限定 same-origin。
+  for (const platform of ['xhs', 'wechat_mp', 'toutiao']) {
+    const script = PLATFORM_IDENTITY_SCRIPTS[platform];
+    assert.ok(script, `${platform} 缺少身份探测脚本`);
     assert.doesNotThrow(() => assertReadOnlyScript(script, platform), platform);
-    // 只允许 GET，且必须同源（相对路径）。
     assert.doesNotMatch(script, /method:\s*['"](POST|PUT|PATCH|DELETE)['"]/i, platform);
     assert.match(script, /credentials:\s*'same-origin'/, platform);
     assert.match(script, /fetch\('\/[^']*'/, platform);
-    // 绝不读凭据、绝不点击、绝不开长连接。
+    // 不出现绝对 URL：脚本必须相对当前页面，避免被当成通用代理。
+    assert.doesNotMatch(script, /fetch\('https?:/, platform);
+  }
+  // B站（§7.4）：固定官方 nav 只读 GET，携带页面既有会话（include），不读 cookie/存储。
+  const bili = PLATFORM_IDENTITY_SCRIPTS.bilibili;
+  assert.ok(bili, 'bilibili 缺少身份探测脚本');
+  assert.doesNotThrow(() => assertReadOnlyScript(bili, 'bilibili'));
+  assert.match(bili, /fetch\('https:\/\/api\.bilibili\.com\/x\/web-interface\/nav',\s*\{\s*method:\s*'GET',\s*credentials:\s*'include'/)
+  assert.doesNotMatch(bili, /method:\s*['"](POST|PUT|PATCH|DELETE)['"]/i);
+  // 仅允许唯一官方绝对地址，不允许通配或任意 URL 代理。
+  assert.deepEqual([...bili.matchAll(/https?:\/\/[^'"]+/g)].map((m) => m[0]), ['https://api.bilibili.com/x/web-interface/nav']);
+  // 视频号（§7.4）：纯 DOM 只读探测，不发起任何网络请求。
+  const channels = PLATFORM_IDENTITY_SCRIPTS.wechat_channels;
+  assert.ok(channels, 'wechat_channels 缺少身份探测脚本');
+  assert.doesNotThrow(() => assertReadOnlyScript(channels, 'wechat_channels'));
+  assert.doesNotMatch(channels, /\bfetch\(|XMLHttpRequest|WebSocket|credentials:/);
+  assert.match(channels, /document\.querySelector/);
+  // 所有脚本绝不读凭据、绝不点击、绝不开长连接。
+  for (const [platform, script] of Object.entries(PLATFORM_IDENTITY_SCRIPTS)) {
     for (const forbidden of ['document.cookie', 'localStorage', 'sessionStorage', '.click(', '.submit(', 'XMLHttpRequest', 'WebSocket']) {
       assert.ok(!script.includes(forbidden), `${platform} 不应包含 ${forbidden}`);
     }
-    // 不出现绝对 URL：脚本必须相对当前页面，避免被当成通用代理。
-    assert.doesNotMatch(script, /fetch\('https?:/, platform);
   }
 });
 

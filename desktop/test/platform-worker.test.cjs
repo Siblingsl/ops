@@ -39,6 +39,14 @@ test('启动参数只用固定 profile、pipe 调试与显式沙箱', () => {
   assert.doesNotThrow(() => assertSafeLaunchArgs(args));
 });
 
+test('头条发布填写可按需关闭 AutomationControlled，默认不启用', () => {
+  const profileDir = 'C:\\profiles\\x';
+  assert.ok(!buildLaunchArgs({ profileDir }).includes('--disable-blink-features=AutomationControlled'));
+  const args = buildLaunchArgs({ profileDir, disableAutomationControlled: true });
+  assert.ok(args.includes('--disable-blink-features=AutomationControlled'));
+  assert.doesNotThrow(() => assertSafeLaunchArgs(args));
+});
+
 test('危险或多余的调试参数在启动前被拒绝', () => {
   for (const bad of [
     ['--remote-debugging-port=9222'],

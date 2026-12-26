@@ -170,7 +170,7 @@ type XhsManualImageExportResult =
 
 // OPT-U04（docs/43 §4）：桌面平台登录 / 本机设置面板的固定意图。返回值只允许
 // {ok:true} 或 {ok:false,code,message}；本机路径、窗口句柄等多余键一律不进渲染器。
-type DesktopUiPlatform = 'wechat_mp' | 'xhs' | 'toutiao';
+type DesktopUiPlatform = 'wechat_mp' | 'xhs' | 'toutiao' | 'bilibili' | 'wechat_channels';
 type DesktopUiSettingsAction = 'connection' | 'ai' | 'account-device' | 'diagnostics' | 'detach' | 'close';
 type DesktopUiActionResult = { ok: false; code: string; message: string } | { ok: true };
 type DesktopPlatformLoginInput = { accountId: string; platform: DesktopUiPlatform };
@@ -296,7 +296,7 @@ let latestUpdateStatus: DesktopUpdateStatus | null = null;
 
 const UUID = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 // OPT-U04：桌面平台登录 / 本机设置面板的固定白名单（与主进程 ipc/desktop-ui.ts 同口径）。
-const DESKTOP_UI_PLATFORMS = new Set<DesktopUiPlatform>(['wechat_mp', 'xhs', 'toutiao']);
+const DESKTOP_UI_PLATFORMS = new Set<DesktopUiPlatform>(['wechat_mp', 'xhs', 'toutiao', 'bilibili', 'wechat_channels']);
 const DESKTOP_UI_SETTINGS_ACTIONS = new Set<DesktopUiSettingsAction>([
   'connection', 'ai', 'account-device', 'diagnostics', 'detach', 'close',
 ]);

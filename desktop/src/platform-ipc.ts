@@ -153,7 +153,7 @@ export function validatePayloadShape(cmd: PlatformIPCCommand, payload: unknown):
       if (!/^[0-9a-f-]{36}$/i.test(payload.accountId)) {
         throw new PlatformIPCErrorException('ipc_invalid', '登录参数无效');
       }
-      if (payload.platform !== 'xhs' && payload.platform !== 'wechat_mp' && payload.platform !== 'toutiao') {
+      if (!['xhs', 'wechat_mp', 'toutiao', 'bilibili', 'wechat_channels'].includes(String(payload.platform))) {
         throw new PlatformIPCErrorException('platform_not_supported', '该平台暂不支持本机登录采集');
       }
       if (payload.browserFamily !== undefined && !['chrome', 'edge'].includes(String(payload.browserFamily))) throw new PlatformIPCErrorException('ipc_invalid', '浏览器参数无效');
@@ -161,7 +161,7 @@ export function validatePayloadShape(cmd: PlatformIPCCommand, payload: unknown):
       return;
     case 'login-browsers':
       if (!isPlainObject(payload) || Object.keys(payload).length !== 2 || typeof payload.accountId !== 'string' || !/^[0-9a-f-]{36}$/i.test(payload.accountId)
-        || !['xhs', 'wechat_mp', 'toutiao'].includes(String(payload.platform))) throw new PlatformIPCErrorException('ipc_invalid', '浏览器检测参数无效');
+        || !['xhs', 'wechat_mp', 'toutiao', 'bilibili', 'wechat_channels'].includes(String(payload.platform))) throw new PlatformIPCErrorException('ipc_invalid', '浏览器检测参数无效');
       return;
     case 'login-action':
       if (!isPlainObject(payload) || Object.keys(payload).length !== 2 || typeof payload.operationId !== 'string'
@@ -219,7 +219,7 @@ export function validatePayloadShape(cmd: PlatformIPCCommand, payload: unknown):
       if (!isPlainObject(payload) || typeof payload.platform !== 'string' || Object.keys(payload).length !== 1) {
         throw new PlatformIPCErrorException('ipc_invalid', '清理参数无效');
       }
-      if (payload.platform !== 'xhs' && payload.platform !== 'wechat_mp') {
+      if (!['xhs', 'wechat_mp', 'toutiao', 'bilibili', 'wechat_channels'].includes(String(payload.platform))) {
         throw new PlatformIPCErrorException('platform_not_supported', '不支持的平台');
       }
       return;

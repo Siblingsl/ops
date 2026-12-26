@@ -61,7 +61,7 @@ func (s *Server) desktopCapabilities(w http.ResponseWriter, r *http.Request) err
 		"protocol_version":  desktopPlatformProtocolVersion,
 		"protocol_versions": []int{desktopPlatformProtocolVersion, desktopPlatformProtocolV2},
 		"enabled":           platformEnabled,
-		"platforms":         []string{"wechat_mp", "xhs"},
+		"platforms":         []string{"wechat_mp", "xhs", "toutiao", "bilibili", "wechat_channels"},
 		"purpose":           desktopPlatformRegisterPurpose,
 		"operations":        platformOperations,
 		"limits": map[string]int{
@@ -84,8 +84,11 @@ func (s *Server) desktopCapabilities(w http.ResponseWriter, r *http.Request) err
 			"metrics_refresh_platforms": metricsRefreshPlatforms,
 			// 能力必须由连接自己的核验快照决定；全局接口不能把未核验项预报为可用。
 			"platform_capabilities": map[string]any{
-				"xhs":       map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
-				"wechat_mp": map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
+				"xhs":             map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
+				"wechat_mp":       map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
+				"toutiao":         map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
+				"bilibili":        map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
+				"wechat_channels": map[string]string{"profile": "unknown", "catalog": "unknown", "content": "unknown", "metrics": "unknown"},
 			},
 			"limits": map[string]int{"account_batch_rows": 25, "content_batch_rows": 10, "metrics_batch_bytes": 512 << 10,
 				"account_batch_bytes": 512 << 10, "catalog_batch_bytes": 512 << 10, "content_batch_bytes": 2 << 20, "run_rows": 100, "content_run_bytes": 8 << 20,

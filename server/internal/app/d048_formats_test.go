@@ -52,7 +52,7 @@ func TestD232FormatBriefFromRegistry(t *testing.T) {
 	}
 }
 
-// D-232：13 形态的检查规则集分派键（Def.Checks）与发布通道（Def.PublishChannel）逐项等价。
+// D-232 / D-261：开放视频号与 B站后 17 个 available 形态的检查规则集分派键（Def.Checks）与发布通道（Def.PublishChannel）逐项等价。
 func TestD232ChecksAndPublishChannelMatrix(t *testing.T) {
 	type row struct {
 		platform, format string
@@ -73,9 +73,13 @@ func TestD232ChecksAndPublishChannelMatrix(t *testing.T) {
 		{"xhs", "comic", "comic", platformfmt.ChannelXhsPack},
 		{"toutiao", "long_article", "toutiao_article", platformfmt.ChannelToutiaoPack},
 		{"toutiao", "micro_post", "toutiao_micro", platformfmt.ChannelToutiaoPack},
+		{"wechat_channels", "long_video", "video_channels", platformfmt.ChannelChannelsDraft},
+		{"wechat_channels", "short_video", "video_channels", platformfmt.ChannelChannelsDraft},
+		{"bilibili", "long_video", "video_bilibili", platformfmt.ChannelBilibiliDraft},
+		{"bilibili", "short_video", "video_bilibili", platformfmt.ChannelBilibiliDraft},
 	}
-	if len(want) != 13 {
-		t.Fatalf("D-232 available 形态应为 13 个，got %d", len(want))
+	if len(want) != 17 {
+		t.Fatalf("D-261 available 形态应为 17 个，got %d", len(want))
 	}
 	for _, w := range want {
 		checks := platformfmt.Checks(w.platform, w.format)
@@ -93,9 +97,12 @@ func TestD232ChecksAndPublishChannelMatrix(t *testing.T) {
 	if _, ok := platformfmt.PublishChannel("wechat_mp", "bogus"); ok {
 		t.Fatal("未知形态不应有发布通道")
 	}
-	// planned 平台形态不可达（无检查/发布通道）。
-	if _, ok := platformfmt.PublishChannel("wechat_channels", "long_video"); ok {
-		t.Fatal("planned 平台不应返回可用发布通道")
+	// planned 平台/形态不可达（无发布通道且非 Valid）。
+	if _, ok := platformfmt.PublishChannel("wechat_channels", "image_note"); ok {
+		t.Fatal("planned 形态不应返回可用发布通道")
+	}
+	if _, ok := platformfmt.PublishChannel("bilibili", "dynamic_post"); ok || platformfmt.Valid("bilibili", "dynamic_post") {
+		t.Fatal("planned 形态不应 Valid 或返回可用发布通道")
 	}
 }
 

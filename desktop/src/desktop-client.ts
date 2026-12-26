@@ -134,7 +134,7 @@ export interface SaveModelInput {
 /** D-123 / DEV-415：业务账号（客户端设置页只读最小字段）。 */
 export interface BusinessAccount {
   id: string;
-  platform: 'wechat_mp' | 'xhs' | 'toutiao';
+  platform: 'wechat_mp' | 'xhs' | 'toutiao' | 'bilibili' | 'wechat_channels';
   name: string;
   content_format: string;
   status: string;

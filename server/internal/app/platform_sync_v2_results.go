@@ -1378,15 +1378,17 @@ func validPlatformExternalID(value string) bool {
 	return len(value) > 0 && len(value) <= 512 && utf8.ValidString(value) && strings.TrimSpace(value) == value && !strings.ContainsRune(value, 0)
 }
 
+var platformRemoteContentTypes = map[string]map[string]bool{
+	"xhs":             {"image_note": true, "video_note": true},
+	"wechat_mp":       {"wechat_article": true},
+	"toutiao":         {"toutiao_article": true, "toutiao_micro_post": true},
+	"bilibili":        {"bilibili_video": true, "bilibili_column": true, "bilibili_dynamic": true},
+	"wechat_channels": {"wechat_channels_video": true, "wechat_channels_image": true},
+}
+
 func validPlatformContentType(platform, value string) bool {
-	switch platform {
-	case "xhs":
-		return value == "image_note" || value == "video_note"
-	case "wechat_mp":
-		return value == "wechat_article"
-	default:
-		return false
-	}
+	types, ok := platformRemoteContentTypes[platform]
+	return ok && types[value]
 }
 
 func validPlatformContentState(value string) bool {
@@ -1460,6 +1462,16 @@ func validPlatformPublicURL(platform, raw string, media bool) bool {
 			return true
 		}
 		return media && (host == "mmbiz.qpic.cn" || host == "wx.qlogo.cn")
+	case "toutiao":
+		return host == "www.toutiao.com" || host == "mp.toutiao.com"
+	case "bilibili":
+		if host == "www.bilibili.com" || host == "member.bilibili.com" {
+			return true
+		}
+		return media && (host == "hdslb.com" || strings.HasSuffix(host, ".hdslb.com") || host == "biliimg.com" || strings.HasSuffix(host, ".biliimg.com"))
+	case "wechat_channels":
+		// 视频号分享短链常见域名（weixin.qq.com/sph 或 channels.weixin.qq.com）
+		return host == "channels.weixin.qq.com" || host == "weixin.qq.com"
 	default:
 		return false
 	}

@@ -85,6 +85,21 @@ var metricMappings = []metricMapping{
 			"impressions":   {Key: "impressions", Unit: metricUnitTimes, Precision: "exact", ProjectsTo: "impressions"},
 		},
 	},
+	{
+		// 视频号首期只同步镜像与完整观测（docs/48 §6.7，owner 2026-12-26 补充口径）：
+		// post_list 字段已真机校准，登记字段供服务端校验与观测确认采用；
+		// 尚未建立本地作品绑定列，所以 ProjectsTo 全空，不写 metric_snapshot。
+		Platform: "wechat_channels", AdapterVersion: "channels-1", MappingVersion: 1, Scope: observationScopeWork,
+		Fields: map[string]metricFieldRule{
+			"view_times":        {Key: "view_times", Unit: metricUnitTimes, Precision: "exact"},
+			"like_count":        {Key: "like_count", Unit: metricUnitCount, Precision: "exact"},
+			"comment_count":     {Key: "comment_count", Unit: metricUnitCount, Precision: "exact"},
+			"share_times":       {Key: "share_times", Unit: metricUnitTimes, Precision: "exact"},
+			"favorite_count":    {Key: "favorite_count", Unit: metricUnitCount, Precision: "exact"},
+			"finish_rate":       {Key: "finish_rate", Unit: metricUnitUnknown, Precision: "rounded"},
+			"avg_play_time_sec": {Key: "avg_play_time_sec", Unit: metricUnitUnknown, Precision: "rounded"},
+		},
+	},
 }
 
 // accountMetricMappings 是账号观测（scope=account）的字段注册表（docs/20 §8.2/§9.3）。
@@ -618,12 +633,15 @@ func (s *Server) confirmObservation(ctx context.Context, observationID uuid.UUID
 	}
 	// 账号观测不写作品快照：确认结果落在 account_metric_daily，这里返回零值 Metric
 	// 而不是把"无快照"当成错误（P0-5 投影分支）。
-	var scope string
-	if err := s.db.QueryRow(ctx, `SELECT scope FROM platform_metric_observation WHERE id=$1`,
-		observationID).Scan(&scope); err != nil {
+	// 视频号等镜像优先平台也不写 metric_snapshot：确认采用落在观测本身（quality_state=valid），
+	// 因此同样返回零值 Metric，不把“无快照”当错误。
+	var scope, platform string
+	if err := s.db.QueryRow(ctx, `SELECT o.scope, a.platform FROM platform_metric_observation o
+		JOIN platform_account a ON a.id=o.account_id WHERE o.id=$1`,
+		observationID).Scan(&scope, &platform); err != nil {
 		return Metric{}, err
 	}
-	if scope == observationScopeAccount {
+	if scope == observationScopeAccount || platformExternalIDColumn(platform) == "" {
 		return Metric{}, nil
 	}
 	var m Metric
@@ -654,7 +672,7 @@ func (s *Server) confirmObservationTx(ctx context.Context, tx pgx.Tx, observatio
 		var batchSeq, rowNo *int
 		var asOf, windowStart, windowEnd *time.Time
 		if err := tx.QueryRow(ctx, `SELECT o.run_id, o.batch_seq, o.row_no, o.workspace_id, o.account_id,
-			  o.external_account_key, o.external_id, o.scope, o.source, o.observed_at, o.as_of_at,
+			  o.external_account_key, o.external_id, o.platform_work_id, o.scope, o.source, o.observed_at, o.as_of_at,
 			  o.window_start, o.window_end, o.temporal_kind, o.values, o.field_paths, o.adapter_version,
 			  o.mapping_version, o.quality_state, o.match_state, a.platform
 			FROM platform_metric_observation o
@@ -662,7 +680,7 @@ func (s *Server) confirmObservationTx(ctx context.Context, tx pgx.Tx, observatio
 			WHERE o.id=$1 AND a.workspace_id=$2
 			FOR UPDATE OF o`, observationID, workspaceID).Scan(
 			&runID, &batchSeq, &rowNo, &obs.WorkspaceID, &obs.AccountID, &obs.ExternalAccountKey,
-			&externalID, &obs.Scope, &obs.Source, &obs.ObservedAt, &asOf, &windowStart, &windowEnd,
+			&externalID, &obs.PlatformWorkID, &obs.Scope, &obs.Source, &obs.ObservedAt, &asOf, &windowStart, &windowEnd,
 			&obs.TemporalKind, &valuesRaw, &pathsRaw, &obs.AdapterVersion, &obs.MappingVersion,
 			&qualityState, &matchState, &platform); err != nil {
 			if errors.Is(err, pgx.ErrNoRows) {
@@ -719,6 +737,47 @@ func (s *Server) confirmObservationTx(ctx context.Context, tx pgx.Tx, observatio
 			return nil
 		}
 		if matchState != observationMatchBound {
+			// 镜像优先平台（无本地作品绑定列：视频号/头条/B 站）在首期不写 metric_snapshot，
+			// 允许确认采用到 platform_work_mirror 的观测本身：仍要求观测已匹配到该账号的镜像作品，
+			// 并通过注册表字段校验；只把 quality_state 标 valid（不再显示为待确认）。
+			column := platformExternalIDColumn(platform)
+			if column == "" && obs.Scope == observationScopeWork {
+				if obs.PlatformWorkID == nil {
+					return apiErr(409, "platform_result_conflict", "该观测尚未匹配到平台镜像作品")
+				}
+				if matchState != observationMatchUnmatched {
+					return apiErr(409, "platform_result_conflict", "该观测匹配状态不支持确认采用")
+				}
+				if err := validateObservationMapping(platform, adapterVersion, mappingVersion, obs); err != nil {
+					return err
+				}
+				proj, err := projectObservation(platform, adapterVersion, mappingVersion, obs)
+				if err != nil {
+					return err
+				}
+				if proj.Reads != nil || proj.Likes != nil || proj.Favorites != nil || proj.Comments != nil ||
+					proj.Shares != nil || proj.Wows != nil || proj.Impressions != nil {
+					return apiErr(422, "platform_mapping_unsupported", "该平台观测映射尚未开放正式指标投影")
+				}
+				if _, err := tx.Exec(ctx, `UPDATE platform_metric_observation
+					SET quality_state=$2 WHERE id=$1`, observationID, observationQualityValid); err != nil {
+					return err
+				}
+				if _, err := tx.Exec(ctx, `UPDATE platform_metric_observation
+					SET quality_state=$4
+					WHERE account_id=$1 AND platform_work_id=$2 AND coalesce(external_id,'')=$3
+					  AND id<>$5 AND quality_state=$6`,
+					obs.AccountID, *obs.PlatformWorkID, derefString(obs.ExternalID),
+					observationQualitySuperseded, observationID, observationQualityNeedsConfirm); err != nil {
+					return err
+				}
+				return s.auditTx(ctx, tx, "metric_observation_confirm", "platform_metric_observation",
+					observationID.String(), "ok", map[string]any{
+						"scope": "work", "source": obs.Source, "projected_to": "platform_work_mirror",
+						"platform_work_id": *obs.PlatformWorkID, "adapter_version": adapterVersion,
+						"mapping_version": mappingVersion, "missing_fields": proj.Missing,
+					})
+			}
 			return apiErr(409, "platform_result_conflict", "该观测尚未匹配到已绑定作品")
 		}
 		if err := validateObservationMapping(platform, adapterVersion, mappingVersion, obs); err != nil {

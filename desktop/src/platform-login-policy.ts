@@ -3,11 +3,14 @@ import { isAllowedPlatformUrl, PlatformBrowserError, type CDPPageClient } from '
 
 export function isAllowedLoginNavigation(rawUrl: string, platform: string): boolean {
   if (rawUrl === 'about:blank' || isAllowedPlatformUrl(rawUrl, platform)) return true;
-  // 2026-10-21 Chrome / Edge 真实首屏：公众号首页在此 iframe 呈现登录码，
-  // 并打开同域 /connect/qrconnect 子页。仅允许这两个认证路由。
   try {
     const url = new URL(rawUrl);
-    return platform === 'wechat_mp' && !url.username && !url.password && url.origin === 'https://open.weixin.qq.com' && ['/cgi-bin/mpqrconnect', '/connect/qrconnect'].includes(url.pathname);
+    if (url.username || url.password || url.origin !== 'https://open.weixin.qq.com') return false;
+    // 公众号与视频号共用微信官方扫码组件（视频号二维码在 iframe[src*='open.weixin.qq.com/connect/qrconnect'] 内，Easel 2026-08 真机校准）。
+    if (platform === 'wechat_mp' || platform === 'wechat_channels') {
+      return ['/cgi-bin/mpqrconnect', '/connect/qrconnect'].includes(url.pathname);
+    }
+    return false;
   } catch { return false; }
 }
 

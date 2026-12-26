@@ -6,7 +6,7 @@ export type DesktopUiIntent =
   | { type: 'settings-pane'; panel: LocalSettingsPanel }
   | { type: 'settings-detach' }
   | { type: 'settings-close' }
-  | { type: 'platform-login'; accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' }
+  | { type: 'platform-login'; accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' }
   | { type: 'platform-account-sync'; accountId: string; mode: 'incremental' | 'full_reconcile'; connectionRevision: number; requestId: string }
   | { type: 'platform-metrics-refresh'; accountId: string; connectionRevision: number; platformWorkId?: string; requestId: string }
   | { type: 'platform-sync-resume'; accountId: string; operationId: string; expectedOperationRevision: number; requestId: string }
@@ -51,8 +51,8 @@ const INTENTS: Record<string, DesktopUiIntent> = {
 }
 
 export function parseDesktopUiIntent(url: string): DesktopUiIntent | null {
-  const platformLogin = new RegExp(`^ops-desktop://ui/platform-login/(${UUID})/(xhs|wechat_mp|toutiao)$`).exec(url);
-  if (platformLogin) return { type: 'platform-login', accountId: platformLogin[1], platform: platformLogin[2] as 'xhs' | 'wechat_mp' | 'toutiao' };
+  const platformLogin = new RegExp(`^ops-desktop://ui/platform-login/(${UUID})/(xhs|wechat_mp|toutiao|bilibili|wechat_channels)$`).exec(url);
+  if (platformLogin) return { type: 'platform-login', accountId: platformLogin[1], platform: platformLogin[2] as 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' };
   const platformAccountSync = new RegExp(`^ops-desktop://ui/platform-account-sync/(${UUID})/(incremental|full_reconcile)/(${REVISION})/(${UUID})$`).exec(url);
   if (platformAccountSync) {
     const connectionRevision = Number(platformAccountSync[3]);

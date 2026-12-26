@@ -25,8 +25,8 @@ contextBridge.exposeInMainWorld('opsDesktopSettings', {
   openLoginPage: () => ipcRenderer.invoke('settings:open-login-page'),
   openSettings: () => ipcRenderer.invoke('settings:open-settings'),
   takePlatformLoginTarget: () => ipcRenderer.invoke('settings:take-platform-login-target'),
-  onPlatformLoginTarget: (listener: (target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' }) => void) => {
-    const handler = (_event: IpcRendererEvent, target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' }) => listener(target);
+  onPlatformLoginTarget: (listener: (target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' }) => void) => {
+    const handler = (_event: IpcRendererEvent, target: { accountId: string; platform: 'xhs' | 'wechat_mp' | 'toutiao' | 'bilibili' | 'wechat_channels' }) => listener(target);
     ipcRenderer.on('settings:platform-login-target', handler);
     return () => ipcRenderer.removeListener('settings:platform-login-target', handler);
   },

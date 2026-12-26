@@ -134,6 +134,12 @@ func platformMetricSource(platform string) string {
 		return "xhs_browser"
 	case "wechat_mp":
 		return "wechat_browser"
+	case "toutiao":
+		return "toutiao_browser"
+	case "bilibili":
+		return "bilibili_browser"
+	case "wechat_channels":
+		return "wechat_channels_browser"
 	default:
 		return ""
 	}
@@ -149,8 +155,10 @@ func (s *Server) resolvePlatformMetricTargets(ctx context.Context, accountID uui
 		return nil, 0, err
 	}
 	column := platformExternalIDColumn(connection.Platform)
-	if column == "" {
-		return nil, 0, apiErr(http.StatusForbidden, "platform_metrics_refresh_disabled", "该平台暂不支持指标刷新")
+	// 视频号等镜像优先平台没有本地作品绑定列：允许只按 platform_work_ids 刷新镜像作品，
+	// 但仍拒绝按本地 work_ids 刷新（首期不建立本地绑定列）。
+	if column == "" && len(workIDs) > 0 {
+		return nil, 0, apiErr(http.StatusForbidden, "platform_metrics_refresh_disabled", "该平台暂不支持按本地作品刷新指标")
 	}
 	byExternalID := map[string]*platformMetricTarget{}
 	for _, rawID := range platformWorkIDs {
@@ -236,10 +244,20 @@ func platformExternalIDColumn(platform string) string {
 
 func (s *Server) countDueAndRecentMetricTargets(ctx context.Context, accountID uuid.UUID, connection platformConnection) (int, error) {
 	column := platformExternalIDColumn(connection.Platform)
-	if column == "" {
-		return 0, nil
-	}
 	var count int
+	if column == "" {
+		// 镜像优先平台：只统计 30 天内已发布且有 6 小时冷却的镜像作品。
+		err := s.db.QueryRow(ctx, `SELECT count(DISTINCT m.external_id) FROM platform_work_mirror m
+			WHERE m.account_id=$1 AND m.platform=$2 AND m.remote_status='published'
+			  AND m.published_at >= ($3::timestamptz - interval '30 days') AND m.published_at <= $3
+			  AND m.workspace_id=$4 AND m.external_account_key=$5
+			  AND NOT EXISTS(SELECT 1 FROM platform_metric_observation o WHERE o.workspace_id=$4 AND o.account_id=$1
+				AND o.external_account_key=$5 AND o.external_id=m.external_id AND o.scope='work' AND o.source=$6
+				AND o.created_at>=($3::timestamptz-interval '6 hours'))`,
+			accountID, connection.Platform, s.now(), connection.WorkspaceID,
+			connection.ExternalAccountKey, platformMetricSource(connection.Platform)).Scan(&count)
+		return count, err
+	}
 	err := s.db.QueryRow(ctx, `WITH eligible AS (
 		SELECT w.`+column+` AS external_id
 		FROM work w

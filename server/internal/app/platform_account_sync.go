@@ -59,7 +59,7 @@ func (s *Server) platformSyncFeaturePlatforms(ctx context.Context, feature strin
 		return []string{}
 	}
 	platforms := []string{}
-	for _, platform := range []string{"xhs", "wechat_mp"} {
+	for _, platform := range []string{"xhs", "wechat_mp", "bilibili", "wechat_channels"} {
 		enabled, err := s.systemBool(ctx, "platform_"+feature+"."+platform+".enabled", false)
 		if err == nil && enabled {
 			platforms = append(platforms, platform)
@@ -447,25 +447,35 @@ func platformSyncCapabilityState(raw []byte, platform, capability string) string
 	key := ""
 	switch capability {
 	case "catalog":
-		if platform == "xhs" {
+		switch platform {
+		case "xhs":
 			key = "workList"
-		} else if platform == "wechat_mp" {
+		case "wechat_mp":
 			key = "publishedList"
+		case "toutiao", "bilibili", "wechat_channels":
+			// 三平台统一身份解析（platform-identity.ts buildCapabilities）报通用键。
+			key = "catalog"
 		}
 	case "metrics":
-		if platform == "xhs" {
+		switch platform {
+		case "xhs":
 			key = "perNoteMetrics"
-		} else if platform == "wechat_mp" {
+		case "wechat_mp":
 			key = "perArticleMetrics"
+		case "toutiao", "bilibili", "wechat_channels":
+			key = "metrics"
 		}
 	case "content":
-		if platform == "xhs" {
+		switch platform {
+		case "xhs":
 			key = "noteContent"
-		} else if platform == "wechat_mp" {
+		case "wechat_mp":
 			// P0-2（2026-11-16）：适配器上报键是 `articleDetail`（DEV-PS06 起、
 			// 20 文档 §18.3 实跑记录一致）；此前这里读 `articleContent` 是单侧写入、
 			// 从未与适配器对齐的映射错，公众号详情能力永远判不可用。
 			key = "articleDetail"
+		case "toutiao", "bilibili", "wechat_channels":
+			key = "content"
 		}
 	}
 	state, _ := values[key].(string)
