@@ -1,0 +1,172 @@
+{
+  "platform": "bilibili",
+  "account_id": "5b127f21-062f-44ea-8b38-475aff60e4cf",
+  "connection_id": "0386280c-767d-47b7-bbd6-a2062fb2ddc4",
+  "external_account_key": "bilibili_mid:1812355939",
+  "connection_state": {
+    "state": "active",
+    "availability": "ready",
+    "authorization_revision": 1,
+    "capabilities": {
+      "login": "supported",
+      "profile": "supported",
+      "catalog": "supported",
+      "content": "unknown",
+      "metrics": "supported",
+      "adapterVersion": "bilibili-1",
+      "mappingVersion": 1,
+      "browserVersion": "Chrome/159.0.8154.113"
+    }
+  },
+  "capability_probe": {
+    "source": "desktop/src/platform-login-runtime.ts probeBilibiliReadCapabilities",
+    "input_external_account_key": "bilibili_mid:1812355939",
+    "result": {
+      "catalog": "supported",
+      "metrics": "supported"
+    },
+    "rule": "只有真实从公开空间读到至少一条作品且公开 view 接口读到指标才把 catalog/metrics 置 supported；无公开作品或 -352 时保持 unknown。content 能力保持 unknown（B站采集器不读取视频正文）。"
+  },
+  "collect_probe": {
+    "mid": "1812355939",
+    "coverage": {
+      "pages_read": 2,
+      "cards_read": 2,
+      "works_discovered": 1,
+      "works_with_metrics": 1,
+      "works_without_metrics": 0,
+      "incomplete_reason": null,
+      "has_more": false
+    },
+    "challenge": null,
+    "works": [
+      {
+        "bvid": "BV1XYS7z7E9S",
+        "title": "B站桌面真机验收 1226",
+        "canonical_url": "https://www.bilibili.com/video/BV1XYS7z7E9S",
+        "published_at": "2026-12-26T11:19:33Z",
+        "source": "bilibili_browser",
+        "remote_content_type": "bilibili_video",
+        "remote_status": "published",
+        "metrics": {
+          "views": 0,
+          "likes": 0,
+          "coins": 0,
+          "danmaku": 0,
+          "favorites": 0,
+          "comments": 0,
+          "shares": 0
+        }
+      }
+    ]
+  },
+  "account_sync_operation": {
+    "id": "2a9226e1-69d5-4f7e-8410-2896e1aafcc4",
+    "kind": "account_sync",
+    "requested_mode": "incremental",
+    "effective_mode": "initial",
+    "status": "partial",
+    "stage": "complete",
+    "pause_reason": null,
+    "last_error_code": null,
+    "created_at": "2026-12-26T11:38:51.92276Z",
+    "finished_at": "2026-12-26T11:45:49.402959Z",
+    "counters": {
+      "discovered": 1,
+      "created": 1,
+      "changed": 1,
+      "unchanged": 0,
+      "skipped": 0,
+      "metrics_observed": 1,
+      "metrics_adopted": 0,
+      "pending_confirmation": 1,
+      "content_received": 0,
+      "failed": 0
+    },
+    "coverage": {
+      "profile": { "state": "complete", "reason": null },
+      "catalog": { "state": "complete", "partition": "published", "total_count": 1, "reason": null },
+      "content": { "state": "unknown", "capability_state": "unknown", "reason": "content_capability_unverified" },
+      "metrics": { "state": "complete", "reason": null }
+    },
+    "runs": [
+      {
+        "id": "b41c5eaa-4839-42ca-8dd5-8f24d784bd52",
+        "stage": "profile",
+        "status": "succeeded",
+        "attempt": 1,
+        "budget_query_count": 0,
+        "budget_work_attempts": 0,
+        "finished_at": "2026-12-26T11:41:35.691987Z"
+      },
+      {
+        "id": "239601e3-a966-4b9d-9127-737bca947673",
+        "stage": "catalog",
+        "status": "succeeded",
+        "attempt": 1,
+        "budget_query_count": 1,
+        "budget_work_attempts": 1,
+        "finished_at": "2026-12-26T11:45:03.39902Z"
+      },
+      {
+        "id": "7a567d6c-ae67-4667-aac7-c9c0e1a353c6",
+        "stage": "metrics",
+        "status": "succeeded",
+        "attempt": 1,
+        "budget_query_count": 0,
+        "budget_work_attempts": 0,
+        "finished_at": "2026-12-26T11:45:49.402959Z"
+      }
+    ],
+    "partial_reason": "content 能力保持 unknown（B站账号同步首期只采集公开作品目录与指标，不抓取视频正文），服务端按能力状态标记 content=unknown/content_capability_unverified；profile/catalog/metrics 三阶段均 complete。"
+  },
+  "work_mirror": {
+    "id": "402b5251-f70a-4f3c-b2b9-6b1d0314fd7b",
+    "platform": "bilibili",
+    "external_account_key": "bilibili_mid:1812355939",
+    "external_id": "BV1XYS7z7E9S",
+    "remote_content_type": "bilibili_video",
+    "remote_status": "published",
+    "title": "B站桌面真机验收 1226",
+    "canonical_url": "https://www.bilibili.com/video/BV1XYS7z7E9S",
+    "initial_metrics_state": "complete",
+    "content_state": "not_requested",
+    "source_run_id": "239601e3-a966-4b9d-9127-737bca947673",
+    "created_at": "2026-12-26T11:45:01.561166Z"
+  },
+  "metric_observation": {
+    "id": "166ed8e8-e074-4f0c-8b5f-0a94a7731ea9",
+    "external_id": "BV1XYS7z7E9S",
+    "platform_work_id": "402b5251-f70a-4f3c-b2b9-6b1d0314fd7b",
+    "source": "bilibili_browser",
+    "adapter_version": "bilibili-1",
+    "mapping_version": 1,
+    "temporal_kind": "cumulative",
+    "observed_at": "2026-12-26T11:44:50.213Z",
+    "quality_state": "needs_confirmation",
+    "match_state": "unmatched",
+    "values": {
+      "views": { "value": 0, "precision": "exact", "unit": "times" },
+      "likes": { "value": 0, "precision": "exact", "unit": "count" },
+      "coins": { "value": 0, "precision": "exact", "unit": "count" },
+      "danmaku": { "value": 0, "precision": "exact", "unit": "count" },
+      "favorites": { "value": 0, "precision": "exact", "unit": "count" },
+      "comments": { "value": 0, "precision": "exact", "unit": "count" },
+      "shares": { "value": 0, "precision": "exact", "unit": "count" }
+    },
+    "bilibili_metrics_mapping_check": {
+      "input_views": 0,
+      "input_likes": 0,
+      "input_coins": 0,
+      "input_favorites": 0,
+      "coin_play_ratio_bp": 0,
+      "fav_play_ratio_bp": 0,
+      "triple_rate_bp": 0,
+      "note": "公开 view API 返回 views=0；按 server/internal/app/bilibili_metrics.go MapBilibiliMetrics 约定，播放量为 0 时派生比率为 0（非 null）；观测原始 values 已包含 coins/danmaku 等 7 项字段。"
+    }
+  },
+  "local_test_db_time_window_adjustments": [
+    "清理修复前两条因适配器/映射版本未登记而未领取/失败的本地测试 run：第一条 canceled（994735fe 操作 / b81c3dab run），第二条 failed（2303cf4e 操作 / 7ccadfbd run，platform_browser_unsupported）。",
+    "为在本地隔离测试库完成当日 3 次 run 预算内的 profile+catalog+metrics 三阶段，把已结束的修复前失败 run 7ccadfbd 与已取消 run b81c3dab 的 created_at 前移 1 天，并唤醒 waiting_budget 的目录阶段。未修改代码中的每日 3 次 run 预算、5 分钟冷却或时间窗口阈值。"
+  ]
+}

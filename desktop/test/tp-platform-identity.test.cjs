@@ -40,6 +40,8 @@ test('bilibili 分发：解析出 bilibili_mid 前缀，未登录返回 null', a
   assert.equal(identity.externalAccountKey, 'bilibili_mid:987654');
   assert.equal(identity.displayName, 'B站UP主');
   assert.equal(identity.capabilities.login, 'supported');
+  assert.equal(identity.capabilities.adapterVersion, 'bilibili-1');
+  assert.equal(identity.capabilities.mappingVersion, 1);
 
   assert.equal(await parseIdentityByPlatform('bilibili', bilibiliLoggedOut), null);
   assert.equal(await parseIdentityByPlatform('bilibili', '{}'), null);

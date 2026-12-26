@@ -107,6 +107,41 @@ test('视频号扫码 iframe 放行，带凭据与伪域一律拒绝', () => {
   assert.equal(isAllowedLoginNavigation('http://open.weixin.qq.com/connect/qrconnect', 'wechat_channels'), false);
 });
 
+test('B站登录官方静态安全 iframe 仅精确路径放行，其余 CDN 路径/带凭据/其它平台拒绝', () => {
+  const frame = 'https://s1.hdslb.com/bfs/seed/jinkela/short/cols/iframe.html';
+  assert.equal(isAllowedLoginNavigation(frame, 'bilibili'), true);
+  assert.equal(isAllowedLoginNavigation('https://s1.hdslb.com/bfs/seed/jinkela/short/cols/other.html', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://s1.hdslb.com/bfs/seed/jinkela/short/cols/iframe.html/extra', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://user:pass@s1.hdslb.com/bfs/seed/jinkela/short/cols/iframe.html', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://s1.hdslb.com.evil.com/bfs/seed/jinkela/short/cols/iframe.html', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('http://s1.hdslb.com/bfs/seed/jinkela/short/cols/iframe.html', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation(frame, 'xhs'), false);
+  assert.equal(isAllowedLoginNavigation(frame, 'wechat_channels'), false);
+  assert.equal(isAllowedLoginNavigation(frame, 'toutiao'), false);
+
+  const crossDomain = 'https://passport.biligame.com/x/passport-login/web/crossDomain';
+  assert.equal(isAllowedLoginNavigation(crossDomain, 'bilibili'), true);
+  assert.equal(isAllowedLoginNavigation('https://passport.biligame.com/x/passport-login/web/other', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://passport.biligame.com/x/passport-login/web/crossDomain/extra', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://user:pass@passport.biligame.com/x/passport-login/web/crossDomain', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://passport.biligame.com.evil.com/x/passport-login/web/crossDomain', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('http://passport.biligame.com/x/passport-login/web/crossDomain', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation(crossDomain, 'xhs'), false);
+  assert.equal(isAllowedLoginNavigation(crossDomain, 'wechat_channels'), false);
+  assert.equal(isAllowedLoginNavigation(crossDomain, 'toutiao'), false);
+
+  const msgSync = 'https://message.bilibili.com/pages/nav/index_creator_pc_sync';
+  assert.equal(isAllowedLoginNavigation(msgSync, 'bilibili'), true);
+  assert.equal(isAllowedLoginNavigation('https://message.bilibili.com/pages/nav/other', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://message.bilibili.com/pages/nav/index_creator_pc_sync/extra', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://user:pass@message.bilibili.com/pages/nav/index_creator_pc_sync', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('https://message.bilibili.com.evil.com/pages/nav/index_creator_pc_sync', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation('http://message.bilibili.com/pages/nav/index_creator_pc_sync', 'bilibili'), false);
+  assert.equal(isAllowedLoginNavigation(msgSync, 'xhs'), false);
+  assert.equal(isAllowedLoginNavigation(msgSync, 'wechat_channels'), false);
+  assert.equal(isAllowedLoginNavigation(msgSync, 'toutiao'), false);
+});
+
 test('parseEvaluateResponse 契约：仅 ok:true 且 body 为可解析非空对象才算已登录', () => {
   const okEnvelope = (body) => ({ result: { type: 'string', value: JSON.stringify({ ok: true, status: 200, body }) } });
 

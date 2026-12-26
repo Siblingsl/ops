@@ -807,7 +807,15 @@ function platformReadbackSnapshotExpression(platform: string, spec: PlatformPage
   const titleSelectors = platform === 'wechat_channels'
     ? (spec.shortTitleSelectors && spec.shortTitleSelectors.length > 0 ? spec.shortTitleSelectors : spec.titleSelectors)
     : spec.titleSelectors;
-  return `(() => {
+  // TP-Q04 真机校准：B站选中封面保存在 .cover-content .cover-slot .cover-img 的
+  // background-image（archive.biliimg.com），不是 <img>；系统推荐缩略图在
+  // .cover-recommend-list 内，绝不能误当已选封面。
+  const coverImageSelector = platform === 'wechat_channels'
+    ? '.vertical-cover-wrap img.cover-img-vertical'
+    : (platform === 'toutiao'
+      ? '.article-cover img'
+      : (platform === 'bilibili' ? '.cover-content .cover-slot .cover-img, .cover-content .cover-slot img' : 'img'));
+  return `(async () => {
     const titleSelectors = ${json(titleSelectors)};
     const editorSelectors = ${json(spec.editorSelectors)};
     const chipSelector = ${json(spec.tagChipsSelector || '')};
@@ -828,14 +836,7 @@ function platformReadbackSnapshotExpression(platform: string, spec: PlatformPage
         .filter(Boolean)
       : [];
     const hashes = Array.from(body.matchAll(/#([^#\\s]{1,30})/g)).map((m) => m[1]).filter(Boolean);
-    // 2026-12-25 TP-Q02 真机校准：头条页面存在 exclusive-detail-image 等 1:1 说明图标，
-    // 绝不能当封面候选；封面预览只取“展示封面”容器 .article-cover 内已加载的 img。
-    // 视频号只取 3:4 封面预览容器，避免把头像/站点图标当封面。
-    const coverImageSelector = ${json(
-      platform === 'wechat_channels'
-        ? '.vertical-cover-wrap img.cover-img-vertical'
-        : (platform === 'toutiao' ? '.article-cover img' : 'img')
-    )};
+    const coverImageSelector = ${json(coverImageSelector)};
     const isChannels = ${json(platform === 'wechat_channels')};
     const images = Array.from(document.querySelectorAll(coverImageSelector)).map((img) => {
       const nw = Number(img.naturalWidth || 0);
@@ -857,6 +858,25 @@ function platformReadbackSnapshotExpression(platform: string, spec: PlatformPage
         className: String(img.className || '')
       };
     }).filter((img) => img.width > 0 && img.height > 0);
+    const loadImageSize = (src) => new Promise((resolve) => {
+      const probe = new Image();
+      probe.onload = () => resolve({ width: Number(probe.naturalWidth || 0), height: Number(probe.naturalHeight || 0) });
+      probe.onerror = () => resolve({ width: 0, height: 0 });
+      probe.src = src;
+      if (probe.complete && probe.naturalWidth > 0) resolve({ width: Number(probe.naturalWidth || 0), height: Number(probe.naturalHeight || 0) });
+    });
+    if (${json(platform === 'bilibili')}) {
+      for (const el of Array.from(document.querySelectorAll('.cover-content .cover-slot .cover-img'))) {
+        const bg = String(getComputedStyle(el).backgroundImage || '');
+        const m = bg.match(/url\\(["']?(.*?)["']?\\)/);
+        const src = m && m[1] ? m[1] : '';
+        if (!src) continue;
+        const size = await loadImageSize(src);
+        if (size.width > 0 && size.height > 0) {
+          images.push({ width: size.width, height: size.height, src, className: String(el.className || '') });
+        }
+      }
+    }
     return { title, body, chips, hashes, images };
   })()`;
 }
@@ -948,7 +968,7 @@ function draftButtonCandidatesExpression(): string {
   return `(() => {
     const textOf = (el) => String(el.innerText ?? el.textContent ?? '').replace(/\\s+/g, ' ').trim();
     const out = [];
-    const nodes = Array.from(document.querySelectorAll('button, [role="button"], a, [class*="btn"], [class*="save"]'));
+    const nodes = Array.from(document.querySelectorAll('button, [role="button"], a, [class*="btn"], [class*="save"], [class*="draft"]'));
     for (const el of nodes) {
       if (!(el instanceof HTMLElement)) continue;
       if (el.closest('[aria-disabled="true"], [disabled]')) continue;
@@ -1046,6 +1066,13 @@ export async function performSaveDraft(runtime: DraftSaveRuntime): Promise<void>
   const waitButtonSuccess = async (): Promise<void> => {
     const started = now();
     while (true) {
+      // TP-Q04 真机：B站点“存草稿”成功后不弹 toast，而是直接跳到草稿箱
+      // https://member.bilibili.com/platform/upload-manager/article?group=draft，
+      // 草稿箱页面正文只有草稿条目、没有“保存成功”字样，必须把跳转当作成功回执。
+      if (runtime.platform === 'bilibili') {
+        const href = await runtime.evaluate<string>('String(location.href)').catch(() => '');
+        if (/^https:\/\/member\.bilibili\.com\/platform\/upload-manager\/article\?.*\bgroup=draft\b/.test(String(href ?? ''))) return;
+      }
       const text = await runtime.evaluate<string>(`String(document.body?.innerText ?? '')`).catch(() => '');
       if (isDraftSuccessText(text, spec.draftSuccessPattern)) return;
       if (now() - started >= timeoutMs) break;
@@ -1055,32 +1082,30 @@ export async function performSaveDraft(runtime: DraftSaveRuntime): Promise<void>
   };
 
   const runButtonStrategy = async (isChannelsAuto: boolean): Promise<void> => {
-    if (isChannelsAuto) {
-      // 视频号编辑器按钮在 iframe 内且常位于首屏下方（保存草稿 y≈993 > 视口高 900）；
-      // 先滚进视口，CDP 坐标点击才能真正落到按钮上。
-      await runtime.evaluate(`(() => {
-        const wanted = ${json(spec.draftSaveTexts)};
-        const forbidden = ${json(spec.draftForbiddenButtonPattern || '')};
-        let forbiddenRe = null;
-        try { forbiddenRe = forbidden ? new RegExp(forbidden) : null; } catch { forbiddenRe = null; }
-        const nodes = Array.from(document.querySelectorAll('button, [role="button"], a, [class*="btn"], [class*="save"]'));
-        const el = nodes.find((node) => {
-          if (!(node instanceof HTMLElement)) return false;
-          if (node.closest('[aria-disabled="true"], [disabled]')) return false;
-          const rect = node.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) return false;
-          const label = String(node.innerText ?? node.textContent ?? '').replace(/\\s+/g, ' ').trim();
-          if (!wanted.includes(label)) return false;
-          if (/发表|发布|投稿/.test(label)) return false;
-          if (forbiddenRe && forbiddenRe.test(label)) return false;
-          return true;
-        });
-        if (!el) return false;
-        el.scrollIntoView({ block: 'center', inline: 'center' });
+    // 草稿按钮常位于首屏下方：B站“存草稿”是 span.submit-draft（y≈1626 > 视口高 1000），
+    // 视频号编辑器按钮同样在 iframe 内常位于首屏下方；先滚进视口，CDP 坐标点击才落得到按钮上。
+    await runtime.evaluate(`(() => {
+      const wanted = ${json(spec.draftSaveTexts)};
+      const forbidden = ${json(spec.draftForbiddenButtonPattern || '')};
+      let forbiddenRe = null;
+      try { forbiddenRe = forbidden ? new RegExp(forbidden) : null; } catch { forbiddenRe = null; }
+      const nodes = Array.from(document.querySelectorAll('button, [role="button"], a, [class*="btn"], [class*="save"], [class*="draft"]'));
+      const el = nodes.find((node) => {
+        if (!(node instanceof HTMLElement)) return false;
+        if (node.closest('[aria-disabled="true"], [disabled]')) return false;
+        const rect = node.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+        const label = String(node.innerText ?? node.textContent ?? '').replace(/\\s+/g, ' ').trim();
+        if (!wanted.includes(label)) return false;
+        if (/发表|发布|投稿/.test(label)) return false;
+        if (forbiddenRe && forbiddenRe.test(label)) return false;
         return true;
-      })()`).catch(() => undefined);
-      await sleepFn(400);
-    }
+      });
+      if (!el) return false;
+      el.scrollIntoView({ block: 'center', inline: 'center' });
+      return true;
+    })()`).catch(() => undefined);
+    await sleepFn(400);
     const candidate = await findVisibleCandidate();
     if (candidate) {
       await dispatchClick(candidate.x, candidate.y);
@@ -1610,6 +1635,112 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
     })()`, 90_000, '图片上传后未出现正文编辑器');
   }
 
+  async function clickVisibleExactTextWithMouse(text: string, rootSelector?: string): Promise<boolean> {
+    const rect = await evaluate<{ x: number; y: number } | null>(cdp, `(() => {
+      const root = ${rootSelector ? `document.querySelector(${json(rootSelector)})` : 'document'};
+      if (!root) return null;
+      const target = Array.from(root.querySelectorAll('*')).find((el) => {
+        if (el.children.length > 0) return false;
+        if (String(el.textContent || '').replace(/\\s+/g, ' ').trim() !== ${json(text)}) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      });
+      if (!target) return null;
+      target.scrollIntoView({ block: 'center', inline: 'center' });
+      const r = target.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    })()`);
+    if (!rect) return false;
+    await cdp.request('Input.dispatchMouseEvent', { type: 'mouseMoved', x: rect.x, y: rect.y });
+    await cdp.request('Input.dispatchMouseEvent', { type: 'mousePressed', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+    await sleep(80);
+    await cdp.request('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+    return true;
+  }
+
+  // TP-Q04 真机校准：B站自定义封面入口为“添加封面”文字，必须可信鼠标点击后
+  // 在“封面制作”弹窗里给隐藏的 image input 置文件，点“完成”并在双比例同步提示里
+  // 点“确认同步”；保存后封面是 .cover-slot .cover-img 的 background-image，不是 <img>。
+  async function uploadBilibiliCoverIfNeeded(): Promise<void> {
+    if (input.platform !== 'bilibili') return;
+    const cover = (input.assets ?? []).find((asset) => asset.role === 'cover' && asset.data && asset.data.length > 0);
+    if (!cover) return;
+    const alreadyUploaded = await evaluate<boolean>(cdp, `(() => {
+      const el = document.querySelector('.cover-content .cover-slot .cover-img');
+      if (!el) return false;
+      const bg = String(getComputedStyle(el).backgroundImage || '');
+      return /url\\(/.test(bg) && !/wait-upload/.test(bg);
+    })()`).catch(() => false);
+    if (alreadyUploaded) return;
+    if (!assetDir) assetDir = await mkdtemp(join(tmpdir(), 'ops-publish-'));
+    const ext = cover.mime === 'image/png' ? '.png' : '.jpg';
+    const coverPath = join(assetDir, `bilibili-cover${ext}`);
+    await writeFile(coverPath, cover.data);
+    if (!(await clickVisibleExactTextWithMouse('添加封面'))) {
+      throw errorWithCode('cover_upload_failed', '未找到 B站“添加封面”入口');
+    }
+    await waitForCondition(cdp, `(() => {
+      const m = document.querySelector('.cover-editor');
+      return Boolean(m && m.getBoundingClientRect().width > 0);
+    })()`, 10_000, 'B站封面制作弹窗未出现');
+    const imageInputReady = await waitForCondition(cdp, `(() => {
+      return Array.from(document.querySelectorAll('input[type="file"]')).some((el) => /image\\/(png|jpeg)/i.test(String(el.accept || '')));
+    })()`, 10_000, 'B站封面弹窗未出现图片上传控件').then(() => true).catch(() => false);
+    if (!imageInputReady) throw errorWithCode('cover_upload_failed', 'B站封面弹窗未出现图片上传控件');
+    // 通过 Runtime.evaluate 直接拿到元素 objectId 交给 DOM.setFileInputFiles；
+    // 弹窗刚打开时 Vue 还会重渲染，先打标记再 DOM.querySelector 会拿到已销毁节点。
+    const coverInput = await cdp.request('Runtime.evaluate', {
+      expression: `(() => {
+        const el = Array.from(document.querySelectorAll('input[type="file"]')).find((i) => /image\\/(png|jpeg)/i.test(String(i.accept || '')));
+        return el || null;
+      })()`,
+      awaitPromise: false,
+      returnByValue: false
+    }, 10_000) as { result?: { objectId?: string } };
+    const coverInputObjectId = coverInput.result?.objectId;
+    if (!coverInputObjectId) throw errorWithCode('cover_upload_failed', '未找到 B站封面图片上传控件');
+    await cdp.request('DOM.setFileInputFiles', { files: [coverPath], objectId: coverInputObjectId });
+    await waitForCondition(cdp, `(() => {
+      const modal = document.querySelector('.cover-editor');
+      if (!modal) return false;
+      return Array.from(modal.querySelectorAll('img')).some((img) => /^blob:/.test(String(img.currentSrc || img.src || '')) && Number(img.naturalWidth) > 0);
+    })()`, 15_000, 'B站封面上传后未出现本地图片预览');
+    if (!(await clickVisibleExactTextWithMouse('完成', '.cover-editor'))) {
+      throw errorWithCode('cover_upload_failed', 'B站封面制作弹窗未找到“完成”按钮');
+    }
+    await sleep(800);
+    const hasSyncPrompt = await evaluate<boolean>(cdp, `(() => {
+      return Array.from(document.querySelectorAll('*')).some((el) => {
+        if (el.children.length > 0) return false;
+        if (String(el.textContent || '').trim() !== '确认同步') return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      });
+    })()`).catch(() => false);
+    if (hasSyncPrompt) {
+      if (!(await clickVisibleExactTextWithMouse('确认同步'))) {
+        throw errorWithCode('cover_upload_failed', 'B站封面双比例同步确认未找到“确认同步”按钮');
+      }
+      await sleep(1_200);
+    }
+    const modalClosed = await waitForCondition(cdp, `(() => {
+      const m = document.querySelector('.cover-editor');
+      return !m || m.getBoundingClientRect().width === 0;
+    })()`, 8_000, 'B站封面制作弹窗未关闭').then(() => true).catch(() => false);
+    if (!modalClosed) {
+      await clickVisibleExactTextWithMouse('完成', '.cover-editor').catch(() => false);
+      await waitForCondition(cdp, `(() => {
+        const m = document.querySelector('.cover-editor');
+        return !m || m.getBoundingClientRect().width === 0;
+      })()`, 8_000, 'B站封面制作确认后弹窗未关闭');
+    }
+    await waitForCondition(cdp, `(() => {
+      const el = document.querySelector('.cover-content .cover-slot .cover-img');
+      if (!el) return false;
+      return /url\\(/.test(String(getComputedStyle(el).backgroundImage || ''));
+    })()`, 20_000, 'B站封面上传完成后未出现封面预览');
+  }
+
   async function uploadToutiaoCoverIfNeeded(): Promise<void> {
     if (input.platform !== 'toutiao') return;
     const cover = (input.assets ?? []).find((asset) => asset.role === 'cover' && asset.data && asset.data.length > 0);
@@ -1851,7 +1982,11 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
       return false;
     })()`).catch(() => false);
     if (!focused) return false;
-    await cdp.request('Input.insertText', { text: tag });
+    // B 站标签框在编辑器刚就绪时整串 insertText 会被组件重渲染吞掉；逐字符提交与人工键入一致。
+    for (const char of Array.from(tag)) {
+      await cdp.request('Input.insertText', { text: char });
+      await sleep(40);
+    }
     await sleep(800);
     await cdp.request('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
     await cdp.request('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
@@ -1927,9 +2062,16 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
         select.dispatchEvent(new Event('change', { bubbles: true }));
         return { ok: true, via: 'native_select' };
       }
+      // TP-Q04 真机校准：新版 B 站创作中心的分区下拉是 .select-controller；同页还有
+      // .bcc-select 属于“创作声明”，必须先命中分区控件，否则会点错下拉。
       const triggerSelectors = [
-        '.bcc-select', '.bili-select', '[class*="partition"]', '[class*="archive-tid"]',
-        '[class*="select"]', '[class*="dropdown"]'
+        '.select-controller',
+        '.bili-select',
+        '[class*="partition"]',
+        '[class*="archive-tid"]',
+        '.bcc-select',
+        '[class*="select"]',
+        '[class*="dropdown"]'
       ];
       for (const selector of triggerSelectors) {
         for (const el of Array.from(document.querySelectorAll(selector))) {
@@ -1967,7 +2109,7 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
       if (!option) return { ok: false };
       const clickable = option.closest('[role="option"], li, [class*="option"], [class*="item"], button, [role="button"]') || option;
       if (forbidden.test(labelOf(clickable))) return { ok: false };
-      (clickable as HTMLElement).click();
+      clickable.click();
       return { ok: true };
     })()`);
     if (!picked || !picked.ok) {
@@ -2438,6 +2580,9 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
       if (input.platform === 'wechat_channels') {
         await uploadChannelsCoverIfNeeded();
       }
+      if (input.platform === 'bilibili') {
+        await uploadBilibiliCoverIfNeeded();
+      }
       if (input.platform === 'toutiao' || input.platform === 'bilibili' || input.platform === 'wechat_channels') {
         await fillPlatformFields(manifest);
         await sleep(500);
@@ -2563,7 +2708,7 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
             return rect.width > 0 && rect.height > 0;
           });
           if (node) {
-            (node as HTMLElement).click();
+            node.click();
             return true;
           }
         }
@@ -2575,7 +2720,7 @@ export async function openDesktopPublishPage(input: OpenDesktopPublishPageInput)
       await evaluate<boolean>(cdp, `(() => {
         const nodes = Array.from(document.querySelectorAll('button, [role="button"], div'));
         const confirm = nodes.find((el) => el instanceof HTMLElement && /^(确认发布|确认)$/.test(String(el.innerText ?? '').trim()));
-        if (confirm) { (confirm as HTMLElement).click(); return true; }
+        if (confirm) { confirm.click(); return true; }
         return false;
       })()`);
       await waitForCondition(cdp, `(() => {

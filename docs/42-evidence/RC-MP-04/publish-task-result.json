@@ -1,0 +1,73 @@
+{
+  "task_id": "74f47f4a-e6eb-4d11-bd16-7dc0979ed08d",
+  "work_id": "5572dd26-7358-46a1-931a-6f56422a3d23",
+  "platform": "bilibili",
+  "mode": "desktop",
+  "state": "filled",
+  "attempt": 1,
+  "max_attempts": 2,
+  "draft_saved": true,
+  "draft_saved_at": "2026-12-26T11:06:15.663Z",
+  "readback_ok": true,
+  "readback": {
+    "ok": true,
+    "checked_at": "2026-12-26T11:06:14.115Z",
+    "adapter_version": "bilibili-fill-v1",
+    "screenshot_asset_id": "157740dc-eebd-4657-85b8-3a03a9ed93da",
+    "fields": {
+      "title": {
+        "ok": true,
+        "actual_hash": "c08555840d35714be8d0553c38c8a8a8f87f62b964540b563a2eaa7a6435d184",
+        "expected_hash": "c08555840d35714be8d0553c38c8a8a8f87f62b964540b563a2eaa7a6435d184"
+      },
+      "body": {
+        "ok": true,
+        "actual_len": 140,
+        "expected_len": 140,
+        "actual_hash": "556f17dcbe802a27770bd2a12200be9a3cbd50a2af85a9acfcb6b833964d8808",
+        "expected_hash": "556f17dcbe802a27770bd2a12200be9a3cbd50a2af85a9acfcb6b833964d8808"
+      },
+      "tags": {
+        "ok": true,
+        "first": "真机验收",
+        "actual_count": 3,
+        "expected_count": 3
+      },
+      "cover": {
+        "ok": true,
+        "present": true,
+        "actual_ratio": "1.33",
+        "expected_present": true,
+        "expected_ratio": "1.33"
+      },
+      "schedule": {
+        "ok": true,
+        "actual": "",
+        "expected": ""
+      }
+    }
+  },
+  "submit_now": {
+    "http_status": 409,
+    "error_code": "direct_submit_not_supported",
+    "message": "B 站不允许由 OPS 直接点击发布；请在 OPS 填入后到 B 站创作中心草稿箱人工发布",
+    "task_state_after": "filled"
+  },
+  "draft_box_before_publish": {
+    "account_external_key": "bilibili_mid:1812355939",
+    "draft_id": 4333640,
+    "title": "B站桌面真机验收 1226",
+    "saved_at_local": "2026-12-26 19:06:15 +08:00",
+    "draft_edit_url": "https://member.bilibili.com/platform/upload/video/frame?type=draft&draftId=4333640",
+    "note": "草稿箱同时存在 19:02:27 的旧 OPS 校准草稿 4333616 与 19:03:53 的诊断草稿 4333626，二者不是最终验收条目，未删除。"
+  },
+  "manual_publish": {
+    "performed_by": "account_owner",
+    "ops_clicked_submit": false,
+    "bvid": "BV1XYS7z7E9S",
+    "published_at": "2026-12-26T11:19:33Z",
+    "published_at_local": "2026-12-26 19:19:33 +08:00",
+    "title": "B站桌面真机验收 1226",
+    "canonical_url": "https://www.bilibili.com/video/BV1XYS7z7E9S"
+  }
+}

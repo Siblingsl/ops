@@ -184,10 +184,25 @@ test('TP-P01 真实风控/验证码与普通填表失败不误判为无存草稿
     anchors: { account: 'a', title: 't', editor: 'e' },
     saveDraftAfterReadback: true,
     page: page({
+      readbackFields: async () => ({
+        title: '草稿标题',
+        body: '草稿正文',
+        tags: [],
+        cover: { present: true, ratio: 4 / 3 },
+        schedule: ''
+      }),
       saveDraft: async () => { throw new PublishExecutorError('challenge_handoff_required', '出现滑块验证'); }
     })
   });
-  const lateResult = await lateChallenge.readback(request({ platform: 'bilibili' }));
+  // TP-Q04 真机校准后 B 站平台封面槽位固定为 4:3（1600×1200），用例封面需与平台规格一致，
+  // 否则会先触发 readback_mismatch 而走不到 saveDraft 的风控交接分支。
+  const lateResult = await lateChallenge.readback(request({
+    platform: 'bilibili',
+    manifest: {
+      fields: { title: '草稿标题', body_text: '草稿正文', tags: [], schedule_at: '' },
+      assets: [{ role: 'cover', width: 1600, height: 1200 }]
+    }
+  }));
   assert.equal(lateResult.state, 'awaiting_user');
   assert.equal(lateResult.errorCode, 'challenge_handoff_required');
   assert.equal(lateResult.evidence.challenge_handoff, true);

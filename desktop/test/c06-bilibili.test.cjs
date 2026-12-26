@@ -46,7 +46,8 @@ function basePage(overrides = {}) {
       title: '测试稿件标题',
       body: '第一段正文。第二段正文。',
       tags: ['教程', '实测'],
-      cover: { present: true, ratio: 1280 / 720 },
+      // TP-Q04 真机：B站作品编辑页已选封面槽位展示平台裁剪保存的 4:3 封面（1200×900）。
+      cover: { present: true, ratio: 4 / 3 },
       schedule: '',
     }),
     captureScreenshot: async () => 'data:image/jpeg;base64,/9j/test',

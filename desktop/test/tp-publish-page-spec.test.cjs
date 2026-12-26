@@ -124,7 +124,14 @@ test('B站 spec：button 策略、4 项视频 input 选择器、上传完成选�
   ]);
   assert.equal(spec.videoUploadDoneSelector, '.file-item-content-status-text');
   assert.equal(spec.uploadAcceptKind, 'video');
-  assert.ok(spec.challengeSelectors.length > 0);
+  assert.ok(spec.challengeSelectors.includes('.geetest_panel'));
+  assert.ok(spec.challengeSelectors.includes('.geetest_holder'));
+  assert.ok(spec.anchors['bilibili-account'].includes('.cc-header'));
+  assert.ok(spec.anchors['account'].includes('.cc-header-v2__user'));
+  assert.equal(spec.tagChipsSelector, '.tag-container .label-item-v2-container');
+  // TP-Q04：B 站正常上传页 body 含 risk-captcha-adapt-pc，绝不能沿用宽泛类名匹配误报验证码。
+  assert.equal(spec.challengeSelectors.includes('[class*="captcha"]'), false);
+  assert.equal(spec.challengeSelectors.includes('[class*="verify"]'), false);
 
   for (const key of ['bilibili-account', 'bilibili-title', 'bilibili-editor', 'bilibili-upload', 'account', 'title', 'editor', 'upload']) {
     assertStringArray(spec.anchors[key], `bilibili.anchors.${key}`, false);

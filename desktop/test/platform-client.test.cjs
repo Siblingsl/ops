@@ -238,8 +238,8 @@ test('v2 claim 显式协商类型化结果与内置适配器版本', async () =>
   await client.claim();
   assert.deepEqual(calls[0].body.protocol_versions, [PLATFORM_PROTOCOL_VERSION, PLATFORM_PROTOCOL_V2]);
   assert.deepEqual(calls[0].body.result_types, v2Capability.v2.result_types);
-  assert.deepEqual(calls[0].body.adapter_versions, { xhs: 'xhs-1', wechat_mp: 'wechat-mp-1', wechat_channels: 'channels-1' });
-  assert.deepEqual(calls[0].body.mapping_versions, { xhs: 1, wechat_mp: 1, wechat_channels: 1 });
+  assert.deepEqual(calls[0].body.adapter_versions, { xhs: 'xhs-1', wechat_mp: 'wechat-mp-1', wechat_channels: 'channels-1', bilibili: 'bilibili-1' });
+  assert.deepEqual(calls[0].body.mapping_versions, { xhs: 1, wechat_mp: 1, wechat_channels: 1, bilibili: 1 });
   await client.submitV2('account_snapshot', { identity_external_account_key: 'xhs_user_id:fixture-self' });
   assert.equal(calls[1].body.result_type, 'account_snapshot');
   assert.equal(calls[1].body.protocol_version, PLATFORM_PROTOCOL_V2);

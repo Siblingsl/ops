@@ -98,7 +98,7 @@ test('TP-D07：anchors 为真实 CSS 选择器，prefill 仅含一个文件 inpu
   const { anchors } = loadDefaultBilibiliRulePack();
   assert.equal(
     anchors.account,
-    ".header-right, .bili-header__bar, .account-info, [class*='user-info']"
+    ".cc-header"
   );
   assert.equal(
     anchors.title,
@@ -109,7 +109,7 @@ test('TP-D07：anchors 为真实 CSS 选择器，prefill 仅含一个文件 inpu
     ".archive-info-editor .ql-editor, textarea[placeholder*='简介'], div[contenteditable='true'][placeholder*='简介']"
   );
   assert.equal(anchors.prefill.length, 1);
-  assert.deepEqual([...anchors.prefill], ["input[type='file']"]);
+  assert.deepEqual([...anchors.prefill], [".bcc-upload"]);
   for (const placeholder of ['bilibili-account', 'bilibili-title', 'bilibili-editor', 'bilibili-upload']) {
     assert.ok(!JSON.stringify(anchors).includes(placeholder), `仍存在占位锚点 ${placeholder}`);
   }

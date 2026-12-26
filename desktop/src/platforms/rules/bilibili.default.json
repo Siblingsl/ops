@@ -30,11 +30,11 @@
     "www.bilibili.com"
   ],
   "anchors": {
-    "account": ".header-right, .bili-header__bar, .account-info, [class*='user-info']",
+    "account": ".cc-header",
     "title": ".video-title-content input, input[placeholder*='稿件标题'], input[placeholder*='标题'], .video-title input",
     "editor": ".archive-info-editor .ql-editor, textarea[placeholder*='简介'], div[contenteditable='true'][placeholder*='简介']",
     "prefill": [
-      "input[type='file']"
+      ".bcc-upload"
     ]
   },
   "selectors": {

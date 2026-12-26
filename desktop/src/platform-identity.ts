@@ -20,7 +20,7 @@
 //   helpers 顶层字段整理后透传，helper 可据此保持原有行为不变。
 
 import { parseToutiaoIdentity } from './platforms/toutiao';
-import { parseBilibiliIdentity } from './platforms/bilibili';
+import { parseBilibiliIdentity, BILIBILI_ADAPTER_VERSION, BILIBILI_MAPPING_VERSION } from './platforms/bilibili';
 import { parseChannelsDomIdentity, CHANNELS_ADAPTER_VERSION, CHANNELS_MAPPING_VERSION } from './platforms/channels';
 import type { LoginIdentity } from './platform-login-flow';
 
@@ -122,7 +122,13 @@ export async function parseIdentityByPlatform(
     return {
       externalAccountKey: parsed.externalAccountKey,
       displayName: parsed.displayName,
-      capabilities: buildCapabilities(helpers)
+      capabilities: {
+        ...buildCapabilities(helpers),
+        // TP-Q04：v2 同步 run 冻结并比对适配器/映射版本，B站必须上报真实常量，
+        // 否则 run 的 adapter_version 为空、claim 永远匹配不到。
+        adapterVersion: BILIBILI_ADAPTER_VERSION,
+        mappingVersion: BILIBILI_MAPPING_VERSION
+      }
     };
   }
   if (platform === 'wechat_channels') {

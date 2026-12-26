@@ -186,12 +186,21 @@ export function expectedCoverSpec(manifest: Record<string, unknown>): { present:
 // 期望比例按平台固定裁剪规格归一，避免把平台主动裁剪误判为 readback_mismatch。
 export const TOUTIAO_PLATFORM_COVER_RATIO = 900 / 700;
 
+// 2026-12-26 TP-Q04 真机校准：B站上传 1600×900（16:9）自定义封面后，作品编辑页
+// 首页推荐封面槽位只展示平台裁剪保存的 1200×900（4:3，archive.biliimg.com）封面，
+// 16:9 仅保存在双比例封面数据中、页面不同时渲染。回读页面的已选封面背景图按
+// B站固定 4:3 裁剪规格归一期望比例，避免把平台主动裁剪误判为 readback_mismatch。
+export const BILIBILI_PLATFORM_COVER_RATIO = 4 / 3;
+
 export function normalizePlatformExpectedCover(
   platform: string,
   expectedCover: { present: boolean; ratio: number | null }
 ): { present: boolean; ratio: number | null } {
-  if (platform !== 'toutiao' || !expectedCover.present || expectedCover.ratio === null) return expectedCover;
-  return { present: true, ratio: TOUTIAO_PLATFORM_COVER_RATIO };
+  if (expectedCover.present && expectedCover.ratio !== null) {
+    if (platform === 'toutiao') return { present: true, ratio: TOUTIAO_PLATFORM_COVER_RATIO };
+    if (platform === 'bilibili') return { present: true, ratio: BILIBILI_PLATFORM_COVER_RATIO };
+  }
+  return expectedCover;
 }
 
 /**

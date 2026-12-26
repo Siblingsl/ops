@@ -16,7 +16,10 @@ const PLATFORM_ADAPTERS = Object.freeze({
   xhs: { adapterVersion: 'xhs-1', mappingVersion: 1 },
   wechat_mp: { adapterVersion: 'wechat-mp-1', mappingVersion: 1 },
   // TP-Q03：视频号 account_sync（v2）claim 必须上报冻结版本，与服务端 run 的冻结值比对。
-  wechat_channels: { adapterVersion: 'channels-1', mappingVersion: 1 }
+  wechat_channels: { adapterVersion: 'channels-1', mappingVersion: 1 },
+  // TP-Q04：B站 account_sync（v2）claim 必须上报冻结版本，与服务端 run 的冻结值比对；
+  // 缺失时 mapping_versions 回退 0、与 run 的 mapping_version=1 不匹配，claim 永远返回空。
+  bilibili: { adapterVersion: 'bilibili-1', mappingVersion: 1 }
 });
 
 // 服务端下发的固定动作与冻结目标；客户端不得自行扩大。

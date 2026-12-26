@@ -10,6 +10,7 @@ import { parseIdentity as parseXhsIdentity, probeCapabilities as xhsCapabilities
 import { parseIdentity as parseWechatIdentity, probeCapabilities as wechatCapabilities, probePublishedListReadable } from './platforms/wechat-mp';
 import { parseIdentityByPlatform, type PlatformIdentityHelperContext } from './platform-identity';
 import { collectWechatChannelsWorks } from './platforms/channels-collect';
+import { collectBilibiliWorks } from './platforms/bilibili-collect';
 import type { PlatformCollectionCapability } from './platform-capability';
 import type { LoginHandle, LoginIdentity } from './platform-login-flow';
 import type { DesktopClient } from './desktop-client';
@@ -133,6 +134,28 @@ export async function probeChannelsReadCapabilities(session: PlatformLoginSessio
   }
 }
 
+// TP-Q04：B站登录核验时实测公开空间作品卡片与公开 view 指标是否可读，只有真实读到
+// 作品与指标才把 catalog/metrics 标 supported；没有公开作品（无法区分空账号与不可读）
+// 或 view 接口 -352 时保持 unknown，绝不凭空宣称能力（与视频号/小红书探针同口径）。
+export async function probeBilibiliReadCapabilities(session: PlatformLoginSession, externalAccountKey: string): Promise<{ catalog: string; metrics: string }> {
+  const unknown = { catalog: 'unknown', metrics: 'unknown' };
+  try {
+    const result = await collectBilibiliWorks(session, {
+      externalAccountKey,
+      maxPages: 1,
+      maxItemsPerPage: 3,
+      pollIntervalMs: 400,
+      maxCardWaitAttempts: 12
+    });
+    if (!result || result.works.length === 0) return unknown;
+    const metricsReadable = result.drafts.length > 0
+      || result.works.some((work) => Object.values(work.metrics || {}).some((value) => typeof value === 'number'));
+    return { catalog: 'supported', metrics: metricsReadable ? 'supported' : 'unknown' };
+  } catch {
+    return unknown;
+  }
+}
+
 export interface PlatformIdentityProbeInput {
   platform: PlatformLoginPlatform;
   session: PlatformLoginSession;
@@ -172,6 +195,10 @@ export async function probePlatformIdentity(input: PlatformIdentityProbeInput): 
   if (!identity) return null;
   if (platform === 'wechat_channels') {
     const probed = await probeChannelsReadCapabilities(session, identity.externalAccountKey);
+    return { ...identity, capabilities: { ...identity.capabilities, ...probed } };
+  }
+  if (platform === 'bilibili') {
+    const probed = await probeBilibiliReadCapabilities(session, identity.externalAccountKey);
     return { ...identity, capabilities: { ...identity.capabilities, ...probed } };
   }
   return identity;

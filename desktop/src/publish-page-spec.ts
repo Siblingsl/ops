@@ -52,6 +52,10 @@ const BILIBILI_VIDEO_FILE_INPUT_SELECTORS = [
 ];
 
 const BILIBILI_ACCOUNT_SELECTORS = [
+  // TP-Q04 真机校准：B 站创作中心新版顶栏为 .cc-header / .cc-header-v2__user，旧 header 类名不再存在。
+  '.cc-header',
+  '.cc-header-v2__user',
+  '.cc-header-v2__avatar',
   '.header-right',
   '.bili-header__bar',
   '.account-info',
@@ -204,7 +208,8 @@ export const PLATFORM_PAGE_SPECS: Record<string, PlatformPageSpec> = {
     titleSelectors: BILIBILI_TITLE_SELECTORS,
     editorSelectors: BILIBILI_EDITOR_SELECTORS,
     tagInputSelectors: BILIBILI_TAG_INPUT_SELECTORS,
-    tagChipsSelector: DEFAULT_TAG_CHIPS_SELECTOR,
+    // TP-Q04 真机校准：B 站已选标签芯片在 #tag-container .tag-pre-wrp 内；宽泛 tag/topic 选择器会误把推荐话题当芯片。
+    tagChipsSelector: '.tag-container .label-item-v2-container',
     inlineTags: false,
     draftStrategy: 'button',
     draftSaveTexts: ['存草稿', '保存草稿', '存为草稿'],
@@ -215,7 +220,20 @@ export const PLATFORM_PAGE_SPECS: Record<string, PlatformPageSpec> = {
     uploadAcceptKind: 'video',
     videoFileInputSelectors: BILIBILI_VIDEO_FILE_INPUT_SELECTORS,
     videoUploadDoneSelector: '.file-item-content-status-text',
-    challengeSelectors: [...DEFAULT_CHALLENGE_SELECTORS]
+    // TP-Q04 真机校准：正常上传页的 <body> 自带 risk-captcha-adapt-pc 布局类，不能用 [class*="captcha"] 宽泛匹配；
+    // 改为 Geetest 面板/验证浮层与 iframe 的精确选择器，避免把正常页面误判为风控弹窗。
+    challengeSelectors: [
+      '.geetest_panel',
+      '.geetest_holder',
+      '.geetest_panel_next',
+      '#geetest-wrap',
+      '[class*="captcha-modal"]',
+      '[class*="captcha-popup"]',
+      '[class*="captcha-dialog"]',
+      '[id*="captcha-container"]',
+      'iframe[src*="captcha"]',
+      'iframe[src*="geetest"]'
+    ]
   },
   wechat_channels: {
     platform: 'wechat_channels',

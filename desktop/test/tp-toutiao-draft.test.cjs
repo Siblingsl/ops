@@ -100,7 +100,7 @@ test('TP-Q02 头条封面/回读：封面上传只走展示封面容器与弹窗
   assert.match(src, /await uploadToutiaoCoverIfNeeded\(\)/);
   assert.match(src, /\.article-cover-add/);
   assert.match(src, /\.upload-image-panel \.upload-handler input\[type="file"\]/);
-  assert.match(src, /platform === 'toutiao' \? '\.article-cover img' : 'img'/, '头条封面回读只允许取 .article-cover 容器内预览，避免抓到 1:1 说明图标');
+  assert.match(src, /platform === 'toutiao'\s*\?\s*'\.article-cover img'/, '头条封面回读只允许取 .article-cover 容器内预览，避免抓到 1:1 说明图标');
   assert.match(src, /role === 'cover'/, '头条封面上传只取 role=cover 的资产');
   // 2026-12-25 真机根因：后台 Chrome 窗口非前台时 execCommand 失效，头条必须走受信任输入；
   // 且 autosave 回执必须剔除正文编辑区文本，避免正文含“草稿已保存”造成假成功。

@@ -52,6 +52,7 @@ import { readAccountProfile, accountProfileSlot } from '../platform-profile';
 import { platformLabelOf } from '../platforms/platform-meta';
 import { parseIdentityByPlatform } from '../platform-identity';
 import { collectBilibiliWorks } from '../platforms/bilibili-collect';
+import { parseBilibiliIdentity, BILIBILI_EXTERNAL_KEY_PREFIX } from '../platforms/bilibili';
 import { collectWechatChannelsWorks } from '../platforms/channels-collect';
 import { parseChannelsDomIdentity } from '../platforms/channels';
 
@@ -939,7 +940,7 @@ async function reportParserInvalidRows(
 export async function runPlatformV2Collect(accountId: string, run: PlatformClaimedRun, client: PlatformClient): Promise<PlatformCollectOutcome> {
   const desktopClient = requireDeps().getDesktopClient();
   if (!desktopClient) throw new Error('客户端设置尚未初始化。');
-  if (run.platform !== 'xhs' && run.platform !== 'wechat_mp' && run.platform !== 'wechat_channels') {
+  if (run.platform !== 'xhs' && run.platform !== 'wechat_mp' && run.platform !== 'wechat_channels' && run.platform !== 'bilibili') {
     return submitV2ControlFailure(client, run, 'platform_browser_unsupported', 'platform_browser_unsupported');
   }
   if (isPlatformLoginActive()) {
@@ -994,6 +995,14 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       const identity = parseWechatIdentity(identityPayload, typeof current.result?.value === 'string' ? current.result.value : undefined);
       currentExternalKey = identity.externalAccountKey;
       displayName = identity.originalID;
+    } else if (platform === 'bilibili') {
+      const probed = await probeIdentity(session);
+      const parsed = probed.loggedIn && probed.payload ? parseBilibiliIdentity(probed.payload) : null;
+      if (!parsed) {
+        return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
+      }
+      currentExternalKey = parsed.externalAccountKey;
+      displayName = parsed.displayName;
     } else {
       const probed = await probeIdentity(session);
       const parsed = probed.loggedIn && probed.payload ? parseChannelsDomIdentity(probed.payload) : null;
@@ -1024,6 +1033,9 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       if (platform === 'wechat_channels') {
         return await runChannelsProfileStage(client, run, externalAccountKey, displayName, observedAt);
       }
+      if (platform === 'bilibili') {
+        return await runBilibiliProfileStage(client, run, externalAccountKey, displayName, observedAt);
+      }
       // 公众号账号资料采集尚未实现：保持原 stub 行为，不伪造字段。
       return submitV2Control(client, run, {
         state: 'unknown', reason: 'profile_capability_unverified', observed_at: observedAt
@@ -1039,7 +1051,7 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       let pagesRead = 0;
       let hasMore = false;
       let incompleteReason: string | null = null;
-      const partition = platform === 'xhs' ? 'notes' : platform === 'wechat_channels' ? 'published' : 'articles';
+      const partition = platform === 'xhs' ? 'notes' : platform === 'wechat_channels' || platform === 'bilibili' ? 'published' : 'articles';
       if (platform === 'xhs') {
         const discovered = await collectPostedNotes(source, {
           maxPages: PLATFORM_V2_PAGE_LIMIT,
@@ -1101,6 +1113,46 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
           }
         }
         totalCount = enumerationComplete ? items.length : null;
+      } else if (platform === 'bilibili') {
+        // TP-Q04：B站 account_sync 走公开空间卡片 + 公开 view 指标驱动（source=bilibili_browser）。
+        const discovered = await collectBilibiliWorks(session, {
+          externalAccountKey, observedAt, maxPages: PLATFORM_V2_PAGE_LIMIT
+        });
+        if (discovered.challenge || discovered.errorCode === 'platform_challenge_required') {
+          return await submitV2ControlFailure(client, run, 'platform_challenge_required', 'platform_challenge_required');
+        }
+        if (discovered.errorCode) {
+          return await submitV2ControlFailure(client, run, discovered.errorCode, discovered.errorCode);
+        }
+        pagesRead = discovered.coverage.pages_read;
+        hasMore = discovered.coverage.has_more;
+        incompleteReason = discovered.coverage.incomplete_reason;
+        enumerationComplete = incompleteReason === null && !hasMore;
+        const draftsByID = new Map(discovered.drafts.map((draft) => [String(draft.external_id ?? '').toLowerCase(), draft]));
+        for (const work of discovered.works) {
+          if (work.remote_status !== 'published') continue;
+          const lowerID = work.external_id.toLowerCase();
+          const frozen = targets.local.get(work.external_id) ?? targets.local.get(lowerID);
+          const baseMetrics = draftsByID.get(lowerID);
+          const metrics = baseMetrics
+            ? { ...baseMetrics, ...(frozen ? { binding_revision: frozen.bindingRevision, publish_revision: frozen.publishRevision } : {}) }
+            : null;
+          const result = platformV2CatalogItem({
+            externalID: work.external_id, accountKey: externalAccountKey,
+            contentType: work.remote_content_type, title: work.title,
+            authorDisplay: displayName || externalAccountKey, publishedAt: work.published_at,
+            metrics, upperBound
+          });
+          if (result.item) {
+            result.item.canonical_url = work.canonical_url;
+            (result.item.field_states as Record<string, string>).canonical_url = 'present';
+            uncertainBoundary ||= result.missingPublishedAt;
+            items.push(result.item);
+          } else {
+            uncertainBoundary ||= result.missingPublishedAt;
+          }
+        }
+        totalCount = enumerationComplete ? items.length : null;
       } else {
         const discovered = await collectPublishedArticles(source, { maxPages: PLATFORM_V2_PAGE_LIMIT, startPage });
         enumerationComplete = discovered.enumerationComplete;
@@ -1124,7 +1176,7 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
       for (let offset = 0; offset < items.length; offset += 25) {
         const data: Record<string, unknown> = {
           items: items.slice(offset, offset + 25), enumeration_complete: false,
-          partition: platform === 'xhs' ? 'notes' : platform === 'wechat_channels' ? 'published' : 'articles',
+          partition: platform === 'xhs' ? 'notes' : platform === 'wechat_channels' || platform === 'bilibili' ? 'published' : 'articles',
           consistency: 'best_effort'
         };
         if (totalCount !== null) data.total_count = totalCount;
@@ -1321,6 +1373,32 @@ export async function runPlatformV2Collect(accountId: string, run: PlatformClaim
             : work.metrics;
           drafts.push({ ...draft, row_no: drafts.length });
         }
+      } else if (platform === 'bilibili') {
+        const discovered = await collectBilibiliWorks(session, {
+          externalAccountKey, observedAt, maxPages: PLATFORM_V2_PAGE_LIMIT
+        });
+        if (discovered.challenge || discovered.errorCode === 'platform_challenge_required') {
+          return await submitV2ControlFailure(client, run, 'platform_challenge_required', 'platform_challenge_required');
+        }
+        if (discovered.errorCode) {
+          return await submitV2ControlFailure(client, run, discovered.errorCode, discovered.errorCode);
+        }
+        const draftsByID = new Map(discovered.drafts.map((draft) => [String(draft.external_id ?? '').toLowerCase(), draft]));
+        for (const work of discovered.works) {
+          if (work.remote_status !== 'published') continue;
+          const lowerID = work.external_id.toLowerCase();
+          const expectedKey = expectedMetrics.has(work.external_id) ? work.external_id
+            : expectedMetrics.has(lowerID) ? lowerID : null;
+          if (!expectedKey) continue;
+          found.add(expectedKey);
+          const baseDraft = draftsByID.get(lowerID);
+          if (!baseDraft) continue;
+          const target = targets.local.get(work.external_id) ?? targets.local.get(lowerID);
+          const draft = target
+            ? { ...baseDraft, binding_revision: target.bindingRevision, publish_revision: target.publishRevision }
+            : baseDraft;
+          drafts.push({ ...draft, row_no: drafts.length });
+        }
       } else {
         const discovered = await collectPublishedArticles(source, { maxPages: PLATFORM_V2_PAGE_LIMIT });
         await reportParserInvalidRows(client, platform, run.adapter_version, page.url, 'metrics', 'articles', discovered.invalidRows, discovered.coverage.incomplete_reason);
@@ -1511,6 +1589,43 @@ async function runChannelsProfileStage(
     field_states: {
       display_name: 'present',
       public_account_id: 'unknown',
+      avatar_ref: 'unknown',
+      bio: 'unknown',
+      verified_type: 'unknown',
+      remote_account_type: 'unknown'
+    },
+    observed_at: observedAt
+  });
+  const receipt = await client.submitV2('control', { state: 'complete', observed_at: observedAt }, { status: 'succeeded' });
+  return {
+    performed: true, runId: run.id, runStatus: receipt.run_status, accepted: receipt.accepted, rejected: receipt.rejected,
+    stopReason: null, errorCode: null, adoptErrors: receipt.adopt_errors ?? 0, adoptReason: receipt.adopt_reason ?? null
+  };
+}
+
+// runBilibiliProfileStage：B站账号资料阶段。displayName 来自登录态 nav 身份探针，
+// mid 来自连接外部账号键；只写真实读到的字段，其余如实 unknown。
+async function runBilibiliProfileStage(
+  client: PlatformClient,
+  run: PlatformClaimedRun,
+  externalAccountKey: string,
+  displayName: string,
+  observedAt: string,
+): Promise<PlatformCollectOutcome> {
+  const display = displayName.trim();
+  const mid = externalAccountKey.startsWith(BILIBILI_EXTERNAL_KEY_PREFIX)
+    ? externalAccountKey.slice(BILIBILI_EXTERNAL_KEY_PREFIX.length).trim()
+    : '';
+  if (!display || !/^\d+$/.test(mid)) {
+    return submitV2ControlFailure(client, run, 'platform_identity_mismatch', 'platform_identity_mismatch');
+  }
+  await client.submitV2('account_snapshot', {
+    identity_external_account_key: externalAccountKey,
+    display_name: display,
+    public_account_id: mid,
+    field_states: {
+      display_name: 'present',
+      public_account_id: 'present',
       avatar_ref: 'unknown',
       bio: 'unknown',
       verified_type: 'unknown',

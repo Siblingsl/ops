@@ -5,7 +5,16 @@ export function isAllowedLoginNavigation(rawUrl: string, platform: string): bool
   if (rawUrl === 'about:blank' || isAllowedPlatformUrl(rawUrl, platform)) return true;
   try {
     const url = new URL(rawUrl);
-    if (url.username || url.password || url.origin !== 'https://open.weixin.qq.com') return false;
+    if (url.username || url.password) return false;
+    // B 站登录页会嵌入官方静态安全 iframe（真机校准路径）；只放行精确路径，禁止放行整个 CDN 域。
+    if (platform === 'bilibili') {
+      if (url.origin === 'https://s1.hdslb.com') return url.pathname === '/bfs/seed/jinkela/short/cols/iframe.html';
+      // 登录成功后 B站页面会加载游戏通行证跨域同步 iframe；仅放行真机观察到的精确路径。
+      if (url.origin === 'https://passport.biligame.com') return url.pathname === '/x/passport-login/web/crossDomain';
+      // 创作中心首页会嵌入站内消息同步 iframe；只放行真机观察到的精确路径。
+      if (url.origin === 'https://message.bilibili.com') return url.pathname === '/pages/nav/index_creator_pc_sync';
+    }
+    if (url.origin !== 'https://open.weixin.qq.com') return false;
     // 公众号与视频号共用微信官方扫码组件（视频号二维码在 iframe[src*='open.weixin.qq.com/connect/qrconnect'] 内，Easel 2026-08 真机校准）。
     if (platform === 'wechat_mp' || platform === 'wechat_channels') {
       return ['/cgi-bin/mpqrconnect', '/connect/qrconnect'].includes(url.pathname);

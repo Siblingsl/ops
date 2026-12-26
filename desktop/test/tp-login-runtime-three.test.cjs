@@ -49,6 +49,8 @@ test('bilibili 登录探测产出 bilibili_mid 身份而不是 xhs 身份', asyn
   assert.equal(identity.displayName, 'B站UP主');
   assert.equal(identity.externalAccountKey.startsWith('xhs_'), false);
   assert.equal(identity.capabilities.login, 'supported');
+  assert.equal(identity.capabilities.adapterVersion, 'bilibili-1');
+  assert.equal(identity.capabilities.mappingVersion, 1);
   assert.equal(identity.capabilities.browserVersion, browserVersion);
 
   const loggedOut = await probePlatformIdentity({
