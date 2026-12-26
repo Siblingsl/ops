@@ -154,7 +154,7 @@ export default function Trash() {
                   <li key={i.type + i.id} className="grid min-h-[64px] grid-cols-[72px_minmax(0,1fr)_92px_auto] items-center gap-3 px-5 py-3 transition-colors hover:bg-mist-50/60">
                     <Badge className="font-semibold">{typeLabel[i.type]}</Badge>
                     <div className="min-w-0">
-                      <div className="truncate text-base font-[560] leading-[1.45] text-mist-800">{i.title}</div>
+                      <div className="truncate text-base font-medium leading-[1.45] text-mist-800">{i.title}</div>
                       <div className="mt-1 truncate text-xs leading-[1.5] text-mist-400">{i.platform ? `${platformLabel[i.platform]} · ` : ''}{i.content_format && i.platform ? `${platformFormatLabel(i.platform, i.content_format)} · ` : ''}{i.account_name ?? '共享'} · 删除于 {fmtTime(i.deleted_at)}</div>
                     </div>
                     <span className={cn('justify-self-end whitespace-nowrap text-xs tabular-nums', i.days_left <= 3 ? 'rounded-full bg-orange-50 px-2 py-0.5 font-bold text-danger ring-1 ring-inset ring-orange-200' : 'text-mist-400')}>{i.days_left} 天后清除</span>

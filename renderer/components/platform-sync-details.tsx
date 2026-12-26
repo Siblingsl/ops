@@ -6,7 +6,7 @@ import { fmtTime } from '@/lib/format'
 import { platformErrorCopy } from '@/lib/platform-errors'
 import type { PlatformSyncOperation, PlatformSyncOperationItem } from '@/lib/types'
 import { Dialog } from './dialog'
-import { Badge, Button } from './ui'
+import { Badge, Button, Select } from './ui'
 
 const contentStates: Record<string, string> = {
   complete: '正文完整', partial: '正文部分可用', not_requested: '尚未请求正文',
@@ -52,17 +52,17 @@ export function PlatformSyncDetails({ accountId, operation, onClose }: {
     desc="展示本次同步关联作品的当前状态；后续同步重新处理的作品可能不再列在这里。指标观测已保存不代表已采用为正式指标。">
     <div className="space-y-4" data-testid="platform-sync-details">
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <label>查看阶段 <select aria-label="查看同步阶段" value={stage} onChange={(event) => {
+        <label>查看阶段 <span className="inline-block w-32 align-middle"><Select aria-label="查看同步阶段" value={stage} onChange={(event) => {
           setStage(event.target.value as 'content' | 'metrics')
           setState('')
-        }} className="rounded border border-mist-200 bg-white px-2 py-1.5">
+        }} className="text-sm">
           <option value="content">作品正文</option><option value="metrics">初始指标</option>
-        </select></label>
-        <label>状态 <select aria-label="筛选同步状态" value={state} onChange={(event) => setState(event.target.value)}
-          className="rounded border border-mist-200 bg-white px-2 py-1.5">
+        </Select></span></label>
+        <label>状态 <span className="inline-block w-32 align-middle"><Select aria-label="筛选同步状态" value={state} onChange={(event) => setState(event.target.value)}
+          className="text-sm">
           <option value="">全部状态</option>
           {Object.entries(states).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select></label>
+        </Select></span></label>
         <Button size="sm" variant="ghost" disabled={items.isFetching} onClick={() => void items.refetch()}>刷新明细</Button>
       </div>
       {items.isError && <div role="alert" className="text-sm text-danger">

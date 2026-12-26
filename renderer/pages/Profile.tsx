@@ -361,7 +361,7 @@ function MemoryTab({ account }: { account: Account }) {
             return (
               <div key={g.status} className="border-t border-mist-100 pt-4 first:border-t-0 first:pt-1">
                 <div className="mb-2 flex flex-wrap items-baseline gap-2">
-                  <h4 className="text-sm font-[650] text-mist-800">{g.title}</h4>
+                  <h4 className="text-sm font-semibold text-mist-800">{g.title}</h4>
                   <span className="text-xs text-mist-400">{items.length}</span>
                   {g.desc && <span className="text-xs text-mist-400">{g.desc}</span>}
                 </div>
@@ -781,7 +781,7 @@ function SamplesTab({ account }: { account: Account }) {
                   <FileText className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-[650] leading-[1.45] text-mist-800">{s.title}</div>
+                  <div className="truncate text-sm font-semibold leading-[1.45] text-mist-800">{s.title}</div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-400">
                     <span>{s.char_count.toLocaleString()} 字</span>
                     <span>·</span>

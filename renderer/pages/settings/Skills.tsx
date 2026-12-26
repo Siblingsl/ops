@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Badge, Button, Card, CardHeader, Empty, FormatBadge, Input, Notice, PageHeader, PageState, platformLabelOf, Tabs } from '@/components/ui'
+import { Badge, Button, Card, CardHeader, Empty, FormatBadge, Input, Notice, PageHeader, PageState, platformLabelOf, Select, Tabs } from '@/components/ui'
 import { api, errorMessage, get, rawRequest } from '@/lib/api'
 import { emptySkillForm, skillFields, skillScopeLabel, type SkillComboWarning, type SkillDefinition, type SkillForm, type SkillImpact, type SkillList } from '@/lib/skills'
 import { useAccounts, useMe } from '@/lib/session'
@@ -70,9 +70,9 @@ function SkillsLibrary() {
           { value: 'all', label: '全部' }, { value: 'personal', label: '我的技能' }, { value: 'workspace', label: '工作区' },
           { value: 'account', label: '账号' }, { value: 'builtin', label: '内置' },
         ]} />} action={<div className="flex items-center gap-2">
-          {tab === 'account' && <select aria-label="账号" value={accountFilter} onChange={e => setAccountFilter(e.target.value)} className="h-8 rounded border border-mist-200 text-sm">
+          {tab === 'account' && <span className="w-44 shrink-0"><Select aria-label="账号" value={accountFilter} onChange={e => setAccountFilter(e.target.value)} className="text-sm">
             <option value="">选择账号查看专属技能</option>{accounts.data?.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
-          </select>}
+          </Select></span>}
           <div className="relative w-44"><Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-mist-400" />
             <Input value={q} onChange={e => setQ(e.target.value)} placeholder="搜索名称、用途、触发" className="h-8 pl-8 text-sm" /></div>
         </div>} />

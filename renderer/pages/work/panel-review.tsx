@@ -239,7 +239,7 @@ export function PanelReviewCard({ workId }: { workId: string }) {
         <div className="mt-3 space-y-2" data-testid="panel-seats">
           {seats.map((seat, index) => <SeatCard key={`${seat.audience}-${index}`} reviewID={latest.id} seat={seat} index={index} decisions={decisions} onDecision={record} />)}
         </div>
-        {latest.status === 'partial' && <p className="mt-2 text-[11.5] text-gamboge-700" data-testid="panel-partial-copy">部分席位失败：仅显示成功席意见，失败席标为“本席未完成”，不补写空白意见。</p>}
+        {latest.status === 'partial' && <p className="mt-2 text-xs text-gamboge-700" data-testid="panel-partial-copy">部分席位失败：仅显示成功席意见，失败席标为“本席未完成”，不补写空白意见。</p>}
         <p className="mt-2 text-xs text-mist-400">采纳/忽略只记录在本机，不会修改作品或写入复盘报告。</p>
       </>}
     </>}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Button, Badge, Notice, cn } from '@/components/ui'
+import { Button, Badge, Notice, Select, cn } from '@/components/ui'
 import { Dialog } from '@/components/dialog'
 import { ApiError, errorMessage, get, post } from '@/lib/api'
 import type { WorkflowStep, WorkflowTemplate } from '@/lib/agent'
@@ -143,11 +143,11 @@ export function WorkflowTemplateDialog({ open, onClose, templates, accountID, ac
                     onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
                     className={cn('mt-1 w-full rounded-lg border px-3 py-2 text-sm font-normal outline-none', bad ? 'border-danger bg-red-50' : 'border-mist-200 focus:border-ink-400')} />
                 ) : (
-                  <select value={values[key] ?? ''} onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
-                    className={cn('mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm font-normal outline-none', bad ? 'border-danger bg-red-50' : 'border-mist-200 focus:border-ink-400')}>
+                  <Select value={values[key] ?? ''} onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
+                    className={cn('mt-1 text-sm font-normal', bad && '!border-danger !bg-red-50')}>
                     <option value="">请选择</option>
                     {options.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-                  </select>
+                  </Select>
                 )}
               </label>
             })}

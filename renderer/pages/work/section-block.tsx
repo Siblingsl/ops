@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { confirm, Dialog } from '@/components/dialog'
 import { RefsNote, sendFeedback } from '@/components/refs'
 import { type EditorHandle, PlainEditor, RichEditor } from '@/components/section-editor'
-import { Badge, Button, cn, IconButton, MoreMenu, Notice } from '@/components/ui'
+import { Badge, Button, cn, IconButton, MoreMenu, Notice, Select } from '@/components/ui'
 import { VoiceButton, voiceSupported } from '@/components/voice'
 import { aiError } from '@/lib/ai-error'
 import { ApiError, errorMessage, get, post, put, stream } from '@/lib/api'
@@ -722,13 +722,13 @@ export const SectionBlock = memo(function SectionBlock({
                   placeholder="本段临时指令（可选），起草/改写/扩写/缩写都会带上"
                   className="h-8 min-w-0 flex-1 rounded-md border border-mist-200 bg-white px-2.5 text-xs text-mist-800 outline-none placeholder:text-mist-400 focus:border-ink-300"
                 />
-                <select aria-label="本段模型档位" value={tier} onChange={(e) => setTier(e.target.value as typeof tier)} title="只对这一段的下一次生成生效；默认跟随偏好设置"
-                  className="h-8 shrink-0 cursor-pointer rounded-md border border-mist-200 bg-white px-1.5 text-xs text-mist-600 outline-none focus:border-ink-300">
+                <span className="w-40 shrink-0"><Select aria-label="本段模型档位" value={tier} onChange={(e) => setTier(e.target.value as typeof tier)} title="只对这一段的下一次生成生效；默认跟随偏好设置"
+                  className="text-xs">
                   <option value="">档位：跟随偏好</option>
                   <option value="economy">经济</option>
                   <option value="standard">标准</option>
                   <option value="quality">高质量</option>
-                </select>
+                </Select></span>
               </div>
               {(chipsOpen || instruction.trim() !== '') && <div className="flex flex-wrap gap-1">
                 {toneChips.map((c) => (

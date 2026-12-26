@@ -13,14 +13,6 @@
   container-type: inline-size;
 }
 
-/* UI-04：Agent 页面文字下限 12px；卡片说明 12/18，正文 14/24，标题 18/26。 */
-.desktop-agent-workspace [class~='text-[10px]'],
-.desktop-agent-workspace [class~='text-[10.5px]'],
-.desktop-agent-workspace [class~='text-[11px]'] {
-  font-size: var(--agent-meta) !important;
-  line-height: var(--agent-meta-line) !important;
-}
-
 /* ---------- UI-01 会话头 ---------- */
 .desktop-agent-header {
   display: flex;

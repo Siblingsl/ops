@@ -3,7 +3,7 @@ import { Bot, CalendarDays, Link2, Lock, Plus, Send, Trash2, Users } from 'lucid
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { Dialog } from '@/components/dialog'
-import { Badge, Button, Card, Empty, Input, Notice, PageLoading, PageState } from '@/components/ui'
+import { Badge, Button, Card, Empty, Input, Notice, PageLoading, PageState, Select } from '@/components/ui'
 import { api, errorMessage, get } from '@/lib/api'
 import { useMe } from '@/lib/session'
 
@@ -262,9 +262,9 @@ function BindingEditor({ botId, onClose }: { botId: string; onClose: () => void 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <Input value={chatId} onChange={e => setChatId(e.target.value)} placeholder="chat_id（oc_…）" className="min-w-0 flex-1" />
           <div className="flex items-center gap-2">
-            <select aria-label="会话类型" value={chatType} onChange={e => setChatType(e.target.value)} className="h-9 rounded-lg border border-mist-200 bg-white px-2 text-sm text-mist-700">
+            <span className="w-36 shrink-0"><Select aria-label="会话类型" value={chatType} onChange={e => setChatType(e.target.value)} className="h-9 text-sm">
               <option value="group">群聊</option><option value="p2p">私聊</option>
-            </select>
+            </Select></span>
             <Button loading={busy} disabled={!chatId.trim()} onClick={() => void save()}>保存绑定</Button>
           </div>
         </div>

@@ -87,7 +87,7 @@ export default function SearchPage() {
     <div className="mx-auto max-w-[1120px] animate-fade-in">
       <div className="mb-5 flex items-end gap-5">
         <div className="min-w-0">
-          <h1 className="m-0 text-3xl font-[650] leading-[1.35] text-mist-900">搜索</h1>
+          <h1 className="m-0 text-3xl font-semibold leading-[1.35] text-mist-900">搜索</h1>
           <p className="m-0 mt-2 max-w-[680px] text-xs leading-[1.75] text-mist-500">
             在当前工作区的作品、选题、素材和风格样本里查找。按 Ctrl+K 可随时打开快速搜索。
           </p>
@@ -109,7 +109,7 @@ export default function SearchPage() {
               onClick={() => setType(t.value)}
               className={cn(
                 'inline-flex cursor-pointer items-center rounded-lg px-4 py-2 text-sm font-medium transition-all',
-                type === t.value ? 'bg-white font-[650] text-ink-600 shadow-card' : 'text-mist-500 hover:text-mist-800',
+                type === t.value ? 'bg-white font-semibold text-ink-600 shadow-card' : 'text-mist-500 hover:text-mist-800',
               )}
             >
               {t.label}
@@ -138,7 +138,7 @@ export default function SearchPage() {
       </div>
       {!query ? (
         <Card className="overflow-hidden p-0">
-          <div className="flex items-center gap-2 border-b border-mist-100 px-5 py-3.5 text-sm font-[650] text-mist-900"><Star className="size-4 text-gamboge-500" />我的收藏</div>
+          <div className="flex items-center gap-2 border-b border-mist-100 px-5 py-3.5 text-sm font-semibold text-mist-900"><Star className="size-4 text-gamboge-500" />我的收藏</div>
           {(stars.data ?? []).length === 0 ? <p className="px-5 py-4 text-sm text-mist-400">在搜索结果或作品列表里点星标即可收藏，方便下次快速找到。</p> : (
             <ul className="divide-y divide-mist-100">
               {stars.data!.map((s) => (
@@ -160,7 +160,7 @@ export default function SearchPage() {
         </Card>
       ) : searchPage.isLoading ? <div className="flex justify-center py-16"><Spinner /></div> : items.length === 0 ? (
         <Empty icon={<SearchIcon className="size-[22px]" />} title="没有找到相关内容" desc={filters ? '换个说法试试，或放宽筛选条件。' : '换个说法试试，或减少关键词。'}
-          className="min-h-[340px] px-6 py-11 [&>div:first-child]:size-[50px] [&>p:first-of-type]:text-lg [&>p:first-of-type]:font-[650] [&>p:first-of-type]:text-mist-900 [&>p:nth-of-type(2)]:text-xs [&>p:nth-of-type(2)]:leading-[1.7] [&>div:last-child]:mt-4"
+          className="min-h-[340px] px-6 py-11 [&>div:first-child]:size-[50px] [&>p:first-of-type]:text-lg [&>p:first-of-type]:font-semibold [&>p:first-of-type]:text-mist-900 [&>p:nth-of-type(2)]:text-xs [&>p:nth-of-type(2)]:leading-[1.7] [&>div:last-child]:mt-4"
           action={filters ? <Button onClick={() => update({ type: '', account: '', status: '', days: '' })}>清除筛选</Button> : <Button onClick={() => setQ('')}>清空关键词</Button>} />
       ) : (
         <Card className="divide-y divide-mist-100 overflow-hidden">

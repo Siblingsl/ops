@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Check, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Button, Card, Notice } from '@/components/ui'
+import { Button, Card, Notice, Select } from '@/components/ui'
 import { errorMessage, post } from '@/lib/api'
 import type { Section, Work } from '@/lib/types'
 import { VisualCardsPreview } from './VisualCardsPreview'
@@ -235,19 +235,19 @@ export function ManualVisualCards({
           </>}
         </div>
         {card.type !== 'cover' && card.type !== 'end' && <label className="mb-2 block text-xs font-medium text-mist-500">卡片类型
-          <select aria-label="卡片类型" className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2" value={card.type}
+          <Select aria-label="卡片类型" className="mt-1" value={card.type}
             disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => changeType(current, event.target.value as ManualCardType, selectedSections))}>
             <option value="point">要点</option><option value="quote">引用</option><option value="compare" disabled={selectedSections.length < 2}>对照</option>
-          </select>
+          </Select>
         </label>}
         {card.type === 'compare' ? <div className="grid gap-2 sm:grid-cols-2">
           {([0, 1] as const).map((slot) => <label key={slot} className="block text-xs font-medium text-mist-500">{slot === 0 ? '左侧来源段落' : '右侧来源段落'}
-            <select aria-label={slot === 0 ? '左侧来源段落' : '右侧来源段落'} value={card.section_ids[slot] ?? ''} disabled={!canWrite || busy} className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2"
-              onChange={(event) => changeSource(slot, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</select>
+            <Select aria-label={slot === 0 ? '左侧来源段落' : '右侧来源段落'} value={card.section_ids[slot] ?? ''} disabled={!canWrite || busy} className="mt-1"
+              onChange={(event) => changeSource(slot, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</Select>
           </label>)}
         </div> : <label className="mb-2 block text-xs font-medium text-mist-500">来源段落
-          <select aria-label="来源段落" value={card.section_ids[0] ?? ''} disabled={!canWrite || busy} className="mt-1 h-8 w-full rounded-md border border-mist-200 bg-white px-2"
-            onChange={(event) => changeSource(0, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</select>
+          <Select aria-label="来源段落" value={card.section_ids[0] ?? ''} disabled={!canWrite || busy} className="mt-1"
+            onChange={(event) => changeSource(0, event.target.value)}>{sourceOptions.map((section) => <option key={section.id} value={section.id}>{section.heading || `段落 ${section.position}`}</option>)}</Select>
         </label>}
         <label className="block text-xs font-medium text-mist-500">标题
           <input aria-label="标题" value={card.headline} maxLength={120} disabled={!canWrite || busy} onChange={(event) => editCard(index, (current) => ({ ...current, headline: event.target.value }))} className="mt-1 h-8 w-full rounded-md border border-mist-200 px-2 text-xs" />

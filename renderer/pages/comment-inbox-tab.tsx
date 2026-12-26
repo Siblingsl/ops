@@ -96,7 +96,7 @@ function CommentCard({ comment, canWrite, onChange }: { comment: InboxComment; c
       </div>
       <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-[1.65] text-mist-800">{comment.content}</p>
       {comment.reply_draft && <div className="mt-2 rounded-lg bg-[color-mix(in_srgb,var(--ops-accent-soft)_52%,var(--ops-surface))] px-2 py-2" data-testid="comment-reply-draft">
-        <p className="flex flex-wrap items-center gap-1.5 text-xs font-[650] text-[var(--ops-accent-ink)]"><MessageSquare className="size-3" />回复草稿（v{comment.reply_revision}）</p>
+        <p className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--ops-accent-ink)]"><MessageSquare className="size-3" />回复草稿（v{comment.reply_revision}）</p>
         <p className="mt-1 text-xs leading-[1.55] text-mist-700">{comment.reply_draft}</p>
       </div>}
       {error && <div className="mt-2"><Notice tone="red">{error}</Notice></div>}
@@ -356,7 +356,7 @@ export default function CommentInboxTab({ account }: { account: Account }) {
             <div className="mt-3 flex flex-wrap gap-1">
               {readerTerms.data?.items.map((item) => (
                 <span key={item.term} className="inline-flex items-center gap-1 rounded-full bg-[var(--ops-subtle)] px-2 py-1 text-xs text-mist-800">
-                  {item.term} <b className="font-[700] text-[var(--ops-accent-ink)]">· {item.doc_freq}</b>
+                  {item.term} <b className="font-bold text-[var(--ops-accent-ink)]">· {item.doc_freq}</b>
                 </span>
               ))}
             </div>

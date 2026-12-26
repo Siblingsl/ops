@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Dialog } from '@/components/dialog'
-import { Badge, Button, Card, cn, Input, Notice, Textarea } from '@/components/ui'
+import { Badge, Button, Card, cn, Input, Notice, Select, Textarea } from '@/components/ui'
 import { type AgentAction, useAgentBootstrap } from '@/lib/agent'
 import { invalidateAgentAction, type AgentMutationTarget } from '@/lib/agent-invalidate'
 import { trackAgentEvent } from '@/lib/agent-telemetry-client'
@@ -424,7 +424,7 @@ function ActionCard({ action, locked, running, busy, progress, secret, onDismiss
           <div className="whitespace-pre-wrap break-words rounded bg-mist-50 p-2 text-mist-500"><span className="mb-1 block text-xs">当前</span>{change.before || '（空）'}</div>
           <div className={cn('whitespace-pre-wrap break-words rounded p-2', value !== change.before && 'bg-ink-50 text-ink-900')}><span className="mb-1 block text-xs text-mist-500">修改后</span>{value || '（空）'}</div>
         </div>
-        {editable && live && <div className="space-y-2"><label className="block"><span className="sr-only">修改{change.label}</span><Textarea value={value} disabled={locked || preparing} rows={3} onChange={(event) => setEdits((old) => ({ ...old, [change.field]: event.target.value }))} /></label><label className="flex items-center gap-2 text-xs text-mist-500">值类型<select aria-label={`${change.label}的值类型`} disabled={locked || preparing} value={editTypes[change.field] ?? 'text'} onChange={(event) => setEditTypes((old) => ({ ...old, [change.field]: event.target.value as 'text' | 'json' }))}><option value="text">文本</option><option value="json">JSON（数字、开关、列表或对象）</option></select></label></div>}
+        {editable && live && <div className="space-y-2"><label className="block"><span className="sr-only">修改{change.label}</span><Textarea value={value} disabled={locked || preparing} rows={3} onChange={(event) => setEdits((old) => ({ ...old, [change.field]: event.target.value }))} /></label><label className="flex items-center gap-2 text-xs text-mist-500">值类型<Select className="h-8 text-xs" aria-label={`${change.label}的值类型`} disabled={locked || preparing} value={editTypes[change.field] ?? 'text'} onChange={(event) => setEditTypes((old) => ({ ...old, [change.field]: event.target.value as 'text' | 'json' }))}><option value="text">文本</option><option value="json">JSON（数字、开关、列表或对象）</option></Select></label></div>}
       </div>
     })}
     {action.notices.map((notice, index) => <Notice key={index} tone="gray">{notice === 'external_source' ? '本次参考了外部资料，请核对内容' : notice}</Notice>)}

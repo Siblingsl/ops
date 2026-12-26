@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Check, Pencil, RefreshCw, Trash2, Wand2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Button, Card, Notice } from '@/components/ui'
+import { Button, Card, Notice, Select } from '@/components/ui'
 import { errorMessage, get, patch, post } from '@/lib/api'
 import type { Asset, CXVisualDNAVersion, Section, Work } from '@/lib/types'
 import { ManualVisualCards } from './ManualVisualCards'
@@ -308,7 +308,7 @@ export function VisualPlanPanel({ work, canWrite }: { work: Work; canWrite: bool
 
             <fieldset disabled={!canWrite || busy || saving} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <label className="text-xs font-medium text-mist-600">视觉 DNA
-                <select aria-label="视觉 DNA" className="mt-1 h-9 w-full rounded-md border border-mist-200 bg-white px-2 text-xs"
+                <Select aria-label="视觉 DNA" className="mt-1 h-9 text-xs"
                   value={selectedDNAVersion === null ? '' : String(selectedDNAVersion)} onChange={(event) => {
                     const version = event.target.value ? Number(event.target.value) : null
                     setSelectedDNAVersion(version)
@@ -319,17 +319,17 @@ export function VisualPlanPanel({ work, canWrite }: { work: Work; canWrite: bool
                   }}>
                   <option value="">普通模板，不使用视觉 DNA</option>
                   {visualDNA?.version && visualDNA.tokens && <option value={String(visualDNA.version)}>使用当前视觉 DNA v{visualDNA.version}</option>}
-                </select>
+                </Select>
               </label>
               <label className="text-xs font-medium text-mist-600">模板
-                <select className="mt-1 h-9 w-full rounded-md border border-mist-200 bg-white px-2 text-xs" value={template} onChange={(event) => setTemplate(event.target.value as 'editorial' | 'swiss')}>
+                <Select className="mt-1 h-9 text-xs" value={template} onChange={(event) => setTemplate(event.target.value as 'editorial' | 'swiss')}>
                   <option value="editorial">Editorial · 大标题</option><option value="swiss">Swiss · 网格数字</option>
-                </select>
+                </Select>
               </label>
               <label className="text-xs font-medium text-mist-600">比例
-                <select className="mt-1 h-9 w-full rounded-md border border-mist-200 bg-white px-2 text-xs" value={ratio} onChange={(event) => setRatio(event.target.value as '1:1' | '3:4' | '9:16')}>
+                <Select className="mt-1 h-9 text-xs" value={ratio} onChange={(event) => setRatio(event.target.value as '1:1' | '3:4' | '9:16')}>
                   <option value="3:4">3:4 · 默认</option><option value="1:1">1:1</option><option value="9:16">9:16</option>
-                </select>
+                </Select>
               </label>
               <div className="text-xs font-medium text-mist-600">图片来源
                 <div className="mt-1 max-h-24 space-y-1 overflow-y-auto rounded-md border border-mist-100 p-2">

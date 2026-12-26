@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { errorMessage, get, patch, post } from '@/lib/api'
 import type { Work } from '@/lib/types'
 import { availablePlatforms, platformDescriptor } from '../../shared/platform-registry'
-import { Button } from './ui'
+import { Button, Select } from './ui'
 import { XhsManualFallbackBar } from './xhs-manual-fallback'
 
 interface ManifestCheck {
@@ -546,7 +546,7 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                 <div data-testid="publish-bilibili-partition" className="mt-1.5 ml-11 rounded-lg border border-mist-200 bg-white p-2">
                   <div className="text-xs font-semibold text-mist-800">投稿分区（tid）</div>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <select
+                    <span className="w-44 shrink-0"><Select
                       data-testid="publish-bilibili-tid-select"
                       aria-label="选择 B 站投稿分区"
                       disabled={pending === 'bilibili:tid'}
@@ -555,13 +555,13 @@ export function PublishManifestPanel({ work, compact = false }: { work: Work; co
                         const next = BILIBILI_PARTITIONS.find((item) => item.tid === event.target.value)
                         if (next) void saveBilibiliTid(next.tid, next.label)
                       }}
-                      className="rounded border border-mist-200 bg-white px-1.5 py-1 text-xs text-mist-800 disabled:opacity-50"
+                      className="text-xs"
                     >
                       <option value="">请选择投稿分区</option>
                       {BILIBILI_PARTITIONS.map((item) => (
                         <option key={item.tid} value={item.tid}>{item.label}（tid {item.tid}）</option>
                       ))}
-                    </select>
+                    </Select></span>
                     {pending === 'bilibili:tid' && <span className="text-xs text-mist-500">保存中…</span>}
                     {bilibiliTid && (
                       <span data-testid="publish-bilibili-tid-current" className="text-xs text-mist-500">

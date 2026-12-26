@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BookOpen, Check, ChevronRight, Globe2, KeyRound, Link2, Loader2, LockKeyhole, Terminal } from 'lucide-react'
-import { Button, Notice } from '@/components/ui'
+import { Button, Notice, Select } from '@/components/ui'
 import { BackToSettings } from '@/components/back-to-settings'
 import { api } from '@/lib/api'
 import type { DesktopMcpOAuthInput, DesktopMcpOAuthStatus } from '@/lib/desktop-presentation'
@@ -458,11 +458,11 @@ export default function Plugins() {
           </label>
           <label className="block">
             <span className="text-xs text-mist-600">传输方式</span>
-            <select className="mt-1 w-full rounded-md border border-mist-200 px-3 py-2 text-sm"
+            <Select className="mt-1 text-sm"
               value={draft.transport} onChange={(e) => setDraft({ ...draft, transport: e.target.value as 'stdio' | 'http' })}>
               <option value="stdio">本机 stdio</option>
               <option value="http">远程 HTTP (https)</option>
-            </select>
+            </Select>
           </label>
           {draft.transport === 'stdio' && <>
             <label className="block">
