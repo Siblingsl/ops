@@ -1,5 +1,6 @@
 // AI 对话页的纯逻辑与状态词典（docs/38 §7～§9、§20.2）。
 // 放在 .js + .d.ts 是为了让 node:test 直接导入同一份实现，避免测试另抄一套规则。
+import { windowToolStepTitle, windowToolTitle } from '../../shared/browser-tools.ts'
 
 export const MODE_LABELS = {
   discuss: '讨论',
@@ -296,13 +297,140 @@ export function shouldPromptDraftSwitch(currentReviewID, targetID, hasDraft) {
   return !!currentReviewID && currentReviewID !== targetID && !!hasDraft
 }
 
+const WINDOW_OBSERVE_TOOLS = new Set([
+  'bwin_list', 'bwin_compare_snapshots', 'bwin_snapshot', 'bwin_screenshot', 'bwin_wait_for', 'bwin_tabs', 'bwin_read_memory',
+])
+
+function windowProjectionOf(call) {
+  if (!call || typeof call !== 'object') return null
+  const raw = call.window && typeof call.window === 'object' ? call.window : {}
+  const id = String(raw.window_id ?? raw.id ?? call.window_id ?? call.windowId ?? '').trim()
+  const ordinalRaw = Number(raw.ordinal ?? raw.window_ordinal ?? call.window_ordinal ?? call.windowOrdinal ?? raw.order ?? 0)
+  const ordinal = Number.isFinite(ordinalRaw) && ordinalRaw > 0 ? Math.trunc(ordinalRaw) : 0
+  const rawLabel = String(raw.label ?? raw.window_label ?? raw.name ?? call.window_label ?? call.windowLabel ?? '').trim()
+  if (!id && !ordinal && !rawLabel) return null
+  const label = rawLabel.startsWith('#') ? rawLabel : rawLabel ? (ordinal ? `#${ordinal} ${rawLabel}` : rawLabel) : `#${ordinal}`
+  return { id, window_id: id, ordinal, label }
+}
+
+function windowKeyOf(projection) {
+  if (!projection) return ''
+  return projection.id || (projection.ordinal ? `ordinal:${projection.ordinal}` : `label:${projection.label}`)
+}
+
+function isWindowToolCall(call) {
+  const name = String(call?.name || '')
+  return name.startsWith('bwin_') || name.startsWith('bwin:')
+}
+
+function windowCallStatus(status) {
+  const value = String(status || '').trim()
+  if (value === 'running') return 'running'
+  if (['error', 'failed', 'interrupted', 'cancelled'].includes(value)) return 'failed'
+  if (value === 'skipped') return 'skipped'
+  return 'done'
+}
+
+function mergeWindowStatus(left, right) {
+  const rank = { failed: 4, running: 3, waiting: 2, skipped: 1, done: 0 }
+  return (rank[right] || 0) > (rank[left] || 0) ? right : left
+}
+
+function windowCallArgs(call) {
+  if (call?.args && typeof call.args === 'object') return call.args
+  if (call?.arguments && typeof call.arguments === 'object') return call.arguments
+  return {}
+}
+
+function buildWindowRows(calls) {
+  const rows = []
+  for (const [index, call] of calls.entries()) {
+    const projection = windowProjectionOf(call)
+    const windowKey = windowKeyOf(projection)
+    const toolName = String(call.name || '')
+    const title = windowToolStepTitle(toolName, windowCallArgs(call))
+    const status = windowCallStatus(call.status)
+    const durationMs = Number(call.duration_ms) || 0
+    const objects = Array.isArray(call.object_refs) ? call.object_refs.slice(0, 3) : []
+    const observe = WINDOW_OBSERVE_TOOLS.has(toolName)
+    const previous = rows[rows.length - 1]
+    if (previous && observe && previous._observe && windowKey && previous._windowKey === windowKey) {
+      previous.count += 1
+      previous.durationMs += durationMs
+      previous.status = mergeWindowStatus(previous.status, status)
+      if (previous.title !== title) previous.title = '观察页面'
+      previous.objects = [...previous.objects, ...objects].slice(0, 3)
+      if (!previous.window && projection) previous.window = { ...projection }
+      continue
+    }
+    const row = {
+      id: `window-step-${call.id || `${index + 1}-${toolName || 'step'}`}`,
+      title: title || windowToolTitle(toolName),
+      count: 1,
+      status,
+      durationMs,
+      read: observe,
+      objects,
+      _observe: observe,
+      _windowKey: windowKey,
+    }
+    if (projection) row.window = { ...projection }
+    rows.push(row)
+  }
+  return rows
+}
+
+function attachPlanWindows(rows, steps, calls) {
+  return rows.map((row, index) => {
+    const step = steps[index] || {}
+    const id = step.id || row.id
+    const matches = calls.filter((call) => call.step_id === id)
+    for (const call of matches) {
+      const projection = windowProjectionOf(call)
+      if (projection) {
+        row.window = { ...projection }
+        break
+      }
+    }
+    return row
+  })
+}
+
+function applyWindowGrouping(rows) {
+  const groupsByKey = new Map()
+  for (const row of rows) {
+    delete row._observe
+    delete row._windowKey
+    if (!row.window) continue
+    const key = windowKeyOf(row.window)
+    if (!groupsByKey.has(key)) groupsByKey.set(key, { window: { ...row.window }, status: 'done', rows: [] })
+    const group = groupsByKey.get(key)
+    group.rows.push(row)
+    group.status = mergeWindowStatus(group.status, row.status)
+  }
+  if (!groupsByKey.size) return { rows, groups: [], multiWindow: false }
+  const groups = [...groupsByKey.values()].sort((a, b) => (a.window.ordinal || 999) - (b.window.ordinal || 999))
+  const grouped = groups.flatMap((group) => group.rows)
+  const loose = rows.filter((row) => !row.window)
+  return { rows: [...grouped, ...loose], groups, multiWindow: groups.length > 1 }
+}
+
 export function buildRunTimeline({ plan, toolCalls, actions } = {}) {
   const calls = Array.isArray(toolCalls) ? toolCalls.filter((call) => !TIMELINE_META_TOOLS.has(call.name)) : []
   const steps = Array.isArray(plan && plan.steps) ? plan.steps : []
   const states = Array.isArray(plan && plan.step_states) ? plan.step_states : []
   const cards = Array.isArray(actions) ? actions : []
   if (!calls.length && !steps.length && !cards.length) return null
-  const rows = steps.length ? rowsFromPlan(steps, states, calls) : rowsFromDomains(calls)
+  const windowCalls = calls.filter(isWindowToolCall)
+  const plainCalls = calls.filter((call) => !isWindowToolCall(call))
+  let rows
+  if (steps.length) {
+    rows = attachPlanWindows(rowsFromPlan(steps, states, calls), steps, calls)
+  } else if (windowCalls.length) {
+    rows = [...buildWindowRows(windowCalls), ...(plainCalls.length ? rowsFromDomains(plainCalls) : [])]
+  } else {
+    rows = rowsFromDomains(calls)
+  }
   const pendingCards = cards.filter((action) => ['pending', 'needs_input'].includes(action.status))
   if (pendingCards.length) {
     rows.push({
@@ -328,7 +456,11 @@ export function buildRunTimeline({ plan, toolCalls, actions } = {}) {
     : waiting ? `已处理 ${objects} 项，${rows.some((row) => row.status === 'waiting') ? '有 1 项待你处理' : ''}`
       : running ? `正在处理 ${objects} 项`
         : `${allRead ? '已读取' : '已处理'} ${objects} 项${allRead ? '资料' : ''}${durations ? `，用时 ${formatDuration(durations)}` : ''}`
-  return { title, status, durationMs: durations, objects, rows }
+  const grouped = applyWindowGrouping(rows)
+  return {
+    title, status, durationMs: durations, objects,
+    rows: grouped.rows, groups: grouped.groups, multiWindow: grouped.multiWindow,
+  }
 }
 
 function rowsFromDomains(calls) {
