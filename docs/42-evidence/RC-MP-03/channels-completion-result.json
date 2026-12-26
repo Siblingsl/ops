@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T09:10:11Z",
-  "scope": "TP-Q03 视频号后续补齐：内容采集、完整指标映射、镜像观测确认采用、单作品与到期指标刷新",
+  "generated_at": "2026-12-26T09:31:00Z",
+  "scope": "TP-Q03 视频号后续补齐：内容采集、完整指标映射、镜像观测确认采用、单作品与到期指标刷新、账号本人人工发表后的首次指标回读",
   "connection": {
     "id": "1297b340-9778-40ce-9c27-faf5393041ca",
     "platform": "wechat_channels",
@@ -69,6 +69,107 @@
         "author_display": "unknown",
         "remote_updated_at": "unknown"
       }
+    }
+  },
+  "manual_publish_readback": {
+    "note": "账号本人在视频号助手草稿箱手动点击「发表」；OPS 未点击发表按钮。",
+    "published_at": "2026-12-26T09:24:53Z",
+    "mirror": {
+      "id": "5d9fec94-f0de-4616-ba93-adecf737cb8d",
+      "external_id_suffix": "DA",
+      "remote_content_type": "wechat_channels_video",
+      "remote_status": "published",
+      "title": "视频描述",
+      "content_state": "complete",
+      "body_text_present": true,
+      "body_text_first_line": "视频描述 第一段：这是视频号桌面端真机验收的视频描述，用来核对视频上传、短标题、正文与草稿保存回执。",
+      "field_coverage": {
+        "title": "present",
+        "body_text": "present",
+        "body_structure": "unknown",
+        "summary": "unknown",
+        "tags": "unknown",
+        "topics": "unknown",
+        "cover_ref": "unknown",
+        "media_refs": "unknown",
+        "author_display": "unknown",
+        "remote_updated_at": "unknown"
+      }
+    },
+    "account_sync": {
+      "operation_id": "b5f98029-d458-4500-a33c-5e81106f07f8",
+      "requested_mode": "incremental",
+      "effective_mode": "incremental",
+      "status": "succeeded",
+      "stage": "complete",
+      "created_at": "2026-12-26T09:26:31.399045Z",
+      "finished_at": "2026-12-26T09:30:36.049277Z",
+      "counters": {
+        "discovered": 2,
+        "created": 1,
+        "changed": 2,
+        "unchanged": 0,
+        "content_received": 1,
+        "metrics_observed": 2,
+        "metrics_adopted": 0,
+        "pending_confirmation": 2,
+        "failed": 0
+      },
+      "coverage": {
+        "profile": "complete",
+        "catalog": "complete(total_count=2,partition=published)",
+        "content": "complete(capability_state=supported)",
+        "metrics": "complete"
+      },
+      "runs": [
+        {"id": "596c759b-9bc6-4fb3-8603-ceeed32c7bd9", "stage": "profile", "status": "succeeded"},
+        {"id": "150008ab-4df4-4652-86d4-2a554590e677", "stage": "catalog", "status": "succeeded"},
+        {"id": "01ba9274-36da-4c66-ac28-7e266e79d4a5", "stage": "content", "status": "succeeded"},
+        {"id": "3af96c03-fc27-4d36-a1dd-6528ff2ab2cc", "stage": "metrics", "status": "succeeded"}
+      ]
+    },
+    "first_metrics_observation": {
+      "id": "0f4d9996-61c0-4362-9b89-bbb1f8416a06",
+      "run_id": "150008ab-4df4-4652-86d4-2a554590e677",
+      "observed_at": "2026-12-26T09:27:38.93Z",
+      "quality_state": "valid",
+      "match_state": "unmatched",
+      "platform_work_id": "5d9fec94-f0de-4616-ba93-adecf737cb8d",
+      "values": {
+        "view_times": {"unit": "times", "value": 5, "precision": "exact"},
+        "like_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "comment_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "share_times": {"unit": "times", "value": 0, "precision": "exact"},
+        "favorite_count": {"unit": "count", "value": 0, "precision": "exact"},
+        "finish_rate": {"unit": "unknown", "value": 0, "precision": "rounded"},
+        "avg_play_time_sec": {"unit": "unknown", "value": 2, "precision": "rounded"}
+      },
+      "field_paths": {
+        "view_times": "mmfinderassistant.item.readCount",
+        "like_count": "mmfinderassistant.item.likeCount",
+        "comment_count": "mmfinderassistant.item.commentCount",
+        "share_times": "mmfinderassistant.item.forwardCount",
+        "favorite_count": "mmfinderassistant.item.favCount",
+        "finish_rate": "mmfinderassistant.item.fullPlayRate",
+        "avg_play_time_sec": "mmfinderassistant.item.avgPlayTimeSec"
+      },
+      "confirmed": true,
+      "confirm_audit_id": "367ea0a0-05fc-4f5f-ba36-1497735227ad",
+      "confirm_audit_projected_to": "platform_work_mirror",
+      "metric_snapshot_rows": 0,
+      "note": "首次指标由 catalog 阶段内联观测产生；后续 metrics 阶段以空冻结目标完成"
+    },
+    "existing_work_refresh_in_same_sync": {
+      "id": "8a6491c2-6e6f-4d6a-abdc-6d018d8b0f98",
+      "run_id": "150008ab-4df4-4652-86d4-2a554590e677",
+      "platform_work_id": "85e8aa99-b544-43f1-82e3-d778e5d2eb65",
+      "quality_state": "valid",
+      "match_state": "unmatched",
+      "view_times": {"unit": "times", "value": 475, "precision": "exact"},
+      "confirmed": true,
+      "confirm_audit_id": "92707962-de52-419b-a623-b785ddfd3ddf",
+      "confirm_audit_projected_to": "platform_work_mirror",
+      "metric_snapshot_rows": 0
     }
   },
   "metric_mapping": {
@@ -212,11 +313,12 @@
     "real_device": "真实 Electron 桌面端 + 本机 Chrome 159 + C:/opsu3 已登录视频号助手 profile",
     "local_test_db_time_window_adjustments": [
       "为在本地隔离测试库中复核每日 3 次 run 预算，把已结束的历史 account_sync run 与新一轮已结束的 profile/catalog/content run 的 created_at 前移 1 天释放配额，并让 waiting_budget 操作按现有调度续跑；未修改代码中的每日 3 次预算。",
-      "为模拟 6 小时到期窗口，把当时 3 条视频号观测的 created_at 前移 7 小时，使 due_and_recent 真实命中 1 篇；未修改代码中的 6 小时到期窗口与 15 分钟手动刷新冷却。"
+      "为模拟 6 小时到期窗口，把当时 3 条视频号观测的 created_at 前移 7 小时，使 due_and_recent 真实命中 1 篇；未修改代码中的 6 小时到期窗口与 15 分钟手动刷新冷却。",
+      "人工发表后验证轮同样仅在本地隔离测试库前移已结束 run 的 created_at（1 天）释放当日 3 次 run 配额，并把 waiting_budget 操作按现有调度续跑完成 metrics 阶段；未修改代码阈值。"
     ]
   },
   "honest_boundaries": [
-    "OPS 未点击视频号「发表」；TP-Q03 草稿仍在草稿箱等待人工发布。本次指标刷新回读的是账号下既有已发布视频（外部编号后缀 Fg2oBw），不是该草稿人工发表后的首次回读。",
+    "账号本人已在视频号助手草稿箱手动点击「发表」（published_at=2026-12-26T09:24:53Z），OPS 仍从未点击发表；人工发表后的首次指标回读已在本轮通过真实 account_sync 验证并确认采用。",
     "视频号首期仍为镜像优先：观测确认采用后 quality_state=valid、match_state=unmatched，审计 projected_to=platform_work_mirror，不建立本地作品绑定、不写 metric_snapshot。",
     "内容采集只读取 post_list 的完整描述作为 body_text；summary/tags/topics/cover_ref/media_refs/body_structure 等平台未在该接口提供的字段保持 unknown，不补造。",
     "platform_metrics_refresh.wechat_channels.enabled 代码默认仍为 false；默认灰度策略未改，本次仅本地测试库打开验证。"

@@ -15,7 +15,9 @@
 
 同时验证了视频号 ↔ 公众号生态绑定/解绑/重绑（测试后保留绑定），以及视频号 `account_sync` 真实作品与指标回流（`platform_work_mirror` / `platform_metric_observation` 真实落库）。
 
-在首轮验收基础上，已补齐并真机跑通：视频号 `content` 能力探针与正文采集、7 项完整指标映射、镜像优先平台「确认采用」观测、单作品 `metrics_refresh`（界面「刷新此篇指标」）、到期/近期待刷新 `metrics_refresh`（界面「刷新作品指标」）。首轮 `account_sync` 的 `partial` 记录保留为历史；新一轮 `account_sync` 已 `succeeded`（profile/catalog/content/metrics 全部 `complete`，`content_received=1`、`metrics_observed=1`），两次 `metrics_refresh` 均真机 `succeeded` 且产生并被确认采用新观测。详见 `channels-completion-result.json` 与下文「后续补齐真机结果」。
+在首轮验收基础上，已补齐并真机跑通：视频号 `content` 能力探针与正文采集、7 项完整指标映射、镜像优先平台「确认采用」观测、单作品 `metrics_refresh`（界面「刷新此篇指标」）、到期/近期待刷新 `metrics_refresh`（界面「刷新作品指标」）。首轮 `account_sync` 的 `partial` 记录保留为历史；新一轮 `account_sync` 已 `succeeded`（profile/catalog/content/metrics 全部 `complete`，`content_received=1`、`metrics_observed=1`），两次 `metrics_refresh` 均真机 `succeeded` 且产生并被确认采用新观测。
+
+**人工发表后首次指标回读已补齐（2026-12-26 17:24–17:31）**：TP-Q03 草稿由账号本人在视频号助手手动点击「发表」（`published_at=2026-12-26T09:24:53Z`），OPS 侧从未点击发表；随后真实桌面 `account_sync` 操作 `b5f98029-d458-4500-a33c-5e81106f07f8` `succeeded/complete`，发现并建立新作品镜像 `5d9fec94-f0de-4616-ba93-adecf737cb8d`（`content_state=complete`、完整 3 段正文），首次观测 `0f4d9996-61c0-4362-9b89-bbb1f8416a06` 读到 7 项指标并确认采用为 `valid`/`unmatched`（`projected_to=platform_work_mirror`、`metric_snapshot` 0 行）。详见 `channels-completion-result.json`、下文「后续补齐真机结果」与「人工发表后首次指标回读」。
 
 ## 证据文件
 
@@ -24,7 +26,7 @@
 - `channels-published-list.png`：视频号助手「已发布视频」列表（脱敏；验收账号已有 1 条已发布视频，用于证明未多发表本次测试视频）。
 - `publish-task-result.json`：发布任务脱敏结果摘要（状态 `filled`、回读字段、截图资产 ID）。
 - `account-sync-result.json`：首轮 `account_sync` 最终操作、三阶段 run、作品镜像与指标观测脱敏摘要（历史 `partial` 记录）。
-- `channels-completion-result.json`：后续补齐的真机结果摘要（连接能力、新一轮 `account_sync`、完整指标映射、三次确认采用、单作品/到期指标刷新与本地测试库时间窗口调整披露）。
+- `channels-completion-result.json`：后续补齐的真机结果摘要（连接能力、新一轮 `account_sync`、完整指标映射、三次确认采用、单作品/到期指标刷新、账号本人人工发表后的首次指标回读与本地测试库时间窗口调整披露）。
 
 ## 验收项与结果
 
@@ -38,6 +40,7 @@
 | 禁止直发断言 | 通过：`submit-now` 返回 `409 direct_submit_not_supported`；任务保持 `filled`；未点击「发表」，已发布列表未新增本次视频 | `publish-task-result.json`、`channels-published-list.png` |
 | 生态绑定（视频号 ↔ 公众号） | 通过：绑定/解绑/重绑均成功并验证；最终保留绑定 `1ca26be6-3aae-49fa-950e-eb1f3024bbd0` | 生态同步脚本日志 |
 | `account_sync` 作品与指标回流 | 通过：首轮为 `partial`（历史，见 `account-sync-result.json`）；补齐后新一轮 `account_sync` 为 `succeeded`，profile/catalog/content/metrics 全部 `complete`，镜像正文 `complete`、观测 7 项完整落库 | `channels-completion-result.json` |
+| 人工发表后首次指标回读 | 通过：账号本人手动发表 TP-Q03 草稿后，真实桌面 `account_sync`（`b5f98029...`）`succeeded/complete`，发现新作品镜像 `5d9fec94...`、`content_state=complete`，首次观测 `0f4d9996...` 读到 7 项指标并经桌面登录态确认采用（`valid`/`unmatched`、`projected_to=platform_work_mirror`、`metric_snapshot` 0 行） | `channels-completion-result.json`、`workspace/tpq03-account-sync.log` |
 
 ## `account_sync` 真实回流明细
 
@@ -59,6 +62,14 @@
 5. **到期/近期待刷新 `metrics_refresh`（due_and_recent）**：真实 Electron 桌面端账号设置页点击「刷新作品指标」，创建操作 `b492e3e1-3cc1-4eac-966a-419cb5d8e2ac`（`requested_mode=due_and_recent`、`effective_mode=due_and_recent`、`target_scope=due_and_recent`、`target_count=1`）；桌面端领单执行 run `ebf2d326-b0d4-4fd7-bfb0-cd26f254040a`（`stage=metrics`、`status=succeeded`、`coverage.metrics=complete`）；产生新观测 `9e477262-07e3-4763-b940-7a4fc05bb00d`（7 项值一致）；操作最终 `succeeded/complete`、`metrics_observed=1`、`pending_confirmation=1`。随后确认采用该观测成功。
 6. **本地测试库时间窗口调整披露**：为在本地隔离测试库复核每日 3 次 run 预算，把已结束的历史 `account_sync` run 与新一轮已结束的 profile/catalog/content run 的 `created_at` 前移 1 天释放配额，并按现有调度续跑 `waiting_budget` 操作；为模拟 6 小时到期窗口，把当时 3 条视频号观测的 `created_at` 前移 7 小时使 `due_and_recent` 真实命中 1 篇。**仅调整本地测试库时间戳，不修改代码中的每日 3 次预算、15 分钟手动冷却、6 小时到期窗口**；代码中 `platform_metrics_refresh.wechat_channels.enabled` 默认仍为 `false`，仅本地测试库打开验收。
 
+## 人工发表后首次指标回读（2026-12-26 17:24–17:31）
+
+1. **人工发表**：账号本人在视频号助手草稿箱找到 2026-12-26 15:17、青绿色 3:4 封面的 TP-Q03 验收草稿并手动点击「发表」；`published_at=2026-12-26T09:24:53Z`（北京时间 17:24:53）。OPS 侧全程未点击「发表」按钮，原只存草稿/人工交接红线不变。
+2. **真实桌面 `account_sync`**：通过真实 Electron 桌面端 intent 发起操作 `b5f98029-d458-4500-a33c-5e81106f07f8`（`requested_mode=incremental`、`effective_mode=incremental`），最终 `status=succeeded`、`stage=complete`；四阶段 run 均 `succeeded`：`profile` `596c759b-9bc6-4fb3-8603-ceeed32c7bd9`、`catalog` `150008ab-4df4-4652-86d4-2a554590e677`、`content` `01ba9274-36da-4c66-ac28-7e266e79d4a5`、`metrics` `3af96c03-fc27-4d36-a1dd-6528ff2ab2cc`。coverage：`profile=complete`、`catalog=complete(total_count=2, partition=published)`、`content=complete(capability_state=supported)`、`metrics=complete`；counters：`discovered=2, created=1, changed=2, content_received=1, metrics_observed=2, pending_confirmation=2, failed=0`。
+3. **新作品镜像与正文**：`platform_work_mirror` 新增 `5d9fec94-f0de-4616-ba93-adecf737cb8d`（外部编号后缀 `DA`，`remote_content_type=wechat_channels_video`、`remote_status=published`、`title=视频描述`、`content_state=complete`、`initial_metrics_state=complete`）；`body_text` 完整包含 3 段验收描述与 `#视频号 #真机验收`，`field_coverage.title/body_text=present`，平台未提供字段保持 `unknown`。
+4. **首次指标回读与确认采用**：catalog 阶段内联产生观测 `0f4d9996-61c0-4362-9b89-bbb1f8416a06`（指向新镜像 `5d9fec94...`），真实读到 7 项：`view_times=5(times,exact)`、`like_count=0(count,exact)`、`comment_count=0(count,exact)`、`share_times=0(times,exact)`、`favorite_count=0(count,exact)`、`finish_rate=0(unknown,rounded)`、`avg_play_time_sec=2(unknown,rounded)`；初始 `quality_state=needs_confirmation`、`match_state=unmatched`。经真实桌面登录态确认采用后为 `quality_state=valid`、`match_state=unmatched`；审计 `367ea0a0-05fc-4f5f-ba36-1497735227ad` 记录 `projected_to=platform_work_mirror`；`metric_snapshot` 0 行。同一轮对既有作品（后缀 `Fg2oBw`）的新观测 `8a6491c2-6e6f-4d6a-abdc-6d018d8b0f98`（`view_times=475`）也确认采用为 `valid`，审计 `92707962-de52-419b-a623-b785ddfd3ddf`、`projected_to=platform_work_mirror`、`metric_snapshot` 0 行。
+5. **本地测试库时间戳披露**：本轮同样仅在本地隔离测试库把已结束 run 的 `created_at` 前移 1 天释放每日 3 次 run 配额，并按现有调度续跑 `waiting_budget` 操作完成 metrics 阶段；未修改代码中的预算、冷却或到期阈值。
+
 ## 真机校准与修复摘要
 
 - 视频号助手微前端把真实编辑器 DOM 放在同源 iframe（`/micro/content/post/create` 等）；此前直接在该 iframe 的 isolated world 执行会读到空文档，已改为通过主 frame 的 `Runtime.evaluate` 进入同源 iframe 主世界（`contentWindow.eval`）执行，且**不开启任何页面可感知的 CDP 域**（遵守 `isolation.test.cjs` B-04.4）。
@@ -78,8 +89,8 @@
 2. **首轮 `account_sync` `partial` 已被补齐**：首轮记录中 `content=unknown` 是历史状态；补齐后连接 `content` 能力已更新为 `supported`，新一轮 `account_sync` 为 `succeeded`，四阶段覆盖全部 `complete`（旧记录保留在 `account-sync-result.json` 以保持验收可追溯）。
 3. **`content` / 指标采集已补齐但仍有字段边界**：`content` 已能从 `post_list` 读取完整视频描述并写入镜像 `body_text`；summary/tags/topics/cover_ref/media_refs/body_structure 等接口未提供字段保持 `unknown`，不补造。指标已覆盖 7 项真实字段，缺失字段仍不写 0。
 4. **`metrics_refresh` 已真机验证**：单作品 explicit 与到期/近期 due_and_recent 两条路径均通过真实桌面 UI 触发、桌面在线跑通并产生新观测；镜像优先口径下确认采用只置观测 `quality_state=valid`、不写 `metric_snapshot`，视频号首期仍未建立本地作品绑定列。
-5. **未执行人工发表、未验证草稿人工发表后的首次指标回读**：草稿保留在视频号助手草稿箱，等待人工发布；已发布列表未新增本次测试视频。本次指标刷新回读的是账号下既有已发布视频（后缀 `Fg2oBw`），不能宣称已完成“草稿人工发表后首次指标回读”。
-6. **执行时间与清理**：首轮验收前曾有一次被取消的 `account_sync` 旧操作（因 adapter 版本缺失未领到 run，已清理该次测试 run）；补齐轮为在本地隔离测试库复核每日 3 次预算与 6 小时到期窗口，对已结束 run / 已有观测的 `created_at` 做了向前偏移（详见 `channels-completion-result.json` 的 `local_test_db_time_window_adjustments`），未修改生产代码阈值；`platform_metrics_refresh.wechat_channels.enabled` 代码默认仍为 `false`，仅本地测试库打开验收。
+5. **人工发表后首次指标回读已补齐**：TP-Q03 草稿已由账号本人于 2026-12-26 17:24:53（北京时间）在视频号助手手动发表；真实桌面 `account_sync`（`b5f98029...`）随后发现新作品镜像 `5d9fec94...` 并完成首次 7 项指标回读与确认采用。OPS 仍从未点击「发表」，不代发红线保持不变。
+6. **执行时间与清理**：首轮验收前曾有一次被取消的 `account_sync` 旧操作（因 adapter 版本缺失未领到 run，已清理该次测试 run）；补齐轮与人工发表回读轮为在本地隔离测试库复核每日 3 次预算、6 小时到期窗口，对已结束 run / 已有观测的 `created_at` 做了向前偏移（详见 `channels-completion-result.json` 的 `local_test_db_time_window_adjustments`），未修改生产代码阈值；`platform_metrics_refresh.wechat_channels.enabled` 代码默认仍为 `false`，仅本地测试库打开验收。
 7. **frame-context 重构后的最终代码复核**：发布任务 `66299fdb...` 的成功记录产生于原 iframe 主世界实现（曾开启运行时域，违反 B-04.4）；随后按隔离红线重构为 `contentWindow.eval` 包装方案，并已用真机视频号编辑器重新验证同源 iframe 表达式求值、隐藏 file input 标记、DOM 对象句柄返回与 `DOM.setFileInputFiles` 设置文件（诊断验证未点击保存/发表），同时通过桌面全量单测 1192 项（7 skip、0 fail）。未重新生成第二条草稿以避免额外污染账号草稿箱。
 
 ## 验证命令与结果
@@ -88,4 +99,4 @@
 - 服务端编译：`cd server && go build ./...` → 通过。
 - 桌面全量单测：`cd desktop && node --test test/*.test.cjs` → 1192 pass / 7 skip / 0 fail（共 1199）。
 - 渲染器全量单测：`cd renderer && pnpm test:unit` → 570 pass / 0 fail。
-- 真机证据：`workspace/tpq03-run.log`（最终发布任务）、`workspace/tpq03-account-sync.log` / `workspace/tpq03-probe-caps.log` / `workspace/tpq03-verify-caps.log`（首轮账号同步、真实登录能力探针与核验）、`workspace/tpq03-eco-sync.log`（生态绑定）；补齐轮真机脚本 `workspace/tpq03-metrics-refresh-ui.cjs`（作品详情页 explicit 刷新）、`workspace/tpq03-wait-metrics-refresh.cjs`（单作品刷新执行等待）、`workspace/tpq03-metrics-refresh-due.cjs`（账号设置页 due_and_recent 刷新）、`workspace/tpq03-confirm-observation.cjs`（观测确认采用），结构化结果见 `channels-completion-result.json`。
+- 真机证据：`workspace/tpq03-run.log`（最终发布任务）、`workspace/tpq03-account-sync.log` / `workspace/tpq03-probe-caps.log` / `workspace/tpq03-verify-caps.log`（账号同步、真实登录能力探针与核验，最新一轮人工发表后账号同步日志在同文件，操作 `b5f98029...`）、`workspace/tpq03-eco-sync.log`（生态绑定）；补齐轮真机脚本 `workspace/tpq03-metrics-refresh-ui.cjs`（作品详情页 explicit 刷新）、`workspace/tpq03-wait-metrics-refresh.cjs`（单作品刷新执行等待）、`workspace/tpq03-metrics-refresh-due.cjs`（账号设置页 due_and_recent 刷新）、`workspace/tpq03-confirm-observation.cjs`（观测确认采用）、`workspace/tpq03-account-sync.cjs`（真实桌面账号同步）、`workspace/tpq03-watch-op.cjs`（等待续跑操作完成），结构化结果见 `channels-completion-result.json`。
