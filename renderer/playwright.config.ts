@@ -73,6 +73,8 @@ const desktopOnly = [
   'cx13-standards.spec.ts',
   'p10-profile-tab-states.spec.ts',
   's02-ai-models.spec.ts',
+  // AI-31（W9 L8）：AI 接入简化主流程回归（裁决 A：仅追加本文件到 desktopOnly 白名单）。
+  'ai-access-simplify.spec.ts',
   's03-writing-style.spec.ts',
   's04-usage-report.spec.ts',
   's04-data-export.spec.ts',

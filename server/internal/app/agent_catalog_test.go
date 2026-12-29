@@ -751,6 +751,9 @@ func agentClassifiedRouteList() map[string]string {
 		"POST /api/v1/creation-templates/{id}/copy",
 		// TP-01：丢掉灵感可撤销，但入口在收件箱，智能体不提供批量整理工具。
 		"POST /api/v1/inbox/{id}/restore",
+		// AI-09 / AI-53：GET /ai/overview 是只读页面聚合，权限域与 GET /ai/status 相同（登录工作区成员可读），
+		// 仅由 AI 接入页面消费，不作为智能体工具、不新增工具目录条目（Q8=B 保持 55 项）。
+		"GET /api/v1/ai/overview",
 	} {
 		out[r] = "附录 B.2：不提供"
 	}
