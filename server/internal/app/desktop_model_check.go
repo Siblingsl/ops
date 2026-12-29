@@ -245,7 +245,9 @@ func (s *Server) runDesktopModelTest(test desktopModelTest) {
 		}
 		return fmt.Sprintf("收到 %s 图片，共 %d 字节", result.MIME, len(result.Bytes)), nil
 	})
-	allOK := textOK && jsonOK
+	// Q4=A（D-279）：桌面核心通过口径保持 text && json；tools/vision/image_gen
+	// 仅作能力徽标，不成为核心通过门（见 desktopSelfTestCoreOK）。
+	allOK := desktopSelfTestCoreOK(textOK, jsonOK)
 	summary := fmt.Sprintf("模型自检完成：%d/%d 项通过", countDesktopTestOK(results), len(results))
 	if err := s.saveDesktopModelCapabilities(test, results, textOK, jsonOK, toolsOK, visionOK, imageOK, allOK, summary); err != nil {
 		results = append(results, desktopModelTestResult{Key: "save", Label: "保存自检结果", Detail: truncate(err.Error(), 180)})
@@ -272,6 +274,109 @@ func countDesktopTestOK(results []desktopModelTestResult) int {
 		}
 	}
 	return count
+}
+
+// desktopSelfTestCoreOK 保持桌面自检历史核心通过口径：仅 text && json。
+// tools/vision/image_gen 失败只影响能力徽标，不改变模型自检通过状态（Q4=A，D-279）。
+func desktopSelfTestCoreOK(textOK, jsonOK bool) bool {
+	return textOK && jsonOK
+}
+
+// desktopCriteriaCoreTextJSON 是桌面自检统一 detail 的 criteria 常量（docs/52 §4.4）。
+const desktopCriteriaCoreTextJSON = "desktop-core-text-json"
+
+// desktopCapabilityBoolKeys 是桌面 detail 顶层旧版 5 个布尔键（AI-08 保留兼容）。
+var desktopCapabilityBoolKeys = []string{
+	"text_ok", "json_ok", "tools_ok", "vision_ok", "image_gen_ok",
+}
+
+// desktopCapabilityDerived 与桌面 5 项探针一一对应的能力布尔（桌面无 stream/search/audio 探针）。
+type desktopCapabilityDerived struct {
+	TextOK     bool `json:"text_ok"`
+	JSONOK     bool `json:"json_ok"`
+	ToolsOK    bool `json:"tools_ok"`
+	VisionOK   bool `json:"vision_ok"`
+	ImageGenOK bool `json:"image_gen_ok"`
+}
+
+// desktopCapabilityDetail 是 model_capability.detail 的桌面统一 JSON 结构（合法 JSON 文本，零迁移）。
+// 顶层 5 个布尔字段为旧存储形状，保证旧读取方（map[string]bool）与旧客户端继续可读。
+type desktopCapabilityDetail struct {
+	Probes   []desktopModelTestResult `json:"probes"`
+	Derived  desktopCapabilityDerived `json:"derived"`
+	Criteria string                   `json:"criteria"`
+	TestedAt time.Time                `json:"tested_at"`
+
+	TextOK     bool `json:"text_ok"`
+	JSONOK     bool `json:"json_ok"`
+	ToolsOK    bool `json:"tools_ok"`
+	VisionOK   bool `json:"vision_ok"`
+	ImageGenOK bool `json:"image_gen_ok"`
+}
+
+// buildDesktopCapabilityDetail 把 5 项探针结果与权威布尔装入统一结构；
+// 顶层旧 5 布尔键与 derived 同源，避免两处口径漂移。
+func buildDesktopCapabilityDetail(results []desktopModelTestResult,
+	textOK, jsonOK, toolsOK, visionOK, imageOK bool, testedAt time.Time) desktopCapabilityDetail {
+	derived := desktopCapabilityDerived{
+		TextOK: textOK, JSONOK: jsonOK, ToolsOK: toolsOK, VisionOK: visionOK, ImageGenOK: imageOK,
+	}
+	return desktopCapabilityDetail{
+		Probes:     append([]desktopModelTestResult(nil), results...),
+		Derived:    derived,
+		Criteria:   desktopCriteriaCoreTextJSON,
+		TestedAt:   testedAt,
+		TextOK:     textOK,
+		JSONOK:     jsonOK,
+		ToolsOK:    toolsOK,
+		VisionOK:   visionOK,
+		ImageGenOK: imageOK,
+	}
+}
+
+// parseDesktopCapabilityDetail 宽容解析桌面 model_capability.detail（裁决 A，docs/53 §4.8 步骤 3a）：
+//   - 顶层旧 5 布尔键照旧读取；新统一结构的 derived 对象作为缺失键回退；
+//   - 忽略 probes 等嵌套字段（旧实现严格解码 map[string]bool 会因数组/对象整体报错）；
+//   - JSON 语法错误或顶层不是 JSON 对象时仍返回错误，保持两处读取器原错误返回语义；
+//   - 已知布尔键的值类型不符时按缺失（false）处理，不再让路由保存/业务选路整体失败。
+func parseDesktopCapabilityDetail(raw []byte) (map[string]bool, error) {
+	caps := map[string]bool{}
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) == 0 || bytes.Equal(trimmed, []byte("null")) {
+		return caps, nil
+	}
+	var top map[string]json.RawMessage
+	if err := json.Unmarshal(trimmed, &top); err != nil {
+		return nil, err
+	}
+	readBool := func(obj map[string]json.RawMessage, key string) (bool, bool) {
+		rawValue, ok := obj[key]
+		if !ok {
+			return false, false
+		}
+		var value bool
+		if err := json.Unmarshal(rawValue, &value); err != nil {
+			return false, false
+		}
+		return value, true
+	}
+	var derived map[string]json.RawMessage
+	if rawDerived, ok := top["derived"]; ok {
+		// derived 非对象（异常历史数据）时忽略；顶层键仍优先。
+		_ = json.Unmarshal(rawDerived, &derived)
+	}
+	for _, key := range desktopCapabilityBoolKeys {
+		if value, ok := readBool(top, key); ok {
+			caps[key] = value
+			continue
+		}
+		if derived != nil {
+			if value, ok := readBool(derived, key); ok {
+				caps[key] = value
+			}
+		}
+	}
+	return caps, nil
 }
 
 func (s *Server) updateDesktopTest(id uuid.UUID, update func(*desktopModelTest)) {
@@ -311,8 +416,10 @@ func (s *Server) saveDesktopModelCapabilities(test desktopModelTest, results []d
 		test.UserID, test.DeviceID).Scan(&currentRevision); err != nil || currentRevision != test.ConfigRevision {
 		return fmt.Errorf("客户端模型配置版本已变化")
 	}
-	detail := map[string]bool{"text_ok": textOK, "json_ok": jsonOK, "tools_ok": toolsOK,
-		"vision_ok": visionOK, "image_gen_ok": imageOK}
+	// AI-08（docs/52 §4.4 S-03、docs/53 §4.8，Q4=A/D-279；裁决 A 扩写集）：
+	// detail 落统一结构 probes/derived/criteria/tested_at，同时保留顶层旧 5 布尔键；
+	// 通过判定、last_test_ok、config_revision 绑定与“结果未生效”语义均不变。
+	detail := buildDesktopCapabilityDetail(results, textOK, jsonOK, toolsOK, visionOK, imageOK, s.now().UTC())
 	encoded, _ := json.Marshal(detail)
 	toolsValue := toolsOK
 	visionValue := visionOK

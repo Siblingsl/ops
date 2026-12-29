@@ -381,7 +381,7 @@ func (s *Server) workflowStartHandler(w http.ResponseWriter, r *http.Request) er
 		WHERE workspace_id=$1 AND execution_location='server' AND status='active' ORDER BY created_at LIMIT 1`,
 		ws).Scan(&providerID); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
-			return apiErr(http.StatusUnprocessableEntity, "agent_model_unsupported", "还没有可用的模型，请先到模型配置中为智能体对话选择模型")
+			return apiErr(http.StatusUnprocessableEntity, "agent_model_unsupported", "还没有可用的模型，请先到「设置 → AI 接入」中为智能体对话选择模型（原「模型配置」）")
 		}
 		return err
 	}

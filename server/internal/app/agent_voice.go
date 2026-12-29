@@ -331,7 +331,7 @@ func (s *Server) createVoiceTurn(w http.ResponseWriter, r *http.Request) error {
 		// 真实 ASR：沿用既有供应商路由与密钥存储，不静默换供应商、不把失败伪装成空转写。
 		rt, routeErr := s.resolveRoute(r.Context(), "asr")
 		if routeErr != nil {
-			return apiErr(422, "voice_capability_unsupported", "未配置 ASR 供应商路由；请在模型配置中为 asr 任务指定支持转写的供应商")
+			return apiErr(422, "voice_capability_unsupported", "未配置 ASR 供应商路由；请到「设置 → AI 接入」中为 asr 任务指定支持转写的供应商（原「模型配置」）")
 		}
 		actx, client := s.aiClientForRoute(r.Context(), rt)
 		tr, transcribeErr := ai.Transcribe(actx, client, rt.BaseURL, rt.APIKey, rt.Model, in.Filename, in.Audio)
@@ -473,7 +473,7 @@ func (s *Server) synthesizeVoiceTurn(w http.ResponseWriter, r *http.Request) err
 	}
 	rt, routeErr := s.resolveRoute(r.Context(), "tts")
 	if routeErr != nil {
-		return apiErr(422, "voice_capability_unsupported", "未配置 TTS 供应商路由；请在模型配置中为 tts 任务指定支持合成的供应商")
+		return apiErr(422, "voice_capability_unsupported", "未配置 TTS 供应商路由；请到「设置 → AI 接入」中为 tts 任务指定支持合成的供应商（原「模型配置」）")
 	}
 	actx, client := s.aiClientForRoute(r.Context(), rt)
 	audio, mime, speechErr := ai.Speech(actx, client, rt.BaseURL, rt.APIKey, ai.SpeechRequest{
@@ -567,7 +567,7 @@ func (s *Server) createVoiceRealtimeToken(w http.ResponseWriter, r *http.Request
 	}
 	rt, routeErr := s.resolveRoute(r.Context(), "realtime")
 	if routeErr != nil {
-		return apiErr(422, "voice_capability_unsupported", "未配置 realtime 供应商路由；请在模型配置中为 realtime 任务指定支持实时音频的供应商")
+		return apiErr(422, "voice_capability_unsupported", "未配置 realtime 供应商路由；请到「设置 → AI 接入」中为 realtime 任务指定支持实时音频的供应商（原「模型配置」）")
 	}
 	// 短时会话令牌：随机 256bit，10 分钟有效；与本会话绑定（服务端可据此代拨与记账）。
 	token := uuid.New().String() + uuid.New().String()
@@ -748,7 +748,7 @@ func (s *Server) realtimeVoiceProxy(w http.ResponseWriter, r *http.Request) erro
 	}
 	rt, routeErr := s.resolveRoute(r.Context(), "realtime")
 	if routeErr != nil {
-		return apiErr(422, "voice_capability_unsupported", "未配置 realtime 供应商路由")
+		return apiErr(422, "voice_capability_unsupported", "未配置 realtime 供应商路由；请到「设置 → AI 接入」中为 realtime 任务指定支持实时音频的供应商（原「模型配置」）")
 	}
 	upstream, err := realtimeUpstreamURL(rt.BaseURL, rt.Model)
 	if err != nil {

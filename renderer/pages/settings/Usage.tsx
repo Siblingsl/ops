@@ -157,8 +157,14 @@ function UsageStats() {
             <>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-mist-100" data-testid="usage-limit-progress"><div className={cn('h-full rounded-full', pct > 90 ? 'bg-danger' : pct > 70 ? 'bg-gamboge-400' : 'bg-ink-500')} style={{ width: `${pct}%` }} /></div>
               <div className="mt-1.5 text-xs text-mist-500">上限 {fmtNum(data.limit.daily_tokens)} token · 已用 {Math.round(pct)}%</div>
+              {/* AI-29（B07a / §6.3 Q7=A，D-279）：上限唯一编辑位置为 /settings/budget；AI 接入高级区仅摘要+跳转，本页保持只读。 */}
+              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-mist-400" data-testid="usage-limit-links">
+                <Link to="/settings/budget" data-testid="usage-limit-edit-link" className="text-ink-600 underline">调整每日上限</Link>
+                <span aria-hidden="true">·</span>
+                <Link to="/settings/models?focus=advanced" data-testid="usage-limit-ai-access-link" className="text-ink-600 underline">AI 接入高级区摘要</Link>
+              </div>
             </>
-          ) : <div className="mt-2 text-xs text-mist-400">未设上限 · <Link to="/settings/models" className="text-ink-600 underline">设置</Link></div>}
+          ) : <div className="mt-2 text-xs text-mist-400">未设上限 · <Link to="/settings/budget" data-testid="usage-limit-setting-link" className="text-ink-600 underline">设置</Link></div>}
         </Card>
         <Card className="p-5">
           <div className="text-xs text-mist-500">区间合计</div>

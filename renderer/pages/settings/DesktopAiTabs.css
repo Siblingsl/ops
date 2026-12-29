@@ -1,0 +1,110 @@
+/* AI-28（B06/Q1=A）：桌面「AI 接入」三页签共享壳层局部样式。
+   仅布局/间距/状态色，沿用桌面蓝色盘 #265CE8 / #F8FAFD / 白卡 / #182238 与 --ops-* token，不新增全局 token。 */
+.ai-access-tabs-shell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-access-tabs-header {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ops-border, #e2e7f0);
+  border-radius: 12px;
+  background: var(--ops-surface, #ffffff);
+  box-shadow: 0 1px 2px rgb(24 34 56 / 0.04);
+}
+
+.ai-access-tabs-heading {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-access-tabs-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ops-accent, #265ce8);
+}
+
+.ai-access-tabs-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-muted, #525e73);
+}
+
+.ai-access-tabs-nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--ops-subtle, #f1f4f9);
+}
+
+.ai-access-tabs-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ops-muted, #525e73);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-access-tabs-tab:hover {
+  color: var(--ops-text, #182238);
+  background: rgb(255 255 255 / 0.65);
+}
+
+.ai-access-tabs-tab.is-active,
+.ai-access-tabs-tab[aria-current='page'] {
+  background: var(--ops-surface, #ffffff);
+  color: var(--ops-accent, #265ce8);
+  box-shadow: 0 1px 3px rgb(24 34 56 / 0.12);
+}
+
+.ai-access-tabs-tab:focus-visible {
+  outline: 2px solid var(--ops-accent, #265ce8);
+  outline-offset: 1px;
+}
+
+/* AI-28 阶段 slot 为空时不占视觉空间；元素本身始终在 DOM 中，供 AI-43 填充与测试定位。 */
+.ai-access-shared-status:empty {
+  display: none;
+}
+
+.ai-access-shared-status:not(:empty) {
+  padding: 10px 12px;
+  border: 1px solid var(--ops-border, #e2e7f0);
+  border-radius: 8px;
+  background: var(--ops-canvas, #f8fafd);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ops-text, #182238);
+}
+
+@media (max-width: 720px) {
+  .ai-access-tabs-nav {
+    flex-direction: column;
+  }
+
+  .ai-access-tabs-tab {
+    width: 100%;
+  }
+}

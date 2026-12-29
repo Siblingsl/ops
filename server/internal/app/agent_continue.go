@@ -541,7 +541,7 @@ func (s *Server) agentRunModel(ctx context.Context, conv *agentConversation) (ag
 		return agentModelRef{}, err
 	}
 	if def == nil {
-		return agentModelRef{}, apiErr(422, "agent_model_unsupported", "还没有可用的模型，请先到模型配置中为智能体对话选择模型")
+		return agentModelRef{}, apiErr(422, "agent_model_unsupported", "还没有可用的模型，请先到「设置 → AI 接入」中为智能体对话选择模型（原「模型配置」）")
 	}
 	return s.resolveAgentModel(ctx, *def)
 }

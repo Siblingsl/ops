@@ -38,10 +38,13 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/security', label: '登录与安全', group: '工作区设置', scope: '个人', icon: KeyRound, keywords: '密码 登录' },
   { path: '/settings/accounts', label: '平台账号与凭证', group: '工作区设置', scope: '当前账号', icon: Users, keywords: '公众号 微信公众号 小红书 今日头条 登录 凭证 回填 账号类型 默认形态 常用形态' },
   { path: '/settings/members', label: '成员与邀请', group: '工作区设置', scope: '工作区', icon: Users, keywords: '协作 邀请码 工作区名称' },
-  { path: '/settings/models', label: '模型配置', desktopLabel: '服务器模型', group: '工作区设置', scope: '工作区', icon: Cpu, keywords: '供应商 API 路由 采样' },
+  // AI-28（Q1=A，docs/53 §2.4/§4.22）：主标签升级为「AI 接入（模型配置）」并保留旧名「模型配置」；
+  // desktopLabel 保留「服务器模型」以兼容桌面设置窗 h1/侧栏与既有 E2E 选择器，旧词全部进入 keywords 保证可搜。
+  { path: '/settings/models', label: 'AI 接入（模型配置）', desktopLabel: '服务器模型', group: '工作区设置', scope: '工作区', icon: Cpu, keywords: 'AI 接入 模型配置 模型 供应商 服务器模型 服务器 AI 模型 API 路由 采样 本机 AI 桌面 AI' },
   // D-227：解冻桌面 AI 策略（保留 webHidden），归入「AI 模型」并紧跟「服务器模型」，打通服务器模型与本机客户端 AI 执行位置切换。
-  { path: '/settings/desktop-ai', label: '桌面 AI 策略', group: '工作区设置', scope: '工作区', icon: Bot, keywords: '本机 AI 客户端 端点 owner 所有者', webHidden: true },
-  { path: '/settings/agent', label: '智能体设置', group: '工作区设置', scope: '工作区', icon: Bot, keywords: 'AI 权限 观察者' },
+  // AI-28（Q1=A）：作为桌面「AI 接入」三页签中的「工作区策略」页签，旧名「桌面 AI 策略」保留为关键词。
+  { path: '/settings/desktop-ai', label: '桌面 AI 策略', group: '工作区设置', scope: '工作区', icon: Bot, keywords: 'AI 接入 工作区策略 桌面 AI 策略 本机 AI 客户端 端点 owner 所有者', webHidden: true },
+  { path: '/settings/agent', label: '智能体设置', group: '工作区设置', scope: '工作区', icon: Bot, keywords: 'AI 接入 智能体设置 AI 权限 观察者 模型权限' },
   // FN-06 / 38 文档：设置内只读能力清单（不新增一级导航）。
   { path: '/settings/capabilities', label: '智能体能力', group: '工作区设置', scope: '工作区', icon: Bot, keywords: '能力 工具 业务域 可用 权限' },
   // D-224 / OPT-W02：桌面端已放开技能库管理入口；桌面生成与聊天仍使用服务端同一技能规则。
@@ -52,11 +55,11 @@ export const settingsEntries: SettingsEntry[] = [
   { path: '/settings/data-sources', label: '数据源导入', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '千瓜 蝉妈妈 灰豚 外部数据 导入 CSV 报表 数据源' },
   { path: '/settings/layout-templates', label: '排版模板', group: '工作区设置', scope: '工作区', icon: ScrollText, keywords: '排版 区块 主题 Token 模板 公众号 HTML 组件化' },
   { path: '/settings/competitors', label: '竞品分析', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '竞品 对标 榜单 对比 趋势 机会 行业分析 快照' },
-  { path: '/settings/budget', label: 'AI 用量与成本', group: '工作区设置', scope: '工作区', icon: Gauge, keywords: '每日 token 上限 调用 费用', webHidden: true },
+  { path: '/settings/budget', label: 'AI 用量与成本', group: '工作区设置', scope: '工作区', icon: Gauge, keywords: 'AI 接入 AI 用量 成本 每日 token 上限 调用 费用', webHidden: true },
   { path: '/settings/usage', label: 'AI 用量与成本', desktopLabel: '完整用量报表', group: '数据与工具', scope: '工作区', icon: Gauge, keywords: 'token 每日 上限 费用', tool: true },
   { path: '/settings/quality', label: 'AI 质量看板', group: '数据与工具', scope: '工作区', icon: Activity, keywords: '独立工具', tool: true },
   { path: '/settings/words', label: '敏感词库', group: '工作区设置', scope: '工作区', icon: ShieldAlert, keywords: '自定义词 通用词' },
-  { path: '/settings/hot-sources', label: '热点来源', group: '工作区设置', scope: '工作区', icon: Activity, keywords: 'RSS 联网 搜索 订阅' },
+  { path: '/settings/hot-sources', label: '热点来源', group: '工作区设置', scope: '工作区', icon: Activity, keywords: 'AI 接入 联网搜索 热点来源 RSS 联网 搜索 订阅 搜索源' },
   { path: '/settings/daily', label: '每日推荐设置', group: '工作区设置', scope: '工作区', icon: Activity, keywords: '后台 时间 主推 备选' },
   // D-225：解冻邀请邮件入口（保留 webHidden），归入「团队与工作区」，供 RC-11 小团队邀请邮件使用。
   { path: '/settings/mail', label: '邀请邮件', group: '工作区设置', scope: '工作区', icon: Users, keywords: 'SMTP 邮箱', webHidden: true },
@@ -68,7 +71,9 @@ export const settingsEntries: SettingsEntry[] = [
   // D-226：解冻热点采集与日志入口（保留 tool + adminOnly，归入「高级与诊断」），供超管在线上启停采集强度、试采与排查日志。
   { path: '/settings/crawl', label: '热点采集与日志', group: '数据与工具', scope: '系统', icon: Activity, keywords: '独立工具', tool: true, adminOnly: true },
   { path: '/settings/local/connection', label: '客户端连接', group: '本机与系统', scope: '此电脑', icon: Activity, keywords: '本机 服务 模式 WSS', localPanel: 'connection', webHidden: true },
-  { path: '/settings/local/ai', label: '本机 AI 配置', group: '本机与系统', scope: '此电脑', icon: Cpu, keywords: '模型 密钥 代理 自检 任务映射', localPanel: 'ai', webHidden: true },
+  // AI-28（Q1=A）：桌面「AI 接入」三页签中的「此电脑」页签；localPanel:'ai' 与 webHidden 安全/宿主语义不变，
+  // 真实三面板（本机模型/能力自检/任务映射）由桌面静态设置窗经 IPC 承载，本条目只负责导航与宿主映射。
+  { path: '/settings/local/ai', label: '本机 AI 配置', group: '本机与系统', scope: '此电脑', icon: Cpu, keywords: 'AI 接入 此电脑 本机 AI 配置 本机模型 模型 密钥 代理 能力自检 自检 任务映射 重新认证', localPanel: 'ai', webHidden: true },
   { path: '/settings/local/account-device', label: '账号与设备', group: '本机与系统', scope: '此电脑', icon: Users, keywords: '登录 重新认证 设备 平台 browser', localPanel: 'account-device', webHidden: true },
   { path: '/settings/local/diagnostics', label: '诊断与关于', group: '本机与系统', scope: '此电脑', icon: Activity, keywords: '脱敏 诊断 版本 服务信息 数据占用', localPanel: 'diagnostics', webHidden: true },
   // DEV-DC01-R3（docs/45 §8.3.A）：设置 → 本机客户端 → 手机设备；渲染器面板，桌面端专属。
@@ -159,6 +164,33 @@ export function settingsEntryFor(pathname: string): SettingsEntry | undefined {
   // 菜单项优先；未命中再查保留深链，避免深链条目污染三处导航取数。
   return settingsEntries.filter((entry) => path.startsWith(entry.path)).sort((a, b) => b.path.length - a.path.length)[0]
     ?? deepLinkSettingsEntries.filter((entry) => path.startsWith(entry.path)).sort((a, b) => b.path.length - a.path.length)[0]
+}
+
+/**
+ * AI-28（Q1=A，docs/53 §2.4 桌面三页签宿主）：桌面设置窗「AI 接入」导航组的三个页签。
+ * 三个旧路由全部保留可达，不做重定向、不丢查询参数；DesktopAiTabs 按 pathname 高亮当前页签。
+ * 注意：「此电脑」(/settings/local/ai) 的本机模型/能力自检/任务映射三面板由桌面静态设置窗
+ * （desktop/public/settings）经 opsDesktopSettings IPC 承载，渲染器内仅宿主占位，映射不得删除。
+ */
+export interface AiAccessTab {
+  key: 'server' | 'local' | 'policy'
+  label: string
+  path: string
+  testid: string
+  /** 命中当前页签的路径前缀（精确或前缀段匹配，避免 /settings/local/ai-x 误命中）。 */
+  matchPrefixes: string[]
+}
+
+export const aiAccessTabs: AiAccessTab[] = [
+  { key: 'server', label: '服务器', path: '/settings/models', testid: 'ai-access-tab-server', matchPrefixes: ['/settings/models'] },
+  { key: 'local', label: '此电脑', path: '/settings/local/ai', testid: 'ai-access-tab-local', matchPrefixes: ['/settings/local/ai'] },
+  { key: 'policy', label: '工作区策略', path: '/settings/desktop-ai', testid: 'ai-access-tab-policy', matchPrefixes: ['/settings/desktop-ai'] },
+]
+
+/** 按 pathname（不含 query/hash）解析当前 AI 接入页签；非三页签路由返回 undefined。 */
+export function aiAccessTabForPath(pathname: string): AiAccessTab | undefined {
+  const path = pathname.replace(/\/$/, '') || '/'
+  return aiAccessTabs.find((tab) => tab.matchPrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`)))
 }
 
 /** 命令面板用的 (路径, 名称) 列表；管理员项由调用方按角色追加。 */

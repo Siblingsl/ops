@@ -332,6 +332,53 @@ func (s *Server) desktopGetRoutes(w http.ResponseWriter, r *http.Request) error 
 	return ok(w, map[string]any{"routes": routes, "policy_revision": revision})
 }
 
+// desktopRoutesPutRequest 是 PUT /desktop/routes 的新对象体（AI-10，Q3=A/Q10=A）。
+// 旧客户端直接提交裸数组（见 decodeDesktopRoutesPut），两种形状并存。
+type desktopRoutesPutRequest struct {
+	Routes         []desktopRouteInput `json:"routes"`
+	RequireDefault *bool               `json:"require_default"`
+}
+
+// decodeDesktopRoutesPut 解析 PUT /desktop/routes 请求体：
+//   - 裸 JSON 数组：旧客户端全量请求，requireDefault=false（新增量语义，旧全量载荷自带 default）；
+//   - JSON 对象：{"routes":[...], "require_default":true?}，routes 可省略/为空数组；
+//   - 未知字段与多 JSON 值仍按旧严格契约拒绝。
+func decodeDesktopRoutesPut(r *http.Request) ([]desktopRouteInput, bool, error) {
+	var raw json.RawMessage
+	if err := desktopStrictDecode(r, &raw); err != nil {
+		return nil, false, err
+	}
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) == 0 || bytes.Equal(trimmed, []byte("null")) {
+		return nil, false, validation("任务路由内容无效")
+	}
+	strictDecode := func(target any) error {
+		dec := json.NewDecoder(bytes.NewReader(trimmed))
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(target); err != nil {
+			return requestFormatError(r.Context(), err)
+		}
+		var extra any
+		if err := dec.Decode(&extra); !errors.Is(err, io.EOF) {
+			return validation("请求只能包含一个 JSON 值")
+		}
+		return nil
+	}
+	if trimmed[0] == '[' {
+		var routes []desktopRouteInput
+		if err := strictDecode(&routes); err != nil {
+			return nil, false, err
+		}
+		return routes, false, nil
+	}
+	var wrapper desktopRoutesPutRequest
+	if err := strictDecode(&wrapper); err != nil {
+		return nil, false, err
+	}
+	requireDefault := wrapper.RequireDefault != nil && *wrapper.RequireDefault
+	return wrapper.Routes, requireDefault, nil
+}
+
 func (s *Server) desktopPutRoutes(w http.ResponseWriter, r *http.Request) error {
 	body, challenge, err := s.desktopReadAndVerifyProof(r, "routes.update")
 	if err != nil {
@@ -342,8 +389,10 @@ func (s *Server) desktopPutRoutes(w http.ResponseWriter, r *http.Request) error 
 		return apiErr(403, "desktop_device_proof_invalid", "设备证明与当前设备不匹配")
 	}
 	r.Body = io.NopCloser(bytes.NewReader(body))
-	var routes []desktopRouteInput
-	if err := desktopStrictDecode(r, &routes); err != nil {
+	// AI-10（Q3=A/Q10=A，D-279）：同时兼容旧客户端裸数组与新对象体
+	// {"routes":[...], "require_default":bool}；裸数组即旧全量请求形状。
+	routes, requireDefault, err := decodeDesktopRoutesPut(r)
+	if err != nil {
 		return err
 	}
 	if len(routes) > len(desktopRouteTypes()) {
@@ -385,8 +434,27 @@ func (s *Server) desktopPutRoutes(w http.ResponseWriter, r *http.Request) error 
 			return validation("备用供应商与备用模型必须同时填写")
 		}
 	}
-	if !seen["default"] {
-		return validation("完整任务映射必须明确设置默认任务")
+	// AI-10（Q3=A/Q10=A，D-279）default 安全约束：
+	//   - routes:[] 是显式“清空全部本机覆盖、全部跟随服务器”，允许（Q10=A）；
+	//   - require_default=true（可选兼容参数）时严格保留旧校验：载荷必须自带 default；
+	//   - 默认增量模式下，非空请求省略 default 时，若库内已有 default 显式行（增量保留）
+	//     则允许；若载荷与库内均无 default（首次建立映射），仍按旧安全约束拒绝，
+	//     避免保存出无默认任务的桌面映射。
+	if requireDefault {
+		if !seen["default"] {
+			return validation("完整任务映射必须明确设置默认任务")
+		}
+	} else if len(routes) > 0 && !seen["default"] {
+		var defaultExists bool
+		if err := s.db.QueryRow(r.Context(), `SELECT EXISTS(
+			SELECT 1 FROM desktop_route
+			WHERE workspace_id=$1 AND user_id=$2 AND device_id=$3 AND task_type='default')`,
+			id.WorkspaceID, id.UserID, deviceID).Scan(&defaultExists); err != nil {
+			return err
+		}
+		if !defaultExists {
+			return validation("完整任务映射必须明确设置默认任务")
+		}
 	}
 	err = s.withTx(r.Context(), func(tx pgx.Tx) error {
 		current, err := desktopRouteRevisionTx(r.Context(), tx, id.WorkspaceID, id.UserID, deviceID)
@@ -396,10 +464,22 @@ func (s *Server) desktopPutRoutes(w http.ResponseWriter, r *http.Request) error 
 		if current != expected {
 			return apiErr(409, "desktop_route_stale", "任务映射已变化，请重新载入后再应用")
 		}
-		if _, err := tx.Exec(r.Context(), `DELETE FROM desktop_route WHERE workspace_id=$1 AND user_id=$2 AND device_id=$3`, id.WorkspaceID, id.UserID, deviceID); err != nil {
-			return err
+		if len(routes) == 0 {
+			// Q10=A：显式空覆盖 = 清除该设备全部 desktop_route 行（不触碰其他设备/工作区，
+			// 也不清理任何旧数据之外的表）；revision 照常递增。
+			if _, err := tx.Exec(r.Context(), `DELETE FROM desktop_route WHERE workspace_id=$1 AND user_id=$2 AND device_id=$3`, id.WorkspaceID, id.UserID, deviceID); err != nil {
+				return err
+			}
+			return desktopBumpRouteRevision(r.Context(), tx, id.WorkspaceID, id.UserID, deviceID)
 		}
+		// Q3=A 增量覆盖：仅替换本次载荷中出现的 task_type；未写到的已有行原样保留，
+		// 不做全表 DELETE，也不改写旧全量 disabled 行。
 		for _, rt := range routes {
+			if _, err := tx.Exec(r.Context(), `DELETE FROM desktop_route
+				WHERE workspace_id=$1 AND user_id=$2 AND device_id=$3 AND task_type=$4`,
+				id.WorkspaceID, id.UserID, deviceID, rt.TaskType); err != nil {
+				return err
+			}
 			if rt.ExecutionLocation == "disabled" {
 				if _, err := tx.Exec(r.Context(), `INSERT INTO desktop_route
 					(workspace_id,user_id,device_id,task_type,execution_location,provider_id,model,fallback_provider_id,fallback_model)
@@ -452,26 +532,67 @@ func (s *Server) resolveDesktopRouteTier(ctx context.Context, taskType, tier str
 	if err != nil {
 		return nil, err
 	}
-	keys := []string{taskType, "default"}
-	if taskType == "image_alt" {
-		keys = []string{"metric_screenshot"}
-	} else if taskType == "image_gen" || taskType == "embedding" {
-		keys = []string{taskType}
-	} else if costTiers[tier] && taskType != "agent_chat" {
-		keys = []string{"tier_" + tier, taskType, "default"}
-	}
+	// AI-06（P-05 / Q9=A）：桌面候选键与服务器共用 aiInheritanceKeys 唯一口径——
+	// asr/tts/realtime/image_gen/embedding 仅查自身键，缺显式行时不回落 desktop default；
+	// image_alt 只解析 metric_screenshot；普通任务 [tier?, task, default]，agent_chat 不吃档位。
+	// AI-11（Q3=A / D-279）：显式 desktop_route 行（含 default 兜底键与特殊任务自身键）
+	// 均未命中时，回落 resolveServerRouteTier 服务器同名解析；显式 disabled 已在上方命中，
+	// 不得被服务器回落绕过。
+	keys := aiInheritanceKeys(taskType, tier)
+	snapshot.mu.Lock()
 	var selected desktopRouteInput
 	var found bool
 	for _, key := range keys {
-		if selected, found = snapshot.routes[key]; found {
+		if row, ok := snapshot.routes[key]; ok {
+			selected, found = row, true
 			break
 		}
 	}
+	cacheKey := desktopServerFallbackCacheKey(taskType, tier)
+	var cached desktopRouteInput
+	var hasCached bool
 	if !found {
-		return nil, apiErr(409, "desktop_ai_route_unconfigured", "此客户端 AI 尚未为该任务明确选择执行位置")
+		cached, hasCached = snapshot.routes[cacheKey]
+	}
+	snapshot.mu.Unlock()
+	if !found {
+		if hasCached {
+			// 同一桌面快照内首次回落已固定服务器 provider/model 坐标；任务中途服务器
+			// model_route 变化不得漂移（docs/52 §4.6 第 5 条，AI-11 快照语义）。
+			return s.desktopServerFallbackRoute(ctx, id, request, snapshot, cached)
+		}
+		// 服务器选路、Q9 特殊任务不回落 default、image_alt 别名与 503 ai_not_configured
+		// 错误码/文案完全复用 resolveServerRouteTier（AI-05），本卡不改 aicore.go。
+		rt, err := s.resolveServerRouteTier(ctx, taskType, tier)
+		if err != nil {
+			return nil, err
+		}
+		pinned := desktopRouteInput{
+			TaskType:          taskType,
+			ExecutionLocation: "server",
+			ProviderID:        &rt.ProviderID,
+			Model:             rt.Model,
+		}
+		if rt.Fallback != nil {
+			fallbackID := rt.Fallback.ProviderID
+			pinned.FallbackProviderID = &fallbackID
+			pinned.FallbackModel = rt.Fallback.Model
+		}
+		snapshot.mu.Lock()
+		if snapshot.routes == nil {
+			snapshot.routes = map[string]desktopRouteInput{}
+		}
+		snapshot.routes[cacheKey] = pinned
+		snapshot.mu.Unlock()
+		return rt, nil
 	}
 	if selected.ExecutionLocation == "disabled" {
 		return nil, apiErr(403, "desktop_ai_route_disabled", "此任务已在客户端 AI 路由中停用")
+	}
+	// AI-06（F-30）：embedding 的 Desktop=false 必须在解析侧兜底——PUT 已拒绝新写入，
+	// 旧异常 desktop 显式行也不得静默进入本机通道，按与 PUT 相同的 server-only 校验拒绝。
+	if selected.ExecutionLocation == "desktop" && taskType == "embedding" {
+		return nil, validation("首版不支持本机向量模型，请选择服务器模型或停用向量检索")
 	}
 	var connection *desktopConnection
 	var policy desktopPolicy
@@ -520,6 +641,41 @@ func (s *Server) resolveDesktopRouteTier(ctx context.Context, taskType, tier str
 		fallback := desktopRouteInput{TaskType: selected.TaskType, ExecutionLocation: selected.ExecutionLocation,
 			ProviderID: selected.FallbackProviderID, Model: selected.FallbackModel}
 		primary.Fallback, err = s.desktopMappedProviderRoute(ctx, fallback, id, request.DeviceID, connection, policy, snapshot.routeRevision)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return primary, nil
+}
+
+// desktopServerFallbackCachePrefix 是快照内“服务器回落坐标固定”缓存键前缀。
+// 真实 task_type 均来自注册表且不会以下划线双冒号前缀开头，故不会与 desktop_route
+// 显式行键冲突；缓存只活在当前 desktopRouteSnapshot（单次请求/其后台任务）生命周期内。
+const desktopServerFallbackCachePrefix = "__ai11_server_fallback__:"
+
+func desktopServerFallbackCacheKey(taskType, tier string) string {
+	return desktopServerFallbackCachePrefix + taskType + "|" + tier
+}
+
+// desktopServerFallbackRoute 在同一快照再次解析时，用首次回落固定的服务器坐标重建 route，
+// 不重读 model_route，避免任务中途服务器路由变更导致坐标漂移；供应商可用性/解密与
+// 错误码复用 desktopMappedProviderRoute 的 server 分支（与显式 server 桌面行同路径）。
+func (s *Server) desktopServerFallbackRoute(ctx context.Context, id *identity, request desktopRequest,
+	snapshot *desktopRouteSnapshot, cached desktopRouteInput) (*route, error) {
+	selected := cached
+	selected.TaskType = cached.TaskType
+	primary, err := s.desktopMappedProviderRoute(ctx, selected, id, request.DeviceID, nil, desktopPolicy{}, snapshot.routeRevision)
+	if err != nil {
+		return nil, err
+	}
+	if cached.FallbackProviderID != nil {
+		fallback := desktopRouteInput{
+			TaskType:          cached.TaskType,
+			ExecutionLocation: "server",
+			ProviderID:        cached.FallbackProviderID,
+			Model:             cached.FallbackModel,
+		}
+		primary.Fallback, err = s.desktopMappedProviderRoute(ctx, fallback, id, request.DeviceID, nil, desktopPolicy{}, snapshot.routeRevision)
 		if err != nil {
 			return nil, err
 		}
@@ -656,8 +812,10 @@ func (s *Server) desktopMappedProviderRoute(ctx context.Context, mapping desktop
 	if err != nil {
 		return nil, apiErr(409, "desktop_ai_config_stale", "已选择的本机模型配置已不可用，请重新测试并应用")
 	}
-	var capabilities map[string]bool
-	if err := json.Unmarshal(detail, &capabilities); err != nil {
+	// AI-08 裁决 A：宽容解析统一 detail（忽略 probes/derived 嵌套，旧 5 布尔键与
+	// text_ok/tools_ok/vision_ok/image_gen_ok 判定语义不变）。
+	capabilities, err := parseDesktopCapabilityDetail(detail)
+	if err != nil {
 		return nil, err
 	}
 	if !capabilities["text_ok"] {
@@ -729,8 +887,10 @@ func desktopValidateRouteProvider(ctx context.Context, tx pgx.Tx, route desktopR
 		if err != nil {
 			return err
 		}
-		var capabilities map[string]bool
-		if err := json.Unmarshal(detail, &capabilities); err != nil {
+		// AI-08 裁决 A：宽容解析统一 detail（新结构 probes/derived 不再导致保存校验失败），
+		// 旧 5 布尔键读取与 text/tools/vision/image_gen 校验门语义不变。
+		capabilities, err := parseDesktopCapabilityDetail(detail)
+		if err != nil {
 			return err
 		}
 		if !capabilities["text_ok"] {

@@ -423,7 +423,10 @@ type PromptTemplate struct {
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
-var editablePromptTasks = []struct{ Type, Label, Default string }{
+// editablePromptTaskDefaults 保留 24 个内置提示词模板的 Type/Label/Default 字面量（正文与默认值零改动）。
+// AI-04（docs/53 §4.4）：进入 editablePromptTasks 的任务集合与顺序由注册表
+// aiPromptEditableTasks()（PromptEdit 标记）派生，本切片只提供 Label/Default 回填。
+var editablePromptTaskDefaults = []struct{ Type, Label, Default string }{
 	{"topic_suggest", "选题建议", "围绕账号定位给出选题建议。"},
 	{"outline", "大纲生成", "围绕核心观点生成大纲。"},
 	{"section_draft", "分段起稿", "按大纲起草本段，不编造事实。"},
@@ -448,6 +451,33 @@ var editablePromptTasks = []struct{ Type, Label, Default string }{
 	{"hot_relevance", "热点相关度", "只评估输入热点，标注风险，不编造事件细节。"},
 	{"daily_recommend", "每日推荐", "按规则候选优先级推荐，每条给出真实依据，不重复近期选题。"},
 	{"reference_analyze", "参考方法提炼", "只总结标题、结构、角度等方法，不复述原文句子。"},
+}
+
+// editablePromptTasks 是提示词模板清单（24 项）：集合与顺序以注册表 aiPromptEditableTasks()
+// （PromptEdit）为准，Label/Default 从 editablePromptTaskDefaults 按 Type 回填；
+// 模板正文、默认值与展示顺序与改造前保持一致（AI-04 派生，测试锁定快照）。
+var editablePromptTasks = deriveEditablePromptTasks()
+
+// deriveEditablePromptTasks 按注册表 PromptEdit 顺序组装模板定义；
+// 注册表与内置默认映射任一方向不一致都属于装配错误，直接 fail-fast。
+func deriveEditablePromptTasks() []struct{ Type, Label, Default string } {
+	byType := make(map[string]struct{ Type, Label, Default string }, len(editablePromptTaskDefaults))
+	for _, def := range editablePromptTaskDefaults {
+		byType[def.Type] = def
+	}
+	order := aiPromptEditableTasks()
+	out := make([]struct{ Type, Label, Default string }, 0, len(order))
+	for _, typ := range order {
+		def, ok := byType[typ]
+		if !ok {
+			panic("editablePromptTasks: 注册表 PromptEdit 任务缺少内置模板默认值: " + typ)
+		}
+		out = append(out, def)
+	}
+	if len(out) != len(editablePromptTaskDefaults) {
+		panic("editablePromptTasks: 内置模板集合与注册表 PromptEdit 集合不一致")
+	}
+	return out
 }
 
 func (s *Server) listPromptTemplates(w http.ResponseWriter, r *http.Request) error {

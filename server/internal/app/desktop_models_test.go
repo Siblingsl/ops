@@ -216,4 +216,31 @@ func TestDesktopRouteTypesIncludeTierOverrides(t *testing.T) {
 			t.Fatalf("desktop route types must include %q so desktop mode can preserve tier routing", taskType)
 		}
 	}
+
+	// AI-06 / Q2=A（D-279）等价更新：desktopRouteTypes 由 taskTypes（AI-03 起由注册表
+	// aiTaskTypes 派生）提供，真实路由键 65→68；新增 daily_brief/skill_distill/
+	// video_beat_generate；image_alt 仅别名、hot_search 仅外部配置项，均不建行。
+	// 旧断言只检查两个 tier 键存在（未断言总数），此处追加计数/清单锁定，不弱化原断言。
+	wantTypes := aiTaskTypes()
+	if len(types) != 68 || len(wantTypes) != 68 {
+		t.Fatalf("Q2=A 后 desktop route types 应为 68 个真实路由键：map=%d registry=%d", len(types), len(wantTypes))
+	}
+	if len(types) != len(wantTypes) {
+		t.Fatalf("desktopRouteTypes 数量 %d 与 aiTaskTypes %d 不一致", len(types), len(wantTypes))
+	}
+	for _, taskType := range wantTypes {
+		if !types[taskType] {
+			t.Fatalf("desktop route types missing registered route key %q", taskType)
+		}
+	}
+	for _, taskType := range []string{"daily_brief", "skill_distill", "video_beat_generate", "embedding"} {
+		if !types[taskType] {
+			t.Fatalf("Q2=A 真实路由键 %q 必须保留在 desktop route types（embedding 仅展示，禁本机由继承测试锁定）", taskType)
+		}
+	}
+	for _, taskType := range []string{"image_alt", "hot_search"} {
+		if types[taskType] {
+			t.Fatalf("desktop route types 不得包含别名/外部配置项 %q（Q2=A）", taskType)
+		}
+	}
 }

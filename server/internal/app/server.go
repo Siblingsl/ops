@@ -428,6 +428,7 @@ func (s *Server) buildRouter() http.Handler {
 			r.Post("/model-providers/models", s.h(s.discoverProviderModels))
 			r.Get("/model-routes", s.h(s.getRoutes))
 			r.Get("/ai/status", s.h(s.aiStatus))
+			r.Get("/ai/overview", s.h(s.aiOverview)) // AI-09：只读聚合，权限同 /ai/status（成员可读）
 			r.Put("/model-routes", s.h(s.putRoutes))
 			r.Get("/usage", s.h(s.usage))
 			r.Get("/usage/agent-cost", s.h(s.agentCostUsage))

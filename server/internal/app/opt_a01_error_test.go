@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -66,6 +67,33 @@ func TestOPTA01SelftestCoreFlags(t *testing.T) {
 	env.mustJSON(t, "POST", "/api/v1/model-providers/"+created.ID.String()+"/selftest", map[string]any{"model": "mock-writer"}, &res)
 	if !res.ChatOK || !res.ToolsOK || !res.VisionOK || !res.CoreOK {
 		t.Fatalf("mock-writer 核心三项应全通过：%+v", res)
+	}
+
+	// AI-07（docs/53 §4.7）追加：落库 detail 为统一结构，旧 chat/tools/vision
+	// 字符串键保留；响应核心布尔与 last_test_ok 口径不变。
+	var detailRaw []byte
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT detail FROM model_capability WHERE provider_id=$1 AND model=$2`,
+		created.ID, "mock-writer").Scan(&detailRaw); err != nil {
+		t.Fatalf("查询自检 detail 失败: %v", err)
+	}
+	var unified selftestCapabilityDetail
+	if err := json.Unmarshal(detailRaw, &unified); err != nil {
+		t.Fatalf("detail 统一结构解析失败: %v; raw=%s", err, string(detailRaw))
+	}
+	if unified.Criteria != selftestCriteriaServerCore || len(unified.Probes) != 7 ||
+		!unified.Derived.TextOK || !unified.Derived.ToolsOK || !unified.Derived.VisionOK {
+		t.Fatalf("统一 detail 核心派生异常: %+v", unified)
+	}
+	var topKeys map[string]json.RawMessage
+	if err := json.Unmarshal(detailRaw, &topKeys); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{"chat", "tools", "vision"} {
+		var s string
+		if err := json.Unmarshal(topKeys[k], &s); err != nil || s == "" {
+			t.Fatalf("旧顶层键 %s 必须保留为非空字符串: err=%v", k, err)
+		}
 	}
 }
 

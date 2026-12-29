@@ -593,91 +593,25 @@ func (s *Server) testProvider(w http.ResponseWriter, r *http.Request) error {
 	return ok(w, map[string]any{"ok": okFlag, "result": result, "latency_ms": elapsed, "reply": truncate(text, 50)})
 }
 
-var taskTypes = []struct{ Type, Label string }{
-	{"default", "默认模型"},
-	{"topic_suggest", "选题建议"},
-	{"topic_hot_suggest", "热点选题"},
-	{"outline", "大纲生成"},
-	{"section_draft", "分段起稿"},
-	{"section_edit", "改写 / 扩写 / 缩写"},
-	{"title", "标题候选"},
-	{"summary", "摘要生成"},
-	{"fact_flag", "事实核查标注"},
-	{"rewrite_plan", "改写规划"},
-	{"section_rewrite", "分段改写"},
-	{"review_analysis", "AI 复盘"},
-	{"style_summary", "风格摘要"},
-	{"comic_storyboard", "漫画分镜"},
-	{"comic_panel_text", "漫画逐格文案"},
-	{"comic_rewrite", "漫画派生改写"},
-	{"image_suggest", "配图建议"},
-	{"image_gen", "AI 出图"},
-	{"organize_notes", "要点整理"},
-	{"section_continue", "行内续写"},
-	{"hook_suggest", "开头钩子"},
-	{"outline_review", "大纲体检"},
-	{"copilot_chat", "副驾驶对话"},
-	{"naturalize_suggest", "去 AI 腔改写建议"},
-	{"read_through", "整篇通读"},
-	{"polish_check", "表达体检"},
-	{"fix_suggest", "检查项改法建议"},
-	{"topic_score", "选题评分"},
-	{"profile_bootstrap", "智能建档"},
-	{"account_positioning", "账号运营方案"},
-	{"strategy_revise", "运营方案调整"},
-	{"strategy_outline", "内容大纲建议"},
-	{"cx_account_analyze", "账号内容分析"},
-	{"cx_topic_diagnose", "选题体检"},
-	{"cx_title_diagnose", "标题与正文诊断"},
-	{"cx_visual_plan", "社交组图计划"},
-	{"cx_profile_simulate", "主页三秒印象模拟"},
-	{"cx_structure_extract", "结构拆解"},
-	{"benchmark_decompose", "竞对拆解"},
-	{"cx_rewrite_compare", "改写度比对"},
-	{"cx_comment_reply", "评论回复拟稿"},
-	{"hot_relevance", "热点相关度"},
-	{"daily_recommend", "每日推荐"},
-	{"reference_analyze", "参考方法提炼"},
-	{"material_extract", "素材提炼"},
-	{"material_tag", "素材标签"},
-	{"inbox_triage", "收件箱整理"},
-	{"memory_distill", "记忆提炼"},
-	{"tag_suggest", "话题推荐"},
-	{"review_attribution", "归因解读"},
-	{"work_breakdown", "作品拆解"},
-	{"weekly_digest", "周报"},
-	{"metric_screenshot", "数据截图识别（需选支持图片输入的模型）"},
-	{"layout_suggest", "排版建议"},
-	{"skill_draft", "技能草拟"},
-	{"agent_chat", "智能体对话"},
-	{"agent_summary", "智能体摘要"},
-	{"embedding", "向量检索（embedding）"},
-	{"tier_economy", "经济档（覆盖各任务）"},
-	{"tier_quality", "质量档（覆盖各任务）"},
-	// DEV-AI27-16（W16c）：真实 ASR 供应商路由（27 §11.4.3 / V05）。
-	{"asr", "ASR 语音转写"},
-	// DEV-AI27-16 第五批（A1）：TTS 合成路由（27 §11.4.4 / V07）。
-	{"tts", "TTS 语音合成"},
-	// DEV-AI27-16 第六批（A2）：realtime 双向音频路由（27 §11.4.5 / V08）。
-	{"realtime", "实时语音（双向音频）"},
-	// D-232 §4.9：AI 形态建议与账号风格识别。
-	{"format_suggest", "形态建议"},
-	{"profile_suggest", "账号风格识别"},
-}
-
-func taskLabel(taskType string) string {
-	if taskType == "hot_search" {
-		return "原生联网搜索" // 服务商与模型由热点来源配置。
-	}
-	if taskType == "image_alt" {
-		return "图片替代文字建议"
-	}
-	for _, t := range taskTypes {
-		if t.Type == taskType {
-			return t.Label
+// taskTypes 保留旧变量名与 []struct{ Type, Label string } 形状（desktop_models.go、settings.go
+// 及既有测试仍按该形状消费），但不再维护独立字面量清单：AI-03（docs/52 §4.5 S-01 / Q2=A）起
+// 由 AI-02 的任务注册表 aiTaskRegistry 派生，仅含真实路由键——原 65 项顺序/文案不变，
+// 追加 daily_brief / skill_distill / video_beat_generate 共 68 项；不含 image_alt 别名与
+// hot_search 外部配置项（二者只经 aiTaskLabel / 总览展示，不生成路由行）。
+var taskTypes = func() []struct{ Type, Label string } {
+	out := make([]struct{ Type, Label string }, 0, len(aiTaskRegistry))
+	for _, spec := range aiTaskRegistry {
+		if aiTaskIsRouteKey(spec) {
+			out = append(out, struct{ Type, Label string }{Type: spec.Type, Label: spec.Label})
 		}
 	}
-	return taskType
+	return out
+}()
+
+// taskLabel 保留旧函数名与兼容回退，统一委托注册表 aiTaskLabel：
+// 含 image_alt 别名与 hot_search 外部项文案，未登记键回退为原值（与旧实现一致）。
+func taskLabel(taskType string) string {
+	return aiTaskLabel(taskType)
 }
 
 func (s *Server) getRoutes(w http.ResponseWriter, r *http.Request) error {
@@ -703,10 +637,12 @@ func (s *Server) getRoutes(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	rows.Close()
+	// Q2=A：返回列表与白名单统一来自注册表 aiTaskTypes()（68 项，顺序即注册表顺序）；
+	// Route 的 JSON 字段与顺序保持旧契约不变，不追加 group/requires（待 AI-15 类型消费时 additive）。
 	list := []Route{}
-	for _, t := range taskTypes {
-		rt := routes[t.Type]
-		rt.TaskType, rt.Label = t.Type, t.Label
+	for _, taskType := range aiTaskTypes() {
+		rt := routes[taskType]
+		rt.TaskType, rt.Label = taskType, aiTaskLabel(taskType)
 		list = append(list, rt)
 	}
 	return ok(w, list)
@@ -726,9 +662,10 @@ func (s *Server) putRoutes(w http.ResponseWriter, r *http.Request) error {
 	if err := decode(r, &in); err != nil {
 		return err
 	}
+	// PUT 白名单来自注册表真实路由键（Q2=A：68 项）；image_alt 别名与 hot_search 外部项拒绝写路由。
 	valid := map[string]bool{}
-	for _, t := range taskTypes {
-		valid[t.Type] = true
+	for _, taskType := range aiTaskTypes() {
+		valid[taskType] = true
 	}
 	ctx := r.Context()
 	ws := ident(ctx).WorkspaceID

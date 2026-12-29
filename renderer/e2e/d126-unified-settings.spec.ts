@@ -154,8 +154,19 @@ test('D-126 全部配置分类、搜索、工具分流与窄窗主题', async ({
         await expect(settings.getByRole('button', { name: '添加账号', exact: true })).toHaveCount(0)
       }
       else if (name === '服务器模型') {
+        // AI-31 等价更新（AI-25/AI-27）：采样温度与每日上限摘要收进默认折叠、懒挂载的
+        // 「高级 AI 设置」，先展开再断言；旧断言「本页不出现『每日 token 上限』文案」的原意是
+        // 每日上限编辑位已移至 /settings/budget，新 UI 改为只读摘要卡 + 跳转，故等价替换为
+        // 「摘要卡可见、跳转存在、本页无任何上限编辑控件」，不删除覆盖意图。
+        await settings.getByTestId('ai-access-advanced-toggle').click()
+        await expect(settings.getByTestId('ai-access-advanced-panel')).toBeVisible()
         await expect(settings.getByText('采样温度', { exact: true })).toBeVisible()
-        await expect(settings.getByText(content, { exact: true })).toHaveCount(0)
+        await expect(settings.getByTestId('ai-access-limit-card')).toBeVisible()
+        await expect(settings.getByTestId('ai-access-limit-goto-budget')).toBeVisible()
+        await expect(settings.getByRole('switch', { name: '启用每日 token 上限' })).toHaveCount(0)
+        await expect(settings.getByLabel('每日上限（token）')).toHaveCount(0)
+        // 旧关键词保留：只读摘要仍展示「每日 token 上限」标题。
+        await expect(settings.getByText(content, { exact: true }).first()).toBeVisible()
       } else await expect(settings.getByText(content, { exact: true }).first()).toBeVisible()
     })
   }
@@ -286,7 +297,9 @@ test('D-126 保留编辑器挂载、输入与返回路径，子弹窗 Escape 只
   await page.getByRole('menuitem', { name: '设置…', exact: true }).click()
   await expect(windowFor(page)).toBeVisible()
   await selectDesktopSetting(page, '服务器模型')
-  await windowFor(page).getByRole('button', { name: '手动添加', exact: true }).click()
+  // AI-31 等价更新：空态下页头与供应商区并存两个「手动添加」（同一弹窗），有供应商时仅页头保留；
+  // 取 DOM 顺序首个（PageHeader），避免 strict mode 与播种数据依赖。
+  await windowFor(page).getByRole('button', { name: '手动添加', exact: true }).first().click()
   const provider = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '添加模型供应商', exact: true }) })
   await provider.getByLabel('名称', { exact: true }).fill('尚未保存的模型供应商')
   await page.keyboard.press('Escape')
@@ -393,6 +406,9 @@ test('D-126 各类配置实际保存、顶部账号子窗保存保护与原下�
   await pick.click()
   await expect.poll(async () => (await api(page, 'GET', '/agent/settings')).allow_model_pick).toBe(!previous)
   await selectDesktopSetting(page, '服务器模型')
+  // AI-31 等价更新：采样温度卡移入默认折叠的高级 AI 设置，先展开懒挂载面板。
+  await settings.getByTestId('ai-access-advanced-toggle').click()
+  await expect(settings.getByTestId('ai-access-advanced-panel')).toBeVisible()
   await settings.getByRole('switch', { name: '统一温度', exact: true }).click()
   await settings.getByLabel('统一温度值').fill('0.4')
   const saveSampling = settings.getByRole('button', { name: '保存采样温度' })

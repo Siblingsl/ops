@@ -2,25 +2,14 @@ package app
 
 // 附录 A.12 settings 设置、质量与系统。
 
-// settingsModelTaskTypes 是 PUT /model-routes 接受的任务类型（model_settings.go 的 taskTypes）。
-var settingsModelTaskTypes = []string{
-	"default", "topic_suggest", "topic_hot_suggest", "outline", "section_draft", "section_edit", "title", "summary",
-	"fact_flag", "rewrite_plan", "section_rewrite", "review_analysis", "style_summary", "comic_storyboard",
-	"comic_panel_text", "comic_rewrite", "image_suggest", "image_gen", "organize_notes", "section_continue",
-	"hook_suggest", "outline_review", "copilot_chat", "naturalize_suggest", "read_through", "polish_check", "fix_suggest", "topic_score",
-	"profile_bootstrap", "account_positioning", "strategy_revise", "strategy_outline", "hot_relevance",
-	"daily_recommend", "reference_analyze", "material_extract", "material_tag", "inbox_triage", "memory_distill",
-	"tag_suggest", "review_attribution", "work_breakdown", "weekly_digest", "metric_screenshot", "layout_suggest",
-	"agent_chat", "agent_summary", "embedding", "tier_economy", "tier_quality", "asr", "tts", "realtime",
-	"format_suggest", "profile_suggest",
-}
+// settingsModelTaskTypes 是智能体 models__set_route 工具 task_type 枚举与按任务权限清单。
+// AI-04（docs/53 §4.4，Q8=B / D-279）：由注册表 aiAgentPermTaskTypes() 派生，
+// 保持历史 55 项子集与既有顺序，不随 Q2=A 的 68 个真实路由键扩展。
+var settingsModelTaskTypes = aiAgentPermTaskTypes()
 
-// settingsEditableTasks 是提示词模板与提示词对比测试接受的任务类型（r4.go 的 editablePromptTasks）。
-var settingsEditableTasks = []string{
-	"topic_suggest", "outline", "section_draft", "section_edit", "comic_storyboard", "image_suggest",
-	"organize_notes", "style_summary", "review_analysis", "account_positioning", "strategy_revise",
-	"strategy_outline", "hot_relevance", "daily_recommend", "reference_analyze",
-}
+// settingsEditableTasks 是提示词对比测试（prompt_eval__* 工具）接受的任务类型（15 项）。
+// AI-04：由注册表 aiPromptEvalTasks()（PromptEval 标记）派生，集合与顺序同改造前。
+var settingsEditableTasks = aiPromptEvalTasks()
 
 // settingsTrashTypes 是回收站接口实际接受的类型（settings.go 的 trashTables）。
 var settingsTrashTypes = []string{"work", "topic", "material", "style_sample", "character_card", "reference", "sensitive_word"}

@@ -272,7 +272,7 @@ func (s *Server) saveAccountProfileCheck(w http.ResponseWriter, r *http.Request)
 		}
 		if routeErr != nil {
 			return cxProfileCheckUnpersisted(w, items, inputs, inputSources, confirmations, basis, works, requestHash, promptVersion, modelRouteLabel,
-				"AI 模拟未完成：没有可用的主页模拟模型。其他自检输入已保留在当前页面，请检查模型配置后重试。")
+				"AI 模拟未完成：没有可用的主页模拟模型。其他自检输入已保留在当前页面，请检查「设置 → AI 接入」后重试。")
 		}
 		account, err := s.account(r.Context(), accountID)
 		if err != nil {
@@ -294,7 +294,7 @@ func (s *Server) saveAccountProfileCheck(w http.ResponseWriter, r *http.Request)
 				return r.Context().Err()
 			}
 			return cxProfileCheckUnpersisted(w, items, inputs, inputSources, confirmations, basis, works, requestHash, promptVersion, modelRouteLabel,
-				"AI 模拟未完成；原有自检结果未覆盖。请检查模型配置后重试。")
+				"AI 模拟未完成；原有自检结果未覆盖。请检查「设置 → AI 接入」后重试。")
 		}
 		if err := r.Context().Err(); err != nil {
 			return err

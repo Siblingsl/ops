@@ -261,7 +261,8 @@ func (s *Server) seedDevModelFor(ctx context.Context, ws uuid.UUID) error {
 	_, err = s.db.Exec(ctx, `INSERT INTO model_route (workspace_id, task_type, provider_id, model) VALUES
 		($1,'default',$2,'mock-writer'), ($1,'fact_flag',$2,'mock-fast'), ($1,'section_continue',$2,'mock-fast'),
 		($1,'material_tag',$2,'mock-fast'), ($1,'topic_score',$2,'mock-fast'), ($1,'fix_suggest',$2,'mock-fast'),
-		($1,'inbox_triage',$2,'mock-fast'), ($1,'tag_suggest',$2,'mock-fast'), ($1,'embedding',$2,'mock-embed')
+		($1,'inbox_triage',$2,'mock-fast'), ($1,'tag_suggest',$2,'mock-fast'), ($1,'embedding',$2,'mock-embed'),
+		($1,'image_gen',$2,'mock-writer')
 		ON CONFLICT (workspace_id, task_type) DO NOTHING`, ws, id)
 	if err == nil {
 		slog.Info("已添加本地模拟模型（仅开发模式）", "workspace_id", ws.String())

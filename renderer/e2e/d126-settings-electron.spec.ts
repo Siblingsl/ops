@@ -1,9 +1,10 @@
 import { _electron, expect, test } from '@playwright/test'
 import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { electronLocalSettingsEvaluate, electronLocalSettingsWaitIdle, electronLocalSettingsWaitPanel, selectDesktopSetting } from './support'
+import { electronLocalSettingsEvaluate, electronLocalSettingsSetValue, electronLocalSettingsWaitIdle, electronLocalSettingsWaitPanel, selectDesktopSetting } from './support'
 
 test('D-126/D-132 真实 Electron 设置、当前账号隔离、窄窗布局与受信任本机窗口', async () => {
   test.skip(process.platform !== 'win32', 'Windows 客户端验收')
@@ -532,5 +533,363 @@ test('DEV-QA26 G7 全局桌面 AI 关闭时策略入口保持禁用', async ({ b
       await Promise.race([app.close().catch(() => undefined), new Promise((resolveClose) => setTimeout(resolveClose, 2000))])
     }
     await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+  }
+})
+
+// ===== AI-31 补缺：本机任务映射预设/旧配置继承/清除覆盖 + 自检批量按钮（真实 Electron 原生设置页）=====
+
+type Ai31ElectronApp = Awaited<ReturnType<typeof _electron.launch>>
+
+async function ai31LaunchAndRegister(appUrl: string, prefix: string) {
+  const profile = await mkdtemp(join(tmpdir(), prefix))
+  const app = await _electron.launch({
+    executablePath: resolve('../desktop/node_modules/electron/dist/electron.exe'),
+    args: [`--user-data-dir=${profile}`, resolve('../desktop/.build/main.js')],
+    env: { ...process.env, OPS_DESKTOP_DEV_URL: appUrl },
+    timeout: 60_000,
+  })
+  const page = await app.firstWindow()
+  await page.goto(`${appUrl}/register`)
+  const username = `ai31-electron-${Date.now()}-${Math.floor(Math.random() * 1e6)}`
+  await page.getByLabel('用户名', { exact: true }).fill(username)
+  await page.getByLabel('密码（至少 12 位）').fill('local-e2e-password-123')
+  await page.getByRole('button', { name: '创建账号', exact: true }).click()
+  await expect.poll(() => page.evaluate(async () => (await fetch('/api/v1/auth/me')).status)).toBe(200)
+  const account = await page.evaluate(async () => {
+    const me = await (await fetch('/api/v1/auth/me')).json()
+    const response = await fetch('/api/v1/accounts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': me.csrf_token },
+      body: JSON.stringify({ platform: 'xhs', name: 'AI31 本机映射验收号', content_format: 'image_note', type_note: '' }),
+    })
+    if (!response.ok) throw new Error(`创建验收账号失败：${response.status}`)
+    return response.json() as Promise<{ id: string }>
+  })
+  await page.goto(`${appUrl}/a/${account.id}`)
+  await page.getByRole('button', { name: /^用户菜单/ }).click()
+  await page.getByRole('menuitem', { name: '设置…', exact: true }).click()
+  await expect(page.getByTestId('desktop-settings-window')).toBeVisible()
+  return { app, page, profile }
+}
+
+async function ai31Close(app: Ai31ElectronApp | undefined, profile: string) {
+  if (app) {
+    try { execFileSync('taskkill', ['/PID', String(app.process().pid), '/T', '/F'], { stdio: 'ignore' }) } catch { /* 仅清理本测试进程。 */ }
+    await Promise.race([app.close().catch(() => undefined), new Promise((resolveClose) => setTimeout(resolveClose, 2000))])
+  }
+  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+}
+
+// 与 G7 相同的工作区策略开启流程（含 403 reauth 对话框），返回时策略已 enabled。
+async function ai31EnablePolicy(page: import('@playwright/test').Page, appUrl: string) {
+  await page.goto(`${appUrl}/settings/desktop-ai`)
+  await expect(page.getByRole('heading', { name: '工作区桌面 AI 策略', exact: true })).toBeVisible()
+  const workspaceAI = page.getByRole('switch', { name: '允许此工作区使用桌面 AI', exact: true })
+  const savePolicyButton = page.getByRole('button', { name: '保存工作区策略', exact: true })
+  await workspaceAI.click()
+  await expect(savePolicyButton).toBeEnabled()
+  const saveWorkspacePolicy = async () => {
+    let saved = page.waitForResponse((response) => response.url().endsWith('/api/v1/desktop/policy') && response.request().method() === 'PUT')
+    await savePolicyButton.click()
+    let response = await saved
+    if (response.status() === 403 && (await response.json()).error?.code === 'reauth_required') {
+      const reauth = page.getByRole('dialog').filter({ has: page.getByRole('heading', { name: '确认是你本人', exact: true }) })
+      await expect(reauth).toBeVisible()
+      await reauth.getByPlaceholder('登录密码').fill('local-e2e-password-123')
+      saved = page.waitForResponse((item) => item.url().endsWith('/api/v1/desktop/policy') && item.request().method() === 'PUT')
+      await reauth.getByRole('button', { name: '确认', exact: true }).click()
+      response = await saved
+    }
+    expect(response.ok(), `保存工作区策略失败：${response.status()}`).toBeTruthy()
+    await expect(savePolicyButton).toBeDisabled()
+  }
+  await saveWorkspacePolicy()
+  await expect(workspaceAI).toHaveAttribute('aria-checked', 'true')
+}
+
+async function ai31NativeReauth(app: Ai31ElectronApp) {
+  // 与 G7（本文件 305-308 行）同一范式：原生 #password 必须先填值并派发 input，
+  // 否则 settings.js 的 reauth handler 只回“请输入当前账号密码后再重新认证。”。
+  await electronLocalSettingsEvaluate(app,
+    `(()=>{const input=document.getElementById('password');input.value='local-e2e-password-123';input.dispatchEvent(new Event('input',{bubbles:true}));const s=document.getElementById('action-status');if(s)s.textContent='';document.getElementById('reauth').click();return true})()`)
+  await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+    .toBe('账号已重新认证，有效期 5 分钟。')
+}
+
+// AI-31 补缺：dev 本机 PG（deploy/docker-compose.dev.yml：ops-dev-postgres-1 / ops / ops）。
+// 旧全量配置（≥60 行且 ≥30 停用）无法经支持的 PUT /desktop/routes 构造：
+// server/internal/app/desktop_models.go 按 desktopRouteTypes() 数量封顶，且 disabled 行不得带模型。
+// 仅在 E2E 本机 dev 库用 psql 直接播种历史行，走真实 GET IPC + 页面渲染 + 真实 PUT 清空链路。
+// ops-e2e（cmd/ops-e2e/main.go）在同一 PG 容器内使用独立库：playwright.config.ts 同时开启
+// OPS_E2E_DESKTOP_AI_ENABLED=1 与 OPS_E2E_PLATFORM_ENABLED=1，库名为 ops_e2e_desktop_ui_platform。
+const AI31_E2E_DB = process.env.OPS_E2E_DB_NAME ?? 'ops_e2e_desktop_ui_platform'
+
+function ai31Psql(sql: string): string {
+  return execFileSync('docker',
+    ['exec', 'ops-dev-postgres-1', 'psql', '-U', 'ops', '-d', AI31_E2E_DB, '-tA', '-v', 'ON_ERROR_STOP=1', '-c', sql],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+}
+
+function ai31DockerPgAvailable(): boolean {
+  try {
+    const state = execFileSync('docker', ['inspect', 'ops-dev-postgres-1', '--format', '{{.State.Running}}'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return state === 'true'
+  } catch {
+    return false
+  }
+}
+
+async function ai31OpenAiPanelWithPolicy(appUrl: string, profilePrefix: string) {
+  const launched = await ai31LaunchAndRegister(appUrl, profilePrefix)
+  const { app, page, profile } = launched
+  await ai31EnablePolicy(page, appUrl)
+  await page.getByRole('button', { name: '关闭设置', exact: true }).click()
+  await expect(page.getByTestId('desktop-settings-window')).toBeHidden()
+  await page.getByRole('button', { name: /^用户菜单/ }).click()
+  await page.getByRole('menuitem', { name: '设置…', exact: true }).click()
+  await selectDesktopSetting(page, '本机 AI 配置')
+  await electronLocalSettingsWaitPanel(app, 'ai')
+  await ai31NativeReauth(app)
+  // 首次刷新触发 challenge/device 注册并加载真实 routeTypes。
+  await electronLocalSettingsEvaluate(app, `document.getElementById('refresh-routes').click(); true`)
+  await expect.poll(() => electronLocalSettingsEvaluate<number>(app, `document.querySelectorAll('#route-list .route-item').length`), { timeout: 30_000 }).toBeGreaterThan(0)
+  return { app, page, profile }
+}
+
+async function ai31IdentityAndDevice(page: import('@playwright/test').Page, app: Ai31ElectronApp) {
+  const me = await page.evaluate(async () => {
+    const response = await fetch('/api/v1/auth/me')
+    if (!response.ok) throw new Error(`auth/me 失败：${response.status}`)
+    return response.json() as Promise<{ user_id: string; workspace: { id: string } }>
+  })
+  const devices = await electronLocalSettingsEvaluate<{ devices?: Array<{ id: string }> }>(app,
+    `(async()=>{try{return await window.opsDesktopSettings.getDevices()}catch(error){return {devices:[]}}})()`)
+  const deviceId = devices.devices?.[0]?.id
+  if (!deviceId) throw new Error('未从 settings:get-devices 取得已注册桌面设备 id')
+  if (!/^[0-9a-f-]{36}$/i.test(me.user_id) || !/^[0-9a-f-]{36}$/i.test(me.workspace.id) || !/^[0-9a-f-]{36}$/i.test(deviceId)) {
+    throw new Error('身份/设备 id 不是合法 UUID，拒绝拼接 SQL')
+  }
+  return { userId: me.user_id, workspaceId: me.workspace.id, deviceId }
+}
+
+function ai31RouteRowCount(ids: { userId: string; workspaceId: string; deviceId: string }): number {
+  return Number(ai31Psql(`SELECT count(*) FROM desktop_route WHERE workspace_id='${ids.workspaceId}'::uuid AND user_id='${ids.userId}'::uuid AND device_id='${ids.deviceId}'::uuid`))
+}
+
+// settings:save-routes 只写 Electron 本机草稿（desktop-config.json 的 workspace.draftRoutes），
+// 服务端 PUT /desktop/routes 在「应用模式」commitDesktopRoutes 时才发生（见 desktop/src/client/models.ts）。
+async function ai31ReadRouteDraft(app: Ai31ElectronApp) {
+  return electronLocalSettingsEvaluate<{ hasDraft: boolean; draft: Array<Record<string, unknown>>; server: Array<Record<string, unknown>>; revision: number | null }>(app,
+    `(async()=>{const r=await window.opsDesktopSettings.getRoutes();const d=r.desktopRoutes??{};return {hasDraft:Boolean(d.has_draft),draft:Array.isArray(d.draft_routes)?d.draft_routes:[],server:Array.isArray(d.routes)?d.routes:[],revision:typeof d.draft_revision==='number'?d.draft_revision:(typeof d.policy_revision==='number'?d.policy_revision:null)}})()`)
+}
+
+function ai31ReadConfigDraft(profile: string, workspaceId: string): Array<Record<string, unknown>> | null {
+  const configPath = join(profile, 'desktop-config.json')
+  if (!existsSync(configPath)) return null
+  const config = JSON.parse(readFileSync(configPath, 'utf8')) as {
+    accounts?: Record<string, { workspaces?: Record<string, { draftRoutes?: Array<Record<string, unknown>> }> }>
+  }
+  for (const account of Object.values(config.accounts ?? {})) {
+    const workspace = account.workspaces?.[workspaceId]
+    if (workspace && Array.isArray(workspace.draftRoutes)) return workspace.draftRoutes
+  }
+  return null
+}
+
+function ai31SeedLegacyRoutes(ids: { userId: string; workspaceId: string; deviceId: string }): void {
+  // 60 行全部为 disabled（含 default/agent_chat），满足 detectLegacyFullConfig 阈值 60/30；
+  // disabled 行按 00040 迁移 CHECK 必须 provider NULL、model ''。
+  const tasks = ['default', 'agent_chat', ...Array.from({ length: 58 }, (_, index) => `ai31_legacy_${String(index + 1).padStart(3, '0')}`)]
+  const values = tasks.map((task) =>
+    `('${ids.workspaceId}'::uuid,'${ids.userId}'::uuid,'${ids.deviceId}'::uuid,'${task}','disabled',NULL,'',NULL,'')`).join(',')
+  ai31Psql(`INSERT INTO desktop_route (workspace_id,user_id,device_id,task_type,execution_location,provider_id,model,fallback_provider_id,fallback_model) VALUES ${values} ON CONFLICT DO NOTHING`)
+}
+
+test('AI-31 真实 Electron 本机任务映射：写作预设最小显式行、保存载荷与清除覆盖（真实 IPC+服务端）', async ({ baseURL }) => {
+  test.skip(process.platform !== 'win32', 'Windows 客户端验收')
+  test.setTimeout(300_000)
+  const appUrl = baseURL ?? 'http://127.0.0.1:5287'
+  const { app, page, profile } = await ai31OpenAiPanelWithPolicy(appUrl, 'ops-ai31-routes-')
+  try {
+    const ids = await ai31IdentityAndDevice(page, app)
+    // 1) 保存一个指向 mock 模型服务的本机模型（与 G7 同范式，不跑真实自检）。
+    const mockBaseUrl = process.env.OPS_E2E_MOCK_BASE_URL ?? 'http://127.0.0.1:8297/v1'
+    await electronLocalSettingsEvaluate(app,
+      `(()=>{const fields={'model-name':'AI31 路由预设 mock','base-url':${JSON.stringify(mockBaseUrl)},'model-names':'mock-writer'};for(const [id,value] of Object.entries(fields)){const input=document.getElementById(id);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}document.getElementById('save-model').click();return true})()`)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+      .toBe('配置已保存。密钥未返回页面。')
+
+    // 3) 刷新任务映射，等待真实 routeTypes/desktopModels 渲染。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('refresh-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<number>(app, `document.querySelectorAll('#route-list .route-item').length`), { timeout: 30_000 }).toBeGreaterThan(0)
+    await expect.poll(() => electronLocalSettingsEvaluate<number>(app, `document.querySelectorAll('#preset-main-model option').length`)).toBeGreaterThan(1)
+
+    // 清除覆盖会弹原生 confirm；覆盖为自动确认（仅测试进程内的页面 window）。
+    await electronLocalSettingsEvaluate(app, `window.confirm=()=>true; true`)
+
+    // 4) 初始：无显式覆盖，default 行继承默认/服务器，高级折叠。
+    const initial = await electronLocalSettingsEvaluate<{ summary: string; badge: string; advancedOpen: boolean }>(app,
+      `(()=>{const row=document.querySelector('.route-item[data-task-type="default"]');return {summary:document.getElementById('route-preset-summary').textContent,badge:row?.querySelector('.route-source-badge')?.dataset.source??'',advancedOpen:document.getElementById('routes-advanced').open}})()`)
+    expect(initial.summary).toContain('显式覆盖 0 项')
+    expect(initial.badge).toBe('inherit')
+    expect(initial.advancedOpen).toBe(false)
+
+    // 5) 选择预设主模型并应用「仅写作与对话用本机」：只生成 default 一条最小显式行。
+    const modelValue = await electronLocalSettingsEvaluate<string>(app, `document.querySelector('#preset-main-model option:not([value=""])').value`)
+    expect(modelValue).toBeTruthy()
+    await electronLocalSettingsSetValue(app, '#preset-main-model', modelValue)
+    await electronLocalSettingsEvaluate(app, `document.querySelector('.route-preset[data-preset="writing-local"]').click(); true`)
+    const presetState = await electronLocalSettingsEvaluate<{ location: string; badge: string; source: string; summary: string; hint: string; status: string }>(app,
+      `(()=>{const row=document.querySelector('.route-item[data-task-type="default"]');return {location:row.querySelector('[data-field-key="default:location"]').value,badge:row.querySelector('.route-source-badge').textContent,source:row.querySelector('.route-source-badge').dataset.source,summary:document.getElementById('route-preset-summary').textContent,hint:document.getElementById('route-preset-hint').textContent,status:document.getElementById('action-status').textContent}})()`)
+    expect(presetState.location).toBe('desktop')
+    expect(presetState.badge).toBe('本机覆盖（待保存）')
+    expect(presetState.source).toBe('desktop')
+    expect(presetState.summary).toContain('显式覆盖 1 项')
+    // “最小显式行”在 applyRoutePreset 的状态条；#route-preset-hint 渲染影响说明（覆盖任务数）。
+    expect(presetState.status).toContain('最小显式行')
+    expect(presetState.hint).toContain('default 本机主模型行覆盖')
+
+    // 6) 保存本机映射草稿：真实 settings:save-routes IPC 写 desktop-config.json；
+    //    断言 IPC 读回的 draft_routes 为 1 条 default=desktop 最小行（含 provider/model 与版本号），
+    //    且配置文件持久化一致。服务端 routes 此时仍为 0（应用模式才 commit，属设计边界）。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('save-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+      .toContain('本机映射草稿已保存（1 条显式覆盖')
+    await expect.poll(async () => (await ai31ReadRouteDraft(app)).draft.length, { timeout: 15_000 }).toBe(1)
+    const savedDraft = await ai31ReadRouteDraft(app)
+    expect(savedDraft.hasDraft).toBe(true)
+    expect(savedDraft.draft[0]).toMatchObject({ task_type: 'default', execution_location: 'desktop' })
+    expect(savedDraft.draft[0].provider_id).toBeTruthy()
+    expect(savedDraft.draft[0].model).toBe('mock-writer')
+    expect(typeof savedDraft.revision).toBe('number')
+    expect(savedDraft.server).toHaveLength(0)
+    const persistedDraft = ai31ReadConfigDraft(profile, ids.workspaceId)
+    expect(persistedDraft).toHaveLength(1)
+    expect(persistedDraft?.[0]).toMatchObject({ task_type: 'default', execution_location: 'desktop', model: 'mock-writer' })
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.querySelector('.route-item[data-task-type="default"] .route-source-badge')?.dataset.source ?? ''`)).toBe('desktop')
+
+    // 7) 「清除全部覆盖（routes: []）」：确认后保存空草稿，UI 回继承；配置文件 draftRoutes=[]。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('clear-routes-overrides').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+      .toContain('routes: []')
+    await expect.poll(async () => (await ai31ReadRouteDraft(app)).draft.length, { timeout: 15_000 }).toBe(0)
+    const clearedDraft = await ai31ReadRouteDraft(app)
+    expect(clearedDraft.hasDraft).toBe(true)
+    expect(clearedDraft.draft).toEqual([])
+    expect(clearedDraft.server).toHaveLength(0)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.querySelector('.route-item[data-task-type="default"] .route-source-badge')?.dataset.source ?? ''`)).toBe('inherit')
+    expect(ai31ReadConfigDraft(profile, ids.workspaceId)).toEqual([])
+  } finally {
+    await ai31Close(app, profile)
+  }
+})
+
+test('AI-31 真实 Electron 旧全量停用横幅：DB 播种 60 行历史配置、批量改为继承走 routes:[] 与取消路径', async ({ baseURL }) => {
+  test.skip(process.platform !== 'win32', 'Windows 客户端验收')
+  test.skip(!ai31DockerPgAvailable(), '本机 dev PG 容器 ops-dev-postgres-1 不可用；旧全量横幅 E2E 无法播种，静态覆盖见 desktop/test/ai-access-local-selftest.test.cjs')
+  test.setTimeout(300_000)
+  const appUrl = baseURL ?? 'http://127.0.0.1:5287'
+  const { app, page, profile } = await ai31OpenAiPanelWithPolicy(appUrl, 'ops-ai31-legacy-')
+  let ids: Awaited<ReturnType<typeof ai31IdentityAndDevice>> | null = null
+  try {
+    ids = await ai31IdentityAndDevice(page, app)
+    expect(ai31RouteRowCount(ids)).toBe(0)
+    ai31SeedLegacyRoutes(ids)
+    expect(ai31RouteRowCount(ids)).toBe(60)
+
+    // 真实 GET IPC（主进程带设备证明请求服务端）装载历史行，触发 settings.js 旧配置检测。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('refresh-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `!document.getElementById('legacy-routes-banner').hidden`), { timeout: 20_000 }).toBe(true)
+    await electronLocalSettingsEvaluate(app, `document.getElementById('routes-advanced').open=true; true`)
+    const banner = await electronLocalSettingsEvaluate<{ title: string; summary: string; defaultBadge: string; defaultSource: string; legacyClass: boolean; advancedOpen: boolean }>(app,
+      `(()=>{const row=document.querySelector('.route-item[data-task-type="default"]');return {title:document.querySelector('#legacy-routes-banner strong').textContent,summary:document.getElementById('legacy-routes-summary').textContent,defaultBadge:row.querySelector('.route-source-badge').textContent,defaultSource:row.querySelector('.route-source-badge').dataset.source,legacyClass:row.classList.contains('is-legacy-disabled'),advancedOpen:document.getElementById('routes-advanced').open}})()`)
+    expect(banner.title).toBe('已停用（旧配置）')
+    expect(banner.summary).toContain('共 60 行')
+    expect(banner.summary).toContain('60 行被显式停用')
+    expect(banner.defaultBadge).toBe('已停用（旧配置）')
+    expect(banner.defaultSource).toBe('legacy-disabled')
+    expect(banner.legacyClass).toBe(true)
+    expect(banner.advancedOpen).toBe(true)
+
+    // 显式「批量改为继承」：展开二次确认区，确认按钮明示 routes: [] 清空语义。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('batch-inherit-legacy-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `!document.getElementById('legacy-batch-confirm').hidden`)).toBe(true)
+    const batchPreview = await electronLocalSettingsEvaluate<{ list: string; confirmButton: string }>(app,
+      `({list:document.getElementById('legacy-batch-list').textContent,confirmButton:document.getElementById('confirm-batch-inherit-routes').textContent})`)
+    expect(batchPreview.list).toContain('60 个旧停用任务改为继承')
+    expect(batchPreview.confirmButton).toContain('routes: []')
+
+    // 取消路径：确认区收起；不写本机草稿（has_draft=false），服务端 60 行原样保留。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('cancel-batch-inherit-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `document.getElementById('legacy-batch-confirm').hidden`)).toBe(true)
+    const afterCancel = await ai31ReadRouteDraft(app)
+    expect(afterCancel.hasDraft).toBe(false)
+    expect(afterCancel.draft).toHaveLength(60)
+    expect(ai31RouteRowCount(ids)).toBe(60)
+
+    // 再次打开并确认：planLegacyBatch 固定 payload:[]，经 settings:save-routes 持久化空草稿，
+    // 页面重载后横幅隐藏；注意服务端 desktop_route 行在「应用模式」commit 前仍保留（设计边界，
+    // 服务端 routes:[] 清空契约由 server/internal/app/desktop_route_contract_test.go Q10 覆盖）。
+    await electronLocalSettingsEvaluate(app, `document.getElementById('batch-inherit-legacy-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `!document.getElementById('legacy-batch-confirm').hidden`)).toBe(true)
+    await electronLocalSettingsEvaluate(app, `document.getElementById('confirm-batch-inherit-routes').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `document.getElementById('legacy-routes-banner').hidden`), { timeout: 30_000 }).toBe(true)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+      .toContain('已按 Q10 发送 routes: []')
+    const afterConfirm = await ai31ReadRouteDraft(app)
+    expect(afterConfirm.hasDraft).toBe(true)
+    expect(afterConfirm.draft).toEqual([])
+    expect(afterConfirm.server).toHaveLength(60)
+    expect(ai31ReadConfigDraft(profile, ids.workspaceId)).toEqual([])
+    expect(ai31RouteRowCount(ids)).toBe(60)
+  } finally {
+    await ai31Close(app, profile)
+    // 清理直接播种的 dev E2E 历史行，避免污染后续同库用例（仅删本用例设备）。
+    if (ids) {
+      try {
+        ai31Psql(`DELETE FROM desktop_route WHERE workspace_id='${ids.workspaceId}'::uuid AND user_id='${ids.userId}'::uuid AND device_id='${ids.deviceId}'::uuid`)
+      } catch { /* 清理失败不掩盖用例结果 */ }
+    }
+  }
+})
+
+test('AI-31 真实 Electron 本机自检：无模型时测试全部按钮禁用；保存模型后启用，计费确认取消不启动串行队列', async ({ baseURL }) => {
+  test.skip(process.platform !== 'win32', 'Windows 客户端验收')
+  test.setTimeout(300_000)
+  const appUrl = baseURL ?? 'http://127.0.0.1:5287'
+  const { app, profile } = await ai31OpenAiPanelWithPolicy(appUrl, 'ops-ai31-selftest-')
+  try {
+    // A) 无本机模型：批量自检按钮禁用 + 空态徽标（真实 getModels 空配置）。
+    const emptySelftest = await electronLocalSettingsEvaluate<{ disabled: boolean; badge: string }>(app,
+      `({disabled:document.getElementById('test-all-models').disabled,badge:document.getElementById('selftest-badge-list').textContent.trim()})`)
+    expect(emptySelftest.disabled).toBe(true)
+    expect(emptySelftest.badge).toContain('暂无本机模型')
+
+    // B) 保存一个指向 mock 模型服务的本机模型（真实 IPC+服务端落库），刷新后按钮启用、徽标行渲染。
+    const mockBaseUrl = process.env.OPS_E2E_MOCK_BASE_URL ?? 'http://127.0.0.1:8297/v1'
+    await electronLocalSettingsEvaluate(app,
+      `(()=>{const fields={'model-name':'AI31 自检 mock','base-url':${JSON.stringify(mockBaseUrl)},'model-names':'mock-writer'};for(const [id,value] of Object.entries(fields)){const input=document.getElementById(id);input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}))}document.getElementById('save-model').click();return true})()`)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `document.getElementById('action-status').textContent`), { timeout: 30_000 })
+      .toBe('配置已保存。密钥未返回页面。')
+    await electronLocalSettingsEvaluate(app, `document.getElementById('refresh-models').click(); true`)
+    await expect.poll(() => electronLocalSettingsEvaluate<boolean>(app, `!document.getElementById('test-all-models').disabled`), { timeout: 20_000 }).toBe(true)
+    await expect.poll(() => electronLocalSettingsEvaluate<number>(app, `document.querySelectorAll('[data-testid="selftest-model-row"]').length`)).toBe(1)
+    const badgeRow = await electronLocalSettingsEvaluate<string>(app, `document.querySelector('[data-testid="selftest-model-row"]').textContent`)
+    expect(badgeRow).toContain('mock-writer')
+
+    // C) 点击「测试全部模型」先弹计费/串行确认；取消（返回 false）后不得启动队列：
+    //    取消按钮保持隐藏、进度为空、按钮仍可用。严格串行队列顺序由 desktop/test 下 cjs 17 例静态覆盖。
+    await electronLocalSettingsEvaluate(app, `(()=>{window.__ai31ConfirmMessage='';window.confirm=(message)=>{window.__ai31ConfirmMessage=message;return false;};document.getElementById('test-all-models').click();return true})()`)
+    await expect.poll(() => electronLocalSettingsEvaluate<string>(app, `window.__ai31ConfirmMessage`), { timeout: 10_000 }).toContain('费用')
+    const state = await electronLocalSettingsEvaluate<{ message: string; cancelHidden: boolean; progress: string; disabled: boolean }>(app,
+      `({message:window.__ai31ConfirmMessage,cancelHidden:document.getElementById('cancel-test-all').hidden,progress:document.getElementById('test-all-progress').textContent,disabled:document.getElementById('test-all-models').disabled})`)
+    expect(state.message).toContain('串行')
+    expect(state.cancelHidden).toBe(true)
+    expect(state.progress).toBe('')
+    expect(state.disabled).toBe(false)
+    // 未启动任何自检：取消按钮保持隐藏、进度区无文本（严格串行/失败继续/取消语义见 cjs 17 例）。
+  } finally {
+    await ai31Close(app, profile)
   }
 })

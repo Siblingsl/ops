@@ -25,7 +25,19 @@ function loadModelExecutionGuard() {
 }
 
 const guard = loadModelExecutionGuard()
-const modelsSource = read('pages/settings/Models.tsx')
+// AI-20 纯拆分后，Models.tsx 仅为薄 re-export；页面实现分布在 pages/settings/ai-access/*.tsx|*.ts。
+// 这里把薄壳与全部拆分源文件等价拼接后再跑原 5 条断言，断言本身一条不删、不放宽。
+function readModelsSource() {
+  const aiAccessDir = path.join(rendererRoot, 'pages/settings/ai-access')
+  const aiAccessFiles = fs.existsSync(aiAccessDir)
+    ? fs.readdirSync(aiAccessDir).filter((f) => /\.(tsx|ts)$/.test(f)).sort()
+    : []
+  return [
+    read('pages/settings/Models.tsx'),
+    ...aiAccessFiles.map((f) => read(path.join('pages/settings/ai-access', f))),
+  ].join('\n')
+}
+const modelsSource = readModelsSource()
 const desktopPolicySource = read('pages/settings/DesktopPolicy.tsx')
 
 test('D-227：isLoopbackHost 与 isLoopbackBaseUrl 准确识别回环与公网地址', () => {

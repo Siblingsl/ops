@@ -108,26 +108,11 @@ func (s *Server) resolveRouteTier(ctx context.Context, taskType, tier string) (*
 
 func (s *Server) resolveServerRouteTier(ctx context.Context, taskType, tier string) (*route, error) {
 	ws := ident(ctx).WorkspaceID
-	keys := []string{taskType, "default"}
-	switch {
-	case taskType == "asr":
-		// ASR 能力与 chat 模型不通用：未显式配置 asr 路由时不得回退到 default，
-		// 否则会把 chat 模型当 ASR 用并报出误导性的 404（27 §11.4.5：准确指出失败层）。
-		keys = []string{"asr"}
-	case taskType == "tts":
-		// A1（27 §11.4.4）：TTS 同理——未配置 tts 路由时 422 voice_capability_unsupported，
-		// 不把 chat 模型当 TTS 用（/audio/speech 会 404 且伪装成供应商故障）。
-		keys = []string{"tts"}
-	case taskType == "realtime":
-		// A2（27 §11.4.5）：realtime 双向音频同口径——未配置 realtime 路由时
-		// 422 voice_capability_unsupported，不把 chat 模型当实时音频模型用。
-		keys = []string{"realtime"}
-	case taskType == "image_alt":
-		keys = []string{"metric_screenshot"}
-	case costTiers[tier] && taskType != "agent_chat":
-		// 档位覆盖不作用于 agent_chat，避免把对话切到不支持工具调用的模型（16 文档第 7.3 节第 4 项）。
-		keys = []string{"tier_" + tier, taskType, "default"}
-	}
+	// 候选 key 序列统一由任务注册表生成（docs/52 §4.5/§4.6，AI-05）：
+	// 普通任务 [tier?, task, default]；agent_chat 不吃档位；asr/tts/realtime 与
+	// image_gen/embedding 仅查自身键、永不回落 default（Q9=A / P-14）；
+	// image_alt 为别名，只解析到 metric_screenshot。
+	keys := aiInheritanceKeys(taskType, tier)
 	var rt route
 	var enc []byte
 	var fbProvider *uuid.UUID
@@ -138,9 +123,9 @@ func (s *Server) resolveServerRouteTier(ctx context.Context, taskType, tier stri
 		ORDER BY array_position($2::text[], r.task_type) LIMIT 1`, ws, keys).Scan(&picked, &rt.ProviderID, &rt.ProviderName, &rt.BaseURL, &enc, &rt.Model, &rt.ContextWindowTokens, &fbProvider, &fbModel)
 	if errors.Is(err, pgx.ErrNoRows) {
 		if taskType == "image_alt" {
-			return nil, apiErr(503, "ai_not_configured", "请先在模型配置中设置支持图片输入的“图片识别”模型")
+			return nil, apiErr(503, "ai_not_configured", "请先到「设置 → AI 接入」的「视觉识图 / 图片识别」设置中添加支持图片输入的模型（原「模型配置」）")
 		}
-		return nil, apiErr(503, "ai_not_configured", "还没有配置模型，请先到「设置 → 模型配置」添加模型并指定默认模型")
+		return nil, apiErr(503, "ai_not_configured", "请先到「设置 → AI 接入」添加 AI 服务并设置「写作与对话」模型（原「模型配置」）")
 	}
 	if err != nil {
 		return nil, err
@@ -259,13 +244,13 @@ func modelTimeout(err error) bool {
 func upstreamFailureAPIError(err error, providerName string) *APIError {
 	switch {
 	case authFailure(err):
-		return apiErr(502, "ai_key_invalid", "模型密钥失效或没有权限（"+providerName+"），请到「设置 → 模型配置」更新密钥或切换到备用模型。你的内容没有被改动。")
+		return apiErr(502, "ai_key_invalid", "模型密钥失效或没有权限（"+providerName+"），请到「设置 → AI 接入」更新密钥或切换到备用模型。你的内容没有被改动。")
 	case rateLimited(err):
 		return apiErr(http.StatusTooManyRequests, "ai_rate_limited", "模型服务触发限流或额度已用尽（"+providerName+"），请稍后重试或切换到备用模型。你的内容没有被改动。")
 	case modelTimeout(err):
 		return apiErr(http.StatusGatewayTimeout, "ai_timeout", "模型服务响应超时（"+providerName+"），请换一个更快的模型或缩短素材/上下文后重试。你的内容没有被改动。")
 	default:
-		return apiErr(502, "ai_upstream_error", "模型服务调用失败："+truncate(err.Error(), 300)+"。你的内容没有被改动，可以重试或在模型配置中设置备用模型。")
+		return apiErr(502, "ai_upstream_error", "模型服务调用失败："+truncate(err.Error(), 300)+"。你的内容没有被改动，可以重试，或在「设置 → AI 接入」中设置备用模型（原「模型配置」）。")
 	}
 }
 
@@ -529,7 +514,7 @@ func (s *Server) runAI(ctx context.Context, t aiTask, onDelta func(string)) (*ai
 			return nil, ctx.Err()
 		}
 		if authFailure(callErr) {
-			return nil, apiErr(502, "ai_key_invalid", "模型密钥失效或没有权限（"+cur.ProviderName+"），请到「设置 → 模型配置」更新密钥。原有内容没有被改动。").With(failDetail)
+			return nil, apiErr(502, "ai_key_invalid", "模型密钥失效或没有权限（"+cur.ProviderName+"），请到「设置 → AI 接入」更新密钥。你的内容没有被改动。").With(failDetail)
 		}
 		if (len(t.Materials) > 0 || t.Type == "cx_account_analyze" || t.Type == "cx_title_diagnose" || t.Type == "cx_topic_diagnose" || t.Type == "cx_visual_plan") && modelContextLimitError(callErr) {
 			message := "选中素材过长，请减少"

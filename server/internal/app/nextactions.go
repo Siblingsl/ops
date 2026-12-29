@@ -188,7 +188,7 @@ func nextActions(in naInput, limit int) []NextAction {
 	if in.AIMissing {
 		a := NextAction{Kind: "setup", Score: naBlocking + 200, Text: "还没有配置模型，AI 功能暂时不能用（写作、检查和推送不受影响）", Action: "快速配置", Link: "/settings/models"}
 		if !in.IsOwner {
-			a.Text, a.Action = "工作区还没有配置模型，请所有者在「设置 → 模型配置」里配置", "查看"
+			a.Text, a.Action = "工作区还没有配置模型，请所有者在「设置 → AI 接入」里配置（原「模型配置」）", "查看"
 		}
 		extra = append(extra, a)
 	}

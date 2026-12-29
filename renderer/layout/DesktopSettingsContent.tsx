@@ -3,6 +3,8 @@ import { Route, Routes, type Location } from 'react-router-dom'
 import { PageLoading } from '@/components/ui'
 import { BudgetSettings } from '@/pages/settings/DesktopPanels'
 import DesktopPolicy from '@/pages/settings/DesktopPolicy'
+// AI-28（Q1=A）：桌面「AI 接入」三页签共享壳层（服务器 / 此电脑 / 工作区策略）。
+import DesktopAiTabs from '@/pages/settings/DesktopAiTabs'
 
 const Preferences = lazy(() => import('@/pages/settings/Preferences'))
 const PersonalMemory = lazy(() => import('@/pages/settings/PersonalMemory'))
@@ -30,7 +32,8 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
       <Route path="memory" element={<PersonalMemory />} />
       <Route path="accounts" element={<Accounts />} />
       <Route path="members" element={<Members />} />
-      <Route path="models" element={<Models />} />
+      {/* AI-28：/settings/models → 「服务器」页签；旧路径与 Models 薄壳保持不变。 */}
+      <Route path="models" element={<DesktopAiTabs location={location}><Models /></DesktopAiTabs>} />
       <Route path="agent" element={<Agent />} />
       <Route path="capabilities" element={<CapabilitiesSettings />} />
       <Route path="skills" element={<Skills />} />
@@ -44,9 +47,11 @@ export default function DesktopSettingsContent({ location }: { location: Locatio
       <Route path="parser-diagnostics" element={<ParserDiagnostics />} />
       <Route path="tools" element={<DataTools />} />
       <Route path="budget" element={<BudgetSettings />} />
-      <Route path="desktop-ai" element={<DesktopPolicy />} />
+      {/* AI-28：/settings/desktop-ai → 「工作区策略」页签；DesktopPolicy 内部权限/保存逻辑不动。 */}
+      <Route path="desktop-ai" element={<DesktopAiTabs location={location}><DesktopPolicy /></DesktopAiTabs>} />
       <Route path="local/connection" element={<LocalSettingsFallback panel="connection" />} />
-      <Route path="local/ai" element={<LocalSettingsFallback panel="ai" />} />
+      {/* AI-28：/settings/local/ai → 「此电脑」页签；真实三面板仍由桌面静态设置窗经 IPC 承载，fallback 与 localPanel 映射不变。 */}
+      <Route path="local/ai" element={<DesktopAiTabs location={location}><LocalSettingsFallback panel="ai" /></DesktopAiTabs>} />
       <Route path="local/account-device" element={<LocalSettingsFallback panel="account-device" />} />
       <Route path="local/diagnostics" element={<LocalSettingsFallback panel="diagnostics" />} />
       <Route path="local/devices" element={<LocalDevices />} />

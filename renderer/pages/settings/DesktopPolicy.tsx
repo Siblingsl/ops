@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Badge, Button, Card, CardHeader, Notice, PageHeader, PageState, roleReadOnlyHint, Switch } from '@/components/ui'
 import { errorMessage, get, put } from '@/lib/api'
@@ -75,6 +75,12 @@ export default function DesktopPolicy() {
         </div>
       </Notice>
     )}
+    {/* AI-30（B07b）：旧桌面策略页非阻断软引导到 AI 接入总览；权限判定、策略保存与既有 navigate 跳转行不变。 */}
+    <Notice tone="ink" data-testid="desktop-policy-ai-access-guide">
+      <span>服务器模型、联网搜索与 AI 接入总览已统一到「AI 接入（模型配置）」，可前往</span>
+      <Link to="/settings/models?focus=overview" className="mx-1 font-medium text-ink-600 underline underline-offset-2">AI 接入总览 →</Link>
+      <span>查看；本页仍负责工作区桌面 AI 策略与成员端点保存，旧「模型配置」入口保持可访问。</span>
+    </Notice>
     <Card>
       <CardHeader title="工作区桌面 AI 策略" desc={`授权版本 ${query.data.policy.authorization_revision}`}
         action={<Badge tone={owner ? 'green' : 'gray'}>{owner ? '你是 owner' : '只读'}</Badge>} />

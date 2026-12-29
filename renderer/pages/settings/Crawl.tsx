@@ -290,6 +290,12 @@ export default function Crawl() {
         <BackToSettings />
       </div>}
     />
+    {/* AI-30（B07b）：旧热点采集页非阻断软引导到 AI 接入总览；来源表单、采集接口与 hot_search 行为均不变。 */}
+    <Notice tone="ink" data-testid="crawl-ai-access-guide">
+      <span>联网搜索供应商、搜索来源状态与模型路由已统一到「AI 接入（模型配置）」；</span>
+      <Link to="/settings/models" className="mx-1 font-medium text-ink-600 underline underline-offset-2">联网搜索状态与 AI 接入总览 →</Link>
+      <span>本页热点采集来源、限额、试采与日志配置保持不变。</span>
+    </Notice>
     <section aria-label="不可关闭的采集安全边界" className="flex flex-wrap items-center gap-2 rounded-xl bg-mist-900 px-4 py-3 text-white">
       <span className="inline-flex items-center gap-1.5 text-xs font-semibold"><LockKeyhole className="size-3.5" />安全锁 · 不可关闭</span>
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 text-xs text-white/85">

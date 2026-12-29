@@ -1,6 +1,6 @@
 import { Keyboard } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Badge, Button, Card, CardHeader, cn, Notice, PageHeader, Switch } from '@/components/ui'
 import { confirm } from '@/components/dialog'
@@ -178,7 +178,7 @@ export default function Preferences() {
   }
   return (
     <div className="max-w-3xl animate-fade-in">
-      <PageHeader title="偏好设置" desc="只影响你自己，写作偏好随账号保存；AI 档位在模型配置里为每档指定具体模型。"
+      <PageHeader title="偏好设置" desc="只影响你自己，写作偏好随账号保存；AI 档位在「AI 接入（模型配置）」的用途与模型里为每档指定具体模型（原「模型配置」入口仍保留可访问）。"
         action={<Button icon={<Keyboard className="size-4" />} onClick={() => window.dispatchEvent(new Event('ops:shortcuts'))}>查看快捷键</Button>} />
       {desktop && <Card className="mb-5">
         <CardHeader title="此电脑" desc="以下设置和状态只针对当前客户端。" />
@@ -211,7 +211,7 @@ export default function Preferences() {
             </div>
           </Row>
           {/* OPT-U04（docs/43 §4）：本机状态与诊断在偏好设置里一键直达，不必再猜设置入口。 */}
-          <Row title="本机客户端管理" desc="连接状态、账号设备与详细诊断仍在独立的本机设置页查看；密钥、模型配置与平台扫码也只在那里完成。">
+          <Row title="本机客户端管理" desc="连接状态、账号设备与详细诊断仍在独立的本机设置页查看；本机 AI 接入（原本机模型配置）、密钥与平台扫码也只在那里完成。">
             <div className="flex flex-wrap justify-end gap-2" data-testid="desktop-local-settings-shortcuts">
               <Button size="sm" variant="secondary" onClick={() => navigate('/settings/local/connection')}>客户端连接</Button>
               <Button size="sm" variant="secondary" onClick={() => navigate('/settings/local/account-device')}>账号与设备</Button>
@@ -285,7 +285,15 @@ export default function Preferences() {
         </div>
       </Card>
       <Card className="mb-5">
-        <CardHeader title="AI 档位" desc="影响起草、改写等任务默认用哪一档模型；在模型配置里可为每档指定具体模型。" action={<Badge>草稿与改写</Badge>} />
+        <CardHeader title="AI 档位" desc="影响起草、改写等任务默认用哪一档模型；在 AI 接入 → 用途与模型里可为轻量辅助/质量档指定具体模型（原「模型配置」页面保留可访问）。" action={<Badge>草稿与改写</Badge>} />
+        {/* AI-30（B07b）：旧「模型配置」入口软引导；仅加说明与链接，cost_tier 偏好保存逻辑保持不变。 */}
+        <div className="px-5 pt-4">
+          <Notice tone="ink" data-testid="preferences-ai-access-guide">
+            模型与档位的具体配置已统一到「AI 接入（模型配置）」，可前往
+            <Link to="/settings/models?focus=roles" className="mx-1 font-medium text-ink-600 underline underline-offset-2">AI 接入 · 用途与模型 →</Link>
+            查看；旧「模型配置」入口仍可直接访问，本页档位偏好的保存方式不变。
+          </Notice>
+        </div>
         <div className="grid gap-2.5 p-5 sm:grid-cols-3">
           {costTierOptions.map((option) => {
             const active = prefs.cost_tier === option.value

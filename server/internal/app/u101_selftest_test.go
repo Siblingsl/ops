@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"strings"
 	"testing"
 )
@@ -131,5 +132,39 @@ func TestU101ProviderSelfTest(t *testing.T) {
 	}
 	if byKey3 := out3.Results[0]; byKey3.OK {
 		t.Fatal("chat probe should fail with bad key")
+	}
+
+	// AI-07（docs/53 §4.7）追加断言：落库 detail 为统一结构，且旧顶层 chat/tools/vision
+	// 字符串键保留；tools_ok/vision_ok 布尔列语义不变。
+	var detailRaw []byte
+	var detailToolsOK, detailVisionOK bool
+	if err := env.srv.db.QueryRow(context.Background(),
+		`SELECT detail, tools_ok, vision_ok FROM model_capability WHERE provider_id=$1 AND model=$2`,
+		p.ID, "mock-chat").Scan(&detailRaw, &detailToolsOK, &detailVisionOK); err != nil {
+		t.Fatalf("查询自检 detail 失败: %v", err)
+	}
+	if !json.Valid(detailRaw) {
+		t.Fatalf("detail 必须是合法 JSON: %s", string(detailRaw))
+	}
+	var unified selftestCapabilityDetail
+	if err := json.Unmarshal(detailRaw, &unified); err != nil {
+		t.Fatalf("detail 统一结构解析失败: %v; raw=%s", err, string(detailRaw))
+	}
+	if unified.Criteria != selftestCriteriaServerCore || len(unified.Probes) != 7 {
+		t.Fatalf("统一 detail 结构不符: criteria=%q probes=%d", unified.Criteria, len(unified.Probes))
+	}
+	if !detailToolsOK || !detailVisionOK || !unified.Derived.ToolsOK || !unified.Derived.VisionOK {
+		t.Fatalf("tools/vision 布尔语义应保持：列=%v/%v derived=%+v",
+			detailToolsOK, detailVisionOK, unified.Derived)
+	}
+	var topKeys map[string]json.RawMessage
+	if err := json.Unmarshal(detailRaw, &topKeys); err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range []string{"chat", "tools", "vision"} {
+		var s string
+		if err := json.Unmarshal(topKeys[k], &s); err != nil || s == "" {
+			t.Fatalf("旧顶层键 %s 必须保留为非空字符串: err=%v raw=%s", k, err, string(topKeys[k]))
+		}
 	}
 }

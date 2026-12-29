@@ -1,0 +1,47 @@
+/* AI-27（docs/53 §4.21 步骤 5 / §2.4）：AI 接入（模型配置）页面级布局与响应式。
+ * 仅做间距、锚点滚动与列数降级；颜色一律使用 Tailwind 既有 token/蓝盘类（由组件类消费），
+ * 本文件不定义品牌色变量、不写任何颜色字面量。
+ * 断点口径：1024px 及以上供应商卡片两列，窄屏（<1024px）单列。 */
+
+.ai-access-page {
+  min-width: 0;
+}
+
+.ai-access-providers {
+  min-width: 0;
+  scroll-margin-top: 5.5rem;
+}
+
+.ai-access-advanced-region {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ai-access-advanced-region > * {
+  min-width: 0;
+}
+
+/* 深链锚点滚动时避开设置页粘性页头。 */
+.ai-access-page [data-testid='ai-access-status-panel'],
+.ai-access-page [data-testid='ai-access-role-cards'],
+.ai-access-page [data-testid='ai-access-providers'],
+.ai-access-page [data-testid='ai-access-advanced'],
+.ai-access-page [data-testid='ai-access-task-routes'] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* 供应商卡片网格：ProviderList 自带 grid-cols-1 / xl:grid-cols-2，
+ * 这里把两列断点提前到 1024px（直接子级卡片网格，避免影响空状态内部三列说明网格）。 */
+@media (min-width: 1024px) {
+  .ai-access-providers > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .ai-access-providers > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

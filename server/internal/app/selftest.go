@@ -45,15 +45,7 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 		return validation("该供应商没有配置可用模型")
 	}
 
-	type probe struct {
-		Key       string `json:"key"`
-		Label     string `json:"label"`
-		OK        bool   `json:"ok"`
-		Skipped   bool   `json:"skipped"`
-		LatencyMS int64  `json:"latency_ms"`
-		Detail    string `json:"detail"`
-	}
-	results := []probe{}
+	results := []selftestProbe{}
 	mask := func(err error) string {
 		return truncate(strings.ReplaceAll(err.Error(), key, "****"), 300)
 	}
@@ -68,7 +60,7 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 		defer cancel()
 		start := s.now()
 		detail, perr := fn(pctx)
-		p := probe{Key: key, Label: label, LatencyMS: s.now().Sub(start).Milliseconds()}
+		p := selftestProbe{Key: key, Label: label, LatencyMS: s.now().Sub(start).Milliseconds()}
 		if perr != nil {
 			p.Detail = mask(perr)
 		} else {
@@ -127,7 +119,7 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 			return fmt.Sprintf("返回 %d 条带来源的结果", len(res)), nil
 		})
 	} else {
-		results = append(results, probe{Key: "search", Label: "原生联网搜索", Skipped: true,
+		results = append(results, selftestProbe{Key: "search", Label: "原生联网搜索", Skipped: true,
 			Detail: "该接口地址没有已核验的原生联网搜索契约（目前支持百炼 DashScope 与火山方舟），已跳过"})
 	}
 
@@ -198,21 +190,11 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 	// D-117（16 文档第 7.2 节）：按供应商 + 模型覆盖保存工具调用与看图能力。
 	// OPT-A01：桌面端三槽位只认 chat/tools/vision 三项核心能力，单独回传，避免
 	// 出图、搜索等非核心探针失败时把可用写作模型误标为不可用。
-	chatOK, toolsOK, visionOK := false, false, false
-	capDetail := map[string]string{}
-	for _, p := range results {
-		switch p.Key {
-		case "chat":
-			chatOK = p.OK
-			capDetail["chat"] = truncate(p.Detail, 300)
-		case "tools":
-			toolsOK = p.OK
-			capDetail["tools"] = truncate(p.Detail, 300)
-		case "vision":
-			visionOK = p.OK
-			capDetail["vision"] = truncate(p.Detail, 300)
-		}
-	}
+	// AI-07（docs/52 §4.4 S-03；Q4=A / D-279）：detail 统一为 probes/derived/criteria/
+	// tested_at 结构，同时保留旧顶层 chat/tools/vision 字符串摘要；核心判定、
+	// last_test_ok 与 tools_ok/vision_ok 计算完全不变（仍 chat && tools && vision，
+	// 不引入 JSON 新硬门；CL-11 scope 不做）。
+	chatOK, toolsOK, visionOK := selftestCoreFlags(results)
 	coreOK := chatOK && toolsOK && visionOK
 	// 写作/智能体/识图只依赖 chat+tools+vision；文生图、原生搜索等可选探针
 	// 失败或跳过时，不得把可用模型误标为“供应商测试未通过”。
@@ -224,7 +206,8 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 	if coreOK && passed < usable {
 		summary = fmt.Sprintf("核心 3 项通过（对话/工具/看图）；可选探针 %d/%d（模型 %s）", passed, usable, model)
 	}
-	detailJSON, _ := json.Marshal(capDetail)
+	capabilityDetail := buildSelftestCapabilityDetail(results, s.now().UTC())
+	detailJSON, _ := json.Marshal(capabilityDetail)
 	var paused []agentRoutineModelPause
 	if err := s.withTx(ctx, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, `UPDATE model_provider SET last_test_at=now(), last_test_ok=$2, last_test_result=$3 WHERE id=$1 AND workspace_id=$4`,
@@ -253,3 +236,109 @@ func (s *Server) selftestProvider(w http.ResponseWriter, r *http.Request) error 
 
 // probeRedPNG is a built-in 64×64 pure red PNG used by the vision probe (16 文档第 7.2 节).
 const probeRedPNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAS0lEQVR42u3PQQkAAAgAsetfWiP4FgYrsKZeS0BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEDgsqnc8OJg6Ln3AAAAAElFTkSuQmCC"
+
+// AI-07（docs/52 §4.4 S-03、docs/53 §4.7）：服务器自检统一 capability detail。
+// 仅做加法：旧版 {"chat":string,"tools":string,"vision":string} 顶层字符串键原样保留，
+// 核心判定（chat && tools && vision）、last_test_ok、tools_ok/vision_ok 均不变（Q4=A，D-279）。
+const selftestCriteriaServerCore = "server-core-chat-tools-vision"
+
+// selftestProbe 是单次探针结果，同时用于自检响应 results 与落库 detail.probes。
+type selftestProbe struct {
+	Key       string `json:"key"`
+	Label     string `json:"label"`
+	OK        bool   `json:"ok"`
+	Skipped   bool   `json:"skipped"`
+	LatencyMS int64  `json:"latency_ms"`
+	Detail    string `json:"detail"`
+}
+
+// selftestDerived 是由探针结果派生的能力布尔；服务器无音频探针，audio_ok 恒为 false（结构占位）。
+type selftestDerived struct {
+	TextOK     bool `json:"text_ok"`
+	JSONOK     bool `json:"json_ok"`
+	StreamOK   bool `json:"stream_ok"`
+	ToolsOK    bool `json:"tools_ok"`
+	VisionOK   bool `json:"vision_ok"`
+	ImageGenOK bool `json:"image_gen_ok"`
+	SearchOK   bool `json:"search_ok"`
+	AudioOK    bool `json:"audio_ok"`
+}
+
+// selftestCapabilityDetail 是 model_capability.detail 的统一 JSON 结构（合法 JSON 文本，无表结构变更）。
+// Chat/Tools/Vision 为旧顶层键，保持原字符串摘要语义（truncate 300 字），兼容旧前端与旧读取。
+type selftestCapabilityDetail struct {
+	Probes   []selftestProbe `json:"probes"`
+	Derived  selftestDerived `json:"derived"`
+	Criteria string          `json:"criteria"`
+	TestedAt time.Time       `json:"tested_at"`
+
+	Chat   string `json:"chat"`
+	Tools  string `json:"tools"`
+	Vision string `json:"vision"`
+}
+
+// selftestCoreFlags 保持历史核心口径：仅 chat/tools/vision 三项参与，返回各自探针 OK。
+// 跳过/缺失探针的 OK 为 false，与旧实现中 p.OK 的取值一致。
+func selftestCoreFlags(results []selftestProbe) (chatOK, toolsOK, visionOK bool) {
+	for _, p := range results {
+		switch p.Key {
+		case "chat":
+			chatOK = p.OK
+		case "tools":
+			toolsOK = p.OK
+		case "vision":
+			visionOK = p.OK
+		}
+	}
+	return chatOK, toolsOK, visionOK
+}
+
+// buildSelftestCapabilityDetail 把 7 项探针（chat/json/stream/image/search/tools/vision）
+// 装入统一结构，派生 derived 布尔，并填充旧版 chat/tools/vision 字符串摘要键。
+func buildSelftestCapabilityDetail(results []selftestProbe, testedAt time.Time) selftestCapabilityDetail {
+	d := selftestCapabilityDetail{
+		Probes:   append([]selftestProbe(nil), results...),
+		Criteria: selftestCriteriaServerCore,
+		TestedAt: testedAt,
+	}
+	for _, p := range results {
+		switch p.Key {
+		case "chat":
+			d.Chat = truncate(p.Detail, 300)
+			d.Derived.TextOK = p.OK
+		case "json":
+			d.Derived.JSONOK = p.OK
+		case "stream":
+			d.Derived.StreamOK = p.OK
+		case "tools":
+			d.Tools = truncate(p.Detail, 300)
+			d.Derived.ToolsOK = p.OK
+		case "vision":
+			d.Vision = truncate(p.Detail, 300)
+			d.Derived.VisionOK = p.OK
+		case "image":
+			d.Derived.ImageGenOK = p.OK
+		case "search":
+			// 跳过的搜索探针 OK=false，derived.search_ok 同样为 false（未核验即不视为可用）。
+			d.Derived.SearchOK = p.OK
+		}
+	}
+	return d
+}
+
+// parseSelftestCapabilityDetail 兼容解析 model_capability.detail：
+// 新统一结构可直接解析；旧版仅含 chat/tools/vision 字符串的 JSON 也可解析（probes/derived 为零值）。
+func parseSelftestCapabilityDetail(raw []byte) (selftestCapabilityDetail, error) {
+	var d selftestCapabilityDetail
+	if len(raw) == 0 {
+		d.Probes = []selftestProbe{}
+		return d, nil
+	}
+	if err := json.Unmarshal(raw, &d); err != nil {
+		return d, err
+	}
+	if d.Probes == nil {
+		d.Probes = []selftestProbe{}
+	}
+	return d, nil
+}

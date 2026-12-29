@@ -31,7 +31,10 @@ test('S02 模型供应商弹窗切换执行位置并提示远程后端回环地�
   await enableDesktopPresentation(page)
   await page.goto(`${remoteOrigin}/settings/models`)
   await expect(page.getByTestId('desktop-settings-window')).toBeVisible()
-  await page.getByRole('button', { name: '手动添加', exact: true }).click()
+  // AI-31 等价更新：AI-27 后空态下页头与供应商区各有一个「手动添加」（同一 onAdd 弹窗），
+  // 已播种供应商时仅页头保留；统一取 DOM 顺序首个（PageHeader，先于供应商区），
+  // 既避免 strict mode 多元素冲突，也不依赖空态；弹窗/回环/跳转断言全部不变。
+  await page.getByRole('button', { name: '手动添加', exact: true }).first().click()
 
   const dialog = page.getByRole('dialog', { name: '添加模型供应商', exact: true })
   await expect(dialog).toBeVisible()

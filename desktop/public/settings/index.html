@@ -37,6 +37,69 @@
       </nav>
 
       <div class="settings-content" id="settings-content">
+        <!-- AI-43（C04）：顶部前置条件清单 + 模式条。只汇总既有 getInfo/getRoutes/getPolicy 字段，
+             动作复用本窗既有处理函数；不新增 IPC、不新造权限逻辑（静态桥未暴露 is_system_admin，
+             故本窗不渲染系统管理入口，仅给出业务页面处理提示）。 -->
+        <div class="readiness-bar" id="ai-readiness-bar" data-testid="desktop-ai-readiness" role="region" aria-label="AI 接入前置条件与当前执行模式">
+          <div class="readiness-head">
+            <div class="readiness-heading">
+              <h2 class="readiness-title">AI 接入就绪检查</h2>
+              <p class="readiness-subtitle">汇总服务端全局开关、工作区策略、重新认证、本机通道与执行模式；处理动作复用下方既有操作。</p>
+            </div>
+            <span class="readiness-mode-pill" id="readiness-mode-pill" data-state="unknown">模式读取中…</span>
+          </div>
+          <ul class="readiness-list">
+            <li class="readiness-item" data-readiness="global">
+              <span class="readiness-dot" data-readiness-dot="global" data-state="unknown" aria-hidden="true"></span>
+              <div class="readiness-body">
+                <p class="readiness-label">服务端全局开关<span class="readiness-value" id="readiness-global-value">读取中…</span></p>
+                <p class="readiness-hint" id="readiness-global-hint">正在读取服务端配置…</p>
+              </div>
+            </li>
+            <li class="readiness-item" data-readiness="policy">
+              <span class="readiness-dot" data-readiness-dot="policy" data-state="unknown" aria-hidden="true"></span>
+              <div class="readiness-body">
+                <p class="readiness-label">工作区策略<span class="readiness-value" id="readiness-policy-value">读取中…</span></p>
+                <p class="readiness-hint" id="readiness-policy-hint">正在读取工作区策略…</p>
+              </div>
+              <span class="readiness-action">
+                <button id="readiness-policy-action" class="secondary small" type="button" hidden>查看任务映射</button>
+              </span>
+            </li>
+            <li class="readiness-item" data-readiness="reauth">
+              <span class="readiness-dot" data-readiness-dot="reauth" data-state="unknown" aria-hidden="true"></span>
+              <div class="readiness-body">
+                <p class="readiness-label">重新认证（5 分钟窗口）<span class="readiness-value" id="readiness-reauth-value">读取中…</span></p>
+                <p class="readiness-hint" id="readiness-reauth-hint">正在读取认证状态…</p>
+              </div>
+              <span class="readiness-action">
+                <button id="readiness-reauth-action" class="secondary small" type="button" hidden>去重新认证</button>
+              </span>
+            </li>
+            <li class="readiness-item" data-readiness="channel">
+              <span class="readiness-dot" data-readiness-dot="channel" data-state="unknown" aria-hidden="true"></span>
+              <div class="readiness-body">
+                <p class="readiness-label">本机通道连接<span class="readiness-value" id="readiness-channel-value">读取中…</span></p>
+                <p class="readiness-hint" id="readiness-channel-hint">正在读取通道状态…</p>
+              </div>
+              <span class="readiness-action">
+                <button id="readiness-channel-action" class="secondary small" type="button" hidden>连接通道</button>
+              </span>
+            </li>
+            <li class="readiness-item" data-readiness="mode">
+              <span class="readiness-dot" data-readiness-dot="mode" data-state="unknown" aria-hidden="true"></span>
+              <div class="readiness-body">
+                <p class="readiness-label">当前执行模式<span class="readiness-value" id="readiness-mode-value">读取中…</span></p>
+                <p class="readiness-hint" id="readiness-mode-hint">正在读取执行模式…</p>
+                <p class="readiness-versions" id="readiness-versions">授权版本 — · 线上路由版本 — · 草稿版本 —</p>
+              </div>
+              <span class="readiness-action">
+                <button id="readiness-mode-action" class="primary small" type="button" hidden>应用模式</button>
+              </span>
+            </li>
+          </ul>
+        </div>
+
         <section class="settings-tab-panel" id="panel-connection" role="tabpanel" aria-labelledby="tab-connection" tabindex="0" data-settings-panel="connection" data-testid="s05-connection">
           <h2>连接与模式</h2>
           <p class="settings-description">业务数据仍由线上服务提供；连接通道不调用模型，自检需单独启动。</p>
@@ -95,26 +158,31 @@
               <label for="base-url">API 基础地址</label>
               <input id="base-url" type="url" maxlength="500" required placeholder="https://api.example.com/v1/ 或 http://127.0.0.1:1234/v1/" />
               <p class="hint">只允许公网 HTTPS，或 localhost / 127.0.0.1 / ::1 回环地址。公网目标会在本机解析并固定 IP 后连接。</p>
-              <label for="model-proxy-mode">模型服务代理</label>
-              <select id="model-proxy-mode">
-                <option value="direct">直连</option>
-                <option value="system">系统代理</option>
-                <option value="manual">手动 HTTP(S) 代理</option>
-              </select>
-              <label for="model-proxy-url">手动代理地址</label>
-              <input id="model-proxy-url" type="url" maxlength="500" placeholder="http://127.0.0.1:8080 或 https://proxy.example.com:8443" />
-              <label for="model-proxy-username">代理用户名 <span id="proxy-auth-state" class="muted"></span></label>
-              <input id="model-proxy-username" maxlength="1024" autocomplete="off" />
-              <label for="model-proxy-password">代理密码</label>
-              <input id="model-proxy-password" type="password" maxlength="4096" autocomplete="new-password" placeholder="代理地址不变时，留空保留已保存凭证" />
-              <p class="hint">回环模型强制直连。系统代理仅使用系统解析出的首个规则，不会失败后静默直连；不支持 SOCKS、远端 DNS 目标解析或未经校验的代理。</p>
               <label for="model-names">模型名称</label>
               <textarea id="model-names" rows="3" required placeholder="每行或逗号分隔一个模型名称"></textarea>
-              <label for="allowed-image-hosts">允许的图片 CDN 域名</label>
-              <input id="allowed-image-hosts" maxlength="1000" autocomplete="off" placeholder="images.example.com, cdn.example.net" />
-              <p class="hint">仅对上一张图片生成响应中返回的 URL 生效；只按完整域名匹配，不支持通配符。与模型 API 不同源的地址必须是 HTTPS。</p>
               <label for="api-key">API Key <span id="key-state" class="muted"></span></label>
               <input id="api-key" type="password" maxlength="4096" autocomplete="new-password" placeholder="留空保留已保存的密钥；新配置可留空用于无鉴权服务" />
+              <details class="advanced-connection" data-testid="local-model-advanced-settings">
+                <summary>高级连接设置</summary>
+                <div class="advanced-connection-body">
+                  <label for="model-proxy-mode">模型服务代理</label>
+                  <select id="model-proxy-mode">
+                    <option value="direct">直连</option>
+                    <option value="system">系统代理</option>
+                    <option value="manual">手动 HTTP(S) 代理</option>
+                  </select>
+                  <label for="model-proxy-url">手动代理地址</label>
+                  <input id="model-proxy-url" type="url" maxlength="500" placeholder="http://127.0.0.1:8080 或 https://proxy.example.com:8443" />
+                  <label for="model-proxy-username">代理用户名 <span id="proxy-auth-state" class="muted"></span></label>
+                  <input id="model-proxy-username" maxlength="1024" autocomplete="off" />
+                  <label for="model-proxy-password">代理密码</label>
+                  <input id="model-proxy-password" type="password" maxlength="4096" autocomplete="new-password" placeholder="代理地址不变时，留空保留已保存凭证" />
+                  <p class="hint">回环模型强制直连。系统代理仅使用系统解析出的首个规则，不会失败后静默直连；不支持 SOCKS、远端 DNS 目标解析或未经校验的代理。</p>
+                  <label for="allowed-image-hosts">允许的图片 CDN 域名</label>
+                  <input id="allowed-image-hosts" maxlength="1000" autocomplete="off" placeholder="images.example.com, cdn.example.net" />
+                  <p class="hint">仅对上一张图片生成响应中返回的 URL 生效；只按完整域名匹配，不支持通配符。与模型 API 不同源的地址必须是 HTTPS。</p>
+                </div>
+              </details>
               <div class="button-row">
                 <button id="save-model" class="primary" type="submit">保存配置</button>
                 <button id="delete-model" class="danger" type="button" hidden>删除配置</button>
@@ -130,10 +198,25 @@
           <section class="card" aria-labelledby="selftest-title">
             <h3 id="selftest-title">模型能力自检</h3>
             <p class="hint">自检会实际调用模型，可能计费；不执行业务工具，也不会读取作品内容。</p>
+            <p id="selftest-criteria-hint" class="hint selftest-criteria">桌面通过标准：文本 + JSON；工具/看图/出图作为能力标记供角色卡与路由使用。</p>
             <label for="test-model">本机模型</label>
             <select id="test-model"><option value="">请选择模型</option></select>
             <button id="start-model-test" class="secondary" type="button">启动能力自检</button>
             <pre id="test-result" class="test-result" aria-live="polite"></pre>
+          </section>
+          <section class="card" aria-labelledby="selftest-all-title" data-testid="selftest-all-card">
+            <div class="section-heading">
+              <h3 id="selftest-all-title">全部模型串行自检</h3>
+              <div class="button-row selftest-all-actions">
+                <button id="test-all-models" class="primary" type="button" disabled>测试全部模型</button>
+                <button id="cancel-test-all" class="danger small" type="button" hidden>取消测试</button>
+              </div>
+            </div>
+            <p class="hint">按模型列表逐个调用现有自检接口并等待完成，一次只跑一个、不并发；每个模型都会实际发起探针调用并可能产生费用。无模型或已有自检进行中时按钮禁用；关闭窗口会停止本地轮询与排队（服务端已启动的自检任务按既有超时自行结束）。</p>
+            <p id="test-all-progress" class="hint" aria-live="polite"></p>
+            <div id="selftest-badge-list" class="selftest-badge-list" data-testid="selftest-badge-list">
+              <p class="hint">暂无本机模型，请先在「本机模型」保存配置。</p>
+            </div>
           </section>
         </section>
 
@@ -145,11 +228,55 @@
               <h3 id="routes-title">任务执行映射</h3>
               <button id="refresh-routes" class="secondary small" type="button">刷新</button>
             </div>
-            <p class="hint">每项任务必须明确选择服务器、本机或停用。默认任务为必填；向量检索只允许服务器执行。</p>
-            <div id="route-list" class="route-list"><p class="hint">请先启用工作区桌面 AI 策略并完成本机模型配置。</p></div>
+            <p class="hint">默认只写需要覆盖的任务；未写任务继承默认/服务器路由，仍可显式停用；向量检索只允许服务器执行。保存仅更新本机映射草稿，确认应用模式时才提交线上映射；桌面模型必须先完成能力自检。</p>
+
+            <div class="route-preset-card">
+              <div class="section-heading">
+                <h4 class="route-preset-title">快速预设</h4>
+                <span id="route-preset-summary" class="muted"></span>
+              </div>
+              <div id="route-preset-grid" class="route-preset-grid" role="group" aria-label="路由预设">
+                <button type="button" class="secondary small route-preset" data-preset="server" aria-pressed="false">全部跟随服务器</button>
+                <button type="button" class="secondary small route-preset" data-preset="writing-local" aria-pressed="false">仅写作与对话用本机</button>
+                <button type="button" class="secondary small route-preset" data-preset="all-local" aria-pressed="false">全部可用本机</button>
+                <button type="button" class="secondary small route-preset" data-preset="custom" aria-pressed="false">自定义</button>
+              </div>
+              <label for="preset-main-model">预设本机主模型（生成 default 显式覆盖行）</label>
+              <select id="preset-main-model"></select>
+              <p id="route-preset-hint" class="hint"></p>
+            </div>
+
+            <div id="legacy-routes-banner" class="route-legacy-banner" hidden>
+              <strong>已停用（旧配置）</strong>
+              <p id="legacy-routes-summary" class="hint"></p>
+              <div class="button-row">
+                <button id="batch-inherit-legacy-routes" class="danger small" type="button">批量改为继承</button>
+              </div>
+              <div id="legacy-batch-confirm" class="route-batch-confirm" hidden>
+                <p id="legacy-batch-list" class="hint"></p>
+                <div class="button-row">
+                  <button id="confirm-batch-inherit-routes" class="primary small" type="button">确认清空全部覆盖（routes: []）</button>
+                  <button id="cancel-batch-inherit-routes" class="secondary small" type="button">取消</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="button-row route-main-actions">
+              <button id="save-routes" class="primary" type="button">保存本机映射草稿</button>
+              <button id="clear-routes-overrides" class="secondary" type="button">清除全部覆盖（routes: []）</button>
+            </div>
             <p id="route-status" class="hint" aria-live="polite"></p>
             <button id="routes-reauth" class="secondary" type="button" hidden>去「账号与设备」重新认证</button>
-            <button id="save-routes" class="secondary" type="button">保存本机映射草稿</button>
+
+            <details id="routes-advanced" class="advanced-connection route-advanced">
+              <summary>高级：逐任务覆盖（默认折叠，展开显示全部任务与来源徽标）</summary>
+              <div class="advanced-connection-body">
+                <label for="route-search">筛选任务</label>
+                <input id="route-search" type="search" placeholder="输入任务名或中文名筛选" autocomplete="off" />
+                <div id="route-list" class="route-list"><p class="hint">请先启用工作区桌面 AI 策略并完成本机模型配置。</p></div>
+              </div>
+            </details>
+            <p class="hint">「继承」表示不写覆盖行，未写任务回落默认/服务器同名路由；显式停用优先且不会被服务器配置绕过。向量检索（embedding）不支持本机执行。</p>
           </section>
         </section>
 
