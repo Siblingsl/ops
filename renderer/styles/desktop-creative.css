@@ -1815,6 +1815,7 @@ html[data-presentation='ops-creative-desktop'] .desktop-platform-tabs > button {
 html[data-presentation='ops-creative-desktop'] .desktop-platform-tabs > button[aria-selected='true'] { background: var(--ops-surface); color: var(--ops-accent); font-weight: 600; box-shadow: 0 1px 4px rgb(15 23 42 / 0.06); }
 html[data-presentation='ops-creative-desktop'] .desktop-statusbar { height: 26px; }
 /* L1：展开态用户菜单保留头像+名称+设置图标的整行胶囊；折叠态沿用 32px 圆点 rail 样式。 */
+.desktop-user-initial::before { content: attr(data-initial); }
 html[data-presentation='ops-creative-desktop'] #root aside.desktop-nav-expanded .desktop-user-trigger { width: 100%; justify-content: flex-start; }
 html[data-presentation='ops-creative-desktop'] #root aside.desktop-nav-expanded .desktop-user-trigger > svg { margin-left: auto; }
 html[data-presentation='ops-creative-desktop'] #root aside.desktop-nav-expanded .desktop-user-menu [data-testid='desktop-user-unread'] { top: 0; right: auto; left: 24px; }

@@ -618,7 +618,7 @@ test('D-132 观察者只能查看当前账号，账号操作接口仍拒绝写�
   }
 })
 
-test('D-132 连接读取失败显示错误；头条不请求尚未支持的连接接口', async ({ page }) => {
+test('D-132 连接读取失败显示错误；头条仅开放连接、不请求后台采集/指标接口', async ({ page }) => {
   const xhs = await registerAccount(page)
   const toutiao = await api(page, 'POST', '/accounts', { platform: 'toutiao', name: '头条人工回填账号', content_format: 'micro_post', type_note: '' })
   await desktopMode(page)
@@ -641,15 +641,19 @@ test('D-132 连接读取失败显示错误；头条不请求尚未支持的连�
   await expect(name).toHaveValue(xhs.name)
 
   await page.goto(`/a/${toutiao.id}`)
+  let connectionReads = 0
   let unsupportedCalls = 0
   page.on('request', (request) => {
-    if (request.url().includes(`/api/v1/accounts/${toutiao.id}/platform-connection`) || request.url().includes(`/api/v1/accounts/${toutiao.id}/metrics/observations`)) unsupportedCalls++
+    // D-269 / docs/48 TP-Q02：头条已开放连接（仅连接 + 桌面填单），但后台采集/指标仍未开放。
+    if (request.url().includes(`/api/v1/accounts/${toutiao.id}/platform-connection`)) connectionReads++
+    if (request.url().includes(`/api/v1/accounts/${toutiao.id}/metrics/observations`)) unsupportedCalls++
   })
   await expect(page.locator('.desktop-statusbar-context')).toContainText(toutiao.name)
   await page.goto(`/settings/accounts?id=${toutiao.id}`)
   await expect(page.getByRole('heading', { name: '平台登录与同步', exact: true })).toBeVisible()
   await expect(page.getByText(/尚未验证/)).toBeVisible()
   await page.waitForTimeout(250)
+  expect(connectionReads).toBeGreaterThan(0)
   expect(unsupportedCalls).toBe(0)
   await expect(page.getByRole('button', { name: '打开当前账号复盘与数据回填' })).toBeVisible()
 })

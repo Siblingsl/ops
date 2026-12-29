@@ -181,11 +181,9 @@ export function UserMenu({ username, onLogout, unread = 0, settingsItems, common
           open || inSettings ? 'border-ink-300 shadow-card' : 'border-mist-200 hover:border-mist-300',
         )}
       >
-        <div className="flex size-7 items-center justify-center rounded-full bg-ink-700 text-xs font-bold text-white">
-          {username?.[0]?.toUpperCase() || '?'}
-        </div>
+        <div aria-hidden="true" data-initial={username?.[0]?.toUpperCase() || '?'} className="desktop-user-initial flex size-7 items-center justify-center rounded-full bg-ink-700 text-xs font-bold text-white" />
         <span className="hidden max-w-[6.5rem] truncate text-sm font-medium text-mist-800 sm:block">{username || '用户'}</span>
-        <Settings2 className={cn('size-3.5 shrink-0 text-mist-400', (open || inSettings) && 'text-ink-600')} />
+        <Settings2 aria-hidden="true" className={cn('size-3.5 shrink-0 text-mist-400', (open || inSettings) && 'text-ink-600')} />
       </button>
       {desktop && unread > 0 && <span data-testid="desktop-user-unread" aria-label={`${unread} 条未读通知`} className="pointer-events-none absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-xhs px-1 text-xs font-bold text-white">{unread > 99 ? '99+' : unread}</span>}
       {open && (
