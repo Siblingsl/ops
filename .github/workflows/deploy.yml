@@ -104,6 +104,33 @@ jobs:
           echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "key_file=$KEY_FILE" >> "$GITHUB_OUTPUT"
 
+      - name: Checkout source for offline deployment bundle
+        if: steps.prep.outputs.ready == 'true' && (github.event_name == 'push' || inputs.action == 'deploy')
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build offline deployment bundle
+        if: steps.prep.outputs.ready == 'true' && (github.event_name == 'push' || inputs.action == 'deploy')
+        run: |
+          set -euo pipefail
+          git branch -f ops-deploy-bundle "${{ github.sha }}"
+          git bundle create /tmp/ops-deploy.bundle ops-deploy-bundle
+          git bundle verify /tmp/ops-deploy.bundle
+
+      - name: Upload offline deployment bundle
+        if: steps.prep.outputs.ready == 'true' && (github.event_name == 'push' || inputs.action == 'deploy')
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          scp -i "${{ steps.prep.outputs.key_file }}" -P 22 \
+            -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+            /tmp/ops-deploy.bundle "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/ops-deploy.bundle"
+
       - name: Deploy over SSH
         if: steps.prep.outputs.ready == 'true'
         uses: appleboy/ssh-action@v1.2.0
@@ -270,11 +297,23 @@ jobs:
                 echo "缺少 deploy/.env；拒绝重置服务器仓库。" >&2
                 exit 1
               fi
-              git fetch origin
+              BUNDLE_FILE=/tmp/ops-deploy.bundle
+              SKIP_FETCH=0
+              if [[ -f "$BUNDLE_FILE" ]]; then
+                echo "使用 GitHub Actions 上传的离线 bundle（服务器无需访问 GitHub）。"
+                git fetch --force "$BUNDLE_FILE" "+refs/heads/ops-deploy-bundle:refs/remotes/origin/main"
+                SKIP_FETCH=1
+              else
+                git fetch origin
+              fi
               if ! git merge-base --is-ancestor "$DEPLOY_SHA" origin/main; then
                 echo "提交 $DEPLOY_SHA 不是 origin/main 的祖先；拒绝部署。" >&2
                 exit 1
               fi
               git reset --hard "$DEPLOY_SHA"
-              bash deploy/update.sh "$DEPLOY_SHA"
+              if [[ "$SKIP_FETCH" == "1" ]]; then
+                OPS_DEPLOY_SKIP_FETCH=1 bash deploy/update.sh "$DEPLOY_SHA"
+              else
+                bash deploy/update.sh "$DEPLOY_SHA"
+              fi
             fi

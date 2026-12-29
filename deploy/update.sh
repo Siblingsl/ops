@@ -16,7 +16,9 @@ if [[ ! -f deploy/.env ]]; then
   exit 1
 fi
 
-git fetch origin
+if [[ -z "${OPS_DEPLOY_SKIP_FETCH:-}" ]]; then
+  git fetch origin
+fi
 TARGET_REF=origin/main
 if [[ -n "$EXPECTED_SHA" ]]; then
   if [[ ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
