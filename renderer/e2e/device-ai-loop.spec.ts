@@ -53,13 +53,14 @@ async function createConversation(page: Page): Promise<string> {
   return response.body.id
 }
 
-async function listPendingGrants(page: Page, conversationId: string): Promise<PendingGrant[]> {
+async function listGrants(page: Page, conversationId: string): Promise<PendingGrant[]> {
   const response = await apiEvaluate<{ grants: PendingGrant[] }>(
     page,
     'GET',
     `/agent/conversations/${conversationId}/device-grants`,
   )
-  return (response.body?.grants ?? []).filter((grant) => grant.state === 'pending')
+  // 租约创建后桌面端可能先于本断言 device-ack 把状态从 pending 推进到 active，不能只筛 pending。
+  return response.body?.grants ?? []
 }
 
 test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => {
@@ -107,10 +108,10 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
       await dialog.getByTestId('device-picker-submit').click()
       await expect(dialog).toBeHidden()
 
-      // 租约进入 pending；主进程走桌面证明轮询并 ack=active（真机/夹具同一链路）。
-      const pending = await listPendingGrants(client.page, conversationId)
-      expect(pending.length).toBeGreaterThan(0)
-      const grant = pending[0]
+      // 租约在提交成功后立即创建，可能已被桌面端 ack 为 active；取最新一条并等待 active。
+      const grants = await listGrants(client.page, conversationId)
+      expect(grants.length).toBeGreaterThan(0)
+      const grant = grants[0]
       await waitForGrantState(client.page, conversationId, grant.id, 'active')
 
       // 设备坞状态条进入观察态（data-phase 与 §8.3.D 对齐）。
@@ -146,9 +147,9 @@ test.describe('DEV-DC05-Q1 对话内设备坞 · 选择器 · 确认卡', () => 
       await selectable.first().click()
       await dialog.getByTestId('device-picker-submit').click()
       await expect(dialog).toBeHidden()
-      const pendingGrants = await listPendingGrants(client.page, conversationId)
-      expect(pendingGrants.length).toBeGreaterThan(0)
-      const grant = pendingGrants[0]
+      const grants = await listGrants(client.page, conversationId)
+      expect(grants.length).toBeGreaterThan(0)
+      const grant = grants[0]
       await waitForGrantState(client.page, conversationId, grant.id, 'active')
       await expect(client.page.getByTestId('device-control-state')).toHaveAttribute('data-phase', 'observing', { timeout: 15_000 })
 
