@@ -961,11 +961,6 @@
       "file": "desktop/src/publish/readback.ts",
       "category": "compat",
       "reason": "既有头条回执覆盖率适配（HEAD 既有 TOUTIAO_PLATFORM_COVER_RATIO 常量与 platform === 'toutiao' 分支），随平台适配收口"
-    },
-    {
-      "file": "server/internal/app/agent_window_actions.go",
-      "category": "compat",
-      "reason": "BW 浏览器窗口动作 WIP（未跟踪）：仅 URL 域名 xhslink.com 被 xhs 子串正则命中，并非平台特判；该文件落地后由 BW 任务复核归类"
     }
   ]
 }
