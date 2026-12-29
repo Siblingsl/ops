@@ -200,7 +200,7 @@ function setStatus(message) {
 
 function userFacingError(error, fallback) {
   const message = error instanceof Error ? error.message : fallback;
-  return message.replace(/^Error invoking remote method '[^']+': Error: /, '');
+  return message.replace(/^(?:Error invoking remote method '[^']+': )?(?:Error|DesktopAPIError): /, '');
 }
 
 // 重新认证过期有两条来源，文案不同但用户要做的事一样：

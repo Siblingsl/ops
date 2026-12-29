@@ -286,7 +286,8 @@ function loadSettingsVm(overrides = {}) {
   // 在 vm  realm 内构造 Error，保证 settings.js 的 `error instanceof Error` 跨 realm 判定成立。
   vm.runInContext('globalThis.__ai43MakeError = (message) => new Error(message);', sandbox);
   const exportCode = `;globalThis.__ai43 = {
-    loadReadiness, renderReadiness, loadInfo, loadRoutes,
+    loadReadiness, renderReadiness, loadInfo, loadRoutes, userFacingError,
+    makeError: globalThis.__ai43MakeError,
     setReadinessPolicy(v) { readinessPolicy = v; },
     setLastClientState(v) { lastClientState = v; },
     setLastDesktopRoutes(v) { lastDesktopRoutes = v; },
@@ -330,6 +331,19 @@ test('AI-43 VM：未开全局开关/策略时给出准确提示，策略动作�
   assert.match(getElement('readiness-global-hint').textContent, /系统管理/);
   assert.match(getElement('readiness-policy-value').textContent, /未启用/);
   assert.equal(getElement('readiness-policy-action').hidden, false, 'ai 嵌入可到任务映射，应露出动作');
+});
+
+test('AI-43 VM：userFacingError 剥除 Error 与 DesktopAPIError 两种 IPC 前缀', () => {
+  const { api } = loadSettingsVm();
+  assert.equal(
+    api.userFacingError(api.makeError("Error invoking remote method 'settings:save-model': DesktopAPIError: 当前工作区尚未启用桌面 AI"), '回退'),
+    '当前工作区尚未启用桌面 AI'
+  );
+  assert.equal(
+    api.userFacingError(api.makeError("Error invoking remote method 'settings:get-policy': Error: 系统管理员代访问工作区不能使用桌面 AI"), '回退'),
+    '系统管理员代访问工作区不能使用桌面 AI'
+  );
+  assert.equal(api.userFacingError(api.makeError('普通错误'), '回退'), '普通错误');
 });
 
 test('AI-43 VM：admin_override 403 显示代访只读且无策略动作', async () => {

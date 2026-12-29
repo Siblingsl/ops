@@ -571,10 +571,10 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   const wide = await Promise.all(stats.map((id) => page.getByTestId(id).boundingBox()))
   expect(new Set(wide.map((box) => Math.round(box!.y))).size).toBe(1)
   expect(new Set(wide.map((box) => Math.round(box!.x))).size).toBe(4)
-  // 数值 20px、meta 11px。
+  // UI-AUDIT 基线：数值 16px、meta 12px（原设计稿 20px/11px 已被 UI-AUDIT 字号 6 档收敛）。
   const userStat = page.getByTestId('admin-stat-users')
-  expect(await userStat.locator('div').nth(1).evaluate((el) => getComputedStyle(el).fontSize)).toBe('20px')
-  expect(await userStat.locator('div').nth(2).evaluate((el) => getComputedStyle(el).fontSize)).toBe('11px')
+  expect(await userStat.locator('div').nth(1).evaluate((el) => getComputedStyle(el).fontSize)).toBe('16px')
+  expect(await userStat.locator('div').nth(2).evaluate((el) => getComputedStyle(el).fontSize)).toBe('12px')
   // 9 锚点单行、sticky -18px、canvas 实底向上补 18px。
   const toc = page.getByTestId('admin-toc')
   await expect(toc.getByRole('button')).toHaveCount(9)
@@ -592,16 +592,16 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   expect(tocStyle.flexWrap).toBe('nowrap')
   expect(tocStyle.background).toBe('rgb(248, 250, 253)')
   expect(tocStyle.shadow).toContain('-18px')
-  // 卡头 meta 胶囊：10.5px 且文案存在。
+  // 卡头 meta 胶囊：UI-AUDIT 后 12px（text-xs）且文案存在。
   const globalMeta = page.getByTestId('admin-card-global').locator('span', { hasText: '即时生效' })
   await expect(globalMeta).toBeVisible()
-  expect(await globalMeta.evaluate((el) => getComputedStyle(el).fontSize)).toBe('10.5px')
+  expect(await globalMeta.evaluate((el) => getComputedStyle(el).fontSize)).toBe('12px')
   await expect(page.getByTestId('admin-card-global').getByText('服务端二次校验', { exact: true })).toBeVisible()
   await expect(page.getByTestId('admin-card-desktop').getByText('默认关闭', { exact: true })).toBeVisible()
-  // DV2-65：九张业务卡卡头统一 18px（CardHeader 默认仍是 15px）。
+  // UI-AUDIT 基线：九张业务卡卡头统一 16px（text-lg；原设计稿 18px 已随字号 6 档收敛）。
   const cardIds = ['global', 'desktop', 'agent', 'platform', 'users', 'workspaces', 'breakers', 'usage', 'logs']
   for (const key of cardIds) {
-    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '18px')
+    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '16px')
   }
   const headerTitleBox = await page.getByTestId('admin-card-global').locator('h3').boundingBox()
   await page.screenshot({
@@ -631,7 +631,7 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   await page.goto('/settings/admin')
   await expect(page.getByTestId('admin-summary')).toBeVisible()
   for (const key of cardIds) {
-    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '18px')
+    await expect(page.getByTestId(`admin-card-${key}`).locator('h3')).toHaveCSS('font-size', '16px')
   }
   const narrowTitleBox = await page.getByTestId('admin-card-global').locator('h3').boundingBox()
   await page.screenshot({
@@ -666,8 +666,8 @@ test('S04T07 系统管理设计补齐：概览四卡、九锚点与失败态（1
   await page.screenshot({ path: '../.playwright-results/dv2/s04-design-restoration/admin-error-1440.png' })
 })
 
-// DV2-65：空库（无任何 agent_feature.* 覆盖）按服务端 D-187 默认返回 13 开 / 16 关（D-245/D-246 新增项默认关）。
-test('S04T07 空库默认口径：概览 13 / 30 特性开启', async ({ page }) => {
+// DV2-65：空库（无任何 agent_feature.* 覆盖）按服务端 D-187 默认返回 13 开 / 22 关（含 D-245/D-246 与 D-263 新窗口开关默认关）。
+test('S04T07 空库默认口径：概览 13 / 35 特性开启', async ({ page }) => {
   test.setTimeout(90_000)
   const defaultOn = [
     'workbench_ui', 'conversation_organize', 'context_refs', 'skill_requests', 'artifacts',
@@ -680,6 +680,8 @@ test('S04T07 空库默认口径：概览 13 / 30 特性开启', async ({ page })
     'voice_dictation', 'voice_realtime', 'computer_use', 'operations_directory', 'side_chat', 'today_ops',
     'device_connector', 'conversation_share',
     'content_conversion', 'agent_routines', 'external_provider_sync', 'agent_batch_grant',
+    'agent_window_browser_enabled', 'agent_window_batch_approve', 'agent_window_external_publish',
+    'agent_browser_mcp_gateway', 'agent_window_cdp_expose',
   ]
   await electronPresentation(page)
   await loginAsSystemAdmin(page)
@@ -693,9 +695,9 @@ test('S04T07 空库默认口径：概览 13 / 30 特性开启', async ({ page })
   await page.goto('/settings/admin')
   const featureStat = page.getByTestId('admin-stat-features')
   await expect(featureStat).toContainText('13')
-  await expect(featureStat).toContainText('/ 30')
-  await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 30 开')
-  await expect(page.getByTestId('admin-card-agent')).toContainText('17 项默认关')
+  await expect(featureStat).toContainText('/ 35')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('13 / 35 开')
+  await expect(page.getByTestId('admin-card-agent')).toContainText('22 项默认关')
 })
 
 // DV2-71：S04T07 §9.3 熔断恢复弹层——不再用 window.prompt，预填可编辑版本号、正整数校验、备注随提交写入。

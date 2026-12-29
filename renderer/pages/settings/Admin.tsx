@@ -252,7 +252,7 @@ function AdminUserActionDialog({ action, onClose, onDone, onConflict }: {
   )
 }
 
-// 设计稿 §3.3：只读概览四卡；数值 20px，meta 11px，1440/1280 四列、960 两列。
+// 设计稿 §3.3：只读概览四卡；UI-AUDIT 后数值 16px（text-lg）、meta 12px（text-xs），1440/1280 四列、960 两列。
 function AdminStat({ testid, label, icon, value, meta, tone }: { testid: string; label: string; icon: React.ReactNode; value: React.ReactNode; meta: React.ReactNode; tone?: 'warn' | 'ok' | 'blocked' }) {
   return (
     <div
