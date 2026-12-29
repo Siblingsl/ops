@@ -38,7 +38,7 @@ test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page 
       boxes: {
         '.creative-welcome': { x: 86, y: 56, width: 1332, height: 56.5 },
         '.creative-main-grid': { x: 86, y: 128.5, width: 1332 },
-        '.creation-feature': { x: 86, y: 128.5, width: 877.3, height: 167.3 },
+        '.creation-feature': { x: 86, y: 128.5, width: 877.3, height: 164.8 },
         '.today-panel': { x: 979.3, y: 128.5, width: 438.7 },
         '.creative-right': { x: 979.3, y: 128.5, width: 438.7 },
       },
@@ -49,7 +49,7 @@ test('Electron 工作台对齐原型并逐项点击主要入口', async ({ page 
       boxes: {
         '.creative-welcome': { x: 86, y: 56, width: 1172, height: 56.5 },
         '.creative-main-grid': { x: 86, y: 128.5, width: 1172 },
-        '.creation-feature': { x: 86, y: 128.5, width: 770.7, height: 167.3 },
+        '.creation-feature': { x: 86, y: 128.5, width: 770.7, height: 164.8 },
         '.today-panel': { x: 872.7, y: 128.5, width: 385.3 },
         '.creative-right': { x: 872.7, y: 128.5, width: 385.3 },
       },

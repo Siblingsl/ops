@@ -235,8 +235,8 @@ export function ActionCardContent({ action, locked, running, busy, progress, sec
     {progress && <p role="status" className="text-sm text-mist-500">{progress}</p>}
     {secret && <Notice tone="gamboge"><p>以下信息仅在本次执行后显示，请立即保存。</p><pre className="mt-2 whitespace-pre-wrap break-all select-all">{JSON.stringify(secret, null, 2)}</pre><Button type="button" size="sm" variant="ghost" onClick={onDismissSecret}>我已保存，关闭</Button></Notice>}
     {live && <div className="flex flex-wrap items-center gap-2">
-      {!handoff && <Button type="button" size={review ? 'sm' : 'md'} variant={action.kind === 'X' ? 'danger' : action.kind === 'H' ? 'human' : 'primary'} loading={busy || preparing} disabled={disabled} onClick={() => { if (secondRequired) { setConfirmText(''); setDialog(true) } else void execute() }}>{executeLabel(action)}</Button>}
-      <Button type="button" size={review ? 'sm' : 'md'} variant="ghost" disabled={locked || preparing} onClick={() => void onReject()}>拒绝</Button>
+      {!handoff && <Button type="button" size="md" variant={action.kind === 'X' ? 'danger' : action.kind === 'H' ? 'human' : 'primary'} loading={busy || preparing} disabled={disabled} onClick={() => { if (secondRequired) { setConfirmText(''); setDialog(true) } else void execute() }}>{executeLabel(action)}</Button>}
+      <Button type="button" size="md" variant="ghost" disabled={locked || preparing} onClick={() => void onReject()}>拒绝</Button>
       {running && <span className="text-xs text-mist-500">等待智能体说完</span>}
     </div>}
     <Dialog open={dialog} onClose={() => { if (!preparing) setDialog(false) }} title={need.kind === 'over_limit' ? '超出今日次数，仍要写入？' : action.tool_name === 'wechat__push' ? '写入公众号草稿箱（不会发表）' : '再次确认此操作'}

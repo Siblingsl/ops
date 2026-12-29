@@ -7,6 +7,8 @@ test('W00 作品流程概览：内容进度 + 文章预览 + 继续写作', asyn
   await page.addInitScript(() => {
     const ua = navigator.userAgent
     Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => `${ua} Electron/44.8.0` })
+    // 原型几何基线在 64px 折叠左轨下实测（L1：默认 224 带文字，可折叠为 64 图标 rail）。
+    localStorage.setItem('ops-desktop-nav', 'collapsed')
   })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/login')

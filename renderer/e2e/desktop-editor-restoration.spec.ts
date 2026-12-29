@@ -47,8 +47,8 @@ test('W01 编辑器逐项复核并对齐设计稿', async ({ page }) => {
   await expect.poll(() => firstSection.evaluate((element) => {
     const style = getComputedStyle(element)
     return `${style.borderTopWidth}|${style.borderRadius}|${style.borderTopStyle}`
-  // W01 v1.4：段落卡恢复 1px 边框与 10px 圆角，不再沿用 2026-10-16 的扁平样式。
-  })).toBe('1px|10px|solid')
+  // UI-AUDIT（D-228 圆角收敛）：段落卡保留 1px 边框，圆角统一为 8px。
+  })).toBe('1px|8px|solid')
 
   await firstSection.locator('.desktop-section-rewrite').click()
   await expect(firstSection.getByRole('button', { name: '放弃', exact: true })).toBeVisible()
@@ -144,7 +144,7 @@ test('W01 编辑器逐项复核并对齐设计稿', async ({ page }) => {
   expect(w01.paperRadius, '纸面 12px 圆角').toBe('12px')
   expect(w01.paperBorder, '纸面无外框').toBe('0px')
   expect(w01.paperShadow, '纸面使用设计卡片阴影').not.toBe('none')
-  expect(w01.titleFontSize, '标题 27px').toBe('27px')
+  expect(w01.titleFontSize, '标题 28px').toBe('28px')
   expect(w01.titleFontFamily, '标题使用衬线标题字体').toContain('serif')
   expect(w01.titleMeta?.height ?? 0, '标题 meta 行').toBeGreaterThan(10)
   expect(w01.titleActions?.height ?? 0, '标题动作行').toBeGreaterThan(20)
@@ -152,7 +152,7 @@ test('W01 编辑器逐项复核并对齐设计稿', async ({ page }) => {
   expect(w01.outline?.height ?? 0, 'H-03 大纲摘要高度').toBeGreaterThan(24)
   expect(w01.publishCount, 'W01 编辑器不常驻发布分区').toBe(0)
   expect(w01.sectionBorder, '段落卡 1px 边框').toBe('1px')
-  expect(w01.sectionRadius, '段落卡 10px 圆角').toBe('10px')
+  expect(w01.sectionRadius, '段落卡 8px 圆角').toBe('8px')
   expect(w01.headerDisplay, '段落头可见').toBe('flex')
   expect(w01.footerDisplay, '段落工具条可见').toBe('flex')
   expect(w01.bodyFontSize, '段落正文 13px').toBe('13px')

@@ -220,7 +220,7 @@ export default function Shell() {
             <button
               type="button"
               className={cn(
-                'desktop-nav-collapse flex cursor-pointer items-center gap-2 rounded-lg text-xs font-medium text-mist-500 transition-colors hover:bg-mist-100 hover:text-mist-800',
+                'desktop-nav-collapse flex cursor-pointer items-center gap-2 rounded-lg text-xs font-medium text-mist-600 transition-colors hover:bg-mist-100 hover:text-mist-800',
                 navCollapsed ? 'mx-auto size-11 justify-center p-0' : 'w-full px-2.5 py-2',
               )}
               aria-label={navCollapsed ? '展开导航文字' : '收起导航文字'}
