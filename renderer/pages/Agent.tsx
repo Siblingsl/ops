@@ -196,35 +196,22 @@ export default function Agent() {
   const pendingQuestion = questions.find((question) => question.status === 'pending' && Date.now() < new Date(question.expires_at).getTime())
   const pendingActions = actions.filter((action) => ['pending', 'needs_input'].includes(action.status)).length
   const devicePendingCards = actions.filter((action) => action.tool_name === 'device_command' && (action.status === 'pending' || action.status === 'needs_input')).length
-  const deviceActions = useMemo(() => actions.filter((item) => item.tool_name === 'device_command'), [actions])
-  const locateDeviceAction = useCallback((id: string) => {
-    if (!id) return
-    const card = document.getElementById(`agent-action-${id}`)
-    if (!card) return
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    card.focus({ preventScroll: true })
-    card.setAttribute('data-highlight', '1.5s')
-    window.setTimeout(() => card.removeAttribute('data-highlight'), 1_500)
-  }, [])
-
   // URL ?device=<short_id> 预选；&pick=1 会话就绪后自动打开 DevicePicker（§8.3.C）。
   useEffect(() => {
     if (!deviceDockEnabled) return
     if (deviceParam || pickParam) {
       setDeviceDockOpen(true)
-      if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
       if (pickParam) setDevicePickerOpen(true)
     }
-  }, [deviceDockEnabled, deviceParam, pickParam, workbenchUI])
+  }, [deviceDockEnabled, deviceParam, pickParam])
 
   // AI 发起 device_target_request：自动弹出 DevicePicker（去重由 hook + sessionStorage 负责）。
   useEffect(() => {
     if (pendingRequest) {
       setDeviceDockOpen(true)
       setDevicePickerOpen(true)
-      if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
     }
-  }, [pendingRequest, workbenchUI])
+  }, [pendingRequest])
 
   // 工具栏绿点：存在已连接设备（§8.2）。
   useEffect(() => {
@@ -1090,7 +1077,7 @@ ${draft.text}` : draft.text))
             shareAction={bootstrapData.features.conversation_share === true && conversation ? (
               <ConversationShareExport conversationId={conversation.id} conversationTitle={conversation.title} canManage={!bootstrapData.read_only} />
             ) : undefined}
-            deviceAction={deviceDockEnabled && !workbenchUI ? (
+            deviceAction={deviceDockEnabled ? (
               <IconButton label="手机设备" className="relative" data-testid="agent-device-toggle" aria-pressed={deviceDockOpen} onClick={() => setDeviceDockOpen((value) => !value)}>
                 <Smartphone className="size-4" />
                 {onlineDeviceCount > 0 && <span className="device-dock-toggle-dot" aria-hidden="true" />}
@@ -1163,20 +1150,6 @@ ${draft.text}` : draft.text))
         inputQueuePaused={inputQueuePaused} onUpdateInput={updateQueuedInput} onCancelInput={cancelQueuedInput} onRestoreInput={restoreNeedsReviewInput} onResumeInputs={resumeInputQueue}
         onQuoteArtifact={quoteArtifact} memoryFeaturesEnabled={bootstrapData.features.personal_memories === true} messages={detail?.messages ?? []} browserGrant={browserGrant} browserPaused={browserPaused}
         onBrowserTakeOver={() => void takeOverBrowser()} onBrowserHandBack={() => void handBackBrowser()} onStopRun={() => void stop()}
-        deviceEnabled={deviceDockEnabled} deviceOnlineCount={onlineDeviceCount}
-        devicePanel={deviceDockEnabled ? (
-          <DeviceDock
-            embedded
-            conversationId={conversationId}
-            open={workbenchPanelOpen && workbenchPanelTab === 'device'}
-            preselectShortId={deviceParam}
-            pendingCardCount={devicePendingCards}
-            deviceActions={deviceActions}
-            onLocateAction={locateDeviceAction}
-            onClose={() => setWorkbenchPanelTab('task')}
-            onPickDevice={(shortId) => { setPickerPreselect(shortId); setDeviceDockOpen(true); setWorkbenchPanelTab('device'); setDevicePickerOpen(true) }}
-          />
-        ) : undefined}
         onEmptyGoal={() => { setWorkbenchPanelTab('task'); openGoalPanel() }} onEmptyContext={() => setContextPickerOpen(true)}
         onOpenEvidence={(ref) => {
           if (ref.kind === 'artifact_version') { setArtifactsOpen(true); return }
@@ -1192,15 +1165,12 @@ ${draft.text}` : draft.text))
         }}
       />}
 
-      {/* 非工作台形态的兼容回退；工作台形态下设备坞已作为页签嵌入任务面板（见上方 devicePanel）。 */}
-      {deviceDockEnabled && !workbenchUI && (
+      {deviceDockEnabled && (
         <DeviceDock
           conversationId={conversationId}
           open={deviceDockOpen}
           preselectShortId={deviceParam}
           pendingCardCount={devicePendingCards}
-          deviceActions={deviceActions}
-          onLocateAction={locateDeviceAction}
           onClose={() => setDeviceDockOpen(false)}
           onPickDevice={(shortId) => { setPickerPreselect(shortId); setDeviceDockOpen(true); setDevicePickerOpen(true) }}
         />
@@ -1216,7 +1186,6 @@ ${draft.text}` : draft.text))
           onGranted={() => {
             setDevicePickerOpen(false)
             setDeviceDockOpen(true)
-            if (workbenchUI) { setWorkbenchPanelOpen(true); setWorkbenchPanelTab('device') }
           }}
         />
       )}

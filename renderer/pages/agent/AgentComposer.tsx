@@ -67,7 +67,7 @@ export type AgentComposerView = {
   setPageRefs: React.Dispatch<React.SetStateAction<AgentPageReference[]>>
   subagentsArmed: boolean
   setSubagentsArmed: React.Dispatch<React.SetStateAction<boolean>>
-  setWorkbenchPanelTab: React.Dispatch<React.SetStateAction<'task' | 'context' | 'artifact' | 'browser' | 'device'>>
+  setWorkbenchPanelTab: React.Dispatch<React.SetStateAction<'task' | 'context' | 'artifact' | 'browser'>>
   setWorkbenchPanelOpen: React.Dispatch<React.SetStateAction<boolean>>
   skillRequests: AgentSkillSelection[]
   setSkillRequests: React.Dispatch<React.SetStateAction<AgentSkillSelection[]>>
