@@ -46,12 +46,13 @@ test('发布区：未复验的 xhs 桌面自动填写通道被降级隐藏，人
 test('看板：xhs 失败/掉线行不提供重跑自动回填的重试，改为手动/跳过保留', async () => {
   const source = await readSource('components/publish-task-board.tsx')
 
-  // 既有提交闸门：xhs 不提供桌面直接提交按钮（逐张确认，不绕红线）。
-  assert.match(source, /row\.state === 'filled' && row\.mode === 'desktop' && row\.platform !== 'xhs'/)
+  // 既有提交闸门（TP-F04）：立即提交按钮改由注册表 direct_submit_policy 统一判定，forbidden 平台（含 xhs）不渲染。
+  assert.match(source, /function directSubmitForbidden\(platform: string\): boolean \{\s*return platformDescriptor\(platform\)\?\.direct_submit_policy === 'forbidden'/)
+  assert.match(source, /row\.state === 'filled' && row\.mode === 'desktop' && !directSubmitForbidden\(row\.platform\)/)
 
-  // 重试按钮仅对非 xhs 渲染；改为手动/跳过对 xhs 保留。
-  const retryGuard = /\{row\.platform !== 'xhs' && \(\s*<Button[\s\S]{0,200}>重试<\/Button>/
-  assert.match(source, retryGuard, 'xhs 重试入口必须按平台隐藏')
+  // 重试按钮仅对非 forbidden 平台渲染；改为手动/跳过对 forbidden 平台保留。
+  const retryGuard = /\{!directSubmitForbidden\(row\.platform\) && \(\s*<Button[\s\S]{0,240}>重试<\/Button>/
+  assert.match(source, retryGuard, 'forbidden 平台重试入口必须按平台隐藏')
   assert.match(source, /<Button size="sm" variant="ghost"[\s\S]{0,220}>改为手动<\/Button>/)
   assert.match(source, /<Button size="sm" variant="ghost"[\s\S]{0,220}>跳过<\/Button>/)
 

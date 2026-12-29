@@ -33,10 +33,11 @@ test('G-02：基线 manifest 可由基线 commit 复算，最终工作树全部�
   // D-254（W21 / E-17）：新增迁移 00159（workspace_invite.role CHECK 收紧为 editor/viewer，NOT VALID），158 -> 159、90 -> 91（路由 140 不变）。
   // D-255（W22 / B-11）：新增迁移 00160（agent_batch_grant.action_type CHECK 扩展为 readonly/summary），159 -> 160、91 -> 92（路由 140 不变；D-255 占位待 docs/90 回写）。
   // D-261（W-TP 三平台打通）：新增迁移 00161（放开视频号/B站平台与形态），160 -> 161、92 -> 93（路由 140 不变；flag 不变）。
+  // D-263/D-264/D-270（BW-71 重开-B5，2026-12-27，经 OrganizerAgent 裁决 A 授权的期望值同步）：补登记 00162–00167 六迁移与五默认关 flag，161 -> 167、93 -> 104（路由 140 不变；exceptions 仍 2）。
   assert.equal(result.checkpointRoutes, 140)
   assert.equal(result.baselineMigrations, 111)
-  assert.equal(result.checkpointMigrations, 161)
-  assert.equal(result.deltas, 93)
+  assert.equal(result.checkpointMigrations, 167)
+  assert.equal(result.deltas, 104)
   assert.equal(result.exceptions, 2)
 
   const computed = collectDeltas(BASE, CURRENT)

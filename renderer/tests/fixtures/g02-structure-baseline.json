@@ -1,7 +1,7 @@
 {
   "schema": "g02-structure-baseline@1",
   "baseline_commit": "3e8be0c1a6f9c5eaaddcc7532dedf7ab935b89fa",
-  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143 与 2 条 AI 建议路由（format-suggest / profile-suggest）；2026-12-17 D-233 追加 00144 与 device_connector flag 及 17 条设备路由（checkpoint 同步 140 路由/144 迁移/25 特性）",
+  "generated_from": "3e8be0c1 与 2026-11-17 最终工作树（FN-11 收口后；00115 为显式外部例外）；2026-12-15 D-232 追加 00142/00143 与 2 条 AI 建议路由（format-suggest / profile-suggest）；2026-12-17 D-233 追加 00144 与 device_connector flag 及 17 条设备路由（checkpoint 同步 140 路由/144 迁移/25 特性）；2026-12-27 BW-71（D-270 授权 G-02 合法基线登记）追加 00162–00167 六个 AI 浏览器窗口迁移与五个默认关特性开关（checkpoint 167 迁移/35 flags；flag 回链 D-263/D-264，迁移回链 D-264）",
   "scope": {
     "routes": "server/internal/app/agent.go 中以 /agent 开头的 method+path；另含 server/internal/app/server.go 中 D-232 精确追踪的 2 条 AI 建议路由（POST /accounts/{accountId}/format-suggest、POST /accounts/{accountId}/profile-suggest）",
     "migrations": "server/internal/db/migrations/*.sql 全量清单",
@@ -1503,7 +1503,13 @@
       "00158_agent_batch_grant.sql",
       "00159_invite_role_check.sql",
       "00160_agent_grant_summary_action.sql",
-      "00161_platform_three_platforms_open.sql"
+      "00161_platform_three_platforms_open.sql",
+      "00162_agent_window.sql",
+      "00163_agent_window_memory.sql",
+      "00164_agent_window_proxy_fp.sql",
+      "00165_agent_window_governance.sql",
+      "00166_agent_window_command.sql",
+      "00167_agent_window_event_types.sql"
     ],
     "shell": {
       "nav": [
@@ -1686,8 +1692,13 @@
     "flags": {
       "names": [
         "agent_batch_grant",
+        "agent_browser_mcp_gateway",
         "agent_roles",
         "agent_routines",
+        "agent_window_batch_approve",
+        "agent_window_browser_enabled",
+        "agent_window_cdp_expose",
+        "agent_window_external_publish",
         "artifacts",
         "browser_workspace",
         "chrome_connect",
@@ -2387,6 +2398,83 @@
       "decision": "D-224",
       "exception": false,
       "reason": "OPT-U04：AI 对话上移主导航第一组，桌面侧栏收敛为 AI 助手/创作/资产与复盘三组（运营入口保留）"
+    },
+    {
+      "category": "flag",
+      "id": "agent_window_browser_enabled",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "D-264 §3 窗口层总闸（默认关、fail-closed、owner/admin 二次确认+审计）；agent_workbench.go:60"
+    },
+    {
+      "category": "flag",
+      "id": "agent_window_batch_approve",
+      "change": "added",
+      "decision": "D-263",
+      "reason": "D-263 开关 A：多窗口显式清单一次批准+会话信任（默认关）；D-264 §3 重申；agent_workbench.go:61"
+    },
+    {
+      "category": "flag",
+      "id": "agent_window_external_publish",
+      "change": "added",
+      "decision": "D-263",
+      "reason": "D-263 开关 B：外部平台最终发布（默认关；定时/无人值守永不适用）；D-264 §3 重申；agent_workbench.go:62"
+    },
+    {
+      "category": "flag",
+      "id": "agent_browser_mcp_gateway",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "D-264 §3 对外 MCP 网关开关（默认关、仅回环、omcp_ 令牌）；agent_workbench.go:63"
+    },
+    {
+      "category": "flag",
+      "id": "agent_window_cdp_expose",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "D-264 §3 受控 CDP 暴露开关（默认关）；agent_workbench.go:64"
+    },
+    {
+      "category": "migration",
+      "id": "00162_agent_window.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-04（docs/50 §5.1/§5.2/§17）窗口档案/生命周期事件/run 引用三表；D-264 §5 迁移清单"
+    },
+    {
+      "category": "migration",
+      "id": "00163_agent_window_memory.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-40（docs/50 §5.3/§17）每窗口记忆表（非敏感人工编辑内容，外键级联）；D-264 §5 迁移清单"
+    },
+    {
+      "category": "migration",
+      "id": "00164_agent_window_proxy_fp.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-05（docs/50 §5.4）代理引用元数据+指纹档案两表（代理账密仅存桌面保险箱）；D-264 §5"
+    },
+    {
+      "category": "migration",
+      "id": "00165_agent_window_governance.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-41（docs/50 §5.6/§14.1）五开关/批准清单/会话信任/统一审计治理四表；D-263/D-264 落地"
+    },
+    {
+      "category": "migration",
+      "id": "00166_agent_window_command.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-29（docs/50 §5.5）服务端→桌面语义命令账本与事件表（状态机/租约/幂等）；D-264 §5"
+    },
+    {
+      "category": "migration",
+      "id": "00167_agent_window_event_types.sql",
+      "change": "added",
+      "decision": "D-264",
+      "reason": "BW-13（docs/50 §6.3）窗口域四个 SSE 事件类型白名单（仅扩 CHECK，不改表结构）；同属 D-264 三项能力集成域，D-270 BW-71 授权补登记"
     }
   ],
   "exceptions": [
