@@ -38,7 +38,27 @@ fi
 git reset --hard "$TARGET_REF"
 
 cd deploy
-# 更新前先备份（DEV-U104/105）：备份失败即中止更新
+# 更新前先备份（DEV-U104/105）：备份失败即中止更新。
+# 服务器重启/上次部署中断后 app 可能处于停止状态，而 backup.sh 需要从 app 容器打包 /data；
+# 此时先用现有镜像拉起旧版本完成备份，再继续更新流程。
+if ! docker compose -f docker-compose.prod.yml --env-file .env ps --services 2>/dev/null | grep -qx app; then
+  echo "app 容器未运行，先用现有镜像启动旧版本以完成更新前备份…"
+  if ! docker compose -f docker-compose.prod.yml --env-file .env up -d --no-build --remove-orphans; then
+    echo "无法用现有镜像启动 app，中止更新。" >&2
+    exit 1
+  fi
+  for attempt in $(seq 1 30); do
+    if curl --noproxy '*' --max-time 5 --fail --silent -o /dev/null http://127.0.0.1:44537/healthz; then
+      break
+    fi
+    if [[ "$attempt" -eq 30 ]]; then
+      echo "现有 app 启动后健康检查未通过，中止更新。" >&2
+      docker compose -f docker-compose.prod.yml --env-file .env ps >&2 || true
+      exit 1
+    fi
+    sleep 2
+  done
+fi
 if ! ENV_FILE=.env ./backup.sh; then
   echo "更新前备份失败，已中止更新。" >&2
   exit 1
