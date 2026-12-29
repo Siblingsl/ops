@@ -27,7 +27,9 @@ func TestPlatformThreeOpenMigrationAndDownGuard(t *testing.T) {
 	if targetVersion < 161 {
 		t.Fatalf("latest migration version %d, expect >=161", targetVersion)
 	}
-	prevVersion := targetVersion - 1
+	// 回滚守卫验收必须真正回滚到 00161 之前（00161 是本次守卫所在迁移）；
+	// 不能用 targetVersion-1，否则后续新增迁移（如 00162～00167）会先被回滚且不会触发 00161 Down 守卫。
+	prevVersion := int64(160)
 	if version, err := goose.GetDBVersion(freshDB); err != nil || version != targetVersion {
 		t.Fatalf("initial version: got %d, want %d, err=%v", version, targetVersion, err)
 	}
@@ -206,7 +208,8 @@ func TestPlatformThreeOpenMigrationAndDownGuard(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "cannot roll back 00161") {
 		t.Fatalf("down with new platform data must be rejected with guard error, got %v", err)
 	}
-	assertVersion(targetVersion)
+	// 后续迁移（162+）会先于 161 被回滚，goose 停在守卫所在的 161；不得继续回滚到 160。
+	assertVersion(161)
 	if got := countWhere("platform_connection", "id = ANY($1::uuid[])", uuidArrayLiteral(connectionIDs(connections))); got != len(connections) {
 		t.Fatalf("connections changed after refused down: got %d want %d", got, len(connections))
 	}
@@ -234,7 +237,7 @@ func TestPlatformThreeOpenMigrationAndDownGuard(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "cannot roll back 00161") {
 		t.Fatalf("down with toutiao platform_connection rows must be rejected, got %v", err)
 	}
-	assertVersion(targetVersion)
+	assertVersion(161)
 	if got := countWhere("platform_connection", "workspace_id=$1 AND platform='toutiao'", workspaceID); got != 2 {
 		t.Fatalf("toutiao connections lost after refused down: got %d", got)
 	}
